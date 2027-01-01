@@ -122,6 +122,7 @@ CombatInventoryItem* CombatInventoryItem::DispelEffect_ctor()
 }   // namespace ns_DispelEffect_ctor
 
 // @f4 0x140c5c0c0  game/magic/DispelEffect.cpp:101
+// src: PDB 1.10.155 name DispelEffect::Instantiate.
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -143,8 +144,7 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* DispelEffect_Instantiate(void* a, void* b, void* c) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

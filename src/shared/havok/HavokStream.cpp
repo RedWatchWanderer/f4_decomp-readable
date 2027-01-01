@@ -1935,6 +1935,7 @@ void RagdollFurnitureModifierSingleton::KillSDM()
 }
 
 // @f4 0x1406352c0  Havok/common/base/container/array/hkarray.inl:169
+// src: PDB 1.10.155 name hkArrayBase::_clearAndDeallocate.
 struct SixteenByteElementBuffer
 {
     void* m_data;
@@ -1951,8 +1952,8 @@ struct BufferMemoryAllocator
     virtual void bufFree(void* data, unsigned int bytes);
 };
 
-// src: reasoned name; clears a buffer and frees owned storage containing sixteen-byte elements.
-void ClearAndFreeSixteenByteElementBuffer(
+// description (ours): clears a buffer and frees owned storage containing sixteen-byte elements.
+void hkArrayBase_hkFileLine_clearAndDeallocate(
     SixteenByteElementBuffer* buffer, BufferMemoryAllocator* alloc)
 {
     buffer->m_size = 0;

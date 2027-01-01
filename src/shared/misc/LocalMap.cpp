@@ -3123,8 +3123,8 @@ void BSShaderManager_SetCurrentSceneGraph(unsigned char acSceneGraph)
 }
 
 // @f4 0x1401e0e80  bsgraphics/win32/bsgraphicsrenderer_win32.h:842
-// src: reasoned - sets the indexed bit in a 32-bit flag word.
-void SetIndexedFlag(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
+// src: PDB 1.10.155 name BSGraphics::RendererShadowState::SetDirty; description (ours): sets the indexed bit in a 32-bit flag word.
+void BSGraphics_RendererShadowState_SetDirty(layout::BSGraphics_RendererShadowState* flags, unsigned int aiFlag)
 {
     flags->uiDirty |= 1u << aiFlag;
 }

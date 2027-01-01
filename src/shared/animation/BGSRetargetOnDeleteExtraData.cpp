@@ -228,9 +228,10 @@ int ReturnZero()
 }   // namespace ns_NiObject_IsBhkNiCollisionObject
 
 // @f4 0x140037580  gamebryo/corelibs/nimain/NiObject.h:152
+// src: PDB 1.10.155 name NiObject::IsBhkRigidBody.
 // BGSRetargetOnDeleteExtraData virtual slot 23: returns zero. // src: RTTI (owner in pack.json)
 
-int ReturnZero()
+int NiObject_IsBhkRigidBody()
 {
     return 0;
 }

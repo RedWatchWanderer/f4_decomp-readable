@@ -1179,7 +1179,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -1250,7 +1250,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_BSPrecomputedVisibility(this, arID, &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -1554,8 +1554,8 @@ ResourceEntry *Cache::Acquire<lambda_fdd9da55a7f0aab0873dd2156f6b52fd>(
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_fdd9da55
 
 // @f4 0x1427b7310  bscore/bstintrusiverbtree.h:45
-// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
     if (node) {
         const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[3]);
@@ -2789,7 +2789,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -2815,7 +2815,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -3858,6 +3858,7 @@ void BSResource_EntryDBBSPrecomputedVisibility_BSVisDB_DBTraitsSDMBase::KillSDM(
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSVisDB
 
 // @f4 0x1427b9a70  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 // Lock-free ring of 128 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
     void* QueueA[128];
@@ -3868,8 +3869,8 @@ struct LockFreePointerRing {
     volatile long uiQueueEnd;
 };
 
-// src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
-void* PopPointer(LockFreePointerRing* ring)
+// description (ours): (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(LockFreePointerRing* ring)
 {
     unsigned int i = ring->uiQueueStart;
     for (;;) {
@@ -4660,13 +4661,13 @@ struct BSResource_Streamer {
     uint32_t IDGen;
 };
 
-BSResource_StreamerTraits_StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(void* pool);
+BSResource_StreamerTraits_StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(void* pool);
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility(Table* table, BSResource_StreamerTraits_StreamRequest* entry);
 void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 
 bool BSResource_Streamer_Request_BSPrecomputedVisibility(BSResource_Streamer* registry, BSResource_Entry* apEntry, uint32_t aPriority, BSResource_EntryDBTraits_CArgs* arArgs)
 {
-    BSResource_StreamerTraits_StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(&registry->pool);
+    BSResource_StreamerTraits_StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(&registry->pool);
     if (entry == nullptr) {
         return false;
     }
@@ -4827,7 +4828,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSPrecomputedVisibili
 extern StreamRequest* BSTIntrusiveRBTree_Search_BSPrecomputedVisibility(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -4915,7 +4916,7 @@ void BSResource_Streamer_Reschedule_BSPrecomputedVisibility(Streamer* queue, uns
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
@@ -5225,14 +5226,14 @@ struct BSResource_Streamer {
     char pad00[0x2490];
     void* pLowest;  // 2490
 };
-void* BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility(void* item);
+void* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(void* item);
 void BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(void* item);
 
-// Moves the current item on (BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility) when it is item, then runs BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility on item.
+// Moves the current item on (BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight) when it is item, then runs BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility on item.
 void BSResource_Streamer_UnscheduleRequest_BSPrecomputedVisibility(BSResource_Streamer* object, void* apReq)
 {
     if (apReq == object->pLowest) {
-        object->pLowest = BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility(apReq);
+        object->pLowest = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(apReq);
     }
     BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(apReq);
 }

@@ -387,11 +387,12 @@ void TESObjectANIO_GetFormEditorIDLength(TESObjectANIO* apArg1)
 }   // namespace ns_TESObjectANIO_GetFormEditorIDLength
 
 // @f4 0x14032dcc0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESObjectANIO factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESObjectANIOFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESObjectANIO_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x56);
 }
@@ -409,11 +410,12 @@ void* ConcreteFormFactory_TESObjectANIO_86_GetFormName(ConcreteFormFactory_TESOb
 }   // namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormName
 
 // @f4 0x14032dce0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: TESObjectANIO factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetTESObjectANIOFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_TESObjectANIO_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }

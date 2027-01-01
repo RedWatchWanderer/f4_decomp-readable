@@ -5296,15 +5296,16 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointe
 }
 
 // @f4 0x140ce3620  bscore/BSTScatterTable.h:171
-// A 32-byte element; +0x18 is an optional pointer.  src: reasoned name
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetOccupied.
+// A 32-byte element; +0x18 is an optional pointer.
 struct Element {
     uint8_t m_pad00[0x18];
     void* pNext;  // +0x18
 };
 
 // Returns the first element in [begin, end) whose +0x18 pointer is null, or
-// end when none is.  src: reasoned name
-Element* FindEmptyElement(Element* apStart, Element* apEnd)
+// end when none is.
+Element* BSTScatterTableKernel_unsigned_int_BGSFormChanges_GetOccupied(Element* apStart, Element* apEnd)
 {
     for (;;) {
         bool stop = apStart >= apEnd || apStart->pNext != NULL;

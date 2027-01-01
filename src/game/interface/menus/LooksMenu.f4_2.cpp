@@ -65,7 +65,7 @@ public:
 };
 struct TrianglePoint : NiPoint2 {};
 struct BarycentricWeights : NiPoint3A {};
-bool ComputeEquilateralTriangleWeights(BarycentricWeights&, const TrianglePoint&);
+bool BGSChargenUtils_ConvertTriangleCoordToWeight(BarycentricWeights&, const TrianglePoint&);
 
 class BGSChargenUtils {
 public:
@@ -94,7 +94,7 @@ inline float ClampWeight(float weight)
 void LooksMenu::ComputeWeightPoint(const NiPoint2& arCurrLoc)
 {
     BarycentricWeights weight;
-    ComputeEquilateralTriangleWeights(weight, reinterpret_cast<const TrianglePoint&>(arCurrLoc));
+    BGSChargenUtils_ConvertTriangleCoordToWeight(weight, reinterpret_cast<const TrianglePoint&>(arCurrLoc));
     weight.x = ClampWeight(weight.x);
     weight.y = ClampWeight(weight.y);
     weight.z = ClampWeight(weight.z);

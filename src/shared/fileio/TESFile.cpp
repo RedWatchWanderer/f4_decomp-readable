@@ -2065,9 +2065,9 @@ void *ResolvePreparedReferenceHandle(layout::TESFile* object) {
 }   // namespace ns_TESFile_GetTESForm
 
 // @f4 0x140131310  shared/fileio/TESFile.cpp:2075
-// Returns the sum of two counters plus a fixed offset. // src: reasoned name
+// Returns the sum of two counters plus a fixed offset. // src: PDB 1.10.155 name TESFile::GetOffsetChunk.
 
-int SumCounters(layout::TESFile* self)
+int TESFile_GetOffsetChunk(layout::TESFile* self)
 {
     return static_cast<int>(self->m_fileoffset) + 0x18 + static_cast<int>(self->m_formoffset);
 }
@@ -3506,8 +3506,8 @@ bool TESFile::GetAltered() const
 }   // namespace ns_TESFile_GetAltered
 
 // @f4 0x1401320a0  shared/fileio/TESFile.cpp:1811
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt334Mask8(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESFile::SetActive; description (ours): sets or clears one field bit according to the requested state.
+void TESFile_SetActive(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[205] |= 0x8;
     } else {
@@ -4514,8 +4514,8 @@ bool TESFile_AddAuxBuffer()
 }
 
 // @f4 0x140132f50  shared/fileio/TESFile.cpp:3894
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt334Mask20(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESFile::SetTempIDOwner; description (ours): sets or clears one field bit according to the requested state.
+void TESFile_SetTempIDOwner(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[205] |= 0x20;
     } else {
@@ -8183,6 +8183,7 @@ bool BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTScatterTableHeapAllocator(SetTa
 }   // namespace ns_BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTScatterTableHeapAllocator
 
 // @f4 0x140136d80  gamebryo/corelibs/nimain/NiTArray.inl:151
+// src: PDB 1.10.155 name NiTArray::SetAt.
 struct SparseUInt32Array {
     virtual ~SparseUInt32Array();
     uint32_t* m_pBase;
@@ -8192,7 +8193,7 @@ struct SparseUInt32Array {
 };
 
 // src: Reasoned from the indexed assignment and the count of nonzero entries.
-void SetSparseUInt32At(SparseUInt32Array* array, uint32_t uiIndex, const uint32_t& element) {
+void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(SparseUInt32Array* array, uint32_t uiIndex, const uint32_t& element) {
     if (uiIndex >= array->m_usSize) {
         array->m_usSize = static_cast<uint16_t>(uiIndex + 1);
         if (element)

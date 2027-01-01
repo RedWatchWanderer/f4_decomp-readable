@@ -3661,10 +3661,11 @@ Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::SetRectToR
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetRectToRect
 
 // @f4 0x142374770  Scaleform/render/Render_Tessellator.cpp:186
+// src: PDB 1.10.155 name Scaleform::Render::Tessellator::SetToleranceParam.
 // name: copy record
 
-// src: reasoned name (copies a float, its >0 flag and a dword from a source record into a target object)
-void CopyFloatAndPositiveFlag(void* target, const void* source)
+// description (ours): (copies a float, its >0 flag and a dword from a source record into a target object)
+void Scaleform_Render_Tessellator_SetToleranceParam(void* target, const void* source)
 {
     float value = *(const float*)source;
     *(float*)((char*)target + 0x1c) = value;

@@ -510,7 +510,7 @@ bool MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl(void* aHandle)
 namespace ns_MemoryLevelManager_lambda_f92b361d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool MemoryLevelManager_lambda_f92b361d_operator_call(void* context, ManagedObject* const& aHandle)
@@ -519,7 +519,7 @@ bool MemoryLevelManager_lambda_f92b361d_operator_call(void* context, ManagedObje
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -539,7 +539,7 @@ struct StatefulObject
 
 struct ObjectQueue
 {
-    void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(StatefulObject* a_object);
+    void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(StatefulObject* a_object);
 };
 
 struct ObjectManager
@@ -554,7 +554,7 @@ inline void QueueIfPending(StatefulObject* a_object, ObjectManager* a_manager)
 {
     unsigned int state = a_object->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        a_manager->queue.BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(a_object);
+        a_manager->queue.BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(a_object);
         state = a_object->Ctrl;
     }
 }

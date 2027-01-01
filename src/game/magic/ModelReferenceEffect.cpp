@@ -968,8 +968,8 @@ extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self,
 }   // namespace ns_ModelReferenceEffect_ProcessEvent
 
 // @f4 0x140c75ad0  game/magic/ModelReferenceEffect.cpp:688
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAtD0By1(const ModelReferenceEffect* fields) {
+// src: PDB 1.10.155 name ModelReferenceEffect::GetAttached; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t ModelReferenceEffect_GetAttached(const ModelReferenceEffect* fields) {
     return static_cast<uint32_t>(fields->uiFlags) & 0x1;
 }
 
@@ -2314,8 +2314,8 @@ unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
 }   // namespace ns_ModelReferenceEffect_GetType
 
 // @f4 0x140c76d10  game/magic/ModelReferenceEffect.h:97
-// src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtD0HasMaskBits(const ModelReferenceEffect* fields, uint32_t aeFlag) {
+// src: PDB 1.10.155 name ModelReferenceEffect::IsFlagSet; description (ours): tests whether any selected bits of the field are set.
+bool ModelReferenceEffect_IsFlagSet(const ModelReferenceEffect* fields, uint32_t aeFlag) {
     return (fields->uiFlags & aeFlag) != 0;
 }
 

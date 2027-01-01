@@ -46,8 +46,8 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }   // namespace ns_TESValueForm_dtor
 
 // @f4 0x140169a70  shared/formcomponents/TESValueForm.cpp:51
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt8To0(TESValueForm* fields) {
+// src: PDB 1.10.155 name TESValueForm::InitializeDataComponent; description (ours): sets the field to the observed constant.
+void TESValueForm_InitializeDataComponent(TESValueForm* fields) {
     fields->iValue = 0x0;
 }
 

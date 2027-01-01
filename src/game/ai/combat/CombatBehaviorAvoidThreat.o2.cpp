@@ -405,8 +405,9 @@ template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<CombatNe
 }   // namespace ns_CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent
 
 // @f4 0x1410f1580  game/ai/combat/CombatBehaviorTreeNode.inl:271
+// src: PDB 1.10.155 name CombatBehaviorTreeCreateContextNode::UpdateContext.
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
-void CreateContextNode_AvoidThreat_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextAvoidThreat_UpdateContext() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 
 // @f4 0x1410f15b0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatBehaviorAvoidThreat {

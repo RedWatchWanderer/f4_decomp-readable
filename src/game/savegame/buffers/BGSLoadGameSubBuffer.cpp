@@ -468,7 +468,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadGame(BGSLoadGameSubBuffer* out, BGSLoad
 namespace ns_BGSLoadGameSubBuffer_CopyBuffer {
 extern __declspec(thread) uint32_t etMemContextS;
 
-int GetPackedUIntSize(unsigned int value);
+int GetVariableSizedValueSize(unsigned int value);
 
 struct BGSLoadGameSubBuffer {
     uint8_t* Buffer;
@@ -496,7 +496,7 @@ void BGSLoadGameSubBuffer_CopyBuffer(BGSLoadGameSubBuffer* buffer, BGSSaveFormBu
     ContextSave context(0x58);
     uint32_t isubBufferSize = apSaveGameBuffer->iBufferPosition;
     if (isubBufferSize) {
-        uint32_t packed = GetPackedUIntSize(isubBufferSize);
+        uint32_t packed = GetVariableSizedValueSize(isubBufferSize);
         BGSSaveLoadBuffer_AllocateBuffer(buffer, isubBufferSize + 1 + packed);
         uint8_t* p = buffer->Buffer;
         *p = apSaveGameBuffer->Header_cVersion;

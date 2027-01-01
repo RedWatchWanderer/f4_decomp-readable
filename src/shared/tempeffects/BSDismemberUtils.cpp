@@ -6227,8 +6227,8 @@ uint16_t DismembermentData::BSDismember_DismembermentData_QIndex(uint32_t auiInd
 }   // namespace ns_BSDismember_DismembermentData_QIndex
 
 // @f4 0x1402a1950  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt100A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength(const uint16_t* fields) {
     return fields[2053];
 }
 

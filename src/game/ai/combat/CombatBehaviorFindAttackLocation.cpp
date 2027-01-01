@@ -11662,12 +11662,13 @@ uint32_t CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAtt
 }   // namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141112b70  game/ai/combat/CombatBehaviorFindAttackLocation.h:75
+// src: PDB 1.10.155 name CombatPathingGoalPolicyFindAttackLocation::GetClassType.
 extern unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType_local_static_guard;
 extern unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // src: string (CRC32 of "CombatPathingGoalPolicyFindAttackLocation", cached in a function-local static)
-unsigned int GetTypeCRC_CombatPathingGoalPolicyFindAttackLocation()
+unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType()
 {
     if (!(CombatPathingGoalPolicyFindAttackLocation_GetClassType_local_static_guard & 1))
     {

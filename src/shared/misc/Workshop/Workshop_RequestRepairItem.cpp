@@ -216,7 +216,7 @@ public:
     static bool IsGodMode();
 };
 
-void* ResolveExtraOrBaseReferenceData(const void* apRef);
+void* TESObjectREFR_GetOriginalObjectReference(const void* apRef);
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
 
 enum WARNING_TYPES {
@@ -312,7 +312,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
         Actor* pActor = (pRef->cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(pRef) : 0;
         TESForm* pBase;
         if (pActor)
-            pBase = static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(pRef));
+            pBase = static_cast<TESForm*>(TESObjectREFR_GetOriginalObjectReference(pRef));
         else
             pBase = reinterpret_cast<TESForm*>(pRef->data.pObjectReference);
         BGSConstructibleObject* pRecipe = GetRecipe(pBase->iFormID);

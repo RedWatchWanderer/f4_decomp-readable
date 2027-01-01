@@ -2938,7 +2938,7 @@ void BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint
 }
 
 // @f4 0x1407fd460  bscore/BSPrecisionTimer.h:89
-// src: reasoned name - builds a sized handle from a scale factor.
+// src: PDB 1.10.155 name PeriodicUpdateTimer::Reset; description (ours): builds a sized handle from a scale factor.
 extern float BSPrecisionTimer_fFrequencyMS;
 extern void* BSPrecisionTimer_GetTimer(void*, float);
 
@@ -2950,7 +2950,7 @@ struct SizedHandle
     bool    bStopped; // 0x14
 };
 
-void BuildSizedHandle(SizedHandle* self, float afTime)
+void PeriodicUpdateTimer_Reset(SizedHandle* self, float afTime)
 {
     self->uiUpdateCount = 0;
     self->bStopped = false;

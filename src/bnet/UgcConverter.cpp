@@ -352,7 +352,7 @@ public:
     // Appends a copy (FixedVector::PushBack).
     void bnet_impl_FixedVector_push_back_UgcComment(const T& arValue);
     // The last element (LastSlotAddress).
-    T* bnet_impl_FixedVector_back_UgcComment();
+    T* bnet_impl_FixedVector_UgcComment_StdAllocator_UgcComment_back();
 
     T* m_pFirst;        // 00
     T* m_pLast;         // 08
@@ -566,7 +566,7 @@ void bnet::UgcConverter::ConvertCommentArray(const bnet::ElementNode* apRoot, Ug
     arComments.reserve(arComments.size() + kNodes.size());
     for (const bnet::ElementNode* const* pNode = kNodes.begin(), * const* pEnd = kNodes.end(); pNode != pEnd; ++pNode) {
         arComments.bnet_impl_FixedVector_push_back_UgcComment(bnet::UgcCommentTemp_bnet_UgcComment_ctor_2());
-        bnet::UgcConverter::ConvertComment(*pNode, *arComments.bnet_impl_FixedVector_back_UgcComment(), arError, arErrorText);
+        bnet::UgcConverter::ConvertComment(*pNode, *arComments.bnet_impl_FixedVector_UgcComment_StdAllocator_UgcComment_back(), arError, arErrorText);
         if (arError != bnet::BNET_OK) {
             break;
         }

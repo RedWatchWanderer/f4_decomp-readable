@@ -47,8 +47,8 @@ void BSPCGamepadDevice_Shutdown(BSPCGamepadDevice*)
 }
 
 // @f4 0x141b32910  bsdevices/pc/BSPCGamepadDevice.cpp:112
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100(uint8_t* fields) {
+// src: PDB 1.10.155 name BSPCGamepadDevice::ClearInputState; description (ours): initializes the selected object fields to their observed default values.
+void BSPCGamepadDevice_ClearInputState(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 184) = 0;
     *reinterpret_cast<uint64_t*>(fields + 192) = 0;
     *reinterpret_cast<uint64_t*>(fields + 200) = 0;

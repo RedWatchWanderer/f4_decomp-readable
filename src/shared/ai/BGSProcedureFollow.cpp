@@ -3418,8 +3418,8 @@ bool BGSProcedureFollow::GetAllowPreferredSpeed()
 }   // namespace ns_BGSProcedureFollow_GetAllowPreferredSpeed
 
 // @f4 0x1406e0870  bscore/BSTArray.inl:481
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAt0Stride18(const uint64_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry in the referenced array.
+const uint64_t* BSTArray_CombatMember_BSTArrayHeapAllocator_GetAt(const uint64_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 3;
 }
 

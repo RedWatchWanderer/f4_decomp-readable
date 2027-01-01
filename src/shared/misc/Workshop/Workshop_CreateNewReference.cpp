@@ -39,7 +39,7 @@ extern "C" void Actor_SetProcessMe_(Actor* actor, bool process, bool update);
 extern "C" void Actor_SetGhost_(Actor* actor, bool ghost);
 extern "C" void Actor_SetUnconscious_(Actor* actor, bool unconscious);
 
-void* ResolveExtraOrBaseReferenceData(const void* reference);
+void* TESObjectREFR_GetOriginalObjectReference(const void* reference);
 
 inline Actor* AsActor(TESObjectREFR* reference) {
     return reference->cFormType == ACHR_ID ? static_cast<Actor*>(reference) : nullptr;
@@ -277,7 +277,7 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
     TESBoundObject* previousBase;
     if (spoldItem) {
         TESBoundObject* oldBase = AsActor(spoldItem)
-                                      ? static_cast<TESBoundObject*>(ResolveExtraOrBaseReferenceData(spoldItem))
+                                      ? static_cast<TESBoundObject*>(TESObjectREFR_GetOriginalObjectReference(spoldItem))
                                       : spoldItem->data.pObjectReference;
         previousBase = oldBase;
     } else {

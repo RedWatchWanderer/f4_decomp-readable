@@ -4,9 +4,10 @@
 #include <stdint.h>
 
 // @f4 0x1419e8ce0  Havok/common/base/classes/reflections/hkCustomAttributesReflection.cpp:68
+// src: PDB 1.10.155 name cleanupLoadedObjecthkCustomAttributesAttribute.
 // Nothing to unload for a custom attributes block.
 // src: PC_PDB_2019 0x1419e8ce0
-void cleanupLoadedObjecthkCustomAttributes()
+void cleanupLoadedObjecthkCustomAttributesAttribute()
 {
 }
 

@@ -510,8 +510,8 @@ int BGSSceneActionDialogue_GetActionType(const BGSSceneActionDialogue*)
 }   // namespace ns_BGSSceneActionDialogue_GetActionType
 
 // @f4 0x140598b20  shared/tesforms/character/BGSSceneActionDialogue.cpp:865
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt12By1(const uint16_t* fields) {
+// src: PDB 1.10.155 name BGSSceneActionDialogue::QIsLooping; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSSceneActionDialogue_QIsLooping(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[9]) & 0x1;
 }
 

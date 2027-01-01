@@ -1009,8 +1009,8 @@ void PathingRequestCover_SetCrouchHeight(void* self, float value)
 }
 
 // @f4 0x140791e10  shared/pathfinding/searches/PathingRequestCover.h:71
-// src: REASONED copies the observed fields in order.
-void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name PathingRequestCover::SetDistanceProjectionVector; description (ours): copies the observed fields in order.
+void PathingRequestCover_SetDistanceProjectionVector(uint32_t* dest, const uint32_t* src) {
     dest[89] = src[0];
     dest[90] = src[1];
     dest[91] = src[2];
@@ -1095,8 +1095,8 @@ void PathingRequestCover::SetSortFarthestFirst(bool abValue) { bSortFarthestFirs
 }   // namespace ns_PathingRequestCover_SetSortFarthestFirst
 
 // @f4 0x140791eb0  shared/pathfinding/searches/PathingRequestCover.h:43
-// src: REASONED copies the observed fields in order.
-void CopyDword0To140And4To144And8To148(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name PathingRequestCover::SetThreat; description (ours): copies the observed fields in order.
+void PathingRequestCover_SetThreat(uint32_t* dest, const uint32_t* src) {
     dest[80] = src[0];
     dest[81] = src[1];
     dest[82] = src[2];

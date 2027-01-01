@@ -11144,6 +11144,7 @@ Object* CombatBehaviorTree_ExecuteFunction_CombatBehaviorContextChargingMovement
 }   // namespace ns_CombatBehaviorTree_ExecuteFunction_float
 
 // @f4 0x140858d60  game/ai/combat/CombatBehaviorTree.inl:169
+// src: PDB 1.10.155 name CombatBehaviorTree::ExecuteFunction.
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11165,13 +11166,12 @@ struct Src {
     uint64_t a;
     uint64_t b;
 
-    // src: reasoned name
-    void* CreateClone();
+    void* ExecuteFunction();
 };
 
 
 // Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
-void* Src::CreateClone()
+void* Src::ExecuteFunction()
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -13718,6 +13718,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_Comb
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_CombatBehaviorChargingMovement
 
 // @f4 0x14085b4c0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_2(unsigned int* outSlot, unsigned int, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -13730,8 +13731,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_unsigned_int_IBSTCreator_ptr_CombatObjectBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;

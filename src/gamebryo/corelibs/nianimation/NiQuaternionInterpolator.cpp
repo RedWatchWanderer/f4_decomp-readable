@@ -509,6 +509,7 @@ uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 }
 
 // @f4 0x141c43cd0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:170
+// src: PDB 1.10.155 name NiQuaternionInterpolator::GuaranteeTimeRange.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -517,7 +518,7 @@ struct Record
 extern void NiRotData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
 
 // src: reasoned - forwards two float values to the optional data object.
-void UpdateOptionalData(Record* record, float fStartTime, float fEndTime)
+void NiQuaternionInterpolator_GuaranteeTimeRange(Record* record, float fStartTime, float fEndTime)
 {
     if (record->m_spQuaternionData)
         NiRotData_GuaranteeKeysAtStartAndEnd(record->m_spQuaternionData, fStartTime, fEndTime);

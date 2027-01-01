@@ -480,8 +480,9 @@ void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _Firs
 }   // namespace ns_std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar
 
 // @f4 0x1402722d0  VC/vector:1557
+// src: PDB 1.10.155 name std::vector::_Umove.
 // src: moves a range of eight-byte entries and returns the end of the destination range.
-uint64_t* CopyEntryRange(void*, const uint64_t* first, const uint64_t* last, uint64_t* destination)
+uint64_t* std_vector_char_ptr_allocator_char_ptr_Umove_char_ptr_ptr(void*, const uint64_t* first, const uint64_t* last, uint64_t* destination)
 {
     size_t count = last - first;
     uint64_t* copied = static_cast<uint64_t*>(memmove(destination, first, count * sizeof(*first)));
@@ -1594,8 +1595,9 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(std_vector_char_pt
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_Timer
 
 // @f4 0x140273890  VC/vector:1666
+// src: PDB 1.10.155 name std::vector::_Xlen.
 // src: the executable passes "vector<T> too long" to the Visual C++ runtime.
-void ReportVectorLengthError()
+void std_vector_char_ptr_allocator_char_ptr_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }

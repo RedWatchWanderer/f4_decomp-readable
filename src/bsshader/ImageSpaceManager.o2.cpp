@@ -561,10 +561,11 @@ Descriptor* BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros(Describer* describe
 }   // namespace ns_BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros
 
 // @f4 0x1428036c0  bsshader/shaders/bsimagespaceshadersaoblurcs.h:75
+// src: PDB 1.10.155 name BSImagespaceShaderSAOBlurVCS::GetImagespaceFXMacros.
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** apMacros) {
+const char** BSImagespaceShaderSAOBlurVCS_GetImagespaceFXMacros(const void*, const char** apMacros) {
     apMacros[0] = "AXIS_V";
     apMacros[1] = "";
     apMacros[2] = "GRID_SIZE";

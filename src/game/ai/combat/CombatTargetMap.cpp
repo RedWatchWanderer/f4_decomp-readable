@@ -3911,7 +3911,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetLocationSearchResult_ctor(Regis
 
 // @f4 0x141098ef0  game/ai/combat/combatpathingrequestgeneric.h:98
 namespace ns_AutoRegisterCombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation {
-extern int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+extern int CombatPathingRequestGeneric_GetClassType();
 extern void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(void* subobject, int value);
 extern void AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(void* subobject, int value);
 extern void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(void* subobject);
@@ -3935,8 +3935,8 @@ struct MultiBaseObject {
 // Constructor of an object with several base sub-objects, each with its own vtable.
 MultiBaseObject* AutoRegisterCombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(MultiBaseObject* object)
 {
-    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable0, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
-    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable1, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
+    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable0, CombatPathingRequestGeneric_GetClassType());
+    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable1, CombatPathingRequestGeneric_GetClassType());
     AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(&object->vtable2);
     object->vtable0 = &AutoRegisterCombatPathingRequestGeneric_vftable_17;
     object->vtable1 = &AutoRegisterCombatPathingRequestGeneric_vftable_18;
@@ -11247,6 +11247,7 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
 }   // namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
 // @f4 0x14109ea90  game/ai/combat/combatpathingrequestgeneric.h:72
+// src: PDB 1.10.155 name CombatPathingRequestGeneric::GetClassType.
 extern "C" {
     extern uint32_t CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation;
     extern uint32_t CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFindTargetLocation;
@@ -11291,8 +11292,7 @@ static __forceinline uint32_t CalcPairHash(uint64_t x) {
 }
 
 // Computes and caches the combined policy hash for CombatPathingGoalPolicyFindTargetLocation + CombatPathingSearchPolicyStandard.
-// src: reasoned name
-uint32_t GetPolicyHash() {
+uint32_t CombatPathingRequestGeneric_GetClassType() {
     if (!(CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation & 1)) {
         CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation |= 1;
         uint64_t comb = ((uint64_t)GetPolicy1() << 32) | GetPolicy2();
@@ -11950,11 +11950,11 @@ void* Policy::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTa
 
 // @f4 0x14109ff70  game/ai/combat/combatpathingrequestgeneric.h:71
 namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation {
-void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+void CombatPathingRequestGeneric_GetClassType();
 
 void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation(void)
 {
-    CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+    CombatPathingRequestGeneric_GetClassType();
     return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation
@@ -12579,8 +12579,8 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, Comb
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindTargetLocation
 
 // @f4 0x1410a0c00  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_CombatTargetArc_BSScrapArrayAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x18);
 }
 

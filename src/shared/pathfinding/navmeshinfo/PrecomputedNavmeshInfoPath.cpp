@@ -156,13 +156,13 @@ struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
 };
 
 // src: PC_PDB_2019 Find<TESObjectREFR const*,ArrayEqualFunctor,BSTObjectArenaScrapAlloc,...>
-int Find_TESObjectREFR_PrecomputedNavmeshInfoPath(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arena, const TESObjectREFR* const* value, uint32_t* outIndex);
+int Find_TESObjectREFR_ptr_ArrayEqualFunctor_TESObjectREFR_ptr(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arena, const TESObjectREFR* const* value, uint32_t* outIndex);
 // src: PC_PDB_2019 BSTObjectArena<...>::Reserve
 const TESObjectREFR** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* arena);
 
 uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32& arObjectArena, const TESObjectREFR* const& arValue) {
     uint32_t index;
-    uint32_t uielementIndex = Find_TESObjectREFR_PrecomputedNavmeshInfoPath(&arObjectArena, &arValue, &index);
+    uint32_t uielementIndex = Find_TESObjectREFR_ptr_ArrayEqualFunctor_TESObjectREFR_ptr(&arObjectArena, &arValue, &index);
     if (uielementIndex == (uint32_t)-1) {
         uielementIndex = arObjectArena.Size;
         const TESObjectREFR** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath(&arObjectArena);
@@ -214,7 +214,7 @@ int Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInf
 
 // @f4 0x140755750  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -254,8 +254,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_TESObjectREFR_ptr_ArrayEqualFunctor_TESObjectREFR_ptr(SegmentedPointerArray* array, void* const* value)
 {
     unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();

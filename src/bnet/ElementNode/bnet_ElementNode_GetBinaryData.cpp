@@ -100,10 +100,10 @@ bnet::JsonError GetJsonElementValue(
     const char* apPath,
     bnet::StringRef& arValue,
     bnet::JsonElementType aeExpectedType);
-bool LookupFoundSlot(void* apText, void* apLength, void* apOut);
+bool bnet_ConversionUtil_DecodeFromBase64(void* apText, void* apLength, void* apOut);
 
 // src: reasoned name 0x14269f660: sibling of ReadDoubleElement/ReadInt64Element; reads a base64 JSON string element and decodes it into bytes.
-bnet::JsonError ReadBase64Element(
+bnet::JsonError bnet_ElementNode_GetBinaryData(
     const bnet::JsonElement* apNode,
     const char* apPath,
     FixedByteVector1000* apOut)
@@ -114,7 +114,7 @@ bnet::JsonError ReadBase64Element(
     if (aeResult[0] == bnet::kJsonErrorOk) {
         unsigned __int64 auiBlocks[1] = { kValue.uiLength / 4 };   // Q14: 1-element array SROA keeps block count in rcx
         apOut->reserve(auiBlocks[0] * 3 + 1);
-        if (!LookupFoundSlot(
+        if (!bnet_ConversionUtil_DecodeFromBase64(
                 const_cast<char*>(kValue.bnet_BasicSubString_char_str().c_str()),
                 reinterpret_cast<void*>(kValue.uiLength),
                 apOut)) {

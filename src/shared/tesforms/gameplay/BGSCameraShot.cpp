@@ -1954,13 +1954,14 @@ float BGSCameraShot_GetTargetPercentBetweenActors(const layout::BGSCameraShot* s
 }
 
 // @f4 0x1404a6300  bsmain/bsspring.h:50
+// src: PDB 1.10.155 name BSSpring::SpringState::Reset.
 struct Vector
 {
     float Position, Velocity, fSpringConstant;
 };
 
 // src: reasoned - initializes a three-component vector to the positive Z axis.
-void InitializeUnitZ(Vector* value)
+void BSSpring_SpringState_float_Reset(Vector* value)
 {
     value->Position = 0.0f;
     value->Velocity = 0.0f;
@@ -2246,8 +2247,8 @@ void NiAVObject::SetWorldRotate(const NiMatrix3& kRot)
 }   // namespace ns_NiAVObject_SetWorldRotate
 
 // @f4 0x1404a6880  gamebryo/corelibs/nimain/NiAVObject.inl:289
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToA0And4ToA4And8ToA8(uint32_t* dest, const uint32_t* kTrn) {
+// src: PDB 1.10.155 name NiAVObject::SetWorldTranslate; description (ours): copies the observed fields in order.
+void NiAVObject_SetWorldTranslate(uint32_t* dest, const uint32_t* kTrn) {
     dest[40] = kTrn[0];
     dest[41] = kTrn[1];
     dest[42] = kTrn[2];

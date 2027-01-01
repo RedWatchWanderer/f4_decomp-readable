@@ -1292,7 +1292,7 @@ struct BSResource_REntryCache {
     uint32_t MaxActive;
     uint32_t Misses;
 
-    void LockRead(SpinWait& arWait)
+    void AcquireReadCtrl(SpinWait& arWait)
     {
         long iCurrent = Ctrl.value & 0x7fffffff;
         for (;;) {
@@ -1334,7 +1334,7 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
     DistantTreeEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
-        LockRead(kWait);
+        AcquireReadCtrl(kWait);
         DistantTreeEntry** ppresult = BSResource_REntryCache_Search_BGSDistantTreeBlock(this, arID, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
         uint32_t uiTombstone = 0;
         if (ppresult) {
@@ -4136,7 +4136,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -4162,7 +4162,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -5653,6 +5653,7 @@ void BSResource_EntryDBBGSBttDB_DBTraitsSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSBttDB
 
 // @f4 0x1407b5f30  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -5665,8 +5666,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;
@@ -6942,7 +6943,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BGSDistantTreeBlock(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BGSDistantTreeBlock(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -7030,7 +7031,7 @@ void BSResource_Streamer_Reschedule_BGSDistantTreeBlock(Streamer* queue, unsigne
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();

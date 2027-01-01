@@ -5136,8 +5136,8 @@ extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 
 // @f4 0x141ba0690  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

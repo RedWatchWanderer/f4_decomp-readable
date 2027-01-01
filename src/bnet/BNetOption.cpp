@@ -262,6 +262,7 @@ BitsetOwner* BitsetOwner::bnet_BNetOption_SetSystemEnabled(int aIndex, bool abVa
 }   // namespace ns_bnet_BNetOption_SetSystemEnabled
 
 // @f4 0x1425ae720
+// src: PDB 1.10.155 name bnet::BNetOption::UpdateArraySizes.
 extern uint64_t bnet_BNetOption_THREAD_DEFAULT_AFFINITY;
 extern uint32_t bnet_BNetOption_THREAD_DEFAULT_PRIORITY;
 
@@ -311,11 +312,11 @@ struct Table
     FixedArray<Element8, 32> kArray8; // 38
     FixedArray<Element4, 32> kArray4; // 140
 
-    void ResizeArraysToCount();
+    void UpdateArraySizes();
 };
 
-// src: reasoned name (resizes both fixed arrays to the shared count at +0x30)
-void Table::ResizeArraysToCount()
+// description (ours): (resizes both fixed arrays to the shared count at +0x30)
+void Table::UpdateArraySizes()
 {
     kArray8.Resize(uiCount);
     kArray4.Resize(uiCount);

@@ -581,17 +581,17 @@ void Object::NiPointer_NiFogProperty_Release(NiFogProperty* apObject)
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    BitFieldMerge* SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;

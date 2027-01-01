@@ -56829,8 +56829,8 @@ void hkIntVector_setAnd(__m128i* result, const __m128i* a, const __m128i* b)
 }
 
 // @f4 0x141577b90  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:39
-// src: reasoned - assigns an indexed 64-bit slot after five leading slots.
-void SetIndexedSlot(unsigned __int64* values, int index, unsigned __int64 value)
+// src: PDB 1.10.155 name hkcdDynamicTree::CodecRaw::setChild; description (ours): assigns an indexed 64-bit slot after five leading slots.
+void hkcdDynamicTree_CodecRaw_unsigned_int64_setChild(unsigned __int64* values, int index, unsigned __int64 value)
 {
     values[static_cast<__int64>(index) + 5] = value;
 }

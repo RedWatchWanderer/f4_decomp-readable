@@ -6310,7 +6310,7 @@ namespace ns_TESQuest_HasJournalEntry {
 // src: reasoned name, quest journal entry check
 
 struct ObjectArray;
-bool ObjectArray_AnyFlagged(ObjectArray* a);
+bool TESQuestStage_HasJournalEntry(ObjectArray* a);
 
 struct TESQuest;
 struct Iter
@@ -6341,7 +6341,7 @@ bool TESQuest::HasJournalEntry()
          ++it.p)
     {
         ObjectArray* o = *it.p;
-        if (o && ObjectArray_AnyFlagged(o))
+        if (o && TESQuestStage_HasJournalEntry(o))
             found = true;
         else
             found = false;
@@ -8160,6 +8160,7 @@ BSTArray<TESTopic*, BSTArrayHeapAllocator>* TESQuest::GetTopicArray(DIALOGUE_TYP
 }   // namespace ns_TESQuest_GetTopicArray
 
 // @f4 0x1405dff20  shared/tesforms/character/TESQuest.cpp:7404
+// src: PDB 1.10.155 name TESQuest::GetContainsDialogueOfSubtype.
 struct FormLookupCapture {
   void *result;
   void *context;
@@ -8167,7 +8168,7 @@ struct FormLookupCapture {
 };
 extern void TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(void *owner, FormLookupCapture *const *capture);
 // src: reasoned — returns a lookup result collected through an indexed context.
-void *FindFormWithIndexedContext(void *owner, uint32_t aeSubtype, void *apBranch) {
+void *TESQuest_GetContainsDialogueOfSubtype(void *owner, uint32_t aeSubtype, void *apBranch) {
   FormLookupCapture capture = {0, apBranch, aeSubtype};
   FormLookupCapture *argument = &capture;
   TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(owner, &argument);
@@ -8208,8 +8209,8 @@ FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, BGSKeyw
 }   // namespace ns_TESQuest_GetContainsKeywordDialogue
 
 // @f4 0x1405dffa0  shared/tesforms/character/TESQuest.cpp:7825
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAtE0Offset30(const float* const* pointers) {
+// src: PDB 1.10.155 name TESQuest::QCompletionXP; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float TESQuest_QCompletionXP(const float* const* pointers) {
     const float* values = pointers[28];
     if (values) {
         return values[12];
@@ -12568,6 +12569,7 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage_AlwaysMatchFunctor
 
 // @f4 0x1405e6480  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -12584,8 +12586,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {

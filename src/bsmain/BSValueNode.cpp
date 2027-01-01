@@ -503,6 +503,7 @@ BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* apNode)
 }   // namespace ns_BSValueNode_ctor_NiNode
 
 // @f4 0x141cae440  bsmain/BSValueNode.cpp:250
+// src: PDB 1.10.155 name BSValueNode::ParseNameForValue.
 // src: modding community (BSFixedString: one pooled string)
 struct ValueNodeName {
     const char* pData;
@@ -580,7 +581,7 @@ inline bool IsValueCharacter(char c)
 
 // src: modding community (BSValueNode: its value comes from the number at the end of its name) and RTTI (slot 67).
 // Reads the value suffix of the node's name into +0x144 and reports whether there was one.
-bool ParseValue(ValueNodeView* node)
+bool BSValueNode_ParseNameForValue(ValueNodeView* node)
 {
     bool found = false;
     const char* pValue = BSFixedString_QString(&node->m_kName);
@@ -1142,8 +1143,8 @@ const NiRTTI* BSValueNode::GetRTTI() const
 }   // namespace ns_BSValueNode_GetRTTI
 
 // @f4 0x141caeb00  bsmain/BSValueNode.h:61
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt140Mask1(uint8_t* fields, bool abBillboard) {
+// src: PDB 1.10.155 name BSValueNode::SetBillboardWorldZ; description (ours): sets or clears one field bit according to the requested state.
+void BSValueNode_SetBillboardWorldZ(uint8_t* fields, bool abBillboard) {
     if (abBillboard) {
         fields[320] |= 0x1;
     } else {

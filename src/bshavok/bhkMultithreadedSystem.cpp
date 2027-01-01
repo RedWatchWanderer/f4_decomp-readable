@@ -445,11 +445,12 @@ int bhkThreadPool_getNumThreads(const bhkThreadPool* record)
 }   // namespace ns_bhkThreadPool_getNumThreads
 
 // @f4 0x141db9760  bshavok/bhkMultithreadedSystem.cpp:225
+// src: PDB 1.10.155 name bhkThreadPool::isProcessing.
 extern bool BSJobs_JobList_IsSubmitted(void* object);
 extern bool BSJobs_JobList_TryWait(void* object);
 
-// src: reasoned name; reports when either required child condition is not satisfied.
-bool HasUnsatisfiedChildCondition(void* owner)
+// description (ours): reports when either required child condition is not satisfied.
+bool bhkThreadPool_isProcessing(void* owner)
 {
     void* child = *reinterpret_cast<void**>(static_cast<char*>(owner) + 0x20);
     if (BSJobs_JobList_IsSubmitted(child)) {

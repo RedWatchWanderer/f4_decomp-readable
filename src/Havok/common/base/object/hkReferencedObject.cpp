@@ -318,14 +318,15 @@ void hkReferencedObject::deleteThisReferencedObject() const
 }
 
 // @f4 0x1414ba360  Havok/common/base/object/HkReferencedObject.cpp:12
+// src: PDB 1.10.155 name finishLoadedObjecthkBaseObject.
 // Nothing to unload for a base object.
 // src: PC_PDB_2019 0x1414ba360
-void cleanupLoadedObjecthkBaseObject()
+void finishLoadedObjecthkBaseObject()
 {
 }
 
 // @f4 0x1414ba370  Havok/common/base/object/HkReferencedObject.cpp:15
-namespace ns_cleanupLoadedObjecthkBaseObject {
+namespace ns_finishLoadedObjecthkBaseObject {
 void cleanupLoadedObjecthkBaseObject_hkReferencedObject(void* apObject)
 {
 }

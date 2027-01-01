@@ -1794,7 +1794,7 @@ class TreeContext;
 
 class ConditionTree {
 public:
-    bool WalkToLeaf(TreeContext* context);
+    bool ProcessMultiBound(TreeContext* context);
 
     unsigned char treeData[0xcc];
     bool includesBaseFrustum;
@@ -1939,7 +1939,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                         const uint32_t uicullingplanes = apCullingProcess->activePlaneState;
                         bool bmbvis = pcf->includesBaseFrustum || apCullingProcess->TestBaseVisibility(*shape);
                         if (bmbvis) {
-                            bmbvis = pcf->WalkToLeaf(reinterpret_cast<TreeContext*>(shape));
+                            bmbvis = pcf->ProcessMultiBound(reinterpret_cast<TreeContext*>(shape));
                         }
                         shape->kCullResult = bmbvis ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
                         visible |= bmbvis;
@@ -4297,14 +4297,15 @@ uint32_t DoMoveWater(BSGeometry* apGeometry)
 }   // namespace ns_DoMoveWater
 
 // @f4 0x1407e2d90  shared/water/TESWater.cpp:2526
+// src: PDB 1.10.155 name SortCubeMapSides.
 struct ReflectionFace
 {
     unsigned int face;
     float priority;   // 0x04
 };
 
-// src: reasoned name (the qsort callback for the six entries TESWaterReflections::Update sorts)
-int CompareReflectionFaces(const void* left, const void* right)
+// description (ours): (the qsort callback for the six entries TESWaterReflections::Update sorts)
+int SortCubeMapSides(const void* left, const void* right)
 {
     const float fp1 = static_cast<const ReflectionFace*>(left)->priority;
     const float rightPriority = static_cast<const ReflectionFace*>(right)->priority;
@@ -7032,8 +7033,8 @@ uint32_t Main_QFrameCount()
 }
 
 // @f4 0x1407e5870  bsshader/ImageSpaceManager.h:468
-// src: reasoned - reads an indexed float after thirty-two leading elements.
-float GetIndexedFloat32(const float* values, unsigned int auiData)
+// src: PDB 1.10.155 name ImageSpaceManager::QHDRParameterDataFloat; description (ours): reads an indexed float after thirty-two leading elements.
+float ImageSpaceManager_QHDRParameterDataFloat(const float* values, unsigned int auiData)
 {
     return values[static_cast<unsigned __int64>(auiData) + 32];
 }

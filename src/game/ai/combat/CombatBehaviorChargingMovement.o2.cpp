@@ -11917,10 +11917,11 @@ void BSTScatterTableKernel_ConstructEntry_CombatObjectBase(BSTScatterTableEntry*
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatObjectBase
 
 // @f4 0x14086cf50  bscore/BSTScatterTable.h:209
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConstructEntry.
 // name: placement copy
 
-// src: reasoned name (null-checked copy of a small value struct into a destination)
-void ConstructIdFlagsRecord(void* apEntry, void* apNext, const uint32_t* aKey, const uint8_t* aValue)
+// description (ours): (null-checked copy of a small value struct into a destination)
+void BSTScatterTableKernel_unsigned_int_BSTTuple_unsigned_char_ConstructEntry(void* apEntry, void* apNext, const uint32_t* aKey, const uint8_t* aValue)
 {
     if (apEntry) {
         *static_cast<uint32_t*>(apEntry) = *aKey;

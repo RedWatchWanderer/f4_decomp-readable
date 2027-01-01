@@ -55,7 +55,7 @@ template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140e8af70  bscore/bstarrayalg.h:315
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name IsInObjectArena; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -95,8 +95,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value,
+// description (ours): (true when an element equal to *value is in the array)
+bool IsInObjectArena_SubgraphIdentifier_ArrayEqualFunctor_SubgraphIdentifier(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<SubgraphIdentifier,SubgraphIdentifier>& arFunctor)
 {
     SegmentIterator it = array->Begin();

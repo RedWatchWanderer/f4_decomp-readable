@@ -6387,6 +6387,7 @@ const BSFixedString& BGSPackageDataBasicTemplate<IAITarget, ReferenceHandle, kPa
 }   // namespace ns_BGSPackageDataBasicTemplate_QType_IAITarget
 
 // @f4 0x1406adfe0  shared/ai/BGSNamedPackageData.h:382
+// src: PDB 1.10.155 name BGSPackageDataBasicTemplate::QType.
 class BSFixedString;
 extern const BSFixedString kPackageDataIntTypeName;
 
@@ -6399,11 +6400,11 @@ class BGSPackageDataBasicTemplate;
 template <>
 class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault> {
 public:
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // src: RTTI identifies the package data specialization and its type-name string.
-const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>::GetTypeName() const
+const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>::QType() const
 {
     return kPackageDataIntTypeName;
 }

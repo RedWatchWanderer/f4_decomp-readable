@@ -994,11 +994,12 @@ uint64_t ConcreteFormFactory_BGSDualCastData_133_GetFormName(const Object* objec
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormName
 
 // @f4 0x14006c330  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSDualCastData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSDualCastDataFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSDualCastData_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
 }

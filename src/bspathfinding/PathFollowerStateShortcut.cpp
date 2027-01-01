@@ -37,6 +37,7 @@ extern "C" PathFollowerStateShortcut* PathFollowerStateShortcut_ctor(PathFollowe
 }   // namespace ns_PathFollowerStateShortcut_ctor
 
 // @f4 0x142569840  bspathfinding/PathFollowerStateShortcut.cpp:301
+// src: PDB 1.10.155 name PathFollowerStateShortcut::SaveGame.
 class SaveDataStream
 {
 public:
@@ -59,11 +60,11 @@ struct SavedStateRecord {
     uint32_t valueB;
     bool flag;
 
-    void Save(SaveDataStream* arStream) const;
+    void SaveGame(SaveDataStream* arStream) const;
 };
 
-// src: reasoned name (writes two 32-bit fields and a flag to the save stream)
-void SavedStateRecord::Save(SaveDataStream* arStream) const
+// description (ours): (writes two 32-bit fields and a flag to the save stream)
+void SavedStateRecord::SaveGame(SaveDataStream* arStream) const
 {
     arStream->WriteUInt32(valueA);
     arStream->WriteUInt32(valueB);

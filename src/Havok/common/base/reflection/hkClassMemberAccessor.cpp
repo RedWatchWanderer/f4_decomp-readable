@@ -193,13 +193,14 @@ hkHalf& hkClassMemberAccessor::asHalf(int index) const
 }   // namespace ns_hkClassMemberAccessor_asHalf
 
 // @f4 0x141938a90  Havok/common/base/reflection/hkClassMemberAccessor.cpp:108
+// src: PDB 1.10.155 name hkClassMemberAccessor::asInt32.
 // src: PC_PDB_2019 0x141938a90
 // hkClassMemberAccessor::asUint32
 
 class hkClassMember;
 
 
-unsigned int& hkClassMemberAccessor::asUint32(int index) const
+unsigned int& hkClassMemberAccessor::asInt32(int index) const
 {
     return reinterpret_cast<unsigned int*>(m_address)[index];
 }

@@ -408,10 +408,11 @@ uint32_t BSTSmallArrayU32::Append(const uint32_t* aValue, uint32_t aiHowMany)
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddN
 
 // @f4 0x141b126f0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+uint32_t BSTArray_float_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x18)->AddUninitialized(
@@ -564,8 +565,8 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_MoveItems(BSTSmallArrayExtende
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_MoveItems
 
 // @f4 0x141b12980  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_float_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {

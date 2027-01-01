@@ -107,8 +107,8 @@ Fence* Scaleform_Render_Fence_ctor(Fence* apThis)
 }   // namespace ns_Scaleform_Render_Fence_ctor
 
 // @f4 0x142326680  Scaleform/render/Render_Sync.h:158
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::FenceFrame::FenceFrame; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_Render_FenceFrame_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;

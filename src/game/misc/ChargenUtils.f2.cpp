@@ -18,6 +18,7 @@
 #include "enums/BGSCharacterTint_EntryType.h"
 
 // @f4 0x140cacea0  game/misc/ChargenUtils.cpp:258
+// src: PDB 1.10.155 name BGSChargenUtils::ConvertTriangleCoordToWeight.
 struct TrianglePoint {
     float x, y;
     TrianglePoint(float x, float y) : x(x), y(y) {}
@@ -46,7 +47,7 @@ extern float fdot11;  // up squared
 extern float finvDenom;  // inverse determinant
 
 // src: reasoned from the three barycentric weights and the fixed triangle vertices
-bool ComputeEquilateralTriangleWeights(BarycentricWeights &arkOutWeight, const TrianglePoint &arkInCoords) {
+bool BGSChargenUtils_ConvertTriangleCoordToWeight(BarycentricWeights &arkOutWeight, const TrianglePoint &arkInCoords) {
     // The first call initializes the vertices, edge vectors, and their dot products.
     if (!(S2_ChargenUtils & (1u << 0))) {
         S2_ChargenUtils |= 1u << 0;

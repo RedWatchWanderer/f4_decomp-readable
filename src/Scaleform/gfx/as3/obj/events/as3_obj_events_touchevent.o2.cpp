@@ -10678,9 +10678,10 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_events_Event_Set
 
 // @f4 0x1422250c0  Scaleform/gfx/as3/abc/as3_abc_type.h:265
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::SPtr::Set.
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
-RCntPtr** target(RCntPtr** self, RCntPtr** other) {
+RCntPtr** Scaleform_GFx_AS3_SPtr_InteractiveObject_Set(RCntPtr** self, RCntPtr** other) {
     if (other != self) {
         RCntPtr* p = *other;
         if (p) {

@@ -1700,12 +1700,13 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::GetFormName()
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormName
 
 // @f4 0x140074b70  bscore/BSTArray.inl:865
+// src: PDB 1.10.155 name BSTArray::GetIndex.
 struct PointerIterator {
     void** position;
 };
 
-// src: reasoned name; counts pointer elements between two iterators.
-int64_t DistanceBetweenPointerIterators(const PointerIterator* first, const PointerIterator* last)
+// description (ours): counts pointer elements between two iterators.
+int64_t BSTArray_EnchantmentItem_ptr_BSTArrayHeapAllocator_GetIndex(const PointerIterator* first, const PointerIterator* last)
 {
     return last->position - first->position;
 }

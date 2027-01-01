@@ -6669,6 +6669,7 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextCloseMovement
 
 // @f4 0x141100530  game/ai/combat/CombatBehaviorTreeNode.inl:48
+// src: PDB 1.10.155 name CombatBehaviorTreeNodeObjectBase::Abort.
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6689,7 +6690,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the cu
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector>>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector>>* node)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChildSelector_ConditionalChildSelector_Abort(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector>>* node)
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }

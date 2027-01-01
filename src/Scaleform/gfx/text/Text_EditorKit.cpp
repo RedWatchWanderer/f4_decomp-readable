@@ -2127,8 +2127,8 @@ void* Scaleform_GFx_Text_IMEStyle_GetElement(void* base, unsigned __int64 index)
 }
 
 // @f4 0x1423ee660  Scaleform/render/text/Text_DocView.h:756
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt140(const layout::Text_DocView* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::Text::DocView::GetFormatCounter; description (ours): reads an unsigned field at a fixed offset.
+uint16_t Scaleform_Render_Text_DocView_GetFormatCounter(const layout::Text_DocView* fields) {
     return fields->FormatCounter;
 }
 
@@ -2800,8 +2800,8 @@ void Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit(void* object,
 }
 
 // @f4 0x1423eee30  Scaleform/gfx/text/Text_EditorKit.h:224
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAtA0By1(const layout::Text_EditorKit* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::Text::EditorKit::IsReadOnly; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_Text_EditorKit_IsReadOnly(const layout::Text_EditorKit* fields) {
     return static_cast<uint32_t>(fields->Flags) & 0x1;
 }
 
@@ -2823,8 +2823,8 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsShiftPressed() const
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsShiftPressed
 
 // @f4 0x1423eee50  Scaleform/render/text/Text_Core.h:666
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool WordAt10Equals(const uint16_t* fields, uint16_t expected) {
+// src: PDB 1.10.155 name Scaleform::Render::Text::CachedValue::IsValid; description (ours): compares an unsigned field with the requested or fixed value.
+bool Scaleform_Render_Text_CachedValue_Rect_float_IsValid(const uint16_t* fields, uint16_t expected) {
     return fields[8] == expected;
 }
 

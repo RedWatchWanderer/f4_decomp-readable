@@ -3384,9 +3384,10 @@ void CombatNavmeshSearchT::CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPo
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank
 
 // @f4 0x14112ea90  game/ai/combat/CombatPathBuilder.inl:378
+// src: PDB 1.10.155 name CombatNavmeshSearchT::FinishSearch.
 struct CombatPathObject;
 
-// Abstract goal policy consulted by a combat path object.  src: reasoned name
+// Abstract goal policy consulted by a combat path object.
 struct PathGoalPolicy {
     virtual bool check0() = 0;
     virtual bool check1() = 0;
@@ -3401,7 +3402,7 @@ struct PathGoalPolicy {
     virtual bool FinishSearch(CombatPathObject* path) = 0;
 };
 
-// Stand-in layout for the combat path object.  src: reasoned name
+// Stand-in layout for the combat path object.
 struct CombatPathObject {
     int field00, field04, uiRefCount, field0c;
     int field10, field14, field18, field1c;
@@ -3435,8 +3436,8 @@ struct CombatPathObject {
     int eState;
 };
 
-// Ask the goal policy to advance the path; mark the path failed if it declines.  src: reasoned name
-void advanceCombatPath(CombatPathObject* self) {
+// Ask the goal policy to advance the path; mark the path failed if it declines.
+void CombatNavmeshSearchT_FinishSearch(CombatPathObject* self) {
     if (!self->spRequest->FinishSearch(self)) {
         self->eState = 2;
     }
@@ -4642,8 +4643,8 @@ char* GetThreadScopedEntryAddress()
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextFlankingMovement
 
 // @f4 0x141130080  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1231
-// src: REASONED copies three fields from the referenced object into the output.
-bool CopyThreeDwordsFromPointerAt28(const uint32_t* const* fields, uint32_t* arGoalLocation) {
+// src: PDB 1.10.155 name CombatPathingGoalPolicyDistract::GetGoalLocation; description (ours): copies three fields from the referenced object into the output.
+bool CombatPathingGoalPolicyDistract_GetGoalLocation(const uint32_t* const* fields, uint32_t* arGoalLocation) {
     const uint32_t* values = fields[5];
     arGoalLocation[0] = values[13];
     arGoalLocation[1] = values[14];
@@ -12646,8 +12647,9 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarge
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Update
 
 // @f4 0x14113a130  game/ai/combat/CombatBehaviorTreeNode.inl:271
+// src: PDB 1.10.155 name CombatBehaviorTreeCreateContextNode::UpdateContext.
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
-void CreateContextNode_FlankingMovement_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextFlankingMovement_UpdateContext() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 
 // @f4 0x14113a160  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatBehaviorFlankingMovement {

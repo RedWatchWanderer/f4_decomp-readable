@@ -3701,18 +3701,18 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes(const void*,
 
 // @f4 0x1406d85c0  bsmain/bstarrayptr.h:85
 // Atomically bumps the reference count at +0x18 of the object.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTArrayRefCounted::IncRefCount.
 
 class RefCountedObject
 {
 public:
-    void AddRef();
+    void IncRefCount();
 
     char pad00[0x18];
     long m_uiRefCount;   // +0x18
 };
 
-void RefCountedObject::AddRef()
+void RefCountedObject::IncRefCount()
 {
     _InterlockedIncrement(&m_uiRefCount);
 }

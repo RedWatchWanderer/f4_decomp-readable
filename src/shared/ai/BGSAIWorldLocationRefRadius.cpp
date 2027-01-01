@@ -582,6 +582,7 @@ extern "C" float BGSAIWorldLocationRefRadius_GetOrientation(BGSAIWorldLocationRe
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetOrientation
 
 // @f4 0x14000b850  shared/ai/BGSAIWorldLocationRefRadius.cpp:256
+// src: PDB 1.10.155 name BGSAIWorldLocationRefRadius::GetLocationCoord.
 extern "C" {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* source, void** result);
 extern uint8_t NiPoint3_INFINITY_POINT3;
@@ -596,7 +597,7 @@ public:
 };
 
 // src: target disassembly, resolves the value and releases the temporary reference.
-void* ResolveReferencedValue(void* self)
+void* BGSAIWorldLocationRefRadius_GetLocationCoord(void* self)
 {
     void* object = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(static_cast<uint8_t*>(self) + 8, &object);

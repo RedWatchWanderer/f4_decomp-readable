@@ -83,9 +83,10 @@ TESQuest* mem_TopicInfo_GetOwningQuest(BSScript::IVirtualMachine*, unsigned int,
 }   // namespace ns_GameScript_mem_TopicInfo_GetOwningQuest
 
 // @f4 0x14144edc0  game/script/bindings/BGSTESTopicInfoBindings.cpp:41
+// src: PDB 1.10.155 name GameScript::BindTESTopicInfoTypeToScript.
 // The "TopicInfo" form type name, kept as a plain data blob in the game.  src: string in the executable
 
-// The registry that receives a form type and its name.  src: reasoned name
+// The registry that receives a form type and its name.
 class FormTypeRegistry
 {
 public:
@@ -99,14 +100,14 @@ public:
     virtual bool RegisterObjectType(uint32_t uiType, const char* pcName);  // 0x38
 };
 
-// The object whose first member holds the registry.  src: reasoned name
+// The object whose first member holds the registry.
 struct FormTypeOwner
 {
     FormTypeRegistry* pPtr;  // 0x00
 };
 
-// Registers the TopicInfo form type (0x4F) with the registry.  src: reasoned name
-void RegisterTopicInfoType(FormTypeOwner* pOwner)
+// Registers the TopicInfo form type (0x4F) with the registry.
+void GameScript_BindTESTopicInfoTypeToScript(FormTypeOwner* pOwner)
 {
     pOwner->pPtr->RegisterObjectType(0x4F, "TopicInfo");
 }

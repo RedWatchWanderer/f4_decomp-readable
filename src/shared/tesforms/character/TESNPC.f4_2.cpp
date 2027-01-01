@@ -569,7 +569,7 @@ public:
 
 
 // Whether a head part type allows only one part per character.  src: PC_PDB_2019
-bool IsSelectedValue(int aiValue);
+bool BGSHeadPart_GetMustHeadPartBeUnique(int aiValue);
 
 // A head part.  src: PC_PDB_2019 BGSHeadPart
 class BGSHeadPart {
@@ -721,7 +721,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* apPart, bool abEnsureUnique, bool abIgnore
         Unknown_Array temparray(uiNumHeadParts + 1);
         temparray.Add(apPart);
         for (uint32_t i = 0; i < uiNumHeadParts; ++i) {
-            if (!abEnsureUnique || !IsSelectedValue(apPart->eType) || pHeadPartsA[i]->eType != apPart->eType) {
+            if (!abEnsureUnique || !BGSHeadPart_GetMustHeadPartBeUnique(apPart->eType) || pHeadPartsA[i]->eType != apPart->eType) {
                 BGSHeadPart* const& item = pHeadPartsA[i];
                 Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;

@@ -5717,8 +5717,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // The container that workshop items share.
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hSharedWorkshopContainer;
 
-// src: f4decomp_symbols.json (SetReferenceWantsDelete)
-void SetReferenceWantsDelete(TESObjectREFR* apRef, bool abWantsDelete);
+// src: f4decomp_symbols.json (TESObjectREFR_SetWantsDelete)
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* apRef, bool abWantsDelete);
 
 // Deletes objects when it is safe to.  src: f4decomp_symbols.json (DeferredDeleter::Add)
 namespace DeferredDeleter {
@@ -5736,7 +5736,7 @@ void Workshop::DestroySharedWorkshopContainer()
     NiPointer<TESObjectREFR> spcontainer;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hSharedWorkshopContainer, spcontainer);
     if (spcontainer) {
-        SetReferenceWantsDelete(spcontainer, true);
+        TESObjectREFR_SetWantsDelete(spcontainer, true);
         DeferredDeleter::Add(Workshop_hSharedWorkshopContainer);
     }
 }

@@ -41,6 +41,7 @@ float bnet_AccountQuickCreateFlow_GetProgress(void *self)
 }
 
 // @f4 0x142653450
+// src: PDB 1.10.155 name bnet::AccountQuickCreateFlow::OnRequiredLegalDocumentsForUserListed.
 struct _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult {
     void* ptr;
     void (*deleter)(void*);
@@ -65,11 +66,11 @@ struct AuthFlowState {
     uint8_t field_190[0x10];
     uint8_t field_1a0[8];
 
-    void StartAuthStep(void* unused, void* arg3, uint64_t arg4);
+    void OnRequiredLegalDocumentsForUserListed(void* unused, void* arg3, uint64_t arg4);
 };
 
-// src: reasoned name 0x142653450
-void AuthFlowState::StartAuthStep(void* unused, void* arg3, uint64_t arg4) {
+// description (ours): 0x142653450
+void AuthFlowState::OnRequiredLegalDocumentsForUserListed(void* unused, void* arg3, uint64_t arg4) {
     (void)unused;
     _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult pair(bnet_impl_Memory_New_BeamAuthResult_BeamUserData(field_190, arg3));
     if (!arg4) {

@@ -958,13 +958,13 @@ struct Manager {
     char member[1];  // 58
     void AddWobbleControl(Projectile* argument);
 };
-void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(void* member, void* argument);
+void BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr(void* member, void* argument);
 
-// Calls BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile on the member at +0x58 when an argument is given.
+// Calls BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr on the member at +0x58 when an argument is given.
 void Manager::AddWobbleControl(Projectile* apProjectile)
 {
     if (apProjectile) {
-        BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(member, apProjectile);
+        BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr(member, apProjectile);
     }
 }
 }   // namespace ns_Projectile_Manager_AddWobbleControl
@@ -4154,8 +4154,8 @@ bool Projectile::Projectile_ShouldBeRemoved()
 }   // namespace ns_Projectile_ShouldBeRemoved
 
 // @f4 0x140fd0d10  game/ai/combat/Projectile.cpp:4898
-// src: REASONED copies the observed fields in order.
-void CopyDword18CTo0And190To4And194To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Projectile::GetLinearVelocity; description (ours): copies the observed fields in order.
+void Projectile_GetLinearVelocity(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[99];
     dest[1] = src[100];
     dest[2] = src[101];
@@ -9201,10 +9201,11 @@ uint32_t Projectile_lambda_05db31bb_operator_call(Functor* self, Form** arEquipp
 }   // namespace ns_Projectile_lambda_05db31bb_operator_call
 
 // @f4 0x140fdaf60  bscore/BSTArray.inl:629
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_ConstructItems_WobbleControl(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
+uint32_t BSTArray_WobbleControl_BSTArrayHeapAllocator_Add_Projectile_ptr(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);

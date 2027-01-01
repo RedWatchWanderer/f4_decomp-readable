@@ -1445,6 +1445,7 @@ bool BGSTerrainNode::CheckNodeIntersectsViewFrustum2D()
 }   // namespace ns_BGSTerrainNode_CheckNodeIntersectsViewFrustum2D
 
 // @f4 0x1407c7070  shared/distantterrain/BGSTerrainNode.cpp:1697
+// src: PDB 1.10.155 name BGSTerrainNode::RefreshSettings.
 extern "C" float fBlockLevel0Distance_uValue_str;
 extern "C" float fBlockLevel1Distance_uValue_str;
 extern "C" float fBlockLevel2Distance_uValue_str;
@@ -1466,8 +1467,8 @@ extern "C" uint32_t BGSTerrainNode_Settings_uLockedObjectMapLOD;
 extern "C" uint32_t BGSTerrainNode_Settings_uGridsToLoad;
 
 // Fills the derived float table from the source values, squaring five of
-// them and copying the remaining settings.  src: reasoned name
-void InitGlobals()
+// them and copying the remaining settings.
+void BGSTerrainNode_RefreshSettings()
 {
     float a = fBlockLevel0Distance_uValue_str;
     float b = fBlockLevel1Distance_uValue_str;

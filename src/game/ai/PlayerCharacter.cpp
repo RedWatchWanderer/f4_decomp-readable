@@ -5353,7 +5353,7 @@ public:
 	void QueueNodeDetach(NiAVObject* __restrict apNode);
 };
 
-void UpdateManagedByteProperty(void* apOwner, unsigned char aucValue);
+void PlayerCamera_SetCameraOverride(void* apOwner, unsigned char aucValue);
 void ShadowSceneNode_RemoveObject(void* apScene, NiAVObject* apObject, bool abFirst, bool abSecond);
 
 extern Main* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -5588,7 +5588,7 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 	{
 		BSTSingletonSDMBase_pinstanceS_PlayerCamera->Clear1stPersonCamera3D();
 		if (!(static_cast<uint8_t>(pSaveLoadGame->uiFlags >> 1) & 1))
-			UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
+			PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
 
 		if (sp1stPerson3D)
 		{
@@ -7401,7 +7401,7 @@ struct PlayerCharacter
 
 extern uint32_t BGSIncreaseLevelEvent_uiIndex;
 Object* BSTSingletonImplicit_ActorValue_QInstance();
-void TESActorBaseData_SetLevel(uint8_t*, uint16_t);  // SetFormComponentWord7 (src: f4decomp symbol map)
+void TESActorBaseData_SetLevel(uint8_t*, uint16_t);
 Object* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 void BGSIncreaseLevelEvent_ctor(uint8_t*, uint32_t);  // BGSIncreaseLevelEvent::BGSIncreaseLevelEvent (src: PDB 1.10.155)
 uint32_t BGSStoryEventManager_AddEvent(Object*, uint32_t, uint8_t*);  // BGSStoryEventManager::AddEvent (src: PDB 1.10.155)
@@ -13961,8 +13961,8 @@ Actor * PlayerCharacter::GetBumpedActor()
 }   // namespace ns_PlayerCharacter_GetBumpedActor
 
 // @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
-// src: REASONED sets the field to the observed constant.
-void SetDwordAtBA4To3F000000(uint32_t* fields) {
+// src: PDB 1.10.155 name PlayerCharacter::StartPivotToFaceCamera; description (ours): sets the field to the observed constant.
+void PlayerCharacter_StartPivotToFaceCamera(uint32_t* fields) {
     fields[745] = 0x3f000000;
 }
 

@@ -268,8 +268,8 @@ TESObjectWEAP* TESObjectWEAP_GetBaseInstanceData(const TESObjectWEAP* self) { re
 }   // namespace ns_TESObjectWEAP_GetBaseInstanceData
 
 // @f4 0x140359730  shared/tesforms/objects/TESObjectWEAP.h:566
-// src: reasoned — reads a nested scalar from instance data or the base object.
-float GetNestedInstanceOrBaseScalar(const void *owner, const void *instance) {
+// src: PDB 1.10.155 name TESObjectWEAP::GetBoltChargeSeconds; description (ours): — reads a nested scalar from instance data or the base object.
+float TESObjectWEAP_GetBoltChargeSeconds(const void *owner, const void *instance) {
   const void *data = 0;
   if (instance)
     data = *reinterpret_cast<void *const *>(
@@ -648,11 +648,12 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table
 }
 
 // @f4 0x140359930  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: TESObjectWEAP factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetTESObjectWEAPFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_TESObjectWEAP_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
@@ -692,8 +693,8 @@ const char* TESObjectWEAP_GetObjectTypeName(const layout::TESObjectWEAP* weapon)
 }
 
 // @f4 0x140359980  shared/tesforms/objects/TESObjectWEAP.h:599
-// src: reasoned — reads a nested pointer from instance data or the base object.
-void *GetNestedInstanceOrBasePointer(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* instance) {
+// src: PDB 1.10.155 name TESObjectWEAP::GetOverrideProjectile; description (ours): — reads a nested pointer from instance data or the base object.
+void *TESObjectWEAP_GetOverrideProjectile(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* instance) {
   if (instance) {
     const void *data = instance->pRangedData;
     if (data)
@@ -1128,6 +1129,7 @@ bool Main_GetSceneIsComplex()
 }
 
 // @f4 0x140359c50  bsmain/bspointerhandlemanager.h:427
+// src: PDB 1.10.155 name BSPointerHandleManagerInterface::GetSmartPointer.
 struct RefBase {
     virtual ~RefBase();
     virtual void DeleteThis();
@@ -1183,8 +1185,7 @@ struct SmartPtr {
 };
 
 // Resolves a handle into a ref-counted smart pointer and clears stale entries.
-// src: reasoned name
-bool __fastcall ResolveHandle(const layout::BSPointerHandle_Projectile* handle, SmartPtr& out) {
+bool __fastcall BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(const layout::BSPointerHandle_Projectile* handle, SmartPtr& out) {
     uint32_t id = handle->iBits;
     if (id != 0) {
         uint32_t iindex = id & 0x1FFFFF;

@@ -2767,7 +2767,7 @@ struct BSStaticStringT_260
     {
     }
 
-    void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
+    void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
 
     const char* c_str() const
     {
@@ -2946,7 +2946,7 @@ void ModManagerPluginUtility_GetManifestFilepath(const Value* arModDataObj, BSFi
     {
         const char* prefix = sModsDownloadDirectory_uValue_str;
         const char* dataPath = BSGameDataSystemUtility_QInstance()->cModsStagingDirectory;
-        strmanifestFilename.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
+        strmanifestFilename.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
     arManifestFile.BSFixedString_operator_shl(strmanifestFilename.c_str());
 }
@@ -3181,7 +3181,7 @@ struct BSStaticStringT_260 {
 
 	BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
 
-	void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
+	void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
 
 	const char* c_str() const { return pString ? pString : ""; }
 };
@@ -3202,9 +3202,9 @@ void ModManager_InitModsStagingFolders()
 {
 	const char* prefix = sModsDownloadDirectory_uValue_str;
 	BSStaticStringT_260 strPath;
-	strPath.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, prefix);
+	strPath.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, prefix);
 	BSSystemDir_MakeDir(strPath.c_str());
-	strPath.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%sdata", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory);
+	strPath.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%sdata", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory);
 	BSSystemDir_MakeDir(strPath.c_str());
 	prefix = sModsDownloadDirectory_uValue_str;
 	BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&ModManager_strCKMDownloadFolder, "%s%s/", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, prefix);
@@ -3899,7 +3899,7 @@ public:
     const char* Get() const { return pString ? pString : ""; }
     void Release() { pString = 0; }
 };
-int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
 int FormatTextBuffer(char*, size_t, const char*, ...);
 
 struct FileFinder {
@@ -3985,7 +3985,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
         args->Get("filename", filenameVal);
         const char* modsFolder = sModsDownloadDirectory_uValue_str;
         BSStaticStringT_260 strPath;
-        FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, modsFolder);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, modsFolder);
 
         {
         SearchContext context = { strcontentId, &foundManifest, &filenameVal, &strfoundManifest };
@@ -4017,23 +4017,23 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
                 TESDataHandler_RemoveListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pfile);
             }
             ModManager_FixModDependencies();
-            FormatFixedString260(&strPath, "%sdata/%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, filenameVal.String());
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata/%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, filenameVal.String());
             BSSystemFile_DeleteFileA(strPath.Get());
 
             BSStaticStringT_260 baseName;
             BSStaticStringT_260 fileExt;
             FilePathUtilities_SplitExt(filenameVal.String(), &baseName, &fileExt);
             BSStaticStringT_260 archiveName;
-            FormatFixedString260(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
             BSFixedString archive;
             BSFixedString_ctor_char(&archive, archiveName.Get());
             TESDataHandler_CloseRegisteredArchive(BSTSingletonSDMBase_pinstanceS_TESDataHandler, &archive);
-            FormatFixedString260(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&archiveName, "%s%s", baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
             BSFixedString_operator_shl(&archive, archiveName.Get());
             TESDataHandler_CloseRegisteredArchive(BSTSingletonSDMBase_pinstanceS_TESDataHandler, &archive);
-            FormatFixedString260(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[0]);
             BSSystemFile_DeleteFileA(strPath.Get());
-            FormatFixedString260(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata/%s%s", Documents(), baseName.Get(), TESDataHandler_pMainArchiveSuffixC[1]);
             BSSystemFile_DeleteFileA(strPath.Get());
             BSFixedString_dtor(&archive);
         }
@@ -9630,10 +9630,11 @@ uint32_t BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add(Poin
 }   // namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add
 
 // @f4 0x140b79200  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_ConstructItems_BSPlatform_BSUserContent(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSize158(uint8_t* fields, const void* value) {
+uint32_t BSTArray_BSUserContent_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);

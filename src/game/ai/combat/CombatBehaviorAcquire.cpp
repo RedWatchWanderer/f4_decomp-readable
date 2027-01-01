@@ -6912,6 +6912,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>* 
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_Abort
 
 // @f4 0x1410d7170  game/ai/combat/CombatBehaviorTreeNode.inl:48
+// src: PDB 1.10.155 name CombatBehaviorTreeNodeObjectBase::Abort.
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6930,7 +6931,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the cu
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* node)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_Abort(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* node)
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }

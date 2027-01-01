@@ -76,6 +76,7 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
 }   // namespace ns_BGSQueuedTerrainUpgrade_ctor
 
 // @f4 0x1407c8600  shared/distantterrain/BGSTerrainUpdateManager.cpp:446
+// src: PDB 1.10.155 name BGSQueuedTerrainUpgrade::QReady.
 // src: PC_PDB_2019 0x1407c8600
 
 struct TESForm
@@ -106,10 +107,10 @@ public:
     TESForm* pForm28;    // 0x28
     TESForm* pForm30;    // 0x30
 
-    bool AreAllReferences() const;
+    bool QReady() const;
 };
 
-bool FormList::AreAllReferences() const
+bool FormList::QReady() const
 {
     if (!IsReferenceForm(this->pForm18))
         return false;
@@ -1157,19 +1158,20 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
 }
 
 // @f4 0x1407c92d0  shared/distantterrain/BGSTerrainUpdateManager.cpp:286
-// An array element with a virtual release entry point.  src: reasoned name
+// src: PDB 1.10.155 name BGSTerrainUpdateManager::CancelAllUpdates.
+// An array element with a virtual release entry point.
 struct Element {
     virtual void DeleteThis(int32_t freeMemory);
 };
 
-// The heap-backed array of element pointers.  src: reasoned name
+// The heap-backed array of element pointers.
 struct ElementArray {
     BSTArrayHeapAllocator allocator;  // +0x00
     BSTArrayBase base;                // +0x10
 };
 
-// Releases every element and frees the array's block.  src: reasoned name
-void ReleaseAll(ElementArray* self)
+// Releases every element and frees the array's block.
+void BGSTerrainUpdateManager_CancelAllUpdates(ElementArray* self)
 {
     for (uint32_t i = 0; i < self->base.size; ++i) {
         Element* element = ((Element**)self->allocator.data)[i];

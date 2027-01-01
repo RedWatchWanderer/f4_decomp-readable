@@ -282,6 +282,7 @@ void GameScript::TimerEventHandler::CancelAllGameTimeTimers(const BSTSmartPointe
 }   // namespace ns_GameScript_TimerEventHandler_CancelAllGameTimeTimers
 
 // @f4 0x14146e420  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:700
+// src: PDB 1.10.155 name GameScript::TimerEventHandler::DumpTimerInfoToLog.
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -317,7 +318,7 @@ extern "C" void __fastcall BSTArray_ForEach_lambda_be1fd3be(void* sub, Obj_146e4
 
 typedef void (__fastcall *V1e8_146e420)(VObj_146e420*, StrRef_146e420*, uint32_t);
 
-void __fastcall LocalTarget(Obj_146e420* self) {
+void __fastcall GameScript_TimerEventHandler_DumpTimerInfoToLog(Obj_146e420* self) {
     LockGuard guard(&self->TimerLock);
     {
         VObj_146e420* v = self->pVM;

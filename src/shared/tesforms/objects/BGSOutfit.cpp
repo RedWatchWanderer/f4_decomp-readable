@@ -312,11 +312,12 @@ BGSOutfit* ConcreteFormFactory_BGSOutfit_128_Create()
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_Create
 
 // @f4 0x1402f8d10  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSOutfit factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSOutfitFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSOutfit_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x80);
 }
@@ -334,11 +335,12 @@ void* ConcreteFormFactory_BGSOutfit_128_GetFormName(ConcreteFormFactory_BGSOutfi
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName
 
 // @f4 0x1402f8d30  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSOutfit factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSOutfitFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSOutfit_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
@@ -356,11 +358,12 @@ void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName(ConcreteObjectF
 }   // namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName
 
 // @f4 0x1402f8d50  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSOutfit factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSOutfitFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSOutfit_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x53);
 }

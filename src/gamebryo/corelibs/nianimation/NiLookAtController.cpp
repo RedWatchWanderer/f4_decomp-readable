@@ -705,8 +705,8 @@ void NiLookAtController::SetAxis(unsigned short eAxis)
 }   // namespace ns_NiLookAtController_SetAxis
 
 // @f4 0x141c3def0  gamebryo/corelibs/nimain/niflags.h:43
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool abTF, uint16_t aMask) {
+// src: PDB 1.10.155 name NiTFlags::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiTFlags_unsigned_short_NiLookAtController_SetBit(uint16_t* fields, bool abTF, uint16_t aMask) {
     if (abTF) {
         fields[0] |= aMask;
     } else {
@@ -715,8 +715,8 @@ void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool abTF, uint16_t aMask) {
 }
 
 // @f4 0x141c3df10  gamebryo/corelibs/nianimation/NiLookAtController.h:40
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt48(uint16_t* fields, bool bVal, uint16_t uMask) {
+// src: PDB 1.10.155 name NiLookAtController::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiLookAtController_SetBit(uint16_t* fields, bool bVal, uint16_t uMask) {
     if (bVal) {
         fields[36] |= uMask;
     } else {
@@ -728,17 +728,17 @@ void UpdateWordBitsAt48(uint16_t* fields, bool bVal, uint16_t uMask) {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge_141c3df30
 {
 public:
-    BitFieldMerge_141c3df30* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    BitFieldMerge_141c3df30* SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;

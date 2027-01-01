@@ -625,6 +625,7 @@ uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* aData, uint32_t aInitialVa
 }
 
 // @f4 0x1405691d0  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -641,8 +642,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -1788,7 +1789,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_BGSAttractionRule(UnkOwner* owner, uint64_t* aKey)
 {
@@ -1796,7 +1797,7 @@ void BSTHashMapBase_Remove_BGSAttractionRule(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSAttractionRule
 
@@ -1825,14 +1826,14 @@ public:
     };
 
     // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
+    bool BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
     bool BSTScatterTableKernel_Remove_BGSAttractionRule(Entry* table, uint32_t hash, const uint32_t& key);
 };
 
 bool ScatterTable::BSTScatterTableKernel_Remove_BGSAttractionRule(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
 {
     Pair functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSAttractionRule
 
@@ -1845,7 +1846,7 @@ struct BSTScatterTableBase
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
+extern void BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
@@ -1853,7 +1854,7 @@ void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule(table, table->pTable, hash, aKey, &inserted);
+    BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttractionRule
 

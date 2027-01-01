@@ -2582,8 +2582,9 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Upda
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Update
 
 // @f4 0x14089c4c0  game/ai/combat/CombatBehaviorTreeNode.inl:271
+// src: PDB 1.10.155 name CombatBehaviorTreeCreateContextNode::UpdateContext.
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
-void CreateContextNode_Throw_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_UpdateContext() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 
 // @f4 0x14089c4f0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextThrow {

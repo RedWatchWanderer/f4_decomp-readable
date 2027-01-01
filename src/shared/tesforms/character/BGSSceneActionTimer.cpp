@@ -1153,7 +1153,7 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
 bool BSTScatterTableKernel_BGSSceneActionTimer_ptr_unsigned_short_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;

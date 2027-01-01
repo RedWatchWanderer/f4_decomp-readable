@@ -2374,7 +2374,7 @@ struct IntersectFilter
 };
 }
 
-unsigned char UmbraShapeInsideAABB(const UmbraShape* shape, const UmbraAABB* aabb); // ?UmbraShapeInsideAABB@@YAEPEBUUmbraShape@@PEBUUmbraAABB@@@Z (src: shared map)
+unsigned char Umbra_IntersectFilter_boundsCheck(const UmbraShape* shape, const UmbraAABB* aabb); // ?Umbra_IntersectFilter_boundsCheck@@YAEPEBUUmbraShape@@PEBUUmbraAABB@@@Z (src: shared map)
 
 uint16_t Umbra_PortalCuller_getFreeCell(Umbra::PortalCuller* culler, int param); // ?getFreeCell@PortalCuller@Umbra@@AEAAGH@Z (src: PDB 1.10.155)
 bool Umbra_TileTraverseTree_init_Umbra_StartCellFinder(Umbra::TileTraverseTree* tile, const Umbra::Transformer& transformer, const Umbra::IntersectFilter& filter, Umbra::StartCellFinder finder, float value); // ??$init@VStartCellFinder@Umbra@@@TileTraverseTree@Umbra@@QEAA_NAEBVTransformer@1@AEBVIntersectFilter@1@VStartCellFinder@1@M@Z (src: PDB 1.10.155)
@@ -2421,7 +2421,7 @@ bool Umbra::PortalCuller::init(bool useNearPlane, bool secondFlag, const Umbra::
         bounds.min.y = source->bounds.min.y;
         bounds.min.z = source->bounds.min.z;
         bounds.max = source->bounds.max;
-        if (!UmbraShapeInsideAABB(&filter.shape, &bounds))
+        if (!Umbra_IntersectFilter_boundsCheck(&filter.shape, &bounds))
         {
             state->error = 5;
             return false;

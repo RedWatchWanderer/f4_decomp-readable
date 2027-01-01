@@ -2646,8 +2646,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSResource<SetForEachC
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSResource
 
 // @f4 0x141cb0d60  bscore/bstintrusiverbtree.h:45
-// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* FindNextTreeNodeWithParentTagAt90(const uintptr_t* node) {
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
     if (node) {
         const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[20]);
@@ -9674,7 +9674,7 @@ struct ReadDescriptor {
   void *pDestinationBase;
   unsigned short usChunkCount, usDataFileIndex, usFirstDesiredChunk, usLastDesiredChunk;
 };
-extern TextureRequest *BSTIntrusiveRBTree_Iterate_BSTextureStreamer(TextureRequest *);
+extern TextureRequest *BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(TextureRequest *);
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_629cb2bb(void *, void *, TextureRequest **);
 class Manager {
   char queueAndThreadState[0x90280];
@@ -9683,7 +9683,7 @@ class Manager {
   TextureRequest *pLowestRequest;
   void Unlink(TextureRequest *request) {
     if (request == pLowestRequest)
-      pLowestRequest = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(request);
+      pLowestRequest = BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(request);
     BSTIntrusiveRBTree_Remove_BSTextureStreamer(request);
   }
 
@@ -9847,7 +9847,7 @@ extern "C"
     unsigned int BSTextureStreamer_Manager_CalculateTotalSrcSize(BSTextureStreamer::TextureRequest*);
     void* BSTextureStreamer_LocalHeap_Allocate(BSTextureStreamer::LocalHeap*, unsigned int);
     void BSTextureStreamer_Manager_StartStreamingChunks(BSTextureStreamer::Manager*, BSTextureStreamer::TextureRequest*);
-    BSTextureStreamer::TextureRequest* BSTIntrusiveRBTree_Iterate_BSTextureStreamer(BSTextureStreamer::TextureRequest*);
+    BSTextureStreamer::TextureRequest* BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(BSTextureStreamer::TextureRequest*);
     void BSTIntrusiveRBTree_Remove_BSTextureStreamer(BSTextureStreamer::TextureRequest*);
     void BSTextureStreamer_Manager_LoadChunks_TextureRequest(BSTextureStreamer::Manager*, BSTextureStreamer::TextureRequest*);
     __declspec(noalias) void BSTextureStreamer_Manager_ReleaseRequest(BSTextureStreamer::Manager*, BSTextureStreamer::TextureRequest**);
@@ -9900,7 +9900,7 @@ void BSTextureStreamer::Manager::HandleLoadToArraySliceRequest(
             {
                 BSTextureStreamer_Manager_StartStreamingChunks(this, apReq);
                 if (apReq == this->pLowestRequest)
-                    this->pLowestRequest = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(apReq);
+                    this->pLowestRequest = BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(apReq);
                 BSTIntrusiveRBTree_Remove_BSTextureStreamer(apReq);
                 *arWaitQueue.ppTail = apReq;
                 arWaitQueue.ppTail = &apReq->pNext;
@@ -9916,7 +9916,7 @@ void BSTextureStreamer::Manager::HandleLoadToArraySliceRequest(
     }
 
     if (apReq == this->pLowestRequest)
-        this->pLowestRequest = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(apReq);
+        this->pLowestRequest = BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(apReq);
     BSTIntrusiveRBTree_Remove_BSTextureStreamer(apReq);
     BSTextureStreamer_Manager_ReleaseRequest(this, &apReq);
 }
@@ -9992,14 +9992,14 @@ struct ReadDescriptor {
   void *pDestinationBase;
   unsigned short usChunkCount, usDataFileIndex, usFirstDesiredChunk, usLastDesiredChunk;
 };
-extern TextureRequest *BSTIntrusiveRBTree_Iterate_BSTextureStreamer(TextureRequest *);
+extern TextureRequest *BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(TextureRequest *);
 class Manager {
   char queueAndThreadState[0x98d90];
   TextureRequest *pRootRequest;
   TextureRequest *pLowestRequest;
   void Unlink(TextureRequest *request) {
     if (request == pLowestRequest)
-      pLowestRequest = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(request);
+      pLowestRequest = BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(request);
     BSTIntrusiveRBTree_Remove_BSTextureStreamer(request);
   }
 
@@ -11098,7 +11098,7 @@ struct Processor;
 
 void BSTextureStreamer_Manager_ReleaseRequest(Processor* self, TextureRequest** node);
 
-static void ProcessAll(Processor* self, TextureModifyBatch* list)
+static void DoCreateAsyncStream(Processor* self, TextureModifyBatch* list)
 {
     TextureRequest* node = list->pHead;
     list->ppTail = &list->pHead;
@@ -11114,7 +11114,7 @@ static void ProcessAll(Processor* self, TextureModifyBatch* list)
 
 void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch* arBatch)
 {
-    ProcessAll(self, arBatch);
+    DoCreateAsyncStream(self, arBatch);
     arBatch->Cleanup();
 }
 }   // namespace ns_BSTextureStreamer_Manager_ReleaseBatch
@@ -12178,8 +12178,8 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(FlagOwner* apBlock, bo
 }
 
 // @f4 0x141cba110  bsmain/BSTextureStreamer.cpp:1033
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetQwordBitAt90Mask1(uint64_t* apReq, bool abBlack) {
+// src: PDB 1.10.155 name BSTextureStreamer::TextureRequestAccess::SetBlack; description (ours): sets or clears one field bit according to the requested state.
+void BSTextureStreamer_TextureRequestAccess_SetBlack(uint64_t* apReq, bool abBlack) {
     if (abBlack) {
         apReq[18] |= 0x1;
     } else {
@@ -13443,14 +13443,14 @@ struct Manager
     void Unschedule(unsigned __int64 auiArg1);
 };
 
-unsigned __int64 BSTIntrusiveRBTree_Iterate_BSTextureStreamer(unsigned __int64);
+unsigned __int64 BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_BSTextureStreamer(unsigned __int64);
 
 void Manager::Unschedule(unsigned __int64 apReq)
 {
 	if (apReq == pLowestRequest)
 	{
-	unsigned __int64 bSTextureStreamer = BSTIntrusiveRBTree_Iterate_BSTextureStreamer(apReq);
+	unsigned __int64 bSTextureStreamer = BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(apReq);
 	pLowestRequest = bSTextureStreamer;
 	}
 	BSTIntrusiveRBTree_Remove_BSTextureStreamer(apReq);

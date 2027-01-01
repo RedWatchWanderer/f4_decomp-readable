@@ -3554,22 +3554,22 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB(co
 }
 
 // @f4 0x14098baa0  game/ai/combat/CombatMathUtilities.cpp:2089
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Point(const void* arShape1, PointShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape1, arShape2->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
 // @f4 0x14098bad0  game/ai/combat/CombatMathUtilities.cpp:2089
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
 float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape1, arShape2->center);
     float radius = arShape2->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -3669,12 +3669,12 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Cone_Sp
 }
 
 // @f4 0x14098c320  game/ai/combat/CombatMathUtilities.cpp:2089
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_AABB(PointShape* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape2, arShape1->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
@@ -3975,11 +3975,11 @@ struct Sphere {
     float fRadius;
 };
 
-extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
+extern float CombatMathUtilities_CalculateDistanceSquared(const void* bound, const float* point);
 
 float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->Center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape2, arShape1->Center);
     float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4294,22 +4294,22 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB(co
 }
 
 // @f4 0x14098fc80  game/ai/combat/CombatMathUtilities.cpp:2084
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Point(const void* arShape1, PointShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape1, arShape2->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
 // @f4 0x14098fcb0  game/ai/combat/CombatMathUtilities.cpp:2084
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
 float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape1, arShape2->center);
     float radius = arShape2->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4585,12 +4585,12 @@ float CalculateDistanceDispatcher3<Point, SweptShape<Sphere> >::CalculateDistanc
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_SweptShape
 
 // @f4 0x140990890  game/ai/combat/CombatMathUtilities.cpp:2084
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_AABB(PointShape* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape2, arShape1->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
@@ -4636,11 +4636,11 @@ struct Sphere {
     float fRadius;
 };
 
-extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
+extern float CombatMathUtilities_CalculateDistanceSquared(const void* bound, const float* point);
 
 float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB(const Sphere* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->Center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape2, arShape1->Center);
     float radius = arShape1->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4716,22 +4716,22 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB(con
 }
 
 // @f4 0x14099cfc0  game/ai/combat/CombatMathUtilities.cpp:2093
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Point(const void* arShape1, PointShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape1, arShape2->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
 // @f4 0x14099cff0  game/ai/combat/CombatMathUtilities.cpp:2093
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
 float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape1, arShape2->center);
     float radius = arShape2->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -4895,12 +4895,12 @@ float CalculateDistanceDispatcher<HalfSpace, Sphere>::CalculateDistance(const Sh
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Sphere
 
 // @f4 0x14099d840  game/ai/combat/CombatMathUtilities.cpp:2093
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_AABB(PointShape* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape2, arShape1->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
@@ -5044,11 +5044,11 @@ struct SphereBound {
     float radius;
 };
 
-extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
+extern float CombatMathUtilities_CalculateDistanceSquared(const void* bound, const float* point);
 
 float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_AABB(const SphereBound* arShape1, const void* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arShape2, arShape1->center);
     float radius = arShape1->radius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
@@ -5217,12 +5217,12 @@ float CalculateDistanceDispatcher<Sphere, Point>::CalculateDistance(const Shape&
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Point
 
 // @f4 0x14099dcd0  game/ai/combat/CombatMathUtilities.h:453
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
 float CombatMathUtilities_CalculateDistance_Point_AABB(PointShape* arPoint, const void* arAABB)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arPoint->point);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arAABB, arPoint->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
@@ -5268,11 +5268,11 @@ struct Sphere {
     float fRadius;
 };
 
-extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
+extern float CombatMathUtilities_CalculateDistanceSquared(const void* bound, const float* point);
 
 float CombatMathUtilities_CalculateDistance_Sphere_AABB(const Sphere* arSphere, const void* arAABB)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->Center);
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared(arAABB, arSphere->Center);
     float radius = arSphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;

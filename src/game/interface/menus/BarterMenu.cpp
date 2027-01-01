@@ -7937,8 +7937,8 @@ void Value::Invoke(void* name, void* presult, void* pargs, void* nargs)
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 
 // @f4 0x140b03d40  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize2(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x2);
@@ -8262,8 +8262,8 @@ void BSTScatterTableBase_Rehash_uint_int(Table_BSTScatterTableBase_Rehash_uint_i
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_int
 
 // @f4 0x140b04360  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSize2(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {

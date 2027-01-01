@@ -7338,6 +7338,7 @@ extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveS
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveStoreBlock
 
 // @f4 0x141d4e5d0  bsgraphics/win32/BSD3DResourceCreator.cpp:385
+// src: PDB 1.10.155 name BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::FindBestBlock.
 // src: PC_PDB_2019 0x141d4e5d0
 
 struct Node {
@@ -7376,7 +7377,7 @@ static __forceinline Node* findTreeCand(Node* tree, unsigned int sizeAndBucket) 
     return cand;
 }
 
-Node* LocalFn(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigned int sizeAndBucket) {
+Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigned int sizeAndBucket) {
     unsigned int bucketIdx = (sizeAndBucket >> 8) - 1;
     Node* best = 0;
     if (bucketIdx < 16) {

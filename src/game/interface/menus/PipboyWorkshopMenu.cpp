@@ -259,7 +259,7 @@ struct PipboyArray
     void** Elements_pBuffer;   // 18
 };
 
-unsigned int ReadValue28(const PipboyArray* object);
+unsigned int PipboyArray_GetSize(const PipboyArray* object);
 
 struct Target;
 void PipboyWorkshopMenu_lambda_8ab4c576_operator_call(Target* target, void* item);
@@ -274,7 +274,7 @@ struct PipboyWorkshopData
 
 void PipboyWorkshopData::ForEachItem(Target* arFunc)
 {
-    for (unsigned int i = 0; i < ReadValue28(rWorkshopArray); ++i)
+    for (unsigned int i = 0; i < PipboyArray_GetSize(rWorkshopArray); ++i)
         PipboyWorkshopMenu_lambda_8ab4c576_operator_call(arFunc, rWorkshopArray->Elements_pBuffer[i]);
 }
 }   // namespace ns_PipboyWorkshopData_ForEachWorkshopEntry_lambda_8ab4c576

@@ -572,9 +572,10 @@ bool BGSHeadPart_GetIsValidForRace_Object::BGSHeadPart_GetIsValidForRace() const
 }
 
 // @f4 0x140566c20  shared/tesforms/character/BGSHeadPart.cpp:300
-// True for the values 1-4, 6, 8 and 9.  src: reasoned name
+// src: PDB 1.10.155 name BGSHeadPart::GetMustHeadPartBeUnique.
+// True for the values 1-4, 6, 8 and 9.
 // What the values stand for is not known yet.
-bool IsSelectedValue(int aeType)
+bool BGSHeadPart_GetMustHeadPartBeUnique(int aeType)
 {
     bool result = false;
     if (aeType > 0) {
@@ -1200,10 +1201,11 @@ TESForm* BGSHeadPartFormFactory::Create()
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_Create
 
 // @f4 0x1405675c0  shared/tesforms/character/BGSHeadPart.h:184
+// src: PDB 1.10.155 name BGSHeadPart::GetFormEditorID.
 extern const char *BSFixedString_QString(const void *string);
 // src: RTTI for BGSHeadPart, reasoned optional fixed-string name with an empty
 // default.
-const char *GetHeadPartName(const void *part) {
+const char *BGSHeadPart_GetFormEditorID(const void *part) {
   const void *name = static_cast<const uint8_t *>(part) + 0x170;
   if (BSFixedString_QString(name))
     return BSFixedString_QString(name);

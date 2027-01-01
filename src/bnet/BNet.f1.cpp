@@ -97,6 +97,7 @@ void RequestDispatcher::bnet_BNet_Initialize_Allocator(int operation, void* resu
 }   // namespace ns_bnet_BNet_Initialize_ServerInfo_Allocator_Callback_2
 
 // @f4 0x1425b0570
+// src: PDB 1.10.155 name bnet::BNet::Initialize.
 extern "C" {
     void* bnet_ServerInfo_ctor_char(void* dst, const char* host, uint16_t port) throw(...);
     void* bnet_Allocator_ctor_uint64(void* dst, void* allocFn, void* freeFn);
@@ -196,8 +197,7 @@ static __forceinline int CallStart(void* a1, uint32_t a2, void* sv, void* cb, vo
 }
 
 // Initializes BNet termination callback, server list, and option block, then runs the request helper.
-// src: reasoned name
-int BNetInitHelper(void* a1, uint32_t a2, const char* host, uint16_t port) {
+int bnet_BNet_Initialize(void* a1, uint32_t a2, const char* host, uint16_t port) {
     bnet::EmptyTerminationCB cb;
     bnet::ServerInfoWrap servers;
     void* sv = bnet_ServerInfo_ctor_char(&servers, host, port);

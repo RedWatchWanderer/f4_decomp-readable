@@ -931,8 +931,8 @@ float PlayerControls::PlayerControls_GetRightAttackLastHeldSeconds() const
 }   // namespace ns_PlayerControls_GetRightAttackLastHeldSeconds
 
 // @f4 0x140f43c70  game/ai/movement/PlayerControls.cpp:2839
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name PlayerControls::GetRightAttackHeld; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool PlayerControls_GetRightAttackHeld(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
     if (values && values[115]) {
         return true;
@@ -941,8 +941,8 @@ bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
 }
 
 // @f4 0x140f43c90  game/ai/movement/PlayerControls.cpp:2845
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt220Offset72(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name PlayerControls::GetLeftAttackHeld; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool PlayerControls_GetLeftAttackHeld(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
     if (values && values[114]) {
         return true;

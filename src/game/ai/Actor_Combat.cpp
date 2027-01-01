@@ -5218,7 +5218,7 @@ struct ActorStance
     uint8_t bMirrored;
 };
 
-float GetCombatResponseValue(ResponseTableHolder* table, const ActorStance* key);
+float AIProcess_GetStanceHeight(ResponseTableHolder* table, const ActorStance* key);
 
 struct Actor
 {
@@ -5236,7 +5236,7 @@ bool Actor::Actor_CanEnterCover()
         key.ucStance = 5;
         key.ucStanceModifier = 0;
         key.bMirrored = 0;
-        if (GetCombatResponseValue(pCurrentProcess, &key) > 0.0f)
+        if (AIProcess_GetStanceHeight(pCurrentProcess, &key) > 0.0f)
             return true;
     }
     return false;
@@ -6058,7 +6058,7 @@ void Actor_UpdateBleedout_Object::Actor_UpdateBleedout()
 
 // @f4 0x140e07860  game/ai/Actor_Combat.cpp:581
 namespace ns_Actor_HandleBleedoutHealthModification {
-float ReadOptionalFloatAt8Offset438(const float* const* apProcess);   // AIProcess::GetBleedoutMaxHealth (shared symbol name)
+float AIProcess_GetBleedoutMaxHealth(const float* const* apProcess);   // AIProcess::GetBleedoutMaxHealth (shared symbol name)
 class Actor {
 public:
     void SetEssentialDown(bool abDown);
@@ -6210,7 +6210,7 @@ void Actor::HandleBleedoutHealthModification(float afOriginalHealth, float afDel
     float fBleedoutMax = 0.0f;
     if (afDelta > 0.0f) {
         if (pCurrentProcess)
-            fBleedoutMax = ReadOptionalFloatAt8Offset438(reinterpret_cast<const float* const*>(pCurrentProcess));
+            fBleedoutMax = AIProcess_GetBleedoutMaxHealth(reinterpret_cast<const float* const*>(pCurrentProcess));
         if (afOriginalHealth + afDelta >= fBleedoutMax && !IsBleedoutBlocked())
             SetEssentialDown(false);
     }
@@ -7434,12 +7434,12 @@ bool Actor_Combat_lambda_de5c96e4_operator_call(lambda_de5c96e4* self, layout::E
 namespace ns_Actor_Combat_lambda_e687dbce_operator_call {
 struct lambda_e687dbce { GetCurrentWeaponHealthPctFunctor* arFunctor; };   // the members used here
 
-uint64_t BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, uint32_t);
+uint64_t BGSInventoryItem_IsEquipped(BGSInventoryItem*, uint32_t);
 uint64_t BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(BGSInventoryItem*, GetCurrentWeaponHealthPctFunctor*);
 
 uint32_t Actor_Combat_lambda_e687dbce_operator_call(lambda_e687dbce* self, BGSInventoryItem* arItem)
 {
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         TESBoundObject* value2 = arItem->pObject;
         GetCurrentWeaponHealthPctFunctor* value3 = self->arFunctor;
@@ -8961,7 +8961,7 @@ struct GetCurrentWeaponHealthPctFunctor
     int eResult;
 };
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void* a, int b);
+extern "C" bool BGSInventoryItem_IsEquipped(void* a, int b);
 extern "C" void* BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(void* a, void* b);
 
 int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(BSTArray_BGSInventoryItem* apArg1, Object3* functor)
@@ -8980,7 +8980,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(BSTA
         do
         {
             int value9;
-            if (BGSInventoryItem_IsEquipped_uint(cur, 0))
+            if (BGSInventoryItem_IsEquipped(cur, 0))
             {
                 GetCurrentWeaponHealthPctFunctor* value8 = functor->arFunctor;
                 TESBoundObject* rax = cur->pObject;

@@ -3542,6 +3542,7 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_NiNode(void* a_map, const ID* a
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_NiNode
 
 // @f4 0x140196130  bsresource/bsresourceentrycache.h:92
+// src: PDB 1.10.155 name BSResource::REntryCache::AcquireReadCtrl.
 
 extern "C" {
 extern void (__stdcall *imp_Sleep)(uint32_t ms);
@@ -3550,12 +3551,11 @@ extern void (__stdcall *imp_Sleep)(uint32_t ms);
 struct SpinRWLock {
     VolInt lock;
 
-    void LockRead(uint32_t& arSleeper);
+    void AcquireReadCtrl(uint32_t& arSleeper);
 };
 
 // Acquires a shared reader lock with spin-and-sleep backoff while an exclusive writer holds bit 31.
-// src: reasoned name
-void SpinRWLock::LockRead(uint32_t& arSleeper) {
+void SpinRWLock::AcquireReadCtrl(uint32_t& arSleeper) {
     unsigned int oldCount = lock.v & 0x7FFFFFFF;
     VolInt expected(oldCount);
     VolInt desired(oldCount + 1);
@@ -4466,8 +4466,8 @@ extern "C" void BSResource_Location_DoUnmount(BSResource::Location*)
 }   // namespace ns_BSResource_Location_DoUnmount
 
 // @f4 0x140196e40  bscore/BSTObjectArena.h:535
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary400(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::End; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_Entry_ptr_NiPointer_NiNode_BSTObjectArenaScrapAlloc_End(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t pcurrPos = fields[5];
     if (chunk && pcurrPos >= chunk + 0x400) {
@@ -5863,7 +5863,7 @@ void BSTScatterTableKernel_SetTableCounters_uint64(ThreeInts* ptr, int value)
 
 // @f4 0x140198a60  gamebryo/corelibs/nimain/NiAVObject.inl:234
 // An object with a position vector at 0x60.
-// src: reasoned name
+// src: PDB 1.10.155 name NiAVObject::SetTranslate.
 struct PositionedObject {
     uint8_t pad00[0x60];
     float x;  // 0x60
@@ -5872,8 +5872,7 @@ struct PositionedObject {
 };
 
 // Stores the position of the object.
-// src: reasoned name
-void PositionedObject_SetPosition(PositionedObject* self, float x, float y, float z)
+void NiAVObject_SetTranslate(PositionedObject* self, float x, float y, float z)
 {
     self->x = x;
     self->y = y;

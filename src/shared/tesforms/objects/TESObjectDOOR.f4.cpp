@@ -3277,6 +3277,7 @@ template void ConcreteFormFactory<TESObjectDOOR, 32>::ConcreteObjectFormFactory_
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_dtor
 
 // @f4 0x140342c20  bscore/BSTOptional.h:348
+// src: PDB 1.10.155 name BSTOptional::Create.
 extern void BSFixedStringCS_ctor_2(void *destination, const void *source);
 struct CopiedPayload {
   uint32_t identifier;
@@ -3291,7 +3292,7 @@ struct PayloadResult {
 };
 // src: reasoned — constructs a result payload in place and marks the result
 // ready.
-void CopyConstructPayloadResult(PayloadResult *destination,
+void BSTOptional_AutoLoadDoorRolloverData_Create(PayloadResult *destination,
                                 const PayloadResult *source) {
   new (&destination->payload) CopiedPayload(source->payload);
   destination->ready = true;

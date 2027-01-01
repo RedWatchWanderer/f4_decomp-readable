@@ -839,7 +839,7 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
 bool BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
@@ -1477,7 +1477,7 @@ struct BSTScatterTableBase {
 void  MemoryManager_UpdateInitState(void* lock, void* state);
 void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
 void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
-void  BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(BSTScatterTableBase* self, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* table,
+void  SetAt(BSTScatterTableBase* self, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* table,
                     unsigned long long key, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* cell);
 
 // Doubles the bucket table (minimum 8 cells of 24 bytes), taking it from the
@@ -1522,7 +1522,7 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* self)
             while (uioldsize != 0) {
                 --uioldsize;
                 if (pentry->pNext != NULL) {
-                    BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(self, self->pTable, pentry->Key >> 3, pentry);
+                    SetAt(self, self->pTable, pentry->Key >> 3, pentry);
                 }
                 ++pentry;
             }
@@ -1575,6 +1575,7 @@ void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(BSTScatterTableBase* objec
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene
 
 // @f4 0x1402c2410  bscore/BSTScatterTable.h:370
+// src: PDB 1.10.155 name BSTScatterTableKernel::SetAt.
 struct Item_1402c2410 {
     uint64_t key;
     uint64_t val;
@@ -1599,11 +1600,10 @@ struct Table_1402c2410 {
     Entry_1402c2410* pTerminator;
 
     // Inserts a 24-byte scatter-table entry indexed by shifted pointer key.
-    // src: reasoned name
-    bool Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item);
+    bool SetAt(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item);
 };
 
-bool Table_1402c2410::Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item) {
+bool Table_1402c2410::SetAt(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item) {
     bool inserted = false;
     if (entries) {
         Entry_1402c2410* phead = &entries[(uiSize - 1) & hash];

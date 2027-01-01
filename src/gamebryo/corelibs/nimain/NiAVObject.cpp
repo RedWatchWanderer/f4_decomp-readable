@@ -2068,8 +2068,8 @@ uint32_t NiTimeController::NiTimeController_QMandatoryUpdate() const
 }   // namespace ns_NiTimeController_QMandatoryUpdate
 
 // @f4 0x141ba4ac0  gamebryo/corelibs/nimain/NiObject.h:108
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields12And14(NiUpdateData* fields) {
+// src: PDB 1.10.155 name NiUpdateData::Reset; description (ours): initializes the selected object fields to their observed default values.
+void NiUpdateData_Reset(NiUpdateData* fields) {
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(fields) + 18) = 0;
     fields->RenderObjects = 0;
 }

@@ -8317,7 +8317,8 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_EndImpl_RangeLeaderInfo(
 }   // namespace ns_BSTScatterTableBase_EndImpl_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange
 
 // @f4 0x140022ea0  bscore/BSTScatterTable.h:1340
-void** FUN_00000000(const uint8_t* self, void** result)
+// src: PDB 1.10.155 name BSTScatterTableBase::EndImpl.
+void** BSTScatterTableBase_BSPointerHandle_Actor_RangeLeaderInfo_ptr_EndImpl(const uint8_t* self, void** result)
 {
     typedef uint64_t Item[3];
     Item* items = *reinterpret_cast<Item* const*>(self + 0x20);
@@ -8870,14 +8871,15 @@ void* BSPathingSolution::GetFirstNode()
 }   // namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange
 
 // @f4 0x1400234b0  game/ai/Actor.h:2961
-// The object holding the bit field tested here.  src: reasoned name
+// src: PDB 1.10.155 name Actor::GetFlag.
+// The object holding the bit field tested here.
 struct FlagHolder {
     char pad000[0x43c];
     uint32_t uiFlags;  // +0x43c
 };
 
-// Tells whether the given bit of the holder's field is set.  src: reasoned name
-bool IsBitSet(FlagHolder* self, uint32_t bit)
+// Tells whether the given bit of the holder's field is set.
+bool Actor_GetFlag(FlagHolder* self, uint32_t bit)
 {
     if (self->uiFlags & (1u << bit))
         return true;
@@ -11833,8 +11835,9 @@ void BSTBTreePolicy_Node::BSTBTreePolicy_ShiftLeft_Setting(uint32_t auiEnd, uint
 }   // namespace ns_BSTBTreePolicy_ShiftLeft_Setting
 
 // @f4 0x1400268e0  bscore/bstbtree.h:883
+// src: PDB 1.10.155 name BSTBTreePolicy::ShiftRight.
 // src: Fallout 4 executable; shifts two overlapping ranges one element forward.
-void ShiftInsertRanges(uint8_t* base, uint32_t index, uint32_t endIndex)
+void BSTBTreePolicy_BSFixedString_Setting_ptr_ShiftRight(uint8_t* base, uint32_t index, uint32_t endIndex)
 {
     const uint32_t count = endIndex - index;
     if (count != 0) {

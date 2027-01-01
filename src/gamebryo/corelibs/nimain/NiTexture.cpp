@@ -338,6 +338,7 @@ void* NiTexture::GetTotalSize() const
 }   // namespace ns_NiTexture_GetTotalSize
 
 // @f4 0x141ba5350  gamebryo/corelibs/nimain/NiTexture.cpp:202
+// src: PDB 1.10.155 name NiTexture::GetFormatString.
 struct Renderer {
     virtual void v00();
     virtual void v08();
@@ -383,7 +384,7 @@ extern "C" {
 }
 
 // src: PC_PDB_2019 0x141ba5350
-const char* LocalFn(const void* tex) {
+const char* NiTexture_GetFormatString(const void* tex) {
     unsigned int eformat = IRendererResourceManager_pInstance->GetTextureFormat(tex);
     unsigned int idx;
     switch (eformat) {

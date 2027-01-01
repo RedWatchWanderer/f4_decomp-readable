@@ -392,8 +392,8 @@ void CreateNS_NiBSplineBasisData_Create(void)
 }
 
 // @f4 0x141c35130  gamebryo/corelibs/nianimation/nibsplinebasis.inl:29
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields14And1CAnd0And18(uint8_t* fields) {
+// src: PDB 1.10.155 name NiBSplineBasis::NiBSplineBasis; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* NiBSplineBasis_float_ctor(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 20) = 0xbf800000;
     *reinterpret_cast<uint32_t*>(fields + 28) = 0x3;
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -439,8 +439,8 @@ const NiRTTI* NiBSplineBasisData::GetRTTI() const
 }
 
 // @f4 0x141c351d0  gamebryo/corelibs/nianimation/nibsplinebasis.inl:142
-// src: REASONED compares the two referenced 32-bit values.
-bool MatchReferencedDwords(const uint32_t* left, const uint32_t* pkOther) {
+// src: PDB 1.10.155 name NiBSplineBasis::IsEqual; description (ours): compares the two referenced 32-bit values.
+bool NiBSplineBasis_float_IsEqual(const uint32_t* left, const uint32_t* pkOther) {
     return *left == *pkOther;
 }
 

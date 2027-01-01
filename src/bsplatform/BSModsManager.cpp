@@ -9314,7 +9314,7 @@ inline NonscalarTag PtrCat(ByteIterator&, char*&)
 	return tag;
 }
 
-inline char* UninitializedCopy(ByteIterator a_first, ByteIterator a_last, char* a_dest, ByteAllocator& a_allocator)
+inline char* std_Uninitialized_move_Platform_ptr_Wrap_alloc_StdAllocator_Platform(ByteIterator a_first, ByteIterator a_last, char* a_dest, ByteAllocator& a_allocator)
 {
 	return std_Uninit_copy_move_iterator_char(a_first, a_last, a_dest, a_allocator, PtrCat(a_first, a_dest));
 }
@@ -9331,7 +9331,7 @@ struct ByteVector
 char* ByteVector::std_vector_Ucopy_char_move_iterator(ByteIterator _First, ByteIterator _Last, char* a_dest)
 {
 	ByteAllocator allocator(GetAllocator());
-	return UninitializedCopy(_First, _Last, a_dest, allocator);
+	return std_Uninitialized_move_Platform_ptr_Wrap_alloc_StdAllocator_Platform(_First, _Last, a_dest, allocator);
 }
 }   // namespace ns_std_vector_Ucopy_char_move_iterator
 
@@ -9740,10 +9740,11 @@ void std_Uninitialized_move_FixedString_64(void* _First, void* _Last, void* _Des
 }   // namespace ns_std_Uninitialized_move_FixedString_64
 
 // @f4 0x14258a940  VC/xmemory:471
+// src: PDB 1.10.155 name std::_Uninitialized_move.
 void* std_Uninit_move_Platform(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
-// src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
-void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
+// description (ours): (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
+void* std_Uninitialized_move_Platform_ptr_Wrap_alloc_StdAllocator_Platform(void* first, void* last, void* dest, void* allocator)
 {
     return std_Uninit_move_Platform(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
 }

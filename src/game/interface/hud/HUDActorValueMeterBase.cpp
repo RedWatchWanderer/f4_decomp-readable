@@ -143,8 +143,8 @@ void HUDActorValueMeterBase::HUDActorValueMeterBase_OnBeginFlashingMeter()
 }   // namespace ns_HUDActorValueMeterBase_OnBeginFlashingMeter
 
 // @f4 0x140a0dda0  game/interface/hud/HUDActorValueMeterBase.cpp:86
-// src: REASONED sets the field to the observed constant.
-void SetByteAt400To0(HUDActorValueMeterBase* fields) {
+// src: PDB 1.10.155 name HUDActorValueMeterBase::OnFinishedFlashingMeter; description (ours): sets the field to the observed constant.
+void HUDActorValueMeterBase_OnFinishedFlashingMeter(HUDActorValueMeterBase* fields) {
     fields->MeterBarFlashing = false;
 }
 

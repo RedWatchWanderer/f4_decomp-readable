@@ -1178,10 +1178,11 @@ void DoorTeleportData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_DoorTeleportData_SaveGame
 
 // @f4 0x1400e0840  shared/extradata/TeleportData.cpp:556
+// src: PDB 1.10.155 name DoorTeleportData::LoadGame.
 extern void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, unsigned int size, unsigned int alignment);
 extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, void* reference);
-// src: reasoned name; streams two three-component vectors, a flag, and a reference.
-void SerializeVectorPairRecord(void* record, void* apLoadGameBuffer)
+// description (ours): streams two three-component vectors, a flag, and a reference.
+void DoorTeleportData_LoadGame(void* record, void* apLoadGameBuffer)
 {
     char* state = static_cast<char*>(record);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, state + 0xc, 12, 4);

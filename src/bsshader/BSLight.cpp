@@ -1387,8 +1387,8 @@ BSGeometry* BSDFLightShader::QHemisphereShape() { return spHemisphereShape; }
 }   // namespace ns_BSDFLightShader_QHemisphereShape
 
 // @f4 0x14285f2f0  bsshader/BSLight.h:471
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDwordA0To0AndA4To4AndA8To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name BSLight::QShapeCenter; description (ours): copies the observed fields in order.
+uint32_t* BSLight_QShapeCenter(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[40];
     dest[1] = src[41];
     dest[2] = src[42];
@@ -1420,8 +1420,8 @@ void* BSLight::QShapeRotation() {
 }   // namespace ns_BSLight_QShapeRotation
 
 // @f4 0x14285f320  bsshader/BSLight.h:474
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDwordACTo0AndB0To4AndB4To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name BSLight::QShapeScale; description (ours): copies the observed fields in order.
+uint32_t* BSLight_QShapeScale(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[43];
     dest[1] = src[44];
     dest[2] = src[45];

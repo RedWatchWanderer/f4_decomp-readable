@@ -6084,6 +6084,7 @@ void hkQueue_hkbEvent_setCapacity(hkQueue_hkbEvent* buffer, int n)
 }   // namespace ns_hkQueue_hkbEvent_setCapacity
 
 // @f4 0x14164aca0  Havok/behavior/behavior/character/hkbCharacter.inl:106
+// src: PDB 1.10.155 name hkbCharacter::setProjectData.
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -6102,14 +6103,14 @@ struct LocalHkRefPtr {
 
 // An object holding an hkRefPtr<T> at +0x88.  src: reasoned
 struct HavokReferenceOwner {
-    void SetReference(hkReferencedObject* projectData);
+    void setProjectData(hkReferencedObject* projectData);
 
     uint8_t unk000[0x88];
     LocalHkRefPtr m_projectData;
 };
 
-// src: reasoned name (replaces the held object)
-void HavokReferenceOwner::SetReference(hkReferencedObject* projectData)
+// description (ours): (replaces the held object)
+void HavokReferenceOwner::setProjectData(hkReferencedObject* projectData)
 {
     m_projectData = projectData;
 }

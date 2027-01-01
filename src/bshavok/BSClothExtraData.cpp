@@ -2656,8 +2656,9 @@ void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(RefCountedArray*
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141da9dd0  bscore/BSTArray.inl:1188
+// src: PDB 1.10.155 name BSTArray::Clear.
 // A reference-counted element: slot 3 destroys it, and the low word of the
-// state field is the count with the flag word above it.  src: reasoned name
+// state field is the count with the flag word above it.
 struct Element {
     virtual void Unknown00();
     virtual void Unknown08();
@@ -2673,14 +2674,14 @@ struct Element {
     };
 };
 
-// The array of element pointers.  src: reasoned name
+// The array of element pointers.
 struct ElementArray {
     BSTArrayHeapAllocator allocator;  // +0x00
     BSTArrayBase base;                // +0x10
 };
 
-// Releases every element and optionally frees the block.  src: reasoned name
-void ReleaseAll(ElementArray* self, bool deallocate)
+// Releases every element and optionally frees the block.
+void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(ElementArray* self, bool deallocate)
 {
     if (self->allocator.data != NULL) {
         if (self->base.size != 0) {

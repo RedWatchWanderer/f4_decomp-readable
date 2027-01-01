@@ -7309,8 +7309,8 @@ void* FixedStrings_QSkinnedDecalNode()
 }   // namespace ns_FixedStrings_QSkinnedDecalNode
 
 // @f4 0x140188310  bsshader/shaders/BSLightingShaderProperty.h:632
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAtE2(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSLightingShaderProperty::QStencilRef; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSLightingShaderProperty_QStencilRef(const uint16_t* fields) {
     return fields[113];
 }
 

@@ -1695,11 +1695,12 @@ BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableKernel::
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer
 
 // @f4 0x1404a8260  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSCollisionLayer factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSCollisionLayerFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSCollisionLayer_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }

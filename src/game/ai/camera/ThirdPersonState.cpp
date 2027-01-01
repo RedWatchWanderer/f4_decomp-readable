@@ -284,8 +284,8 @@ void ThirdPersonState_GetRotation(const uint32_t* src, uint32_t* arRotation) {
 }
 
 // @f4 0x141251ce0  game/ai/camera/ThirdPersonState.cpp:983
-// src: REASONED copies the observed fields in order.
-void CopyDword48To0And4CTo4And50To8(const uint32_t* src, uint32_t* arTranslation) {
+// src: PDB 1.10.155 name ThirdPersonState::GetTranslation; description (ours): copies the observed fields in order.
+void ThirdPersonState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
     arTranslation[0] = src[18];
     arTranslation[1] = src[19];
     arTranslation[2] = src[20];

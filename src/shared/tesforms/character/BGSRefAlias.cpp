@@ -6551,8 +6551,8 @@ void BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESLevItem()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSRefAlias_TESLevItem
 
 // @f4 0x140585620  shared/tesforms/character/BGSRefAlias.h:461
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals0(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QConditionalFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QConditionalFillData(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x0) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
@@ -6634,8 +6634,8 @@ void* BGSRefAlias::BGSRefAlias_QCreatedFillData()
 }   // namespace ns_BGSRefAlias_QCreatedFillData
 
 // @f4 0x140585680  shared/tesforms/character/BGSRefAlias.h:425
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals4(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QCreatedFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QCreatedFillData_2(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x4) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
@@ -6850,8 +6850,8 @@ unsigned long long BGSRefAlias_QLinkedAliasArray(unsigned long long key)
 }   // namespace ns_BGSRefAlias_QLinkedAliasArray
 
 // @f4 0x140585830  shared/tesforms/character/BGSRefAlias.h:392
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals7(layout::BGSRefAlias* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QNearAliasFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QNearAliasFillData(layout::BGSRefAlias* fields) {
     if (fields->eFillType == 0x7) {
         return reinterpret_cast<uint16_t*>(&fields->FillData);
     }
@@ -7021,8 +7021,8 @@ uint16_t* GetOffset28IfWordAt20Equals6(layout::BGSRefAlias* fields) {
 }   // namespace ns_BGSRefAlias_QUniqueActorFillData
 
 // @f4 0x140585960  shared/tesforms/character/BGSRefAlias.h:452
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals6(uint16_t* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QUniqueActorFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QUniqueActorFillData(uint16_t* fields) {
     if (fields[16] == 0x6) {
         return fields + 20;
     }

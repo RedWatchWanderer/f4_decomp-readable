@@ -709,7 +709,7 @@ class BGSObjectInstance;
 extern const BGSInventoryItem *BGSInventoryInterface_RequestInventoryItem(const BGSInventoryInterface *self, const unsigned int &arHandleID);
 extern float nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper(const BGSInventoryItem &arItem, unsigned int aStackID);
 extern int BGSInventoryItem_GetInventoryValue_uint(const BGSInventoryItem *self, unsigned int auiStackID, bool abScale);
-extern bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem *self, unsigned int auiStackID);
+extern bool BGSInventoryItem_IsEquipped(const BGSInventoryItem *self, unsigned int auiStackID);
 extern float Actor_CalcArmorRating_BGSInventoryItem(const Actor *self, const BGSInventoryItem &arItem, unsigned int auiStackID);
 extern void BGSObjectInstance_ctor_TESForm(BGSObjectInstance *, TESForm *, TBO_InstanceData *);
 
@@ -853,7 +853,7 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
       case ARMO_ID: {
         BGSObjectInstance instance(object, 0);
         object->GetFilledSlots();
-        BGSInventoryItem_IsEquipped_uint(pitem, stackID);
+        BGSInventoryItem_IsEquipped(pitem, stackID);
         float rating = Actor_CalcArmorRating_BGSInventoryItem(pPlayer, *pitem, 0xFFFFFFFF);
         int whole = (int)rating;
         storedDamage = (float)(whole + (rating - (float)whole >= 0.5f));
@@ -880,7 +880,7 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
       case ARMO_ID: {
         BGSObjectInstance instance(object, 0);
         object->GetFilledSlots();
-        BGSInventoryItem_IsEquipped_uint(pitem, stackID);
+        BGSInventoryItem_IsEquipped(pitem, stackID);
         float rating = Actor_CalcArmorRating_BGSInventoryItem(pPlayer, *pitem, 0xFFFFFFFF);
         int whole = (int)rating;
         newDamage = (float)(whole + (rating - (float)whole >= 0.5f));

@@ -1881,23 +1881,25 @@ int BSGeometry_IsMultiIndexTriShape(const BSGeometry*)
 }
 
 // @f4 0x141bb1930  gamebryo/corelibs/nimain/NiAVObject.inl:194
+// src: PDB 1.10.155 name NiAVObject::QHasPropController.
 // A game object whose header carries a packed bitfield at offset 0x108.
 struct FlagHolder {
     char prefix[0x108];
     uint64_t m_uFlags;
 };
 
-// get_packed_flag_bit46: reads bit 46 of the packed flags word (src: reasoned name).
-uint64_t get_packed_flag_bit46(const FlagHolder* holder)
+// get_packed_flag_bit46: reads bit 46 of the packed flags word (description (ours): ).
+uint64_t NiAVObject_QHasPropController(const FlagHolder* holder)
 {
     return (holder->m_uFlags >> 46) & 1;
 }
 
 // @f4 0x141bb1940  bsshader/BSShaderProperty.h:378
+// src: PDB 1.10.155 name BSShaderProperty::SetFlagNoRenderPassClear.
 // name: set/clear bit at +0x30
 
-// src: reasoned name (sets or clears one bit of a 64-bit flag word at offset 0x30)
-void SetFlagBit64(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
+// description (ours): (sets or clears one bit of a 64-bit flag word at offset 0x30)
+void BSShaderProperty_SetFlagNoRenderPassClear(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
 {
     uint64_t uimask = static_cast<uint64_t>(1) << aiFlag;
     if (abSetFlag) {

@@ -3718,7 +3718,7 @@ bool FreeBuild();
 unsigned int AdjustScrapComponentCount(const TESObjectREFR& arRef, const Component& arComponent, unsigned int auiCount);
 }
 bool PlayerCharacter_IsGodMode();
-unsigned int GetWorkshopComponentCount(bool abRepair, unsigned int auiCount);
+unsigned int Workshop_AdjustComponentCount(bool abRepair, unsigned int auiCount);
 const char* TESFullName_GetFullName_TESForm(const Component* apForm);
 class FavoritesManager
 {
@@ -3753,7 +3753,7 @@ inline unsigned int WorkshopMenu_lambda_5eb2d4b7_operator_call(const Requirement
 
         unsigned int uiNeeded = auiCount;
         if (*apVisitor->bdestroyed)
-            uiNeeded = GetWorkshopComponentCount(true, auiCount);
+            uiNeeded = Workshop_AdjustComponentCount(true, auiCount);
         else if (*apVisitor->scrappable)
             uiNeeded = Workshop::AdjustScrapComponentCount(**apVisitor->spref, *apComponent, auiCount);
 

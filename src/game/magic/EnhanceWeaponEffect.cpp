@@ -1433,7 +1433,7 @@ class MagicItem;
 // src: PC_PDB_2019 0x140d23940
 // src: reasoned from the PDB name EnhanceWeaponEffect::CheckCast, field layout reasoned from use
 
-unsigned int AppendPointerAndGetId(void* apPointer);
+unsigned int MagicSystem_RegisterNoCastReason(void* apPointer);
 
 struct LocalActor;
 struct MagicCaster
@@ -1498,14 +1498,14 @@ bool EnhanceWeaponEffect::CheckCast(MagicCaster* apCaster, MagicItem* apItem, Ef
                 if (ballEnchanted)
                 {
                     if (uiWeaponEnchantedReason == 0xFFFFFFFF)
-                        uiWeaponEnchantedReason = AppendPointerAndGetId((void*)&EnhanceWeaponEffect_GetWeaponEnchantedString);
+                        uiWeaponEnchantedReason = MagicSystem_RegisterNoCastReason((void*)&EnhanceWeaponEffect_GetWeaponEnchantedString);
                     auiReason = uiWeaponEnchantedReason;
                     return false;
                 }
                 return true;
             }
             if (uiNoWeaponReason == 0xFFFFFFFF)
-                uiNoWeaponReason = AppendPointerAndGetId((void*)&EnhanceWeaponEffect_GetNoWeaponString_address);
+                uiNoWeaponReason = MagicSystem_RegisterNoCastReason((void*)&EnhanceWeaponEffect_GetNoWeaponString_address);
             auiReason = uiNoWeaponReason;
         }
     }

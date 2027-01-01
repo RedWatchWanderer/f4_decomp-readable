@@ -1587,11 +1587,12 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableKernel::BS
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMaterialType
 
 // @f4 0x1404b4270  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSMaterialType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSMaterialTypeFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSMaterialType_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }

@@ -3218,8 +3218,8 @@ bool TESObjectREFR_IsInWater(void* self) {
 }   // namespace ns_TESObjectREFR_IsInWater
 
 // @f4 0x1404de5d0  game/ai/ActorState.h:77
-// src: REASONED tests whether any selected bits of the field are set.
-bool ByteAtCHasMaskBitsWithC0(const uint8_t* fields) {
+// src: PDB 1.10.155 name ActorState::IsRecoiling; description (ours): tests whether any selected bits of the field are set.
+bool ActorState_IsRecoiling(const uint8_t* fields) {
     return (fields[12] & 0xc0) != 0;
 }
 

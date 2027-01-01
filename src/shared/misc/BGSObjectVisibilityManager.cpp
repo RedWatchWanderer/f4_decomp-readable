@@ -275,7 +275,7 @@ bool BGSObjectVisibilityManager::Load(TESFile* apFile)
 namespace ns_BGSObjectVisibilityManager_InitItemImpl {
 // src: PC_PDB_2019 0x1401b8b10
 
-void SetDwordBitAt10Mask8(uint32_t* apFlagsOwner, bool abSet);
+void TESForm_SetInitialized(uint32_t* apFlagsOwner, bool abSet);
 
 // Result of walking the visibility table (returned through a hidden pointer, unused here).
 struct VisibilityWalkResult
@@ -310,7 +310,7 @@ void BGSObjectVisibilityManager::InitItemImpl()
     if (!IsInitialized())
     {
         ObjectVisibilityMap.BSTScatterTableBase_ForEachImpl_BGSObjectVisibilityManager();
-        SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(this), true);
+        TESForm_SetInitialized(reinterpret_cast<uint32_t*>(this), true);
     }
 }
 }   // namespace ns_BGSObjectVisibilityManager_InitItemImpl
@@ -674,7 +674,7 @@ struct CountingVisitor {
 
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(void* context, Sphere* query);
-bool CombatMathUtilities_CheckIntersection_LineSegment_Box(void* context, BSTTuple_CombatMathUtilities_Box_float* target);
+bool CombatMathUtilities_CheckIntersection(void* context, BSTTuple_CombatMathUtilities_Box_float* target);
 
 // src: reasoned name (counts targets that pass both tests; keeps going while under the limit)
 int CountingVisitor::Visit(void* unused, BSTTuple_CombatMathUtilities_Box_float& arVisibilityData)
@@ -687,7 +687,7 @@ int CountingVisitor::Visit(void* unused, BSTTuple_CombatMathUtilities_Box_float&
     query.Center_y = arVisibilityData.y;
     query.Center_z = arVisibilityData.z;
     query.fRadius = arVisibilityData.Second;
-    if (CombatMathUtilities_CheckIntersection_LineSegment_Sphere(segment, &query) && CombatMathUtilities_CheckIntersection_LineSegment_Box(segment, &arVisibilityData))
+    if (CombatMathUtilities_CheckIntersection_LineSegment_Sphere(segment, &query) && CombatMathUtilities_CheckIntersection(segment, &arVisibilityData))
         ++*uiresult;
     return *uiresult < *auiMaxCount;
 }
@@ -2435,8 +2435,8 @@ struct Shape {
 uint16_t Shape::QID() { return usID; }
 
 // @f4 0x1401bb260  shared/misc/handletypes.h:117
-// src: REASONED copies one 32-bit value and returns the destination.
-uint32_t* CopyDwordAndReturnDestination(const uint32_t* source, uint32_t* destination) {
+// src: PDB 1.10.155 name HandleDetail::AsKeyStorage::QKey; description (ours): copies one 32-bit value and returns the destination.
+uint32_t* HandleDetail_AsKeyStorage_BSPointerHandle_TESObjectREFR_BSTTuple_Box_QKey(const uint32_t* source, uint32_t* destination) {
     *destination = *source;
     return destination;
 }

@@ -304,7 +304,7 @@ struct WeaponInstance {
 };
 class Projectile;
 extern void Projectile_InitializeFromLaunch(Projectile *, const ProjectileLaunchData &);
-extern void SetDwordBitAt10Mask8(unsigned *, bool);
+extern void TESForm_SetInitialized(unsigned *, bool);
 
 class BGSExplosion;
 class TESAmmo;
@@ -360,6 +360,6 @@ Projectile::Projectile(const ProjectileLaunchData &arData)
   uiFlags = 0;
   bArtRequested = bAnimationsLoaded = false;
   Projectile_InitializeFromLaunch(this, arData);
-  SetDwordBitAt10Mask8(reinterpret_cast<unsigned *>(this), false);
+  TESForm_SetInitialized(reinterpret_cast<unsigned *>(this), false);
 }
 }   // namespace ns_Projectile_ctor_ProjectileLaunchData

@@ -9724,8 +9724,8 @@ void hkArrayBase_hkDataArrayImpl_ptr::hkArrayBase_hkDataArrayImpl_clear()
 }   // namespace ns_hkArrayBase_hkDataArrayImpl_clear
 
 // @f4 0x1417d2e00  Havok/common/base/container/array/hkarray.inl:90
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt8To0(uint32_t* fields) {
+// src: PDB 1.10.155 name hkArrayBase::clear; description (ours): sets the field to the observed constant.
+void hkArrayBase_hkDataClassDict_ptr_clear(uint32_t* fields) {
     fields[2] = 0x0;
 }
 
@@ -11941,8 +11941,8 @@ void* hkDataClassDict::hkDataClassDict_getAllocator()
 }   // namespace ns_hkDataClassDict_getAllocator
 
 // @f4 0x1417d3e00  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:733
-// src: REASONED follows the stored pointers and returns the final field.
-uint64_t ReadNestedQwordAt10And10And18(const void* const* fields) {
+// src: PDB 1.10.155 name hkDataObjectDict::getAllocator; description (ours): follows the stored pointers and returns the final field.
+uint64_t hkDataObjectDict_getAllocator(const void* const* fields) {
     const void* const* level1 = static_cast<const void* const*>(fields[2]);
     const uint64_t* level2 = static_cast<const uint64_t*>(level1[2]);
     return level2[3];

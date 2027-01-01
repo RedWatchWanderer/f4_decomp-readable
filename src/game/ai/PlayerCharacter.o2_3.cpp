@@ -3541,7 +3541,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_SayOnceTimeStampStruct(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+bool BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
 bool BSTHashMapBase_Remove_SayOnceTimeStampStruct(UnkOwner* a_this, const uint32_t* aKey)
 {
@@ -3549,7 +3549,7 @@ bool BSTHashMapBase_Remove_SayOnceTimeStampStruct(UnkOwner* a_this, const uint32
     bool result;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_SayOnceTimeStampStruct(map, map->entries, hash, aKey, &result);
+    return BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_SayOnceTimeStampStruct
 
@@ -3571,7 +3571,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_QuestTargetArray(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_QuestTargetArray(UnkOwner* owner, uint64_t* aKey)
 {
@@ -3579,7 +3579,7 @@ void BSTHashMapBase_Remove_QuestTargetArray(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_QuestTargetArray(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_QuestTargetArray
 
@@ -3663,13 +3663,13 @@ namespace ns_BSTScatterTableKernel_Remove_SayOnceTimeStampStruct {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_SayOnceTimeStampStruct(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
 bool BSTScatterTableKernel_Remove_SayOnceTimeStampStruct(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
     RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_SayOnceTimeStampStruct(table, apTable, auiHashValue, aKey, &functor);
+    return BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_SayOnceTimeStampStruct
 
@@ -3678,13 +3678,13 @@ namespace ns_BSTScatterTableKernel_Remove_QuestTargetArray {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_QuestTargetArray(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
 bool BSTScatterTableKernel_Remove_QuestTargetArray(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
     RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_QuestTargetArray(table, apTable, auiHashValue, aKey, &functor);
+    return BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_QuestTargetArray
 
@@ -4930,14 +4930,14 @@ struct BSTScatterTableBase
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_SayOnceTimeStampStruct(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void* BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
 void* BSTScatterTableBase_RemoveImpl_SayOnceTimeStampStruct(BSTScatterTableBase* map, const uint32_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_SayOnceTimeStampStruct(map, map->pTable, hash, aKey, &found);
+    return BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(map, map->pTable, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_SayOnceTimeStampStruct
 
@@ -4958,19 +4958,19 @@ class BSTScatterTableBase
 {
 public:
     void BSTScatterTableBase_RemoveImpl_QuestTargetArray(const uint64_t* key);
-    void BSTScatterTableKernel_ConditionalRemoveAt_QuestTargetArray(Entry* entries, uint32_t hash, const uint64_t* key, bool* removed);
+    void BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(Entry* entries, uint32_t hash, const uint64_t* key, bool* removed);
 
     char pad00[0x20];
     Entry* pTable;   // 0x20
 };
 
-// Looks the key up (removing it) via BSTScatterTableKernel_ConditionalRemoveAt_QuestTargetArray.
+// Looks the key up (removing it) via BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor.
 void BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_QuestTargetArray(const uint64_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(hash, *aKey, 0);
     bool removed;
-    BSTScatterTableKernel_ConditionalRemoveAt_QuestTargetArray(pTable, hash, aKey, &removed);
+    BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(pTable, hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_QuestTargetArray
 
@@ -6732,12 +6732,13 @@ void PlayerCharacter_StopCombat(void)
 }   // namespace ns_PlayerCharacter_StopCombat
 
 // @f4 0x140ef5d30  bscore/bsstring.h:527
+// src: PDB 1.10.155 name BSStringT::StrCmp.
 struct Obj0ef5 {
     char unk0[0x108];
     const char* pString;
 };
 
-int __fastcall LocalFn(Obj0ef5* a, Obj0ef5* arString, bool abIgnoreCase) {
+int __fastcall BSStringT_char_FixedLengthMemoryManagementPol_StrCmp(Obj0ef5* a, Obj0ef5* arString, bool abIgnoreCase) {
     const char* sb = arString->pString ? arString->pString : "";
     const char* sa = a->pString ? a->pString : "";
     if (sb) {

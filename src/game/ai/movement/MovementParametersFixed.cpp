@@ -226,8 +226,8 @@ float MovementParametersFixed_GetDeceleration()
 }
 
 // @f4 0x1409c3dd0  game/ai/movement/MovementParametersFixed.cpp:85
-// src: REASONED copies the observed fields in order.
-void CopyDword10To0And14To4And18To8(const uint32_t* src, uint32_t* arOutMaxRotationSpeed) {
+// src: PDB 1.10.155 name MovementParametersFixed::GetRotationSpeedMult; description (ours): copies the observed fields in order.
+void MovementParametersFixed_GetRotationSpeedMult(const uint32_t* src, uint32_t* arOutMaxRotationSpeed) {
     arOutMaxRotationSpeed[0] = src[4];
     arOutMaxRotationSpeed[1] = src[5];
     arOutMaxRotationSpeed[2] = src[6];

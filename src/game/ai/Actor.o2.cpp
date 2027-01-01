@@ -978,8 +978,8 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 }   // namespace ns_Actor_SetPlayerTeammate
 
 // @f4 0x140da73d0  game/ai/Actor.cpp:24392
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask8000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetAttackOnSight; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetAttackOnSight(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x8000;
     } else {
@@ -1000,8 +1000,8 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
 }   // namespace ns_Actor_SetEssential
 
 // @f4 0x140da7410  game/ai/Actor.cpp:2236
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetProtected; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetProtected(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x80000;
     } else {
@@ -1010,8 +1010,8 @@ void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140da7430  game/ai/Actor.cpp:2243
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetSceneRotationHeadTrack; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x400000;
     } else {
@@ -1020,8 +1020,8 @@ void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140da7450  game/ai/Actor.cpp:2250
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask1000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetCrimeSearch; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetCrimeSearch(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x1000000;
     } else {
@@ -1042,8 +1042,8 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
 }   // namespace ns_Actor_SetMovingIntoLoadedArea
 
 // @f4 0x140da7490  game/ai/Actor.cpp:2264
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask4000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetNotShowOnStealthMeter; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x4000000;
     } else {
@@ -3791,7 +3791,7 @@ public:
     bool UsesAggroRadius() const { return (iModifiedInterruptFlag >> 6) & 1; }
 };
 
-bool HasOptionalByteAt10Offset575(const unsigned char* const* processState);
+bool AIProcess_GetCommandState(const unsigned char* const* processState);
 
 class AIProcess {
     const unsigned char* processState[3];
@@ -3799,7 +3799,7 @@ class AIProcess {
 public:
     ActorPackage* GetActorPackageThatIsRunning();
     ActorPackage* GetCurrentActorPackage() { return CurrentPackage.pPackage ? &CurrentPackage : nullptr; }
-    bool HasAggroRadiusOverride() const { return HasOptionalByteAt10Offset575(processState); }
+    bool HasAggroRadiusOverride() const { return AIProcess_GetCommandState(processState); }
 };
 
 class NiPoint3A {
@@ -7514,7 +7514,7 @@ enum ForEachResult { Stop, Continue };
 class MovementMessagePathCleared;
 class Actor;
 
-bool HasOptionalByteAt10Offset57F(const unsigned char* const* process);
+bool AIProcess_GetApproachingAutoTeleportDoor(const unsigned char* const* process);
 
 class AIProcess {
 public:
@@ -7525,7 +7525,7 @@ public:
     FADE_STATE GetFadeState() const;
     bool ShouldRestoreFadeOnPathCleared() const
     {
-        return HasOptionalByteAt10Offset57F(reinterpret_cast<const unsigned char* const*>(this));
+        return AIProcess_GetApproachingAutoTeleportDoor(reinterpret_cast<const unsigned char* const*>(this));
     }
     void ForceFadeToNormal(Actor* actor);
 
@@ -16483,7 +16483,7 @@ enum SIT_SLEEP_STATE
 
 
 unsigned int* AIProcess_GetOccupiedFurniture(const AIProcess* apProcess, unsigned int* apHandle);
-bool HasOptionalByteAt8Offset4B7(const unsigned char* const* apData);
+bool AIProcess_HasStartedFurnitureAnimation(const unsigned char* const* apData);
 
 // ActorState.h layout, with the protected sit/sleep virtual this override needs
 class ActorState : public IMovementState
@@ -16548,7 +16548,7 @@ SIT_SLEEP_STATE Actor::DoGetSitSleepState() const
         unsigned int hFurniture;
         bsleeping = pCurrentProcess->GetIsFurnitureForSleeping(*AIProcess_GetOccupiedFurniture(pCurrentProcess, &hFurniture) != 0);
         // Q14: cast only to pass the parameter type the shared map gives this helper.
-        bplayedAnim = HasOptionalByteAt8Offset4B7(reinterpret_cast<const unsigned char* const*>(pCurrentProcess));
+        bplayedAnim = AIProcess_HasStartedFurnitureAnimation(reinterpret_cast<const unsigned char* const*>(pCurrentProcess));
     }
     // Q14: outer zero test kept on purpose (game tests 0 before the case ladder); same logic, shapes code only.
     if (nInteractingState != 0) {
@@ -18376,7 +18376,7 @@ public:
     uint8_t ucProcessLevel;
 };
 
-extern bool HasOptionalByteAt10Offset57F(const uint8_t* const* apValue);
+extern bool AIProcess_GetApproachingAutoTeleportDoor(const uint8_t* const* apValue);
 
 class Actor
 {
@@ -18398,7 +18398,7 @@ void Actor::CancelTeleportPathFadeOut()
 {
     if (GetProcessLevel() == PROCESS_TYPE_HIGH &&
         pCurrentProcess->GetFadeState() == AIProcess::FADE_STATE_NORMAL &&
-        HasOptionalByteAt10Offset57F((const uint8_t* const*)pCurrentProcess))
+        AIProcess_GetApproachingAutoTeleportDoor((const uint8_t* const*)pCurrentProcess))
     {
         pCurrentProcess->ForceFadeToNormal(this);
     }

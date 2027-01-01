@@ -6129,9 +6129,10 @@ void *GetTypedExtraForm74(const layout::TESObjectREFR* object) {
 }   // namespace ns_TESObjectREFR_GetPackageStartLocationWorld
 
 // @f4 0x140482e40  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3479
+// src: PDB 1.10.155 name TESObjectREFR::GetPackageStartLocationInteriorCell.
 extern void **ExtraDataList_GetPackageStartLocation(void *extraData);
 // src: reasoned — resolves an extra-data form only when its type matches.
-void *GetTypedExtraForm63(const layout::TESObjectREFR* object) {
+void *TESObjectREFR_GetPackageStartLocationInteriorCell(const layout::TESObjectREFR* object) {
   void *extraData = object->spExtraList.pPtr;
   void **holder = ExtraDataList_GetPackageStartLocation(extraData);
   if (holder && *holder) {

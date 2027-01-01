@@ -49,8 +49,8 @@ extern "C" TargetStruct* Modifiers_operator_assign(TargetStruct* dest, TargetStr
 }
 
 // @f4 0x140e25880  game/ai/ActorValueStorage.cpp:67
-// src: reasoned - sums the first three scalar float components in order.
-float SumThreeFloatComponents(const float* values)
+// src: PDB 1.10.155 name Modifiers::GetSum; description (ours): sums the first three scalar float components in order.
+float Modifiers_GetSum(const float* values)
 {
     __m128 sum = _mm_load_ss(values);
     sum = _mm_add_ss(sum, _mm_load_ss(values + 1));

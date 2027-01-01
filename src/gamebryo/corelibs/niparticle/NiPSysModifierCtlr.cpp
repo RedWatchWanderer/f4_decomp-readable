@@ -373,8 +373,9 @@ void NiPSysModifierCtlr_GetCtlrID(NiPSysModifierCtlr* apArg1)
 }   // namespace ns_NiPSysModifierCtlr_GetCtlrID
 
 // @f4 0x141c64a30  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:96
+// src: PDB 1.10.155 name NiPSysModifierCtlr::ProcessClone.
 // The hash table the lookup walks: the bucket count, the end of every chain and
-// the bucket array.  src: reasoned name
+// the bucket array.
 struct HashTable {
     uint32_t unknown00;     // 0x00
     uint32_t unknown04;     // 0x04
@@ -387,7 +388,7 @@ struct HashTable {
 };
 
 // The object looked up in the table; only the two pointer fields the function
-// touches are modelled.  src: reasoned name
+// touches are modelled.
 struct TableObject {
     unsigned char unknown00[0x38];  // 0x00
     TableObject* linked;            // 0x38
@@ -398,7 +399,7 @@ struct TableObject {
 extern "C" void NiSingleInterpController_ProcessClone(TableObject* object, HashTable* table);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-// Finds the entry with the key inside the bucket the hash selects.  src: reasoned name
+// Finds the entry with the key inside the bucket the hash selects.
 static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t hash)
 {
     HashEntry* result = 0;
@@ -419,7 +420,7 @@ static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t
 
 // Points the object's owner at the object registered for it, or at itself.
 // src: RTTI (NiPSysModifierCtlr vtable slot 32), reasoned name
-void NiPSysModifierCtlr_ResolveOwner(TableObject* object, HashTable* table)
+void NiPSysModifierCtlr_ProcessClone(TableObject* object, HashTable* table)
 {
     NiSingleInterpController_ProcessClone(object, table);
 

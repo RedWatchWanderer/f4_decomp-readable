@@ -578,8 +578,8 @@ namespace UIUtils
 	void PlayMenuSound(const char* apSound);
 }
 
-// src: PC_PDB_2019 0x140699220 (MapCategoryToGroup)
-int MapCategoryToGroup(int aiCategory);
+// src: PC_PDB_2019 0x140699220 (ActionPoints_GetAttackAction)
+int ActionPoints_GetAttackAction(int aiCategory);
 
 // src: PDB 1.10.155 (class VATS: the queue member)
 class VATS
@@ -692,7 +692,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 
 	bool bCanQueue = (weapon.pObject == 0 && pammo == 0)
 		|| (weapon.pObject != 0 && ((pammo != 0 && iInventoryAmmoTotal > (int)uiQueuedAmmoUsed) || (unsigned int)(static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType + 1) <= 7));
-	int iGroup = MapCategoryToGroup(weapon.pObject != 0 ? static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType : WEAPON_HAND_TO_HAND);
+	int iGroup = ActionPoints_GetAttackAction(weapon.pObject != 0 ? static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType : WEAPON_HAND_TO_HAND);
 	if (!bCanQueue)
 	{
 		SendHUDMessage::ShowHUDMessage(sNoAmmo_uValue_str, 0, true, true);

@@ -374,10 +374,11 @@ bool bnet_HttpResponse_HasError(Object* object)
 }   // namespace ns_bnet_HttpResponse_HasError
 
 // @f4 0x142682e60
+// src: PDB 1.10.155 name bnet::HttpResponse::IsSmaller.
 bool __cdecl bnet_BasicSubString_char_operator_lt_2(const void* value, const wchar_t* text);
 
 // src: reasoned tail-call wrapper for the wide-string match at 0x142682210
-bool __cdecl CompareWithWideStringThunk(const void* value, const wchar_t* text)
+bool __cdecl bnet_HttpResponse_IsSmaller(const void* value, const wchar_t* text)
 {
     return bnet_BasicSubString_char_operator_lt_2(value, text);
 }

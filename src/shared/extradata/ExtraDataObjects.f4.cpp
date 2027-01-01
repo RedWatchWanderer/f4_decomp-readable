@@ -4767,7 +4767,7 @@ public:
 };
 
 // Fills a new breakable-object extra from the 3D's breakable nodes (name from the shared symbol map)
-bool ValidateAndProcessEntries(void* apExtra, void* ap3D);
+bool ExtraObjectBreakable_Initialize(void* apExtra, void* ap3D);
 
 // src: PC_PDB_2019 (class name)
 class ExtraStartingPosition : public BSExtraData {
@@ -4807,7 +4807,7 @@ void ExtraObjectBreakable::InitializeBreakableData(TESObjectREFR& arRefr)
         static_cast<ExtraObjectBreakable*>(arRefr.spExtraList->GetByTypeLocked(kExtraData_ObjectBreakable));
     if (!pExtra) {
         ExtraObjectBreakable* pNew = new ExtraObjectBreakable();
-        if (ValidateAndProcessEntries(pNew, p3D)) {
+        if (ExtraObjectBreakable_Initialize(pNew, p3D)) {
             arRefr.spExtraList->AddExtra(pNew);
             arRefr.AddChange(0x80000000);
             arRefr.AddChange(4);

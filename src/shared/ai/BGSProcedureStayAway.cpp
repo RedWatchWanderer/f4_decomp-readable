@@ -398,7 +398,8 @@ void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)
 }   // namespace ns_BGSProcedureStayAway_ProcessHigh
 
 // @f4 0x140027cc0  shared/ai/BGSProcedureStayAway.cpp:414
-void FUN_0(BSTArrayHeapAllocator* allocators)
+// src: PDB 1.10.155 name BGSProcedureStayAwayExecState::RecycleChildren.
+void BGSProcedureStayAwayExecState_RecycleChildren(BSTArrayHeapAllocator* allocators)
 {
     BSTArrayHeapAllocator* allocator = allocators + 2;
     if (allocator->data) {

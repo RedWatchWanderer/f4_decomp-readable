@@ -2086,8 +2086,8 @@ unsigned int ClipGeneratorData::QMirrored() {
 }
 
 // @f4 0x1406a6550  bsanimation/bslinearinterpolator.h:115
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
+// src: PDB 1.10.155 name BSTInterpolatorData::QPtr; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint64_t BSTInterpolatorData_NiPoint3_QPtr(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffe;
 }
 

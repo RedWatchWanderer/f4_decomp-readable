@@ -24835,10 +24835,11 @@ void State::exec_setlocal0()
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_setlocal0
 
 // @f4 0x1420ecdf0  Scaleform/gfx/as3/as3_codeexecute.cpp:1813
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::VM::exec_setlocal0.
 extern void Scaleform_GFx_AS3_Value_Pick_AS3_All(void* owner, void* entry);
 
-// src: reasoned name; releases the current entry and rewinds a thirty-two-byte cursor.
-void ReleaseAndRewindEntryCursor(void* state)
+// description (ours): releases the current entry and rewinds a thirty-two-byte cursor.
+void Scaleform_GFx_AS3_VM_exec_setlocal0(void* state)
 {
     char** cursor = reinterpret_cast<char**>(static_cast<char*>(state) + 0x40);
     void* owner = *reinterpret_cast<void**>(static_cast<char*>(state) + 0x68);

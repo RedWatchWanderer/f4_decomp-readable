@@ -970,7 +970,7 @@ public:
 };
 
 extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-void* GetIndexedStackNodeValue(const void* item, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* item, unsigned int index);
 
 class InventoryUserUIInterfaceEntry {
     class StackIndexArray {
@@ -1055,7 +1055,7 @@ void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& 
         const unsigned int stackIndex = arEntry.usStackIndexA[0];
         TESForm* form = apItem->pObject;
         const unsigned int itemCount = count;
-        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(GetIndexedStackNodeValue(apItem, stackIndex));
+        const ExtraDataList* stackExtra = static_cast<const ExtraDataList*>(BGSInventoryItem_GetExtraDataAt(apItem, stackIndex));
         LoadInventoryItem(form, stackExtra, itemCount);
     }
 }
@@ -1828,8 +1828,8 @@ void Inventory3DManager::StartMouseRotation()
 }   // namespace ns_Inventory3DManager_StartMouseRotation
 
 // @f4 0x14128b830  game/interface/Inventory3DManager.cpp:886
-// src: REASONED sets the field to the observed constant.
-void SetByteAt139To0(layout::Inventory3DManager* fields) {
+// src: PDB 1.10.155 name Inventory3DManager::StopMouseRotation; description (ours): sets the field to the observed constant.
+void Inventory3DManager_StopMouseRotation(layout::Inventory3DManager* fields) {
     fields->bMouseRotation = false;
 }
 

@@ -1335,7 +1335,7 @@ public:
     void ReplaceTagsInString(BSString& text) const;
 };
 
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
 
 class ExtraDataList {
 public:
@@ -1344,7 +1344,7 @@ public:
 
 template <> inline ExtraTextDisplayData* ExtraDataList::GetByType<ExtraTextDisplayData>() const
 {
-    return static_cast<ExtraTextDisplayData*>(GetTextDisplayDataExtraData(this));
+    return static_cast<ExtraTextDisplayData*>(ExtraDataList_GetTextData(this));
 }
 
 

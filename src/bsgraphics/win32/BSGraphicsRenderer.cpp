@@ -1187,10 +1187,11 @@ void Renderer::ResizeWindow(unsigned int auiIndex, unsigned int auiWidth, unsign
 }   // namespace ns_BSGraphics_Renderer_ResizeWindow
 
 // @f4 0x141d0a960  bsgraphics/win32/BSGraphicsRenderer.cpp:2482
+// src: PDB 1.10.155 name BSGraphics::Renderer::ResizeWindow0.
 // name: caller strings iLocation X/Y:Display
 
-// src: reasoned name (stores a new cell/coordinate pair unless already set or unchanged)
-void SetPendingWindowLocation(layout::BSGraphics_Renderer* self, uint32_t auiWidth, uint32_t auiHeight)
+// description (ours): (stores a new cell/coordinate pair unless already set or unchanged)
+void BSGraphics_Renderer_ResizeWindow0(layout::BSGraphics_Renderer* self, uint32_t auiWidth, uint32_t auiHeight)
 {
     if (self->Data.bAppFullScreen != 0)
         return;
@@ -11763,10 +11764,10 @@ void BSGraphics_Renderer_RasterStateSetScissorRect_uint(void*, unsigned int auiL
 // @f4 0x141d11c30  bsgraphics/win32/BSGraphicsRenderer.cpp:8224
 namespace ns_BSGraphics_Renderer_CreateOcclusionQuery {
 extern uint8_t BSGraphics_OcclusionQueryPool;
-void* BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next(void*);
+void* BSTLocklessQueue_PtrMultiProdCons_OcclusionQuery_512_Next(void*);
 
 void* BSGraphics_Renderer_CreateOcclusionQuery(void) {
-    return BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next(&BSGraphics_OcclusionQueryPool);
+    return BSTLocklessQueue_PtrMultiProdCons_OcclusionQuery_512_Next(&BSGraphics_OcclusionQueryPool);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateOcclusionQuery
 
@@ -25000,7 +25001,7 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0* ring)
 // @f4 0x141d203c0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueue {
     void* QueueA[512];
     volatile long uiQueueStart;
@@ -25010,7 +25011,7 @@ struct RingQueue {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(RingQueue* q)
+void* BSTLocklessQueue_PtrMultiProdCons_OcclusionQuery_512_Next(RingQueue* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;

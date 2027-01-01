@@ -1147,11 +1147,12 @@ void* ConcreteFormFactory_TESObjectTREE_40_GetFormName(ConcreteFormFactory_TESOb
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormName
 
 // @f4 0x140347f10  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: TESObjectTREE factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetTESObjectTREEFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_TESObjectTREE_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
 }

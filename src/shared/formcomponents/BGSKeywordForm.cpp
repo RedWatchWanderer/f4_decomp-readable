@@ -114,6 +114,7 @@ void BGSKeywordForm_InitComponent()
 }
 
 // @f4 0x1401412e0  shared/formcomponents/BGSKeywordForm.cpp:215
+// src: PDB 1.10.155 name BGSKeywordForm::GetInstanceKeywordData.
 inline void *QueryOptionalObject(void *object) {
   if (object) {
     return reinterpret_cast<TBO_InstanceData*>(object)->GetKeywordData();
@@ -122,7 +123,7 @@ inline void *QueryOptionalObject(void *object) {
 }
 
 // src: reasoned optional virtual result with a caller-provided fallback.
-void *QueryObjectOrFallback(void *fallback, void *apData) {
+void *BGSKeywordForm_GetInstanceKeywordData(void *fallback, void *apData) {
   void *pkwform = QueryOptionalObject(apData);
   return pkwform ? pkwform : fallback;
 }

@@ -2104,7 +2104,7 @@ struct Ctx
 };
 
 void* BGSKeyword_GetTypedKeywordByIndex(uint32_t kind, uint32_t id);
-int Find_BuildABot(Segmented* array, BuildABot_ModTreeNode** obj, Ctx** ctx);
+int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(Segmented* array, BuildABot_ModTreeNode** obj, Ctx** ctx);
 BuildABot_ModTreeNode** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(Segmented* array);
 
 int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, BuildABot_ModTreeNode* apModTreeNode)
@@ -2118,7 +2118,7 @@ int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, BuildABot_ModTreeNode* 
     for (; it != last; ++it)
     {
         Item* item = *it;
-        if (item && BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, item->id) == *key && Find_BuildABot(array, &apModTreeNode, &scratch) == -1)
+        if (item && BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, item->id) == *key && Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(array, &apModTreeNode, &scratch) == -1)
         {
             BuildABot_ModTreeNode** slot = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(array);
             if (slot)
@@ -2153,7 +2153,7 @@ uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(lambda_8ec9fe3a* self, char*
 // @f4 0x140baf760  game/interface/menus/RobotModMenu.cpp:831
 namespace ns_RobotModMenu_lambda_e93a25ee_operator_call {
 extern "C" void* BGSKeyword_GetTypedKeywordByIndex(uint32_t a, uint32_t b);
-extern "C" int Find_BuildABot(void* a, void* b, void** out);
+extern "C" int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(void* a, void* b, void** out);
 extern "C" void* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(void* a);
 
 struct Cls {
@@ -2172,7 +2172,7 @@ extern "C" int RobotModMenu_lambda_e93a25ee_operator_call(Cls* self, Cls* other)
             void* rdi = self->unk10;
             void* rbx = self->unk08;
             void* out;
-            if (Find_BuildABot(rbx, rdi, &out) == -1) {
+            if (Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(rbx, rdi, &out) == -1) {
                 void* rax2 = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(rbx);
                 if (rax2 != nullptr) {
                     *reinterpret_cast<void**>(rax2) = *reinterpret_cast<void**>(rdi);
@@ -3511,7 +3511,7 @@ int32_t Find_BSTEventSink_ActorCPMEvent(BSTArray_BSTEventSink_ActorCPMEvent__ptr
 
 // @f4 0x140bb1f60  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -3551,8 +3551,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(SegmentedPointerArray* array, void* const* value)
 {
     unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -4527,7 +4527,7 @@ struct Node
 };
 
 extern "C" void* BGSKeyword_GetTypedKeywordByIndex(int a, unsigned short b);
-extern "C" int Find_BuildABot(Arena* arena, SegmentedArray* list, void** result);
+extern "C" int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(Arena* arena, SegmentedArray* list, void** result);
 extern "C" Node* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(Arena* arena);
 
 class ModArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -4550,7 +4550,7 @@ int BSTArray_ForEach_lambda_e93a25ee(const ModArray* mods, const Functor* functo
         SegmentedArray* list = functor->apModTreeNode;
         Arena* arena = functor->modNodeA;
         void* found;
-        if (Find_BuildABot(arena, list, &found) != -1)
+        if (Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(arena, list, &found) != -1)
             continue;
         Node* node = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(arena);
         if (node != 0)
@@ -7654,8 +7654,8 @@ uint32_t ActorState::ActorState_GetHeadTracking()
 }   // namespace ns_ActorState_GetHeadTracking
 
 // @f4 0x140bb5b40  game/interface/BuildABot.h:85
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt30Positive(const layout::BuildABot_ModTreeNode* fields) {
+// src: PDB 1.10.155 name BuildABot::ModTreeNode::GetModsAvailable; description (ours): compares the selected unsigned field with zero.
+bool BuildABot_ModTreeNode_GetModsAvailable(const layout::BuildABot_ModTreeNode* fields) {
     return fields->AvailableModA.iSize > 0;
 }
 
@@ -8155,6 +8155,7 @@ int BSTHashMapBase_QSize_BGSKeyword_uint(const int* bounds)
 }
 
 // @f4 0x140bb5fe0  bscore/BSTObjectArena.h:154
+// src: PDB 1.10.155 name BSTObjectArena::QSize.
 struct ObjectWithValue38 {
   void *pScrapHeap;
   void *pHead;
@@ -8166,8 +8167,8 @@ struct ObjectWithValue38 {
   uint32_t Size;
 };
 
-// src: reasoned name: reads the 32-bit value at offset 0x38.
-uint32_t ReadValue38(const ObjectWithValue38 *object) {
+// description (ours): reads the 32-bit value at offset 0x38.
+uint32_t BSTObjectArena_ModTreeNode_ptr_BSTObjectArenaScrapAlloc_QSize(const ObjectWithValue38 *object) {
   return object->Size;
 }
 

@@ -539,8 +539,8 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
 }   // namespace ns_HeapSort_unsigned_short_BSTArrayHeapAllocator
 
 // @f4 0x14250dda0  bscore/bstarrayalg.h:305
-// src: REASONED reports whether an entry has a matching key.
-bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
+// src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
+bool IsInArray_unsigned_short_ArrayEqualFunctor_unsigned_short(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
@@ -762,8 +762,8 @@ uint32_t BSTArrayUshortBSTArrayHeapAllocatorPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_ushort
 
 // @f4 0x14250e140  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize2(layout::BSTArray_unsigned_short* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_unsigned_short_BSScrapArrayAllocator_MoveItems(layout::BSTArray_unsigned_short* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(array) + 0x18)->MoveItems(array->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 0x2);
 }
 

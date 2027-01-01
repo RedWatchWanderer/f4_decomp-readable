@@ -459,8 +459,8 @@ extern uint32_t formEnumString_63_iFormString;
 extern uint32_t formEnumString_77_iFormString;
 }
 
-unsigned int PackCellBlockCoordinates(int aiX, int aiY);
-unsigned int PackCellSubBlockCoordinates(int aiX, int aiY);
+unsigned int TESObjectCELL_CalcExtGroupBlockKey(int aiX, int aiY);
+unsigned int TESObjectCELL_CalcExtGroupSubBlockKey(int aiX, int aiY);
 
 struct FileBlock64 {
     uint64_t Q0;
@@ -558,8 +558,8 @@ bool TESWorldSpace::FindCellInFile(TESFile* apFile, int aiX, int aiY) {
     }
 
     bool bFound = false;
-    uint32_t iblockkey = PackCellBlockCoordinates(aiX, aiY);
-    uint32_t isubblockkey = PackCellSubBlockCoordinates(aiX, aiY);
+    uint32_t iblockkey = TESObjectCELL_CalcExtGroupBlockKey(aiX, aiY);
+    uint32_t isubblockkey = TESObjectCELL_CalcExtGroupSubBlockKey(aiX, aiY);
 
     if (apFile != NULL && apFile->FindForm(this)) {
         apFile->NextForm(true);
@@ -1135,8 +1135,8 @@ bool TESWorldSpace::CantTravelFrom() const
 }   // namespace ns_TESWorldSpace_CantTravelFrom
 
 // @f4 0x140493180  shared/tesforms/world/TESWorldSpace.cpp:2399
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask2(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetCantTravelFrom; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x2;
     } else {
@@ -1195,8 +1195,8 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 }   // namespace ns_TESWorldSpace_PlayerFollowersCantWarpHere
 
 // @f4 0x1404931e0  shared/tesforms/world/TESWorldSpace.cpp:2420
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt8CMask1(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetPlayerFollowersCantWarpHere; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[140] |= 0x1;
     } else {
@@ -1361,8 +1361,8 @@ bool TESWorldSpace::GetNoLODWater() const
 }   // namespace ns_TESWorldSpace_GetNoLODWater
 
 // @f4 0x1404932d0  shared/tesforms/world/TESWorldSpace.cpp:2502
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask8(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoLODWater; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x8;
     } else {
@@ -1388,8 +1388,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoLand() const
 }   // namespace ns_TESWorldSpace_GetNoLand
 
 // @f4 0x140493310  shared/tesforms/world/TESWorldSpace.cpp:2519
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask10(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoLand; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x10;
     } else {
@@ -1415,8 +1415,8 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 }   // namespace ns_TESWorldSpace_GetNoSky
 
 // @f4 0x140493350  shared/tesforms/world/TESWorldSpace.cpp:2536
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoSky; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoSky(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x20;
     } else {
@@ -1425,14 +1425,14 @@ void SetByteBitAt88Mask20(uint8_t* fields, bool enabled) {
 }
 
 // @f4 0x140493370  shared/tesforms/world/TESWorldSpace.cpp:2546
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightByteAt88By7(const layout::TESWorldSpace* fields) {
+// src: PDB 1.10.155 name TESWorldSpace::GetNoGrass; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESWorldSpace_GetNoGrass(const layout::TESWorldSpace* fields) {
     return static_cast<uint32_t>(fields->cFlags) >> 0x7;
 }
 
 // @f4 0x140493390  shared/tesforms/world/TESWorldSpace.cpp:2553
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt88Mask80(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWorldSpace::SetNoGrass; description (ours): sets or clears one field bit according to the requested state.
+void TESWorldSpace_SetNoGrass(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[136] |= 0x80;
     } else {
@@ -2953,6 +2953,7 @@ void TESWorldSpace_FindClosestLandingZones(void*, NiPoint3* arLocation, Arg2* ar
 }   // namespace ns_TESWorldSpace_FindClosestLandingZones
 
 // @f4 0x140495920  shared/tesforms/world/TESWorldSpace.cpp:3560
+// src: PDB 1.10.155 name TESWorldSpace::FindClosestPerch.
 struct __declspec(align(16)) QueryPoint4 {
   float x;
   float y;
@@ -2965,7 +2966,7 @@ struct PositionQuery {
 };
 extern void TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(void *owner, PositionQuery *query);
 // src: reasoned — resolves a result from a position and the shared query scale.
-void *QueryResultAtPosition(void *owner, const float *arLocation) {
+void *TESWorldSpace_FindClosestPerch(void *owner, const float *arLocation) {
   PositionQuery functor = {{arLocation[0], arLocation[1], arLocation[2], FLT_MAX},
                          0};
   TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &functor);
@@ -4712,14 +4713,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESWorldSpace_lambda_5f31e5a4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -4730,7 +4731,7 @@ bool TESWorldSpace_lambda_5f31e5a4_operator_call(void* unused, Record** aHandle)
 namespace ns_TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -4739,7 +4740,7 @@ bool TESWorldSpace_lambda_5f31e5a4_helper_func_cdecl(ManagedObject* const& aHand
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;

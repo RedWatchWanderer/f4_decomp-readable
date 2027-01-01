@@ -96,7 +96,6 @@ static inline BNetPayload* AllocPayload() {
 }
 
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
-// src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::ApplyResponse(BNetHttpResponse* resp) {
     bnet_HttpRequest_SetResponseInfo_ExternalAccountInfo(this, resp);
     uint32_t status = resp->statusCode;

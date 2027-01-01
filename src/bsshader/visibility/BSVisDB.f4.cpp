@@ -100,7 +100,7 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(void* queue);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(void* queue);
 extern void BSResource_Streamer_ScheduleRequest_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
@@ -123,7 +123,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
-    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_128_Next(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {

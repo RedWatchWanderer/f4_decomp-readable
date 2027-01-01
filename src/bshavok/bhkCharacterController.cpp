@@ -2599,8 +2599,8 @@ void* bhkCharacterController::bhkCharacterController_GetBSReference(uint32_t aiK
 }   // namespace ns_bhkCharacterController_GetBSReference
 
 // @f4 0x141d99810  bshavok/bhkCharacterController.cpp:2453
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt37CToBF800000(uint32_t* fields) {
+// src: PDB 1.10.155 name bhkCharacterController::DisableLODDistanceCheck; description (ours): sets the field to the observed constant.
+void bhkCharacterController_DisableLODDistanceCheck(uint32_t* fields) {
     fields[223] = 0xbf800000;
 }
 

@@ -237,13 +237,14 @@ extern "C" void* TESTrapListener_GetListener(Cell* self)
 }
 
 // @f4 0x140641050  shared/havok/TESTrapListener.cpp:899
-// The state object reached through the owner's slot at 0xe0.  src: reasoned name
+// src: PDB 1.10.155 name TESTrapListener::CheckTargetValid.
+// The state object reached through the owner's slot at 0xe0.
 struct TargetState {
     char pad00[0x1a];
     uint8_t cFormType;  // 0x1a
 };
 
-// The owner of one target state.  src: reasoned name
+// The owner of one target state.
 struct TargetOwner {
     char pad00[0xe0];
     TargetState* data_pObjectReference;  // 0xe0
@@ -251,8 +252,8 @@ struct TargetOwner {
 
 extern "C" bool TESObjectACTI_GetCanInteract(void* arg, TargetOwner* owner);
 
-// Hands the check to the target's own handler for the interactive kind, otherwise succeeds.  src: reasoned name
-bool TargetOwner_Check(TargetOwner* owner, void* arg)
+// Hands the check to the target's own handler for the interactive kind, otherwise succeeds.
+bool TESTrapListener_CheckTargetValid(TargetOwner* owner, void* arg)
 {
     if (owner->data_pObjectReference->cFormType == 0x1b)
         return TESObjectACTI_GetCanInteract(arg, owner);

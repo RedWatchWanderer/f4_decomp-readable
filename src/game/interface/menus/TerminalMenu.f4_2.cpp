@@ -3104,7 +3104,7 @@ public:
     void ReplaceTagsInString(BSStringT<char, -1, DynamicMemoryManagementPol>& text) const;
 };
 
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
 
 template <class T>
 class BSTSmartPointer {
@@ -3255,7 +3255,7 @@ BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_o
             itemtext.Set(buffer.GetPtr(), 0);
         }
         if (TerminalMenuUtils_spTerminalRef) {
-            BSExtraData* extra = GetTextDisplayDataExtraData(TerminalMenuUtils_spTerminalRef->extraList);
+            BSExtraData* extra = ExtraDataList_GetTextData(TerminalMenuUtils_spTerminalRef->extraList);
             if (extra) {
                 static_cast<ExtraTextDisplayData*>(extra)->ReplaceTagsInString(itemtext);
             }

@@ -1471,8 +1471,8 @@ void NiCollisionData::SetPropagationMode(uint32_t ePropagation)
 }   // namespace ns_NiCollisionData_SetPropagationMode
 
 // @f4 0x141be1220  gamebryo/corelibs/nicollision/NiOBBRoot.inl:32
-// src: REASONED copies the observed fields in order.
-void CopyDword0To1CAnd4To20And8To24(uint32_t* dest, const uint32_t* velocity) {
+// src: PDB 1.10.155 name NiOBBRoot::SetVelocity; description (ours): copies the observed fields in order.
+void NiOBBRoot_SetVelocity(uint32_t* dest, const uint32_t* velocity) {
     dest[7] = velocity[0];
     dest[8] = velocity[1];
     dest[9] = velocity[2];

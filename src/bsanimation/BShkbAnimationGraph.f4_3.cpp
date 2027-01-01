@@ -182,7 +182,7 @@ public:
     uint64_t unknown118;
 };
 
-int FormatFixedString260(FixedStringBuffer260* apBuffer, const char* apFormat, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260* apBuffer, const char* apFormat, ...);
 
 namespace BSResource
 {
@@ -1255,7 +1255,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
 
                 BSStaticStringT<260> filePath;
                 BSStaticStringT<260> identifierFilename;
-                FormatFixedString260(
+                BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(
                     reinterpret_cast<FixedStringBuffer260*>(&identifierFilename),
                     "%llu.txt",
                     initData.pIdentifier->ulIdentifier);

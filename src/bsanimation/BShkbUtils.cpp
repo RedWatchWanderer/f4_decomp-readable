@@ -2848,7 +2848,7 @@ public:
 
 // The segmented-array search; the third argument is a stack out-slot.
 // src: traced callee 0x1417094a0
-extern "C" int Find_LoadedBehavior(const void* apArray, const void* const* apValue, void* apExtra);
+extern "C" int Find_LoadedBehavior_ArrayEqualFunctor_LoadedBehavior(const void* apArray, const void* const* apValue, void* apExtra);
 
 // The arena's reserve.  src: traced callee 0x14170ec50
 extern "C" void* BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve(const void* apArena);
@@ -2861,7 +2861,7 @@ template <class T, class Alloc, unsigned int N>
 unsigned int AddUnique(BSTObjectArena<T, Alloc, N>& arObjectArena, const T& arValue)
 {
     uintptr_t extra;
-    unsigned int uielementIndex = (unsigned int)Find_LoadedBehavior(&arObjectArena,
+    unsigned int uielementIndex = (unsigned int)Find_LoadedBehavior_ArrayEqualFunctor_LoadedBehavior(&arObjectArena,
                                                     (const void* const*)&arValue, &extra);
     if (uielementIndex == 0xFFFFFFFF)
     {
@@ -2978,7 +2978,7 @@ uint32_t BSCRC32_CRC_BSResource_Entry_BSAnimationDBData_BShkbUtils_2(uint64_t* a
 
 // @f4 0x1417094a0  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -3018,8 +3018,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_LoadedBehavior_ArrayEqualFunctor_LoadedBehavior(SegmentedPointerArray* array, void* const* value)
 {
     unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();

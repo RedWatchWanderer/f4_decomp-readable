@@ -454,7 +454,7 @@ extern void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer *);
 struct RecordQueue {
   BSSystemMonitorMessageMemOps_MemOp *QueueA[2048];
   char cursors[0x200];
-  BSSystemMonitorMessageMemOps_MemOp *BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps();
+  BSSystemMonitorMessageMemOps_MemOp *BSTLocklessQueue_PtrMultiProdCons_MemOp_2048_Next();
   void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(BSSystemMonitorMessageMemOps_MemOp *);
 };
 struct BSSocketServer {
@@ -518,7 +518,7 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
   while (running) {
     WaitForSingleObjectEx(available, timedWait ? 1000 : ~0ul,
                           false);
-    while (BSSystemMonitorMessageMemOps_MemOp *record = pending.BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps()) {
+    while (BSSystemMonitorMessageMemOps_MemOp *record = pending.BSTLocklessQueue_PtrMultiProdCons_MemOp_2048_Next()) {
       packet->records[packet->count] = *record;
       ++packet->count;
       recycled.BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(record);
@@ -2326,6 +2326,7 @@ void BSTArray_MoveItems_BSSysMonFrameCaptured(CharPtrArray* array, uint32_t aiDe
 }   // namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured
 
 // @f4 0x1429295e0  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -2338,8 +2339,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_MemOp_2048_Next(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;

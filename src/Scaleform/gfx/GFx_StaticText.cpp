@@ -951,8 +951,8 @@ StaticTextRecord* StaticTextRecordList::Scaleform_GFx_StaticTextRecordList_AddRe
 }   // namespace ns_Scaleform_GFx_StaticTextRecordList_AddRecord
 
 // @f4 0x1422feda0  Scaleform/gfx/GFx_StaticText.h:81
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt178Mask2(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Scaleform::GFx::StaticTextCharacter::AdvanceFrame; description (ours): sets or clears one field bit according to the requested state.
+void Scaleform_GFx_StaticTextCharacter_AdvanceFrame(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[376] |= 0x2;
     } else {
@@ -2087,8 +2087,8 @@ int   StaticTextSnapshotData::FindTextA(UPInt start, const char* query, bool bca
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_FindTextA
 
 // @f4 0x1422ff890  Scaleform/gfx/GFx_TextFieldDef.h:237
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword20To0And24To4And28To8And2CToC(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::GFx::StaticTextDef::GetBoundsLocal; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_GFx_StaticTextDef_GetBoundsLocal(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[8];
     dest[1] = src[9];
     dest[2] = src[10];

@@ -578,7 +578,7 @@ struct Entry
 
 void* BGSInventoryInterface_RequestInventoryItem(void* owner, const Key* key) throw();
 void* BaseExtraList_GetExtraData(void* entries, uint8_t kind) throw();
-void* GetIndexedStackNodeValue(const void* stack, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* stack, unsigned int index);
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern Key InventoryUserUIInterface_INVALID_ENTRY;
@@ -610,7 +610,7 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
     void* owner = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
     if (owner)
     {
-        Node* node = (Node*)GetIndexedStackNodeValue(owner, *key->Name());
+        Node* node = (Node*)BGSInventoryItem_GetExtraDataAt(owner, *key->Name());
         if (node)
         {
             void* found;
@@ -1623,7 +1623,7 @@ struct Entry
 
 BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(void* owner, const Key* key) throw();
 void* ExtraDataList_GetInstanceData(void* node) throw();
-void* GetIndexedStackNodeValue(const void* stack, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* stack, unsigned int index);
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern Key InventoryUserUIInterface_INVALID_ENTRY;
@@ -1659,7 +1659,7 @@ void CookingMenu::ExamineMenu_SetDataForConditionCheck()
     void* first;
     if (owner)
     {
-        pextraList = GetIndexedStackNodeValue(owner, *key->Name());
+        pextraList = BGSInventoryItem_GetExtraDataAt(owner, *key->Name());
         first = owner->pObject;
     }
     else

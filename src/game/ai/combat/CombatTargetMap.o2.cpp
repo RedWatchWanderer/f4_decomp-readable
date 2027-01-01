@@ -118,7 +118,7 @@ struct StaticSlot {
     void* vtable;
 };
 
-int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+int CombatPathingRequestGeneric_GetClassType();
 void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(StaticSlot* slot, int value);
 void AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(StaticSlot* slot, int value);
 void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(StaticSlot* slot);
@@ -140,8 +140,8 @@ extern char AutoRegisterCombatPathingRequestGeneric_vftable_22;
 
 // Static initialiser: sets up six registered slots and their vtables, then registers cleanup.
 void init_autoRegisterCombatPathingRequestFindTargetLocation() {
-    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
-    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation_at_8, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
+    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation, CombatPathingRequestGeneric_GetClassType());
+    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation_at_8, CombatPathingRequestGeneric_GetClassType());
     AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation_at_10);
     autoRegisterCombatPathingRequestFindTargetLocation.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_17;
     autoRegisterCombatPathingRequestFindTargetLocation_at_8.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_18;

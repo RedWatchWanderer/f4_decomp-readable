@@ -2744,8 +2744,8 @@ extern uint32_t hPlayer;
 
 void* BGSRefAlias_QDisplayName(BGSBaseAlias* alias);
 bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
-void AssignStaticFixedString(void* data);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
+void ExtraTextDisplayData_ClearCachedName(void* data);
 
 struct TextDataClearFunc {
     int operator()(BGSBaseAlias* apAlias);
@@ -2797,9 +2797,9 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
     if (found == 0)
         return 1;
 
-    BSExtraData* textData = GetTextDisplayDataExtraData(found->spExtraList);
+    BSExtraData* textData = ExtraDataList_GetTextData(found->spExtraList);
     if (textData != 0)
-        AssignStaticFixedString(textData);
+        ExtraTextDisplayData_ClearCachedName(textData);
 
     BSHandleRefObject* counter = &found->counter;
     long remaining = _InterlockedExchangeAdd(&counter->m_uiRefCount, -1) - 1;
@@ -4104,10 +4104,11 @@ uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::AddUninitialized()
 }   // namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1405f20f0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+uint32_t BSTArray_BSPointerHandle_TESObjectREFR_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
@@ -7988,8 +7989,8 @@ unsigned int BSTSmallArrayHeapAllocator_4_QAllocSize(const unsigned int* value)
 }
 
 // @f4 0x1405f56b0  shared/tesforms/character/BGSBaseAlias.h:98
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt1EBy1(const uint16_t* fields) {
+// src: PDB 1.10.155 name BGSBaseAlias::QAllowCleared; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSBaseAlias_QAllowCleared(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[15]) & 0x1;
 }
 
@@ -9101,13 +9102,13 @@ bool BSTHashMapBase_Remove_uint_BSTDefaultScatterTable(UnkOwner* a_this, const u
 
 // @f4 0x1405f6780  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESFile {
-void BSTScatterTableKernel_ConditionalRemoveAt_TESFile(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
+void BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
 
 void BSTHashMapBase_Remove_TESFile(char* apThis, unsigned __int64* aKey)
 {
 	void* pOut;
 	char* pBase = apThis + 8;
-	BSTScatterTableKernel_ConditionalRemoveAt_TESFile(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
+	BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESFile
 
@@ -9124,12 +9125,12 @@ uintptr_t BSTScatterTableKernel_Remove_BSTScatterTableDefaultKVStorage_BSTScatte
 
 // @f4 0x1405f67d0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESFile {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESFile(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESFile(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESFile(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESFile
 
@@ -9597,8 +9598,8 @@ void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast(void* storage, 
 }
 
 // @f4 0x1405f6e40  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_BSPointerHandle_TESObjectREFR_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -9699,12 +9700,12 @@ void* BSTScatterTableBase_RemoveImpl_uint_BSTScatterTableDefaultKVStorage(BSTSca
 
 // @f4 0x1405f6fd0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESFile {
-void BSTScatterTableKernel_ConditionalRemoveAt_TESFile(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
+void BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
 
 void BSTScatterTableBase_RemoveImpl_TESFile(char* apThis, unsigned __int64* aKey)
 {
 	void* pOut;
-	BSTScatterTableKernel_ConditionalRemoveAt_TESFile(apThis, *reinterpret_cast<void**>(apThis + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
+	BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(apThis, *reinterpret_cast<void**>(apThis + 0x20), static_cast<unsigned int>(*aKey >> 3), aKey, &pOut);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESFile
 
@@ -10320,8 +10321,8 @@ void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, ui
 }
 
 // @f4 0x1405f7ce0  shared/tesforms/world/TESObjectREFR.h:1867
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToD0And4ToD4And8ToD8(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name TESObjectREFR::SetLocationOnReferenceSimple; description (ours): copies the observed fields in order.
+void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* src) {
     dest[52] = src[0];
     dest[53] = src[1];
     dest[54] = src[2];

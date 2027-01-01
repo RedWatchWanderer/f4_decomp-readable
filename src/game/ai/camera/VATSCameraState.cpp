@@ -178,8 +178,8 @@ void VATSCameraState_End(VATSCameraState* apThis)
 }   // namespace ns_VATSCameraState_End
 
 // @f4 0x1412571b0  game/ai/camera/VATSCameraState.cpp:209
-// src: REASONED copies the observed fields in order.
-void CopyDword3CTo0And40To4And44To8(const uint32_t* src, uint32_t* arTranslation) {
+// src: PDB 1.10.155 name VATSCameraState::GetTranslation; description (ours): copies the observed fields in order.
+void VATSCameraState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
     arTranslation[0] = src[15];
     arTranslation[1] = src[16];
     arTranslation[2] = src[17];
@@ -200,8 +200,8 @@ void VATSCameraState_SetCameraRotation(VATSCameraState_SetCameraRotation_Param* 
 }
 
 // @f4 0x1412571f0  game/ai/camera/VATSCameraState.cpp:225
-// src: REASONED copies the observed fields in order.
-void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* arTranslation) {
+// src: PDB 1.10.155 name VATSCameraState::SetCameraTranslation; description (ours): copies the observed fields in order.
+void VATSCameraState_SetCameraTranslation(uint32_t* dest, const uint32_t* arTranslation) {
     dest[15] = arTranslation[0];
     dest[16] = arTranslation[1];
     dest[17] = arTranslation[2];

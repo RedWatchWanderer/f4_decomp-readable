@@ -1058,7 +1058,7 @@ void* MagicItem_GetMagicItemByNumericID()
 namespace ns_MagicItem_GetAVEffect {
 struct EffectSetting { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* data_pProjectileBase; };
 struct EffectItem { char pad[0x10]; EffectSetting* pEffectSetting; };
-float EffectItem_GetCost(const void* entry, void* context);   // GetAdjustedNonnegativeAmount
+float EffectItem_GetCost(const void* entry, void* context);   // EffectItem_GetCost
 
 class MagicItem {
 public:
@@ -2164,7 +2164,7 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apActor, ...);
 };
 
-float GetAdjustedNonnegativeAmount(const void* apEffect, void* apActor);
+float EffectItem_GetCost(const void* apEffect, void* apActor);
 
 class MagicItem : public TESForm
 {
@@ -2212,7 +2212,7 @@ float MagicItem::GetCost(Actor* apActor) const
         for (uint32_t i = 0; i < listOfEffects.size; ++i)
         {
             if (!listOfEffects[i]->pEffectSetting->flags.noCost)
-                resultcost += GetAdjustedNonnegativeAmount(listOfEffects[i], pskillActor);
+                resultcost += EffectItem_GetCost(listOfEffects[i], pskillActor);
         }
     }
 
@@ -2237,10 +2237,11 @@ void MagicItem_AdjustCost()
 }
 
 // @f4 0x140079000  shared/magic/MagicItem.cpp:722
+// src: PDB 1.10.155 name MagicItem::GetUsageMonitorEffect.
 extern "C" void* EffectSettingCollection_GetUsageMonitorEffectSetting();
 
-// src: reasoned name from the lookup by entry identity.
-void* FindEntryForCurrentIdentity(void* owner)
+// description (ours): from the lookup by entry identity.
+void* MagicItem_GetUsageMonitorEffect(void* owner)
 {
     unsigned char* bytes = static_cast<unsigned char*>(owner);
     BSTArrayHeapAllocator& allocator =
@@ -4594,8 +4595,8 @@ void* MagicItem::MagicItem_QEffect(uint32_t ai)
 }   // namespace ns_MagicItem_QEffect
 
 // @f4 0x14007b550  shared/magic/MagicItemFindFunctor.h:48
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt8BelowWithFFFFFFFF(const uint32_t* fields) {
+// src: PDB 1.10.155 name MagicItemFindFunctor::QFound; description (ours): compares an unsigned field with the requested or fixed value.
+bool MagicItemFindFunctor_QFound(const uint32_t* fields) {
     return fields[2] < 0xffffffff;
 }
 

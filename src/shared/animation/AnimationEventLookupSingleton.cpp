@@ -224,8 +224,9 @@ void AnimationEventLookupSingleton_ForEachImportantEventData(void* arRootBehavio
 }   // namespace ns_AnimationEventLookupSingleton_ForEachImportantEventData
 
 // @f4 0x14002af00  shared/animation/AnimationEventLookupSingleton.cpp:153
+// src: PDB 1.10.155 name AnimationEventLookupSingleton::GetDataRelativePathForFiles.
 // src: the AnimEventInfoDirectory string literal returned by this getter.
-const char* GetAnimEventInfoDirectory()
+const char* AnimationEventLookupSingleton_GetDataRelativePathForFiles()
 {
     return "Meshes/AnimTextData/AnimEventInfo/";
 }

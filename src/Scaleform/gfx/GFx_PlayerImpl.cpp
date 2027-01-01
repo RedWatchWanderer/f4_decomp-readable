@@ -7314,11 +7314,11 @@ void MovieImpl::ClearStickyVariables()
 }   // namespace ns_Scaleform_GFx_MovieImpl_ClearStickyVariables
 
 // @f4 0x1420fec20  Scaleform/kernel/sf_allocator.h:326
+// src: PDB 1.10.155 name Scaleform::ConstructorMov::Construct.
 extern "C" void Scaleform_GFx_Resource_AddRef(void* pointer);
 
 // Copies both pointers, taking a reference on each non-null source pointer.
-// src: reasoned name
-void CopyPointers(TwoPointers* destination, TwoPointers* source)
+void Scaleform_ConstructorMov_FontDesc_Construct(TwoPointers* destination, TwoPointers* source)
 {
     if (!destination)
         return;
@@ -9623,6 +9623,7 @@ Arg1* Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_GFx_PlayerImpl(void*, Arg1*
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_GFx_PlayerImpl
 
 // @f4 0x142101230  Scaleform/gfx/GFx_PlayerImpl.cpp:742
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::GetMainMoviePath.
 extern "C" void Scaleform_String_Clear(void* argument);
 extern "C" void Scaleform_String_operator_assign_char(void* argument, void* value);
 extern "C" bool Scaleform_GFx_URLBuilder_ExtractFilePath(void* argument);
@@ -9654,8 +9655,7 @@ struct Submitter {
 };
 
 // Submits the producer's value, reporting failure when the guard is missing.
-// src: reasoned name
-bool Submit(Submitter* self, void* argument)
+bool Scaleform_GFx_MovieImpl_GetMainMoviePath(Submitter* self, void* argument)
 {
     if (self->pMainMovie == NULL) {
         Scaleform_String_Clear(argument);
@@ -10005,8 +10005,8 @@ int32_t Scaleform_GFx_MovieImpl_GetPlayState_Owner::Scaleform_GFx_MovieImpl_GetP
 }
 
 // @f4 0x142101480  Scaleform/gfx/GFx_Input.h:78
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::GFx::InputEventsQueueEntry::MouseEntry::GetPosition; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_GFx_InputEventsQueueEntry_MouseEntry_GetPosition(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[0];
     dest[1] = src[1];
     return dest;
@@ -10166,8 +10166,8 @@ void* MovieImpl::GetRetValHolder()
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetRetValHolder
 
 // @f4 0x142101600  Scaleform/gfx/GFx_PlayerImpl.h:759
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword100To0And104To4And108To8And10CToC(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::GetSafeRect; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_GFx_MovieImpl_GetSafeRect(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[64];
     dest[1] = src[65];
     dest[2] = src[66];
@@ -12344,8 +12344,8 @@ uint32_t KeyModifiers::Scaleform_KeyModifiers_IsCapsToggled() const
 }   // namespace ns_Scaleform_KeyModifiers_IsCapsToggled
 
 // @f4 0x142103440  Scaleform/gfx/GFx_DrawingContext.h:127
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightByteAtCCBy7(const uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::DrawingContext::IsDirty; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_DrawingContext_IsDirty(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[204]) >> 0x7;
 }
 
@@ -12372,8 +12372,8 @@ extern "C" bool Scaleform_GFx_MovieImpl_IsDisableFocusAutoRelease(void* param_rc
 }
 
 // @f4 0x142103470  Scaleform/gfx/GFx_PlayerImpl.h:1551
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt2F82By1(const uint16_t* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::IsDisableFocusAutoReleaseByMouseClick; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t Scaleform_GFx_MovieImpl_IsDisableFocusAutoReleaseByMouseClick(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[6081]) & 0x1;
 }
 
@@ -12438,8 +12438,8 @@ bool Scaleform_GFx_MovieImpl_IsDraggingMouseIndex_Table::Scaleform_GFx_MovieImpl
 }
 
 // @f4 0x1421034e0  Scaleform/kernel/sf_hash.h:157
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt0EqualsWithFFFFFFFFFFFFFFFE(const layout::HashsetCachedEntry_StatePtr* fields) {
+// src: PDB 1.10.155 name Scaleform::HashsetCachedEntry::IsEmpty; description (ours): compares an unsigned field with the requested or fixed value.
+bool Scaleform_HashsetCachedEntry_StatePtr_StatePtrHashOp_IsEmpty(const layout::HashsetCachedEntry_StatePtr* fields) {
     return fields->NextInChain == 0xfffffffffffffffe;
 }
 

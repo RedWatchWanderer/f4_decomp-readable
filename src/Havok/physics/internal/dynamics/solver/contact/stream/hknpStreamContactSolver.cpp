@@ -623,8 +623,8 @@ void hknpStreamContactJacobianUtil::setSurfaceVelocity(const hknpSolverInfo& si,
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1416b3140  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:575
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt1Mask4(uint8_t* jac, bool enable) {
+// src: PDB 1.10.155 name hknpStreamContactJacobianUtil::enableSticky; description (ours): sets or clears one field bit according to the requested state.
+void hknpStreamContactJacobianUtil_enableSticky(uint8_t* jac, bool enable) {
     if (enable) {
         jac[1] |= 0x4;
     } else {

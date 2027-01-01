@@ -401,7 +401,7 @@ public:
     DestructibleObjectData* pData;
 };
 
-inline float RoundUpToWholeFloat(float value)
+inline float FloatCeil(float value)
 {
     float whole = static_cast<float>(static_cast<int>(value));
     if (whole - value < 0.0f)
@@ -417,7 +417,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* apRef)
         return;
 
     unsigned char healthPercent = static_cast<unsigned char>(
-        RoundUpToWholeFloat(fcurrentHealth * 100.0f / pData->iHealth));
+        FloatCeil(fcurrentHealth * 100.0f / pData->iHealth));
     unsigned char clastStageHealthPercent = 100;
     unsigned int selfDamage = 0;
     TESModel* model = 0;
@@ -542,6 +542,7 @@ int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
 }   // namespace ns_BGSDestructibleObjectForm_CalcDestructionStage
 
 // @f4 0x14013cb10  shared/formcomponents/BGSDestructibleObjectForm.cpp:1307
+// src: PDB 1.10.155 name BGSDestructibleObjectForm::IsDangerousObject.
 extern "C" {
 extern float fDangerousObjectExplosionRadius_uValue_str;
 extern float fDangerousObjectExplosionDamage_uValue_str;
@@ -573,7 +574,7 @@ struct DestructibleData {
 };
 
 // src: PC_PDB_2019 0x14013cb10
-bool LocalFn(void* self) {
+bool BGSDestructibleObjectForm_IsDangerousObject(void* self) {
     DestructibleData* pdestructionForm = BGSDestructibleObjectForm_GetDestructionForm(self);
     if (pdestructionForm && pdestructionForm->pData) {
         uint32_t count = pdestructionForm->pData->cNumStages;
@@ -1212,8 +1213,9 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
 }   // namespace ns_BGSDestructibleObjectForm_ClearDestruction
 
 // @f4 0x14013e930  bsmain/BSUtilities.h:125
+// src: PDB 1.10.155 name FloatCeil.
 // src: rounds a fractional value up from its integer part.
-float RoundUpToWholeFloat(float aIn)
+float FloatCeil(float aIn)
 {
     float whole = static_cast<float>(static_cast<int>(aIn));
     if (whole - aIn < 0.0f)

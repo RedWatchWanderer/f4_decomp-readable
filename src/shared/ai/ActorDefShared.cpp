@@ -11,8 +11,9 @@ uint32_t GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(uint32_t aeStance, uint
 }
 
 // @f4 0x14069af20  shared/ai/ActorDefShared.cpp:188
-// Packs a 16-bit low part and two bytes into one 32-bit value: low | auiAttackType << 16 | auiEquipIndex << 24.  src: reasoned name
-unsigned int PackLowAndHighBytes(unsigned int auiStanceKey, unsigned int auiAttackType, unsigned int auiEquipIndex)
+// src: PDB 1.10.155 name GetStanceFireLocationKey.
+// Packs a 16-bit low part and two bytes into one 32-bit value: low | auiAttackType << 16 | auiEquipIndex << 24.
+unsigned int GetStanceFireLocationKey(unsigned int auiStanceKey, unsigned int auiAttackType, unsigned int auiEquipIndex)
 {
     return ((auiEquipIndex << 8 | auiAttackType) << 16) | auiStanceKey;
 }

@@ -395,10 +395,11 @@ unsigned int BGSCharacterMorph::FacialBoneRegion::GetEffectiveAxes() const
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_GetEffectiveAxes
 
 // @f4 0x1402a3690  shared/tesforms/character/BGSCharacterMorph.cpp:31
+// src: PDB 1.10.155 name BGSCharacterMorph::GetWeightComponentName.
 extern const char* const ppWeightComponentNamesA[];
 
 // src: Thin, Muscular and Fat entries used in character bone-scale filenames.
-const char* GetBodyMorphName(int aeComponent)
+const char* BGSCharacterMorph_GetWeightComponentName(int aeComponent)
 {
     return ppWeightComponentNamesA[aeComponent];
 }

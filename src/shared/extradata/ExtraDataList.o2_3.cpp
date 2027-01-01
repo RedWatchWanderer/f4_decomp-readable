@@ -383,8 +383,8 @@ void* BSCurrent_Velocities_SetLinear3(char* rcx, char* arVel)
 }
 
 // @f4 0x1400b5f00  bsmain/BSOcclusionPlane.h:115
-// src: reasoned - assigns a 64-bit slot after thirty-four leading slots.
-void SetIndexedSlot34(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
+// src: PDB 1.10.155 name BSOcclusionPlane::SetLinkedPlane; description (ours): assigns a 64-bit slot after thirty-four leading slots.
+void BSOcclusionPlane_SetLinkedPlane(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
 {
     values[static_cast<__int64>(akConnection) + 34] = apPlane;
 }

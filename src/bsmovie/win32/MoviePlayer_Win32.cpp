@@ -707,9 +707,10 @@ void CreateShaders()
 }
 
 // @f4 0x142485a10  bsmovie/win32/MoviePlayer_Win32.cpp:136
+// src: PDB 1.10.155 name Round_up_to_next_2_power.
 // Rounds a size up to the next bucket: values up to 2 are kept, then 4, 8, 16, 32, 64, 128, 256, 512, and 1024
-// for anything larger.  src: reasoned name
-unsigned int RoundUpToBucketSize(unsigned int value)
+// for anything larger.
+unsigned int Round_up_to_next_2_power(unsigned int value)
 {
     if (value > 16) {
         if (value > 64) {

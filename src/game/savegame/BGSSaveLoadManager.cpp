@@ -8898,7 +8898,7 @@ void BGSSaveLoadFileEntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 // @f4 0x140cfabf0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct DshRing {
     void* QueueA[16];
     volatile long uiQueueStart;
@@ -8908,7 +8908,7 @@ struct DshRing {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(DshRing* q)
+void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(DshRing* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
@@ -10114,7 +10114,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSFixedString_BSTScatterTableHeapAlloc
 
 // @f4 0x140cfc5d0  bssystem/BSTMessageQueue.h:279
 namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPop {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(void* ring);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(void* ring);
 extern "C" void BSFixedString_operator_assign(void* dst, void* src);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(void* self, void* item);
@@ -10136,7 +10136,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
 {
     void* pmessage;
     if (self->pLLQueue != nullptr) {
-        pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(self->pLLQueue + 0x100);
+        pmessage = BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(self->pLLQueue + 0x100);
     } else {
         pmessage = nullptr;
     }
@@ -10156,7 +10156,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
 
 // @f4 0x140cfc680  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(void* self);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(void* self, void* item);
 
@@ -10175,7 +10175,7 @@ struct AsyncRequest {
 
 extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush(BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8* self, AsyncRequest* aMessage)
 {
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BGSSaveLoadThread(self->pLLQueue + 0x380);
+    void* rax = BSTLocklessQueue_PtrMultiProdCons_AsyncRequest_16_Next(self->pLLQueue + 0x380);
     bool bresult = rax != nullptr;
     if (bresult) {
         AsyncRequest* rbx;

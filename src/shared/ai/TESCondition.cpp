@@ -358,8 +358,8 @@ void ConditionCheckParams::InitFromForm(TESForm* apScopeForm)
 }   // namespace ns_ConditionCheckParams_InitFromForm
 
 // @f4 0x14072a8d0  shared/ai/TESCondition.cpp:134
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And60(layout::ConditionCheckParams* fields) {
+// src: PDB 1.10.155 name ConditionCheckParams::Clear; description (ours): initializes the selected object fields to their observed default values.
+void ConditionCheckParams_Clear(layout::ConditionCheckParams* fields) {
     fields->pActionRef = nullptr;
     fields->pTargetRef = nullptr;
     fields->pScopeQuest = nullptr;
@@ -376,8 +376,8 @@ void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And6
 }
 
 // @f4 0x14072a910  shared/ai/TESCondition.cpp:147
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields38And40And48And50And58And60(layout::ConditionCheckParams* fields) {
+// src: PDB 1.10.155 name ConditionCheckParams::ClearExtraForms; description (ours): initializes the selected object fields to their observed default values.
+void ConditionCheckParams_ClearExtraForms(layout::ConditionCheckParams* fields) {
     fields->pExtraForms[0] = nullptr;
     fields->pExtraForms[1] = nullptr;
     fields->pExtraForms[2] = nullptr;

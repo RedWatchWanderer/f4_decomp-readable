@@ -1010,7 +1010,7 @@ static Scaleform::Render::SortKeyInterface& GetBlendA() { return Scaleform_Rende
 static Scaleform::Render::SortKeyInterface& GetBlendB() { return Scaleform_Render_SKI_BlendMode_Start_Instance; }
 static Scaleform::Render::SortKeyInterface& GetOther() { return Scaleform_Render_SKI_BlendMode_End_Instance; }
 
-bool IsInValueSet2_7_13_14(unsigned int mode);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned int mode);
 
 namespace Scaleform {
 namespace Render {
@@ -1028,7 +1028,7 @@ SortKey::SortKey(SortKeyType blendKeyType, BlendMode mode)
 {
     if ((int)blendKeyType == ::Scaleform::Render::SortKey_BlendModeStart)
     {
-        bool alloc = IsInValueSet2_7_13_14(mode);
+        bool alloc = Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode);
         Data = (void*)(long long)mode;
         if (alloc)
         {

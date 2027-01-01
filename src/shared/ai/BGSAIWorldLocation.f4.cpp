@@ -60,7 +60,7 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(void* queue);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(void* queue);
 extern void BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
@@ -83,7 +83,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
-    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
@@ -177,7 +177,7 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(void* queue);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(void* queue);
 extern void BSResource_Streamer_ScheduleRequest_BSAnimationDBData(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
@@ -200,7 +200,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
-    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {

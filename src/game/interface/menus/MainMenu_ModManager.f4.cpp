@@ -1555,7 +1555,7 @@ public:
 };
 // BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF (src: PC_PDB_2019 0x140046b70) and BSsprintf
 // (src: PC_PDB_2019 0x1400431d0), under the names the shared symbol map binds.  src: modding community (Buffout 4 PDB)
-int FormatFixedString260(BSStaticStringT_260* buffer, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buffer, const char* format, ...);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // The game's data folders.  src: PC_PDB_2019 (class name); layout src: reasoned (the root folder's text)
@@ -1632,7 +1632,7 @@ void ModManager::PopulateLibraryPluginList()
 {
     ModManager_LibraryPluginArray.RemoveElements(0);
     BSStaticStringT_260 strPath;
-    FormatFixedString260(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
     // Captured by the data folder lambda.  src: reasoned
     bool getFileIndex;
     {
@@ -1653,7 +1653,7 @@ void ModManager::PopulateLibraryPluginList()
     }
     char strcontentId[260] = {};
     const char* ccFolder = sModsDownloadDirectory_uValue_str;
-    FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
     {
         _lambda_aab07fd17b7a864ed4f41b5f1033cba3_ ccVisitor = { strcontentId };
         VisitResult result = kVisitContinue;
@@ -3222,7 +3222,7 @@ public:
     BSStaticStringT_260() : pString(0), length(0) {}
     const char* Get() const { return pString ? pString : ""; }
 };
-int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
 namespace BSPlatform { enum BNetResult : int; }
 typedef std::function<void(BSPlatform::BNetResult, uint64_t, const char*)> DownloadCallback;
 void ModManager_DownloadCallbackFn(BSPlatform::BNetResult, uint64_t, const char*);
@@ -3251,7 +3251,7 @@ void ModManager_StartModDownload(Value* arModEntry) {
                 projectIdVal.Type() == Value::Int && projectIdVal.mValue.signedInteger > -1 &&
                 branchIdVal.Type() == Value::Int && branchIdVal.mValue.signedInteger > -1 && size) {
                 BSStaticStringT_260 strPath;
-                FormatFixedString260(&strPath, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.mValue.signedInteger);
+                BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.mValue.signedInteger);
                 ModManager_AddAsyncRequest(ModManager::ART_DOWNLOAD, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.mValue.signedInteger,
                     branchIdVal.mValue.signedInteger, strPath.Get(), size, ModManager_DownloadCallbackFn), contentIdVal.String());
             }
@@ -5101,7 +5101,7 @@ public:
     uint16_t sMaxLen;
 };
 
-int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStringT<char, 260, FixedLengthMemoryManagementPol>* apString, const char* apFormat, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStringT<char, 260, FixedLengthMemoryManagementPol>* apString, const char* apFormat, ...);
 int BSsprintf_char_uint64(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
 
 class BSGameDataSystemUtility
@@ -5211,7 +5211,7 @@ void RefreshDownloadedModsInfo()
     memset(strTemp, 0, sizeof(strTemp));
     BSStringT<char, 260, FixedLengthMemoryManagementPol> strPath;
     const char* pmodsFolder = sModsDownloadDirectory_uValue_str;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().acDataPath, pmodsFolder);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().acDataPath, pmodsFolder);
 
     ForEachFileInDir(strPath.c_str(), ModInfoCollector(strTemp, &waitingOnInfo));
     StaleModFileRemover kRemover;

@@ -205,9 +205,10 @@ bool BGSAIWorldLocationInteriorCell::GetWorldLocation(BGSWorldLocation& arWorldL
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation
 
 // @f4 0x140007400  shared/ai/BGSAIWorldLocationCell.cpp:102
+// src: PDB 1.10.155 name BGSAIWorldLocationInteriorCell::IsSpherical.
 // BGSAIWorldLocationInteriorCell virtual slot 17: returns false. // src: RTTI (owner in pack.json)
 
-bool AlwaysFalse()
+bool BGSAIWorldLocationInteriorCell_IsSpherical()
 {
     return false;
 }
@@ -527,14 +528,15 @@ IAIWorldLocation::IAIWorldLocation() {}
 }   // namespace ns_IAIWorldLocation_ctor
 
 // @f4 0x140007950  gamebryo/corelibs/nimain/NiPoint3.h:42
+// src: PDB 1.10.155 name NiPoint3::NiPoint3.
 struct ScalarTriple {
     float x;
     float y;
     float z;
 };
 
-// src: reasoned name from copying three scalar fields and returning the target.
-ScalarTriple* CopyScalarTriple(ScalarTriple* target, const ScalarTriple* arOther) {
+// description (ours): from copying three scalar fields and returning the target.
+ScalarTriple* NiPoint3_ctor(ScalarTriple* target, const ScalarTriple* arOther) {
     target->x = arOther->x;
     target->y = arOther->y;
     target->z = arOther->z;
@@ -813,6 +815,7 @@ void* BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_QType()
 }
 
 // @f4 0x140007c30  game/savegame/buffers/BGSSaveGameBuffer.h:94
+// src: PDB 1.10.155 name BGSSaveGameBuffer::SaveData.
 extern "C" {
 void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* source, uint32_t size,
@@ -820,7 +823,7 @@ void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* source, uint32_t s
 }
 
 // src: Fallout 4 1.10.163 disassembly
-void AppendFloatTriple(layout::BGSSaveGameBuffer* self, const NiPoint3* apData, uint32_t auiSize,
+void BGSSaveGameBuffer_SaveData(layout::BGSSaveGameBuffer* self, const NiPoint3* apData, uint32_t auiSize,
                        uint32_t aiUnusuedMetaDataArg)
 {
     if (auiSize == 12) {

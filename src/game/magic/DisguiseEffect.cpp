@@ -309,6 +309,7 @@ void DisguiseEffect::InitiateDetectionCheck()
 }   // namespace ns_DisguiseEffect_InitiateDetectionCheck
 
 // @f4 0x140c5b4f0  game/magic/DisguiseEffect.cpp:154
+// src: PDB 1.10.155 name DisguiseEffect::Instantiate.
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -334,7 +335,7 @@ struct Effect {
 
 // Allocates, constructs, and initializes an active effect instance under guarded TLS tag 0x5c.
 // src: PC_PDB_2019 0x140c5b4f0
-void* CreateEffect(void* a, void* b, void* c) {
+void* DisguiseEffect_Instantiate(void* a, void* b, void* c) {
     AutoTag guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

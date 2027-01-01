@@ -1850,10 +1850,10 @@ public:
 
 class TESBoundAnimObject : public TESBoundObject {};
 
-void SetFormComponentWord7(void* data, uint16_t value);
-void SetFormComponentWord8(void* data, uint16_t value);
-void SetFormComponentWord9(void* data, uint16_t value);
-void SetFormComponentWord10(void* data, uint16_t value);
+void TESActorBaseData_SetLevel(void* data, uint16_t value);
+void TESActorBaseData_SetCalcLevelMin(void* data, uint16_t value);
+void TESActorBaseData_SetCalcLevelMax(void* data, uint16_t value);
+void TESActorBaseData_SetBaseDisposition(void* data, uint16_t value);
 
 class TESActorBaseData : public BaseFormComponent {
 public:
@@ -1885,9 +1885,9 @@ public:
     void SetFlags(int32_t flags);
     void SetFlagBit(int32_t flag, bool value, bool notify);
     void SetXPValueOffset(int16_t offset);
-    void SetLevel(uint16_t value) { SetFormComponentWord7(this, value); }
-    void SetCalcLevelMin(uint16_t value) { SetFormComponentWord8(this, value); }
-    void SetCalcLevelMax(uint16_t value) { SetFormComponentWord9(this, value); }
+    void SetLevel(uint16_t value) { TESActorBaseData_SetLevel(this, value); }
+    void SetCalcLevelMin(uint16_t value) { TESActorBaseData_SetCalcLevelMin(this, value); }
+    void SetCalcLevelMax(uint16_t value) { TESActorBaseData_SetCalcLevelMax(this, value); }
     TESActorBaseData& GetActorBaseData() { return *this; }
 
     uint32_t actorData_iActorBaseFlags;
@@ -2045,7 +2045,7 @@ private:
         skin = templateSkin;
         farSkin = source.farSkin;
         npcValue = source.npcValue;
-        SetFormComponentWord10(&data, disposition);
+        TESActorBaseData_SetBaseDisposition(&data, disposition);
     }
 
     void RecalculateSkillsIfReady()
@@ -2076,7 +2076,7 @@ void SendResolveNPCTemplatesEvent(uint32_t formID);
 }
 
 extern "C" BaseFormComponent* TESForm_GetFormComponent_2(TESForm* form, uint32_t componentType);
-extern void* GetInitializedRegistryObject25();
+extern void* TESCombatStyle_GetDefaultCombatStyle();
 extern "C" __declspec(thread) uint32_t etMemContextS;  // Current heap context.
 
 class ScopedNPCHeapContext {
@@ -2230,7 +2230,7 @@ void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
     }
 
     if (!Virtuals()->GetCombatStyle(this)) {
-        Virtuals()->SetCombatStyle(this, static_cast<TESCombatStyle*>(GetInitializedRegistryObject25()));
+        Virtuals()->SetCombatStyle(this, static_cast<TESCombatStyle*>(TESCombatStyle_GetDefaultCombatStyle()));
     }
     SetCopiedTemplate(true);
 }

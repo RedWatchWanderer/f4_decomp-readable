@@ -404,7 +404,7 @@ int CombatBehaviorFlee_lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TES
 }   // namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call
 
 // @f4 0x141142710  game/ai/combat/CombatBlackboard.inl:421
-extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(void* a, void* b);
+extern "C" uint32_t CombatBlackboardUtilities_MergeObjects(void* a, void* b);
 
 struct Pair {
     void* First;
@@ -418,7 +418,7 @@ extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_BSTTuple(Pair* arObje
     bool less = *selfVal < *otherVal;
     float* chosen = less ? otherVal : selfVal;
     arObject1->Second = *chosen;
-    uint32_t result = CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(arObject1->First, arObject2->First);
+    uint32_t result = CombatBlackboardUtilities_MergeObjects(arObject1->First, arObject2->First);
     return result | (uint32_t)less;
 }
 

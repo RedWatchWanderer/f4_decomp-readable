@@ -2205,6 +2205,7 @@ void BSTScatterTableBase_ForEachImpl_CombatBehaviorResource(BSTScatterTableBase*
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorResource
 
 // @f4 0x1410c1410  bscore/BSTScatterTable.h:342
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetAt.
 struct ScatterLookupEntry {
     uintptr_t Key;
     void* Value;
@@ -2219,8 +2220,8 @@ struct ScatterLookupTable {
     ScatterLookupEntry* pTerminator;
 };
 
-// src: reasoned name from the masked hash lookup and collision chain.
-bool FindScatterValue(const ScatterLookupTable* table, const ScatterLookupEntry* entries,
+// description (ours): from the masked hash lookup and collision chain.
+bool BSTScatterTableKernel_BSFixedString_CombatBehaviorResource_ptr_GetAt_CombatBehaviorResource_ptr(const ScatterLookupTable* table, const ScatterLookupEntry* entries,
                       uint32_t hash, const uintptr_t& key, void*& value)
 {
     const ScatterLookupEntry* match = nullptr;

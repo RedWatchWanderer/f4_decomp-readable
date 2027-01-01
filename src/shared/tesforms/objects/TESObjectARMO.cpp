@@ -804,12 +804,13 @@ extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(InstanceData* sel
 }   // namespace ns_TESObjectARMO_InstanceData_CreateBlockBashData
 
 // @f4 0x140331360  shared/tesforms/objects/TESObjectARMO.cpp:727
+// src: PDB 1.10.155 name TESObjectARMO::InstanceData::DeleteBlockBashData.
 class ArmorInstanceExtra {
 public:
   virtual ~ArmorInstanceExtra();
 };
 // src: RTTI for TESObjectARMO::InstanceData, reasoned owned extra-data cleanup.
-void ClearArmorInstanceExtra(void *instance) {
+void TESObjectARMO_InstanceData_DeleteBlockBashData(void *instance) {
   ArmorInstanceExtra **extra = reinterpret_cast<ArmorInstanceExtra **>(
       static_cast<uint8_t *>(instance) + 0x20);
   if (*extra)
@@ -5696,8 +5697,8 @@ BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result*
 }
 
 // @f4 0x1403357e0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_ArmorAddon_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 

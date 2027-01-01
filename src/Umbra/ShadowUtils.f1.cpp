@@ -146,7 +146,7 @@ static inline void swapCorners(FrustumPoint &left, FrustumPoint &right) {
 }
 
 // @f4-second-body 0x142919450
-void ComputeFrustumCorners(FrustumPoint *corners, const FrustumPlane *planes) {
+void Umbra_ShadowUtils_getFrustumVertices(FrustumPoint *corners, const FrustumPlane *planes) {
     for (int corner = 0; corner < 8; ++corner) {
         const FrustumPlane a = planes[corner >> 2];
         const FrustumPlane b = planes[2 + ((corner >> 1) & 1)];
@@ -221,7 +221,7 @@ void ShadowUtils::getShadowClipPlanes(const Vector3& lightDir, Vector4 planes[],
         }
     }
     Vector3 corners[8];
-    ComputeFrustumCorners(reinterpret_cast<FrustumPoint*>(corners), reinterpret_cast<const FrustumPlane*>(planes));
+    Umbra_ShadowUtils_getFrustumVertices(reinterpret_cast<FrustumPoint*>(corners), reinterpret_cast<const FrustumPlane*>(planes));
     struct Face
     {
         int vertex[4];

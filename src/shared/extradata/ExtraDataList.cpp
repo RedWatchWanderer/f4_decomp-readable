@@ -2754,13 +2754,14 @@ void ExtraDataList::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle
 }   // namespace ns_ExtraDataList_RemoveFollower
 
 // @f4 0x1400892e0  shared/extradata/ExtraDataList.cpp:11381
+// src: PDB 1.10.155 name ExtraDataList::GetTextData.
 class ExtraDataList;
 class BSExtraData;
 
 BSExtraData* ExtraDataList_GetExtraData(const ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kTextDisplayData and the locked ExtraDataList lookup.
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list)
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list)
 {
     const unsigned char textDisplayDataType = 0x99;
     return ExtraDataList_GetExtraData(list, textDisplayDataType);
@@ -9938,12 +9939,13 @@ bool RemoveMagicLightExtraData(ExtraDataList* list)
 }   // namespace ns_ExtraDataList_RemoveSpellEffectLightPtr
 
 // @f4 0x140094830  shared/extradata/ExtraDataList.cpp:7158
+// src: PDB 1.10.155 name ExtraDataList::RemoveLockPtr.
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kLock type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveLockExtraData(ExtraDataList* list)
+bool ExtraDataList_RemoveLockPtr(ExtraDataList* list)
 {
     const unsigned char lockType = 0x2a;
     return ExtraDataList_RemoveExtra_uchar(list, lockType);
@@ -10402,12 +10404,13 @@ bool RemoveOutfitItemExtraData(ExtraDataList* list)
 }   // namespace ns_ExtraDataList_RemoveOutfitItemExtra
 
 // @f4 0x140094c50  shared/extradata/ExtraDataList.cpp:8398
+// src: PDB 1.10.155 name ExtraDataList::RemoveExtraRunOncePackageList.
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
 
 // src: CommonLibF4 kRunOncePackages type and the extra-data removal (ExtraDataList_RemoveExtra_uchar takes the write lock and unlinks the record).
-bool RemoveRunOncePackagesExtraData(ExtraDataList* list)
+bool ExtraDataList_RemoveExtraRunOncePackageList(ExtraDataList* list)
 {
     const unsigned char runOncePackagesType = 0x1b;
     return ExtraDataList_RemoveExtra_uchar(list, runOncePackagesType);

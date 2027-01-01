@@ -252,8 +252,8 @@ LineBuffer::LineBuffer()
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_ctor
 
 // @f4 0x1423e9320  Scaleform/render/text/Text_LineBuffer.h:70
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And10And18And20And24(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::Text::LineBufferGeometry::LineBufferGeometry; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_Render_Text_LineBufferGeometry_ctor(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;

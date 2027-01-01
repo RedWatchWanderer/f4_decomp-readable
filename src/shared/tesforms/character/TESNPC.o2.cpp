@@ -2426,11 +2426,11 @@ unsigned char TESActorBaseData::GetIsBleedoutOverridden() const
 }
 
 // @f4 0x1405cfe80  bscore/bstscrapset.h:56
-void BSTBTreePolicy_QContainsKeyImpl_BGSCharacterMorph();
+void QContainsKeyImpl();
 
 void BSTScrapSet_BGSCharacterMorph_Group_GetIsElement(void)
 {
-    BSTBTreePolicy_QContainsKeyImpl_BGSCharacterMorph();
+    QContainsKeyImpl();
     return;
 }
 
@@ -3475,6 +3475,7 @@ void* ActorValue_QACTION_POINTS() { return *(void**)((char*)BSTSingletonImplicit
 }   // namespace ns_ActorValue_QACTION_POINTS
 
 // @f4 0x1405d0b70  bscore/bstbtree.h:347
+// src: PDB 1.10.155 name BSTBTreePolicy::QContainsKeyImpl.
 // A node of a sorted tree of 64-bit keys: up to six keys and seven children.
 struct KeyTreeNode {
     uint64_t Entries[6];
@@ -3487,13 +3488,13 @@ struct KeyTree {
     void* unk08;
     KeyTreeNode* pRoot;
 
-    bool Contains(const uint64_t& key) const;
+    bool QContainsKeyImpl(const uint64_t& key) const;
 };
 
-// src: reasoned name (a bisecting membership test that returns found/not found)
+// description (ours): (a bisecting membership test that returns found/not found)
 // Returns whether the tree holds the key, bisecting each node's sorted keys and descending into the child that
 // would hold it.
-bool KeyTree::Contains(const uint64_t& key) const
+bool KeyTree::QContainsKeyImpl(const uint64_t& key) const
 {
     if (pRoot) {
         KeyTreeNode* node = pRoot;

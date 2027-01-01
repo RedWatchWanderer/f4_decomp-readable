@@ -4757,8 +4757,8 @@ void* BSTScatterTableEntry_QKey_MagicItem(void* object)
 }
 
 // @f4 0x140c0a0f0  bscore/BSTScatterTable.h:77
-// src: reasoned name: returns the identical pointer value.
-void *IdentityValue(void *value) { return value; }
+// src: PDB 1.10.155 name BSTScatterTableEntry::QKey; description (ours): returns the identical pointer value.
+void *BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr_QKey(void *value) { return value; }
 
 // @f4 0x140c0a100  bscore/BSTScatterTable.h:77
 // Returns the object it is given, unchanged.

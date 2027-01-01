@@ -1536,9 +1536,10 @@ void BSTScatterTableHeapAllocator_Deallocate_DebrisInstanceGroup(void*, void* ap
 }
 
 // @f4 0x140265380  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 class RefCounted { public: virtual ~RefCounted(); virtual void DeleteThis(); volatile long refCount; };
-struct RefPtrArray { void* pScrapHeap; RefCounted** pBuffer; void ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount); };
-void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { RefCounted** p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
+struct RefPtrArray { void* pScrapHeap; RefCounted** pBuffer; void DestructItems(uint32_t aiStartIndex, uint32_t aiCount); };
+void RefPtrArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount) { RefCounted** p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
 
 // @f4 0x1402653d0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup {

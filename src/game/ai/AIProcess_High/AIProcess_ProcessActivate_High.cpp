@@ -339,7 +339,7 @@ extern "C"
 
 struct Owner;
 Owner *ReleaseOwner(Owner *, unsigned);
-void SetByteBitAtDEMask1(unsigned char *, bool);
+void AIProcess_SetTargetActivated(unsigned char *, bool);
 
 static_assert(offsetof(HighProcessData, idleTimer) == 0x3e4, "activation timer");
 static_assert(offsetof(HighProcessData, b574) == 0x574, "high process flag");
@@ -410,7 +410,7 @@ static __forceinline void FinishAcquisition(AIProcess *process, TESPackage *pack
 }
 static __forceinline void EndProcedureAction(AIProcess *process, TESPackage *package)
 {
-    SetByteBitAtDEMask1(reinterpret_cast<unsigned char *>(process), true);
+    AIProcess_SetTargetActivated(reinterpret_cast<unsigned char *>(process), true);
     const int type = package->ePROCEDURE_TYPE;
     if (Procedure_Action[type][AIProcess_GetCurrentProcedureIndex(process)] == 0x37)
         AIProcess_SetCurrentActionComplete(process, true);
@@ -760,7 +760,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                         if (iNumberItemsActivate <= 0)
                         {
                             AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
-                            SetByteBitAtDEMask1(reinterpret_cast<unsigned char *>(this), true);
+                            AIProcess_SetTargetActivated(reinterpret_cast<unsigned char *>(this), true);
                             AIProcess_SetCurrentActionComplete(this, true);
                             pHigh->b578 = false;
                         }
@@ -912,7 +912,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             {
                 if (esitSleepState == 3 || esitSleepState == 7)
                 {
-                    SetByteBitAtDEMask1(reinterpret_cast<unsigned char *>(this), true);
+                    AIProcess_SetTargetActivated(reinterpret_cast<unsigned char *>(this), true);
                     return true;
                 }
                 if (!pMiddleHigh->furnitureAnimation)

@@ -414,6 +414,7 @@ bool Script_ToggleCollisionGeometryFunction(const SCRIPT_PARAMETER* apParameters
 }
 
 // @f4 0x140517e30  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:3076
+// src: PDB 1.10.155 name Script::ToggleCharControllerShapeFunction.
 class ActorMode
 {
 public:
@@ -424,8 +425,8 @@ public:
 ActorMode* Actor_GetCharController(Actor* actor);
 void bhkCharacterController_SetShapeType(ActorMode* target, uint32_t mode);
 
-// src: reasoned name (toggles the reference actor's mode between 0 and 1, leaving other modes as they are)
-bool ToggleActorMode(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+// description (ours): (toggles the reference actor's mode between 0 and 1, leaving other modes as they are)
+bool Script_ToggleCharControllerShapeFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     if (apRefObject) {
@@ -4766,7 +4767,7 @@ extern __declspec(thread) char Script_m_bSystemOutput;
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                           unsigned int* auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
                           Script* apScript, ScriptLocals* apScriptLocals, char* input);
-extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(void* buffer, const char* format, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(void* buffer, const char* format, ...);
 extern "C" void* RTDynamicCast(void* object, int vfDelta, void* sourceType, void* targetType, int flags);
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);
 extern "C" float Actor_SpeakSoundFunction(Actor* actor, const char* soundName, BSSoundHandle& handle,
@@ -4808,7 +4809,7 @@ bool Script::SpeakSoundFunction(const SCRIPT_PARAMETER* apParameters, const char
     if (Actor_GetCurrentProcessType(pactor) != PROCESS_TYPE_HIGH)
         return false;
 
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&filename, "%s", input);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&filename, "%s", input);
 
     const char* soundName = filename.pString != nullptr ? filename.pString : "";
     float delay = Actor_SpeakSoundFunction(pactor, soundName, handle, nullptr, 0, false, nullptr, false, true, false);

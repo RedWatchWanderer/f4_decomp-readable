@@ -5513,7 +5513,7 @@
 },
 {
 "address":"0x1419cc0c0",
-"symbol":"?cleanupLoadedObjecthkbEventSequencedDataSequencedEvent@@YAXXZ",
+"symbol":"?finishLoadedObjecthkbEventSequencedDataSequencedEvent@@YAXXZ",
 "size":3
 },
 {
@@ -27475,7 +27475,7 @@
 },
 {
 "address":"0x141fc9e80",
-"symbol":"?CopyFrom@TargetState@@QEAAXAEBUSourceState@@@Z",
+"symbol":"?setInternalState@TargetState@@QEAAXAEBUSourceState@@@Z",
 "size":32
 },
 {
@@ -41882,7 +41882,7 @@
 },
 {
 "address":"0x141eeea70",
-"symbol":"?Validate@@YA_NPEAUValidator@@PEAX1@Z",
+"symbol":"?hkbManualSelectorTransitionEffect_isValid@@YA_NPEAUValidator@@PEAX1@Z",
 "size":140
 },
 {
@@ -61944,7 +61944,7 @@
 },
 {
 "address":"0x141f63e50",
-"symbol":"?SetByteAt110ToFF@@YAXPEAE@Z",
+"symbol":"?BSCyclicBlendTransitionGenerator_deactivate@@YAXPEAE@Z",
 "size":8
 },
 {
@@ -62720,7 +62720,7 @@
 },
 {
 "address":"0x141f6fef0",
-"symbol":"?InitializeFieldsD0AndC0AndE1@@YAXPEAE@Z",
+"symbol":"?BSOffsetAnimationGenerator_deactivate@@YAXPEAE@Z",
 "size":21
 },
 {
@@ -63442,7 +63442,7 @@
 },
 {
 "address":"0x14171e100",
-"symbol":"?GetFadeAlpha@@YAMPEBUFadeState@@@Z",
+"symbol":"?BGSGamebryoSequenceGenerator_GetBlendPercentage@@YAMPEBUFadeState@@@Z",
 "size":86
 },
 {
@@ -68036,7 +68036,7 @@
 },
 {
 "address":"0x141f6c260",
-"symbol":"?Apply@ByteLagCopy@@QEAAXXZ",
+"symbol":"?activate@ByteLagCopy@@QEAAXXZ",
 "size":8
 },
 {
@@ -68387,7 +68387,7 @@
 },
 {
 "address":"0x141f71760",
-"symbol":"?SetByteAtA0To1@@YAXPEAE@Z",
+"symbol":"?BSPassByTargetTriggerModifier_activate@@YAXPEAE@Z",
 "size":8
 },
 {
@@ -68995,7 +68995,7 @@
 },
 {
 "address":"0x141f73a20",
-"symbol":"?InitializeFields0And8And10@@YAPEAEPEAE@Z",
+"symbol":"?BSSpringState_ctor@@YAPEAEPEAE@Z",
 "size":20
 },
 {
@@ -69078,8 +69078,8 @@
 "??_C@_0L@CLOFODCG@Bone1Index?$AA@":"0x142e7df00",
 "??_C@_0L@INJCOIJC@Bone0Index?$AA@":"0x142e7ded0",
 "?BSReverseSpineTwistModifier_vftable@ns_BSReverseSpineTwistModifier_ctor_2@@3PAPEAXA":"0x142ea6778",
-"?BSSpringState_ctor_BSReverseSpineTwistModifier@@YAPEADPEAD@Z":"0x141f73a20",
-"?BSSpringState_ctor_BSReverseSpineTwistModifier@ns_BSReverseSpineTwistModifier_ctor_2@@YAXPEAX@Z":"0x141f73a20",
+"?BSSpringState_ctor@@YAPEADPEAD@Z":"0x141f73a20",
+"?BSSpringState_ctor@ns_BSReverseSpineTwistModifier_ctor_2@@YAXPEAX@Z":"0x141f73a20",
 "?BSSpringState_ctor_BSReverseSpineTwistModifier@ns_BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag@@YAPEADPEAD@Z":"0x141f73a20",
 "?findBindingByMemberPath@hkbVariableBindingSet@@QEBAPEBUBinding@1@PEBD@Z":"0x1419b65e0",
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
@@ -69180,7 +69180,7 @@
 "??_7BSReverseSpineTwistModifier@ns_BSReverseSpineTwistModifier_ctor@@6B@":"0x142ea6778",
 "?BSReverseSpineTwistModifierUtils_modifyInternal@ns_BSReverseSpineTwistModifier_modify@@YAXPEAVBSReverseSpineTwistModifier@1@PEAVhkbGeneratorOutput@1@PEAX@Z":"0x14200dfa0",
 "?BSReverseSpineTwistModifierUtils_modifyInternal@ns_BSReverseSpineTwistModifier_modify@@YAXPEAVBSReverseSpineTwistModifier@1@PEAVhkbGeneratorOutput@@PEAX@Z":"0x14200dfa0",
-"?InitializeFields0And8And10@ns_BSReverseSpineTwistModifier_ctor@@YAPEAEPEAE@Z":"0x141f73a20",
+"?BSSpringState_ctor@ns_BSReverseSpineTwistModifier_ctor@@YAPEAEPEAE@Z":"0x141f73a20",
 "?hkArrayUtil_reserve@ns_BSReverseSpineTwistModifier_activate@@YAXPEAIPEAX1HH@Z":"0x1414d7140",
 "?hkArrayUtil_reserveMore@ns_BSReverseSpineTwistModifier_activate@@YAXPEAX0H@Z":"0x1414d7200",
 "?hkContainerHeapAllocator_s_alloc@ns_BSReverseSpineTwistModifier_activate@@3EA":"0x14382a4d0",
@@ -89494,7 +89494,7 @@
 },
 {
 "address":"0x141a21a00",
-"symbol":"?LocalFn@@YAHPEAXPEBH@Z",
+"symbol":"?hkbInternal_hks_Parser_resolveBinOperator@@YAHPEAXPEBH@Z",
 "size":306
 },
 {
@@ -97869,7 +97869,7 @@
 },
 {
 "address":"0x1419b5560",
-"symbol":"?cleanupLoadedObjecthkbRagdollControllerSetup@@YAXXZ",
+"symbol":"?cleanupLoadedObjecthkbConstraintSetup@@YAXXZ",
 "size":3
 },
 {
@@ -105978,7 +105978,7 @@
 },
 {
 "address":"0x1418a8360",
-"symbol":"?FUN@@YAXPEAX00HM@Z",
+"symbol":"?hkbRagdollUtils_getApproxCurrentPoseWorldSpace@@YAXPEAX00HM@Z",
 "size":130
 },
 {

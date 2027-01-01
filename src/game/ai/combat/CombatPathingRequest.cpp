@@ -575,6 +575,7 @@ void* CombatPathingRequest::AddAvoidNode(void* arAvoidNode)
 }   // namespace ns_CombatPathingRequest_AddAvoidNode
 
 // @f4 0x1411edc50  game/ai/combat/CombatPathingRequest.cpp:174
+// src: PDB 1.10.155 name CombatPathingRequest::GetSpeed.
 class PathValueContext;
 
 class PathValueSource {
@@ -584,8 +585,8 @@ public:
 };
 
 
-// src: reasoned name from forwarding the value query or returning the default.
-float QueryPathValueOrDefault(const PathValueContext* context)
+// description (ours): from forwarding the value query or returning the default.
+float CombatPathingRequest_GetSpeed(const PathValueContext* context)
 {
     PathValueSource* source = *reinterpret_cast<PathValueSource* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x100);

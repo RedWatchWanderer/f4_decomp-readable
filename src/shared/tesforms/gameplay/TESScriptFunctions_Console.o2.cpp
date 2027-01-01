@@ -2241,10 +2241,11 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }   // namespace ns_Script_ToggleVBlankOptim
 
 // @f4 0x1405326c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24852
+// src: PDB 1.10.155 name Script::ProcessValidDismemberments.
 extern void BSDismember_CalculateValidDismembermentLocations_bool(void *actor, bool enabled);
 // src: reasoned — enables a state on an optional actor and acknowledges the
 // request.
-bool EnableOptionalActorState(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
+bool Script_ProcessValidDismemberments(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
   (void)context;
   (void)argument;
@@ -6661,14 +6662,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -6679,7 +6680,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Reco
 namespace ns_TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -6688,7 +6689,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject*
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;

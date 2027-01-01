@@ -1891,10 +1891,10 @@ bool PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x140c3db60  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PipboyPlayerInfoData_lambda_091428da_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int PipboyPlayerInfoData_lambda_f660576b_operator_call(void*, void*);
 int PipboyPlayerInfoData_lambda_091428da_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return PipboyPlayerInfoData_lambda_f660576b_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -1903,10 +1903,10 @@ int PipboyPlayerInfoData_lambda_091428da_operator_call(void** self, void* arItem
 
 // @f4 0x140c3dc20  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PipboyPlayerInfoData_lambda_b416b61a_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void*, void*);
 int PipboyPlayerInfoData_lambda_b416b61a_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return PipboyPlayerInfoData_lambda_5cbc311f_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -2081,11 +2081,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int PipboyPlayerInfoData_lambda_f660576b_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return PipboyPlayerInfoData_lambda_f660576b_operator_call(*context, element);
     }
     return 1;
@@ -2419,7 +2419,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t PipboyPlayerInfoData_lambda_f660576b_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -2433,7 +2433,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (PipboyPlayerInfoData_lambda_f660576b_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -2499,6 +2499,7 @@ void TESDataHandler_ForEachFormOfType_lambda_29995e81(TESDataHandler* owner, int
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_29995e81
 
 // @f4 0x140c3e360  game/interface/PipboyObject.h:102
+// src: PDB 1.10.155 name PipboyObject::GetMember.
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t Key; void* Value; ScatterEntry* pNext; };
@@ -2534,8 +2535,8 @@ struct Owner {
     ScatterTable table;
 };
 
-// src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+// description (ours): (hash-table find returning the mapped value, or 0)
+void* PipboyObject_GetMember_PipboyPrimitiveValue_char(Owner* self, const uint64_t& key)
 {
     void* value = 0;
     ScatterEntry* e = self->table.find(key);

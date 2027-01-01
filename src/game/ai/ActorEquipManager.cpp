@@ -1219,7 +1219,7 @@ namespace ns_ActorEquipManager_lambda_cc268e97_operator_call {
 struct lambda_cc268e97 { const layout::BGSObjectInstance* arObject; Actor** apActor; bool* abLocked; };   // the members used here
 
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint64_t);
+uint64_t BGSInventoryItem_IsEquipped(uint64_t, uint64_t);
 
 uint64_t ActorEquipManager_lambda_cc268e97_operator_call(lambda_cc268e97* self,BGSInventoryItem* arInventoryItem)
 
@@ -1227,7 +1227,7 @@ uint64_t ActorEquipManager_lambda_cc268e97_operator_call(lambda_cc268e97* self,B
   char uint;
 
   if (reinterpret_cast<int64_t>(arInventoryItem->pObject) == reinterpret_cast<int64_t>(self->arObject->pObject)) {
-    uint = (char)(BGSInventoryItem_IsEquipped_uint((uint64_t)(arInventoryItem),(uint64_t)(0)));
+    uint = (char)(BGSInventoryItem_IsEquipped((uint64_t)(arInventoryItem),(uint64_t)(0)));
     if (uint != '\0') {
       (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)self->apActor + 0x390)))((uint64_t)(*(int64_t **)self->apActor), (uint64_t)(self->arObject->pObject), (uint64_t)(*(uint8_t *)self->abLocked));
       return BSContainer::Stop;
@@ -2005,7 +2005,7 @@ struct Actor {
 };
 
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int aiIndex);
 
 struct Captures {
     void** arObject;
@@ -2015,7 +2015,7 @@ struct Captures {
     uint32_t operator()(BGSInventoryItem* apItem) const
     {
         uint32_t uiResult = 1;
-        if (apItem->pObject == *arObject && HasIndexedStackActivity(apItem, 0))
+        if (apItem->pObject == *arObject && BGSInventoryItem_IsEquipped(apItem, 0))
         {
             (*apActor)->SetEquipStateLocked(*arObject, *abLocked);
             uiResult = 0;
@@ -2128,10 +2128,10 @@ int ActorEquipManager_lambda_59e4fc32_helper_func_cdecl(void* arEquippedItem)
 
 // @f4 0x140e1e2e0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_ActorEquipManager_lambda_66e60d31_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int UnequipFormTypeFunctor_operator_call(void*, void*);
 int ActorEquipManager_lambda_66e60d31_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return UnequipFormTypeFunctor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -2433,11 +2433,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int UnequipFormTypeFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return UnequipFormTypeFunctor_operator_call(*context, element);
     }
     return 1;
@@ -2652,7 +2652,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(BSTArray
 
 // @f4 0x140e1f7d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97 {
-bool HasIndexedStackActivity(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 
 struct BGSInventoryItem {
     void* pObject;
@@ -2802,7 +2802,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e
     int result = 1;
     for (; it != last; ++it) {
         int r = 1;
-        if (it->pObject == *functor->arObject && HasIndexedStackActivity(it, 0)) {
+        if (it->pObject == *functor->arObject && BGSInventoryItem_IsEquipped(it, 0)) {
             (*functor->apActor)->SetEquipStateLocked(*functor->arObject, *functor->abLocked);
             r = 0;
         }
@@ -3117,7 +3117,7 @@ public:
         unsigned int uiCount;
     };
 
-    bool BGSInventoryItem_IsEquipped_uint(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
+    bool BGSInventoryItem_IsEquipped(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -3261,7 +3261,7 @@ struct LockEquipStateFunctor
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         BSContainer::ForEachResult eResult = BSContainer::Continue;
-        if (arItem.pObject == rpObject && arItem.BGSInventoryItem_IsEquipped_uint(0))
+        if (arItem.pObject == rpObject && arItem.BGSInventoryItem_IsEquipped(0))
         {
             rpActor->SetEquipStateLocked(rpObject, rbLocked);
             eResult = BSContainer::Stop;
@@ -3392,7 +3392,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t UnequipFormTypeFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -3406,7 +3406,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (UnequipFormTypeFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }

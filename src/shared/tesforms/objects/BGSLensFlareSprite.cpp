@@ -9,6 +9,7 @@
 #include "types/TESTexture.h"
 
 // @f4 0x1402f0290  shared/tesforms/objects/BGSLensFlareSprite.cpp:55
+// src: PDB 1.10.155 name BGSLensFlareSpriteData::LoadFrom.
 namespace record_detail {
 struct Reader {
     uintptr_t BufferA;
@@ -31,7 +32,7 @@ struct Quartet {
 }
 
 // src: reasoned from copying 36 consecutive bytes and advancing the input cursor.
-void ReadNineByteQuartets(record_detail::Quartet* out, record_detail::Reader* reader) {
+void BGSLensFlareSpriteData_LoadFrom(record_detail::Quartet* out, record_detail::Reader* reader) {
     out[0].Read(*reader);
     out[1].Read(*reader);
     out[2].Read(*reader);

@@ -165,7 +165,7 @@ void BSFixedString_operator_shl(FixedString*, const char*);
 void FilePathUtilities_SplitPath(const char*, BSStaticStringT_260*, BSStaticStringT_260*);
 void FilePathUtilities_SplitExt(const char*, BSStaticStringT_260*, BSStaticStringT_260*);
 void FilePathUtilities_Join(const char*, const char*, BSStaticStringT_260*);
-int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
 RecordFile* TESForm_GetFile(TESForm*, int);
 void TESForm_AddCompileIndex(uint32_t*, RecordFile*);
 TESForm* TESForm_GetFormByNumericID(uint32_t);
@@ -595,7 +595,7 @@ void TESRace_InitItemImpl(TESRace* race) {
         || BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton, race->iFormID, 1, graphData, ScratchList(), false, &baseGraphIdentifier, &baseGraphName, &baseGraphAnimationArray);
     if (found) {
         BSStaticStringT_260 filename,filePath;
-        FormatFixedString260(&filename,"%llu.txt",baseGraphIdentifier.ulIdentifier);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&filename,"%llu.txt",baseGraphIdentifier.ulIdentifier);
         const char* leaf=filename.Get();
         FilePathUtilities_Join(AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath(),leaf,&filePath);
         GraphArchive* handle=0;

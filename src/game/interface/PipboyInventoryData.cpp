@@ -4267,7 +4267,7 @@ struct lambda_b561313f   // the members used here
 // src: PC_PDB_2019 0x140c12d70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, uint32_t);
+bool BGSInventoryItem_IsEquipped(BGSInventoryItem*, uint32_t);
 uint32_t BGSInventoryItem_GetEquippedStackID(BGSInventoryItem*);
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint8_t* BGSInventoryItem_GetStackAt(BGSInventoryItem*, uint32_t);
@@ -4285,7 +4285,7 @@ uint32_t PipboyInventoryData_lambda_b561313f_operator_call(lambda_b561313f* self
     uint32_t t6;
     uint32_t addUninitialized;
     if (((uint32_t)arItem->pObject->cFormType == *(uint32_t*)((uint8_t*)(uint8_t*)self->aItemTypeID))) {
-        uint = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+        uint = BGSInventoryItem_IsEquipped(arItem, 0);
         if (((uint8_t)uint != (uint8_t)0x0)) {
             equippedStackID = BGSInventoryItem_GetEquippedStackID(arItem);
             stackAt = BGSInventoryItem_GetStackAt(arItem, equippedStackID);
@@ -4344,7 +4344,7 @@ void* ScatterTableFindValue(Owner* object, const unsigned __int64& name);
 
 // src: symbol map (PipboyArray::GetSize, bound under this name)
 struct ObjectWithValue28;
-unsigned int ReadValue28(const ObjectWithValue28* object);
+unsigned int PipboyArray_GetSize(const ObjectWithValue28* object);
 
 extern unsigned __int64 PipboyInventoryData_ItemCardInfoKeySC;    // member name of the item's damage list
 extern BSFixedString PipboyInventoryData_DamageTypeKeySC;    // member name of a damage entry's type
@@ -4442,7 +4442,7 @@ namespace
             unsigned int index = 0;
             do
             {
-                if (index >= ReadValue28(reinterpret_cast<ObjectWithValue28*>(pDamages)))
+                if (index >= PipboyArray_GetSize(reinterpret_cast<ObjectWithValue28*>(pDamages)))
                     break;
                 PipboyObject* pEntry = static_cast<PipboyObject*>(pDamages->elements[index]);
                 if (pEntry)
@@ -5329,10 +5329,10 @@ bool PipboyInventoryData_lambda_e58b7b7f_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140c14b90  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PipboyInventoryData_lambda_de3bfc3d_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int PipboyInventoryData_lambda_e99e71c7_operator_call(void*, void*);
 int PipboyInventoryData_lambda_de3bfc3d_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return PipboyInventoryData_lambda_e99e71c7_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -6787,11 +6787,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int PipboyInventoryData_lambda_e99e71c7_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return PipboyInventoryData_lambda_e99e71c7_operator_call(*context, element);
     }
     return 1;
@@ -7233,7 +7233,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t PipboyInventoryData_lambda_e99e71c7_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -7247,7 +7247,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (PipboyInventoryData_lambda_e99e71c7_operator_call(arFunctor, it.p) != 1)
                 break;
         }

@@ -52,6 +52,7 @@ float bhkCharacterController_GetFallDistance(Obj* self)
 }
 
 // @f4 0x141d997a0  bshavok/bhkCharacterController.cpp:2433
+// src: PDB 1.10.155 name bhkCharacterController::UpdateLODDistance.
 // The world bounding sphere of a scene graph object.
 struct NiBound
 {
@@ -70,14 +71,14 @@ public:
 class BoundDistanceTracker
 {
 public:
-    void UpdateDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject);
+    void UpdateLODDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject);
 
     char m_pad[0x37c];
     float fLODDistance;  // +0x37c
 };
 
-// src: reasoned name. Stores how far the point lies outside the object's world bound (0 when inside).
-void BoundDistanceTracker::UpdateDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject)
+// description (ours): . Stores how far the point lies outside the object's world bound (0 when inside).
+void BoundDistanceTracker::UpdateLODDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject)
 {
     if (pobject)
     {

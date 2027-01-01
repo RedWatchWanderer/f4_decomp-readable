@@ -8,9 +8,10 @@
 #include <new>
 
 // @f4 0x1413a6570  game/script/bindings/BGSBGSConstructibleObjectBindings.cpp:18
+// src: PDB 1.10.155 name GameScript::BindBGSConstructibleObjectTypeToScript.
 // The "ConstructibleObject" form type name, kept as a plain data blob.  src: string in the executable
 
-// The registry that receives a form type and its name.  src: reasoned name
+// The registry that receives a form type and its name.
 class FormTypeRegistry
 {
 public:
@@ -24,14 +25,14 @@ public:
     virtual bool RegisterObjectType(uint32_t uiType, const char* pcName);  // 0x38
 };
 
-// The object whose first member holds the registry.  src: reasoned name
+// The object whose first member holds the registry.
 struct FormTypeOwner
 {
     FormTypeRegistry* pPtr;  // 0x00
 };
 
-// Registers the ConstructibleObject form type (0x8F) with the registry.  src: reasoned name
-void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
+// Registers the ConstructibleObject form type (0x8F) with the registry.
+void GameScript_BindBGSConstructibleObjectTypeToScript(FormTypeOwner* pOwner)
 {
     pOwner->pPtr->RegisterObjectType(0x8F, "ConstructibleObject");
 }

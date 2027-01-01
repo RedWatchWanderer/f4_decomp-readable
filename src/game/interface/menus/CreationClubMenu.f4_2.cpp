@@ -598,7 +598,7 @@ public:
 };
 // BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF (src: PC_PDB_2019 0x140046b70), under the name the shared
 // symbol map binds.  src: modding community (Buffout 4 PDB)
-int FormatFixedString260(BSStaticStringT_260* buffer, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buffer, const char* format, ...);
 
 // The game's data folders.  src: PC_PDB_2019 (class name); layout src: reasoned (the root folder's text)
 class BSGameDataSystemUtility {
@@ -669,7 +669,7 @@ bool CreationClub::InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry)
         for (BSScrapArray<BSFixedString>::iterator it = pluginFiles.begin(); canInstallMod && it != pluginFiles.end(); ++it) {
             if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(it->QString())) {
                 BSStaticStringT_260 strPath;
-                FormatFixedString260(&strPath, "%sdata/", BSGameDataSystemUtility::QInstance().rootPath);
+                BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata/", BSGameDataSystemUtility::QInstance().rootPath);
                 TESFile* file = new TESFile(strPath.GetString(), *it, 0x4000, NiFile::READ_ONLY, 0);
                 if (file->m_pFile) {
                     file->AddToDataHandler();

@@ -4,6 +4,7 @@
 #include <utility>
 
 // @f4 0x1413b6270  bsscript/bsscripttypetraitsobject.inl:44
+// src: PDB 1.10.155 name BSScript::Internal::CreateVarFromValue.
 struct _1413b6270_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long uiRefCount;
@@ -109,8 +110,7 @@ static inline void ResetVar_1413b6270(_1413b6270_Variable* v, const _1413b6270_V
 }
 
 // Binds a script object of VM type 0x50 and stores it in the output variable.
-// src: reasoned name
-_1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* obj, _1413b6270_VM* vm) {
+_1413b6270_Variable* BSScript_Internal_CreateVarFromValue_TESQuest(_1413b6270_Variable* out, void* obj, _1413b6270_VM* vm) {
     InitType_1413b6270(&out->VarType);
     out->uiValue = 0;
     if (obj) {
@@ -195,7 +195,7 @@ struct BSScript_Variable
 Actor* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const Variable_14139e0e0& apVariable, IVirtualMachine_14139e0e0& apVM);
 
 // Wraps a native object pointer in a script variable bound through the virtual machine.
-void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(void* apResult, void* apValue, void* apVM);
+void* BSScript_Internal_CreateVarFromValue_TESQuest(void* apResult, void* apValue, void* apVM);
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
@@ -208,7 +208,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(BSScript_Va
 	if (self) {
 		bSuccess = true;
 		BSScript_Variable kResult;
-		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b6ac0*>(apVM), auiStackID, self), apVM);
+		BSScript_Internal_CreateVarFromValue_TESQuest(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b6ac0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

@@ -12241,8 +12241,8 @@ uint8_t Scaleform_GFx_PathDataDecoder_ReadChar(Scaleform_GFx_PathDataDecoder* ob
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadChar_ArrayPagedLH_POD
 
 // @f4 0x14230ec90  Scaleform/gfx/gfx_pathdatastorage.h:217
-// src: reasoned - reads a byte from a doubly indirect array using an unsigned index.
-unsigned char GetIndirectArrayByte(const unsigned char* const* const* values, unsigned int index)
+// src: PDB 1.10.155 name Scaleform::GFx::PathDataDecoder::ReadChar; description (ours): reads a byte from a doubly indirect array using an unsigned index.
+unsigned char Scaleform_GFx_PathDataDecoder_ArrayUnsafeLH_POD_unsigned_char_ReadChar(const unsigned char* const* const* values, unsigned int index)
 {
     return (**values)[index];
 }

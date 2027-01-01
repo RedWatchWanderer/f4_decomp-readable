@@ -208,10 +208,11 @@ uint32_t SitWaitMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_SitWaitMenu_ProcessMessage
 
 // @f4 0x1412b0080  game/interface/menus/SitWaitMenu.cpp:84
+// src: PDB 1.10.155 name SitWaitMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "StartWaiting" and 0.  src: STRING "StartWaiting"
-void CallStartWaiting(void* target)
+void SitWaitMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "StartWaiting", 0);
 }

@@ -15,6 +15,7 @@
 #include "layout/BSBinarySerializer.h"
 
 // @f4 0x140c04260  game/interface/PipboyArray.cpp:35
+// src: PDB 1.10.155 name PipboyArray::GetSize.
 struct ObjectWithValue28 {
   void *unk00;
   void *unk08;
@@ -24,8 +25,8 @@ struct ObjectWithValue28 {
   uint32_t Elements_iSize;
 };
 
-// src: reasoned name: reads the 32-bit value at offset 0x28.
-uint32_t ReadValue28(const ObjectWithValue28 *object) {
+// description (ours): reads the 32-bit value at offset 0x28.
+uint32_t PipboyArray_GetSize(const ObjectWithValue28 *object) {
   return object->Elements_iSize;
 }
 

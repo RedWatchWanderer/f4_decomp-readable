@@ -5539,8 +5539,8 @@ void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, voi
 }
 
 // @f4 0x140aec560  gamebryo/corelibs/nimain/NiCamera.inl:90
-// src: REASONED copies the observed fields in order.
-void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* kPort) {
+// src: PDB 1.10.155 name NiCamera::SetViewPort; description (ours): copies the observed fields in order.
+void NiCamera_SetViewPort(uint32_t* dest, const uint32_t* kPort) {
     dest[97] = kPort[0];
     dest[98] = kPort[1];
     dest[99] = kPort[2];

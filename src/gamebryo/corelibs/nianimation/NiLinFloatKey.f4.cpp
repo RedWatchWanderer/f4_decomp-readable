@@ -82,7 +82,6 @@ struct Elem {
 };
 
 // Allocates an array of 8-byte elements initialized to -1.0f using MemoryManager.
-// src: reasoned name
 Elem* NiLinFloatKey_CreateArray(uint32_t count)
 {
     return new Elem[count];

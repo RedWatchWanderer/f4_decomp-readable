@@ -495,12 +495,12 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
-Item* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(ItemSource* source, void* context);
 
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
-    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
+    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(arSelf, apVM);
     if (self)
         apStub(apVM, auiStackID, self);
     else
@@ -582,13 +582,13 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, float extra);
 
-Item* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(ItemSource* source, void* context);
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* arSelf, ItemCallback apStub, float p1, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
+    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(arSelf, apVM);
     if (self)
         apStub(apVM, auiStackID, self, p1);
     else
@@ -671,13 +671,13 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra, float secondExtra);
 
-Item* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(ItemSource* source, void* context);
 
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSource* arSelf, ItemCallback apStub, void* p1, float p2, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(arSelf, apVM);
+    Item* self = BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(arSelf, apVM);
     if (self)
         apStub(apVM, auiStackID, self, p1, p2);
     else
@@ -689,6 +689,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier
 
 // @f4 0x1413f1dc0  bsscript/bsscripttypetraitsobject.inl:318
+// src: PDB 1.10.155 name BSScript::TypeTraits::ExtractFromVariable.
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -698,8 +699,8 @@ static inline bool IsObjectType(const void* var) {
     return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-// src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x5d)
-void* UnpackScriptForm(const void* var) {
+// description (ours): (unpack Papyrus object variable to form pointer for form type 0x5d)
+void* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(const void* var) {
     void* result = 0;
     bool valid = IsObjectType(var);
     if (valid) {
@@ -727,13 +728,13 @@ namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
-void* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(void* variable, void* out);
+void* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(void* variable, void* out);
 
 // src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
 void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
     if (auiIndex < akFrame->size) {
-        return BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
+        return BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
     }
     return nullptr;
 }
@@ -1003,7 +1004,7 @@ uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
-TESImageSpaceModifier* BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
+TESImageSpaceModifier* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(BSScript::Variable& baseValue, void* callback, TESImageSpaceModifier* arg1, float arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
@@ -1034,7 +1035,7 @@ bool BSScript::NativeFunction2<TESImageSpaceModifier, void, TESImageSpaceModifie
     const BSScript::StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    TESImageSpaceModifier* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(&arStackFrame.GetVariable(0, uipageHint), arVM) : nullptr;
+    TESImageSpaceModifier* p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(&arStackFrame.GetVariable(0, uipageHint), arVM) : nullptr;
     float p2 = 1 < arStackFrame.uiSize ? UnpackFloat(&arStackFrame.GetVariable(1, uipageHint)) : 0.0f;
     return BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }

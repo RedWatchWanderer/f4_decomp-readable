@@ -94,10 +94,11 @@ bool BGSCharacterTint_CheckTypes(unsigned int left, unsigned int right)
 }
 
 // @f4 0x1402a4590  shared/tesforms/character/BGSCharacterTint.cpp:62
+// src: PDB 1.10.155 name BGSCharacterTint::GetSlotName.
 extern const char* const BGSCharacterTint_ppSlotNamesA[26];
 
 // src: the tint category table includes Forehead mask, Lip color and Eyeliner.
-const char* GetFaceTintCategoryName(int aSlot)
+const char* BGSCharacterTint_GetSlotName(int aSlot)
 {
     return aSlot < 26 ? BGSCharacterTint_ppSlotNamesA[aSlot] : 0;
 }
@@ -7095,8 +7096,8 @@ Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 }   // namespace ns_BSTArray_RemoveAt_BGSCharacterTint
 
 // @f4 0x1402ab2b0  shared/tesforms/character/BGSCharacterTint.h:65
-// src: REASONED from the item movement and count update.
-void EraseArrayElements(uint8_t* fields, uint32_t first) {
+// src: PDB 1.10.155 name BGSCharacterTint::Entries::RemoveAt; description (ours): from the item movement and count update.
+void BGSCharacterTint_Entries_RemoveAt(uint8_t* fields, uint32_t first) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);

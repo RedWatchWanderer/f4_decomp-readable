@@ -483,7 +483,7 @@ public:
     void SetProcessingForceEquip(bool abForce);
 };
 
-extern bool HasOptionalByteAt10Offset599(const unsigned char* const* apProcess);   // AIProcess::IsDoingCommand
+extern bool AIProcess_IsProcessingForceEquip(const unsigned char* const* apProcess);   // AIProcess::IsDoingCommand
 
 struct WeaponDrawEquippedFunctor
 {
@@ -527,7 +527,7 @@ void WeaponHandlerHelper::WeaponDrawHandler(Actor& arActor)
     if (pprocess)
     {
         pprocess->SetWeaponBonesCulled(arActor, false, WEAPON_CULL_DRAWN);
-        const bool bprocessingForceEquipC = HasOptionalByteAt10Offset599(reinterpret_cast<const unsigned char* const*>(pprocess));
+        const bool bprocessingForceEquipC = AIProcess_IsProcessingForceEquip(reinterpret_cast<const unsigned char* const*>(pprocess));
         if (arActor.GetWeaponState() < WEAPON_STATE_DRAWN || bprocessingForceEquipC)
         {
             pprocess->SetWeaponBonesCulled(arActor, false, WEAPON_CULL_SHEATHED);
@@ -9228,7 +9228,7 @@ void SendObjectLoaded(unsigned int formID, bool loaded);
 }
 
 struct Record;
-bool IsStateByteOne(const void* loader, const Record* reference);
+bool ModelLoader_IsReferenceQueued(const void* loader, const Record* reference);
 
 extern TES* tes;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -9254,7 +9254,7 @@ bool Actor::TryChangeSkyCellActorsProcessLevel()
         return true;
     }
 
-    if (!Get3D() && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(this)) && pparentCell &&
+    if (!Get3D() && !ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(this)) && pparentCell &&
         tes->IsCellLoaded(pparentCell, true) && TESObjectCELL::CheckRefWants3D(pparentCell, this)) {
         ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
         loader->QueueReference(this, tes->GetCellPriority(pparentCell, 0), true);
@@ -10125,7 +10125,7 @@ struct BSPointerHandleSmartPointer
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, NiPointer_TESObjectREFR& out) throw();
-void SetReferenceWantsDelete(TESObjectREFR* ref, bool value) throw();
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* ref, bool value) throw();
 
 class Actor : public TESObjectREFR
 {
@@ -10150,7 +10150,7 @@ void Actor::HandleCorpseClear()
         return;
     MarkAsDeleted();
     if (TESForm_IsCreated())
-        SetReferenceWantsDelete(this, true);
+        TESObjectREFR_SetWantsDelete(this, true);
     const uint32_t* h = spExtraList->ExtraDataList_GetAshPileRef().Get();
     NiPointer_TESObjectREFR resolved;
     resolved.m_pObject = 0;
@@ -10160,7 +10160,7 @@ void Actor::HandleCorpseClear()
     if (spashpileref.m_pObject)
     {
         spashpileref.m_pObject->MarkAsDeleted();
-        SetReferenceWantsDelete(spashpileref.m_pObject, true);
+        TESObjectREFR_SetWantsDelete(spashpileref.m_pObject, true);
     }
     HideDroppedItems();
 }
@@ -11093,7 +11093,7 @@ public:
 
 struct DISMEMBER_DATA;
 
-bool HasOptionalByteAt8Offset4B3(const unsigned char* const* appProcess);   // whether the process blocks the kill
+bool AIProcess_GetKillQueued(const unsigned char* const* appProcess);   // whether the process blocks the kill
 
 class Actor;
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
@@ -11237,7 +11237,7 @@ public:
 // src: PC_PDB_2019 0x140d78330
 void Actor::Kill(Actor* apAttacker, float afDamage, bool abSendEvent, bool abRagdollInstant)
 {
-    if (pCurrentProcess && HasOptionalByteAt8Offset4B3(reinterpret_cast<const unsigned char* const*>(pCurrentProcess)))
+    if (pCurrentProcess && AIProcess_GetKillQueued(reinterpret_cast<const unsigned char* const*>(pCurrentProcess)))
         return;
     hMyKiller = apAttacker ? BSPointerHandle<Actor>(apAttacker->GetHandle()) : BSUntypedPointerHandle_21_5_hNull;
     TaskQueueInterface_pInstance->QueueActorKill(this, afDamage, 0, abSendEvent, abRagdollInstant);
@@ -13741,7 +13741,7 @@ extern float appTimer_fDelta;  // frame delta
 
 class Actor;
 
-float AIProcess_GetElevatorFadeTimer(const float* const* p);  // ReadOptionalFloatAt10Offset230
+float AIProcess_GetElevatorFadeTimer(const float* const* p);
 
 class AIProcess
 {
@@ -20877,7 +20877,7 @@ class AIProcess;
 class Actor;
 enum COMMAND_TYPE {};
 class TESPackage;
-bool HasOptionalByteAt10Offset575(unsigned char const *const *);
+bool AIProcess_GetCommandState(unsigned char const *const *);
 class AIProcess {
 public:
     bool CheckforNewPackage(Actor *, bool);
@@ -20913,7 +20913,7 @@ void Actor::UpdateCommandState()
     uint64_t v5;
     float v6;
 
-    if (((*(uint8_t ***)(self + 0x300) == (uint8_t **)0x0) || (v1 = HasOptionalByteAt10Offset575((unsigned char const *const *)(*(uint8_t ***)(self + 0x300))), !v1)) && (v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCommandPackage())), v4 == (uint8_t *)0x0)) {
+    if (((*(uint8_t ***)(self + 0x300) == (uint8_t **)0x0) || (v1 = AIProcess_GetCommandState((unsigned char const *const *)(*(uint8_t ***)(self + 0x300))), !v1)) && (v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCommandPackage())), v4 == (uint8_t *)0x0)) {
         return;
     }
     v1 = ((Actor *)(self))->IsFollowing((Actor *)(pPlayer));
@@ -21370,6 +21370,7 @@ extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* self, float sca
 }
 
 // @f4 0x140d8dd00  game/ai/Actor.cpp:10865
+// src: PDB 1.10.155 name Actor::DoTrap.
 // A temporary description built from the source object, then applied to the target.
 struct BuildData {
     uint64_t storage[0x1c];
@@ -21380,8 +21381,8 @@ void HitData_InitializeHitData_TrapData(BuildData* data, void* source, void* tar
 void Actor_HitMe(void* target, BuildData* data);
 void HitData_dtor(BuildData* data);
 
-// src: reasoned name (fills a temporary from the source and applies it to the target)
-void ApplyBuildData(void* target, void* source)
+// description (ours): (fills a temporary from the source and applies it to the target)
+void Actor_DoTrap(void* target, void* source)
 {
     BuildData data;
     HitData_ctor(&data);
@@ -23097,8 +23098,8 @@ public:
 
 class TESPackage;
 
-bool HasOptionalByteAt8Offset4B1(const unsigned char* const*);
-bool HasOptionalByteAt10Offset575(const unsigned char* const*);
+bool AIProcess_GetHostileGuard(const unsigned char* const*);
+bool AIProcess_GetCommandState(const unsigned char* const*);
 
 class ActorPackage {
 public:
@@ -23117,8 +23118,8 @@ public:
         return CurrentPackage.pPackage ? &CurrentPackage : nullptr;
     }
 
-    bool HasPlayerHostilityOverride() const { return HasOptionalByteAt8Offset4B1(processData); }
-    bool HasAggroRadiusOverride() const { return HasOptionalByteAt10Offset575(processData); }
+    bool HasPlayerHostilityOverride() const { return AIProcess_GetHostileGuard(processData); }
+    bool HasAggroRadiusOverride() const { return AIProcess_GetCommandState(processData); }
 
     const unsigned char* processData[3];
     ActorPackage CurrentPackage;
@@ -24595,6 +24596,7 @@ CFilter Actor::GetCollisionFilter() const
 }   // namespace ns_Actor_GetCollisionFilter
 
 // @f4 0x140d96210  game/ai/Actor.cpp:26837
+// src: PDB 1.10.155 name Actor::GetCollisionObjectFilter.
 extern void *TESObjectREFR_Get3D(void *source);
 extern void *bhkUtilFunctions_FindFirstCollisionObject(void *handle);
 extern uint32_t *bhkNPCollisionObject_GetCollisionFilterInfo(void *provider, uint32_t *temporary);
@@ -24607,7 +24609,7 @@ inline uint32_t *ResolveProviderWordOrZero(void *provider,
 }
 // src: reasoned — copies a provider's word to the output, using zero when
 // absent.
-uint32_t *ResolveServiceWord(void *source, uint32_t *output) {
+uint32_t *Actor_GetCollisionObjectFilter(void *source, uint32_t *output) {
   void *pcolObject = bhkUtilFunctions_FindFirstCollisionObject(TESObjectREFR_Get3D(source));
   uint32_t temporary;
   *output = *ResolveProviderWordOrZero(pcolObject, &temporary);
@@ -26215,8 +26217,8 @@ ValueCell* Actor::GetStartingAngle(ValueCell* value)
 }   // namespace ns_Actor_GetStartingAngle
 
 // @f4 0x140d98200  game/ai/Actor.cpp:18118
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword2D8To0And2DCTo4And2E0To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Actor::GetStartingLocation; description (ours): copies the observed fields in order.
+uint32_t* Actor_GetStartingLocation(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[182];
     dest[1] = src[183];
     dest[2] = src[184];

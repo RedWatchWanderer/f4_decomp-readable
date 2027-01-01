@@ -2846,8 +2846,8 @@ bool TESObjectLAND::TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3& 
 }   // namespace ns_TESObjectLAND_VertexInRect
 
 // @f4 0x1403a5f20  shared/tesforms/world/TESLand.cpp:3354
-// src: REASONED tests whether any selected bits of the field are set.
-bool ByteAt28HasMaskBitsWith27(const uint8_t* fields) {
+// src: PDB 1.10.155 name TESObjectLAND::IsLandAltered; description (ours): tests whether any selected bits of the field are set.
+bool TESObjectLAND_IsLandAltered(const uint8_t* fields) {
     return (fields[40] & 0x27) != 0;
 }
 
@@ -2865,8 +2865,8 @@ bool TESObjectLAND_IsLoaded(const Flags* apThis)
 }
 
 // @f4 0x1403a5f40  shared/tesforms/world/TESLand.cpp:3373
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESObjectLAND::MarkLoaded; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectLAND_MarkLoaded(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[10] |= 0x8;
     } else {
@@ -4992,14 +4992,15 @@ TESObjectLAND* LandFormFactory::ConcreteFormFactory_TESObjectLAND_75_Create()
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create
 
 // @f4 0x1403aa660  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
     hkReferencedObject** pBuffer;
 };
 
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
+// description (ours): (drops the references of count pointers from start and clears them)
+void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_DestructItems(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++) {

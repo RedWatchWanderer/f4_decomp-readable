@@ -506,13 +506,14 @@ void BSTEventSource_BSCoreMessage_Event_dtor(LockedArrays* object)
 }   // namespace ns_BSTEventSource_BSCoreMessage_Event_dtor
 
 // @f4 0x141b16410  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 struct BSTHeapPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
 };
 
-// src: reasoned name from adding an uninitialized pointer slot and copying the supplied pointer.
-uint32_t AppendBSTHeapPointer(BSTHeapPointerArray* array, void* const& value)
+// description (ours): from adding an uninitialized pointer slot and copying the supplied pointer.
+uint32_t BSTArray_BSTEventSink_ptr_Event_BSTArrayHeapAllocator_Add(BSTHeapPointerArray* array, void* const& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
     const uint32_t iindex = array->elements.AddUninitialized(allocator, array->allocator.capacity, sizeof(value));

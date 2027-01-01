@@ -1808,8 +1808,8 @@ uint32_t NiSwitchNode::NiSwitchNode_GetUpdateControllers() const
 }   // namespace ns_NiSwitchNode_GetUpdateControllers
 
 // @f4 0x141ba82d0  gamebryo/corelibs/nimain/NiSwitchNode.inl:52
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt140By1(const uint16_t* fields) {
+// src: PDB 1.10.155 name NiSwitchNode::GetUpdateOnlyActiveChild; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t NiSwitchNode_GetUpdateOnlyActiveChild(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[160]) & 0x1;
 }
 
@@ -1861,8 +1861,8 @@ template unsigned int NiTArray<unsigned int, NiTMallocInterface<unsigned int> >:
 }   // namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAt
 
 // @f4 0x141ba8340  gamebryo/corelibs/nimain/niflags.h:43
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
+// src: PDB 1.10.155 name NiTFlags::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiTFlags_unsigned_short_NiSwitchNode_SetBit(uint16_t* fields, bool abTF, uint16_t aMask) {
     if (abTF) {
         fields[0] |= aMask;
     } else {
@@ -1871,8 +1871,8 @@ void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
 }
 
 // @f4 0x141ba8360  gamebryo/corelibs/nimain/NiSwitchNode.h:30
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt140(uint16_t* fields, bool bVal, uint16_t uMask) {
+// src: PDB 1.10.155 name NiSwitchNode::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiSwitchNode_SetBit(uint16_t* fields, bool bVal, uint16_t uMask) {
     if (bVal) {
         fields[160] |= uMask;
     } else {

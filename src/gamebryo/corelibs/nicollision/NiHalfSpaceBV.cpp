@@ -243,6 +243,7 @@ bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float fTime, const NiBoundingVolum
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceTriTestIntersect
 
 // @f4 0x141beeed0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:291
+// src: PDB 1.10.155 name NiHalfSpaceBV::HalfSpaceSphereFindIntersect.
 struct CollisionVector
 {
     float x, y, z;
@@ -311,7 +312,7 @@ struct CollisionSphere : CollisionVolume
 };
 
 // src: reasoned from the half-space and moving sphere contact equations
-bool FindHalfSpaceSphereContact(float fTime, const CollisionHalfSpace& kABV0,
+bool NiHalfSpaceBV_HalfSpaceSphereFindIntersect(float fTime, const CollisionHalfSpace& kABV0,
                    const CollisionVector& kV0, const CollisionSphere& kABV1,
                    const CollisionVector& kV1, float& fIntrTime,
                    CollisionVector& kIntrPt, bool bCalcNormals,

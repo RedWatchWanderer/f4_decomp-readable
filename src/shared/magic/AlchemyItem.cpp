@@ -1871,6 +1871,7 @@ int TESObject_IncRef()
 }
 
 // @f4 0x14006af00  shared/magic/AlchemyItem.h:205
+// src: PDB 1.10.155 name AlchemyItem::Data::Initialize.
 struct HandleSlot {
     int32_t iCostOverride;
     uint32_t iFlags;
@@ -1878,11 +1879,11 @@ struct HandleSlot {
     float fAddictionChance;
     void* pConsumptionSound;
 
-    void Reset();
+    void Initialize();
 };
 
-// src: reasoned name (returns the slot to its empty state)
-void HandleSlot::Reset()
+// description (ours): (returns the slot to its empty state)
+void HandleSlot::Initialize()
 {
     iCostOverride = -1;
     iFlags = 0;
@@ -1956,8 +1957,8 @@ bool MagicItem_Data_IsFlagSet(S* self, uint32_t aiFlag)
 }
 
 // @f4 0x14006af90  shared/magic/MagicItem.h:172
-// src: reasoned bounds-checked lookup of one of 32 virtual property flags.
-bool HasIndexedVirtualFlag(void *object, uint32_t index) {
+// src: PDB 1.10.155 name MagicItem::IsFlagSet; description (ours): bounds-checked lookup of one of 32 virtual property flags.
+bool MagicItem_IsFlagSet(void *object, uint32_t index) {
   typedef const uint8_t *(*Query)(void *);
   const uint8_t *property = reinterpret_cast<Query>(
       (*static_cast<void ***>(object))[128])(object);

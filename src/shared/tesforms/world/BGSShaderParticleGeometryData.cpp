@@ -1518,11 +1518,12 @@ void* ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName(ConcreteF
 }   // namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName
 
 // @f4 0x1403908f0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSShaderParticleGeometryData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSShaderParticleGeometryDataFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSShaderParticleGeometryData_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
 }
@@ -1681,16 +1682,16 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QWindVelocity() { retu
 }   // namespace ns_BSParticleShaderCubeEmitter_QWindVelocity
 
 // @f4 0x140390a00  bsshader/shaders/BSParticleShaderEmitter.h:253
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF10And4ToF14And8ToF18(uint32_t* dest, const uint32_t* aOffsetVect) {
+// src: PDB 1.10.155 name BSParticleShaderCubeEmitter::SetCameraOffsetVector; description (ours): copies the observed fields in order.
+void BSParticleShaderCubeEmitter_SetCameraOffsetVector(uint32_t* dest, const uint32_t* aOffsetVect) {
     dest[964] = aOffsetVect[0];
     dest[965] = aOffsetVect[1];
     dest[966] = aOffsetVect[2];
 }
 
 // @f4 0x140390a20  bsshader/shaders/BSParticleShaderEmitter.h:255
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* aOffsetVect) {
+// src: PDB 1.10.155 name BSParticleShaderCubeEmitter::SetCompositeOffsetVector; description (ours): copies the observed fields in order.
+void BSParticleShaderCubeEmitter_SetCompositeOffsetVector(uint32_t* dest, const uint32_t* aOffsetVect) {
     dest[970] = aOffsetVect[0];
     dest[971] = aOffsetVect[1];
     dest[972] = aOffsetVect[2];
@@ -1756,8 +1757,8 @@ void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* aVect) {
 }   // namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector
 
 // @f4 0x140390ac0  bsshader/shaders/BSParticleShaderEmitter.h:266
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* aVelocity) {
+// src: PDB 1.10.155 name BSParticleShaderCubeEmitter::SetGravityVelocity; description (ours): copies the observed fields in order.
+void BSParticleShaderCubeEmitter_SetGravityVelocity(uint32_t* dest, const uint32_t* aVelocity) {
     dest[979] = aVelocity[0];
     dest[980] = aVelocity[1];
     dest[981] = aVelocity[2];
@@ -1787,8 +1788,8 @@ void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(
 }   // namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset
 
 // @f4 0x140390b10  bsshader/shaders/BSParticleShaderEmitter.h:251
-// src: REASONED copies the observed fields in order.
-void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* aOffsetVect) {
+// src: PDB 1.10.155 name BSParticleShaderCubeEmitter::SetOffsetVector; description (ours): copies the observed fields in order.
+void BSParticleShaderCubeEmitter_SetOffsetVector(uint32_t* dest, const uint32_t* aOffsetVect) {
     dest[967] = aOffsetVect[0];
     dest[968] = aOffsetVect[1];
     dest[969] = aOffsetVect[2];

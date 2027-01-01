@@ -1170,7 +1170,7 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc& arOperation)
 
 // @f4 0x141b990f0  gamebryo/corelibs/nimain/NiNode.cpp:818
 // src: PDB 1.10.155 name NiNode::GetObjectByName.
-// One object searched by the fallback loop.  src: reasoned name
+// One object searched by the fallback loop.
 class Searchable {
 public:
     virtual void Slot0();
@@ -1224,7 +1224,7 @@ public:
     uint8_t m_pad08[0x168];
 };
 
-// The owner of the searchable array.  src: reasoned name
+// The owner of the searchable array.
 struct SearchOwner {
     uint8_t m_pad000[0x128];
     Searchable** m_kChildren_m_pBase;  // +0x128
@@ -1232,11 +1232,10 @@ struct SearchOwner {
     uint16_t m_kChildren_m_usSize;     // +0x132
 };
 
-// Tries the primary lookup path.  src: reasoned name
+// Tries the primary lookup path.
 extern "C" void* NiAVObject_GetObjectByName(void* self, void* arg);
 
 // Returns the first lookup hit, or NULL when nothing matches.
-// src: reasoned name
 void* NiNode_GetObjectByName(SearchOwner* self, void* arg)
 {
     void* found = NiAVObject_GetObjectByName(self, arg);

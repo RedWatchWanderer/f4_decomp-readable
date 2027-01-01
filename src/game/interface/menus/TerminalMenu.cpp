@@ -1619,8 +1619,8 @@ namespace ns_TerminalMenuUtils_GetPasswordLength {
 // Returns the game setting object.  src: traced callee
 extern "C" uint32_t BGSTerminal_GetHackDifficultyLockLevel(void* pFirst, void* pSecond);
 
-// Clamps the slot index.  src: symbol (?GetClampedSlot@@YAII_N@Z)
-uint32_t GetClampedSlot(uint32_t uSlot, bool bFlag);
+// Clamps the slot index.  src: symbol (?GamePlayFormulas_GetHackingWordLength@@YAII_N@Z)
+uint32_t GamePlayFormulas_GetHackingWordLength(uint32_t uSlot, bool bFlag);
 
 // The first global object.  src: data in the executable
 class BGSTerminal;
@@ -1651,7 +1651,7 @@ uint32_t TerminalMenuUtils_GetPasswordLength()
 
     uint32_t uSlot = BGSTerminal_GetHackDifficultyLockLevel(pFirst, pSecond);
 
-    return GetClampedSlot(uSlot, bFlag);
+    return GamePlayFormulas_GetHackingWordLength(uSlot, bFlag);
 }
 }   // namespace ns_TerminalMenuUtils_GetPasswordLength
 
@@ -7132,8 +7132,8 @@ void *ReturnInputPointer(void *value) { return value; }
 }   // namespace ns_BGSTerminal_BodyTextItem_QItemText
 
 // @f4 0x140bd2df0  shared/tesforms/objects/BGSTerminal.h:172
-// src: reasoned name: passes a pointer through unchanged.
-void *PassThroughPointer(void *value) { return value; }
+// src: PDB 1.10.155 name BGSTerminal::MenuItem::QItemText; description (ours): passes a pointer through unchanged.
+void *BGSTerminal_MenuItem_QItemText(void *value) { return value; }
 
 // @f4 0x140bd2e00  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QKey {
@@ -7142,8 +7142,8 @@ void *ReturnPointerValue(void *value) { return value; }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QKey
 
 // @f4 0x140bd2e10  bscore/BSTScatterTable.h:77
-// src: reasoned name: echoes the input pointer.
-void *EchoPointer(void *value) { return value; }
+// src: PDB 1.10.155 name BSTScatterTableEntry::QKey; description (ours): echoes the input pointer.
+void *BSTScatterTableEntry_void_ptr_unsigned_int_QKey(void *value) { return value; }
 
 // @f4 0x140bd2e20  bscore/bsstring.h:514
 struct NamedString {

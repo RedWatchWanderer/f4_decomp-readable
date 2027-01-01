@@ -1105,6 +1105,7 @@ void TESBoundObject_LoadObjectBound(uint64_t self, uint64_t apFile)
 }
 
 // @f4 0x140325270  shared/tesforms/objects/TESObject.cpp:1146
+// src: PDB 1.10.155 name TESBoundObject::LoadPreviewTransform.
 struct Record
 {
     unsigned __int64 field00, SourceFiles, field10, field18, field20, field28, field30, ObjectTemplate_ItemA_pBuffer, field40, field48;
@@ -1113,7 +1114,7 @@ struct Record
 extern void BGSPreviewTransform_Load(void* member, void* source);
 
 // src: reasoned - forwards a nonnull source to the embedded member's loader.
-void LoadMemberIfSourcePresent(Record* record, void* source)
+void TESBoundObject_LoadPreviewTransform(Record* record, void* source)
 {
     if (source)
         BGSPreviewTransform_Load(record->PreviewTransform, source);

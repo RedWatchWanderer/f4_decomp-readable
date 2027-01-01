@@ -148,8 +148,8 @@ void std_vector_clear_MediaImageFile(ElementContainer*);
 int bnet_ElementNode_GetString(const JsonMediaValue*, const char*, MediaTypeView*);
 void bnet_MediaConverter_ConvertImage(const JsonMediaValue*, uint64_t, uint64_t*, MediaErrorText*);
 void bnet_MediaConverter_ConvertLink(const JsonMediaValue*, uint64_t, uint64_t*, MediaErrorText*);
-uint64_t LastSlotAddressStride4F0(const uint64_t*);
-uint64_t LastSlotAddressStride1C0(const uint64_t*);
+uint64_t bnet_impl_FixedVector_MediaImage_StdAllocator_MediaImage_back(const uint64_t*);
+uint64_t bnet_impl_FixedVector_MediaLink_StdAllocator_MediaLink_back(const uint64_t*);
 void bnet_impl_FixedVector_push_back_MediaImage(uint64_t*, ImageMedia*);
 void bnet_impl_FixedVector_push_back_MediaLink(uint64_t*, VideoMedia*);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -263,7 +263,7 @@ void bnet_MediaConverter_ConvertMedia(const JsonMediaArray& media, uint64_t* ima
                 ImageMedia image;
                 bnet_impl_FixedVector_push_back_MediaImage(images, &image);
             }
-            bnet_MediaConverter_ConvertImage(item, LastSlotAddressStride4F0(images), status, error);
+            bnet_MediaConverter_ConvertImage(item, bnet_impl_FixedVector_MediaImage_StdAllocator_MediaImage_back(images), status, error);
         }
         else if (MediaTypeEquals(type, "video"))
         {
@@ -271,7 +271,7 @@ void bnet_MediaConverter_ConvertMedia(const JsonMediaArray& media, uint64_t* ima
                 VideoMedia video;
                 bnet_impl_FixedVector_push_back_MediaLink(videos, &video);
             }
-            bnet_MediaConverter_ConvertLink(item, LastSlotAddressStride1C0(videos), status, error);
+            bnet_MediaConverter_ConvertLink(item, bnet_impl_FixedVector_MediaLink_StdAllocator_MediaLink_back(videos), status, error);
         }
         else
         {

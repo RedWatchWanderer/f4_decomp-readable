@@ -32,8 +32,8 @@ float hkMath_fabs_BSReverseSpineTwistModifier(float value)
 }
 
 // @f4 0x141f73a20  Havok/behavior/custom/modifier/bsreversespinetwist/BSReverseSpineTwistModifier.cpp:192
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10(uint8_t* fields) {
+// src: PDB 1.10.155 name BSSpringState::BSSpringState; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* BSSpringState_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0x41200000;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
@@ -139,7 +139,7 @@ struct Arg1
 extern void* hkbModifier_vftable[];
 extern void* BSReverseSpineTwistModifier_vftable[];
 void hkbNode_ctor();
-void BSSpringState_ctor_BSReverseSpineTwistModifier(void*);
+void BSSpringState_ctor(void*);
 void hkString_memCpy(void*, void*, unsigned int);
 
 BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_ctor(BSReverseSpineTwistModifier* apThis, Arg1* mod)
@@ -148,7 +148,7 @@ BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_ctor(BSReverseSpineTwis
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->m_enable = (unsigned char)mod->m_enable;
 	apThis->pVtable = BSReverseSpineTwistModifier_vftable;
-	BSSpringState_ctor_BSReverseSpineTwistModifier(&apThis->kd0);
+	BSSpringState_ctor(&apThis->kd0);
 	apThis->m_parentOfBone0ToCOMIndices_m_data = 0;
 	apThis->m_parentOfBone0ToCOMIndices_m_size = 0;
 	apThis->m_parentOfBone0ToCOMIndices_m_capacityAndFlags = 0x80000000;
@@ -283,7 +283,7 @@ private:
     char m_afterFlags[0xd0 - 0x44];
 };
 
-extern char* BSSpringState_ctor_BSReverseSpineTwistModifier(char* springState);
+extern char* BSSpringState_ctor(char* springState);
 
 class BSReverseSpineTwistModifier : public hkbNode {
 public:
@@ -301,7 +301,7 @@ private:
 BSReverseSpineTwistModifier::BSReverseSpineTwistModifier(hkFinishLoadedObjectFlag flag)
     : hkbNode(flag)
 {
-    BSSpringState_ctor_BSReverseSpineTwistModifier(m_springZ);
+    BSSpringState_ctor(m_springZ);
     m_parentOfBone0ToCOMIndices_m_capacityAndFlags = static_cast<int>(0x80000000u);
     m_parentOfBone0ToCOMIndices_m_data = nullptr;
     m_parentOfBone0ToCOMIndices_m_size = 0;

@@ -450,6 +450,7 @@ ResourceCache* SettingHandlerMap_QSettingEventHandlers()
 }   // namespace ns_SettingHandlerMap_QSettingEventHandlers
 
 // @f4 0x141c922c0  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -466,8 +467,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_Setting_ptr_ConditionalRemoveAt(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -1183,7 +1184,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_Setting_ptr_ConditionalRemoveAt(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_Setting(UnkOwner* owner, uint64_t* aKey)
 {
@@ -1191,30 +1192,30 @@ void BSTHashMapBase_Remove_Setting(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_Setting_ptr_ConditionalRemoveAt(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_Setting
 
 // @f4 0x141c92f90  bscore/BSTScatterTable.h:691
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_Setting_ptr_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_Setting_ptr_ConditionalRemoveAt(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x141c92fb0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_Setting {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+bool BSTScatterTableKernel_Setting_ptr_ConditionalRemoveAt(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_Setting(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
 	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(a_map, a_map->entries, hash, aKey, &result);
+	return BSTScatterTableKernel_Setting_ptr_ConditionalRemoveAt(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_Setting
 

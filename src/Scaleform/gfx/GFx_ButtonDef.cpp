@@ -194,6 +194,7 @@ ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Scaleform_GF
 }   // namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef
 
 // @f4 0x14231e350  Scaleform/gfx/GFx_ButtonDef.h:86
+// src: PDB 1.10.155 name Scaleform::GFx::ButtonRecord::ButtonRecord.
 struct UVTransformBlock {
     float row0[4];
     float row1[4];
@@ -207,8 +208,8 @@ struct UVTransformBlock {
 
 void Scaleform_Render_Cxform_ctor(void* member);
 
-// src: reasoned name (initializes the two identity rows, the embedded member and the default flags)
-UVTransformBlock* UVTransformBlock_Init(UVTransformBlock* block)
+// description (ours): (initializes the two identity rows, the embedded member and the default flags)
+UVTransformBlock* Scaleform_GFx_ButtonRecord_ctor(UVTransformBlock* block)
 {
     block->row0[0] = 1.0f;
     block->row0[1] = 0.0f;

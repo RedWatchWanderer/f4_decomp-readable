@@ -2562,10 +2562,11 @@ void Scaleform_ArrayData_Resize_Waitable(Scaleform_ArrayData* array, uint64_t ne
 }   // namespace ns_Scaleform_ArrayData_Resize_Waitable
 
 // @f4 0x14203df80  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_Waitable(ArrData* self, void* heap, uint64_t newCap);
 
 // src: PC_PDB_2019 0x14203df80
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_HandlerStruct_AllocatorGH_HandlerStruct_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_Waitable(self, heap, newSize);

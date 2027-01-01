@@ -721,8 +721,8 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_char(const unsigned short&, const 
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_char
 
 // @f4 0x140b97ce0  game/interface/menus/PipboyMenu.h:92
-// src: REASONED compares the selected unsigned field with zero.
-bool IsByteAt258Positive(const uint8_t* fields) {
+// src: PDB 1.10.155 name PipboyMenu::QInputDisabled; description (ours): compares the selected unsigned field with zero.
+bool PipboyMenu_QInputDisabled(const uint8_t* fields) {
     return fields[600] > 0;
 }
 

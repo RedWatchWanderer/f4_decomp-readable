@@ -4088,7 +4088,7 @@ struct Actor {
 };
 
 
-void SetTargetHandler(HandlerOwner* owner, void* target);
+void AIProcess_SetCurrentProcessIdle(HandlerOwner* owner, void* target);
 void Actor_SetUnconscious(Actor* actor, bool value);
 void Actor_ClearPath(Actor* actor);
 void AIProcess_SetIdleTimer(void* handler, float value);
@@ -4101,7 +4101,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
         if (arg1) {
             reinterpret_cast<void (*)(Actor*)>(apSelf->vtable[256])(apSelf);
             if ((apSelf->flags_130 & 0x1e0000) != 0x60000 && apSelf->pCurrentProcess != 0) {
-                SetTargetHandler(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
+                AIProcess_SetCurrentProcessIdle(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
             }
             Actor_SetUnconscious(apSelf, true);
             Actor_ClearPath(apSelf);
@@ -4110,7 +4110,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
             }
         } else {
             if ((apSelf->flags_130 & 0x1e0000) == 0x60000 && apSelf->pCurrentProcess != 0) {
-                SetTargetHandler(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
+                AIProcess_SetCurrentProcessIdle(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
             }
             Actor_SetUnconscious(apSelf, false);
         }
@@ -7448,11 +7448,11 @@ void SetAlert(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 
 // @f4 0x1413913f0  game/script/bindings/BGSActorBindings.cpp:3373
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight {
-void SetDwordBitAt43CMask8000(unsigned*, bool);
+void Actor_SetAttackOnSight(unsigned*, bool);
 
 void GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight(void*, void*, unsigned* apSelf, bool arg1)
 {
-    SetDwordBitAt43CMask8000(apSelf, arg1);
+    Actor_SetAttackOnSight(apSelf, arg1);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight
 

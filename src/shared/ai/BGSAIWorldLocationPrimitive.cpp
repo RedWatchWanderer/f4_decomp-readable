@@ -1676,6 +1676,7 @@ unsigned int BSHandleRefObject_QRefCount(Unk* obj) {
 }
 
 // @f4 0x14000b060  gamebryo/corelibs/nimain/NiTransform.h:86
+// src: PDB 1.10.155 name NiTransform::QTranslateScale.
 struct Record
 {
     __m128 field00, field10, field20;
@@ -1683,7 +1684,7 @@ struct Record
 };
 
 // src: reasoned - copies the record's aligned vector to the destination.
-__m128* CopyRecordVector(const Record* record, __m128* destination)
+__m128* NiTransform_QTranslateScale(const Record* record, __m128* destination)
 {
     *destination = record->value;
     return destination;

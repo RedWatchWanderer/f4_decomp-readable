@@ -962,6 +962,7 @@ bool FUN_00000000(const void* arBaseKeywordA, const BSTSmallArray_BGSKeyword_ptr
 }   // namespace ns_SubGraphDataUtils_GetAllKeywordsMatch_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140031680  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:473
+// src: PDB 1.10.155 name SubGraphDataUtils::GetAllKeywordsMatch.
 struct MatchCandidate {
     virtual void Slot0() = 0;
     virtual bool Matches(const void* item, uint32_t flags) = 0;
@@ -982,7 +983,7 @@ struct MatchInput {
     uint32_t iSize;
 };
 
-bool FUN_0(const MatchCollection* self, const MatchInput* input)
+bool SubGraphDataUtils_GetAllKeywordsMatch(const MatchCollection* self, const MatchInput* input)
 {
     bool matched = true;
     for (uint32_t uitargetKeywordIndex = 0; uitargetKeywordIndex < input->iSize && matched; ++uitargetKeywordIndex) {
@@ -4434,6 +4435,7 @@ void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_DestructItems(BSTArray_Race
 }   // namespace ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140035e80  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:64
+// src: PDB 1.10.155 name RaceSubGraphData::ForEachData.
 struct BucketEntry {
     uint8_t storage[0x70];
 };
@@ -4450,7 +4452,7 @@ public:
 };
 
 // src: supplied Fallout 4 1.10.163 disassembly
-int VisitBuckets(Bucket* buckets, BucketVisitor* visitor)
+int RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* visitor)
 {
     int result = 1;
     for (uint32_t bucket = 0; bucket < 10 && result == 1; ++bucket) {
@@ -5032,6 +5034,7 @@ template BSTArrayIterator<const BGSKeyword*> BSTArray<const BGSKeyword*, BSScrap
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_RemoveAt
 
 // @f4 0x140036680  bscore/BSTArray.inl:1076
+// src: PDB 1.10.155 name BSTArray::RemoveAt.
 typedef uint8_t ArrayElement[0x70];
 
 struct EraseArray {
@@ -5041,7 +5044,7 @@ struct EraseArray {
 
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(EraseArray* array, uint32_t index, uint32_t count);
 
-ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove_erase_iterator(EraseArray* array, ArrayElement** result,
+ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveAt(EraseArray* array, ArrayElement** result,
                                            ArrayElement* const* position)
 {
     const uint32_t index = static_cast<uint32_t>(
@@ -5139,6 +5142,7 @@ KeywordIterator KeywordArray::RemoveFast(KeywordIterator aWhere)
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140036890  bscore/BSTArray.inl:1146
+// src: PDB 1.10.155 name BSTArray::RemoveFast.
 struct PointerArrayOwner {
     uint64_t pScrapHeap;
     BSTArrayHeapAllocator allocator;
@@ -5146,7 +5150,7 @@ struct PointerArrayOwner {
 };
 
 // src: BSTArrayBase::MoveItems call and element count update.
-void RemovePointerArrayItems(PointerArrayOwner* self, uint32_t index, uint32_t count)
+void BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator_RemoveFast(PointerArrayOwner* self, uint32_t index, uint32_t count)
 {
     BSTArrayBase& array = self->array;
     const uint32_t size = array.size;

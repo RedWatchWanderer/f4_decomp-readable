@@ -1342,11 +1342,12 @@ void* ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName(ConcreteFormFactor
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName
 
 // @f4 0x1402cb0a0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSAudioEffectChain factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSAudioEffectChainFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSAudioEffectChain_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }

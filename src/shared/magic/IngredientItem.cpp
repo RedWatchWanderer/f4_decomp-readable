@@ -2328,6 +2328,7 @@ IngredientItem* ConcreteFormFactory<IngredientItem, static_cast<ENUM_FORM_ID>(33
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_Create
 
 // @f4 0x140076da0  bscore/BSTScatterTable.h:1666
+// src: PDB 1.10.155 name BSTScatterTableHeapAllocator::Deallocate.
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2336,7 +2337,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 // src: uses the global memory manager's deallocator with the aligned flag clear.
-void FreeAllocatorEntry(void*, void* apBlock)
+void BSTScatterTableHeapAllocator_BSTScatterTableEntry_unsigned_int64_Deallocate(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

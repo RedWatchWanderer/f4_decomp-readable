@@ -19800,11 +19800,12 @@ Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(Describer* describ
 }   // namespace ns_BSImagespaceShaderGreyScale_GetImagespaceFXMacros
 
 // @f4 0x142802d20  bsshader/shaders/bsimagespaceshaderblurcs.h:111
+// src: PDB 1.10.155 name BSImagespaceShaderHDRBlurX15_1024CS::GetImagespaceFXMacros.
 extern const char str_15[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** apMacros) {
+const char** BSImagespaceShaderHDRBlurX15_1024CS_GetImagespaceFXMacros(const void*, const char** apMacros) {
     apMacros[0] = "TEXTAP";
     apMacros[1] = "15";
     apMacros[2] = "GRIDSIZE_X";

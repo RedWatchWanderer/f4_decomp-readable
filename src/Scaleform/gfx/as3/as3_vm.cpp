@@ -12357,8 +12357,8 @@ Scaleform_HashsetCachedNodeEntry* Scaleform_HashsetCachedNodeEntry_ctor_GASRefCo
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_GASRefCountBase_WeakProxy_FixedSizeHash_int64
 
 // @f4 0x14205b850  Scaleform/kernel/sf_hash.h:1236
-// src: REASONED initializes a value field and two fields read through the input pointers.
-uintptr_t* InitializeWithIndirectQwordsAt0And10And18(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
+// src: PDB 1.10.155 name Scaleform::HashsetCachedNodeEntry::HashsetCachedNodeEntry; description (ours): initializes a value field and two fields read through the input pointers.
+uintptr_t* Scaleform_HashsetCachedNodeEntry_HashNode_GASRefCountBase_ptr_NodeHashF_ctor(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
     fields[0] = value;
     fields[2] = source[0][0];
     fields[3] = source[1][0];
@@ -12366,8 +12366,8 @@ uintptr_t* InitializeWithIndirectQwordsAt0And10And18(uintptr_t* fields, const ui
 }
 
 // @f4 0x14205b870  Scaleform/kernel/sf_hash.h:1232
-// src: REASONED copies the observed fields in order.
-uint64_t* CopyQword0To0And8To8And10To10And18To18(uint64_t* dest, const uint64_t* src) {
+// src: PDB 1.10.155 name Scaleform::HashsetCachedNodeEntry::HashsetCachedNodeEntry; description (ours): copies the observed fields in order.
+uint64_t* Scaleform_HashsetCachedNodeEntry_HashNode_GASRefCountBase_ptr_NodeHashF_ctor(uint64_t* dest, const uint64_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
@@ -12901,8 +12901,8 @@ Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_ASStringNode(Scalefo
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASStringNode_int64_AS3_All
 
 // @f4 0x14205bcf0  Scaleform/kernel/sf_hash.h:1201
-// src: REASONED initializes a value field and two fields read through the input pointers.
-uintptr_t* InitializeWithIndirectQwordsAt0And8And10(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
+// src: PDB 1.10.155 name Scaleform::HashsetNodeEntry::HashsetNodeEntry; description (ours): initializes a value field and two fields read through the input pointers.
+uintptr_t* Scaleform_HashsetNodeEntry_HashNode_ASStringNode_ptr_NodeHashF_ctor(uintptr_t* fields, const uintptr_t* const* source, uintptr_t value) {
     fields[0] = value;
     fields[1] = source[0][0];
     fields[2] = source[1][0];
@@ -13643,6 +13643,7 @@ Object** StoreAndRetainObject(Object** destination, Object* pnode)
 void* Scaleform_GFx_ASStringNodeHolder_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x14205de40  Scaleform/gfx/as3/as3_movieroot.cpp:52
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::ASVM::ASVM.
 extern const void* const Scaleform_GFx_AS3_ASVM_vftable[];
 
 void Scaleform_GFx_AS3_VM_ctor(void* self, void* movie, void* script, void* library);
@@ -13659,7 +13660,7 @@ static inline void CacheClass(void* vm, void** slot, const char (&text)[N]) {
 }
 
 // src: string flash.display.Graphics; initializes the VM and caches references to built-in Flash classes.
-void* InitializeFlashClassCache(void* vm, void* owner, void* movie, void* script, void* library) {
+void* Scaleform_GFx_AS3_ASVM_ctor(void* vm, void* owner, void* movie, void* script, void* library) {
     Scaleform_GFx_AS3_VM_ctor(vm, movie, script, library);
     VMField<void*>(vm, 0x2d0) = owner;
     static_cast<const void* const**>(vm)[0] = Scaleform_GFx_AS3_ASVM_vftable;
@@ -16213,14 +16214,15 @@ extern "C" TargetStruct* Scaleform_GFx_AS3_AbcMultinameHash_Key_ctor(TargetStruc
 }
 
 // @f4 0x1420604f0  Scaleform/gfx/as3/as3_vm.h:287
-// One stored pair: a pointer and a signed value.  src: reasoned name
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::AbcMultinameHash::Key::Key.
+// One stored pair: a pointer and a signed value.
 struct ValuePair {
     void* NsInd;      // +0x00
     int64_t NextMnInd;  // +0x08
 };
 
-// Stores the pair and returns the object.  src: reasoned name
-ValuePair* MakeValuePair(ValuePair* self, void* ptr, int32_t value)
+// Stores the pair and returns the object.
+ValuePair* Scaleform_GFx_AS3_AbcMultinameHash_SPtr_Namespace_Key_ctor(ValuePair* self, void* ptr, int32_t value)
 {
     self->NsInd = ptr;
     self->NextMnInd = value;
@@ -17864,8 +17866,8 @@ PropRef* Scaleform_GFx_AS3_PropRef_ctor_Object_SlotInfo(PropRef* self, Object* _
 }   // namespace ns_Scaleform_GFx_AS3_PropRef_ctor_SlotInfo_uint64
 
 // @f4 0x142062100  Scaleform/gfx/as3/as3_object.h:281
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::PropRef::PropRef; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_GFx_AS3_PropRef_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;

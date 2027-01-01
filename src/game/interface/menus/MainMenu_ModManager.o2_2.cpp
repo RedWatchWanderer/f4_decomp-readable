@@ -116,7 +116,7 @@ public:
   const char *c_str() const { return pString ? pString : ""; }
 };
 
-extern int FormatFixedString260(BSStaticStringT_260 *, const char *, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260 *, const char *, ...);
 class BSGameDataSystemUtility {
 public:
   static BSGameDataSystemUtility &QInstance();
@@ -184,7 +184,7 @@ void StartMenuBase::InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult,
   char strTemp[260] = {};
   BSStaticStringT_260 strPath;
   const char *suffix = sModsDownloadDirectory_uValue_str;
-  FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().cDataPath, suffix);
+  BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().cDataPath, suffix);
   {
     struct DirectoryContext {
       char *filename;

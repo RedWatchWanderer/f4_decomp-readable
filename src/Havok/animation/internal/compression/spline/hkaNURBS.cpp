@@ -1640,7 +1640,7 @@ void hkaNURBS_Point_default_ctor_closure(void* object)
 // @f4 0x141fc79b0  Havok/animation/internal/compression/spline/hkacgsolver.h:208
 float* hkaMatrix_float_operator_call_hkaNURBS(void*, int);
 float hkaMatrix_float_operator_call_hkaNURBS_3(void*, int);
-int hkaMatrix_float_Size(void*);  // MultiplyDwordFieldsAt14And10 (src: f4decomp symbol map)
+int hkaMatrix_float_Size(void*);  // hkaMatrix_float_Size (src: f4decomp symbol map)
 
 void hkaCGSolver_float_CopyNegative(void* object, void* entry)
 {
@@ -1705,7 +1705,7 @@ int hkaSparseLSQMatrix_float_Height(const hkaSparseLSQMatrix_float* record)
 
 // @f4 0x141fc7a60  Havok/animation/internal/compression/spline/hkacgsolver.h:145
 namespace ns_hkaCGSolver_float_InnerProduct {
-uint32_t MultiplyDwordFieldsAt14And10(const uint32_t* fields);
+uint32_t hkaMatrix_float_Size(const uint32_t* fields);
 
 template <typename T>
 class hkaMatrix
@@ -1729,7 +1729,7 @@ class hkaCGSolver
 template <>
 float hkaCGSolver<float>::InnerProduct(const hkaMatrix<float>& a, const hkaMatrix<float>& b)
 {
-    int count = (int)MultiplyDwordFieldsAt14And10((const uint32_t*)&a);
+    int count = (int)hkaMatrix_float_Size((const uint32_t*)&a);
     float sum = 0.0f;
     for (int index = 0; index < count; ++index)
     {
@@ -1827,13 +1827,13 @@ void hkaSparseLSQMatrix_float::hkaSparseLSQMatrix_float_MultiplyAdd(hkaMatrix& b
 
 // @f4 0x141fc7c90  Havok/animation/internal/compression/spline/hkacgsolver.h:225
 namespace ns_hkaCGSolver_float_Negate {
-unsigned int MultiplyDwordFieldsAt14And10(const unsigned int* fields);
+unsigned int hkaMatrix_float_Size(const unsigned int* fields);
 
 float* hkaMatrix_float_operator_call_hkaNURBS(void* self, uint32_t index);
 
 void hkaCGSolver_float_Negate(void* a)
 {
-    int count = (int)MultiplyDwordFieldsAt14And10((const unsigned int*)a);
+    int count = (int)hkaMatrix_float_Size((const unsigned int*)a);
     for (int i = 0; i < count; ++i)
     {
         float* src = hkaMatrix_float_operator_call_hkaNURBS(a, i);
@@ -1964,8 +1964,8 @@ template class hkaMatrix<float>;
 }   // namespace ns_hkaMatrix_float_SetAll
 
 // @f4 0x141fc7fa0  Havok/animation/internal/compression/spline/hkamatrix.h:330
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t MultiplyDwordFieldsAt14And10(const uint32_t* fields) {
+// src: PDB 1.10.155 name hkaMatrix::Size; description (ours): combines the two unsigned fields with the observed arithmetic operation.
+uint32_t hkaMatrix_float_Size(const uint32_t* fields) {
     return fields[5] * fields[4];
 }
 

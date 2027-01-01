@@ -463,6 +463,7 @@ void NiObjectNET::SetName()
 }   // namespace ns_NiObjectNET_SetName_2
 
 // @f4 0x141b97830  gamebryo/corelibs/nimain/NiObjectNET.cpp:150
+// src: PDB 1.10.155 name NiObjectNET::AddExtraData.
 struct NamedEntry;
 
 extern int BSFixedString_QLength(const char* const* name);
@@ -470,8 +471,8 @@ extern const char** NiExtraData_GetName(NamedEntry* entry);
 extern void NiExtraData_SetName(NamedEntry* entry, const char* const* name);
 extern bool NiObjectNET_InsertExtraData(void* registry, NamedEntry* entry);
 
-// src: reasoned name (names an unnamed entry, or checks its name agrees, before adding it)
-bool AddNamedEntry(void* registry, const char* const* name, NamedEntry* entry)
+// description (ours): (names an unnamed entry, or checks its name agrees, before adding it)
+bool NiObjectNET_AddExtraData(void* registry, const char* const* name, NamedEntry* entry)
 {
     if (!BSFixedString_QLength(name))
         return false;

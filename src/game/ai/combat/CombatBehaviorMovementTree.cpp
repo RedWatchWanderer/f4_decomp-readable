@@ -2485,6 +2485,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget(Co
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget
 
 // @f4 0x141187d50  game/ai/combat/CombatBehaviorTreeNode.inl:107
+// src: PDB 1.10.155 name CombatBehaviorTreeNodeObject1::Enter.
 // Appends the value produced by a node's expression to that node's value array.
 // src: RTTI (CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,
 //   CombatBehaviorExpression<CombatBehaviorFunc1<SettingT<GameSettingCollection>*(void)>>>),
@@ -2510,7 +2511,7 @@ void CombatBehaviorStack_CheckBuffer(ValueArray* array, uint32_t needed);
 void CombatBehaviorIdle_ctor(void* slot, float value);
 }
 
-void AppendEvaluatedValue(CombatBehaviorNode* self, ValueArray* array)
+void CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_Enter(CombatBehaviorNode* self, ValueArray* array)
 {
     uint32_t newSize = array->Stack_uiSize + 8;
     CombatBehaviorStack_CheckBuffer(array, newSize);

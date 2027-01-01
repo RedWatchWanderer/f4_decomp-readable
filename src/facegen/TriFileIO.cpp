@@ -1551,6 +1551,7 @@ bool WordArray::BSTArray_short_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 }   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1429365b0  bscore/BSTArray.inl:380
+// src: PDB 1.10.155 name BSTArray::SetSize.
 extern "C" bool BSScrapArrayAllocator_Allocate(void* self, uint32_t count, uint32_t elementSize);
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* self, uint32_t count, uint32_t oldCount,
                               uint32_t unused4, uint32_t unused5, uint32_t elementSize);
@@ -1591,8 +1592,7 @@ static inline void ZeroElements(Element* item, uint32_t difference)
 }
 
 // Resizes the array to the requested element count, clearing the new elements.
-// src: reasoned name
-bool SetElementCount(ElementArray* self, uint32_t count)
+bool BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize(ElementArray* self, uint32_t count)
 {
     bool bres = true;
     if (count == 0) {

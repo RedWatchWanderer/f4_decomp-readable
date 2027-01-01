@@ -7007,8 +7007,8 @@ void BSTArray_TESPackage_BSScrapArrayAllocator_Remove(void* self, uint32_t index
 }
 
 // @f4 0x140df1dc0  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSize10(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {
@@ -7060,13 +7060,13 @@ struct SmallArray
     BSTArrayIterator BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveAt(BSTArrayIterator aWhere);
 };
 
-void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Remove(SmallArray* self, uint32_t index, uint32_t count);
+void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_Remove(SmallArray* self, uint32_t index, uint32_t count);
 
 BSTArrayIterator SmallArray::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveAt(BSTArrayIterator aWhere)
 {
     BSTArrayIterator where(aWhere);
     uint32_t index = (uint32_t)(where.pCurrent - Data());
-    BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Remove(this, index, 1);
+    BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_Remove(this, index, 1);
     if (base.size == 0)
         return BSTArrayIterator(0);
     return BSTArrayIterator(Data() + index);
@@ -7385,8 +7385,8 @@ DelayIterator DelayArray::RemoveFast(DelayIterator aWhere)
 }   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_BSTArrayIterator
 
 // @f4 0x140df2500  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize10(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -8415,8 +8415,8 @@ void Script_SetCrimeVictim(uint64_t apform)
 }
 
 // @f4 0x140df3210  game/ai/Actor.h:745
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask800(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetDeadFlag; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetDeadFlag(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x800;
     } else {
@@ -8503,8 +8503,8 @@ void CachedValues::SetDirty(unsigned int aiFlag)
 }   // namespace ns_CachedValues_SetDirty
 
 // @f4 0x140df3290  game/ai/Actor.h:1186
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask1000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetDoNotPadDuration; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetDoNotPadDuration(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x1000000;
     } else {
@@ -8513,8 +8513,8 @@ void SetDwordBitAt2D0Mask1000000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140df32b0  game/ai/Actor.h:1944
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask400(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetDoNotRunSayToCallBack; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetDoNotRunSayToCallBack(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x400;
     } else {
@@ -8523,8 +8523,8 @@ void SetDwordBitAt2D0Mask400(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140df32d0  game/ai/Actor.h:2831
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetEVPBuffered; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetEVPBuffered(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x10000;
     } else {
@@ -8773,8 +8773,8 @@ extern "C" void ActorPackage_SetFOEnableWorldInteractions(ActorPackage* rcx, boo
 }   // namespace ns_ActorPackage_SetFOEnableWorldInteractions
 
 // @f4 0x140df3470  game/ai/Actor.h:1203
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt440Mask80(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetFadingVoice; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetFadingVoice(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[272] |= 0x80;
     } else {
@@ -8956,8 +8956,8 @@ void Crime::SetGuardResponding(bool abflag)
 }   // namespace ns_Crime_SetGuardResponding
 
 // @f4 0x140df3540  game/ai/Actor.h:733
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask8(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetHasSceneExtra; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetHasSceneExtra(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x8;
     } else {
@@ -8993,8 +8993,8 @@ void BSPathingActorAttributes::SetHeight(float afHeight)
 }   // namespace ns_BSPathingActorAttributes_SetHeight
 
 // @f4 0x140df3590  shared/havok/BGSZoneTargetListener.h:80
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt8Mask1(uint32_t* fields, bool abTF) {
+// src: PDB 1.10.155 name TargetEntry::SetHit; description (ours): sets or clears one field bit according to the requested state.
+void TargetEntry_SetHit(uint32_t* fields, bool abTF) {
     if (abTF) {
         fields[2] |= 0x1;
     } else {
@@ -9031,8 +9031,8 @@ extern "C" void HitData_SetHitDirection(HitData* dest, const NiPoint3& arVal)
 }   // namespace ns_HitData_SetHitDirection
 
 // @f4 0x140df35c0  game/ai/combat/HitData.h:138
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* arVal) {
+// src: PDB 1.10.155 name HitData::SetHitLocation; description (ours): copies the observed fields in order.
+void HitData_SetHitLocation(uint32_t* dest, const uint32_t* arVal) {
     dest[0] = arVal[0];
     dest[1] = arVal[1];
     dest[2] = arVal[2];
@@ -9145,8 +9145,8 @@ void SetByteBitAt10Mask2(uint8_t* fields, bool abInvisible) {
 }   // namespace ns_MagicTarget_SetInvisible
 
 // @f4 0x140df3690  game/ai/Actor.h:2402
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask2(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetIsMount; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetIsMount(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x2;
     } else {
@@ -9255,8 +9255,8 @@ void bhkCharacterControllerCinfo::bhkCharacterControllerCinfo_SetPosition(const 
 }   // namespace ns_bhkCharacterControllerCinfo_SetPosition
 
 // @f4 0x140df3c00  game/ai/Actor.h:1928
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask20(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetSpeakingDone; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetSpeakingDone(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x20;
     } else {
@@ -9321,8 +9321,8 @@ void SetDwordBitAt2D0Mask100(uint32_t* fields, bool abFlags) {
 }   // namespace ns_Actor_SetVoiceFileDone
 
 // @f4 0x140df3f90  game/ai/Actor.h:756
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetWasInFrustum; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetWasInFrustum(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x200000;
     } else {
@@ -10746,8 +10746,8 @@ extern "C" int32_t QualifyAsCurrentPackage_VisitPackage(QualifyAsCurrentPackage*
 }   // namespace ns_QualifyAsCurrentPackage_VisitPackage
 
 // @f4 0x140df57f0  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_LIMB_ENUM_BSTObjectArenaScrapAlignAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

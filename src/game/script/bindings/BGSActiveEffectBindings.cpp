@@ -1199,7 +1199,7 @@ struct LocalVariable
 ActiveEffect* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const LocalVariable& arVariable, IVirtualMachine& arVM);
 
 // Wraps a native object pointer in a script variable bound through the virtual machine.
-LocalVariable BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(Actor* apValue, BSScript::Internal::VirtualMachine* apVM);
+LocalVariable BSScript_Internal_CreateVarFromValue_Actor(Actor* apValue, BSScript::Internal::VirtualMachine* apVM);
 
 namespace BSScript
 {
@@ -1235,7 +1235,7 @@ namespace BSScript
 		bool bSuccess = false;
 		if (self) {
 			bSuccess = true;
-			LocalVariable kResult(BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM));
+			LocalVariable kResult(BSScript_Internal_CreateVarFromValue_Actor(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM));
 			arRetValue = std::move(kResult);
 		}
 		return bSuccess;
@@ -1306,11 +1306,11 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable
 
 // @f4 0x141385da0  bsscript/bsscripttypetraitsobject.inl:349
 namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSActiveEffectBindings {
-void BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(void* apThis);
+void BSScript_Internal_CreateVarFromValue_Actor(void* apThis);
 
 void* BSScript_TypeTraits_Actor_CreateVarFromValue_BGSActiveEffectBindings(void* apThis)
 {
-	BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apThis);
+	BSScript_Internal_CreateVarFromValue_Actor(apThis);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSActiveEffectBindings

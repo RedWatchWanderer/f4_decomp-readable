@@ -344,8 +344,8 @@ void BSGFxShaderFXTarget::CreateAndSetFiltersToColor(uint8_t aColorRed, uint8_t 
 }
 
 // @f4 0x1420f1e70  bsmenu/components/BSGFxShaderFXTarget.cpp:423
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt8CMask8(uint32_t* fields, bool aUseAlpha) {
+// src: PDB 1.10.155 name BSGFxShaderFXTarget::SetUseAlphaForDropshadow; description (ours): sets or clears one field bit according to the requested state.
+void BSGFxShaderFXTarget_SetUseAlphaForDropshadow(uint32_t* fields, bool aUseAlpha) {
     if (aUseAlpha) {
         fields[35] |= 0x8;
     } else {
@@ -1356,8 +1356,8 @@ uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_ApplyColorUpdateEvent
 
 // @f4 0x1420f3aa0  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_ShaderFXBounds_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

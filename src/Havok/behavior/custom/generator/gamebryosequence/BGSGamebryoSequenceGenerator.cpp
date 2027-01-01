@@ -387,6 +387,7 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BGSGamebryoSequenceGenerator_cloneNode
 
 // @f4 0x14171e100  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:235
+// src: PDB 1.10.155 name BGSGamebryoSequenceGenerator::GetBlendPercentage.
 struct FadeState {
     char pad[0x90];
     int8_t m_eBlendModeFunction;
@@ -399,8 +400,8 @@ inline float ClampFloat(float value, float lo, float hi)
     return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&value), _mm_load_ss(&lo)), _mm_load_ss(&hi)));
 }
 
-// src: reasoned name (fade alpha from the direction and progress, clamped to [0,1])
-float GetFadeAlpha(const FadeState* state)
+// description (ours): (fade alpha from the direction and progress, clamped to [0,1])
+float BGSGamebryoSequenceGenerator_GetBlendPercentage(const FadeState* state)
 {
     float alpha = 1.0f;
     switch (state->m_eBlendModeFunction) {

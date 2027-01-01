@@ -3563,8 +3563,8 @@ bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& arArray, BSTEventSin
 }   // namespace ns_IsInArray_BSTEventSink_BSTaskManagerWaitAction
 
 // @f4 0x141ca5570  bscore/bstintrusiverbtree.h:45
-// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* BSTIntrusiveRBTree_IOTask_unsigned_int64_Iterate_LeftRight(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
     if (node) {
         const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[3]);
@@ -5418,12 +5418,13 @@ bool BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(BSTLocklessQueue_PtrM
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd
 
 // @f4 0x141ca7a90  bsmain/IOManager.cpp:157
+// src: PDB 1.10.155 name IOManagerThread::WaitExit.
 struct WorkerCompletionFlag {
   volatile bool ready;
 };
 
 // src: reasoned wait for a worker completion flag with bounded active yielding.
-void WaitForWorkerCompletion(const void *worker) {
+void IOManagerThread_WaitExit(const void *worker) {
   const uint8_t *data = static_cast<const uint8_t *>(worker);
   uint32_t sleeper = 0;
   while (!reinterpret_cast<const WorkerCompletionFlag *>(data + 0xC8)->ready) {

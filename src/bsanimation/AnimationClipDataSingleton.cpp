@@ -259,7 +259,7 @@ public:
 };
 
 // src: symbol map
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 // Join a directory and a file name into a path.
 void FilePathUtilities_Join(const char* directory, const char* fileName, BSStaticStringT_260* path);
 // Load the file at the path into the output.
@@ -272,7 +272,7 @@ void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(AnimationClipDataSing
 {
     BSStaticStringT_260 identifierFilename;
     BSStaticStringT_260 filePath;
-    FormatFixedString260(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationOffsets", identifierFilename.c_str(), &filePath);
     BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, filePath.c_str(), NULL, SubgraphClipDataDBDataNameSC);
 }

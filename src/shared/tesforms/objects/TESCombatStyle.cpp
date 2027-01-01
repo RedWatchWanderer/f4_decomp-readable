@@ -913,6 +913,7 @@ CombatStyleFlightData* CombatStyleFlightData_ctor(CombatStyleFlightData* apThis)
 }   // namespace ns_CombatStyleFlightData_ctor
 
 // @f4 0x14030efa0  shared/tesforms/objects/TESCombatStyle.cpp:163
+// src: PDB 1.10.155 name TESCombatStyle::GetDefaultCombatStyle.
 extern void *BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 inline bool IsRegistryInitialized(const void *object) {
   return (*reinterpret_cast<const uint32_t *>(
@@ -922,7 +923,7 @@ inline bool IsRegistryInitialized(const void *object) {
 }
 // src: reasoned — retrieves the selected registry object only after
 // initialization.
-void *GetInitializedRegistryObject25() {
+void *TESCombatStyle_GetDefaultCombatStyle() {
   if (IsRegistryInitialized(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance())) {
     return *reinterpret_cast<void **>(static_cast<uint8_t *>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()) +
                                       0xE8);
@@ -1700,11 +1701,12 @@ TESCombatStyle* ConcreteFormFactory<TESCombatStyle, static_cast<ENUM_FORM_ID>(83
 }   // namespace ns_ConcreteFormFactory_TESCombatStyle_83_Create
 
 // @f4 0x14030fd60  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESCombatStyle factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESCombatStyleFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESCombatStyle_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x53);
 }
@@ -1795,8 +1797,8 @@ TESCombatStyle* TESCombatStyle::QCoverData() { return (TESCombatStyle*)(this + 0
 }   // namespace ns_TESCombatStyle_QCoverData
 
 // @f4 0x14030fdd0  shared/tesforms/objects/TESCombatStyle.h:322
-// src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtE0HasMaskBits(const layout::TESCombatStyle* fields, uint32_t mask) {
+// src: PDB 1.10.155 name TESCombatStyle::QFlag; description (ours): tests whether any selected bits of the field are set.
+bool TESCombatStyle_QFlag(const layout::TESCombatStyle* fields, uint32_t mask) {
     return (fields->uiFlags & mask) != 0;
 }
 

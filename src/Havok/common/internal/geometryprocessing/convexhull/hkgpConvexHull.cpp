@@ -3424,9 +3424,10 @@ hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& req
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkSphere
 
 // @f4 0x14181d260  Havok/common/base/algorithm/sort/hkSort.inl:155
+// src: PDB 1.10.155 name hkAlgorithm::_explicitStackQuickSort.
 // src: PC_PDB_2019 0x14181d260
 
-void __cdecl LocalF4(uint32_t* arr, int count) {
+void __cdecl hkAlgorithm_explicitStackQuickSort_unsigned_int_less_unsigned_int(uint32_t* arr, int count) {
     if (count <= 1) {
         return;
     }

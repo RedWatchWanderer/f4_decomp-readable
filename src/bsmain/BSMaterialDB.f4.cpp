@@ -671,7 +671,7 @@ struct CArgs {
 extern bool BSResource_Streamer_ConsumeToSchedule_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
 extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
 extern void* BSFixedString_operator_assign(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* pReq);
+extern void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(BSResource::StreamRequest* pReq);
 extern void BSResource_Streamer_ReleaseRequestList_BSShaderData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
@@ -732,7 +732,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSShaderData(preq);
+                BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(preq);
                 StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
@@ -907,7 +907,7 @@ struct CArgs {
 extern bool BSResource_Streamer_ConsumeToSchedule_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
 extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSShaderData(void* streamer, BSResource::StreamRequest** appDeadHead);
 extern void* BSFixedString_operator_assign(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* pReq);
+extern void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(BSResource::StreamRequest* pReq);
 extern void BSResource_Streamer_ReleaseRequestList_BSShaderData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
@@ -968,7 +968,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                     }
                     pLowest = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSShaderData(preq);
+                BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(preq);
                 StreamRequest** ppSlot = preq->ppTableSlot;
                 *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;

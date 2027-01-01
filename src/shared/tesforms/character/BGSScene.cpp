@@ -9942,14 +9942,14 @@ uint32_t BGSScene::BGSScene_QGamePause() const
 }   // namespace ns_BGSScene_QGamePause
 
 // @f4 0x140595cb0  shared/tesforms/character/TESQuest.h:329
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAtF4ByF(const layout::TESQuest* fields) {
+// src: PDB 1.10.155 name TESQuest::QHasDialogueData; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESQuest_QHasDialogueData(const layout::TESQuest* fields) {
     return static_cast<uint32_t>(fields->data.usFlags) >> 0xf;
 }
 
 // @f4 0x140595cc0  shared/tesforms/character/BGSSceneAction.h:134
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt18By3FFFFFFF(const uint32_t* fields) {
+// src: PDB 1.10.155 name BGSSceneAction::QID; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSSceneAction_QID(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[6]) & 0x3fffffff;
 }
 

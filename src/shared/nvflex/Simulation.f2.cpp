@@ -335,7 +335,7 @@ inline void NiQuaternion::ToRotation(NiMatrix3& rotation) const
 }
 
 // Q14: the tolerance test the matrix comparison folds into, defined in this unit as the game's copy sits next to it.
-bool WithinTolerance(const float* pfA, const float* pfB, float fEps)
+bool NiMatrix3_CloseEnough(const float* pfA, const float* pfB, float fEps)
 {
     if (fabsf(pfA[0] - pfB[0]) >= fEps)
         return false;
@@ -594,7 +594,7 @@ void Simulation::updateInstances(float dt)
                     float oy = oldPos.y - newTranslation.y;
                     float oz = oldPos.z - newTranslation.z;
                     // Q14: the movement tolerance 0.005 is written as a literal and the matrix test as WithinTolerance on the rows.
-                    if (sqrtf(ox * ox + oy * oy + oz * oz) <= 0.005f && WithinTolerance(node->m_kLocal.m_Rotate.m_pEntry[0].m_pt, newRotationMat.m_pEntry[0].m_pt, 0.005f))
+                    if (sqrtf(ox * ox + oy * oy + oz * oz) <= 0.005f && NiMatrix3_CloseEnough(node->m_kLocal.m_Rotate.m_pEntry[0].m_pt, newRotationMat.m_pEntry[0].m_pt, 0.005f))
                         ++inst.sleepCounter;
                     else
                         inst.sleepCounter = 0;
@@ -650,15 +650,15 @@ void Simulation::updateInstances(float dt)
 // @f4 0x14026fea0  gamebryo/corelibs/nimain/NiMatrix3.h:127
 // Single-precision absolute value.  Going through fabsf would take the double
 // path on this compiler, while the engine clears the sign bit in place.
-// src: reasoned name
+// src: PDB 1.10.155 name NiMatrix3::CloseEnough.
 inline float Abs(float value)
 {
     return value < 0.0f ? -value : value;
 }
 
 // Tells whether two 12-float records agree component by component within the
-// given tolerance.  src: reasoned name
-bool WithinTolerance(const float* first, const float* arSrc, float afEpsilon)
+// given tolerance.
+bool NiMatrix3_CloseEnough(const float* first, const float* arSrc, float afEpsilon)
 {
     return Abs(first[0] - arSrc[0]) < afEpsilon
         && Abs(first[1] - arSrc[1]) < afEpsilon

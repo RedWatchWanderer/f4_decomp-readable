@@ -1446,6 +1446,7 @@ uint32_t CacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPath, St
 }   // namespace ns_BSResource_CacheDrive_DoCreateStream
 
 // @f4 0x141b8a400  bsresource/BSResourceCacheDrive.cpp:855
+// src: PDB 1.10.155 name BSResource::CacheDrive::DoCreateAsyncStream.
 class BatchedHandler
 {
 public:
@@ -1463,11 +1464,11 @@ struct BatchedHandlerList {
     BatchedHandler* pPartitions;
     uint32_t uiNumPartitions;
 
-    uint32_t ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser);
+    uint32_t DoCreateAsyncStream(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser);
 };
 
-// src: reasoned name (runs each handler in turn until one returns 0; 2 when there is no target)
-uint32_t BatchedHandlerList::ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser)
+// description (ours): (runs each handler in turn until one returns 0; 2 when there is no target)
+uint32_t BatchedHandlerList::DoCreateAsyncStream(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser)
 {
     uint32_t uicount = uiNumPartitions;
     BatchedHandler* ppart = pPartitions;

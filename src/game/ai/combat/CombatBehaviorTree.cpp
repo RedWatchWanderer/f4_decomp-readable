@@ -111,8 +111,8 @@ Object* CombatBehaviorTree_TreeBuilder_operator_index(Object* apThis)
 }   // namespace ns_CombatBehaviorTree_TreeBuilder_operator_index
 
 // @f4 0x1410c94f0  game/ai/combat/CombatBehaviorTree.cpp:35
-// src: REASONED reads the value at the referenced address.
-uintptr_t ReadIndirectValue(const uintptr_t* const* reference) {
+// src: PDB 1.10.155 name CombatBehaviorTree::TreeBuilder::GetNode; description (ours): reads the value at the referenced address.
+uintptr_t CombatBehaviorTree_TreeBuilder_GetNode(const uintptr_t* const* reference) {
     return **reference;
 }
 

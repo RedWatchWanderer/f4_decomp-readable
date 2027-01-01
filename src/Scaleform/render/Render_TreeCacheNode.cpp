@@ -1144,8 +1144,8 @@ void* TreeCacheNode::Scaleform_Render_TreeCacheNode_GetHAL() const
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetHAL
 
 // @f4 0x142360df0  Scaleform/render/Render_Bundle.h:435
-// src: REASONED copies the observed fields in order.
-uint64_t* CopyQword0To0And8To8(const layout::Render_BundleEntryRange* src, uint64_t* dest) {
+// src: PDB 1.10.155 name Scaleform::Render::BundleEntryRange::GetIterator; description (ours): copies the observed fields in order.
+uint64_t* Scaleform_Render_BundleEntryRange_GetIterator(const layout::Render_BundleEntryRange* src, uint64_t* dest) {
     dest[0] = reinterpret_cast<uint64_t>(src->pFirst);
     dest[1] = reinterpret_cast<uint64_t>(src->pLast);
     return dest;
@@ -1271,8 +1271,8 @@ void* Scaleform_Render_TreeCacheContainer_GetNode(Getter* self) {
 }
 
 // @f4 0x142360fc0  Scaleform/render/Render_TreeCacheNode.h:448
-// src: REASONED finds the entry in its owning page and returns its untagged handle.
-uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::TreeCacheContainer::GetNodeData; description (ours): finds the entry in its owning page and returns its untagged handle.
+uintptr_t Scaleform_Render_TreeCacheContainer_GetNodeData(const uintptr_t* fields) {
     const uintptr_t entry = fields[4];
     const uintptr_t page = entry & ~uintptr_t(0xfff);
     const uintptr_t* table = *reinterpret_cast<const uintptr_t* const*>(page + 0x28);

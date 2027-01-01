@@ -10559,8 +10559,8 @@ float CombatEquipment::QEquipmentScore()
 }   // namespace ns_CombatEquipment_QEquipmentScore
 
 // @f4 0x14104c400  game/ai/combat/CombatInventory.h:115
-// src: REASONED tests whether any selected bits of the field are set.
-bool WordAt1E8HasMaskBits(const layout::CombatInventory* fields, uint16_t mask) {
+// src: PDB 1.10.155 name CombatInventory::QFlag; description (ours): tests whether any selected bits of the field are set.
+bool CombatInventory_QFlag(const layout::CombatInventory* fields, uint16_t mask) {
     return (static_cast<uint16_t>(fields->Flags.Flags) & mask) != 0;
 }
 

@@ -2108,7 +2108,7 @@ struct hknpEventType
 };
 typedef void (*hkWorldCallback)();
 struct ElementHandle;
-void SetIndexedTransformAndState(void *, void *, ElementHandle *);
+void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void *, void *, ElementHandle *);
 void hknpWorldEx_removeBodiesWhichLeftTheBroadPhase();
 struct hknpEventSignal;
 struct hknpEventHandlerInput;

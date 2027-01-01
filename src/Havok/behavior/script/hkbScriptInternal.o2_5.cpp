@@ -10104,8 +10104,9 @@ int hkbInternal_hks_Parser_resolveUnOperator(void* unused, const layout::hks_Com
 }
 
 // @f4 0x141a21a00  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:1035
+// src: PDB 1.10.155 name hkbInternal::hks::Parser::resolveBinOperator.
 // src: PC_PDB_2019 0x141a21a00
-int LocalFn(void*, const int* tok) {
+int hkbInternal_hks_Parser_resolveBinOperator(void*, const int* tok) {
     switch (*tok) {
     case 0x2b:
         return 0;

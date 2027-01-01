@@ -5624,14 +5624,15 @@ void TES::InitDistantTextureBlending()
 }   // namespace ns_TES_InitDistantTextureBlending
 
 // @f4 0x1400fec00  shared/fileio/TES.cpp:10222
+// src: PDB 1.10.155 name TES::ActivateAllSubmergedReferencesIslands.
 extern "C" {
 extern uint32_t uGridsToLoad_uValue_str;
 void** GridCellArray_Get(void* grid, uint32_t row, uint32_t column);
 void TESObjectCELL_ActivateAllSubmergedReferencesIslands(void* cell);
 }
 
-// src: reasoned name from the single-cell and grid traversal paths.
-void ProcessLoadedCells(void* world)
+// description (ours): from the single-cell and grid traversal paths.
+void TES_ActivateAllSubmergedReferencesIslands(void* world)
 {
     unsigned char* state = static_cast<unsigned char*>(world);
     void* cell = *reinterpret_cast<void**>(state + 0x58);
@@ -8450,7 +8451,7 @@ bool TES_lambda_430f395a_helper_func_cdecl(ManagedObject* const& aHandle)
 namespace ns_TES_lambda_382d49e5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& aHandle)
@@ -8459,7 +8460,7 @@ bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& aHan
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -8469,7 +8470,7 @@ bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& aHan
 // @f4 0x140101b20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TES_lambda_382d49e5_helper_func_cdecl(ManagedObject* const& object)
@@ -8478,7 +8479,7 @@ bool TES_lambda_382d49e5_helper_func_cdecl(ManagedObject* const& object)
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;

@@ -684,7 +684,7 @@ typedef void (*RecordFn)(const bnet::ElementNode* apNode, uint64_t* apRecord, ui
 void std_vector_reserve_Entitlements(RecordArray* apArray, uint64_t auiCount);
 void bnet_impl_FixedVector_emplace_back_Entitlements(RecordArray* apArray);
 void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
-uint64_t LastSlotAddressStride730(const uint64_t* apFirst);
+uint64_t bnet_impl_FixedVector_Mapping_StdAllocator_Mapping_back(const uint64_t* apFirst);
 
 bool bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
 {
@@ -700,7 +700,7 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(P
         for (; ppIt != ppEnd; ++ppIt)
         {
             bnet_impl_FixedVector_emplace_back_Entitlements(apArray);
-            apFn(*ppIt, (uint64_t*)LastSlotAddressStride730((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
+            apFn(*ppIt, (uint64_t*)bnet_impl_FixedVector_Mapping_StdAllocator_Mapping_back((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
             if (*apCtx->pErrorOut != 0)
                 return false;
         }
@@ -788,7 +788,7 @@ typedef bnet::_impl::FixedVector<Element, 1, 1, bnet::_impl::StdAllocator<Elemen
 
 void std_vector_reserve_AssociatedMedia(ElementArray* apArray, size_t auiCount);       // heap vector reserve
 void bnet_impl_FixedVector_emplace_back_AssociatedMedia(ElementArray* apArray);                        // emplace_back
-Element* bnet_impl_FixedVector_back_AssociatedMedia(ElementArray* apArray);          // back
+Element* bnet_impl_FixedVector_AssociatedMedia_StdAllocator_AssociatedMedia_back(ElementArray* apArray);          // back
 void bnet_impl_detail_FixedString_format_512_0(void* apLogger, const char* apFormat, ...);
 
 // Parse state handed to every element reader.
@@ -814,7 +814,7 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(JsonCo
         for (const bnet::ElementNode** it = nodes.begin(), **itEnd = nodes.end(); it != itEnd; ++it)
         {
             bnet_impl_FixedVector_emplace_back_AssociatedMedia(apOut);
-            apReader(*it, bnet_impl_FixedVector_back_AssociatedMedia(apOut), apContext->pError, apContext->pLogger);
+            apReader(*it, bnet_impl_FixedVector_AssociatedMedia_StdAllocator_AssociatedMedia_back(apOut), apContext->pError, apContext->pLogger);
             if (*apContext->pError != 0)
                 return false;
         }
@@ -1035,7 +1035,7 @@ typedef void (*RecordFn)(const bnet::ElementNode* apNode, uint64_t* apRecord, ui
 void std_vector_reserve_Fulfillment(RecordArray* apArray, uint64_t auiCount);
 void bnet_impl_FixedVector_emplace_back_Fulfillment(RecordArray* apArray);
 void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
-uint64_t LastSlotAddressStride298(const uint64_t* apFirst);
+uint64_t bnet_impl_FixedVector_Item_StdAllocator_Item_back(const uint64_t* apFirst);
 
 bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item(ParseContext* apCtx, const char* apName, RecordFn apFn, RecordArray* apArray, bool abQuiet)
 {
@@ -1051,7 +1051,7 @@ bool bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item(Parse
         for (; ppIt != ppEnd; ++ppIt)
         {
             bnet_impl_FixedVector_emplace_back_Fulfillment(apArray);
-            apFn(*ppIt, (uint64_t*)LastSlotAddressStride298((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
+            apFn(*ppIt, (uint64_t*)bnet_impl_FixedVector_Item_StdAllocator_Item_back((const uint64_t*)apArray), apCtx->pErrorOut, apCtx->pLog);
             if (*apCtx->pErrorOut != 0)
                 return false;
         }

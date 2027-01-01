@@ -2675,7 +2675,7 @@ struct BSStaticStringT_260
     {
     }
 
-    void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
+    void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
 
     const char* c_str() const
     {
@@ -2854,7 +2854,7 @@ void CreationClubPluginUtility_GetManifestFilepath(const Value* arModDataObj, BS
     {
         const char* prefix = sCreationsDownloadDirectory_uValue_str;
         const char* dataPath = BSGameDataSystemUtility_QInstance()->cModsStagingDirectory;
-        strmanifestFilename.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
+        strmanifestFilename.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
     arManifestFile.BSFixedString_operator_shl(strmanifestFilename.c_str());
 }
@@ -5482,7 +5482,7 @@ extern const char* sCreationsDownloadDirectory_uValue_str;
 extern unsigned char CreationClub_strCKMDownloadFolder[];
 
 extern BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance();
-extern void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
+extern void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
 extern bool BSSystemDir_MakeDir(const char* path);
 extern void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
 
@@ -5491,12 +5491,12 @@ void CreationClub_InitCreationStagingFolders(void* this_ptr) {
     const char* str = sCreationsDownloadDirectory_uValue_str;
     BSStaticStringT_260 strPath;
     BSGameDataSystemUtility* utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", utility->cModsStagingDirectory, str);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", utility->cModsStagingDirectory, str);
     const char* fallback = "";
     const char* pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", utility->cModsStagingDirectory);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", utility->cModsStagingDirectory);
     pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     const char* downloadDir = sCreationsDownloadDirectory_uValue_str;

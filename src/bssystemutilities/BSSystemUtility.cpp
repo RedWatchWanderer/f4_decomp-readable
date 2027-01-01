@@ -699,7 +699,8 @@ void BSSystemUtility::ResumeDeferredSignOut()
 }   // namespace ns_BSSystemUtility_ResumeDeferredSignOut
 
 // @f4 0x14292c7d0  bssystemutilities/BSSystemUtility.cpp:261
-// The object whose mode changes.  src: reasoned name
+// src: PDB 1.10.155 name BSSystemUtility::SetLostFocus.
+// The object whose mode changes.
 struct ModeOwner {
     uint8_t m_pad00[0xa0];
     void (*pFocusNotificationCallback)(uint32_t mode);  // +0xa0
@@ -708,8 +709,7 @@ struct ModeOwner {
 };
 
 // Notifies the owner when the mode changes, then records the new mode.
-// src: reasoned name
-void SetMode(ModeOwner* self, uint8_t abLostFocus)
+void BSSystemUtility_SetLostFocus(ModeOwner* self, uint8_t abLostFocus)
 {
     if (abLostFocus != self->bLostFocus && self->pFocusNotificationCallback != 0)
         self->pFocusNotificationCallback(abLostFocus);

@@ -2776,7 +2776,7 @@ struct InterpArrayItem {
     void LoadBinary(NiStream& kStream);
 };
 
-static inline void AssignPointer(NiObject*& slot, NiObject* next)
+static inline void NiMorphData_MorphTarget_ReplaceTargetVerts(NiObject*& slot, NiObject* next)
 {
     NiObject* previous = slot;
     if (previous != next) {
@@ -2791,8 +2791,8 @@ static inline void AssignPointer(NiObject*& slot, NiObject* next)
 // src: PC_PDB_2019 0x141c17540
 void InterpArrayItem::LoadBinary(NiStream& kStream)
 {
-    AssignPointer(m_spInterpolator, kStream.ResolveLinkID());
-    AssignPointer(m_spInterpCtlr, kStream.ResolveLinkID());
+    NiMorphData_MorphTarget_ReplaceTargetVerts(m_spInterpolator, kStream.ResolveLinkID());
+    NiMorphData_MorphTarget_ReplaceTargetVerts(m_spInterpCtlr, kStream.ResolveLinkID());
     NiBinaryStream* istr = kStream.m_pkIstr;
     istr->Read(&m_ucPriority, 1);
 }
@@ -3309,6 +3309,7 @@ void NiBinaryStreamLoadEnum_NiTimeController_CycleType(NiBinaryStream* is, void*
 }   // namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType
 
 // @f4 0x141c18a10  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -3316,8 +3317,8 @@ struct PositionTrackingStream {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_CycleType(PositionTrackingStream* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }

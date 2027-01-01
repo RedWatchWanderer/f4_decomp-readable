@@ -1527,6 +1527,7 @@ void Destroy(BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>* creator
 }   // namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Destroy
 
 // @f4 0x140f3ed40  bspathfinding/BSPathingSolution.h:548
+// src: PDB 1.10.155 name BSPathingSolution::GetFirstLoadedVirtualNode.
 // src: PC_PDB_2019 BSVirtualPathingNode
 class BSVirtualPathingNode
 {
@@ -1561,11 +1562,11 @@ public:
     int iFirstLoadedVirtualNodeIndex;
     int iLastLoadedVirtualNodeIndex;
 
-    const BSVirtualPathingNode* GetLastLoadedVirtualNode() const;
+    const BSVirtualPathingNode* GetFirstLoadedVirtualNode() const;
 };
 
 // src: PC_PDB_2019 0x140f3ed40
-const BSVirtualPathingNode* BSPathingSolution::GetLastLoadedVirtualNode() const
+const BSVirtualPathingNode* BSPathingSolution::GetFirstLoadedVirtualNode() const
 {
     if (iFirstLoadedVirtualNodeIndex >= 0)
         return &VirtualPathingNodes[iFirstLoadedVirtualNodeIndex];

@@ -271,6 +271,7 @@ float BGSAIWorldLocationPointRadius_GetPathingOrientAtEndTolerance()
 }
 
 // @f4 0x140007f90  shared/ai/BGSAIWorldLocationPointRadius.cpp:230
+// src: PDB 1.10.155 name BGSAIWorldLocationPointRadius::GetWorldLocation.
 struct WorldLocationPosition {
   WorldLocationPosition(float x, float y, float z) : x(x), y(y), z(z) {}
   float x;
@@ -290,7 +291,7 @@ struct PointRadiusLocation {
 };
 
 // src: RTTI BGSAIWorldLocationPointRadius; reasoned position and space output.
-bool CopyPointRadiusLocation(const PointRadiusLocation *location,
+bool BGSAIWorldLocationPointRadius_GetWorldLocation(const PointRadiusLocation *location,
                               WorldLocationOutput *output) {
   void *space = location->cell;
   if (!space)

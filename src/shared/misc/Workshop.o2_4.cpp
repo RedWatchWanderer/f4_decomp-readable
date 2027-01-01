@@ -2422,9 +2422,10 @@ bool CheckWire(BGSConstructibleObject* apObj) {
 }   // namespace ns_Workshop_CheckWire
 
 // @f4 0x1401f6540  shared/misc/Workshop.cpp:14132
+// src: PDB 1.10.155 name Workshop::GetIsWireArt.
 extern void *WorkshopIconWire_pForm;
 // src: reasoned — dispatches an optional object's embedded observer interface.
-bool DispatchOptionalObjectObserver(void *object) {
+bool Workshop_GetIsWireArt(void *object) {
   if (object) {
     void *component = static_cast<uint8_t *>(object) + 0x70;
     typedef bool (*Dispatch)(void *, void *, uint32_t);
@@ -3115,7 +3116,7 @@ inline BSTArrayConstIterator<T> ArrayEnd(const BSTArray<T, Allocator>& arArray)
     return BSTArrayConstIterator<T>(arArray.size == 0 ? 0 : static_cast<const T*>(arArray.data) + arArray.size);
 }
 
-void* ResolveExtraOrBaseReferenceData(const void* apReference);
+void* TESObjectREFR_GetOriginalObjectReference(const void* apReference);
 
 namespace PowerUtils
 {
@@ -3148,7 +3149,7 @@ inline const TESForm* GetBaseObject(const TESObjectREFR& arRef)
 {
     const TESObjectREFR* pActor = arRef.cFormType == ACHR_ID ? &arRef : 0;   // an actor
     if (pActor)
-        return static_cast<const TESForm*>(ResolveExtraOrBaseReferenceData(&arRef));
+        return static_cast<const TESForm*>(TESObjectREFR_GetOriginalObjectReference(&arRef));
     return reinterpret_cast<const TESForm*>(arRef.data.pObjectReference);
 }
 
@@ -3168,6 +3169,7 @@ unsigned int Workshop::ExtraData::FindDeletedItem(const TESObjectREFR& arRefr) c
 }   // namespace ns_Workshop_ExtraData_FindDeletedItem_TESObjectREFR
 
 // @f4 0x1401f7e50  shared/misc/Workshop.cpp:17301
+// src: PDB 1.10.155 name Workshop::ExtraData::UseDeletedItem.
 // A slot in the reference table: the key it stands for and how many references are still held.
 struct RefEntry {
     uint32_t uiFormID;
@@ -3188,8 +3190,8 @@ uint32_t Workshop_ExtraData_FindDeletedItem_TESObjectREFR(RefTable* table, void*
 
 // Releases one reference to key. The slot is dropped from the table when its count reaches zero,
 // by overwriting it with the last slot and shrinking the array.
-// src: reasoned name (table layout and refcount/size updates at the two call sites).
-bool ReleaseReference(RefTable* table, void* key)
+// description (ours): (table layout and refcount/size updates at the two call sites).
+bool Workshop_ExtraData_UseDeletedItem(RefTable* table, void* key)
 {
     bool released = false;
     uint32_t index = Workshop_ExtraData_FindDeletedItem_TESObjectREFR(table, key);
@@ -9637,7 +9639,7 @@ void DynamicNavmesh_RemoveNavmeshesForObject(void* manager, TESObjectREFR* ref);
 void TaskQueueInterface_QueueSet3DNull(void* manager, TESObjectREFR* ref);
 bool TESForm_IsCreated(TESObjectREFR* ref);
 void SoundUtils_DestroyAcousticSpaceForRef(TESObjectREFR* ref);
-void SetReferenceWantsDelete(TESObjectREFR* ref, bool value);
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* ref, bool value);
 bool TESObjectREFR_GetRefPersists(TESObjectREFR* ref);
 void* TESObjectREFR_GetHandle(TESObjectREFR* ref, Tmp* out);
 void DeferredDeleter_Add_BSPointerHandle(void* value);
@@ -9653,7 +9655,7 @@ void Workshop_DeleteWorkshopItem(TESObjectREFR* ref)
         if (TESForm_IsCreated(ref))
         {
             SoundUtils_DestroyAcousticSpaceForRef(ref);
-            SetReferenceWantsDelete(ref, true);
+            TESObjectREFR_SetWantsDelete(ref, true);
             actor = ref->cFormType == 0x41 ? ref : 0;
             if (actor)
                 ref->SetDelete(true);
@@ -10519,14 +10521,14 @@ bool Workshop_HasActiveEditItem()
 }   // namespace ns_Workshop_HasActiveEditItem
 
 // @f4 0x14020b6c0  shared/misc/Workshop.cpp:14076
-// Compares two global counters for inequality. // src: reasoned name
+// Compares two global counters for inequality. // src: PDB 1.10.155 name Workshop::HasPlacementItem.
 
 extern "C" {
     extern int BSUntypedPointerHandle_21_5_hNull;
     extern int Workshop_hPlacementItem;
 }
 
-bool CountersDiffer()
+bool Workshop_HasPlacementItem()
 {
     return Workshop_hPlacementItem != BSUntypedPointerHandle_21_5_hNull;
 }
@@ -11253,7 +11255,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& hash, unsigned int value, unsigned int seed);
 }
 
-void* ResolveExtraOrBaseReferenceData(const void* reference);
+void* TESObjectREFR_GetOriginalObjectReference(const void* reference);
 
 extern "C" unsigned Workshop_ScrappableItemsMap_uiSize;
 extern "C" unsigned __int64 Workshop_ScrappableItemsMap_pTerminator;
@@ -11312,7 +11314,7 @@ bool ItemCanBeMoved(TESObjectREFR& arItem) // src: PC_PDB_2019 0x14020e4d0
 {
     TESObjectREFR* ref = (arItem.cFormType == ACHR_ID) ? &arItem : nullptr;
 
-    TESBoundObject* original = ref ? static_cast<TESBoundObject*>(ResolveExtraOrBaseReferenceData(&arItem))
+    TESBoundObject* original = ref ? static_cast<TESBoundObject*>(TESObjectREFR_GetOriginalObjectReference(&arItem))
                                    : arItem.data.pObjectReference;
 
     unsigned int formID = original->iFormID;

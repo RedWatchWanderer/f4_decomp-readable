@@ -796,9 +796,10 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 }   // namespace ns_BGSDestructibleObjectForm_GetObjectHealth
 
 // @f4 0x14013a360  shared/formcomponents/BGSDestructibleObjectForm.cpp:229
+// src: PDB 1.10.155 name BGSDestructibleObjectForm::GetDestructionForm.
 
 // src: PC_PDB_2019 0x14013a360
-void* LocalFn(Form* f) {
+void* BGSDestructibleObjectForm_GetDestructionForm(Form* f) {
     void* pdestruct = 0;
     if (f) {
         switch (f->formType) {

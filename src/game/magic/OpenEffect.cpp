@@ -63,6 +63,7 @@ DispatchObject* OpenEffect_ctor(DispatchObject* self)
 }   // namespace ns_OpenEffect_ctor
 
 // @f4 0x140c78920  game/magic/OpenEffect.cpp:80
+// src: PDB 1.10.155 name OpenEffect::Instantiate.
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -84,8 +85,7 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* OpenEffect_Instantiate(void* a, void* b, void* c) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -14529,12 +14529,12 @@
 },
 {
 "address":"0x14205b850",
-"symbol":"?InitializeWithIndirectQwordsAt0And10And18@@YAPEA_KPEA_KPEBQEB_K_K@Z",
+"symbol":"?Scaleform_HashsetCachedNodeEntry_HashNode_GASRefCountBase_ptr_NodeHashF_ctor@@YAPEA_KPEA_KPEBQEB_K_K@Z",
 "size":28
 },
 {
 "address":"0x14205b870",
-"symbol":"?CopyQword0To0And8To8And10To10And18To18@@YAPEA_KPEA_KPEB_K@Z",
+"symbol":"?Scaleform_HashsetCachedNodeEntry_HashNode_GASRefCountBase_ptr_NodeHashF_ctor@@YAPEA_KPEA_KPEB_K@Z",
 "size":34
 },
 {
@@ -14619,7 +14619,7 @@
 },
 {
 "address":"0x14205bcf0",
-"symbol":"?InitializeWithIndirectQwordsAt0And8And10@@YAPEA_KPEA_KPEBQEB_K_K@Z",
+"symbol":"?Scaleform_HashsetNodeEntry_HashNode_ASStringNode_ptr_NodeHashF_ctor@@YAPEA_KPEA_KPEBQEB_K_K@Z",
 "size":28
 },
 {
@@ -14759,7 +14759,7 @@
 },
 {
 "address":"0x14205de40",
-"symbol":"?InitializeFlashClassCache@@YAPEAXPEAX0000@Z",
+"symbol":"?Scaleform_GFx_AS3_ASVM_ctor@@YAPEAXPEAX0000@Z",
 "size":1698
 },
 {
@@ -14959,7 +14959,7 @@
 },
 {
 "address":"0x1420604f0",
-"symbol":"?MakeValuePair@@YAPEAUValuePair@@PEAU1@PEAXH@Z",
+"symbol":"?Scaleform_GFx_AS3_AbcMultinameHash_SPtr_Namespace_Key_ctor@@YAPEAUValuePair@@PEAU1@PEAXH@Z",
 "size":14
 },
 {
@@ -15134,7 +15134,7 @@
 },
 {
 "address":"0x142062100",
-"symbol":"?InitializeFields0And8And10And18@@YAPEAEPEAE@Z",
+"symbol":"?Scaleform_GFx_AS3_PropRef_ctor@@YAPEAEPEAE@Z",
 "size":20
 },
 {
@@ -20500,7 +20500,7 @@
 "functions":[
 {
 "address":"0x142063570",
-"symbol":"?InitializeFields0And4And8And10And18And20@@YAPEAEPEAE@Z",
+"symbol":"?Scaleform_GFx_AS3_SlotInfo_ctor@@YAPEAEPEAE@Z",
 "size":31
 },
 {
@@ -34642,7 +34642,7 @@
 },
 {
 "address":"0x1420cac10",
-"symbol":"?target@@YAXPEAUArrData@@PEAX_K@Z",
+"symbol":"?Scaleform_ArrayDataBase_Geolocation_ptr_AllocatorLH_Geolocation_ptr_ResizeNoConstruct@@YAXPEAUArrData@@PEAX_K@Z",
 "size":82
 },
 {
@@ -37411,7 +37411,7 @@
 },
 {
 "address":"0x1420ecdf0",
-"symbol":"?ReleaseAndRewindEntryCursor@@YAXPEAX@Z",
+"symbol":"?Scaleform_GFx_AS3_VM_exec_setlocal0@@YAXPEAX@Z",
 "size":33
 },
 {
@@ -42238,7 +42238,7 @@
 },
 {
 "address":"0x142419eb0",
-"symbol":"?ReleaseOptionalObject@@YAXPEBXPEBQEAX@Z",
+"symbol":"?Scaleform_GFx_ASIMEManager_ASRootMovieCreated@@YAXPEBXPEBQEAX@Z",
 "size":14
 },
 {
@@ -42278,7 +42278,7 @@
 },
 {
 "address":"0x14241a7f0",
-"symbol":"?StatusWindowRemoveStatusWindow@@YAXPEAX0@Z",
+"symbol":"?Scaleform_GFx_AS3_IMEManager_BroadcastRemoveStatusWindow@@YAXPEAX0@Z",
 "size":19
 },
 {
@@ -42288,7 +42288,7 @@
 },
 {
 "address":"0x14241a820",
-"symbol":"?StatusWindowSetConversionStatus@@YAXPEAX0@Z",
+"symbol":"?Scaleform_GFx_AS3_IMEManager_BroadcastSetConversionStatus@@YAXPEAX0@Z",
 "size":19
 },
 {
@@ -42298,7 +42298,7 @@
 },
 {
 "address":"0x14241a850",
-"symbol":"?LangBarSetCurrentInputLanguage@@YAXPEAX0@Z",
+"symbol":"?Scaleform_GFx_AS3_IMEManager_BroadcastSetCurrentInputLanguage@@YAXPEAX0@Z",
 "size":19
 },
 {
@@ -42308,7 +42308,7 @@
 },
 {
 "address":"0x14241a880",
-"symbol":"?LangBarSetIMEName@@YAXPEAX0@Z",
+"symbol":"?Scaleform_GFx_AS3_IMEManager_BroadcastSetIMEName@@YAXPEAX0@Z",
 "size":19
 },
 {
@@ -42318,7 +42318,7 @@
 },
 {
 "address":"0x14241a8b0",
-"symbol":"?LangBarSetSupportedIMENames@@YAXPEAX0@Z",
+"symbol":"?Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedIMEs@@YAXPEAX0@Z",
 "size":19
 },
 {
@@ -42328,7 +42328,7 @@
 },
 {
 "address":"0x14241a8e0",
-"symbol":"?LangBarSetSupportedLanguages@@YAXPEAX0@Z",
+"symbol":"?Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedLanguages@@YAXPEAX0@Z",
 "size":19
 },
 {
@@ -42338,7 +42338,7 @@
 },
 {
 "address":"0x14241a910",
-"symbol":"?StatusWindowSetCurrentLanguage@@YAXPEAX0@Z",
+"symbol":"?Scaleform_GFx_AS3_IMEManager_BroadcastSwitchLanguage@@YAXPEAX0@Z",
 "size":19
 },
 {
@@ -70469,7 +70469,7 @@
 },
 {
 "address":"0x142254c20",
-"symbol":"?target@@YAXPEAUArrData@@PEAX_K@Z",
+"symbol":"?Scaleform_ArrayDataBase_double_AllocatorDH_double_ResizeNoConstruct@@YAXPEAUArrData@@PEAX_K@Z",
 "size":82
 },
 {
@@ -83101,7 +83101,7 @@
 },
 {
 "address":"0x1422250c0",
-"symbol":"?target@@YAPEAPEAURCntPtr@@PEAPEAU1@0@Z",
+"symbol":"?Scaleform_GFx_AS3_SPtr_InteractiveObject_Set@@YAPEAPEAURCntPtr@@PEAPEAU1@0@Z",
 "size":104
 },
 {
@@ -109235,7 +109235,7 @@
 },
 {
 "address":"0x1422aa900",
-"symbol":"?target@@YAPEAPEAURCntPtr@@PEAPEAU1@0@Z",
+"symbol":"?Scaleform_GFx_AS3_SPtr_ApplicationDomain_Set@@YAPEAPEAURCntPtr@@PEAPEAU1@0@Z",
 "size":104
 },
 {
@@ -127246,7 +127246,7 @@
 },
 {
 "address":"0x1422cddb0",
-"symbol":"?target@@YAXPEAUArrData@@PEAX_K@Z",
+"symbol":"?Scaleform_ArrayDataBase_double_ptr_AllocatorDH_double_ptr_ResizeNoConstruct@@YAXPEAUArrData@@PEAX_K@Z",
 "size":82
 },
 {

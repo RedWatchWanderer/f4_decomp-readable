@@ -3590,7 +3590,7 @@ uint32_t Find_PathingCell(const BSTArray* arArray, const PathingCellInfo* arValu
 
 // @f4 0x14076e270  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -3630,8 +3630,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSTSmartPointer_BSNavmesh_ArrayEqualFunctor_BSTSmartPointer_BSNavmesh(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     unsigned int iretIndex = 0;

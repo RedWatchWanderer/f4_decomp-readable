@@ -6038,8 +6038,8 @@ bool BSTArray_InsertUninitialized_BSFastNavmeshEdgeLocation(ScrapArray* array, u
 }   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeLocation
 
 // @f4 0x14249bbf0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x18);
 }
 

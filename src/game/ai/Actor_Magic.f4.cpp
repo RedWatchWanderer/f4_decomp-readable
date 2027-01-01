@@ -568,7 +568,7 @@ class TESActorBase;
 extern class TESActorBase *Actor_GetActorBase(Actor const *self);
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
-extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const *self,
+extern bool BGSInventoryItem_IsEquipped(BGSInventoryItem const *self,
                           unsigned int auiStackID);
 extern class TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList const *self);
 extern class EnchantmentItem *ExtraDataList_GetEnchantment(ExtraDataList const *self);
@@ -882,7 +882,7 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
     if (BGSInventoryList *inventory = inventoryList) {
       BSReadLockGuard guard(inventory->RWLock);
       for (BGSInventoryItem &item : inventory->DataA) {
-        if (!BGSInventoryItem_IsEquipped_uint(&item, 0))
+        if (!BGSInventoryItem_IsEquipped(&item, 0))
           continue;
         bool permanent = false;
         const TBO_InstanceData *original =
@@ -942,7 +942,7 @@ class TESActorBase;
 extern class TESActorBase *Actor_GetActorBase(Actor const *self);
 extern void MagicItem_Preload(MagicItem *self);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
-extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const *self,
+extern bool BGSInventoryItem_IsEquipped(BGSInventoryItem const *self,
                           unsigned int auiStackID);
 extern class TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList const *self);
 extern class EnchantmentItem *ExtraDataList_GetEnchantment(ExtraDataList const *self);
@@ -1188,7 +1188,7 @@ void Actor::PreloadPermanentMagic() {
   if (BGSInventoryList *inventory = pInventoryList) {
     BSReadLockGuard guard(inventory->RWLock);
     for (BGSInventoryItem &item : inventory->DataA) {
-      if (!BGSInventoryItem_IsEquipped_uint(&item, 0))
+      if (!BGSInventoryItem_IsEquipped(&item, 0))
         continue;
       const TBO_InstanceData *original =
           ExtraDataList_GetInstanceData(item.spStackData->GetExtraData());
@@ -2830,7 +2830,7 @@ public:
     BSReadWriteLock rwLock;
 };
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 
 // src: PC_PDB_2019 (TESObjectREFR, 272 bytes: pInventoryList at 0xf8)
 class TESObjectREFR
@@ -2877,7 +2877,7 @@ void TESObjectREFR::ForEachEquippedItem(F& arFunctor) const
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
             const BGSInventoryItem* pItem = &*it;
-            if (HasIndexedStackActivity(pItem, 0) && arFunctor(*pItem) != BSContainer::Continue)
+            if (BGSInventoryItem_IsEquipped(pItem, 0) && arFunctor(*pItem) != BSContainer::Continue)
                 break;
         }
     }

@@ -13041,14 +13041,15 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
 }   // namespace ns_BSTArray_DestructItems_bhkWorld
 
 // @f4 0x141d7b690  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
     hkReferencedObject** pBuffer;
 };
 
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
+// description (ours): (drops the references of count pointers from start and clears them)
+void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++) {
@@ -14095,7 +14096,7 @@ void BSTArrayBase_dtor(void* base);
 void operator_delete_array(void* ptr);
 }
 
-extern "C" void BSTArray_DestructItems_hkRefPtr(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(void* arr, uint32_t startIndex, uint32_t count);
 
 class HeapAlloc : public BSTArrayHeapAllocator {
 public:
@@ -14185,7 +14186,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             ConstructDefaultItemsInline(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
-        BSTArray_DestructItems_hkRefPtr(this, aiNewSize, size - aiNewSize);
+        BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, size - aiNewSize);
     } else {
         ConstructDefaultItemsInline(size, aiNewSize - size);
     }

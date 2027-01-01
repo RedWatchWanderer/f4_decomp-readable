@@ -159,11 +159,12 @@ void NiParticleSDM_Init()
 }   // namespace ns_NiParticleSDM_Init
 
 // @f4 0x141c61ee0  gamebryo/corelibs/niparticle/NiParticleSDM.cpp:153
+// src: PDB 1.10.155 name NiParticleSDM::Shutdown.
 extern bool NiParticleSDM_ms_bInitialized;
 void NiStream_UnregisterLoader(const char* typeName);
 
 // src: reasoned from the particle class names and the cleared registration flag.
-void UnregisterParticleTypes()
+void NiParticleSDM_Shutdown()
 {
     if (!NiParticleSDM_ms_bInitialized)
         return;

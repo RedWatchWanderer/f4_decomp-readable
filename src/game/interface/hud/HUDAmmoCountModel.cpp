@@ -840,7 +840,7 @@ struct ItemArray
     uint32_t m_uiSize;                    // 0x10
 };
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int aiIndex);
 
 ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(const ItemArray* apArray, Lambda& functor)
 {
@@ -850,7 +850,7 @@ ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69
     for (; pIter != pEnd; ++pIter)
     {
         eResult = Continue;
-        if (HasIndexedStackActivity(pIter, 0))
+        if (BGSInventoryItem_IsEquipped(pIter, 0))
         {
             LocalCaptures& rCap = *functor.arFunctor;
             if (pIter->pObject == *rCap.arEquippedWeapon)

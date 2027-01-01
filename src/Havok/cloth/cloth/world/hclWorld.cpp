@@ -2253,8 +2253,8 @@ uint32_t hkArrayBase_hclCollidable_getCapacity(hkArrayBase_hclCollidable_ptr* ob
 }   // namespace ns_hkArrayBase_hclCollidable_getCapacity
 
 // @f4 0x141dd19f0  Havok/cloth/cloth/cloth/hclClothData.inl:11
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
+// src: PDB 1.10.155 name hclClothData::getName; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint64_t hclClothData_getName(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
 }
 

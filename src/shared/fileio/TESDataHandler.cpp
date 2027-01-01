@@ -208,7 +208,7 @@ uint32_t Callback::TESDataHandler_lambda_8070c6ed_operator_call(void* a_key, Ite
 namespace ns_TESDataHandler_LoadForm {
 // Tests bit 0 of a flags word (named MaskDwordAt334By1 elsewhere); the caller uses its result as a bool.
 bool TESFile_GetMaster(const uint32_t* value);
-void SetDwordBitAt10Mask1(uint32_t* flags, bool set);
+void TESForm_SetMaster(uint32_t* flags, bool set);
 bool TESFile_GetActive(void* source);
 
 struct TESForm {
@@ -264,9 +264,9 @@ bool TESDataHandler_LoadForm(TESForm* apForm, uint32_t* apFile)
     bool wasSet = (apForm->iFormFlags & 1) != 0;
     bool success = apForm->Load();
     if (!wasSet) {
-        SetDwordBitAt10Mask1((uint32_t*)apForm, TESFile_GetMaster(apFile));
+        TESForm_SetMaster((uint32_t*)apForm, TESFile_GetMaster(apFile));
     } else {
-        SetDwordBitAt10Mask1((uint32_t*)apForm, true);
+        TESForm_SetMaster((uint32_t*)apForm, true);
     }
     if (TESFile_GetActive(apFile)) {
         apForm->SetAltered(true);
@@ -680,13 +680,14 @@ void* TESDataHandler::GetFormOfTypeAtIndex(uint8_t aeType, uint32_t uiIndex)
 }   // namespace ns_TESDataHandler_GetFormOfTypeAtIndex
 
 // @f4 0x140112790  shared/fileio/TESDataHandler.cpp:2096
+// src: PDB 1.10.155 name TESDataHandler::GetIndexOfTypeForm.
 struct GroupedReferenceArray {
   BSTArrayHeapAllocator allocator;
   BSTArrayBase elements;
 };
 
 // src: reasoned first-match lookup within an indexed group of reference arrays.
-uint32_t FindGroupedReferenceIndex(const void *owner, uint8_t group,
+uint32_t TESDataHandler_GetIndexOfTypeForm(const void *owner, uint8_t group,
                                   const void *value) {
   const GroupedReferenceArray *array =
       reinterpret_cast<const GroupedReferenceArray *>(
@@ -3161,7 +3162,7 @@ public:
     BSStaticStringT_260() : pString(0), length(0) {}
     const char *c_str() const { return pString ? pString : ""; }
 };
-extern int FormatFixedString260(BSStaticStringT_260 *, const char *, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260 *, const char *, ...);
 extern void FilePathUtilities_SplitExt(const char *, BSStaticStringT_260 *, BSStaticStringT_260 *);
 struct BSGameDataSystemUtility {
     char settings[0x44c];
@@ -3199,7 +3200,7 @@ unsigned __int64 TESDataHandler_GetModFileSize(PluginList *plugins, const char *
     FilePathUtilities_SplitExt(apPluginName, &pluginBaseName, &pluginExt);
     BSStaticStringT_260 archiveFile;
     unsigned __int64 archiveSize = 0;
-    FormatFixedString260(&archiveFile, "%sdata/%s%s", BSGameDataSystemUtility_QInstance()->rootPath(), pluginBaseName.c_str(), TESDataHandler_pMainArchiveSuffixC);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&archiveFile, "%sdata/%s%s", BSGameDataSystemUtility_QInstance()->rootPath(), pluginBaseName.c_str(), TESDataHandler_pMainArchiveSuffixC);
     {
         ResourceFile file;
         BSSystemFile_ctor_char(&file, archiveFile.c_str(), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, false, 0, false);
@@ -3208,7 +3209,7 @@ unsigned __int64 TESDataHandler_GetModFileSize(PluginList *plugins, const char *
     }
     unsigned __int64 totalSize = archiveSize;
     archiveSize = 0;
-    FormatFixedString260(&archiveFile, "%sdata/%s%s", BSGameDataSystemUtility_QInstance()->rootPath(), pluginBaseName.c_str(), TESDataHandler_pTexturesArchivesSuffixC);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&archiveFile, "%sdata/%s%s", BSGameDataSystemUtility_QInstance()->rootPath(), pluginBaseName.c_str(), TESDataHandler_pTexturesArchivesSuffixC);
     {
         ResourceFile file;
         BSSystemFile_ctor_char(&file, archiveFile.c_str(), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, false, 0, false);
@@ -3217,7 +3218,7 @@ unsigned __int64 TESDataHandler_GetModFileSize(PluginList *plugins, const char *
     }
     totalSize += archiveSize;
     archiveSize = 0;
-    FormatFixedString260(&archiveFile, "%sdata/%s.ini", BSGameDataSystemUtility_QInstance()->rootPath(), pluginBaseName.c_str());
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&archiveFile, "%sdata/%s.ini", BSGameDataSystemUtility_QInstance()->rootPath(), pluginBaseName.c_str());
     {
         ResourceFile file;
         BSSystemFile_ctor_char(&file, archiveFile.c_str(), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, false, 0, false);
@@ -5952,7 +5953,7 @@ bool TESDataHandler_lambda_bc926776_helper_func_cdecl(ManagedObject* const& aHan
 namespace ns_TESDataHandler_lambda_a2657beb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESDataHandler_lambda_a2657beb_operator_call(void* context, ManagedObject* const& aHandle)
@@ -5961,7 +5962,7 @@ bool TESDataHandler_lambda_a2657beb_operator_call(void* context, ManagedObject* 
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -5972,7 +5973,7 @@ bool TESDataHandler_lambda_a2657beb_operator_call(void* context, ManagedObject* 
 namespace ns_TESDataHandler_lambda_a2657beb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESDataHandler_lambda_a2657beb_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -5981,7 +5982,7 @@ bool TESDataHandler_lambda_a2657beb_helper_func_cdecl(ManagedObject* const& aHan
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -8911,17 +8912,18 @@ bool IsInArray_TESForm_BSScrapArrayAllocator(SearchArray* array, SearchValue* ta
 }
 
 // @f4 0x140121df0  bscore/bstarrayalg.h:310
+// src: PDB 1.10.155 name IsInArray.
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
     void* pScrapHeap;
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool Contains(void* const& item);
+    bool IsInArray(void* const& item);
 };
 
-// src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::Contains(void* const& item)
+// description (ours): (linear search of the pointer array, true when found)
+bool PointerArrayHolder::IsInArray(void* const& item)
 {
     uint32_t size = count.size;
     int32_t index = -1;

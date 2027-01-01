@@ -958,8 +958,8 @@ void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* apObject)
 }   // namespace ns_NiPointer_NiBillboardNode_Release
 
 // @f4 0x140648c10  gamebryo/corelibs/nimain/NiAVObject.inl:428
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetQwordBitAt108Mask20(uint64_t* fields, bool bDisplay) {
+// src: PDB 1.10.155 name NiAVObject::SetDisplayObject; description (ours): sets or clears one field bit according to the requested state.
+void NiAVObject_SetDisplayObject(uint64_t* fields, bool bDisplay) {
     if (bDisplay) {
         fields[33] |= 0x20;
     } else {
@@ -971,17 +971,17 @@ void SetQwordBitAt108Mask20(uint64_t* fields, bool bDisplay) {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    BitFieldMerge* SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;

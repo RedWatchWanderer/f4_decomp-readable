@@ -377,18 +377,18 @@ void NiMorphData_MorphTarget_dtor(MorphTarget* self) // src: PDB 1.10.155 NiMorp
 }   // namespace ns_NiMorphData_MorphTarget_dtor
 
 // @f4 0x141c3fc50  gamebryo/corelibs/nianimation/NiMorphData.cpp:39
-// The engine's allocator state and its manager singleton state.  src: reasoned name
+// src: PDB 1.10.155 name NiMorphData::MorphTarget::ReplaceTargetVerts.
+// The engine's allocator state and its manager singleton state.
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
-// Prepares the allocator for the current thread.  src: reasoned name
+// Prepares the allocator for the current thread.
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-// Returns the old pointer to the allocator.  src: reasoned name
+// Returns the old pointer to the allocator.
 extern "C" void MemoryManager_Deallocate(void* manager, void* pointer, bool noFree);
 
 // Replaces the pointer held in the slot, releasing the previous one.
-// src: reasoned name
-void AssignPointer(void** slot, void* aTargetVerts)
+void NiMorphData_MorphTarget_ReplaceTargetVerts(void** slot, void* aTargetVerts)
 {
     void* old = *slot;
 

@@ -10,7 +10,7 @@ public:
   FixedStringBuffer260() : pString(0), length(0) {}
   const char *c_str() const { return pString ? pString : ""; }
 };
-extern int FormatFixedString260(FixedStringBuffer260 *, const char *, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260 *, const char *, ...);
 
 class BSFixedString {
 public:
@@ -89,7 +89,7 @@ BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFo
       folderWithSlash = apDestinationFolder;
     else {
       FixedStringBuffer260 folderBuffer;
-      FormatFixedString260(&folderBuffer, "%s/", apDestinationFolder);
+      BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&folderBuffer, "%s/", apDestinationFolder);
       folderWithSlash = folderBuffer.c_str();
     }
   }

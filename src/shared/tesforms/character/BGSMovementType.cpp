@@ -1772,12 +1772,13 @@ void BSTScatterTableKernel_InitializeTable_BGSMovementType(ArrayObject* obj, voi
 }
 
 // @f4 0x14056dd60  bspathfinding/MovementDefines.h:119
+// src: PDB 1.10.155 name Movement::MaxSpeeds::ModifyAllSpeeds.
 struct WeightTable {
     float Speeds[7][4];
 };
 
-// src: reasoned name (scales a 7x4 weight table by a non-negative factor)
-void ScaleWeightTable(WeightTable* table, float afMultiplier)
+// description (ours): (scales a 7x4 weight table by a non-negative factor)
+void Movement_MaxSpeeds_ModifyAllSpeeds(WeightTable* table, float afMultiplier)
 {
     if (afMultiplier >= 0.0f) {
         for (int i = 0; i < 7; ++i)

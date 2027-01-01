@@ -808,7 +808,7 @@ struct BGSObjectInstanceT_TESObjectWEAP
 };
 
 void Actor_GetCurrentWeapon(void* table, BGSObjectInstanceT_TESObjectWEAP* out, uint32_t key) throw();
-int MapCategoryToGroup(int category) throw();
+int ActionPoints_GetAttackAction(int category) throw();
 
 struct VATSCommand
 {
@@ -831,7 +831,7 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
         form = lookup.pObject;
     }
     if (aeAction == ActionPoints::ACTION_COUNT)
-        aeAction = MapCategoryToGroup(form ? form->category : WEAPON_TYPE_COUNT);
+        aeAction = ActionPoints_GetAttackAction(form ? form->category : WEAPON_TYPE_COUNT);
     eAction = aeAction;
     hTarget = *ahTarget;
     uint8_t* f = &flags121;
@@ -5228,7 +5228,7 @@ struct SegmentedDwordArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
 int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* array, const uint32_t* value,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {

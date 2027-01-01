@@ -491,7 +491,7 @@ public:
 };
 
 // BGSInventoryItem::IsEquipped (bound in the shared symbol map under another name)
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, unsigned int auiStack);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, unsigned int auiStack);
 
 // src: PC_PDB_2019 (class and field names)
 class GatherDataFunctor {
@@ -501,7 +501,7 @@ public:
         BSContainer::ForEachResult result = BSContainer::Continue;
         if (arItem.pObject == pObj) {
             bHasObject = true;
-            bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(&arItem, 0);
+            bObjectIsEquipped = BGSInventoryItem_IsEquipped(&arItem, 0);
             usCount = static_cast<unsigned short>(arItem.SumStackCounts());
             result = BSContainer::Stop;
         }
@@ -738,7 +738,7 @@ struct GatherDataFunctor
     uint16_t usCount;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* item, uint32_t stackIndex);
 uint32_t BGSInventoryItem_SumStackCounts(const BGSInventoryItem* item);
 
 enum VisitResult
@@ -761,7 +761,7 @@ struct InventoryVisitor
         if (current->pObject == result->pObj)
         {
             result->bHasObject = true;
-            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(current, 0);
+            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped(current, 0);
             result->usCount = static_cast<uint16_t>(BGSInventoryItem_SumStackCounts(current));
             status = Stop;
         }
@@ -2393,7 +2393,7 @@ namespace ns_GatherDataFunctor_operator_call {
 // src: reasoned name. An entry keyed by its first field, followed by a chain of nodes.
 class BGSInventoryItem {
 public:
-    uint8_t BGSInventoryItem_IsEquipped_uint(uint32_t index) const;  // a byte of the index-th node of the chain
+    uint8_t BGSInventoryItem_IsEquipped(uint32_t index) const;  // a byte of the index-th node of the chain
     uint32_t BGSInventoryItem_SumStackCounts() const;               // the sum of the chain's counts
 
     void* pObject;    // 00
@@ -2417,7 +2417,7 @@ uint32_t GatherDataFunctor::GatherDataFunctor_operator_call(BGSInventoryItem* ar
 {
     if (arItem->pObject == pObj) {
         bHasObject = true;
-        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped_uint(0);
+        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped(0);
         usCount = static_cast<uint16_t>(arItem->BGSInventoryItem_SumStackCounts());
         return BSContainer::Stop;
     }

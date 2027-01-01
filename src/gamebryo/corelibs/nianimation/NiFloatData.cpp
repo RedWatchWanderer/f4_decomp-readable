@@ -458,6 +458,7 @@ void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* is, void* pVa
 }   // namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d840  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream141c1d840 {
     typedef size_t (*Transfer)(PositionTrackingStream141c1d840*, void*, size_t);
 
@@ -465,8 +466,8 @@ struct PositionTrackingStream141c1d840 {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_KeyType(PositionTrackingStream141c1d840* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }

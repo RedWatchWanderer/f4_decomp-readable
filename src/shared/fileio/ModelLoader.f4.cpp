@@ -6248,7 +6248,7 @@ namespace ns_BSResource_Streamer_ConsumeToSchedule_ModelDB {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct RingQueue;
-void* RingQueuePop(RingQueue* queue);
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_8192_Next(RingQueue* queue);
 
 struct SpinWait
 {
@@ -6362,7 +6362,7 @@ bool BSResource_Streamer::BSResource_Streamer_ConsumeToSchedule_ModelDB(BSResour
 {
     SimpleLocker locker(&SchedProtect);
     bool inserted = false;
-    BSResource_StreamerTraits_StreamRequest* preq = (BSResource_StreamerTraits_StreamRequest*)RingQueuePop(&queue);
+    BSResource_StreamerTraits_StreamRequest* preq = (BSResource_StreamerTraits_StreamRequest*)BSTLocklessQueue_PtrMultiProdCons_StreamRequest_8192_Next(&queue);
     while (preq) {
         _mm_mfence();
         BSResource_Entry* resource = preq->pEntry;
@@ -6387,7 +6387,7 @@ bool BSResource_Streamer::BSResource_Streamer_ConsumeToSchedule_ModelDB(BSResour
             preq->pRight = *appDeadHead;
             *appDeadHead = preq;
         }
-        preq = (BSResource_StreamerTraits_StreamRequest*)RingQueuePop(&queue);
+        preq = (BSResource_StreamerTraits_StreamRequest*)BSTLocklessQueue_PtrMultiProdCons_StreamRequest_8192_Next(&queue);
     }
     return inserted;
 }
@@ -6565,7 +6565,7 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(void* queue);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(void* queue);
 extern void BSResource_Streamer_ScheduleRequest_NiTexture(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
@@ -6588,7 +6588,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
-    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {

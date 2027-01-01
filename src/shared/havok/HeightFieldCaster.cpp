@@ -6810,8 +6810,8 @@ void Vector4::hkVector4f_setAdd(const Vector4& first, const Vector4& second)
 }
 
 // @f4 0x1400696e0  Havok/common/base/math/vector/sse/hkssevector4.inl:161
-// src: reasoned — component-wise multiplication followed by vector addition.
-void AddVectorProductSIMD(__m128* result, const __m128* base,
+// src: PDB 1.10.155 name hkVector4f::setAddMul; description (ours): — component-wise multiplication followed by vector addition.
+void hkVector4f_setAddMul(__m128* result, const __m128* base,
                           const __m128* left, const __m128* right)
 {
     *result = _mm_add_ps(_mm_mul_ps(*left, *right), *base);

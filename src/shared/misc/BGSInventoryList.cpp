@@ -1639,7 +1639,7 @@ struct BGSInventoryItem_CheckStackIDFunctor
 extern volatile int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char BGSInventoryItem_CheckStackIDFunctor_vftable[];
 extern unsigned char SetTimeLeftFunctor_vftable[];
-unsigned char BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, int);
+unsigned char BGSInventoryItem_IsEquipped(BGSInventoryItem*, int);
 void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem*, void*, void*, int, void*);
 
 int BGSInventoryList_lambda_338a4e1f_operator_call(Object3* apArg1, BGSInventoryItem* apArg2)
@@ -1650,7 +1650,7 @@ int BGSInventoryList_lambda_338a4e1f_operator_call(Object3* apArg1, BGSInventory
     if (apArg2->pObject && apArg2->pObject->cFormType == 0x22)
     {
         int tmp3;
-        if ((BGSInventoryItem_IsEquipped_uint(apArg2, 0)) != 0)
+        if ((BGSInventoryItem_IsEquipped(apArg2, 0)) != 0)
         {
             (&useTopStack.uiTargetIndex)[0] = 0;
             useTopStack.m0 = BGSInventoryItem_CheckStackIDFunctor_vftable;
@@ -1725,14 +1725,14 @@ struct ModTorchTimerClosure
     float* fnewTime;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem* apItem, bool abIgnoreEquipped);
+bool BGSInventoryItem_IsEquipped(BGSInventoryItem* apItem, bool abIgnoreEquipped);
 void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* apItem, InventoryFunctors::StackDataCompareFunctor* apComparitor,
                    InventoryFunctors::StackDataWriteFunctor* apWriteControl, bool abDefaultStack,
                    unsigned int* apHandleOut);
 
 __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aClosure, BGSInventoryItem* apItem)
 {
-    if (apItem->pObject == nullptr || apItem->pObject->cFormType != LIGH_ID || !BGSInventoryItem_IsEquipped_uint(apItem, false))
+    if (apItem->pObject == nullptr || apItem->pObject->cFormType != LIGH_ID || !BGSInventoryItem_IsEquipped(apItem, false))
         return BSContainer::Continue;
 
     InventoryFunctors::HasExtraDataFunctor comparitor;

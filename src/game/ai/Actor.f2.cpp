@@ -1258,8 +1258,8 @@ class AIProcess;
 extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess*); // src: reasoned middle-low package getter
 extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*); // src: reasoned essential-down timer getter
 bool AIProcess_GetGreetingFlag(const unsigned char* const*);
-bool HasOptionalByteAt10Offset579(const unsigned char* const*);
-bool HasOptionalDwordAt10Offset318(const unsigned int* const*);
+bool AIProcess_GetMovementStopped(const unsigned char* const*);
+bool AIProcess_GetGreetingsQueued(const unsigned int* const*);
 
 class AIProcess {
 public:
@@ -1269,11 +1269,11 @@ public:
     }
     bool ShouldForceGreeting() const
     {
-        return HasOptionalByteAt10Offset579(reinterpret_cast<const unsigned char* const*>(this));
+        return AIProcess_GetMovementStopped(reinterpret_cast<const unsigned char* const*>(this));
     }
     bool HasQueuedGreeting() const
     {
-        return HasOptionalDwordAt10Offset318(reinterpret_cast<const unsigned int* const*>(this));
+        return AIProcess_GetGreetingsQueued(reinterpret_cast<const unsigned int* const*>(this));
     }
     float GetLastTimeProcessed() const { return fHourLastProcessed; }
     float GetAdjustedLastTimeProcessed() const { return fHourLastProcessed - fTimeAdjustmentsMade; }
@@ -2107,7 +2107,7 @@ public:
 };
 
 NiNode* AIProcess_GetHeadNode(void* pProcess);
-float ReadOptionalFloatAt8Offset3A0(const float* const* pProcess);
+float AIProcess_GetHeadHeightOffset(const float* const* pProcess);
 float AIProcess_GetStanceHeight(ResponseTableHolder* pHolder, const ActorStance* pKey);
 
 // The animation state object embedded at 0x48 in the actor. It answers identifier queries and
@@ -2183,7 +2183,7 @@ public:
 float Actor::GetCurrentHeight() const
 {
     NiNode* pTorso = pCurrentProcess ? AIProcess_GetHeadNode(pCurrentProcess) : NULL;
-    float fresult = pTorso ? ReadOptionalFloatAt8Offset3A0((const float* const*)pCurrentProcess) + (pTorso->m_kWorld_m_Translate_z - m_unkD8) : 0.0f;
+    float fresult = pTorso ? AIProcess_GetHeadHeightOffset((const float* const*)pCurrentProcess) + (pTorso->m_kWorld_m_Translate_z - m_unkD8) : 0.0f;
 
     int stance = GetKnockState();
     int bState = IsSitSleep();
@@ -2438,7 +2438,7 @@ struct ActorStance {
     uint8_t bMirrored;
 };
 
-float GetCombatResponseValue(ResponseTableHolder* apHolder, const ActorStance* apKey);
+float AIProcess_GetStanceHeight(ResponseTableHolder* apHolder, const ActorStance* apKey);
 
 // A BSTArray of event sinks.
 struct Unknown_SinkArray {
@@ -2546,7 +2546,7 @@ void Actor::GetStanceHeights(BSTSmallArray_float_6& arHeightArray) const
         ActorStance key(uistance);
         float height = 0.0f;
         if (pCurrentProcess) {
-            height = GetCombatResponseValue(reinterpret_cast<ResponseTableHolder*>(pCurrentProcess), &key);
+            height = AIProcess_GetStanceHeight(reinterpret_cast<ResponseTableHolder*>(pCurrentProcess), &key);
         }
         if (height == 0.0f) {
             height = GetHeight();

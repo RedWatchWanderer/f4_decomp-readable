@@ -219,7 +219,7 @@ extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
 
 // src: reasoned name (0x140482e40: the form kept as the reference's package start location when that form is a
 // cell, form type 63; null otherwise)
-void* GetTypedExtraForm63(const void* apRef);
+void* TESObjectREFR_GetPackageStartLocationInteriorCell(const void* apRef);
 // src: reasoned name (0x140482e10: the form kept as the reference's package start location when that form is a
 // worldspace, form type 74; null otherwise)
 void* GetTypedExtraForm74(const void* apRef);
@@ -294,7 +294,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
     }
     case PACK_LOC_NEAR_PACKAGE_START: {
         // The form kept as the actor's package start location, as a cell and as a worldspace.
-        TESObjectCELL* pcell = static_cast<TESObjectCELL*>(GetTypedExtraForm63(apActor));
+        TESObjectCELL* pcell = static_cast<TESObjectCELL*>(TESObjectREFR_GetPackageStartLocationInteriorCell(apActor));
         TESWorldSpace* pspace = static_cast<TESWorldSpace*>(GetTypedExtraForm74(apActor));
         // Without a start cell, or while the actor is in an interior cell, the worldspace is not used; otherwise
         // the cell is not used.

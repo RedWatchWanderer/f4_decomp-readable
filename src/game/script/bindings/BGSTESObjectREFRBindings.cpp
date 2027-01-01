@@ -4622,7 +4622,7 @@ public:
 	BSReadWriteLock ExtraRWLock;   // 20
 };
 
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* a_list) throw();
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* a_list) throw();
 
 struct TextDisplaySource
 {
@@ -4633,7 +4633,7 @@ struct TextDisplaySource
 // src: reasoned - finds or adds the list's text display data and applies the source to it.
 void BGSTESObjectREFRBindings_lambda_d82ec403_operator_call(TextDisplaySource* a_source, ExtraDataList* arExtra)
 {
-	BSExtraData* data = GetTextDisplayDataExtraData(arExtra);
+	BSExtraData* data = ExtraDataList_GetTextData(arExtra);
 	if (!data) {
 		void* memory = MemoryManager::GetSingleton().Allocate(0x48, 0, false);
 		data = memory ? static_cast<ExtraTextDisplayData*>(memory)->ExtraTextDisplayData_ctor_ExtraDataList() : 0;
@@ -4867,7 +4867,7 @@ struct BGSObjectInstance;
 
 extern "C" {
 BGSObjectInstance* TESObjectREFR_GetInventoryItem(const Actor* container, const TESBoundObject* object);
-bool BGSInventoryItem_IsEquipped_uint(const BGSObjectInstance* item, unsigned int index);
+bool BGSInventoryItem_IsEquipped(const BGSObjectInstance* item, unsigned int index);
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* result, const TESBoundObject* object, TBO_InstanceData* instanceData);
 bool ActorEquipManager_UnequipObject(void* manager, Actor* actor, const BGSObjectInstance& object, unsigned int count,
                    const BGSEquipSlot* slot, unsigned int flags, bool a7, bool a8, bool a9, bool a10, void* a11);
@@ -4911,7 +4911,7 @@ namespace {
 void PostModifyInventoryItemMod(Actor* apContainer, const TESBoundObject* apBoundObj, bool abEquipLocked)
 {
     BGSObjectInstance* item = TESObjectREFR_GetInventoryItem(apContainer, apBoundObj);
-    if (BGSInventoryItem_IsEquipped_uint(item, 0u))
+    if (BGSInventoryItem_IsEquipped(item, 0u))
     {
         Actor* pactor = (apContainer->cFormType == 0x41u) ? apContainer : nullptr;
         if (pactor != nullptr)
@@ -9536,7 +9536,7 @@ void IAnimationGraphManagerHolder_GetAnimationGraphProjectName(const IAnimationG
 int BSScript_TypeInfo_GetRawType(const TypeInfo* info);
 void BSScript_Variable_Cleanup(Variable* variable);
 bool GameScript_AnimCallbackMgr_AddLatent(void* mgr, AnimEvent* event, IVirtualMachine* vm, uint32_t stackId);
-int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buf, const char* fmt, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buf, const char* fmt, ...);
 void GameScript_LogFormError_TESForm(TESObjectREFR* self, const char* text, IVirtualMachine* vm, uint32_t stackId, int severity);
 
 bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* apVM, uint32_t auiStackID, TESObjectREFR* self, const BSFixedString& arg1, const BSFixedString& arg2)
@@ -9571,7 +9571,7 @@ bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* 
             warningString.size = 0;
             const char* a = BSFixedString_QString(&arg1);
             const char* b = BSFixedString_QString(&projectName);
-            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&warningString, "the animation graph (%s) cannot currently process event \"%s\"", b, a);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&warningString, "the animation graph (%s) cannot currently process event \"%s\"", b, a);
             GameScript_LogFormError_TESForm(self, warningString.pString ? warningString.pString : "", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             warningString.pString = 0;
             BSFixedString_dtor(&projectName);

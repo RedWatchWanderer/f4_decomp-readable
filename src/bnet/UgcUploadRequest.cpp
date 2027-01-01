@@ -240,7 +240,7 @@ struct Obj {
 void* bnet_UgcUploadRequest_GetBody(Obj* self) { return self->m_value; }
 
 // @f4 0x142628700
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint64_t SubtractQwordFieldsAt22670And22668(const uint64_t* fields) {
+// src: PDB 1.10.155 name bnet::UgcUploadRequest::GetBodySize; description (ours): combines the two unsigned fields with the observed arithmetic operation.
+uint64_t bnet_UgcUploadRequest_Callback_UploadStatus_GetBodySize(const uint64_t* fields) {
     return fields[17614] - fields[17613];
 }

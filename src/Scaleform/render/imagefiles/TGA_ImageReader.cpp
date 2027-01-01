@@ -318,8 +318,8 @@ int Scaleform_Render_ImageFileHandler_GetFormat()
 
 // @f4 0x14241ff80  Scaleform/render/imagefiles/TGA_ImageReader.cpp:43
 // Returns a constant nonzero status value.
-// src: reasoned name -- unconditional "true"/success predicate.
-int AlwaysTrue()
+// src: PDB 1.10.155 name Scaleform::Render::TGA::TGAFileImageSource::GetMipmapCount; description (ours): - unconditional "true"/success predicate.
+int Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount()
 {
     return 1;
 }

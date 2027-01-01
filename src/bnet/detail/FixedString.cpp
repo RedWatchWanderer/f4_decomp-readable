@@ -3668,8 +3668,8 @@ void* bnet_impl_detail_FixedString_c_str_4048_1(StandInStruct* obj)
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_4048_1
 
 // @f4 0x142628b90
-// src: REASONED returns the last byte index, or the observed default for an empty range.
-size_t LastByteIndexOrFCF(const unsigned char* const* fields) {
+// src: PDB 1.10.155 name bnet::_impl::_detail::FixedString::capacity; description (ours): returns the last byte index, or the observed default for an empty range.
+size_t bnet_impl_detail_FixedString_char_StdAllocator_char_capacity_4(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
     if (size) {
         return size - 1;
@@ -4551,8 +4551,8 @@ void FixedString::bnet_impl_detail_FixedString_Append_33_uint64(const char* src,
 }   // namespace ns_bnet_impl_detail_FixedString_Append_33_uint64
 
 // @f4 0x14263f4f0
-// src: REASONED returns the last byte index, or the observed default for an empty range.
-size_t LastByteIndexOr20(const unsigned char* const* fields) {
+// src: PDB 1.10.155 name bnet::_impl::_detail::FixedString::capacity; description (ours): returns the last byte index, or the observed default for an empty range.
+size_t bnet_impl_detail_FixedString_char_StdAllocator_char_capacity_5(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
     if (size) {
         return size - 1;
@@ -9166,8 +9166,8 @@ size_t LastByteIndexOr45(const unsigned char* const* fields) {
 }   // namespace ns_bnet_impl_detail_FixedString_capacity_70_1
 
 // @f4 0x1426b2690
-// src: REASONED returns the last byte index, or the observed default for an empty range.
-size_t LastByteIndexOrD(const unsigned char* const* fields) {
+// src: PDB 1.10.155 name bnet::_impl::_detail::FixedString::capacity; description (ours): returns the last byte index, or the observed default for an empty range.
+size_t bnet_impl_detail_FixedString_char_StdAllocator_char_capacity_6(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
     if (size) {
         return size - 1;

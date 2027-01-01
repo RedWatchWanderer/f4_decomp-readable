@@ -49,7 +49,7 @@ uint32_t MagicSystem_GetShowMagicStats()
 struct SharedMagicDefaults;
 extern SharedMagicDefaults* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-// src: reasoned name; selects a default form by category and validates its form type.
+// description (ours): selects a default form by category and validates its form type.
 TESForm* MagicSystem_GetMagicFailureSound(uint32_t category)
 {
     SharedMagicDefaults* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -185,13 +185,13 @@ void* MagicSystem_GetCannotCastString(int aeReason)
 }   // namespace ns_MagicSystem_GetCannotCastString
 
 // @f4 0x14007bb40  shared/magic/MagicSystem.cpp:512
+// src: PDB 1.10.155 name MagicSystem::RegisterNoCastReason.
 extern "C" {
 extern BSTArrayHeapAllocator EffectNoCastReasonsA;
 extern BSTArrayBase EffectNoCastReasonsA_iSize;
 }
 
-// src: reasoned name
-uint32_t AppendPointerAndGetId(void* value)
+uint32_t MagicSystem_RegisterNoCastReason(void* value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&EffectNoCastReasonsA);
     uint32_t index = EffectNoCastReasonsA_iSize.AddUninitialized(

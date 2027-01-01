@@ -201,8 +201,8 @@ void ImageSpaceBaseData_Blend(ImageSpaceBaseData &aDest, const ImageSpaceBaseDat
 }
 
 // @f4 0x14284cb20  bsshader/ImageSpaceData.cpp:185
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFieldsACAnd58And60And68And70And8CAndA4And98(uint8_t* fields) {
+// src: PDB 1.10.155 name ImageSpaceData::ClearModData; description (ours): initializes the selected object fields to their observed default values.
+void ImageSpaceData_ClearModData(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 172) = 0;
     *reinterpret_cast<uint64_t*>(fields + 88) = 0;
     *reinterpret_cast<uint64_t*>(fields + 96) = 0;

@@ -212,31 +212,31 @@ bool BSScaleformManager::IsNameValid(const char* apName)
 
 // @f4 0x1421110a0  bsmenu/BSScaleformManager.cpp:484
 namespace ns_BSScaleformManager_GetMovieFilename {
-uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(uint64_t, uint64_t, uint64_t);
+uint64_t BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(uint64_t, uint64_t, uint64_t);
 uint64_t BSScaleformFileOpener_ExistsIn(uint64_t);
 
 
 uint64_t BSScaleformManager_GetMovieFilename(uint64_t self, uint64_t apMenuName, uint64_t arFilepath)
 {
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Interface/%s.swf"), apMenuName);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Interface/%s.swf"), apMenuName);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
     const uint64_t callResult631 = BSScaleformFileOpener_ExistsIn((value391 != 0) ? value391 : reinterpret_cast<uintptr_t>(""));
     if (static_cast<uint8_t>(callResult631) != 0) {
         return callResult631;
     } else {
-        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("/Programs/%s"), apMenuName);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("/Programs/%s"), apMenuName);
         const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
         const uint64_t callResult1111 = BSScaleformFileOpener_ExistsIn((value941 != 0) ? value941 : reinterpret_cast<uintptr_t>(""));
         if (static_cast<uint8_t>(callResult1111) != 0) {
             return callResult1111;
         } else {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Programs/%s"), apMenuName);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Programs/%s"), apMenuName);
             const uint64_t value1381 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
             const uint64_t callResult1551 = BSScaleformFileOpener_ExistsIn((value1381 != 0) ? value1381 : reinterpret_cast<uintptr_t>(""));
             if (static_cast<uint8_t>(callResult1551) != 0) {
                 return callResult1551;
             } else {
-                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Interface/Exported/%s.gfx"), apMenuName);
+                BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>("Interface/Exported/%s.gfx"), apMenuName);
                 const uint64_t value1821 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
                 const uint64_t callResult1991 = BSScaleformFileOpener_ExistsIn((value1821 != 0) ? value1821 : reinterpret_cast<uintptr_t>(""));
                 return callResult1991;

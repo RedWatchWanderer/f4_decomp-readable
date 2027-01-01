@@ -2896,7 +2896,7 @@ struct CheckTargetArgs
 bool CheckTargetOverride(EffectItem* item, CheckTargetArgs& args);
 }  // namespace ActiveEffectFactory
 
-float GetAdjustedNonnegativeAmount(const void* effect, void* target);
+float EffectItem_GetCost(const void* effect, void* target);
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // PlayerCharacter::Singleton
 
@@ -2942,7 +2942,7 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
 
     if (this->pResultsCollector)
     {
-        if (GetAdjustedNonnegativeAmount(this->pEffectItem, arArgs.pCaster) > 0.0f)
+        if (EffectItem_GetCost(this->pEffectItem, arArgs.pCaster) > 0.0f)
         {
             if (!bconditionCheck && ptargetREFR != TESObjectREFR_pPlayerRefr)
             {

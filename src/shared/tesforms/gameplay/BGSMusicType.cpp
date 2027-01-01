@@ -736,7 +736,7 @@ private:
     uint8_t cFormType;
 };
 
-void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
+void TESForm_SetInitialized(uint32_t* form, bool initialized);
 
 class BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack {};
 
@@ -812,7 +812,7 @@ void BGSMusicType::InitItemImpl() {
         }
         if (uibadTracks)
             tracks.Remove(retained, uibadTracks);
-        SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
+        TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
     }
 }
 }   // namespace ns_BGSMusicType_InitItemImpl
@@ -1286,10 +1286,11 @@ void* ConcreteFormFactory_BGSMusicType_113_GetFormName(ConcreteFormFactory_BGSMu
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormName
 
 // @f4 0x1404bc4b0  bscore/BSTArray.inl:865
+// src: PDB 1.10.155 name BSTArray::GetIndex.
 typedef uint8_t Entry[4];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count4ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* finish) {
+ptrdiff_t BSTArray_unsigned_int_BSTArrayHeapAllocator_GetIndex(const Entry* const* start, const Entry* const* finish) {
     return finish[0] - start[0];
 }
 
@@ -1352,20 +1353,20 @@ unsigned char BSIMusicType::QCycleTracks() const
 }   // namespace ns_BSIMusicType_QCycleTracks
 
 // @f4 0x1404bc500  bsmusic/BSIMusicType.h:111
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith4(const layout::BSIMusicType* fields) {
+// src: PDB 1.10.155 name BSIMusicType::QFinished; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSIMusicType_QFinished(const layout::BSIMusicType* fields) {
     return fields->eTypeStatus == 0x4;
 }
 
 // @f4 0x1404bc510  bsmusic/BSIMusicType.h:110
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith3(const layout::BSIMusicType* fields) {
+// src: PDB 1.10.155 name BSIMusicType::QFinishing; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSIMusicType_QFinishing(const layout::BSIMusicType* fields) {
     return fields->eTypeStatus == 0x3;
 }
 
 // @f4 0x1404bc520  bsmusic/BSIMusicType.h:109
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt48EqualsWith2(const layout::BSIMusicType* fields) {
+// src: PDB 1.10.155 name BSIMusicType::QPaused; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSIMusicType_QPaused(const layout::BSIMusicType* fields) {
     return fields->eTypeStatus == 0x2;
 }
 
