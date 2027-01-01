@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathfind in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -148,19 +149,6 @@ struct AllocationContextScope {
     }
 
     void Leave() { etMemContextS = previous; }
-};
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
 };
 
 class BSNavmesh {

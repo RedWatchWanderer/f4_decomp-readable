@@ -1,25 +1,15 @@
 // Functions of gamebryo/corelibs/nicollision/NiBoxBV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphereBV.h"
 #include "types/NiCapsuleBV.h"
+#include "NiPoint3.h"
 
 // @f4 0x141be5410  gamebryo/corelibs/nicollision/NiBoxBV.cpp:710
 namespace ns_NiBoxBV_BoxSphereFindIntersect {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 class NiBoxBV : public NiBoundingVolume {
 public:
@@ -95,20 +85,6 @@ bool NiBoxBV::BoxSphereFindIntersect(float fTime, const NiBoundingVolume& kBV0, 
 
 // @f4 0x141be8980  gamebryo/corelibs/nicollision/NiBoxBV.cpp:1581
 namespace ns_NiBoxBV_BoxCapsuleFindIntersect {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 class NiBoxBV : public NiBoundingVolume {
 public:

@@ -268,7 +268,7 @@ class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 void PlayerCharacter_UpdateNearbyMapMarkers(void*);
 
-void JobListManager_PlayerCharacterUpdateNearbyMapMarkers()
+void JobListManager_PlayerCharacterUpdateNearbyMapMarkers(void*)
 {
     PlayerCharacter_UpdateNearbyMapMarkers(pPlayer);
 }
@@ -324,7 +324,7 @@ extern JobListManager_WaterAudio_Object* BSTSingletonSDMBase_pinstanceS_BGSWater
 void BGSWaterAudio_UpdateExteriorAutoWaterAudio(JobListManager_WaterAudio_Object* object);
 
 // Reasoned: calls BGSWaterAudio_UpdateExteriorAutoWaterAudio on the singleton when it exists.
-void JobListManager_WaterAudio()
+void JobListManager_WaterAudio(void*)
 {
     if (BSTSingletonSDMBase_pinstanceS_BGSWaterAudio)
         BGSWaterAudio_UpdateExteriorAutoWaterAudio(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio);
@@ -334,7 +334,7 @@ void JobListManager_WaterAudio()
 namespace ns_JobListManager_TextureUpdate {
 void Main_UpdateTextures(float value);
 
-void JobListManager_TextureUpdate()
+void JobListManager_TextureUpdate(void*)
 {
     Main_UpdateTextures(0.0f);
 }
@@ -376,7 +376,7 @@ namespace ns_JobListManager_CombatManager {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 void CombatManager_Update(void*, int);
 
-void JobListManager_CombatManager()
+void JobListManager_CombatManager(void*)
 {
     CombatManager_Update(BSTSingletonSDMBase_pinstanceS_CombatManager, 0);
 }
@@ -387,7 +387,7 @@ namespace ns_JobListManager_AnimationObjects {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 void AnimationObjects_Update(void*);
 
-void JobListManager_AnimationObjects()
+void JobListManager_AnimationObjects(void*)
 {
     AnimationObjects_Update(BSTSingletonSDMBase_pinstanceS_AnimationObjects);
 }
@@ -398,7 +398,7 @@ namespace ns_JobListManager_ClonePools {
 extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 void BSClonePools_Update(void*);
 
-void JobListManager_ClonePools()
+void JobListManager_ClonePools(void*)
 {
     BSClonePools_Update(BSTSingletonSDMBase_pinstanceS_BSClonePools);
 }
@@ -408,7 +408,7 @@ void JobListManager_ClonePools()
 namespace ns_JobListManager_BreakableFXManager {
 void BreakableFXManager_Update();
 
-void JobListManager_BreakableFXManager(void)
+void JobListManager_BreakableFXManager(void*)
 {
     BreakableFXManager_Update();
     return;
@@ -420,7 +420,7 @@ namespace ns_JobListManager_HazardManager {
 extern void* BSTSingletonSDMBase_pinstanceS_Hazard;
 void Hazard_Manager_Update(void*);
 
-void JobListManager_HazardManager()
+void JobListManager_HazardManager(void*)
 {
     Hazard_Manager_Update(BSTSingletonSDMBase_pinstanceS_Hazard);
 }
@@ -435,7 +435,7 @@ extern uint32_t JobListManager_DynamicJobListIndex;
 void NonActorMagicCaster_Manager_Update(JobListManager_NonActorMagicCaster_Manager* manager, float time, JobListManager_NonActorMagicCaster_Entry* entry);
 
 // Reasoned: applies the current entry immediately.
-void JobListManager_NonActorMagicCaster()
+void JobListManager_NonActorMagicCaster(void*)
 {
     NonActorMagicCaster_Manager_Update(BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster, 0.0f, JobListManager_pJobListA[JobListManager_DynamicJobListIndex]);
 }
@@ -446,7 +446,7 @@ class Main;
 extern Main* appMain;
 void Main_OnIdle_TreeUpdate(void*);
 
-void JobListManager_Trees()
+void JobListManager_Trees(void*)
 {
     Main_OnIdle_TreeUpdate(appMain);
 }
@@ -474,7 +474,7 @@ extern void BSThreadStagesManager_SetThreadStage(uint32_t operation);
 extern void Workshop_UpdateOffline();
 // src: reasoned — applies a reference-position snapshot when the active mode
 // permits it.
-void ApplyCurrentReferenceSnapshot() {
+void ApplyCurrentReferenceSnapshot(void*) {
   MemoryLevelManager_CheckMemoryLevel(BSTSingletonImplicit_MemoryLevelManager_QInstance(), true);
   if (Workshop_QEnabled()) {
     ContextData workshopContext;
@@ -530,7 +530,7 @@ extern "C" void BSThreadStagesManager_SetThreadStage(int32_t eventId);
 
 // Fills the exchange parameters from the global table and runs the handlers.
 // src: reasoned name
-void JobListManager_TESAnimations(void)
+void JobListManager_TESAnimations(void*)
 {
     RunAnimationsParams params = { Main_fFrameAnimTime, fCellAppTime };
 
@@ -553,7 +553,7 @@ class Main;
 extern Main* appMain;
 void Main_OnIdle_UpdateAnimationsAndEffects(void*);
 
-void JobListManager_AnimsAndEffects()
+void JobListManager_AnimsAndEffects(void*)
 {
     Main_OnIdle_UpdateAnimationsAndEffects(appMain);
 }
@@ -575,7 +575,7 @@ struct DismembermentManager {
     volatile uint64_t field8340; // +0x8340
 };
 
-void JobListManager_Dismemberments()
+void JobListManager_Dismemberments(void*)
 {
     if (BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager != 0) {
         BGSDismembermentManager_ProcessQueuedPostDismemberments(BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager);
@@ -597,7 +597,7 @@ void JobListManager_Dismemberments()
 namespace ns_JobListManager_OkToRender {
 void BSThreadStagesManager_SetThreadStage(int reason);
 
-void JobListManager_OkToRender()
+void JobListManager_OkToRender(void*)
 {
 	BSThreadStagesManager_SetThreadStage(0);
 }
@@ -632,7 +632,7 @@ class Main;
 extern Main* appMain;
 void Main_OnIdle_PollControls(void*);
 
-void JobListManager_PollControls()
+void JobListManager_PollControls(void*)
 {
     Main_OnIdle_PollControls(appMain);
 }
@@ -643,7 +643,7 @@ class Main;
 extern Main* appMain;
 void Main_OnIdle_UpdatePlayer(void*);
 
-void JobListManager_UpdatePlayer()
+void JobListManager_UpdatePlayer(void*)
 {
     Main_OnIdle_UpdatePlayer(appMain);
 }
@@ -656,7 +656,7 @@ extern DetectionManager* pDetectionManager;
 void AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue(void*);
 void DetectionManager_RunDetection(void*);
 
-void JobListManager_Detection()
+void JobListManager_Detection(void*)
 {
     DetectionManager_RunDetection(pDetectionManager);
     AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue(BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager);
@@ -667,7 +667,7 @@ void JobListManager_Detection()
 namespace ns_JobListManager_Destructible {
 void BGSDestructibleObjectForm_UpdateDestructibleObjects();
 
-void JobListManager_Destructible(void)
+void JobListManager_Destructible(void*)
 {
     BGSDestructibleObjectForm_UpdateDestructibleObjects();
     return;
@@ -703,7 +703,7 @@ Scratch::~Scratch() throw()
     Workshop_UpdateForegroundReferenceJob(this);
 }
 
-void JobListManager_AutoAim_PickRef()
+void JobListManager_AutoAim_PickRef(void*)
 {
     if (Workshop_QEnabled()) {
         {
@@ -727,7 +727,7 @@ extern "C" {
 
 extern "C" void BGSStoryTeller_FindQuestsForEventsAndUpdate(void* rcx, void* rdx);
 
-void JobListManager_QuestsForEvents() {
+void JobListManager_QuestsForEvents(void*) {
     uint32_t index = JobListManager_AfterPhysicsJobListIndex;
     void** array = (void**)JobListManager_pJobListA;
     void* rcx = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
@@ -742,7 +742,7 @@ namespace ns_JobListManager_MovementAvoidBox {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
 void MovementAvoidBoxManager_Update(void*);
 
-void JobListManager_MovementAvoidBox()
+void JobListManager_MovementAvoidBox(void*)
 {
     MovementAvoidBoxManager_Update(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager);
 }
@@ -758,7 +758,7 @@ extern "C" {
 
 extern "C" void ProcessLists_RunActorPrePhysicsUpdates(void* rcx, void* rdx);
 
-void JobListManager_RagdollAnim() {
+void JobListManager_RagdollAnim(void*) {
     uint32_t index = JobListManager_ActorRagdollVelocityUpdateListIndex;
     void** array = (void**)JobListManager_pJobListA;
     void* rcx = BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -773,7 +773,7 @@ namespace ns_JobListManager_WaitDecals {
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void JobListManager_WaitDecals()
+void JobListManager_WaitDecals(void*)
 {
     uint32_t value1 = 2 - 1;
     BSThreadStagesManager_WaitOnThreadStage(value1, 2);
@@ -784,7 +784,7 @@ void JobListManager_WaitDecals()
 namespace ns_JobListManager_RunDeferredHavokPhysicsCommands {
 void hknpBSWorld_ProcessDeferredCommands();
 
-void JobListManager_RunDeferredHavokPhysicsCommands(void)
+void JobListManager_RunDeferredHavokPhysicsCommands(void*)
 {
     hknpBSWorld_ProcessDeferredCommands();
     return;
@@ -797,7 +797,7 @@ extern Main* appMain;
 void Main_OnIdle_UpdateIOManager(void*);
 void Main_OnIdle_UpdateMessageBox(void*);
 
-void JobListManager_IO()
+void JobListManager_IO(void*)
 {
     Main_OnIdle_UpdateMessageBox(appMain);
     Main_OnIdle_UpdateIOManager(appMain);
@@ -823,7 +823,7 @@ struct Manager
 
 extern "C" void GameVM_Update(void* manager, float unused);
 
-void JobListManager_VMUpdate()
+void JobListManager_VMUpdate(void*)
 {
     void* manager = BSTSingletonSDMBase_pinstanceS_GameVM;
     GameVM_Update(manager, 0.0f);
@@ -853,7 +853,7 @@ void GameVM_DispatchRenderSafeCalls(char*, float);
 extern char* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void JobListManager_VMRenderSafe()
+void JobListManager_VMRenderSafe(void*)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_GameVM;
     GameVM_DispatchRenderSafeCalls(value1, 0.0f);
@@ -865,7 +865,7 @@ namespace ns_JobListManager_VMPostRender {
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 void GameVM_DispatchPostRenderCalls(void*, float);
 
-void JobListManager_VMPostRender()
+void JobListManager_VMPostRender(void*)
 {
     GameVM_DispatchPostRenderCalls(BSTSingletonSDMBase_pinstanceS_GameVM, 0.5f);
 }
@@ -915,7 +915,7 @@ struct InventoryDisplay
 extern InventoryDisplay* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 void PipboyInventoryData_RepopulateItemCards(InventoryLookup* lookup, bool clearEntries);
 
-void JobListManager_RepopulatePipboyItemCards()
+void JobListManager_RepopulatePipboyItemCards(void*)
 {
     PipboyInventoryData_RepopulateItemCards(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->Lookup(), true);
 }
@@ -926,7 +926,7 @@ namespace ns_JobListManager_ApplyActorFootIKResults {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_UpdateActorTransformWithFootIKResults(void*);
 
-void JobListManager_ApplyActorFootIKResults()
+void JobListManager_ApplyActorFootIKResults(void*)
 {
     ProcessLists_UpdateActorTransformWithFootIKResults(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 }
@@ -938,7 +938,7 @@ class Main;
 extern Main* appMain;
 void Main_OnIdle_UpdateProcessLists(void*);
 
-void JobListManager_MiddleHighProcessLists()
+void JobListManager_MiddleHighProcessLists(void*)
 {
     Main_OnIdle_UpdateProcessLists(appMain);
 }
@@ -1014,7 +1014,7 @@ extern "C" void JobListManager_ProcessListsHelper(void)
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_RemoveStaleHandles(void*);
 
-void JobListManager_ProcessListsRemoveStaleHandles()
+void JobListManager_ProcessListsRemoveStaleHandles(void*)
 {
     ProcessLists_RemoveStaleHandles(BSTSingletonSDMBase_pinstanceS_ProcessLists);
 }
@@ -1059,7 +1059,7 @@ void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 extern char* appMain;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void JobListManager_WaitMainSceneRenderFunc()
+void JobListManager_WaitMainSceneRenderFunc(void*)
 {
     char* value1 = appMain;
     Main_OnIdle_AI(value1);
@@ -1075,7 +1075,7 @@ namespace ns_JobListManager_Garbage {
 void DeferredDeleter_Update();
 void* NiObjectGarbage_Update();
 
-void* JobListManager_Garbage()
+void* JobListManager_Garbage(void*)
 {
     DeferredDeleter_Update();
     return NiObjectGarbage_Update();
@@ -1113,7 +1113,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 extern char* appMain;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void JobListManager_PathUpdates()
+void JobListManager_PathUpdates(void*)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
     DynamicNavmesh_Update(value1);
@@ -1144,7 +1144,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_MovementAvoidanceManager;
 extern "C" void MovementAvoidanceManager_Update(void* array);
 
 // Refreshes the scrap array with the thread marked busy.  src: reasoned name
-void RefreshScrapArray()
+void RefreshScrapArray(void*)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x4c;
@@ -1158,7 +1158,7 @@ namespace ns_JobListManager_MemCleanup_Scaleform {
 void BSScaleformFileOpener_FlushReleases(bool flag);
 
 // Wrapper that invokes BSScaleformFileOpener_FlushReleases with the flag cleared.
-void JobListManager_MemCleanup_Scaleform()
+void JobListManager_MemCleanup_Scaleform(void*)
 {
     BSScaleformFileOpener_FlushReleases(false);
 }
@@ -1185,7 +1185,7 @@ void CompactingStore_BatchDeallocateOperation_ctor(Context* ctx) throw();
 void MemoryManager_BeginBatchDeallocateCompactable(void* manager, Context* ctx);
 void CompactingStore_BatchDeallocateOperation_dtor(Context* ctx) throw();
 
-void JobListManager_MemCleanup_LipSynch()
+void JobListManager_MemCleanup_LipSynch(void*)
 {
 	Context op;
 	CompactingStore_BatchDeallocateOperation_ctor(&op);
@@ -1203,7 +1203,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSBttDB;
 extern char* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-void JobListManager_MemCleanup_Terrain()
+void JobListManager_MemCleanup_Terrain(void*)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     char* value2 = *reinterpret_cast<char**>(value1);
@@ -1222,7 +1222,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 extern char* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-void JobListManager_MemCleanup_VisData()
+void JobListManager_MemCleanup_VisData(void*)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     char* value2 = *reinterpret_cast<char**>(value1);
@@ -1245,7 +1245,7 @@ void BSFaceGenDB_FlushReleases(int);
 void CompactingStore_BatchDeallocateOperation_dtor(__int64);
 
 // src: PDB 1.10.155 — JobListManager::MemCleanup_FaceGen
-void JobListManager_MemCleanup_FaceGen()
+void JobListManager_MemCleanup_FaceGen(void*)
 {
     // CompactingStore::BatchDeallocateOperation op;
     __declspec(align(128)) char op[0x80];
@@ -1264,7 +1264,7 @@ void ModelLoader_ClearUnusedModels(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void JobListManager_MemCleanup_Models()
+void JobListManager_MemCleanup_Models(void*)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
     if (value1 != 0) {
@@ -1277,7 +1277,7 @@ void JobListManager_MemCleanup_Models()
 namespace ns_JobListManager_MemCleanup_TexPurge {
 void BSTextureDB_PurgeUnusedTextures(int mode);
 
-void JobListManager_MemCleanup_TexPurge()
+void JobListManager_MemCleanup_TexPurge(void*)
 {
 	BSTextureDB_PurgeUnusedTextures(0);
 }
@@ -1338,7 +1338,7 @@ void JobListManager_MemCleanup_Material(void* unused)
 namespace ns_JobListManager_MemCleanup_TempEffects {
 void DeferredDeleter_DeleteTempEffects();
 
-void JobListManager_MemCleanup_TempEffects(void)
+void JobListManager_MemCleanup_TempEffects(void*)
 {
     DeferredDeleter_DeleteTempEffects();
     return;
@@ -1352,7 +1352,7 @@ namespace ns_JobListManager_ScriptClear {
 void Script_ClearOptimizations();
 void* ScriptLocals_ClearOptimizations();
 
-void* JobListManager_ScriptClear()
+void* JobListManager_ScriptClear(void*)
 {
     Script_ClearOptimizations();
     return ScriptLocals_ClearOptimizations();
@@ -1364,7 +1364,7 @@ class Main;
 extern Main* appMain;
 void Main_PostSwapProcess(void*);
 
-void JobListManager_PostSwap()
+void JobListManager_PostSwap(void*)
 {
     Main_PostSwapProcess(appMain);
 }
@@ -1378,7 +1378,7 @@ extern TES* tes;
 void TES_RunReferenceMovement(void*);
 void Main_UpdateNonRenderSafeAITasks(void*);
 
-void JobListManager_NonRendersafeAI()
+void JobListManager_NonRendersafeAI(void*)
 {
     TES_RunReferenceMovement(tes);
     Main_UpdateNonRenderSafeAITasks(appMain);
@@ -1390,7 +1390,7 @@ namespace ns_JobListManager_UpdateHUDDataModel {
 extern void* BSTSingletonSDMBase_pinstanceS_GameUIModel;
 void GameUIModel_UpdateDataModels(void*);
 
-void JobListManager_UpdateHUDDataModel()
+void JobListManager_UpdateHUDDataModel(void*)
 {
     GameUIModel_UpdateDataModels(BSTSingletonSDMBase_pinstanceS_GameUIModel);
 }

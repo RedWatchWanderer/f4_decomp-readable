@@ -3272,10 +3272,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR
@@ -4951,14 +4947,6 @@ public:
     char m_pad08[0x20 - 0x08];
 };
 
-// src: RTTI (TESObjectREFR : TESForm, BSHandleRefObject, ...)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    virtual bool IsDead(bool abNotEssential) const;   // slot 192, src: vtable + shared symbol map
-
-    float GetHealth() const;
-};
 
 // src: PC_PDB_2019 (NiPointer<T> over a BSHandleRefObject count)
 template <class T>
@@ -5071,27 +5059,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class key)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            T* old = m_pObject;
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class key)
 class BSIntrusiveRefCounted {

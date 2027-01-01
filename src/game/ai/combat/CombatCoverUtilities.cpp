@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -388,33 +391,6 @@ CombatNavmeshCoverEdge::CombatNavmeshCoverEdge(BSNavmesh* apNavmesh,
 namespace ns_CombatNavmeshCoverEdge_CheckThreatDirection {
 // src: PC_PDB_2019 0x141008410
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    float GetZAngleFromVector() const;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x; y = rhs.y; z = rhs.z; return *this;
-    }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-    NiPoint3 Cross(const NiPoint3& rhs) const {
-        return NiPoint3(y * rhs.z - z * rhs.y,
-                        z * rhs.x - x * rhs.z,
-                        x * rhs.y - y * rhs.x);
-    }
-};
-
-
 class CombatNavmeshCoverEdge {
 public:
     NiPoint3 VertexArray[2];
@@ -528,15 +504,6 @@ CombatCoverEdge::CombatCoverEdge(const BSFastNavmeshEdgeHandle& arEdge,
 
 // @f4 0x1410086f0  game/ai/combat/CombatCoverUtilities.cpp:282
 namespace ns_CombatCoverEdge_GetOffset {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-};
 
 // An object holding an origin point (+0x18) and a direction (+0x3C).
 struct CombatCoverEdge {
@@ -562,21 +529,6 @@ float CombatCoverEdge::CombatCoverEdge_GetOffset(const NiPoint3& arLocation) con
 
 // @f4 0x141008730  game/ai/combat/CombatCoverUtilities.cpp:402
 namespace ns_CombatCoverEdge_GetHeadingDelta {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    NiPoint3 operator-(const NiPoint3& arPoint) const { return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z); }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-
-    float GetZAngleFromVector() const;
-    float GetUnclampedZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 float GetAngleDelta(float afAngle1, float afAngle2);
 
@@ -701,20 +653,6 @@ namespace ns_CombatCoverEdge_CheckLocationBlocked {
 // src: PC_PDB_2019 0x141008bb0 (CombatCoverEdge::CheckLocationBlocked, bool (const NiPoint3&) const): projects the location
 // onto the cover edge and reports it blocked when the cover there reaches at least the location's height.
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-	NiPoint3() {}
-	NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-	NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-	float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-
-	float x;
-	float y;
-	float z;
-};
 
 // src: PC_PDB_2019 (CombatCoverEdge, reduced)
 class CombatCoverEdge
@@ -2937,19 +2875,6 @@ uint32_t CombatCoverLocation_GetObjectType()
 
 // @f4 0x14100c370  game/ai/combat/CombatCoverUtilities.cpp:1328
 namespace ns_CombatCoverUtilities_CheckCoverEdges {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 struct BSNavmeshTriangle
 {
@@ -3521,29 +3446,6 @@ void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocatio
 
 // @f4 0x1410107c0  game/ai/combat/CombatCoverUtilities.cpp:2068
 namespace ns_CombatCoverUtilities_CalculateCoverLocations_CombatCoverEdge {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 struct CombatCoverEdge {
     void* hEdge_pNavMeshInfo;
     unsigned short hEdge_usTriangle;
@@ -4659,9 +4561,6 @@ namespace ns_CombatEnterCoverPathController_Start {
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int h; };
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-
-class NiPoint3 { public: float x, y, z; NiPoint3() {} NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
-
 
 class TESObjectREFR
 {
@@ -6795,9 +6694,7 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
     unsigned int valid = 1u;
     if ((mode & 1) != 0) {
         valid = (unsigned int)((int)aeCoverType >= COVER_HIGH);
-    } else if ((Flags & 5) == 0) {
-        if ((int)aeCoverType < COVER_VERY_LOW) return;
-    }
+    } else if ((Flags & 5) == 0 && (int)aeCoverType < COVER_VERY_LOW) return;
     if (valid == 0) return;
 
     if (arHeightArray->ucMinHeight > arCheckHeightFunctor->MaxValue || arHeightArray->ucMaxHeight < arCheckHeightFunctor->MinValue)
@@ -6810,20 +6707,16 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
 
     for (; i < arHeightArray->iSize + 1u; ++i)
     {
-        if (i >= arHeightArray->iSize)
-            goto flush;
-
-        uint8_t cover = ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].cover;
-        if (cover == 0 || cover < arCheckHeightFunctor->MinValue || cover > arCheckHeightFunctor->MaxValue)
-            goto flush;
-
-        first = first < i ? first : i;
-        ucminHeight = ucminHeight < cover ? ucminHeight : cover;
-        ucmaxHeight = ucmaxHeight > cover ? ucmaxHeight : cover;
-        total += ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].weight;
-        goto next;
-
-    flush:
+        if (i < arHeightArray->iSize) {
+            uint8_t cover = ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].cover;
+            if (cover != 0 && cover >= arCheckHeightFunctor->MinValue && cover <= arCheckHeightFunctor->MaxValue) {
+                first = first < i ? first : i;
+                ucminHeight = ucminHeight < cover ? ucminHeight : cover;
+                ucmaxHeight = ucmaxHeight > cover ? ucmaxHeight : cover;
+                total += ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].weight;
+                continue;
+            }
+        }
         if (first != 0xffffu) {
             if (total >= arCheckSegmentFunctor->Value) {
                 BSTArray_Add_CoverSegment(arSegmentArray, ausStartIndex + first,
@@ -6835,7 +6728,6 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
             ucmaxHeight = 0u;
             total = 0.0f;
         }
-    next: ;
     }
 }
 }   // namespace ns_FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor
@@ -19599,14 +19491,14 @@ class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindCover
 {
 public:
-    void CombatPathingGoalPolicyFindCover_FinishPath();
+    void CombatPathingGoalPolicyFindCover_FinishPath(CombatPathBuilder*);
 
 private:
     const CombatNavmeshSearch* pSearch;
     PinnedArrayAllocator* spCoverSearch;
 };
 
-void CombatPathingGoalPolicyFindCover::CombatPathingGoalPolicyFindCover_FinishPath()
+void CombatPathingGoalPolicyFindCover::CombatPathingGoalPolicyFindCover_FinishPath(CombatPathBuilder*)
 {
     CombatCoverSearch_FinishedPath(spCoverSearch);
 }
@@ -19705,21 +19597,6 @@ void CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFindCover
 
 // @f4 0x14101df20  game/ai/combat/CombatCoverUtilities.h:177
 namespace ns_CombatCoverEdge_GetClampedOffset {
-struct NiPoint3
-{
-    float x, y, z;
-
-    NiPoint3 operator-(const NiPoint3& origin) const
-    {
-        const NiPoint3 offset = { x - origin.x, y - origin.y, z - origin.z };
-        return offset;
-    }
-
-    float Dot(const NiPoint3& direction) const
-    {
-        return x * direction.x + y * direction.y + z * direction.z;
-    }
-};
 
 struct CombatCoverEdge
 {
@@ -20117,25 +19994,6 @@ float MovementEvaluator::CombatCoverLocation_GetCoverWorldHeight()
 
 // @f4 0x14101e670  game/ai/combat/CombatCoverUtilities.h:181
 namespace ns_CombatCoverEdge_GetDirection {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3 operator+(const NiPoint3& o) const
-    {
-        NiPoint3 r = {x + o.x, y + o.y, z + o.z};
-        return r;
-    }
-    NiPoint3 operator-(const NiPoint3& o) const
-    {
-        NiPoint3 r = {x - o.x, y - o.y, z - o.z};
-        return r;
-    }
-    NiPoint3 operator*(float s) const
-    {
-        NiPoint3 r = {x * s, y * s, z * s};
-        return r;
-    }
-    float Dot(const NiPoint3& o) const { return y * o.y + x * o.x + z * o.z; }
-};
 
 struct CombatCoverEdge {
     unsigned char pad0[0x18];

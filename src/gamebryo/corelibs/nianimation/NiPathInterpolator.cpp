@@ -39,7 +39,6 @@
 #include "types/NiStream.h"
 #include "types/NiFloatKey.h"
 #include "types/NiPathInterpolator.h"
-#include "layout/NiBinaryStream.h"
 #include "layout/NiPointer_NiFloatData.h"
 #include "layout/NiPointer_NiPosData.h"
 
@@ -279,71 +278,16 @@ void NiPathInterpolator::CopyMembers(NiPathInterpolator* pkDest, NiCloningProces
 
 // @f4 0x141c213c0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:835
 uint64_t NiKeyBasedInterpolator_LoadBinary();
-class DispatchInterface141c213c0_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c213c0_4f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c213c0_6d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c213c0_8b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c213c0_a9 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 uint64_t NiStream_ReadLinkID(NiStream*);
 
 uint64_t NiPathInterpolator_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c213c0_31*>(value2)->Invoke(self + 0x18, 2);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
-    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c213c0_4f*>(value6)->Invoke(self + 0x54, 4);
-    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
-    layout::NiBinaryStream* value10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c213c0_6d*>(value10)->Invoke(self + 0x44, 4);
-    value10->m_uiAbsoluteCurrentPos = (value10->m_uiAbsoluteCurrentPos + callResult4);
-    layout::NiBinaryStream* value14 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c213c0_8b*>(value14)->Invoke(self + 0x48, 4);
-    value14->m_uiAbsoluteCurrentPos = (value14->m_uiAbsoluteCurrentPos + callResult5);
-    layout::NiBinaryStream* value18 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c213c0_a9*>(value18)->Invoke(self + 0x4c, 2);
-    value18->m_uiAbsoluteCurrentPos = (value18->m_uiAbsoluteCurrentPos + callResult6);
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x18), 2);
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x54), 4);
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x44), 4);
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x48), 4);
+    kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x4c), 2);
     NiStream_ReadLinkID(kStream);
     return NiStream_ReadLinkID(kStream);
 }
@@ -508,56 +452,6 @@ struct NiPathInterpolator   // the members used here
 };
 
 uint64_t NiKeyBasedInterpolator_SaveBinary();
-class DispatchInterface141c21600_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c21600_4f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c21600_6d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c21600_8b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c21600_a9 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 class DispatchInterface141c21600_ba {
 public:
     virtual void ReservedSlot0() = 0;
@@ -592,21 +486,11 @@ public:
 uint64_t NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_SaveBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c21600_31*>(value2)->Invoke(reinterpret_cast<uint64_t>(&self->m_uFlags), 2);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
-    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c21600_4f*>(value6)->Invoke(reinterpret_cast<uint64_t>(self) + 0x54, 4);
-    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
-    layout::NiBinaryStream* value10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c21600_6d*>(value10)->Invoke(reinterpret_cast<uint64_t>(self) + 0x44, 4);
-    value10->m_uiAbsoluteCurrentPos = (value10->m_uiAbsoluteCurrentPos + callResult4);
-    layout::NiBinaryStream* value14 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c21600_8b*>(value14)->Invoke(reinterpret_cast<uint64_t>(self) + 0x48, 4);
-    value14->m_uiAbsoluteCurrentPos = (value14->m_uiAbsoluteCurrentPos + callResult5);
-    layout::NiBinaryStream* value18 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c21600_a9*>(value18)->Invoke(reinterpret_cast<uint64_t>(self) + 0x4c, 2);
-    value18->m_uiAbsoluteCurrentPos = (value18->m_uiAbsoluteCurrentPos + callResult6);
+    kStream->m_pkOstr->Write(&self->m_uFlags, 2);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x54, 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 2);
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;

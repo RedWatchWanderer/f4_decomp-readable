@@ -53,6 +53,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/NiCamera.h"
 #include "types/BGSAction.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f90350  game/ai/animation/BGSAnimationSystemUtils.cpp:192
 namespace ns_BGSAnimationSystemUtils_InitSDM {
@@ -2901,12 +2902,12 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
     bool found = false;
     if (arsDirectory.QLength()) {
         const char *pcur = arsDirectory.QString();
-        const char *endDir = pcur + arsDirectory.QLength();
+        const char *pend = pcur + arsDirectory.QLength();
         const char *symbol = strchr(pcur, QReplaceSymbol());
         Path sparseDirectory;
         bool usedArchetype = false;
         bool morePaths = false;
-        while (symbol && pcur < endDir) {
+        while (symbol && pcur < pend) {
             char pbuffer[260] = {0};
             strncpy_s(pbuffer, symbol - pcur + 1, pcur, symbol - pcur);
             Path preString(pbuffer);
@@ -2961,10 +2962,10 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
             pcur = symbol + skip;
             symbol = strchr(pcur, QReplaceSymbol());
         }
-        if (pcur < endDir) {
-            Path tail;
-            tail.Set(pcur, endDir - pcur);
-            sparseDirectory += tail.c_str();
+        if (pcur < pend) {
+            Path endDir;
+            endDir.Set(pcur, pend - pcur);
+            sparseDirectory += endDir.c_str();
         }
         Path normalizedPath;
         FilePathUtilities::NormPath(sparseDirectory.c_str(), normalizedPath, true);
@@ -3825,12 +3826,6 @@ public:
     virtual ~TESObjectREFRInterveningBases();
 
     uint8_t unknown028[0x28];
-};
-
-class TESObjectREFR : public TESForm, public TESObjectREFRInterveningBases, public IKeywordFormBase
-{
-public:
-    uint8_t unknown058[0x110 - 0x58];
 };
 
 class Actor : public TESObjectREFR

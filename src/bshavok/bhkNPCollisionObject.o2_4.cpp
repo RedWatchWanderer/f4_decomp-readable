@@ -6,10 +6,10 @@
 #include <new>
 #include "types/bhkPhysicsSystem.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
 #include "layout/NiPointer_bhkPhysicsSystem.h"
 #include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
 #include "layout/bhkNPCollisionObject.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141d7e8b0  bshavok/bhkNPCollisionObject.cpp:156
 uint64_t NiCollisionObject_CopyMembers();
@@ -236,16 +236,6 @@ void EventForwarder::bhkNPCollisionObject_RegisterStreamables(const Event* arStr
 
 // @f4 0x141d7eaa0  bshavok/bhkNPCollisionObject.cpp:238
 uint64_t NiCollisionObject_SaveBinary();
-class DispatchInterface_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -261,28 +251,14 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void SaveLinkID(uint64_t) = 0;
 };
-class DispatchInterface_5c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t bhkNPCollisionObject_SaveBinary(layout::bhkNPCollisionObject* self, NiStream* arStream)
 {
     NiCollisionObject_SaveBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(reinterpret_cast<uint64_t>(&self->m_uFlags), 2);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
+    arStream->m_pkOstr->Write(&self->m_uFlags, 2);
     bhkPhysicsSystem* value7 = self->spSystem.m_pObject;
     reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
-    layout::NiBinaryStream* value9 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_5c*>(value9)->Invoke(reinterpret_cast<uint64_t>(self) + 0x28, 4);
-    value9->m_uiAbsoluteCurrentPos = (value9->m_uiAbsoluteCurrentPos + callResult4);
+    const uint64_t callResult4 = arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x28, 4);
     return callResult4;
 }
 

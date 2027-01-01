@@ -1,4 +1,6 @@
 // Functions of bsshader/BSShaderAccumulator in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <intrin.h>
@@ -30,6 +32,7 @@
 #include "enums/BSGraphics.h"
 #include "types/BSShaderManager.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NiPoint3.h"
 
 // @f4 0x14282cdd0  bsshader/BSShaderAccumulator.cpp:164
 namespace ns_BSShaderAccumulator_dtor {
@@ -746,7 +749,7 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
 // @f4 0x14282d670  bsshader/BSShaderAccumulator.cpp:306
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
-uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry)
+uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry, BSShaderProperty*)
 {
     const uint64_t callResult251 = BSPointerAllocator_Allocate((apAccumulator + 0x28));
     *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = apGeometry;
@@ -1232,19 +1235,7 @@ struct BSShaderAccumulator
 // src: PC_PDB_2019 0x14282da60
 bool BSShaderAccumulator::RegisterObject_VatsQuery(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
-    if (apGeometry != nullptr)
-    {
-        if (apGeometry->vptr->GetRenderPass(apGeometry) != nullptr)
-        {
-            goto registerPass;
-        }
-    }
-    if ((apShaderProp->ulFlags & 0x0800000000000000ull) <= 0)
-    {
-        return true;
-    }
-
-registerPass:
+    if ((apGeometry == nullptr || apGeometry->vptr->GetRenderPass(apGeometry) == nullptr) && (apShaderProp->ulFlags & 0x0800000000000000ull) <= 0) return true;
     BSRenderPass* ppass = apShaderProp->vptr->GetRenderPass(apShaderProp, apGeometry);
     if (ppass == nullptr || ppass->uiPassEnum == -1)
     {
@@ -2880,15 +2871,6 @@ void BSShaderAccumulator::BSShaderAccumulator_EvaluateSunOcclusionResults(uint32
 
 // @f4 0x14282f2e0  bsshader/BSShaderAccumulator.cpp:1822
 namespace ns_BSShaderAccumulator_RenderAlphaGeometry {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSBatchRenderer
 {

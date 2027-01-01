@@ -1,4 +1,6 @@
 // Functions of shared/pathfinding/builders/PathBuilderFlight in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -129,17 +131,6 @@ extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* ar
 
 // @f4 0x1407a13b0  shared/pathfinding/builders/PathBuilderFlight.cpp:1643
 namespace ns_PathBuilderFlight_SmoothPositions {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-    NiPoint3& operator=(const NiPoint3& point) {
-        x=point.x;
-        y=point.y;
-        z=point.z;
-        return *this;
-    }
-    float x, y, z;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T, class RefCountPolicy> class BSTSmartPointer {
 public:
@@ -517,17 +508,6 @@ int PathBuilderFlight_lambda_db265b39_operator_call(TypeMatcher* matcher, Form**
 namespace ns_BSTArray_Add_PathBuilderFlight {
 // src: PC_PDB_2019 0x1407a23a0
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(NiPoint3 const& aOther) : x(aOther.x), y(aOther.y), z(aOther.z) {}
-
-    float x;    // 0x00
-    float y;    // 0x04
-    float z;    // 0x08
-};
-
 class BSPathingAvoidNode
 {
 public:
@@ -618,12 +598,6 @@ template void BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::Co
 
 // @f4 0x1407a2650  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_BSPathingAvoidNode_PathBuilderFlight {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 class BSPathingAvoidNode {
     enum AVOID_NODE_TYPE { kPoint };

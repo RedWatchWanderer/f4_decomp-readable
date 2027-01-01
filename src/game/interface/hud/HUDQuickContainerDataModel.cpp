@@ -71,6 +71,13 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct InvInterfaceStateChangeEvent;
+struct OpenContainerMenuEventData;
+class IsPipboyActiveEvent;
+class MenuModeChangeEvent;
+class QuickContainerStateRequiresUpdate;
+
 // @f4 0x140a8f830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -5556,7 +5563,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_InvInterfaceStateChangeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_InvInterfaceStateChangeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<InvInterfaceStateChangeEvent>*,BSTEventSink<InvInterfaceStateChangeEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5594,7 +5602,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_OpenContainerMenuEventData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_OpenContainerMenuEventData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<OpenContainerMenuEventData>*,BSTEventSink<OpenContainerMenuEventData>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5632,7 +5641,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_BlockPipboyOpeningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_BlockPipboyOpeningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent> >*,BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5670,7 +5680,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_IsPipboyActiveEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_IsPipboyActiveEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent> >*,BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5708,7 +5719,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_RolloverSuppressedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_RolloverSuppressedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent> >*,BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5746,7 +5758,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BlockPipboyOpeningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BlockPipboyOpeningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BlockPipboyOpeningEvent>*,BSTEventSink<BlockPipboyOpeningEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5784,7 +5797,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IsPipboyActiveEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_IsPipboyActiveEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<IsPipboyActiveEvent>*,BSTEventSink<IsPipboyActiveEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5822,7 +5836,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MenuModeChangeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_MenuModeChangeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MenuModeChangeEvent>*,BSTEventSink<MenuModeChangeEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5860,7 +5875,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_QuickContainerStateRequiresUpdate_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_QuickContainerStateRequiresUpdate_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<QuickContainerStateRequiresUpdate>*,BSTEventSink<QuickContainerStateRequiresUpdate>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5898,7 +5914,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RolloverSuppressedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_RolloverSuppressedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RolloverSuppressedEvent>*,BSTEventSink<RolloverSuppressedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7296,7 +7313,8 @@ struct RegistryEntries
     }
 };
 
-bool IsInArray_InvInterfaceStateChangeEvent(const RegistryEntries* arArray, RegistryEntry* const& arValue)
+bool IsInArray_InvInterfaceStateChangeEvent(const RegistryEntries* arArray, RegistryEntry* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<InvInterfaceStateChangeEvent>*,BSTEventSink<InvInterfaceStateChangeEvent>*>& arFunctor)
 {
     const uint32_t count = arArray->count;
     int32_t match = -1;
@@ -12542,27 +12560,25 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
         result = (void*)0;
         if (apArg1->m8 != 0)
         {
-            if (apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 != (void*)tmp)
             {
-                goto L_94;
-            }
-            value4 = apArg1->m0;
-            if (tmp != 0)
-            {
-                value3 = apArg1->m0;
-                _InterlockedIncrement((long*)&tmp->m28);
-                value4 = (Object3*)value3;
-            }
-            apArg1->m0 = (Object3*)tmp;
-            if (value4 == 0)
-            {
-                goto L_94;
-            }
-            sub = (NiRefObject*)&value4->m20;
-            result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result2 - 1) & 0x3ff) == 0)
-            {
-                result3 = sub->DeleteThis();
+                value4 = apArg1->m0;
+                if (tmp != 0)
+                {
+                    value3 = apArg1->m0;
+                    _InterlockedIncrement((long*)&tmp->m28);
+                    value4 = (Object3*)value3;
+                }
+                apArg1->m0 = (Object3*)tmp;
+                if (value4 != 0)
+                {
+                    sub = (NiRefObject*)&value4->m20;
+                    result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                    if (((result2 - 1) & 0x3ff) == 0)
+                    {
+                        result3 = sub->DeleteThis();
+                    }
+                }
             }
         }
         else
@@ -12575,7 +12591,6 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
             apArg1->m0 = (Object3*)tmp;
             apArg1->m8 = 1;
         }
-L_94:
         if (tmp != 0)
         {
             sub2 = (Object5*)&tmp->m20;

@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
@@ -85,6 +86,8 @@
 #include "layout/ExtraLinkedRef_LinkedRef.h"
 #include "layout/NiPointer_BSMultiBoundRoom.h"
 #include "layout/TESObjectREFR.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140099e90  shared/extradata/ExtraDataList.cpp:16538
 namespace ns_ExtraDataList_GetWater {
@@ -350,14 +353,6 @@ public:
 
     const char* pData;
 };
-
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& a) { x = a.x; y = a.y; z = a.z; return *this; }
-};
-
 
 class ExtraGroupConstraint : public BSExtraData
 {
@@ -7076,7 +7071,7 @@ struct ObjectArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqualFast_TESForm(ObjectArray* arArray, ListedObject** arValue)
+bool RemoveFirstEqualFast_TESForm(ObjectArray* arArray, ListedObject** arValue, const ArrayEqualFunctor<TESForm*,TESForm*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
@@ -7140,7 +7135,8 @@ struct ObjectArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqualFast_BGSKeyword_ArrayEqualFunctor(ObjectArray* arArray, ListedObject** arValue)
+bool RemoveFirstEqualFast_BGSKeyword_ArrayEqualFunctor(ObjectArray* arArray, ListedObject** arValue,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {

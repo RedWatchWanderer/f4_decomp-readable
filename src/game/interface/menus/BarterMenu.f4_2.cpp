@@ -28,6 +28,8 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "BSTEventSource.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140afb3f0  game/interface/menus/BarterMenu.cpp:496
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -43,7 +45,6 @@ class HandleManager;
 class InventoryUserUIInterfaceEntry;
 class NiAVObject;
 class TESBoundObject;
-class TESObjectREFR;
 class UIMessage;
 struct BSActiveGraphIfInactiveEvent;
 struct InvInterfaceStateChangeEvent;
@@ -126,35 +127,6 @@ public:
     static BGSSoundDescriptorForm* GetPutdownSound(TESForm* apForm, bool abDefault);
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 struct BSPointerHandleEntryStandIn
 {
@@ -277,15 +249,6 @@ public:
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, template <class> class RefCountPolicy> class BSTSmartPointer { public: T* pPtr; };
 class TESBoundObject : public TESForm { public: uint8_t unknown020[0x48]; };
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
-    public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner
-{
-public:
-    uint8_t unknown060[0x60];
-    OBJ_REFR data;
-    uint8_t unknown0f0[0x20];
-};
 
 class BGSInventoryItem
 {

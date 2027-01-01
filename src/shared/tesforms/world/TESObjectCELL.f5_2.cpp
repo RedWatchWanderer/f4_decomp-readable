@@ -296,27 +296,27 @@ unsigned int TESObjectCELL::CalcCollectedObjectKeyForRef(
     kbound.m_iRadiusAsInt = kworldbound.m_iRadiusAsInt;
     kbound.m_kCenter.x -= pos.x;
     kbound.m_kCenter.y -= pos.y;
-    unsigned int ktempquad[5];
-    memset(static_cast<void *>(ktempquad), 0, sizeof(ktempquad));
+    unsigned int uiCellBits[5];
+    memset(static_cast<void *>(uiCellBits), 0, sizeof(uiCellBits));
     kbound.m_kCenter.z -= pos.z;
     unsigned int uilevelsxy = GetCombinedObjectLevelsXY();
     float fsizexy = 1.0f / uilevelsxy;
     unsigned int uilevelsz = GetCombinedObjectLevelsZ();
     float fsizez = 1.0f / uilevelsz;
-    BSMultiBoundAABB kaabb;
-    kaabb.HalfExtents = NiPoint3(fsizexy * 2048.0f, fsizexy * 2048.0f, fsizez * 2048.0f);
+    BSMultiBoundAABB ktempquad;
+    ktempquad.HalfExtents = NiPoint3(fsizexy * 2048.0f, fsizexy * 2048.0f, fsizez * 2048.0f);
     for (unsigned int uiqx = 0; uiqx < uilevelsxy; ++uiqx) {
       for (unsigned int uiqy = 0; uiqy < uilevelsxy; ++uiqy) {
         for (unsigned int k = 0; k < uilevelsz; ++k) {
           NiPoint3 center((fsizexy * 2.0f * uiqx + fsizexy) * 2048.0f, (fsizexy * 2.0f * uiqy + fsizexy) * 2048.0f,
                           (fsizez * 2.0f * k + fsizez) * 2048.0f);
-          kaabb.SetCenter(center);
-          if (kaabb.CheckBound(kbound))
-            ktempquad[k] |= 1 << (uiqx * (uilevelsxy + 1) + uiqy);
+          ktempquad.SetCenter(center);
+          if (ktempquad.CheckBound(kbound))
+            uiCellBits[k] |= 1 << (uiqx * (uilevelsxy + 1) + uiqy);
         }
       }
     }
-    BSCRC32::GenerateCRC(uikey, ktempquad, sizeof(ktempquad), 0);
+    BSCRC32::GenerateCRC(uikey, uiCellBits, sizeof(uiCellBits), 0);
     uikey >>= 2;
     NiNode *pparent = arRef.Get3D()->m_pkParent;
     if (pparent == GetNode(9) || fSmallObjectSize.uValue.f > arRef.Get3D()->m_kWorldBound.m_fRadius)

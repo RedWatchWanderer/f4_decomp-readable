@@ -1501,18 +1501,15 @@ int WorkshopMenu_lambda_7802e7d6_operator_call(__int64 obj, __int64 apForm, int 
             }
             value3 = *(unsigned int*)*(__int64*)(obj + 8);
             if (((unsigned char)value3 & 2) != 0) {
-                if (FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apForm) != 0) goto done;
-                if ((unsigned int)value2 < (unsigned int)auiCount) {
+                if (FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apForm) == 0 &&
+                        (unsigned int)value2 < (unsigned int)auiCount) {
                     FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apForm);
                 }
-            } else {
-                if (((unsigned char)value3 & 1) == 0) goto done;
-                if (FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apForm) == 0) goto done;
+            } else if (((unsigned char)value3 & 1) != 0 && FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apForm) != 0) {
                 FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apForm);
             }
         }
     }
-done:
     return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_7802e7d6_operator_call
@@ -2325,11 +2322,6 @@ namespace ns_WorkshopMenu_lambda_030bd659_operator_call {
 // addr: 0x140bf9580
 // src: public PC_PDB_2019 0x140bf9580
 
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct Task { char pad0[0xd0]; void* pFormToLoad; char pad1[0x10]; float fAlpha; };
 struct BSTTuple { Task* First; NiPoint3 Second; };
 struct BSTArray { BSTTuple* pBuffer; };

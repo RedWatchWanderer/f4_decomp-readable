@@ -670,13 +670,11 @@ void BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSFaceGenManager* controller, 
 
     if (pmodelFG.local != 0) {
         TESModelTri* nested = &apHeadPart->nested128;
-        if (nested == 0)
-            goto cleanup;
-        if (BSFixedString_QLength(&nested->cModel))
+        if (nested != 0 && BSFixedString_QLength(&nested->cModel)) {
             BSFaceGenModel_ApplyMorphToExistingMesh(pmodelFG.local, arsMorphName, nested, &pmodelFG.ref2, afModifierValue, true);
+        }
     }
 
-cleanup:
     ReleaseRef(pmodelFG.local);
     ReleaseRef(pmodelFG.ref2);
 }

@@ -21,6 +21,10 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class Event> class BSTValueRequestEvent;
+class DisplayFatigueWarningEvent;
+
 // @f4 0x140a34b80  game/interface/hud/HUDFatigueWarning.cpp:45
 namespace ns_HUDFatigueWarning_UpdateDisplayObject {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t unused);
@@ -235,7 +239,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent> >*,BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -273,7 +278,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<DisplayFatigueWarningEvent>*,BSTEventSink<DisplayFatigueWarningEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -395,7 +401,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent> >*,BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent> >*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -435,7 +442,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<DisplayFatigueWarningEvent>*,BSTEventSink<DisplayFatigueWarningEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

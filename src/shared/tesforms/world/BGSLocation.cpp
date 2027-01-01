@@ -71,6 +71,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14037d400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1707,21 +1709,19 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
         v1041 = (__int64)(v1040 + t6);
         t7 = (__int64)(v1041 << (int)3);
         v1042 = (__int64)(v1035 + t7);
-        if (v1042 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1042) + 16) != v1005) {
-                v1043 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTerminator));
-                LocalL:;
+        if (v1042 != (__int64)0 && (__int64)*(__int64*)((char*)(v1042) + 16) != v1005) {
+            v1043 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTerminator));
+            for (;;) {
                 if ((int)*(int*)((char*)(v1042)) != (int)(v1003)) {
                     v1042 = (__int64)(*(__int64*)((char*)(v1042) + 16));
-                    if (v1042 == (__int64)0) goto LCopy;
-                    if (v1042 != v1043) goto LocalL;
-                    goto LCopy;
+                    if (v1042 != (__int64)0 && v1042 != v1043) continue;
+                } else {
+                    v1036 = (__int64)(v1042);
                 }
-                v1036 = (__int64)(v1042);
+                break;
             }
         }
     }
-    LCopy:;
     v1044 = (unsigned char)(v1036 != (__int64)0);
     if (v1044 != (unsigned char)0) {
         v1005 = (unsigned int)(*(int*)((char*)(v1036) + 4));
@@ -1941,21 +1941,19 @@ void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int aui
         v1046 = (__int64)(v1045 + t6);
         t7 = (__int64)(v1046 << (int)3);
         v1047 = (__int64)(v1040 + t7);
-        if (v1047 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1047) + 16) != v1007) {
-                v1048 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTerminator_global));
-                LocalL:;
+        if (v1047 != (__int64)0 && (__int64)*(__int64*)((char*)(v1047) + 16) != v1007) {
+            v1048 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTerminator_global));
+            for (;;) {
                 if ((int)*(int*)((char*)(v1047)) != (int)(v1006)) {
                     v1047 = (__int64)(*(__int64*)((char*)(v1047) + 16));
-                    if (v1047 == (__int64)0) goto LCopy;
-                    if (v1047 != v1048) goto LocalL;
-                    goto LCopy;
+                    if (v1047 != (__int64)0 && v1047 != v1048) continue;
+                } else {
+                    v1041 = (__int64)(v1047);
                 }
-                v1041 = (__int64)(v1047);
+                break;
             }
         }
     }
-    LCopy:;
     v1049 = (unsigned char)(v1041 != (__int64)0);
     if (v1049 != (unsigned char)0) {
         v1007 = (unsigned int)(*(int*)((char*)(v1041) + 4));
@@ -7340,7 +7338,7 @@ void BSTScatterTableBase_KillTable_BSTArray_BSTTuple_BSContainer(BSTScatterTable
 
 struct ValueArray
 {
-    bool RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value);
+    bool RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value, const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor);
 
     uint32_t Find(const uint32_t& value) const
     {
@@ -7375,7 +7373,7 @@ struct ValueArray
     BSTArrayBase base;
 };
 
-bool ValueArray::RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value)
+bool ValueArray::RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value, const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     uint32_t index = Find(value);
     if (index != 0xFFFFFFFF)
@@ -10301,20 +10299,19 @@ bool BSTScatterTableBase_GetAtImpl_EnableParentData(BSTScatterTableBase* table, 
     const BSTScatterTableEntry_unsigned_int_BGSLocation_EnableParentData* entry = &pTable[hash & (table->uiSize - 1)];
     if (entry != nullptr && entry->pNext != nullptr)
     {
-    checkEntry:
-      if (entry->Key == *aKey)
-        goto foundEntry;
-      entry = entry->pNext;
-      if (entry == nullptr)
-        goto done;
-      if (entry != table->pTerminator)
-        goto checkEntry;
-      goto done;
-    foundEntry:
-      found = entry;
+        do
+        {
+            if (entry->Key == *aKey)
+            {
+                found = entry;
+                break;
+            }
+            entry = entry->pNext;
+            if (entry == nullptr)
+              break;
+        } while (entry != table->pTerminator);
     }
   }
-done:
   const bool result = found != nullptr;
   if (result)
   {

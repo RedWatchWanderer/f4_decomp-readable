@@ -1713,17 +1713,16 @@ void Scaleform::ArrayBase<DisplayEntryArrayData>::InsertAt(
     if (newCount > oldCount) {
         Entry* slot = Data.elems + oldCount;
         size_t remaining = newCount - oldCount;
-        if (remaining == 0)
-            goto afterInit;
-        do {
-            if (slot) {
-                slot->pCharacter = 0;
-                slot->TreeIndex = 0xFFFFFFFFu;
-                slot->MaskTreeIndex = 0xFFFFFFFFu;
-            }
-            ++slot;
-        } while (--remaining);
-    afterInit: ;
+        if (remaining != 0) {
+            do {
+                if (slot) {
+                    slot->pCharacter = 0;
+                    slot->TreeIndex = 0xFFFFFFFFu;
+                    slot->MaskTreeIndex = 0xFFFFFFFFu;
+                }
+                ++slot;
+            } while (--remaining);
+        }
     }
 
     size_t count = Data.count;
@@ -2776,19 +2775,18 @@ bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
         {
             if (cur2->m0 == ch)
             {
-                goto L_39;
+                if (cur >= 0)
+                {
+                    ++ModId;
+                    result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(this, owner, cur, value);
+                    pCachedChar = 0;
+                }
+                break;
             }
             cur = cur + 1;
             cur2 = (Object2*)((uint8_t*)cur2 + 0x10);
         } while (((unsigned __int64)(cur)) < (unsigned __int64)value);
         return false;
-        L_39: ;
-        if (cur >= 0)
-        {
-            ++ModId;
-            result = Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(this, owner, cur, value);
-            pCachedChar = 0;
-        }
     }
     return false;
 }

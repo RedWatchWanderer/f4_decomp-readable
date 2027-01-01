@@ -191,10 +191,10 @@ struct BGSAttackData
     BGSEquipSlot* pWeaponEquipSlot;
     BGSEquipSlot* pRequiredEquipSlot;
 
-    void BGSAttackData_Copy(const BGSAttackData& source);
+    void BGSAttackData_Copy(const BGSAttackData& source, TESForm* apOwner);
 };
 
-void BGSAttackData::BGSAttackData_Copy(const BGSAttackData& apCopy)
+void BGSAttackData::BGSAttackData_Copy(const BGSAttackData& apCopy, TESForm* apOwner)
 {
     BSFixedString_operator_assign(&Event, &apCopy.Event);
     memcpy_s(Data, sizeof(Data), apCopy.Data, sizeof(apCopy.Data));
@@ -481,7 +481,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1() throw();
+    virtual void DeleteThis() throw();
     unsigned int m_uiRefCount;
 };
 
@@ -495,39 +495,37 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
     NiRefObject* __restrict value6;
     if ((&this->AttackDataMap_pTable)[0])
     {
-        if (this->AttackDataMap_uiSize == 0)
+        if (this->AttackDataMap_uiSize != 0)
         {
-            goto L_73;
-        }
-        cur = (Object2*)this->AttackDataMap_pTable;
-        cur2 = this->AttackDataMap_uiSize;
-        do
-        {
-            --cur2;
-            if (cur->m10)
+            cur = (Object2*)this->AttackDataMap_pTable;
+            cur2 = this->AttackDataMap_uiSize;
+            do
             {
-                BSTScatterTableKernel_NoOpFunctor_BGSAttackData(cur, 8u + ((uint8_t*)cur));
-                value6 = (&cur->m8)[0];
-                cur->m10 = 0;
-                if (value6)
+                --cur2;
+                if (cur->m10)
                 {
-                    int count0;
-                    count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
-                    if (0 == count0)
+                    BSTScatterTableKernel_NoOpFunctor_BGSAttackData(cur, 8u + ((uint8_t*)cur));
+                    value6 = (&cur->m8)[0];
+                    cur->m10 = 0;
+                    if (value6)
                     {
-                        value6->vf1();
+                        int count0;
+                        count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
+                        if (0 == count0)
+                        {
+                            value6->DeleteThis();
+                        }
                     }
+                    BSFixedString_dtor(cur);
                 }
-                BSFixedString_dtor(cur);
-            }
-            cur = (Object2*)(((uint8_t*)cur) + 0x18);
-        } while (0 != (cur2));
+                cur = (Object2*)(((uint8_t*)cur) + 0x18);
+            } while (0 != (cur2));
+        }
     }
     else
     {
         this->AttackDataMap_uiSize = 0;
     }
-    L_73: ;
     this->AttackDataMap_uiFree = (&this->AttackDataMap_uiSize)[0];
     this->AttackDataMap_uiLastFree = this->AttackDataMap_uiSize;
 }
@@ -1965,7 +1963,7 @@ void BGSAttackDataMap_GetNextAttackData(const BGSAttackDataMap* object, Iterator
 // @f4 0x1406a64a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSAttackData()
+void BSTScatterTableKernel_NoOpFunctor_BGSAttackData(const BSFixedString&, const NiPointer<BGSAttackData>&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData

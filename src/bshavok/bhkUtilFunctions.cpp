@@ -46,6 +46,8 @@
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "MemoryManager.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141d8bbc0  Havok/common/base/config/hkProductFeatures.cxx:50
 namespace ns_hkProductFeatures_initialize {
 // Does nothing (an empty override or callback).
@@ -3302,14 +3304,15 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct Owner {
-    int32_t Find_bhkPhysicsSystem(void* const& item, uint32_t start);
+    int32_t Find_bhkPhysicsSystem(void* const& item, uint32_t start, const ArrayEqualFunctor<bhkPhysicsSystem*,bhkPhysicsSystem*>& arFunctor);
 
     void* unk00;
     PointerArray items;
 };
 
 // Returns the index of the first entry equal to `item` at or after `start`, or -1.
-int32_t Owner::Find_bhkPhysicsSystem(void* const& arValue, uint32_t aiStartIndex)
+int32_t Owner::Find_bhkPhysicsSystem(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<bhkPhysicsSystem*,bhkPhysicsSystem*>& arFunctor)
 {
     int32_t found = -1;
     uint32_t isize = items.size;

@@ -1,4 +1,6 @@
 // Functions of bspathfinding/VelocityObstacle in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -609,30 +611,6 @@ void VelocityObstacle_ObstaclePolygon_ClosePolygon(char* object)
 
 // @f4 0x1425640c0  bspathfinding/VelocityObstacle.cpp:551
 namespace ns_VelocityObstacle_ObstaclePolygon_IsPointInside {
-// A point in space.  src: Gamebryo naming
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator-=(const NiPoint3& other)
-    {
-        x -= other.x;
-        y -= other.y;
-        z -= other.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // What a test reports back; not looked at here.
 struct TestResult {
@@ -746,17 +724,9 @@ void VelocityObstacle_ObstaclePolygon_Invariant()
 // @f4 0x1425641d0  bspathfinding/VelocityObstacle.cpp:951
 namespace ns_VelocityObstacle_Utilities_RaySphereIntersection {
 struct Arg1;
-struct NiPoint3;
 struct Localm18;
 
 struct Arg1
-{
-	float x;
-	float y;
-	float z;
-};
-
-struct NiPoint3
 {
 	float x;
 	float y;
@@ -787,13 +757,6 @@ void VelocityObstacle_Utilities_RaySphereIntersection(const NiPoint3& arRayStart
 
 // @f4 0x142564230  bspathfinding/VelocityObstacle.cpp:963
 namespace ns_VelocityObstacle_Utilities_RayMovingSphereIntersection {
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-};
 
 struct MovingSphere
 {

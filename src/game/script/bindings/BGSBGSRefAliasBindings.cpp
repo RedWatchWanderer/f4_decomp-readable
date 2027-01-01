@@ -913,7 +913,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_BGSRefAlias_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_BGSRefAlias_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -1357,7 +1358,7 @@ extern "C" void** BSScript_Variable_AsObjectReference(void* aSelf);
 extern "C" void* BSScript_Object_GetHandle(void* aTarget);
 extern "C" void* BSScript_Object_pHandlePolicy;
 
-bool BSScript_TypeTraits_BGSRefAlias_TypeMatches(void* akVar)
+bool BSScript_TypeTraits_BGSRefAlias_TypeMatches(void* akVar, BSScript::IVirtualMachine&)
 {
     bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     void* target = bisObj ? *BSScript_Variable_AsObjectReference(akVar) : NULL;

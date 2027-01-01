@@ -1,4 +1,6 @@
 // Functions of shared/distantterrain/BGSTerrainChunk in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSNonReentrantSpinLock.h"
@@ -51,6 +53,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "NiPoint3.h"
 
 // @f4 0x1407b86b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -5175,14 +5178,6 @@ int BGSBtrDB_OutputModelInfoFunctor::BGSBtrDB_OutputModelInfoFunctor_operator_ca
 
 // @f4 0x1407bd250  shared/distantterrain/BGSTerrainChunk.cpp:192
 namespace ns_BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call {
-// A position in the world.
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // What the refresh visitor captures: the shader data and the object whose position (+0xA0) is used.
 struct GeometryRefreshCapture {

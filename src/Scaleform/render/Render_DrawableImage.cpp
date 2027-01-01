@@ -24,6 +24,8 @@
 #include "layout/Render_Point_long.h"
 #include "layout/Render_Rect_long.h"
 
+namespace Scaleform { namespace Render { class TreeRoot; } }
+
 // @f4 0x1422d0be0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage {
 struct RefCountVImpl {
@@ -10434,12 +10436,12 @@ bool Scaleform_Render_DrawableImage_Decode()
 
 // @f4 0x1422d8a70  Scaleform/kernel/sf_allocator.h:359
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_Destruct() {
+void Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_Destruct(Scaleform::Render::TreeRoot** p) {
 }
 
 // @f4 0x1422d8a80  Scaleform/kernel/sf_allocator.h:365
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_DestructArray() {
+void Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_DestructArray(Scaleform::Render::TreeRoot** p, unsigned __int64 count) {
 }
 
 // @f4 0x1422d9190  Scaleform/render/Render_DrawableImage_Queue.h:595
@@ -13045,7 +13047,7 @@ struct DrawableImage
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void unk10();
+    virtual void Release();
     virtual void unk18();
     uint8_t unk20[0x48];
     DICommandQueue* pQueue;
@@ -13114,7 +13116,7 @@ void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSee
     DrawableImage* toRelease = context.pImage;
     context.header = reinterpret_cast<const ContextVtable*>(&Scaleform_Render_DICommand_vftable);
     if (toRelease != 0)
-        toRelease->unk10();
+        toRelease->Release();
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_Noise
 

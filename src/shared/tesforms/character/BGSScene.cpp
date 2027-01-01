@@ -67,6 +67,8 @@
 #include "layout/BSTArray_unsigned_int.h"
 #include "layout/TESQuest.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14058a4a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScene_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -646,7 +648,7 @@ struct ListOwner_140058af40 {
     BSTArrayBase array;
 };
 
-void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* value)
+void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* value, bool abMarkAllChildrenDeleted)
 {
     BSTArrayBase* array = &owner->array;
     uint32_t count = array->size;
@@ -716,30 +718,25 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
         v1028 = (__int64)(v1027 + t5);
         t6 = (__int64)(v1028 << (int)3);
         v1014 = (__int64)(v1023 + t6);
-        if (v1014 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1014) + 16) != (__int64)0) {
-                v1029 = (__int64)((__int64)(*(__int64*)BGSScene_AllKeywordDataMap_pTerminator));
-                LocalL:;
-                if ((__int64)*(__int64*)((char*)(v1014)) == v1004) goto LType;
-                v1014 = (__int64)(*(__int64*)((char*)(v1014) + 16));
-                if (v1014 != (__int64)0) {
-                    if (v1014 != v1029) goto LocalL;
+        if (v1014 != (__int64)0 && (__int64)*(__int64*)((char*)(v1014) + 16) != (__int64)0) {
+            v1029 = (__int64)((__int64)(*(__int64*)BGSScene_AllKeywordDataMap_pTerminator));
+            do {
+                if ((__int64)*(__int64*)((char*)(v1014)) == v1004) {
+                    if ((uint64_t)v1014 <= (uint64_t)0) return false;
+                    v1034 = (__int64)(*(__int64*)((char*)(v1014) + 8));
+                    if (v1034 == (__int64)0) return false;
+                    v1035 = (__int64)(*(__int64*)((char*)(v1034) + 8));
+                    v1036 = (__int64)(v1034 + (__int64)8);
+                    v1037 = (__int64)(v1005);
+                    v1038 = (__int64)(v1006);
+                    v1043 = ((bool (*)(__int64, __int64, __int64, __int64))(*(__int64*)((char*)(v1035) + 8)))((__int64)(v1036), (__int64)(v1038), (__int64)(v1037), (__int64)(v1023));
+                    return v1043;
                 }
-            }
+                v1014 = (__int64)(*(__int64*)((char*)(v1014) + 16));
+            } while (v1014 != (__int64)0 && v1014 != v1029);
         }
     }
-    LCopy:;
     return false;
-    LType:;
-    if ((uint64_t)v1014 <= (uint64_t)0) goto LCopy;
-    v1034 = (__int64)(*(__int64*)((char*)(v1014) + 8));
-    if (v1034 == (__int64)0) goto LCopy;
-    v1035 = (__int64)(*(__int64*)((char*)(v1034) + 8));
-    v1036 = (__int64)(v1034 + (__int64)8);
-    v1037 = (__int64)(v1005);
-    v1038 = (__int64)(v1006);
-    v1043 = ((bool (*)(__int64, __int64, __int64, __int64))(*(__int64*)((char*)(v1035) + 8)))((__int64)(v1036), (__int64)(v1038), (__int64)(v1037), (__int64)(v1023));
-    return v1043;
 }
 }   // namespace ns_BGSScene_HasKeyword
 
@@ -3884,7 +3881,7 @@ namespace ns_BGSScene_RevertStaticData {
 extern uint8_t bRandomscenerunning;
 extern float fAnotherRandomSceneTimer;
 
-void BGSScene_RevertStaticData()
+void BGSScene_RevertStaticData(BGSLoadGameBuffer*)
 {
     bRandomscenerunning = 0;
     fAnotherRandomSceneTimer = 0.0f;
@@ -5817,7 +5814,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSSceneAction_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSSceneAction_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSSceneAction*,BGSSceneAction*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5855,7 +5853,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSScenePhase(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSScenePhase(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSScenePhase*,BGSScenePhase*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

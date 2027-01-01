@@ -40,6 +40,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1406407f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1634,7 +1636,7 @@ struct IdArray
 
 };
 
-uint32_t Find_hknpBodyId_4(const IdArray* array, const uint32_t& value, uint32_t start)
+uint32_t Find_hknpBodyId_4(const IdArray* array, const uint32_t& value, uint32_t start, const ArrayEqualFunctor<hknpBodyId,hknpBodyId>& arFunctor)
 {
     uint32_t found = uint32_t(-1);
     for (uint32_t index = start; index < array->count && found == uint32_t(-1); ++index)

@@ -1,38 +1,17 @@
 // Functions of shared/pathfinding/builders/PathBuilderHide in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/Handler.h"
 #include "types/BSNavmeshInfo.h"
+#include "NiPoint3.h"
 
 // @f4 0x1407a4810  shared/pathfinding/builders/PathBuilderHide.cpp:46
 namespace ns_PathBuilderHide_BuildHidePath {
 class BSPathing;
-
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3(const NiPoint3 &o) : x(o.x), y(o.y), z(o.z) {}
-  NiPoint3 &operator=(const NiPoint3 &o) {
-    x = o.x;
-    y = o.y;
-    z = o.z;
-    return *this;
-  }
-  NiPoint3 &operator+=(const NiPoint3 &o) {
-    x += o.x;
-    y += o.y;
-    z += o.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float s) {
-    x *= s;
-    y *= s;
-    z *= s;
-    return *this;
-  }
-};
 
 class BSNavmesh {
 public:

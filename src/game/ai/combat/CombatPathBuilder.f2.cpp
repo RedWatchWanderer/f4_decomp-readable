@@ -13,6 +13,8 @@
 #include "types/BSPathingNode.h"
 #include "shared/CombatPathBuilder.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1411e4540  game/ai/combat/CombatPathBuilder.cpp:472
 namespace ns_CombatPathBuilder_FinishPath {
 template <class T>
@@ -464,7 +466,8 @@ struct PathLocations : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: REASONED from the combat path caller and the location equality test.
-unsigned Find_CombatNavmeshSearchNode(const PathLocations &arArray, const CombatNavmeshSearchNode &arValue, unsigned aiStartIndex) {
+unsigned Find_CombatNavmeshSearchNode(const PathLocations &arArray, const CombatNavmeshSearchNode &arValue, unsigned aiStartIndex,
+    const ArrayEqualFunctor<CombatNavmeshSearchNode,CombatNavmeshSearchNode>& arFunctor) {
     unsigned result = unsigned(-1);
     for (unsigned i = aiStartIndex; i < arArray.size && result == unsigned(-1); ++i)
         if (arArray[i] == arValue)

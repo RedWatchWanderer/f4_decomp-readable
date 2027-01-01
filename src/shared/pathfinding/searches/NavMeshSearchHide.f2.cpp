@@ -1,4 +1,8 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchHide in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
@@ -10,20 +14,6 @@
 
 // @f4 0x14078a3d0  shared/pathfinding/searches/NavMeshSearchHide.cpp:200
 namespace ns_NavMeshSearchHide_IsGoalNode {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 operator-(const NiPoint3 &other) const {
-    NiPoint3 result;
-    result.x = x - other.x;
-    result.y = y - other.y;
-    result.z = z - other.z;
-    return result;
-  }
-  float XYLength() const { return sqrtf(x * x + y * y); }
-};
 class BSNavmesh {
 public:
   struct Triangle {

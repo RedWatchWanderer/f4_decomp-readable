@@ -407,7 +407,6 @@ namespace ns_InteractionUtils_GetFurnitureExitTranslation_TESFurniture {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class TESObjectREFR { public: float GetScale() const; };
 class TESRace;
 class IKeywordFormBase {
 public:

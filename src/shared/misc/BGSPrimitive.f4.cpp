@@ -1,4 +1,6 @@
 // Functions of shared/misc/BGSPrimitive in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "Setting.h"
@@ -28,11 +30,6 @@ public:static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFenc
  void* Allocate(size_t,unsigned int,bool);
 };
 class ScopedMemoryContext {unsigned int previous;public:explicit ScopedMemoryContext(unsigned int value):previous(etMemContextS){etMemContextS=value;}~ScopedMemoryContext(){etMemContextS=previous;}};
-class NiPoint3 {
-public:float x,y,z;
- NiPoint3(){}NiPoint3(float ax,float ay,float az):x(ax),y(ay),z(az){}
- NiPoint3 operator*(float value)const{return NiPoint3(x*value,y*value,z*value);}
-};
 class BGSPrimitiveBox;
 class BGSPrimitive {
 public:

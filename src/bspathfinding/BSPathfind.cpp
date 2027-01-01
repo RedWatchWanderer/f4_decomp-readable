@@ -2370,11 +2370,6 @@ void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<
 
 // @f4 0x1424970f0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* pNavMesh;
@@ -2864,11 +2859,6 @@ bool BSTScatterTableKernel_GetAt_BSPathfind(BSTScatterTableKernel* table, BSTSca
 
 // @f4 0x142498990  bscore/BSTArray.inl:835
 namespace ns_BSTArray_Insert_BSFastNavmeshEdgeLocation {
-struct NiPoint3
-{
-    NiPoint3(float x, float y, float z) throw() : x(x), y(y), z(z) {}
-    float x, y, z;
-};
 
 struct Element
 {

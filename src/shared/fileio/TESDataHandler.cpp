@@ -107,6 +107,9 @@
 #include "layout/TES.h"
 #include "layout/TESFile.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class NavMesh;
+
 // @f4 0x14010dfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESDataHandler_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -6278,7 +6281,8 @@ struct Prefix {
 
 struct Arr : Prefix, BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_ArrayEqualFunctor_BSScrapArrayAllocator(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
+int Find_ArrayEqualFunctor_BSScrapArrayAllocator(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -6402,7 +6406,8 @@ uint32_t Find_BSTEventSink_TESDataHandlerPostBuildFileListEvent(BSTEventSinkTESD
 }   // namespace ns_Find_BSTEventSink_TESDataHandlerPostBuildFileListEvent
 
 // @f4 0x14011ff70  bscore/bstarrayalg.h:197
-int32_t Find_NavMesh_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_NavMesh_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<NavMesh*,NavMesh*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -6434,7 +6439,8 @@ int Find_NavMesh_BSScrapArrayAllocator_NavMesh(const ArrQword* self, const uint6
 }
 
 // @f4 0x140120010  bscore/bstarrayalg.h:197
-int32_t Find_TESFile_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESFile_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<TESFile*,TESFile*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -6504,7 +6510,8 @@ uint32_t Find_TESFile_BSScrapArrayAllocator_TESFile(const PointerTable* table, c
 }
 
 // @f4 0x140120100  bscore/bstarrayalg.h:197
-int32_t Find_TESForm_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESForm_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<TESForm*,TESForm*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -6524,7 +6531,7 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESWorldSpace(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESWorldSpace(BSTPointerArray* array, void* const* key, uint32_t startIndex, const ArrayEqualFunctor<TESForm*,TESWorldSpace*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -8153,9 +8160,8 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
     if (TESObjectCELL* interior = tes->pInteriorCell) {
         result = VisitCell(interior);
     } else {
-        ForEachResult r = pGridCellA->ForEachAttachedCell(arFunc);
-        result = r;
-        if (r == BSContainer::Continue) {
+        result = pGridCellA->ForEachAttachedCell(arFunc);
+        if (result == BSContainer::Continue) {
             TESObjectCELL* pskyCell = GetSkyCell();
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 result = arFunc.TESDataHandler_lambda_48af346b_operator_call(pskyCell);
@@ -8892,7 +8898,7 @@ struct SearchArray
     uint32_t count;
 };
 
-bool IsInArray_TESForm_BSScrapArrayAllocator(SearchArray* array, SearchValue* target)
+bool IsInArray_TESForm_BSScrapArrayAllocator(SearchArray* array, SearchValue* target, const ArrayEqualFunctor<TESForm*,TESForm*>& arFunctor)
 {
     uint32_t count = array->count;
     int found = -1;
@@ -8933,7 +8939,7 @@ namespace ns_IsInArray_BSFixedString_ArrayEqualFunctor {
 
 struct PointerArray
 {
-    bool IsInArray_BSFixedString_ArrayEqualFunctor(void* const& a_item) const;
+    bool IsInArray_BSFixedString_ArrayEqualFunctor(void* const& a_item, const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor) const;
 
     void** data;
     unsigned int capacity;
@@ -8941,7 +8947,7 @@ struct PointerArray
     unsigned int size;
 };
 
-bool PointerArray::IsInArray_BSFixedString_ArrayEqualFunctor(void* const& arValue) const
+bool PointerArray::IsInArray_BSFixedString_ArrayEqualFunctor(void* const& arValue, const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor) const
 {
     unsigned int count = size;
     int found = -1;
@@ -9326,13 +9332,13 @@ public:
             items.size = 0;
     }
 
-    bool RemoveFirstEqual_TESFile(Item* const& item);
+    bool RemoveFirstEqual_TESFile(Item* const& item, const ArrayEqualFunctor<TESFile*,TESFile*>& arFunctor);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase items;
 };
 
-bool ItemArray::RemoveFirstEqual_TESFile(Item* const& arValue)
+bool ItemArray::RemoveFirstEqual_TESFile(Item* const& arValue, const ArrayEqualFunctor<TESFile*,TESFile*>& arFunctor)
 {
     uint32_t index = static_cast<uint32_t>(-1);
     for (int32_t i = 0; static_cast<uint32_t>(i) < items.size && index == static_cast<uint32_t>(-1); ++i)
@@ -9398,7 +9404,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESForm(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_TESForm(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<TESForm*,TESForm*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
@@ -15540,7 +15546,7 @@ void* BGSLoadGameBuffer_ctor(void*);
 void* BGSLoadGameBuffer_dtor(void*);
 void* ScrapHeap_Deallocate(void*, void*);
 
-void InitJL_DoIntInit()
+void InitJL_DoIntInit(void*)
 {
     BGSLoadFormBuffer lfb;
     BGSLoadGameBuffer_ctor(&lfb);

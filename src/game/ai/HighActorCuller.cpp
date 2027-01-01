@@ -1,4 +1,6 @@
 // Functions of game/ai/HighActorCuller in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -18,6 +20,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x140e92af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HighActorCuller_lambda_3917b636_operator_call {
@@ -93,11 +96,6 @@ extern "C" HighActorCuller* HighActorCuller_ctor(HighActorCuller* self)
 
 // @f4 0x140e92f70  game/ai/HighActorCuller.cpp:73
 namespace ns_HighActorCuller_Operate {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 struct NiBound {
   NiPoint3 m_kCenter;
   union {

@@ -14,6 +14,7 @@
 #include "types/BGSLensFlare.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/NiRTTI.h"
+#include "NiPointer.h"
 
 // @f4 0x140320a60  shared/tesforms/objects/TESLight.cpp:935
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -37,31 +38,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
-// src: PC_PDB_2019 NiPointer<T> (T* m_pObject)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject) {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 class NiColor
 struct NiColor {
@@ -458,10 +434,10 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
     if (pAttachNode) {
         pLight = static_cast<NiPointLight*>(FindLight(pAttachNode));
         if (!pLight) {
-            char name[260];
-            FormatTextBuffer(name, sizeof(name), "%s PtLight", GetFormEditorID());
+            char temp[260];
+            FormatTextBuffer(temp, sizeof(temp), "%s PtLight", GetFormEditorID());
             pLight = new NiPointLight;
-            NiObjectNET_SetName_2(pLight, BSFixedString(name));
+            NiObjectNET_SetName_2(pLight, BSFixedString(temp));
             NiAVObject* pRoot = pAttachNode;
             while (pRoot->m_pkParent) {
                 if (pRoot->GetFlag(14) && pRoot->IsMultiBoundNode())
@@ -481,8 +457,8 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
             radius = apRequester->GetRadius();
         if (radius <= 0.0f)
             radius = 0.1f;
-        NiColor temp = { radius, radius, radius };
-        pLight->m_kSpec = temp;
+        NiColor specularColor = { radius, radius, radius };
+        pLight->m_kSpec = specularColor;
         pLight->m_kDiff = tint;
 
         for (NiTimeController* pkCtrl = apModel->m_spControllers; pkCtrl; pkCtrl = pkCtrl->m_spNext) {

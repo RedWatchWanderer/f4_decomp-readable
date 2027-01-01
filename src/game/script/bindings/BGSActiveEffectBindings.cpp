@@ -1063,7 +1063,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_ActiveEffect_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_ActiveEffect_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -1695,7 +1696,7 @@ inline bool IsObject(const ScriptVariable* value)
     return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar)
+bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsObject(akVar);
     if (bisObj)

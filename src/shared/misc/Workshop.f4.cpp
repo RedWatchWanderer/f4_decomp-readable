@@ -2170,7 +2170,6 @@ void Workshop::RequestStorePlacementItem(const ContextData& arContext)
 
 // @f4 0x1401f5a40  shared/misc/Workshop.cpp:7480
 namespace ns_Workshop_WorkshopCanShowRecipe {
-class TESObjectREFR;
 
 class TESFile;
 
@@ -2247,15 +2246,6 @@ namespace BGSInventoryListEvent {
 struct Event;
 }
 
-
-class TESObjectREFR :
-    public TESForm,
-    public BSHandleRefObject,
-    public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>,
-    public BSTEventSink<BGSInventoryListEvent::Event>,
-    public IAnimationGraphManagerHolder,
-    public IKeywordFormBase {};
 
 template <class T> class NiPointer {
 public:

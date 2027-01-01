@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementPlannerArbiter in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
@@ -24,6 +26,8 @@
 #include "IMovementState.h"
 #include "shared/BSPathingStreamRead.h"
 #include "layout/VelocityObstacle_ObstaclePolygon.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x14253afe0  bspathfinding/MovementPlannerArbiter.cpp:115
 namespace ns_MovementPlannerArbiter_ctor {
@@ -762,7 +766,7 @@ struct BSPathingStreamWrite {
     virtual void Unused7();
     virtual void Unused8();
     virtual void Unused9();
-    virtual void WriteFlag(bool value);
+    virtual void DoWrite(bool value);
 };
 
 // src: RTTI (slot 13 of MovementPlannerArbiter's vtable). Writes the flag at +0x24
@@ -770,7 +774,7 @@ struct BSPathingStreamWrite {
 void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPathingStreamWrite& arStream)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
-    arStream.WriteFlag(*reinterpret_cast<const bool*>(bytes + 0x24));
+    arStream.DoWrite(*reinterpret_cast<const bool*>(bytes + 0x24));
     arStream.WriteFloat(*reinterpret_cast<const float*>(bytes + 0x20));
 }
 }   // namespace ns_MovementPlannerArbiter_SaveGame
@@ -1113,16 +1117,6 @@ void ComputeRotationSpeed(const IMovementState& arState, const IMovementParamete
 
 // @f4 0x14253d1d0  bspathfinding/MovementPlannerArbiter.cpp:835
 namespace ns_CheckVelocityAgainstObstacles {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-};
 
 struct ProbeDirection
 {
@@ -1326,7 +1320,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IMovementPlannerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_IMovementPlannerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<IMovementPlannerAgent*,IMovementPlannerAgent*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

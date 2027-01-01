@@ -236,7 +236,7 @@ extern char Main_lambda_ae04aed5_helper_func_cdecl;
 struct BSGameStreamUtility {
     virtual void v00();
     virtual void IsChunkInstalled();
-    virtual void Setup(bool flag, void* a, void* b, int c, int d, bool e, bool f);
+    virtual void doInitialize(bool flag, void* a, void* b, int c, int d, bool e, bool f);
     virtual void doDestroy();
     virtual void doGetInstallProgress();
     virtual bool doGetAllGameDataAvailable();
@@ -687,7 +687,7 @@ bool Main_StartUp()
     }
     appMain->bOnIdle = true;
     bool windowed = bSkipStreamInstall_uValue_str;
-    BSGameStreamUtility_QInstance()->Setup(windowed, 0, 0, 0, 0, false, false);
+    BSGameStreamUtility_QInstance()->doInitialize(windowed, 0, 0, 0, 0, false, false);
     bool dataAvailable = BSGameStreamUtility_QInstance()->doGetAllGameDataAvailable();
     pMoviePlayer->StreamingInstallComplete = dataAvailable;
     if (!Main_bGameDataLoaded && dataAvailable) {

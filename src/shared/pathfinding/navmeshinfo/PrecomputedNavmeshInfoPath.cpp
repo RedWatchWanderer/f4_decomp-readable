@@ -24,6 +24,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class BSNavmeshInfo;
+
 // @f4 0x140754f70  shared/pathfinding/navmeshinfo/PrecomputedNavmeshInfoPath.cpp:34
 void BSPrecomputedNavmeshInfoPathMap_ctor();
 
@@ -172,7 +175,8 @@ uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshI
 }   // namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407556b0  bscore/bstarrayalg.h:197
-int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSNavmeshInfo const*,BSNavmeshInfo const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

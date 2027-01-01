@@ -162,7 +162,6 @@ extern void hkDisplaySerializeOStream_writeTransform(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_addGeometryInstance(int64_t self,uint32_t *originalInstanceID,uint64_t transform,uint64_t id, uint64_t tag,uint32_t shapeIdHint)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(self + 8)));
@@ -174,15 +173,7 @@ uint32_t * hkServerDebugDisplayHandler_addGeometryInstance(int64_t self,uint32_t
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(self + -0x18)), (uint64_t)(tag));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(self + -0x18)), (uint64_t)(shapeIdHint));
   }
-  if (*(int64_t *)(self + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(self + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(self + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(self + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(self + 8)));
   *originalInstanceID = (uint32_t)!value1;
   return originalInstanceID;
@@ -295,7 +286,6 @@ extern uint64_t hkOArchive_isOk(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_setGeometryColor(int64_t argument1,uint32_t *argument2,uint32_t argument3,uint64_t argument4, uint32_t argument5)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -306,15 +296,7 @@ uint32_t * hkServerDebugDisplayHandler_setGeometryColor(int64_t argument1,uint32
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)(argument4));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument5));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -411,7 +393,6 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometry_hkTransformf(int64_t argum
 {
   int64_t value1;
   bool value2;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -423,15 +404,7 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometry_hkTransformf(int64_t argum
     hkOArchive_write64u((uint64_t)(value1), (uint64_t)(argument4));
     hkOArchive_write32((uint64_t)(value1), (uint32_t)(argument5));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value2 = true;
-      goto finish;
-    }
-  }
-  value2 = false;
-finish:
+  value2 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value2;
   return argument2;
@@ -450,7 +423,6 @@ extern uint64_t hkOArchive_isOk(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_updateGeometry_hkMatrix4f(int64_t argument1,uint32_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -461,15 +433,7 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometry_hkMatrix4f(int64_t argumen
     hkOArchive_writeArrayFloat32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)(argument3), (uint64_t)(0x10));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument5));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -776,7 +740,6 @@ extern uint64_t hkOArchive_isOk(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_removeGeometry(int64_t self,uint32_t *id,uint64_t tag,uint32_t shapeIdHint)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(self + 8)));
@@ -786,15 +749,7 @@ uint32_t * hkServerDebugDisplayHandler_removeGeometry(int64_t self,uint32_t *id,
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(self + -0x18)), (uint64_t)(tag));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(self + -0x18)), (uint32_t)(shapeIdHint));
   }
-  if (*(int64_t *)(self + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(self + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(self + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(self + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(self + 8)));
   *id = (uint32_t)!value1;
   return id;
@@ -892,7 +847,6 @@ extern void hkDisplaySerializeOStream_writeQuadVector4(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_displayPoint(int64_t argument1,uint32_t *argument2,uint64_t argument3,uint32_t argument4, int argument5,uint32_t argument6)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -904,15 +858,7 @@ uint32_t * hkServerDebugDisplayHandler_displayPoint(int64_t argument1,uint32_t *
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)argument5));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument6));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -931,7 +877,6 @@ extern void hkDisplaySerializeOStream_writeQuadVector4(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_displayLine(int64_t argument1,uint32_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5,int argument6,uint32_t argument7)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -944,15 +889,7 @@ uint32_t * hkServerDebugDisplayHandler_displayLine(int64_t argument1,uint32_t *a
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)argument6));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument7));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -1099,7 +1036,6 @@ uint32_t * hkServerDebugDisplayHandler_displayText(int64_t argument1,uint32_t *a
 {
   bool value1;
   uint32_t strLen;
-  char *isOk;
   uint32_t value4;
   uint8_t buffer8 [8];
 
@@ -1118,15 +1054,7 @@ uint32_t * hkServerDebugDisplayHandler_displayText(int64_t argument1,uint32_t *a
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)argument5));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument6));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -1312,7 +1240,6 @@ uint32_t * hkServerDebugDisplayHandler_displayAnnotation(int64_t argument1,uint3
 {
   bool value1;
   uint32_t strLen;
-  char *isOk;
   uint32_t value4;
   uint8_t buffer8 [8];
 
@@ -1330,15 +1257,7 @@ uint32_t * hkServerDebugDisplayHandler_displayAnnotation(int64_t argument1,uint3
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)argument4));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument5));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -1357,7 +1276,6 @@ extern void hkDisplaySerializeOStream_writeQuadVector4(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_displayBone(int64_t argument1,uint32_t *argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint32_t argument6,uint32_t argument7)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -1370,15 +1288,7 @@ uint32_t * hkServerDebugDisplayHandler_displayBone(int64_t argument1,uint32_t *a
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument6));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument7));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -1400,7 +1310,6 @@ uint32_t * hkServerDebugDisplayHandler_displayGeometry_hkTransformf(int64_t argu
 {
   bool value1;
   int value2;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -1414,15 +1323,7 @@ uint32_t * hkServerDebugDisplayHandler_displayGeometry_hkTransformf(int64_t argu
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)argument6));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument7));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -1443,7 +1344,6 @@ uint32_t * hkServerDebugDisplayHandler_displayGeometry(int64_t argument1,uint32_
 {
   bool value1;
   int value2;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -1456,15 +1356,7 @@ uint32_t * hkServerDebugDisplayHandler_displayGeometry(int64_t argument1,uint32_
     hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)((int64_t)argument5));
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument6));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -1482,7 +1374,6 @@ extern uint64_t hkOArchive_isOk(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_sendMemStatsDump(int64_t argument1,uint32_t *argument2,uint64_t argument3,int argument4)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -1492,15 +1383,7 @@ uint32_t * hkServerDebugDisplayHandler_sendMemStatsDump(int64_t argument1,uint32
     hkOArchive_write32((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint32_t)(argument4));
     hkOArchive_writeRaw((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint64_t)(argument3), (uint32_t)(argument4));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -1516,7 +1399,6 @@ extern uint64_t hkOArchive_isOk(uint64_t, uint64_t);
 uint32_t * hkServerDebugDisplayHandler_holdImmediate(int64_t argument1,uint32_t *argument2)
 {
   bool value1;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
@@ -1524,15 +1406,7 @@ uint32_t * hkServerDebugDisplayHandler_holdImmediate(int64_t argument1,uint32_t 
     hkOArchive_write32u((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(1));
     hkOArchive_write8u((uint64_t)(*(uint64_t *)(argument1 + -0x18)), (uint8_t)(0xb));
   }
-  if (*(int64_t *)(argument1 + -0x18) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + -0x18) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + -0x18)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 8)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -2022,7 +1896,6 @@ uint32_t * hkServerDebugDisplayHandler_useGeometryForHash(int64_t argument1,uint
 {
   bool value1;
   int value2;
-  char *isOk;
   uint8_t buffer8 [8];
 
   EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 0x48)));
@@ -2033,15 +1906,7 @@ uint32_t * hkServerDebugDisplayHandler_useGeometryForHash(int64_t argument1,uint
     hkDisplaySerializeOStream_writeHash((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(argument4));
     hkServerDebugDisplayHandler_sendGeometryData((uint64_t)(argument1), (uint64_t)(argument3));
   }
-  if (*(int64_t *)(argument1 + 0x28) != 0) {
-    isOk = (char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + 0x28)), (uint64_t)(buffer8));
-    if (*isOk != '\0') {
-      value1 = true;
-      goto finish;
-    }
-  }
-  value1 = false;
-finish:
+  value1 = *(int64_t *)(argument1 + 0x28) != 0 && *(char *)hkOArchive_isOk((uint64_t)(*(int64_t *)(argument1 + 0x28)), (uint64_t)(buffer8)) != '\0';
   LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 0x48)));
   *argument2 = (uint32_t)!value1;
   return argument2;
@@ -2120,23 +1985,6 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
     uint64_t f[3];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
 };
 
 template struct hkArray<Elem>;
@@ -2327,23 +2175,6 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
     uint64_t f[3];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
 };
 
 template struct hkArray<Elem>;

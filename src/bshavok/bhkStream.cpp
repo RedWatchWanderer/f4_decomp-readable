@@ -14,7 +14,6 @@
 #include "hknpCollisionTypes.h"
 #include "types/NiStream.h"
 #include "types/NiSearchPath.h"
-#include "layout/NiBinaryStream.h"
 
 // @f4 0x141db9990  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // Clears the top bit of each 32-bit lane of the vector (the absolute value of four floats) and returns it.
@@ -375,139 +374,19 @@ int bhkStream::SaveBinary(NiStream& arStream, hknpShape const* apShape) throw()
 }   // namespace ns_bhkStream_SaveBinary_hknpShape
 
 // @f4 0x141dba100  bshavok/bhkStream.cpp:295
-class DispatchInterface_28 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_46 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_64 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_82 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_a0 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_be {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_dc {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_fa {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_118 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_136 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t bhkStream_SaveBinary_hkQsTransformf(NiStream* arStream, uint64_t arTransf)
 {
-    layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value1)->Invoke(arTransf, 4);
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
-    layout::NiBinaryStream* value5 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_46*>(value5)->Invoke(arTransf + 0x4, 4);
-    value5->m_uiAbsoluteCurrentPos = (value5->m_uiAbsoluteCurrentPos + callResult2);
-    layout::NiBinaryStream* value9 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_64*>(value9)->Invoke(arTransf + 0x8, 4);
-    value9->m_uiAbsoluteCurrentPos = (value9->m_uiAbsoluteCurrentPos + callResult3);
-    layout::NiBinaryStream* value13 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_82*>(value13)->Invoke(arTransf + 0x10, 4);
-    value13->m_uiAbsoluteCurrentPos = (value13->m_uiAbsoluteCurrentPos + callResult4);
-    layout::NiBinaryStream* value17 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_a0*>(value17)->Invoke(arTransf + 0x14, 4);
-    value17->m_uiAbsoluteCurrentPos = (value17->m_uiAbsoluteCurrentPos + callResult5);
-    layout::NiBinaryStream* value21 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value21)->Invoke(arTransf + 0x18, 4);
-    value21->m_uiAbsoluteCurrentPos = (value21->m_uiAbsoluteCurrentPos + callResult6);
-    layout::NiBinaryStream* value25 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_dc*>(value25)->Invoke(arTransf + 0x1c, 4);
-    value25->m_uiAbsoluteCurrentPos = (value25->m_uiAbsoluteCurrentPos + callResult7);
-    layout::NiBinaryStream* value29 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fa*>(value29)->Invoke(arTransf + 0x20, 4);
-    value29->m_uiAbsoluteCurrentPos = (value29->m_uiAbsoluteCurrentPos + callResult8);
-    layout::NiBinaryStream* value33 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult9 = reinterpret_cast<DispatchInterface_118*>(value33)->Invoke(arTransf + 0x24, 4);
-    value33->m_uiAbsoluteCurrentPos = (value33->m_uiAbsoluteCurrentPos + callResult9);
-    layout::NiBinaryStream* value37 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult10 = reinterpret_cast<DispatchInterface_136*>(value37)->Invoke(arTransf + 0x28, 4);
-    value37->m_uiAbsoluteCurrentPos = (value37->m_uiAbsoluteCurrentPos + callResult10);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x4), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x8), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x10), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x14), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x18), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x1c), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x20), 4);
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x24), 4);
+    const uint64_t callResult10 = arStream->m_pkOstr->Write(reinterpret_cast<const void*>(arTransf + 0x28), 4);
     return callResult10;
 }
 

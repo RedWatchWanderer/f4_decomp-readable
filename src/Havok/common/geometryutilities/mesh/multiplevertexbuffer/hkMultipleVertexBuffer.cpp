@@ -504,7 +504,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -912,34 +912,33 @@ void quickSortRecursive(
     int i, j;
     __declspec(align(16)) LockedElem str;
 
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
+    for (;;) {
+        i = h;
+        j = d;
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
+        do {
+            while (cmpLess(pArr[j], str)) j++;
+            while (cmpLess(str, pArr[i])) i--;
 
-        if (i >= j) {
-            if (i != j) {
-                LockedElem& a = pArr[i];
-                LockedElem& b = pArr[j];
-                __declspec(align(16)) LockedElem t = a;
-                a = b;
-                b = t;
+            if (i >= j) {
+                if (i != j) {
+                    LockedElem& a = pArr[i];
+                    LockedElem& b = pArr[j];
+                    __declspec(align(16)) LockedElem t = a;
+                    a = b;
+                    b = t;
+                }
+                i--;
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkMultipleVertexBuffer

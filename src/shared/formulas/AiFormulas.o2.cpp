@@ -695,7 +695,7 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
 
 extern float fVoiceRateBase_uValue_str;
 
-float AiFormulas_AVDeriveVoiceRate()
+float AiFormulas_AVDeriveVoiceRate(const ActorValueOwner* apActor, const ActorValueInfo& arInfo)
 {
     return fVoiceRateBase_uValue_str;
 }
@@ -705,7 +705,7 @@ float AiFormulas_AVDeriveVoiceRate()
 
 extern float fDefaultBowSpeedBonus_uValue_str;
 
-float AiFormulas_AVDeriveBowSpeedBonus()
+float AiFormulas_AVDeriveBowSpeedBonus(const ActorValueOwner* apActor, const ActorValueInfo& arInfo)
 {
     return fDefaultBowSpeedBonus_uValue_str;
 }
@@ -910,13 +910,13 @@ unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
     unsigned int level = 0;
     unsigned int i = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
-loop:
-    if (level != 0) return level;
-    IntelligenceThreshold* p = *entry;
-    if (auiIntelligenceValue >= p->threshold) level = i;
-    --entry;
-    --i;
-    if (i != 0) goto loop;
+    do {
+        if (level != 0) return level;
+        IntelligenceThreshold* p = *entry;
+        if (auiIntelligenceValue >= p->threshold) level = i;
+        --entry;
+        --i;
+    } while (i != 0);
     return level;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel

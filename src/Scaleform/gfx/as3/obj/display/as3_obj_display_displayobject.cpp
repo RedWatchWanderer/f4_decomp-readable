@@ -23,6 +23,8 @@
 #include "layout/fl_display_Sprite.h"
 #include "layout/fl_geom_Vector3D.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14222d770  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspathcommand.cpp:74
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_MakeClassTraits {
 namespace Scaleform
@@ -297,7 +299,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_44(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_44(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44(Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44_at_8 + obj->unknown010, result, obj, result);
 }
@@ -396,7 +398,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_4_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_4)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_4(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_4(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_4(Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_4_at_8 + obj->unknown010, result, obj, result);
 }
@@ -2406,7 +2409,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_10_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_10)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_10(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_10(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_10(Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_10_at_8 + obj->unknown010, result, obj, result);
 }
@@ -2854,7 +2858,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_11_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_11)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Sprite(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Sprite(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_11(Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_11_at_8 + obj->unknown010, result, obj, result);
 }
@@ -4069,7 +4073,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_3)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Graphics_3(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Graphics_3(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_3(Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_3_at_8 + obj->unknown010, result, obj, result);
 }
@@ -4676,7 +4680,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_22_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_22)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_22(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_22(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_22(Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_22_at_8 + obj->unknown010, result, obj, result);
 }
@@ -5842,7 +5847,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_2_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_2)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Loader_2(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Loader_2(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_2(Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_2_at_8 + obj->unknown010, result, obj, result);
 }
@@ -6887,7 +6892,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_12_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_12)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Graphics_12(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Graphics_12(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_12(Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_12_at_8 + obj->unknown010, result, obj, result);
 }
@@ -6963,7 +6968,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_5)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Loader_5(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Loader_5(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_5(Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_5_at_8 + obj->unknown010, result, obj, result);
 }
@@ -7154,7 +7159,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_15_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_15)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_15(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_15(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_15(Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_15_at_8 + obj->unknown010, result, obj, result);
 }
@@ -7638,7 +7643,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_17_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_17)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_17(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_17(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_17(Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_17_at_8 + obj->unknown010, result, obj, result);
 }
@@ -7941,7 +7946,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_18_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_18)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_18(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_18(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_18(Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_18_at_8 + obj->unknown010, result, obj, result);
 }
@@ -8317,7 +8322,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_19_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_19)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_19(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_19(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_19(Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_19_at_8 + obj->unknown010, result, obj, result);
 }
@@ -8423,7 +8428,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_20_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_20)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_20(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_20(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_20(Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_20_at_8 + obj->unknown010, result, obj, result);
 }

@@ -54,7 +54,7 @@ struct IVirtualMachine {
     virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
     virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
     virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
     virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
@@ -68,7 +68,7 @@ struct IVirtualMachine {
     virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
     virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -132,7 +132,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x2d, &tp.pPtr)) {
+            if (arVM->GetScriptObjectType(0x2d, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -143,11 +143,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0x2d, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x2d, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {
@@ -193,7 +193,7 @@ struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -207,7 +207,7 @@ struct IVirtualMachine {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetPolicy();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -271,7 +271,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0xe, &tp.pPtr)) {
+            if (arVM->GetScriptObjectType(0xe, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -282,11 +282,11 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetPolicy()->GetHandle(0xe, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0xe, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(&objPtr.ptr, obj, arVM->GetPolicy(), arVM);
+                BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(&objPtr.ptr, obj, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (objPtr.ptr) {

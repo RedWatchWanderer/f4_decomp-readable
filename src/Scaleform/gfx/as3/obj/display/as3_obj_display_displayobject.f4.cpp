@@ -9,6 +9,8 @@
 #include "shared/MemberFnPtr.h"
 #include "shared/ThunkInfo.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14222d520  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_42_Event {
 // src: PC_PDB_2019 0x14222d520
@@ -1301,7 +1303,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_display_BitmapData(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_long.adj;
@@ -3344,7 +3346,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_3(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_3.adj;
@@ -3518,7 +3520,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Scene(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_long.adj;
@@ -3978,7 +3980,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplayObjectContainer(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_long.adj;
@@ -6178,7 +6180,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_display_LoaderInfo(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ulong.adj;
@@ -7018,7 +7020,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_10(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10.adj;
@@ -8333,7 +8335,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_10(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_10.adj;
@@ -8802,7 +8804,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_3(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_3.adj;
@@ -9432,7 +9434,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_4(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_4.adj;
@@ -9655,7 +9657,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_13(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13.adj;
@@ -15127,7 +15129,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_19(
     const void*,
     VM_1422342f0& vm,
     const ThunkInfo_1422342f0& ti,
-    Value_1422342f0& result
+    Value_1422342f0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422342f0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19.adj;
@@ -15752,7 +15754,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_11(
     const void*,
     VM_142234790& vm,
     const ThunkInfo_142234790& ti,
-    Value_142234790& result
+    Value_142234790& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_142234790 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11.adj;
@@ -17586,7 +17588,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_display_MovieClip(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_long.adj;
@@ -23274,7 +23276,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_7(
     const void*,
     VM_1422383f0& vm,
     const ThunkInfo_1422383f0& ti,
-    Value_1422383f0& result
+    Value_1422383f0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422383f0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_7.adj;
@@ -23337,7 +23339,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_20(
     const void*,
     VM_142238460& vm,
     const ThunkInfo_142238460& ti,
-    Value_142238460& result
+    Value_142238460& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_142238460 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_20.adj;
@@ -23534,7 +23536,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FrameLabel(
     const void*,
     VM_1422386b0& vm,
     const ThunkInfo_1422386b0& ti,
-    Value_1422386b0& result
+    Value_1422386b0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422386b0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_long.adj;
@@ -23597,7 +23599,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_29(
     const void*,
     VM_142238740& vm,
     const ThunkInfo_142238740& ti,
-    Value_142238740& result
+    Value_142238740& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_142238740 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29.adj;
@@ -24608,7 +24610,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_9(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_9.adj;
@@ -24663,7 +24665,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_22(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_22.adj;
@@ -25425,7 +25427,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_31(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31.adj;

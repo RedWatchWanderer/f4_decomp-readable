@@ -1,4 +1,5 @@
 // Functions of bsshader/BSFaceCustomizationShader in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -6,6 +7,7 @@
 #include "shared/NiColorA.h"
 #include "types/BSTriShape.h"
 #include "types/BSReloadShaderI.h"
+#include "NiPoint3.h"
 
 // @f4 0x1428839a0  bsshader/BSFaceCustomizationShader.cpp:46
 namespace ns_BSFaceCustomizationShader_ctor {
@@ -20,19 +22,6 @@ public:
     float x;
     float y;
 };
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float x;
-    float y;
-    float z;
-};
-
-
 
 BSTriShape* BSGraphics_Utility_CreateTriShape(unsigned int uiNumTriangles, unsigned short* pIndices, unsigned int uiNumVertices,
     NiPoint3* pPositions, NiPoint2* pTexCoords, NiColorA* pColors, NiPoint3* pNormals, NiPoint3* pBinormals,

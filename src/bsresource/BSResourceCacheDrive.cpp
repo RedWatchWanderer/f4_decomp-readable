@@ -54,7 +54,7 @@ const void* BGSProcedureRangeExecState::BSResource_QCacheEventSource() const
 
 // @f4 0x141b886b0  bsresource/BSResourceCacheDrive.cpp:973
 // Does nothing (an empty override or callback).
-void BSResource_CacheDrive_Message()
+void BSResource_CacheDrive_Message(const char* apLogMessage)
 {
 }
 
@@ -893,7 +893,7 @@ struct Location
     virtual void Unk008();
     virtual void Unk010();
     // Checks the entry against the caller's data; returns 0 when it matches and fills both outputs.
-    virtual int32_t Unk018(void* data, Stream** first, Stream** second, bool flag, void* context);
+    virtual int32_t DoCreateStream(void* data, Stream** first, Stream** second, bool flag, void* context);
 
     uint32_t unk08;
     uint32_t unk0c;
@@ -1006,7 +1006,7 @@ inline int32_t TestCandidate(Location* candidate, void* data, Stream** first)
     Stream* second = 0;
     if (!data)
         return 2;
-    return candidate->Unk018(data, first, &second, false, 0);
+    return candidate->DoCreateStream(data, first, &second, false, 0);
 }
 
 // Tries each candidate in turn until one matches the owner's data, and remembers the match.
@@ -1023,7 +1023,7 @@ inline int32_t FindCandidate(Op* owner, CacheDrive* source, Stream** first)
             if (result == 0)
                 break;
             if (data != 0) {
-                result = entry->Unk018(data, first, &spare, false, 0);
+                result = entry->DoCreateStream(data, first, &spare, false, 0);
                 if (result == 0)
                     owner->pDestLocation = entry;
             } else {

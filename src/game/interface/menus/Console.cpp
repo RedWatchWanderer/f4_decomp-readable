@@ -53,6 +53,9 @@
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/ButtonEvent.h"
 
+template <class T0, class T1> class BSPointerHandle;
+template <int V0, int V1> class BSUntypedPointerHandle;
+
 // @f4 0x14125a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Console_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -413,7 +416,7 @@ void Console::ProcessHotkeyManagerInput()
 namespace ns_Console_GetVMBridge {
 extern void* Console_pVMBridge;
 
-void* Console_GetVMBridge()
+void* Console_GetVMBridge(bool abCreate)
 {
     return Console_pVMBridge;
 }
@@ -1878,20 +1881,18 @@ unsigned int Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char(const
     int iretIndex = -1;
     uint32_t i = aiStartIndex;
 
-    if (i >= isize)
-        goto done;
-    const ConsoleHotkey* pBuffer;
-scan:
-    if (iretIndex != -1)
-        goto done;
-    pBuffer = static_cast<const ConsoleHotkey*>(arArray.data);
-    const char* pValue = arValue;
-    if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
-        iretIndex = (int)i;
-    ++i;
-    if (i < isize)
-        goto scan;
-done:
+    if (i < isize) {
+        const ConsoleHotkey* pBuffer;
+        do {
+            if (iretIndex != -1)
+                break;
+            pBuffer = static_cast<const ConsoleHotkey*>(arArray.data);
+            const char* pValue = arValue;
+            if (_stricmp(pBuffer[i].Hotkey.pString ? pBuffer[i].Hotkey.pString : "", pValue) == 0)
+                iretIndex = (int)i;
+            ++i;
+        } while (i < isize);
+    }
     return iretIndex;
 }
 }   // namespace ns_Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char
@@ -2630,7 +2631,8 @@ static inline int CompareHandle(const BSPointerHandle_TESObjectREFR& a, const BS
 }
 
 // src: PC_PDB_2019 0x141260d60
-unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor(const RefArray& arArray, const BSPointerHandle_TESObjectREFR& arValue)
+unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor(const RefArray& arArray, const BSPointerHandle_TESObjectREFR& arValue,
+    const ArrayQuickSortFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int high = (int)arArray.size;
     unsigned int foundIndex = 0xFFFFFFFFu;

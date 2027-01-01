@@ -1191,13 +1191,13 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
     unsigned layerCount = 0;
     bool success = true;
     ID layerTexIDA[4], texIDA[4][128];
-    CustomizationBuffer* buffer = static_cast<CustomizationBuffer*>(apCustomizationBuffer);
-    memset(buffer, 0, sizeof(*buffer));
-    unsigned* flags = buffer->flags;
-    CustomizationBuffer::Color* colors = buffer->colors;
-    float* fblendMult = buffer->blend;
+    CustomizationBuffer* customization = static_cast<CustomizationBuffer*>(apCustomizationBuffer);
+    memset(customization, 0, sizeof(*customization));
+    unsigned* flags = customization->flags;
+    CustomizationBuffer::Color* colors = customization->colors;
+    float* fblendMult = customization->blend;
     // Texture indices immediately follow the layer weights.
-    unsigned* uitextureFlags = reinterpret_cast<unsigned*>(fblendMult + _countof(buffer->blend));
+    unsigned* uitextureFlags = reinterpret_cast<unsigned*>(fblendMult + _countof(customization->blend));
     ResetLayer resetLayer = { layerTexIDA, nullID };
     FillLayer fillLayer = { arFaceGenData, layerTexIDA, texIDA, uitextureFlags, layerCount };
     BGSTextureSet* ptexSet = arNPC.pHeadRelatedData ? arNPC.pHeadRelatedData->pFaceDetails : 0;
@@ -1325,8 +1325,8 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
             }
         }
     }
-    MemoryManager::AutoScrapBuffer scratch(layerCount * sizeof(StaticTexture::LoadDesc), 8);
-    StaticTexture::LoadDesc* loads = static_cast<StaticTexture::LoadDesc*>(scratch.pPtr);
+    MemoryManager::AutoScrapBuffer buffer(layerCount * sizeof(StaticTexture::LoadDesc), 8);
+    StaticTexture::LoadDesc* loads = static_cast<StaticTexture::LoadDesc*>(buffer.pPtr);
     unsigned slices = abForceMaxLayers ? 128 : layerCount;
     for (unsigned uimapIndex = 0; uimapIndex < 4 && success; ++uimapIndex) {
         unsigned count = 0;
@@ -1797,49 +1797,6 @@ bool BSFaceGenUtils::CreateHeadForNPC(TESNPC* apNPC, NiPointer<BSFaceGenNiNode>&
 // @f4 0x14068b3b0  shared/facegen/BSFaceGenUtils.cpp:1288
 namespace ns_BSFaceGenUtils_BuildHeadNodeForNPC {
 class NiCloningProcess;
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& aspObject)
-    {
-        if (m_pObject != aspObject.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = aspObject.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {

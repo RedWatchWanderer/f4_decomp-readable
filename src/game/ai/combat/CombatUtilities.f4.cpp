@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
@@ -552,18 +555,18 @@ public:
 // src: PC_PDB_2019 0x1410b4720
 bool CombatUtilities::CheckNavmeshLineOfSight(BSPathingLocation& arStartLocation, const NiPoint3& arEndLocation)
 {
-    BSPathingLocation location;
+    BSPathingLocation intersection;
     bool result = false;
     if (arStartLocation.ResolveNavMeshInfo() && arStartLocation.HasNavMeshData())
     {
-        BSFastNavmeshEdgeLocation intersection;
+        BSFastNavmeshEdgeLocation edgeLocation;
         CombatNavmeshUtilities::CheckNavmeshLineOfSightFilter filter;
-        result = CombatNavmeshUtilities::CheckNavmeshLineOfSight(arStartLocation, arEndLocation, intersection, filter);
-        location = BSPathingLocation(intersection.Location, BSNavmesh_QNavmeshInfo(intersection.pNavMesh), intersection.usTriangle);
+        result = CombatNavmeshUtilities::CheckNavmeshLineOfSight(arStartLocation, arEndLocation, edgeLocation, filter);
+        intersection = BSPathingLocation(edgeLocation.Location, BSNavmesh_QNavmeshInfo(edgeLocation.pNavMesh), edgeLocation.usTriangle);
     }
     else
     {
-        location = arStartLocation;
+        intersection = arStartLocation;
     }
     return result;
 }
@@ -759,26 +762,6 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
 namespace ns_CalculateLOSInternal {
 #define g_vectorfConstants g_vectorfConstants_2
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 operator+(const NiPoint3 &p) const {
-    return NiPoint3(x + p.x, y + p.y, z + p.z);
-  }
-  NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 class hknpBodyId {
 public:
   unsigned m_value;
@@ -939,33 +922,6 @@ namespace ns_CalculateAnticipatedPathLocation {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, the copy constructor and assignment it declares, operator+=)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator-); a point held in one SSE register,
 // 16-byte aligned, as its size and the game's aligned copies show

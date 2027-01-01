@@ -22,6 +22,7 @@
 #include "types/ActorMover.h"
 #include "types/BGSKeyword.h"
 #include "types/CombatDelegateBase.h"
+#include "NiPointer.h"
 
 // @f4 0x140846430  game/ai/combat/CombatBehaviorChargingMovement.cpp:383
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -253,35 +254,6 @@ public:
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
             DeleteSelf();
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -925,36 +897,6 @@ class Actor : public TESForm, public BSHandleRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -1450,35 +1392,6 @@ public:
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
             DeleteSelf();
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
 };
 
 struct BSIntrusiveRefCounted

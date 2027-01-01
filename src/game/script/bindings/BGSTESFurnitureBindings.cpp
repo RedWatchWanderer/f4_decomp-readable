@@ -295,7 +295,7 @@ inline bool IsObject(const Variable* value)
 
 // True when the value holds a non-null object whose type the registry
 // accepts as type 0x2a.
-bool BSScript_TypeTraits_TESFurniture_TypeMatches(Variable* akVar)
+bool BSScript_TypeTraits_TESFurniture_TypeMatches(Variable* akVar, BSScript::IVirtualMachine&)
 {
     if (IsObject(akVar))
     {

@@ -38,7 +38,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual Object4* vf10(int, int);
+    virtual Object4* Alloc(int, int);
 };
 
 struct Scaleform_Render_ContextImpl_NonlocalCloneArg
@@ -60,7 +60,7 @@ void* Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(Object4*, void*);
 
 void Context::CreateEntry(Scaleform_Render_ContextImpl_NonlocalCloneArg* source)
 {
-    Object4* result = (Object4*)(pHeap->vf10(0xa0, 0));
+    Object4* result = (Object4*)(pHeap->Alloc(0xa0, 0));
     {
         void* tmp;
         if (result != 0)

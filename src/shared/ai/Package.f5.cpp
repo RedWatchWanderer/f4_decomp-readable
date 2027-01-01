@@ -1,4 +1,6 @@
 // Functions of shared/ai/Package in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include <math.h>
@@ -20,18 +22,11 @@
 namespace ns_TESPackage_IsActorAtSecondLocation {
 class AIProcess;
 class Actor;
-class NiPoint3;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESPackage;
 class TESWorldSpace;
 
-class NiPoint3 {
-public:
-    float x,y,z;
-    NiPoint3(const NiPoint3 &p) : x(p.x),y(p.y),z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) { x=p.x; y=p.y; z=p.z; return *this; }
-};
 struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();

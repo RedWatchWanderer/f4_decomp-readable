@@ -23,7 +23,6 @@ bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, c
 
 // @f4 0x142557f50  bspathfinding/BSPathingNodeGenerator.cpp:333
 namespace ns_PathSmootherAddNodeForWaterPath_operator_call {
-struct NiPoint3 { float x, y, z; };
 
 struct BSFastNavmeshEdgeLocation
 {

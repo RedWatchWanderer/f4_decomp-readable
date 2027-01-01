@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor_Combat in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -2327,12 +2328,12 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(BSPointerHandle<Actor>(hCurrentCombatTarget), sptarget);
     if (sptarget)
     {
-        BGSObjectInstanceT<TESObjectWEAP> instance = GetCurrentItem<TESObjectWEAP, 43>(aEquipIndex);
+        BGSObjectInstanceT<TESObjectWEAP> weapon = GetCurrentItem<TESObjectWEAP, 43>(aEquipIndex);
         SpellItem* pspell = 0;
-        BGSObjectInstance attacker(this, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kApplyWeaponSwingSpell, sptarget, &attacker, &instance, &pspell);
+        BGSObjectInstance instance(this, 0);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kApplyWeaponSwingSpell, sptarget, &instance, &weapon, &pspell);
         if (pspell)
-            sptarget->ApplySpell(pspell, this, static_cast<TESBoundObject*>(instance.pObject));
+            sptarget->ApplySpell(pspell, this, static_cast<TESBoundObject*>(weapon.pObject));
     }
 }
 }   // namespace ns_Actor_WeaponSwingCallBack
@@ -2904,12 +2905,6 @@ public:
 };
 
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-};
 
 class MovementTweenerInterface {
 public:

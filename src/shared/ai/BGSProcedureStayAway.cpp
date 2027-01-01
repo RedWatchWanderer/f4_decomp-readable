@@ -34,6 +34,8 @@
 #include "types/TESPackage.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1400275f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureStayAway_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1224,7 +1226,8 @@ namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_Arra
 
 struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
+int Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -1267,7 +1270,8 @@ struct BSTArray {
     int iSize;
 };
 
-bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway(BSTArray* arArray, int* arValue)
+bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway(BSTArray* arArray, int* arValue,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     unsigned int count = (unsigned int)arArray->iSize;
     int found = -1;

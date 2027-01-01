@@ -8,6 +8,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e246e0  game/ai/ActorStateManager.cpp:428
 // ActorStateManager::SetStatesAfterAction: after an action runs, puts the actor into the state the action's
@@ -96,60 +97,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignments, the conversion, the
-// dereference, Acquire and Release with their parameters)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { Acquire(apObject); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pPrevious = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pPrevious);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            TObject* pPrevious = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pPrevious);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PC_PDB_2019 0x140e256f0 (Add); src: PDB 1.10.155 (class template, its bases, Add and its parameter)
 template <class T, class TAllocator>

@@ -2860,12 +2860,11 @@ extern "C" unsigned __int64 ExtraDataList_GetOwner(unsigned __int64 arg);
 unsigned __int64 BGSInventoryItem::GetOwnerForm() {
     BGSInventoryItem_Stack* node = spStackData;
     unsigned __int64 result = 0;
-loop_head:
-    if (!node) goto done;
-    result = ExtraDataList_GetOwner(node->spExtra);
-    node = node->spNextStack;
-    if (!result) goto loop_head;
-done:
+    do {
+        if (!node) break;
+        result = ExtraDataList_GetOwner(node->spExtra);
+        node = node->spNextStack;
+    } while (!result);
     return result;
 }
 }   // namespace ns_BGSInventoryItem_GetOwnerForm

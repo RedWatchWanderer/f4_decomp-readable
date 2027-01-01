@@ -177,8 +177,8 @@ bool NiStepFloatKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& 
         memcpy_s(pkNewKeys, uiDestSize, pkStepFloatKeys, uiInsertAt * sizeof(NiStepFloatKey));
         if (uiNumKeys > uiInsertAt)
         {
-            unsigned int uiSize = (uiNumKeys - uiInsertAt) * sizeof(NiStepFloatKey);
-            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiSize, &pkStepFloatKeys[uiInsertAt], uiSize);
+            uiDestSize = (uiNumKeys - uiInsertAt) * sizeof(NiStepFloatKey);
+            memcpy_s(&pkNewKeys[uiInsertAt + 1], uiDestSize, &pkStepFloatKeys[uiInsertAt], uiDestSize);
         }
 
         float f = GenInterpDefault(fTime, pkStepFloatKeys, STEPKEY, uiNumKeys, sizeof(NiStepFloatKey));

@@ -20,6 +20,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413e58b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScrollItemBindings_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -964,7 +966,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x1a)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {
@@ -1151,7 +1153,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
-bool __fastcall CheckSlot(void* akVar) {
+bool __fastcall CheckSlot(void* akVar, BSScript::IVirtualMachine&) {
     bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {

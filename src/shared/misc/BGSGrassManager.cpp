@@ -913,10 +913,6 @@ template <class Traits> struct REntryCache {
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 namespace BSModelDB {
 struct DBTraits;
 }
@@ -1119,11 +1115,6 @@ public:
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 namespace BSModelDB {
 struct DBTraits;
 }

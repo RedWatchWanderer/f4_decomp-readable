@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathingLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include <float.h>
@@ -377,14 +379,6 @@ BSPathingLocation* BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation* loo
 
 // @f4 0x142489070  bspathfinding/BSPathingLocation.cpp:142
 namespace ns_BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSPathingCell {
 public:

@@ -48,6 +48,9 @@
 #include "types/NiPick.h"
 #include "enums/Interface3D.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace Interface3D { class Renderer; }
+
 // @f4 0x140ae5890  game/interface/Interface3DRenderer.cpp:225
 namespace ns_Interface3D_Renderer_KillSDM {
 class MemoryManager {
@@ -2894,17 +2897,17 @@ NiCamera *Renderer::SetupCamera(float afFOV, float afAspect, float aNear, float 
   fr.m_fNear = aNear;
   fr.m_fFar = aFar;
   pcamera->m_fMaxFarNearRatio = aFar / aNear;
-  float u = tanf(DEG_TO_RAD_Interface3DRenderer * afFOV * 0.15f);
+  float theta = tanf(DEG_TO_RAD_Interface3DRenderer * afFOV * 0.15f);
   fr.m_bOrtho = false;
-  fr.m_fLeft = -(u * afAspect);
-  fr.m_fRight = u * afAspect;
-  fr.m_fBottom = -u;
-  fr.m_fTop = u;
+  fr.m_fLeft = -(theta * afAspect);
+  fr.m_fRight = theta * afAspect;
+  fr.m_fBottom = -theta;
+  fr.m_fTop = theta;
   NiCamera_SetViewFrustum(pcamera, fr);
   NiCamera_LookAtWorldPoint(pcamera, NiPoint3(0.0f, 1.0f, 0.0f), NiPoint3(0.0f, 0.0f, 1.0f));
   pcamera->m_fMinNearPlaneDist = 1.0f;
-  NiUpdateData kData;
-  NiAVObject_Update(pcamera, kData);
+  NiUpdateData u;
+  NiAVObject_Update(pcamera, u);
   pcamera->m_fLODAdjust = 0.0f;
   return pcamera;
 }
@@ -4206,7 +4209,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Interface3D(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_Interface3D(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<Interface3D::Renderer*,Interface3D::Renderer*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -4244,7 +4248,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSGeometry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSGeometry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSGeometry>,NiPointer<BSGeometry> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

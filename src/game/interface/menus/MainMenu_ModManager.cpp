@@ -52,6 +52,8 @@
 #include "layout/BSUserContent_ReleaseNote.h"
 #include "layout/HandleListHead_HandleList.h"
 
+namespace ModManager { struct DownloadImageRequest; }
+
 // @f4 0x140b5f400  bsmain/BSModelDB.h:365
 namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -6031,7 +6033,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ModManager_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ModManager_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<ModManager::DownloadImageRequest*,ModManager::DownloadImageRequest*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -11078,7 +11081,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent(void*, void* _Ptr)
+void std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11097,7 +11100,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void* _Ptr)
+void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

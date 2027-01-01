@@ -42,6 +42,8 @@
 #include "layout/BSTLocklessQueue_PtrMultiProdCons_BSSubBehaviorGraphSingletonData.h"
 #include "layout/hkStringPtr.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141710800  bsanimation/BSSubBehaviorGraphSingleton.cpp:31
 namespace ns_SharedBehaviorGraphData_ctor {
 extern const unsigned char BSTScatterTableKernel_deadbeef_hkbAnimationBindingWithTriggers;
@@ -1453,7 +1455,7 @@ struct BSTArray_BSFixedString
 
 bool operator_eq_BSFixedString_char(void** entry, void* value);
 
-bool IsInArray_hkStringPtr(BSTArray_BSFixedString* arArray, void** arValue)
+bool IsInArray_hkStringPtr(BSTArray_BSFixedString* arArray, void** arValue, const ArrayEqualFunctor<BSFixedString,hkStringPtr>& arFunctor)
 {
     uint32_t index = 0;
     uint32_t count = arArray->iSize;

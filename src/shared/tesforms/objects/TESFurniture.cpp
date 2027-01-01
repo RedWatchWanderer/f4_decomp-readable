@@ -44,6 +44,7 @@
 #include "types/WorkbenchData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -606,10 +607,6 @@ class RefBase
 public:
     virtual ~RefBase();
     char pad8[0x48];
-};
-
-class TESObjectREFR : public RefBase, public IKeywordFormBase
-{
 };
 
 class FurnitureBase

@@ -827,11 +827,9 @@ struct BSCompoundFrustum {
 extern "C" void BSCompoundFrustum_StartGroupUnion(BSCompoundFrustum* self)
 {
     int next = self->iFreeOp + 1;
-    if (next < self->kFunctionOperators_iSize) {
-        goto skip;
+    if (next >= self->kFunctionOperators_iSize) {
+        BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&self->kFunctionOperators_pBuffer, self->kFunctionOperators_iSize + 10);
     }
-    BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&self->kFunctionOperators_pBuffer, self->kFunctionOperators_iSize + 10);
-skip:
     uint64_t idx = static_cast<uint32_t>(self->iFreeOp);
     self->bPrethreaded = 0;
     self->kFunctionOperators_pBuffer[idx * 3] = 5;
@@ -1549,10 +1547,10 @@ struct BSCompoundFrustum
     uint32_t kViewFrustum_m_uiActivePlanes;
     uint8_t unk94[0x2c];
     uint32_t iFreePlane;
-    void GetActivePlaneState(uint32_t* __restrict values);
+    void GetActivePlaneState(uint32_t* __restrict values, unsigned int auiBufferSize);
 };
 
-void BSCompoundFrustum::GetActivePlaneState(uint32_t* __restrict apPlaneState)
+void BSCompoundFrustum::GetActivePlaneState(uint32_t* __restrict apPlaneState, unsigned int auiBufferSize)
 {
     uint32_t limit = iFreePlane;
     apPlaneState[0] = kViewFrustum_m_uiActivePlanes;
@@ -1592,10 +1590,10 @@ struct BSCompoundFrustum
     uint32_t kViewFrustum_m_uiActivePlanes;
     uint8_t unk94[0x2c];
     uint32_t iFreePlane;
-    void SetActivePlaneState(uint32_t* values);
+    void SetActivePlaneState(uint32_t* values, unsigned int auiBufferSize);
 };
 
-void BSCompoundFrustum::SetActivePlaneState(uint32_t* apPlaneState)
+void BSCompoundFrustum::SetActivePlaneState(uint32_t* apPlaneState, unsigned int auiBufferSize)
 {
     uint32_t limit = iFreePlane;
     kViewFrustum_m_uiActivePlanes = apPlaneState[0];

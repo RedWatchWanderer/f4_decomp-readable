@@ -380,19 +380,16 @@ void NiTCBRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
     NiTCBRotKey_CalculateDVals(keys, keys, reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(keys) + 0x40));
 
     unsigned int uiNumKeysM1 = count - 1;
-    if (uiNumKeysM1 <= 1)
-        goto tail;
-
-    NiTCBRotKey* current = keys;
-    uint64_t loopCount = static_cast<uint64_t>(uiNumKeysM1 - 1);
-    do {
-        NiTCBRotKey* next = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(current) + 0x40);
-        NiTCBRotKey_CalculateDVals(next, current, reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(current) + 0x80));
-        current = next;
-        --loopCount;
-    } while (loopCount != 0);
-
-tail:
+    if (uiNumKeysM1 > 1) {
+        NiTCBRotKey* current = keys;
+        uint64_t loopCount = static_cast<uint64_t>(uiNumKeysM1 - 1);
+        do {
+            NiTCBRotKey* next = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(current) + 0x40);
+            NiTCBRotKey_CalculateDVals(next, current, reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(current) + 0x80));
+            current = next;
+            --loopCount;
+        } while (loopCount != 0);
+    }
     NiTCBRotKey* tail = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(keys) + (static_cast<size_t>(uiNumKeysM1) << 6));
     NiTCBRotKey* prev = reinterpret_cast<NiTCBRotKey*>(reinterpret_cast<uint8_t*>(keys) + (static_cast<size_t>(count - 2) << 6));
     NiTCBRotKey_CalculateDVals(tail, prev, tail);

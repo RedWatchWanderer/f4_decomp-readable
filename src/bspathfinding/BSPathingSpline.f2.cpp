@@ -1,4 +1,7 @@
 // Functions of bspathfinding/BSPathingSpline in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -25,18 +28,6 @@ void BSPathingSpline::FindTangentOnSpline(float afParameter, NiPoint3& arReturnT
 
 // @f4 0x1424d6370  bspathfinding/BSPathingSpline.cpp:110
 namespace ns_BSPathingSpline_FindTangentAndAccelerationOnSpline {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator*(float fScalar) const { return NiPoint3(x * fScalar, y * fScalar, z * fScalar); }
-};
 
 class BSPathingSpline {
 public:
@@ -65,8 +56,6 @@ void BSPathingSpline::FindTangentAndAccelerationOnSpline(float afParameter, NiPo
 
 // @f4 0x1424d64d0  bspathfinding/BSPathingSpline.cpp:124
 namespace ns_BSPathingSpline_FindCurvatureOnSpline {
-
-class NiPoint3 { public: float x, y, z; float Length() const { return sqrtf(x * x + y * y + z * z); } };
 
 class BSPathingSpline {
 public:
@@ -147,23 +136,6 @@ float BSPathingSpline_ApproxLength(const CubicPath *path, float afStartParam, fl
 
 // @f4 0x1424d67b0  bspathfinding/BSPathingSpline.cpp:71
 namespace ns_BSPathingSpline_ApproxXYLength {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator+(const NiPoint3 &p) const {
-    return NiPoint3(x + p.x, y + p.y, z + p.z);
-  }
-  NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
 
 class BSPathingSpline {
 public:

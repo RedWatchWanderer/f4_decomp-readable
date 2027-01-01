@@ -279,11 +279,11 @@ void bhkCharacterStateInAir::Update(bhkCharacterController& arInput)
         fgravityMult = fInAirFallingCharGravityMult_uValue_str;
     if (arInput.GetWorld())
     {
-        const hkVector4f& gravity = arInput.GetWorld()->GetGravity();
-        hkVector4f acceleration;
-        acceleration.setMul(hkSimdFloat32(fgravityMult * arInput.fGravity), gravity);
+        const hkVector4f& worldGravity = arInput.GetWorld()->GetGravity();
+        hkVector4f gravity;
+        gravity.setMul(hkSimdFloat32(fgravityMult * arInput.fGravity), worldGravity);
         arInput.OutVelocity.addMul(hkSimdFloat32::fromFloat(arInput.StepInfo.m_deltaTime.ref()),
-                                   acceleration);
+                                   gravity);
     }
     arInput.UpdateFalling();
 }

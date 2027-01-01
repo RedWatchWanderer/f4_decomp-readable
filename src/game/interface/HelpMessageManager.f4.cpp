@@ -212,7 +212,7 @@ struct Entry
 class HelpMessageManager
 {
 public:
-    void HelpMessageManager_Revert();
+    void HelpMessageManager_Revert(BGSLoadGameBuffer*);
 
     char pad00[0x20];
     BSTArrayHeapAllocator allocator;    // 0x20
@@ -223,7 +223,7 @@ public:
     BSSpinLock HelpMessageArrayLock;                    // 0x40
 };
 
-void HelpMessageManager::HelpMessageManager_Revert()
+void HelpMessageManager::HelpMessageManager_Revert(BGSLoadGameBuffer*)
 {
     BSAutoLock guard(&HelpMessageArrayLock);
     if (allocator.data)

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <float.h>
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c78df0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:253
 struct Object;
@@ -136,114 +136,18 @@ void NiPSysSpawnModifier_RegisterStreamables(void)
 
 // @f4 0x141c78f90  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:297
 uint64_t NiPSysModifier_SaveBinary();
-class DispatchInterface_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_4f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_6d {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_8b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_a9 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_c7 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_e5 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface_103 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t NiPSysSpawnModifier_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x30, 2);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
-    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(self + 0x34, 4);
-    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
-    layout::NiBinaryStream* value10 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->Invoke(self + 0x38, 2);
-    value10->m_uiAbsoluteCurrentPos = (value10->m_uiAbsoluteCurrentPos + callResult4);
-    layout::NiBinaryStream* value14 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_8b*>(value14)->Invoke(self + 0x3a, 2);
-    value14->m_uiAbsoluteCurrentPos = (value14->m_uiAbsoluteCurrentPos + callResult5);
-    layout::NiBinaryStream* value18 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_a9*>(value18)->Invoke(self + 0x3c, 4);
-    value18->m_uiAbsoluteCurrentPos = (value18->m_uiAbsoluteCurrentPos + callResult6);
-    layout::NiBinaryStream* value22 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_c7*>(value22)->Invoke(self + 0x40, 4);
-    value22->m_uiAbsoluteCurrentPos = (value22->m_uiAbsoluteCurrentPos + callResult7);
-    layout::NiBinaryStream* value26 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_e5*>(value26)->Invoke(self + 0x44, 4);
-    value26->m_uiAbsoluteCurrentPos = (value26->m_uiAbsoluteCurrentPos + callResult8);
-    layout::NiBinaryStream* value30 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult9 = reinterpret_cast<DispatchInterface_103*>(value30)->Invoke(self + 0x48, 4);
-    value30->m_uiAbsoluteCurrentPos = (value30->m_uiAbsoluteCurrentPos + callResult9);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x34), 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x38), 2);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x3a), 2);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x3c), 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x40), 4);
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x44), 4);
+    const uint64_t callResult9 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x48), 4);
     return callResult9;
 }
 

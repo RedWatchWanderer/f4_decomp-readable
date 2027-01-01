@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/Projectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -82,6 +84,10 @@
 #include "layout/NiPointer_bhkNPCollisionObject.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/Projectile.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
+namespace InventoryKill { struct Event; }
+class ProjectileBeginUpdateEvent;
 
 // @f4 0x140fc80e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -3713,14 +3719,6 @@ bool Projectile::IsPermanent() const
 
 // @f4 0x140fcecf0  game/ai/combat/Projectile.cpp:4201
 namespace ns_Projectile_GetConeEndpoints {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator*(float afScale) const { return NiPoint3(x * afScale, y * afScale, z * afScale); }
-    NiPoint3 operator+(const NiPoint3& arPoint) const { return NiPoint3(x + arPoint.x, y + arPoint.y, z + arPoint.z); }
-    float x, y, z;
-};
 
 extern const float TWOPI_Projectile;
 
@@ -3837,20 +3835,6 @@ bool bhkPickData::Projectile_PickSceneGraph(NodeList* apObject, bool abIgnoreHea
 // @f4 0x140fcf5a0  game/ai/combat/Projectile.cpp:4758
 namespace ns_Projectile_FindBlastNodes {
 // src: PC_PDB_2019 0x140fcf5a0
-
-
-struct NiPoint3 {
-	float x, y, z;
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-	NiPoint3& operator=(const NiPoint3& o)
-	{
-		x = o.x;
-		y = o.y;
-		z = o.z;
-		return *this;
-	}
-};
 
 
 struct NiRTTI {
@@ -4736,21 +4720,6 @@ namespace ns_Projectile_Move_NiPoint3 {
 // src: PC_PDB_2019 0x140fd25a0 (function name, parameter name)
 // src: PDB 1.10.155 (class, base, member, method, parameter, local and function names, layouts)
 
-// src: PDB 1.10.155 (members, the default constructor and the sum with their parameters); a private stand-in until
-// include/ has it
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (the union's array member, SetXMVector and its parameter, with the body of the game's own copy
 // 0x14000b180); the union's other member is not used here
@@ -9383,7 +9352,8 @@ void BSTArray_ConstructItems_BSPointerHandleSmartPointer(BSTArray* table, uint32
 namespace ns_Find_InventoryKill_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_InventoryKill_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_InventoryKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InventoryKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_InventoryKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InventoryKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<InventoryKill::Event>*,BSTEventSink<InventoryKill::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9421,7 +9391,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<ProjectileBeginUpdateEvent>*,BSTEventSink<ProjectileBeginUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

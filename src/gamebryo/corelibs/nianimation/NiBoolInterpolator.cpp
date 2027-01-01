@@ -14,7 +14,6 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiBoolKey.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
 #include "layout/NiBoolInterpolator.h"
 #include "layout/NiPointer_NiBoolData.h"
 
@@ -59,15 +58,6 @@ void NiBoolInterpolator::CopyMembers(NiBoolInterpolator* pkDest, NiCloningProces
 
 // @f4 0x141c33ed0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:250
 uint64_t NiKeyBasedInterpolator_LoadBinary();
-class DispatchInterface_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 uint64_t NiStream_ResolveLinkID(NiStream*);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -76,15 +66,13 @@ struct InterlockedWord4At8 {
 class DispatchInterface_64 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 uint64_t NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    layout::NiBinaryStream* value261 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface_31*>(value261)->Invoke(reinterpret_cast<uint64_t>(self) + 0x18, 1);
-    value261->m_uiAbsoluteCurrentPos = (value261->m_uiAbsoluteCurrentPos + callResult491);
+    kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 1);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
     NiBoolData* value641 = self->m_spBoolData.m_pObject;
     if (reinterpret_cast<uint64_t>(value641) == callResult591) {
@@ -102,7 +90,7 @@ uint64_t NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStrea
                 return callResult591;
             } else {
                 const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                const uint64_t callResult1001 = reinterpret_cast<DispatchInterface_64*>(value641)->Invoke();
+                const uint64_t callResult1001 = reinterpret_cast<DispatchInterface_64*>(value641)->DeleteThis();
                 return callResult1001;
             }
         }

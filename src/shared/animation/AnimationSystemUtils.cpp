@@ -1,4 +1,7 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <atomic>
@@ -275,14 +278,6 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
 
 // @f4 0x1407ffe10  shared/animation/AnimationSystemUtils.cpp:390
 namespace ns_AnimationSystemUtils_SumAnimationDataToTime {
-// A point (three floats), copied float by float.
-struct NiPoint3 {
-    float x;   // 00
-    float y;   // 04
-    float z;   // 08
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
 
 
 class P_FE10Source;
@@ -334,22 +329,6 @@ bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* arClipData, Me
 
 // @f4 0x140800520  shared/animation/AnimationSystemUtils.cpp:503
 namespace ns_AnimationSystemUtils_GetAnimationTranslation {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x; y = p.y; z = p.z; return *this;
-    }
-    NiPoint3 operator-(const NiPoint3& p) const {
-        return NiPoint3(x - p.x, y - p.y, z - p.z);
-    }
-    NiPoint3 operator*(float weight) const {
-        return NiPoint3(x * weight, y * weight, z * weight);
-    }
-    void operator+=(const NiPoint3& p) { x += p.x; y += p.y; z += p.z; }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct BSTInterpolatorData_NiPoint3 {
     unsigned __int64 InterpolatorDataA;
@@ -410,37 +389,6 @@ bool AnimationSystemUtils_GetAnimationTranslation(const MotionBlend* arClipData,
 
 // @f4 0x140800dc0  shared/animation/AnimationSystemUtils.cpp:628
 namespace ns_AnimationSystemUtils_GetTranslationFromClipData {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-  NiPoint3(const NiPoint3 &pt) : x(pt.x), y(pt.y), z(pt.z) {}
-  NiPoint3 &operator=(const NiPoint3 &pt) {
-    x = pt.x;
-    y = pt.y;
-    z = pt.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &pt) const {
-    return NiPoint3(x - pt.x, y - pt.y, z - pt.z);
-  }
-  NiPoint3 &operator*=(float fScalar) {
-    x *= fScalar;
-    y *= fScalar;
-    z *= fScalar;
-    return *this;
-  }
-  NiPoint3 &operator-=(const NiPoint3 &pt) {
-    x -= pt.x;
-    y -= pt.y;
-    z -= pt.z;
-    return *this;
-  }
-  NiPoint3 operator*(float fScalar) const {
-    return NiPoint3(x * fScalar, y * fScalar, z * fScalar);
-  }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 struct BSTInterpolatorData_NiPoint3 {
@@ -520,21 +468,6 @@ void GetTranslationFromClipData(const BSScrapArray<UtilsClipData> &arClipData,
 
 // @f4 0x140800fc0  shared/animation/AnimationSystemUtils.cpp:648
 namespace ns_AnimationSystemUtils_GetVelocityFromClipData {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x; y = p.y; z = p.z; return *this;
-    }
-    NiPoint3 operator-(const NiPoint3& p) const {
-        return NiPoint3(x - p.x, y - p.y, z - p.z);
-    }
-    NiPoint3 operator*(float weight) const {
-        return NiPoint3(x * weight, y * weight, z * weight);
-    }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct MotionSamples {
     unsigned __int64 taggedData;
@@ -758,12 +691,6 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
 
 // @f4 0x1408019b0  shared/animation/AnimationSystemUtils.cpp:1593
 namespace ns_AnimationSystemUtils_GetAnimationEndpoint_NiQuaternion {
-// A three component vector scaled in place.  src: reasoned name
-struct NiPoint3 {
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
 
 // The object the measurement is taken from.  src: reasoned name
 struct MeasuredObject {
@@ -794,19 +721,6 @@ bool ScaleByMeasurement(float afScale, MeasuredObject* arClipData, NiPoint3* arE
 // @f4 0x140801a40  shared/animation/AnimationSystemUtils.cpp:1618
 namespace ns_AnimationSystemUtils_GetAnimationEndpoint {
 static const float sampleInterval = 0.03333f;
-struct NiPoint3 {
-  float x, y, z;
-  void operator*=(float factor) {
-    x *= factor;
-    y *= factor;
-    z *= factor;
-  }
-  void operator-=(const NiPoint3 &other) {
-    x -= other.x;
-    y -= other.y;
-    z -= other.z;
-  }
-};
 struct NiPoint4 {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {
@@ -2196,7 +2110,7 @@ struct ProcessLists {
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // Updates every actor in the list.
-void QueuedTextDataCallback() {
+void QueuedTextDataCallback(void*) {
     Array<Actor*>& actors = BSTSingletonSDMBase_pinstanceS_TESDataHandler->actors;
     for (Array<Actor*>::It it = actors.begin(), last = actors.end(); it != last; ++it) {
         Actor* actor = *it;

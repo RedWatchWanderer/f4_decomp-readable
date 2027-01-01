@@ -31,6 +31,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTOptional_HUDSubtitleDisplayData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class HUDSubtitleDisplayEvent;
+
 // @f4 0x140ad5aa0  game/interface/hud/HUDSubtitleText.cpp:144
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* self, int a, float b);
 extern "C" void BSGFxShaderFXTarget_SetUseAlphaForDropshadow(void* self, bool a);
@@ -207,7 +210,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_HUDSubtitleDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_HUDSubtitleDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >*,BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -245,7 +249,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDSubtitleDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_HUDSubtitleDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDSubtitleDisplayEvent>*,BSTEventSink<HUDSubtitleDisplayEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

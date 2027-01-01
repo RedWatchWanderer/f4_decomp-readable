@@ -9,6 +9,8 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 
+struct FindAvoidBoxOperationByNumericID;
+
 // @f4 0x1425309f0  bspathfinding/MovementAvoidBoxManager.cpp:103
 namespace ns_MovementAvoidBoxManager_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -213,7 +215,8 @@ bool MovementAvoidBoxManager::RemoveOperation(uint32_t aiSenderID)
 
 // @f4 0x142531670  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+    const FindAvoidBoxOperationByNumericID& arFunctor) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {

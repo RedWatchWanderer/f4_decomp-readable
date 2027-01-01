@@ -26,7 +26,6 @@
 namespace ns_BGSPrimitive_Copy {
 struct BGSPrimitive;
 struct Localm18;
-struct NiPoint3;
 
 struct BGSPrimitive
 {
@@ -43,13 +42,6 @@ struct Localm18
 	unsigned int u4;
 	unsigned int u8;
 	unsigned int uc;
-};
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
 };
 
 extern unsigned int NiColorA_BLACK;

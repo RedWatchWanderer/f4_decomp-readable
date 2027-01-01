@@ -1245,7 +1245,7 @@ struct RecordStream
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual int unk28(uint32_t size, uint16_t* data);
+    virtual int Write(uint32_t size, uint16_t* data);
 
     uint64_t unk08_;
     WriteBuffer* upStreamBuffer;
@@ -1277,7 +1277,7 @@ static __forceinline bool writeWord(RecordStream* stream, uint16_t word)
         ++buffer->pHead;
         return true;
     }
-    if (stream->unk28(2, &word) != 0)
+    if (stream->Write(2, &word) != 0)
         return false;
     return true;
 }
@@ -3690,7 +3690,6 @@ uint32_t GameScript_FindRefrObjVisitor_operator_call(FindRefrObjVisitor* p0, voi
 // @f4 0x1412e7050  game/script/BGSGameScriptHandlePolicy.cpp:371
 namespace ns_GameScript_FindUniqueIDVisitor_operator_call {
 struct Object;
-struct TESObjectREFR;
 struct Object3;
 struct Object4;
 struct NiRefObject;
@@ -3700,12 +3699,6 @@ struct Object
     TESObjectREFR* pRefr; // +0x0
     int eResult; // +0x8
     uint16_t usUniqueID; // +0xc
-};
-
-struct TESObjectREFR
-{
-    uint8_t pad0[0x14];
-    int iFormID; // +0x14
 };
 
 struct Object3
@@ -3851,27 +3844,27 @@ public:
         do
         {
             if (pEntry->kKey == kKey)
-                goto found;
+            {
+                entry_type* pNext = pEntry->pNext;
+                if (pNext == pSentinel)
+                {
+                    if (pPrev)
+                        pPrev->pNext = pSentinel;
+                    pEntry->pNext = 0;
+                }
+                else
+                {
+                    pEntry->pNext = 0;
+                    memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
+                    pNext->pNext = 0;
+                }
+                ++uiFree;
+                return true;
+            }
             pPrev = pEntry;
             pEntry = pEntry->pNext;
         } while (pEntry != pSentinel);
         return false;
-    found:
-        entry_type* pNext = pEntry->pNext;
-        if (pNext == pSentinel)
-        {
-            if (pPrev)
-                pPrev->pNext = pSentinel;
-            pEntry->pNext = 0;
-        }
-        else
-        {
-            pEntry->pNext = 0;
-            memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-            pNext->pNext = 0;
-        }
-        ++uiFree;
-        return true;
     }
 
 protected:
@@ -5095,7 +5088,6 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
                 pprev->pNext = table->pTerminator;
             }
             pfree = pCurr;
-            goto advance;
         }
         else
         {
@@ -5105,7 +5097,6 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
             if (pfree >= pCurr)
                 goto label11;
         }
-    advance:
         ++pCurr;
     label11:
         pfree->pNext = nullptr;

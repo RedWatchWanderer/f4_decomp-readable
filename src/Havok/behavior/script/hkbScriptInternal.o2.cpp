@@ -51,6 +51,8 @@
 #include "layout/hks_Serializer.h"
 #include "layout/hks_StructProto.h"
 
+namespace hkbInternal { struct lua_State; }
+
 // @f4 0x141a23ec0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1114
 namespace ns_hkbInternal_hks_CodeGenerator_onBreak {
 namespace hkbInternal
@@ -13309,7 +13311,7 @@ int hkbInternal::vm_intern_next(hkbInternal::lua_State* s) {
 
 // @f4 0x141a2ddb0  Havok/script/vm/virtualmachine/vm-core.cpp:164
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
-int hkbInternal_hks_next_placeholder()
+int hkbInternal_hks_next_placeholder(hkbInternal::lua_State*)
 {
     return 0;
 }
@@ -22772,7 +22774,7 @@ struct Visitor
     virtual void vf56();
     virtual void* vf57(void*);
     virtual void* vf58(void*);
-    virtual void* vf59(void*);
+    virtual void* target(void*);
     virtual void vf60();
     virtual void vf61();
     virtual void vf62();
@@ -22811,7 +22813,7 @@ struct Visitor
     virtual void vf95();
     virtual void* vf96(void*);
     virtual void* vf97(void*);
-    virtual void* vf98(void*);
+    virtual void* pre(void*);
     virtual void vf99();
     virtual void vf100();
     virtual void vf101();
@@ -22850,7 +22852,7 @@ struct Visitor
     virtual void vf134();
     virtual void* vf135(void*);
     virtual void* vf136(void*);
-    virtual void* vf137(void*);
+    virtual void* post(void*);
 };
 
 struct Object2
@@ -22870,10 +22872,10 @@ void* hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_Method_DebugInfo(Visito
 // src: PC_PDB_2019 0x141a34d90
 void Visitor::visit_children(Object2* obj)
 {
-    this->vf59(&obj->m18);
-    this->vf98(&obj->m18);
+    this->target(&obj->m18);
+    this->pre(&obj->m18);
     this->vf20(&obj->m18);
-    this->vf137(&obj->m18);
+    this->post(&obj->m18);
     this->vf58(&obj->m28);
     this->vf97(&obj->m28);
     this->vf19(&obj->m28);
@@ -23810,7 +23812,7 @@ struct Visitor
     virtual void* vf62(void*);
     virtual void vf63();
     virtual void* vf64(void*);
-    virtual void* vf65(void*);
+    virtual void* target(void*);
     virtual void vf66();
     virtual void vf67();
     virtual void vf68();
@@ -23849,7 +23851,7 @@ struct Visitor
     virtual void* vf101(void*);
     virtual void vf102();
     virtual void* vf103(void*);
-    virtual void* vf104(void*);
+    virtual void* pre(void*);
     virtual void vf105();
     virtual void vf106();
     virtual void vf107();
@@ -23888,7 +23890,7 @@ struct Visitor
     virtual void* vf140(void*);
     virtual void vf141();
     virtual void* vf142(void*);
-    virtual void* vf143(void*);
+    virtual void* post(void*);
 };
 
 struct HksGlobal
@@ -23920,10 +23922,10 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_LuaPlus_LuaObject(Visitor*, 
 // src: PC_PDB_2019 0x141a351d0
 void Visitor::visit_children(HksGlobal* obj)
 {
-    this->vf65(obj);
-    this->vf104(obj);
+    this->target(obj);
+    this->pre(obj);
     this->vf26(obj);
-    this->vf143(obj);
+    this->post(obj);
     this->vf64(&obj->m58);
     this->vf103(&obj->m58);
     this->vf25(&obj->m58);

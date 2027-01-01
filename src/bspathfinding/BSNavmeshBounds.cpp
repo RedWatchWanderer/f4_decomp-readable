@@ -20,6 +20,8 @@
 #include "types/BSCompressedNavmeshBounds.h"
 #include "types/EditorNavMeshBounds.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x142510190  bspathfinding/BSNavmeshBounds.cpp:57
 namespace ns_BSNavmeshBounds_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
@@ -1867,7 +1869,8 @@ int Find_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_BSTArray(BSTArray_Edi
 
 // @f4 0x142513690  bscore/bstarrayalg.h:197
 namespace ns_Find_EditorNavMeshBoundsVertex_ArrayEqualFunctor_BSScrapArrayAllocator {
-int32_t Find_EditorNavMeshBoundsVertex_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
+int32_t Find_EditorNavMeshBoundsVertex_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<EditorNavMeshBoundsVertex*,EditorNavMeshBoundsVertex*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;

@@ -1014,7 +1014,7 @@ struct hkReferencedObject
     virtual void vf0();
     virtual void vf1();
     virtual void getClassType();
-    virtual void Release();
+    virtual void deleteThisReferencedObject();
     uint32_t m_memSizeAndRefCount;
 };
 
@@ -1042,7 +1042,7 @@ static inline void HkRemoveReference(hkReferencedObject* object)
         } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
         {
-            object->Release();
+            object->deleteThisReferencedObject();
         }
     }
 }
@@ -1527,7 +1527,7 @@ struct hknpScaledConvexShapeBase {
 
 hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_ctor_hknpConvexShape(void* first, void* second, void* third, uint32_t fourth);
 
-hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, uint32_t scaleMode, void* buffer)
+hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, uint32_t scaleMode, void* buffer, int bufferSize)
 {
     hknpScaledConvexShapeBase* obj;
     if (buffer != 0)

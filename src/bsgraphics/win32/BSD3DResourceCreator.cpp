@@ -3696,9 +3696,9 @@ void BSD3DResourceCreator::FlushCommands(BSGraphics::Buffer* apHead, ID3D11Devic
     box.back = 1;
 
     while (pcopyCurr) {
-        unsigned int end = CopyBufferPos + apHead->uiDataSize;
-        if (end >= 0x400000) {
-            end = apHead->uiDataSize;
+        unsigned int next = CopyBufferPos + apHead->uiDataSize;
+        if (next >= 0x400000) {
+            next = apHead->uiDataSize;
             CopyBufferPos = 0;
         }
         unsigned int copyCurr = CopyBufferPos;
@@ -3706,12 +3706,12 @@ void BSD3DResourceCreator::FlushCommands(BSGraphics::Buffer* apHead, ID3D11Devic
         apContext->Map(pCopyBuffer, 0, copyCurr ? D3D11_MAP_WRITE_NO_OVERWRITE : D3D11_MAP_WRITE_DISCARD, 0, &mappedData);
         do {
             memcpy_s(static_cast<char*>(mappedData.pData) + CopyBufferPos, apHead->uiDataSize, apHead->pData, apHead->uiDataSize);
-            CopyBufferPos = end;
+            CopyBufferPos = next;
             apHead = apHead->pNext;
-        } while (apHead && (end += apHead->uiDataSize) < 0x400000);
+        } while (apHead && (next += apHead->uiDataSize) < 0x400000);
         apContext->Unmap(pCopyBuffer, 0);
         while (pcopyCurr != apHead) {
-            BSGraphics::Buffer* next = pcopyCurr->pNext;
+            BSGraphics::Buffer* pnext = pcopyCurr->pNext;
 
             box.left = copyCurr;
             copyCurr += pcopyCurr->uiDataSize;
@@ -3732,7 +3732,7 @@ void BSD3DResourceCreator::FlushCommands(BSGraphics::Buffer* apHead, ID3D11Devic
                     ReleaseBufferRequested(pcopyCurr);
                 }
             }
-            pcopyCurr = next;
+            pcopyCurr = pnext;
         }
     }
 }

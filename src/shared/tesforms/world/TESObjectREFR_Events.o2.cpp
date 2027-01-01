@@ -8,6 +8,11 @@
 #include "shared/EventSourceSpinLock.h"
 #include "enums/BSStorageDefs.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+struct TESContainerChangedEvent;
+struct TESResolveNPCTemplatesEvent;
+
 // @f4 0x14043ccb0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESTrackedStatsEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
@@ -1980,10 +1985,12 @@ struct SmallSetArray64 // src: reasoned
     HeapAllocator64 allocator;
     uint32_t size;
 
-    bool IsInArray_TESContainerChangedEvent_ArrayEqualFunctor( const uint64_t& item ) const;
+    bool IsInArray_TESContainerChangedEvent_ArrayEqualFunctor( const uint64_t& item,
+    const ArrayEqualFunctor<BSTEventSink<TESContainerChangedEvent>*,BSTEventSink<TESContainerChangedEvent>*>& arFunctor ) const;
 };
 
-bool SmallSetArray64::IsInArray_TESContainerChangedEvent_ArrayEqualFunctor( const uint64_t& item ) const
+bool SmallSetArray64::IsInArray_TESContainerChangedEvent_ArrayEqualFunctor( const uint64_t& item,
+    const ArrayEqualFunctor<BSTEventSink<TESContainerChangedEvent>*,BSTEventSink<TESContainerChangedEvent>*>& arFunctor ) const
 {
     int32_t found = -1;
     uint32_t count = size;
@@ -3650,10 +3657,12 @@ struct PtrArray {  // src: reasoned
     ArrayAlloc alloc;
     uint32_t count;
 
-    bool IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(const uint64_t& item) const;  // src: reasoned
+    bool IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(const uint64_t& item,
+    const ArrayEqualFunctor<BSTEventSink<TESResolveNPCTemplatesEvent>*,BSTEventSink<TESResolveNPCTemplatesEvent>*>& arFunctor) const;  // src: reasoned
 };
 
-bool PtrArray::IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(const uint64_t& item) const {
+bool PtrArray::IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(const uint64_t& item,
+    const ArrayEqualFunctor<BSTEventSink<TESResolveNPCTemplatesEvent>*,BSTEventSink<TESResolveNPCTemplatesEvent>*>& arFunctor) const {
     int32_t found = -1;
     uint32_t countVal = count;
     for (uint32_t i = 0; i < countVal && found == -1; ++i) {

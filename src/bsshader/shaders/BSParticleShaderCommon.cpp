@@ -109,7 +109,7 @@ const char* BSParticleShaderPixelConstants_GetString(uint32_t auiIndex)
 
 // @f4 0x14291bc60  bsshader/shaders/BSParticleShaderCommon.cpp:109
 // Returns 1 when the given value is zero, 0 otherwise.
-int BSParticleShaderPixelConstants_GetSize(int auiIndex)
+int BSParticleShaderPixelConstants_GetSize(int auiIndex, unsigned int)
 {
     return auiIndex == 0;
 }

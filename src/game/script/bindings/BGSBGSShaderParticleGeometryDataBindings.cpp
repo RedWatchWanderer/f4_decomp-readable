@@ -76,7 +76,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 1);
 	apThis->pCallback = apStub;
@@ -211,7 +212,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(const void* var, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(var);
     if (valid) {

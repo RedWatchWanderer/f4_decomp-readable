@@ -21,6 +21,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+namespace Trespass { struct Event; }
+
 // @f4 0x140f5bb50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TrespassPackage_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -568,7 +572,8 @@ uint32_t TrespassPackage_lambda_81c0d4cd_operator_call(Functor* self, Form** arE
 // @f4 0x140f5c4a0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<Trespass::Event>*,BSTEventSink<Trespass::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;

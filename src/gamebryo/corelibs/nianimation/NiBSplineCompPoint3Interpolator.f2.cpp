@@ -1,7 +1,9 @@
 // Functions of gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include <stdint.h>
+#include "NiPoint3.h"
 
 // @f4 0x141c378a0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:175
 // Compares a compressed point B-spline interpolator with another: equal when their base data are equal and both
@@ -68,14 +70,6 @@ bool NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_IsEqual(Ni
 }
 
 // @f4 0x141c37a40  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:46
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3()
-    {}
-    NiPoint3(float inX, float inY, float inZ) : x(inX), y(inY), z(inZ)
-    {}
-};
 struct NiBSplineData
 {
     void __thiscall NiBSplineData_GetCompactedValueDegree3(float time, float* output, unsigned int count, void* offset, unsigned int index,

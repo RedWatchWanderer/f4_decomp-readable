@@ -34,7 +34,7 @@ uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
 
 // @f4 0x140c4b7f0  game/interface/QuestMenuUtils.cpp:21
 // Does nothing (an empty override or callback).
-void QuestMenuUtils_SetDisplayingMiscObjectives()
+void QuestMenuUtils_SetDisplayingMiscObjectives(bool)
 {
 }
 

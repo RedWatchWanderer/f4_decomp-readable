@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -11,6 +14,7 @@
 #include "types/BGSLightingTemplate.h"
 #include "types/INTERIOR_DATA.h"
 #include "types/LOADED_CELL_DATA.h"
+#include "NiPoint3.h"
 
 // @f4 0x1403add60  shared/tesforms/world/TESObjectCELL.cpp:1524
 namespace ns_TESObjectCELL_InitItem {
@@ -20,28 +24,6 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 class BSExtraData;
-
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& p)
-    {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator*=(float afScalar)
-    {
-        x *= afScalar;
-        y *= afScalar;
-        z *= afScalar;
-        return *this;
-    }
-};
 
 struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;

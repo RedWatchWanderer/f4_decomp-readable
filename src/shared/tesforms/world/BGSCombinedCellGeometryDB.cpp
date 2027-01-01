@@ -4723,7 +4723,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTree_ctor_TESBoundObject(BlockTree* tree)
+BlockTree* BSTBTree_ctor_TESBoundObject(BlockTree* tree, unsigned int auiBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -4744,7 +4744,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTreePolicy_ctor_TESBoundObject(BlockTree* tree)
+BlockTree* BSTBTreePolicy_ctor_TESBoundObject(BlockTree* tree, unsigned int)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -4843,7 +4843,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTHashMapBase_ctor_TESBoundObject(BlockTree* tree)
+BlockTree* BSTHashMapBase_ctor_TESBoundObject(BlockTree* tree, unsigned int auiBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -5035,7 +5035,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTScrapSet_TESBoundObject_ctor(BlockTree* tree)
+BlockTree* BSTScrapSet_TESBoundObject_ctor(BlockTree* tree, unsigned int aBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -15274,32 +15274,28 @@ QueueEntry* BSTLocklessQueue_PtrMultiProdCons_Next_Data(ConcurrentQueue* queue)
     {
         if (_InterlockedCompareExchange(&queue->readIndex, static_cast<long>(static_cast<unsigned long>(i) + 1), i) == i)
         {
-            goto claimed;
+            size_t slot = static_cast<unsigned long>(i) & 3;
+            QueueEntry* pelement = queue->entries[slot];
+            queue->entries[slot] = 0;
+
+            long j = queue->retireIndex;
+            while (!queue->entries[static_cast<unsigned long>(queue->retireIndex) & 3])
+            {
+                if (queue->retireIndex == queue->readIndex)
+                {
+                    break;
+                }
+                if (_InterlockedCompareExchange(&queue->retireIndex, static_cast<long>(static_cast<unsigned long>(j) + 1), j) != j)
+                {
+                    break;
+                }
+                j = queue->retireIndex;
+            }
+            return pelement;
         }
         i = queue->readIndex;
     }
     return 0;
-
-claimed:
-
-    size_t slot = static_cast<unsigned long>(i) & 3;
-    QueueEntry* pelement = queue->entries[slot];
-    queue->entries[slot] = 0;
-
-    long j = queue->retireIndex;
-    while (!queue->entries[static_cast<unsigned long>(queue->retireIndex) & 3])
-    {
-        if (queue->retireIndex == queue->readIndex)
-        {
-            break;
-        }
-        if (_InterlockedCompareExchange(&queue->retireIndex, static_cast<long>(static_cast<unsigned long>(j) + 1), j) != j)
-        {
-            break;
-        }
-        j = queue->retireIndex;
-    }
-    return pelement;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_Data
 

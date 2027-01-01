@@ -3097,7 +3097,7 @@ extern "C" void NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_DeleteItem(void* 
 namespace ns_BGSSaveLoadUtilities_ZLibAllocator_Free {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void BGSSaveLoadUtilities_ZLibAllocator_Free()
+void BGSSaveLoadUtilities_ZLibAllocator_Free(void*, void*)
 {
 }
 }   // namespace ns_BGSSaveLoadUtilities_ZLibAllocator_Free

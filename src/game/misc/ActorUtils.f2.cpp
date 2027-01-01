@@ -95,12 +95,6 @@ struct Vec2 {
     float y;
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 extern float NiPoint2_ZERO;
 extern float NiPoint2_ZERO_y;
 extern float NI_HALF_PI_ActorUtils;

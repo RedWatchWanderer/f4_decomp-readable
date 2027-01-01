@@ -97,6 +97,8 @@
 #include "layout/hknpBSWorld.h"
 #include "layout/hknpBodyManager.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140bd38f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -6086,11 +6088,13 @@ struct ArrayItem;
 // BSTArray<ArrayItem*, BSScrapArrayAllocator>
 struct ScrapItemArray : BSScrapArrayAllocator, BSTArrayBase
 {
-    int32_t Find_TESObjectREFR_NiPointer(ArrayItem* const& item, uint32_t start) const;
+    int32_t Find_TESObjectREFR_NiPointer(ArrayItem* const& item, uint32_t start,
+    const ArrayEqualFunctor<TESObjectREFR*,NiPointer<TESObjectREFR> >& arFunctor) const;
 };
 
 // Index of the first slot at or after start holding item, or -1.
-int32_t ScrapItemArray::Find_TESObjectREFR_NiPointer(ArrayItem* const& arValue, uint32_t aiStartIndex) const
+int32_t ScrapItemArray::Find_TESObjectREFR_NiPointer(ArrayItem* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESObjectREFR*,NiPointer<TESObjectREFR> >& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i)
@@ -6148,7 +6152,8 @@ struct SearchValue
     uint64_t second;
 };
 
-int Find_TESObjectREFR_BGSBodyPart(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_TESObjectREFR_BGSBodyPart(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<TESObjectREFR*,BGSBodyPart const*>,BSTTuple<TESObjectREFR*,BGSBodyPart const*> >& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -6204,7 +6209,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<NiPointer<TESObjectREFR>,NiPointer<TESObjectREFR> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7716,20 +7722,18 @@ bool IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor(VatsTargetAr
 
     (void)arFunctor;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
-        *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
+                *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor
@@ -7782,7 +7786,8 @@ struct BSTArray_NiPointer_TESObjectREFR {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor(BSTArray_NiPointer_TESObjectREFR* arArray, void* const* arValue)
+bool IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor(BSTArray_NiPointer_TESObjectREFR* arArray, void* const* arValue,
+    const ArrayEqualFunctor<NiPointer<TESObjectREFR>,NiPointer<TESObjectREFR> >& arFunctor)
 {
     int found = -1;
 
@@ -12679,7 +12684,7 @@ void VATSMenuPrivate_PartInfo_IssueRaycast(PartInfo*);
 bool PartInfo::ProcessOcclusionQueries() const
 {
     PartInfo* part = const_cast<PartInfo*>(this);
-    bool result = true;
+    bool ballQueriesProcessed = true;
     uint32_t first = part->spVatsEffectTarget->m98;
     if (first < 0xffffffffU)
         part->OcclusionResults[0] = first;
@@ -12707,18 +12712,18 @@ bool PartInfo::ProcessOcclusionQueries() const
     }
     else
     {
-        result = false;
+        ballQueriesProcessed = false;
     }
 
     if (part->hPartRaycast.ullData != 0xffffffffffffffffULL)
     {
-        bhkCollisionQueryResult queryResult = { 0, 0, 7 };
-        int eresultState = bhkCollisionQuery_GetResults(part->hPartRaycast, queryResult, 0);
+        bhkCollisionQueryResult result = { 0, 0, 7 };
+        int eresultState = bhkCollisionQuery_GetResults(part->hPartRaycast, result, 0);
 
         if (eresultState == 1)
         {
             part->bRaycastSuccess = eresultState != 0;
-            if (bhkCollisionQueryResult_HasHit(queryResult) && VATSGlassOccludeMaterial_pForm != 0)
+            if (bhkCollisionQueryResult_HasHit(result) && VATSGlassOccludeMaterial_pForm != 0)
             {
                 Collector tempRayCollector;
                 __m128 zero = _mm_setzero_ps();
@@ -12748,7 +12753,7 @@ bool PartInfo::ProcessOcclusionQueries() const
 
                 tempRayCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
                 tempRayCollector.m_hits_m_size = 0;
-                bhkCollisionQueryResult_FillCollector(queryResult, &tempRayCollector);
+                bhkCollisionQueryResult_FillCollector(result, &tempRayCollector);
 
                 uint8_t* hits = (uint8_t*)tempRayCollector.m_hits_m_data;
                 void* pcell = *(void**)((uint8_t*)pPlayer + 0xb8);
@@ -12789,7 +12794,7 @@ bool PartInfo::ProcessOcclusionQueries() const
             }
 
             part->hPartRaycast.ullData = 0xffffffffffffffffULL;
-            return result;
+            return ballQueriesProcessed;
         }
 
         if (eresultState == 2)
@@ -12799,7 +12804,7 @@ bool PartInfo::ProcessOcclusionQueries() const
             VATSMenuPrivate_PartInfo_IssueRaycast(part);
     }
 
-    return result;
+    return ballQueriesProcessed;
 }
 }   // namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries
 

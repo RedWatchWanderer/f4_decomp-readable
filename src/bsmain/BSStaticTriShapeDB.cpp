@@ -45,6 +45,10 @@
 #include "layout/BSTBTreePolicy_Value_DataList.h"
 #include "layout/BSTSmartPointer_Stream.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+
 // @f4 0x141c81450  bsmain/BSStaticTriShapeDB.cpp:49
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
 struct Buffer {
@@ -2897,7 +2901,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSStaticTriShapeDB(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSStaticTriShapeDB(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*,BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

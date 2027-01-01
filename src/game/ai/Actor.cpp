@@ -4187,18 +4187,10 @@ NiPoint3& Actor::GetActorRotation(NiPoint3& arRotation) const
 // @f4 0x140d707c0  game/ai/Actor.cpp:20132
 namespace ns_Actor_GetActorOrientation {
 struct Localm18;
-struct NiPoint3;
 
 struct Localm18
 {
 	char pad00[0x10];
-};
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
 };
 
 NiPoint3* Actor_GetActorRotation(unsigned __int64, void*);
@@ -20578,21 +20570,12 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         }
         unsigned int stateFlags = *(unsigned int*)((char*)self + 0x130);
         unsigned int ragdollState = (stateFlags >> 0x15) & 0xf;
-        if (ragdollState == 0)
-            goto doCall;
-        if (IsRagdollState(ragdollState))
-            goto doCall;
-        return 1;
-    doCall:
+        if (ragdollState != 0 && !IsRagdollState(ragdollState)) return 1;
         __int64 graphThis = self + 0x48;
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0)
-        {
-            if (bgraphWantsRagdoll != 0)
-                return 1;
-        }
+        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
         return 0;
     }
     return 1;

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -420,16 +421,6 @@ inline MemoryManager &GetMemoryManager() {
   return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 class NiMatrix3 {
 public:
   struct Row {

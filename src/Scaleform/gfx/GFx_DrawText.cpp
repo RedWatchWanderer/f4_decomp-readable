@@ -84,7 +84,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 struct TreeText
@@ -136,7 +136,7 @@ void* Scaleform_GFx_DrawTextImpl_ctor(DrawTextImpl* apArg1, DrawTextManager* pdt
     void* result = Scaleform_Memory_pGlobalHeap->GetAllocHeap(apArg1);
     apArg1->pHeap = result;
     DrawTextManagerImpl* value2 = pdtMgr->pImpl;
-    void* result2 = pdtMgr->pImpl->RenderContext_pHeap->vf10(0xb0, 0);
+    void* result2 = pdtMgr->pImpl->RenderContext_pHeap->Alloc(0xb0, 0);
     if (result2 != 0)
     {
         Scaleform_Render_TreeText_NodeData_ctor_2(result2);

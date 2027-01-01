@@ -725,22 +725,15 @@ extern "C" float real_ff7fffff;
 extern "C" bool CombatGroup_GetTargetHostile(void* self, void* arg)
 {
     if (arg == nullptr) {
-        goto fail;
+        return false;
     }
     {
         void* out;
         void* r = Actor_GetActorHandle(arg, &out);
         layout::CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, r);
-        if (pcombatTarget == nullptr) {
-            goto fail;
-        }
-        if (-FLT_MAX == pcombatTarget->fLastAttackTimeStamp.fTimeStamp) {
-            goto fail;
-        }
+        if (pcombatTarget == nullptr || -FLT_MAX == pcombatTarget->fLastAttackTimeStamp.fTimeStamp) return false;
     }
     return true;
-fail:
-    return false;
 }
 
 // @f4 0x1410287b0  game/ai/combat/CombatGroup.cpp:2150

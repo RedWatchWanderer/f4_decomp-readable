@@ -142,36 +142,36 @@ namespace NonMorphFaceManagement
     void Update(float afDeltaTime)
     {
         using namespace BSFaceGenAnimationUtils;
-        NMFM_InternalInstanceData* data = pUpdateList;
-        for (; data; data = data->next)
+        NMFM_InternalInstanceData* pfirst = pUpdateList;
+        for (; pfirst; pfirst = pfirst->next)
         {
-            if (!data->lip.entry)
+            if (!pfirst->lip.entry)
                 continue;
-            unsigned state = data->lip.entry->control & 0x70000000;
+            unsigned state = pfirst->lip.entry->control & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000)
                 continue;
-            if (data->lip.entry->resource->channelCount != data->channelCount)
+            if (pfirst->lip.entry->resource->channelCount != pfirst->channelCount)
                 continue;
 
-            UpdateChannelsFromLipFile update(data->lip, data->sound, data->channels,
-                data->channelCount, data->time);
+            UpdateChannelsFromLipFile data(pfirst->lip, pfirst->sound, pfirst->channels,
+                pfirst->channelCount, pfirst->time);
             FaceEmotionalIdles::InstanceData unusedEmotional;
-            bool bchanged = UpdateChannelsFromLip(update, afDeltaTime, unusedEmotional) == ::BSFaceGenAnimationUtils::ChannelsChanged;
+            bool bchanged = UpdateChannelsFromLip(data, afDeltaTime, unusedEmotional) == ::BSFaceGenAnimationUtils::ChannelsChanged;
             if (!bchanged)
             {
-                for (unsigned i = 0; i < data->channelCount; ++i)
+                for (unsigned i = 0; i < pfirst->channelCount; ++i)
                 {
-                    if (data->channels[i] != 0.0f)
+                    if (pfirst->channels[i] != 0.0f)
                     {
-                        i = data->channelCount;
-                        memset(data->channels, 0, data->channelCount * sizeof(float));
+                        i = pfirst->channelCount;
+                        memset(pfirst->channels, 0, pfirst->channelCount * sizeof(float));
                         bchanged = true;
                     }
                 }
             }
             if (bchanged)
             {
-                const unsigned uicount = data->channelCount;
+                const unsigned uicount = pfirst->channelCount;
                 if (uicount)
                 {
                     SetStorage storage;
@@ -179,9 +179,9 @@ namespace NonMorphFaceManagement
                     EachGraphMgrFunctor f = { setFunctor };
                     for (unsigned i = 0; i < uicount; ++i)
                     {
-                        new (&setFunctor) AnimationSystemUtils::SetGraphVariableFunctor<float>(data->names[i], data->channels[i]);
-                        data->manager->ForEachAnimationGraph(setFunctor);
-                        BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor(data->manager, f);
+                        new (&setFunctor) AnimationSystemUtils::SetGraphVariableFunctor<float>(pfirst->names[i], pfirst->channels[i]);
+                        pfirst->manager->ForEachAnimationGraph(setFunctor);
+                        BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor(pfirst->manager, f);
                         setFunctor.VariableName.~BSFixedString();
                     }
                 }

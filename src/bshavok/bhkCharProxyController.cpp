@@ -30,6 +30,11 @@
 #include "layout/hknpBSWorld.h"
 #include "layout/hknpCharacterProxyCinfo.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+class bhkNonSupportContactEvent;
+class bhkCharProxyController;
+
 // @f4 0x141dc27e0  bshavok/bhkCharProxyController.cpp:72
 namespace ns_bhkCharProxyControllerCinfo_ctor {
 // Havok character-proxy controller creation data, with a vtable from RTTI. (the vtable and
@@ -2700,7 +2705,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<bhkNonSupportContactEvent>*,BSTEventSink<bhkNonSupportContactEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2742,7 +2748,8 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_bhkCharProxyController_160(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_bhkCharProxyController_160(SearchArray* object, SearchValue* target, uint32_t startIndex,
+    const ArrayEqualFunctor<bhkCharProxyController*,bhkCharProxyController*>& arFunctor)
 {
     uint32_t isize = object->count;
     int result = -1;
@@ -2832,7 +2839,8 @@ __forceinline void** Entries(PointerArray* array)
 }
 
 // Removes the first entry equal to the pointer, keeping the order of the rest.
-bool RemoveFirstEqualFast_bhkCharProxyController(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqualFast_bhkCharProxyController(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<bhkCharProxyController*,bhkCharProxyController*>& arFunctor)
 {
     uint32_t count = arArray->base.size;
     uint32_t index = ~0u;
@@ -5215,7 +5223,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }

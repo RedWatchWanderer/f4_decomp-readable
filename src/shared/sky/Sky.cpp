@@ -572,28 +572,27 @@ void Sky::InitMoons()
     {
         if ((pCurrentClimate->m85 & 0x80) != 0)
         {
-            if (pMasser != 0)
+            if (pMasser == 0)
             {
-                goto L_f9;
+                if (MemoryManager_Instance_uiinitFence != 2)
+                {
+                    result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                }
+                result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
+                void* value4;
+                if (result2 != 0)
+                {
+                    result3 = Moon_ctor(result2, "Masser", fMasserAngleFadeStart_uValue_str, fMasserAngleFadeEnd_uValue_str, fMasserAngleShadowEarlyFade_uValue_str, fMasserSpeed_uValue_str, fMasserZOffset_uValue_str, iMasserSize_uValue_str);
+                    value4 = result3;
+                }
+                else
+                {
+                    value4 = 0;
+                }
+                value5 = spMoonsRoot_m_pObject;
+                pMasser = (Moon*)value4;
+                result4 = Moon_Init(value4, value5);
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
-            void* value4;
-            if (result2 != 0)
-            {
-                result3 = Moon_ctor(result2, "Masser", fMasserAngleFadeStart_uValue_str, fMasserAngleFadeEnd_uValue_str, fMasserAngleShadowEarlyFade_uValue_str, fMasserSpeed_uValue_str, fMasserZOffset_uValue_str, iMasserSize_uValue_str);
-                value4 = result3;
-            }
-            else
-            {
-                value4 = 0;
-            }
-            value5 = spMoonsRoot_m_pObject;
-            pMasser = (Moon*)value4;
-            result4 = Moon_Init(value4, value5);
         }
         else
         {
@@ -603,7 +602,6 @@ void Sky::InitMoons()
             }
             pMasser = 0;
         }
-        L_f9: ;
         if ((pCurrentClimate->m85 & 0x40) != 0)
         {
             if (pSecunda != 0)

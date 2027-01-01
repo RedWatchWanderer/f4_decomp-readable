@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -3197,12 +3198,6 @@ bool Actor::CalculateLOS(TESObjectREFR* apTarget, const NiPoint3& arLOSLocation,
 
 // @f4 0x140dab110  game/ai/Actor.cpp:29448
 namespace ns_Actor_CalculateLOS_NiPoint3 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 
 class Actor
@@ -6855,12 +6850,6 @@ float Actor::CalculateCachedRadius() const {
 namespace ns_Actor_CalculateCachedWidth {
 template<class T> inline T f4b_ld(const void* p, __int64 off) { return *(const T*)((const char*)p + off); }
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Actor {
     void** vtable;
     float CalculateCachedWidth();
@@ -6950,12 +6939,6 @@ float Actor::Actor_CalculateCachedLength()
 
 // @f4 0x140db0d00  game/ai/Actor.cpp:5206
 namespace ns_Actor_CalculateCachedForwardLength {
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI
 class TESObjectREFR;
@@ -10935,19 +10918,15 @@ float Actor::GetActualAimHeading()
     uint32_t rangedEquipIndex;
 
     Actor_GetRangedWeaponEquipIndex(this, &rangedEquipIndex);
-    if (rangedEquipIndex == UINT32_MAX)
-        goto fail;
-
-    SubObject_140db7530* sub = pCurrentProcess;
-    void* context = unk510();
-    ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
-    if (!pweaponBone)
-        goto fail;
-
-    NiMatrix3_ToEulerAnglesZXY(&pweaponBone->unk70, &fresult, &fignore, &fignore);
-    return fresult;
-
-fail:
+    if (rangedEquipIndex != UINT32_MAX) {
+        SubObject_140db7530* sub = pCurrentProcess;
+        void* context = unk510();
+        ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
+        if (pweaponBone) {
+            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->unk70, &fresult, &fignore, &fignore);
+            return fresult;
+        }
+    }
     return Actor_GetAimHeading(this);
 }
 }   // namespace ns_Actor_GetActualAimHeading
@@ -12674,24 +12653,20 @@ void* InteractionUtils_GetCutNavmeshWhenLandedKeyword(Actor* owner);
 bool Actor::ShouldBeAvoided() {
     TESRace* sub = pRace;
     uint8_t shifted = static_cast<uint8_t>(sub->Data_iFlags >> 7);
-    if ((shifted & 1u) == 0) {
-        goto allow;
-    }
+    if ((shifted & 1u) != 0) {
+        {
+            CallbackTable* callbacks = this->callbacks;
+            void* value = InteractionUtils_GetCutNavmeshWhenLandedKeyword(this);
+            if (!callbacks->invoke(&this->callbacks, value, 0)) {
+                return true;
+            }
+        }
 
-    {
-        CallbackTable* callbacks = this->callbacks;
-        void* value = InteractionUtils_GetCutNavmeshWhenLandedKeyword(this);
-        if (!callbacks->invoke(&this->callbacks, value, 0)) {
-            goto allow;
+        uint32_t mode = (state >> 14) & 7u;
+        if (mode == 0 || mode == 5) {
+            return false;
         }
     }
-
-    uint32_t mode = (state >> 14) & 7u;
-    if (mode == 0 || mode == 5) {
-        return false;
-    }
-
-allow:
     return true;
 }
 }   // namespace ns_Actor_ShouldBeAvoided
@@ -13613,16 +13588,12 @@ extern "C" void Actor_CanSpeak(Cls_140dbb370* self)
 {
     uint32_t eax = self->m_uFlags;
     uint8_t dil = 1;
-    if ((dil & static_cast<uint8_t>(eax >> 0x1f)) != 0) {
-        goto skip;
-    }
-    {
+    if ((dil & static_cast<uint8_t>(eax >> 0x1f)) == 0) {
         bool r = reinterpret_cast<Actor*>(self)->IsDead(false);
         if (!r) {
             goto cont;
         }
     }
-skip:
     dil = 0;
 cont:
     {
@@ -14723,21 +14694,6 @@ const void* BGSProcedureRangeExecState::Actor_GetResponseString() const
 
 // @f4 0x140dbcb30  game/ai/Actor.cpp:6397
 namespace ns_Actor_ApplyMovementDelta {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float pointX, float pointY, float pointZ) : x(pointX), y(pointY), z(pointZ) {}
-    NiPoint3(const __m128& value)
-        : x(_mm_cvtss_f32(value)),
-          y(_mm_cvtss_f32(_mm_shuffle_ps(value, value, _MM_SHUFFLE(1, 1, 1, 1)))),
-          z(_mm_cvtss_f32(_mm_shuffle_ps(value, value, _MM_SHUFFLE(2, 2, 2, 2))))
-    {
-    }
-};
 
 __declspec(align(16)) struct Point3A
 {
@@ -20979,20 +20935,14 @@ extern "C" TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* pSou
 bool Actor_lambda_4e2f16ef_operator_call(void* unused, Actor* apRider)
 {
     if (apRider == NULL)
-        goto fail;
+        return false;
 
     LookupSource* pworld = TESObjectREFR_GetWorldSpace(apRider);
     if (pworld == NULL)
-        goto fail;
+        return false;
 
     TESObjectCELL* pnewCell = TESWorldSpace_GetCellFromWorldCoord(pworld, &apRider->m_fX);
-    if (pnewCell == NULL)
-        goto fail;
-
-    if (pnewCell->cCellState != 8)
-        goto fail;
-    return true;
-fail:
+    if (pnewCell != NULL && pnewCell->cCellState == 8) return true;
     return false;
 }
 }   // namespace ns_Actor_lambda_4e2f16ef_operator_call
@@ -21578,13 +21528,13 @@ void SubscribeControllerToWorld(__int64 arCon)
         value = bhkNPCollisionObject_GetWorld(arCon);
         value2 = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0) {
-            if (value == 0) goto done;
-            hknpBSWorld_markForWrite(value);
-            goto done;
+            if (value != 0) {
+                hknpBSWorld_markForWrite(value);
+            }
+        } else {
+            value = 0;
+            value2 = (unsigned int)value + 2;
         }
-        value = 0;
-        value2 = (unsigned int)value + 2;
-        done:
         ((Callback2)*(__int64*)((char*)*(__int64*)arCon + 0x238))(arCon);
         if (bhkCharacterController_IsRBController(arCon) != 0) {
             bhkNPCollisionObject_SetLinearVelocity(arCon, (__int64)g_vectorfConstants_2_m128_f32_0);

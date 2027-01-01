@@ -45,6 +45,8 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_Function.h"
 #include "layout/UnlinkedTypes_Object.h"
 
+namespace BSScript { namespace ByteCode { class Argument; } }
+
 // @f4 0x14271d990  bsscript/BSScriptCompiledScriptLoader.cpp:34
 namespace ns_BSScript_CompiledScriptLoader_ctor {
 // src: PC_PDB_2019 0x14271d990
@@ -3401,7 +3403,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTree_ctor_BSFixedString_uint(BlockTree* tree)
+BlockTree* BSTBTree_ctor_BSFixedString_uint(BlockTree* tree, unsigned int auiBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -3422,7 +3424,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTreePolicy_ctor_BSFixedString_uint(BlockTree* tree)
+BlockTree* BSTBTreePolicy_ctor_BSFixedString_uint(BlockTree* tree, unsigned int)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -3826,7 +3828,8 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTHashMapBase_ctor_BSFixedString_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint(BlockTree* tree)
+BlockTree* BSTHashMapBase_ctor_BSFixedString_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint(BlockTree* tree,
+    unsigned int auiBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -4889,7 +4892,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTScrapSet_BSFixedString_ctor_uint(BlockTree* tree)
+BlockTree* BSTScrapSet_BSFixedString_ctor_uint(BlockTree* tree, unsigned int aBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -9837,7 +9840,7 @@ void BSTScatterTableKernel_NoOpFunctor_ObjVariable()
 // @f4 0x14272dee0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ByteCode {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ByteCode()
+void BSTScatterTableKernel_NoOpFunctor_ByteCode(const BSFixedString&, const BSScript::ByteCode::Argument&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ByteCode

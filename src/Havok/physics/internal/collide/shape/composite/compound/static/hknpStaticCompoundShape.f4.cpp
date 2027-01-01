@@ -7010,21 +7010,6 @@ public:
     uint64_t m_temp;
     hkMemoryAllocator* m_heap;   // 58
 };
-template <typename T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
 class hkReferencedObject : public hkBaseObject {
 public:

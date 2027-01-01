@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureOrbit in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -7,14 +9,10 @@
 #include "AIProcess.h"
 #include "types/BGSAIOperationsMeter.h"
 #include "enums/FLY_STATE.h"
+#include "NiPoint3.h"
 
 // @f4 0x1406ea6d0  shared/ai/BGSProcedureOrbit.cpp:292
 namespace ns_BGSProcedureOrbit_ProcessHigh {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class BSPathingRequest {
 public:
   virtual ~BSPathingRequest();

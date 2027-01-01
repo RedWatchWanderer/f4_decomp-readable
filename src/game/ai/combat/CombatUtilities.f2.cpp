@@ -330,12 +330,6 @@ extern float CombatUtilities_fWorldGravity;
 float CombatUtilities_FindAngleOfProjectile(float length, float height, float angle, float scale, bool flag);
 }
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
 {
     float y = akToTarget->y;
@@ -2518,13 +2512,6 @@ namespace ns_CombatUtilities_GetAimAnglesFromVector {
 // src: reasoned layout from PC_PDB_2019 0x1410b8990, CombatUtilities GetAimAnglesFromVector
 
 extern const float NI_HALF_PI_CombatUtilities;
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 float NiPoint3_GetUnclampedZAngleFromVector(const NiPoint3& arVector);
 

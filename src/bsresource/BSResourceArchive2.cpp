@@ -42,6 +42,13 @@
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "types/BSResource_Stream.h"
 
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BSResource { struct ArchiveRegisteredEvent; }
+namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
+namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
+namespace BSResource { namespace SDirectory2 { class Cursor; } }
+
 // @f4 0x141b6f3f0  bsresource/BSResourceArchive2.cpp:2401
 namespace ns_BSResource_UnregisterArchiveRegisteredEventSink {
 extern char* BSTSingletonSDMBase_pinstanceS_Archive2;
@@ -1130,7 +1137,7 @@ void BSResource_UnregisterArchiveStreamOpenedEventSink(uint64_t apSink, uint64_t
 
 // @f4 0x141b71540  bsresource/BSResourceArchive2.cpp:2426
 // Does nothing (an empty override or callback).
-void BSResource_NotifyExternalStreamOpened()
+void BSResource_NotifyExternalStreamOpened(const BSResource::Archive2::StreamOpenedEvent& arEvt)
 {
 }
 
@@ -2746,7 +2753,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ArchiveRegisteredEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ArchiveRegisteredEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSResource::ArchiveRegisteredEvent>*,BSTEventSink<BSResource::ArchiveRegisteredEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2783,7 +2791,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ClearRegistryEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ClearRegistryEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*,BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2823,7 +2832,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RegisteredEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_RegisteredEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent>*,BSTEventSink<BSResource::Archive2::RegisteredEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2863,7 +2873,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_StreamOpenedEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_StreamOpenedEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*,BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2903,7 +2914,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SDirectory2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_SDirectory2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSResource::SDirectory2::Cursor*,BSResource::SDirectory2::Cursor*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -2988,19 +3000,17 @@ bool IsInArray_ArchiveRegisteredEvent(const SinkArray* arArray, ArchiveSink* con
     int foundIndex = -1;
     uint32_t index = 0;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(ArchiveSink**)((char*)arArray->data + byteOffset) == *arValue)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(ArchiveSink*);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(ArchiveSink**)((char*)arArray->data + byteOffset) == *arValue)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(ArchiveSink*);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSResource_ArchiveRegisteredEvent
@@ -3064,10 +3074,12 @@ struct EntryArray
     uint32_t allocatorFlags;
     uint32_t count;
 
-    bool IsInArray_Archive2(Entry* const& entry) const;
+    bool IsInArray_Archive2(Entry* const& entry,
+    const ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent>*,BSTEventSink<BSResource::Archive2::RegisteredEvent>*>& arFunctor) const;
 };
 
-bool EntryArray::IsInArray_Archive2(Entry* const& arValue) const
+bool EntryArray::IsInArray_Archive2(Entry* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSResource::Archive2::RegisteredEvent>*,BSTEventSink<BSResource::Archive2::RegisteredEvent>*>& arFunctor) const
 {
     uint32_t position = uint32_t(-1);
     for (uint32_t index = 0; index < count && position == uint32_t(-1); ++index)

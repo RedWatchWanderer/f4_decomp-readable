@@ -53957,7 +53957,7 @@ struct Handle {
 };
 
 // src: reasoned; address of entry i (a 16-bit index) of the held table. Name unknown.
-hknpShapeInstance* hknpCompoundShapeInternals_Accessor_1_getInstance(const Handle* handle, short index)
+hknpShapeInstance* hknpCompoundShapeInternals_Accessor_1_getInstance(const Handle* handle, short index, signed char* buffer)
 {
     return &handle->table->m_instances_m_elements_m_data[index];
 }
@@ -53981,7 +53981,8 @@ struct Handle {
 };
 
 // src: reasoned; address of entry i (a 16-bit index) of the held table (a second accessor). Name unknown.
-hknpShapeInstance* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpStaticCompoundShapeInternals(const Handle* handle, short index)
+hknpShapeInstance* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpStaticCompoundShapeInternals(const Handle* handle, short index,
+    signed char* buffer)
 {
     return &handle->table->m_instances_m_elements_m_data[index];
 }
@@ -54044,7 +54045,7 @@ struct Table {
 };
 
 // src: reasoned; address of entry i. Name unknown.
-Codec3Axis6* hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis6_getNode_bool(const Table* table, int index)
+Codec3Axis6* hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis6_getNode_bool(const Table* table, int index, bool useCache)
 {
     return &table->entries[index];
 }
@@ -54080,13 +54081,13 @@ struct CodecRawUlong
 
 struct Object
 {
-    CodecRawUlong* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_getNode_bool(uint64_t index) const;
+    CodecRawUlong* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_getNode_bool(uint64_t index, bool useCache) const;
 
     CodecRawUlong* items; // 0x00
 };
 
 // The address of the item at the index.
-CodecRawUlong* Object::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_getNode_bool(uint64_t node) const
+CodecRawUlong* Object::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_getNode_bool(uint64_t node, bool useCache) const
 {
     return &items[node];
 }
@@ -55032,7 +55033,8 @@ struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_
 // Reasoned: fills the output with the two vectors (0x10, 0x20) and the owner (0x00).
 struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Object
 {
-    void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* context) const;
+    void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* context,
+    bool useCache) const;
 
     void*   owner;  // 0x00
     uint8_t unk08[8];
@@ -55040,7 +55042,8 @@ struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_
     __m128  second; // 0x20
 };
 
-void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Object::hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* context) const
+void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Object::hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* context,
+    bool useCache) const
 {
     context->m_aabb_m_min = first;
     context->m_aabb_m_max = second;
@@ -56863,7 +56866,7 @@ struct ArrayOwner {
 
 // Copies a source descriptor into a destination and points the destination at
 // the corresponding run of six-byte elements in the owner's storage.
-void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_setContextFromSlot(ArrayOwner* owner, const ArrayView* slot, ArrayView* context)
+void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_setContextFromSlot(ArrayOwner* owner, const ArrayView* slot, ArrayView* context, bool useCache)
 {
     context->count = slot->count;
     int64_t offset = slot->count;

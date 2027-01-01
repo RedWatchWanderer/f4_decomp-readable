@@ -1,4 +1,8 @@
 // Functions of game/ai/combat/FlameProjectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -10,6 +14,7 @@
 #include "types/NiRTTI.h"
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
 #include "types/hknpCollisionQueryType.h"
+#include "NiPoint3.h"
 
 // @f4 0x140fb6f60  game/ai/combat/FlameProjectile.cpp:335
 namespace ns_FlameProjectile_FindFlameConeAngle {
@@ -246,29 +251,6 @@ public:
     }
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-    NiPoint3& operator-=(const NiPoint3& p) {
-        x -= p.x;
-        y -= p.y;
-        z -= p.z;
-        return *this;
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
     float w;

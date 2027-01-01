@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nicollision/NiOBBLeaf in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -15,61 +16,6 @@ namespace ns_NiOBBLeaf_FindIntersections {
 // src: PC_PDB_2019 0x141c05eb0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, constructors, assignment, the difference, operator-=, Cross, Unitize)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& pt) const
-    {
-        NiPoint3 difference(*this);
-        difference -= pt;
-        return difference;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& pt)
-    {
-        x -= pt.x;
-        y -= pt.y;
-        z -= pt.z;
-        return *this;
-    }
-    NiPoint3 Cross(const NiPoint3& pt) const { return NiPoint3(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x); }
-
-    // scaled to unit length, or the zero vector when too short to scale
-    void Unitize()
-    {
-        float length = sqrtf(x * x + y * y + z * z);
-        if (length > 1e-06f)
-        {
-            float inverse = 1.0f / length;
-            x *= inverse;
-            y *= inverse;
-            z *= inverse;
-        }
-        else
-        {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 // src: PDB 1.10.155 (members, GetWorldTransform): only the world transform is used here

@@ -2725,7 +2725,7 @@ float Request::QSendLevel() {
 
 // @f4 0x141af42e0  bsaudio/xaudio2/BSXAudio2Audio.cpp:254
 // Small stub that returns zero; purpose in this block not identified yet.
-int QSourceVoiceFlags()
+int QSourceVoiceFlags(bool abMusic)
 {
     return 0;
 }

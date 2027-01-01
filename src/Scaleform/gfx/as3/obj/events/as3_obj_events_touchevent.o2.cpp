@@ -16,6 +16,8 @@
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "layout/InstanceTraits_Traits.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14221be60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_scalar_deleting_dtor {
 struct Holder;
@@ -16548,10 +16550,10 @@ struct Event
 {
     unsigned char unknown[0x5c];
     unsigned char value;
-    void stopImmediatePropagation();
+    void stopImmediatePropagation(const Scaleform::GFx::AS3::Value& result);
 };
 
-void Event::stopImmediatePropagation()
+void Event::stopImmediatePropagation(const Scaleform::GFx::AS3::Value& result)
 {
     value |= 0x10;
 }
@@ -16563,10 +16565,10 @@ struct Event
 {
     unsigned char unknown[0x5c];
     unsigned char value;
-    void stopPropagation();
+    void stopPropagation(const Scaleform::GFx::AS3::Value& result);
 };
 
-void Event::stopPropagation()
+void Event::stopPropagation(const Scaleform::GFx::AS3::Value& result)
 {
     value |= 8;
 }

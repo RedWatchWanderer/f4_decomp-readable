@@ -52,6 +52,8 @@
 #include "layout/String.h"
 #include "layout/StringLH.h"
 
+namespace Scaleform { namespace GFx { class FontResource; } }
+
 // @f4 0x1421ed1e0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -12331,7 +12333,7 @@ bool Scaleform_GFx_CharacterDef_DefPointTestLocal()
 
 // @f4 0x1421f85c0  Scaleform/kernel/sf_allocator.h:359
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_Scaleform_GFx_FontResource_Destruct() {
+void Scaleform_ConstructorMov_Scaleform_GFx_FontResource_Destruct(Scaleform::GFx::FontResource** p) {
 }
 
 // @f4 0x1421f85d0  Scaleform/kernel/sf_allocator.h:359
@@ -13758,12 +13760,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedEntry_GetCachedHash_uint();
+    virtual void *Scaleform_HashsetCachedEntry_GetCachedHash_uint(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_GetCachedHash_uint()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_GetCachedHash_uint(unsigned __int64 maskValue)
 {
     return form;
 }
@@ -13781,12 +13783,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedEntry_GetCachedHash_String();
+    virtual void *Scaleform_HashsetCachedEntry_GetCachedHash_String(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_GetCachedHash_String()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_GetCachedHash_String(unsigned __int64 maskValue)
 {
     return form;
 }
@@ -13804,12 +13806,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_ShapeMeshProvider();
+    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_ShapeMeshProvider(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ShapeMeshProvider()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ShapeMeshProvider(unsigned __int64 maskValue)
 {
     return form;
 }
@@ -13827,12 +13829,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_StringLH();
+    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_StringLH(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_StringLH()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_StringLH(unsigned __int64 maskValue)
 {
     return form;
 }
@@ -13850,12 +13852,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_bool();
+    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_bool(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_bool()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_bool(unsigned __int64 maskValue)
 {
     return form;
 }
@@ -13873,12 +13875,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_uint();
+    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_uint(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_uint()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_uint(unsigned __int64 maskValue)
 {
     return form;
 }
@@ -13896,12 +13898,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourceHandle();
+    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourceHandle(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourceHandle()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourceHandle(unsigned __int64 maskValue)
 {
     return form;
 }

@@ -1937,19 +1937,12 @@ void TESObjectREFR_Events_UnregisterForDestructionStageChanged(Object* object)
 // @f4 0x1404358e0  shared/tesforms/world/TESObjectREFR_Events.cpp:542
 namespace ns_TESObjectREFR_Events_SendDestructionStageChanged {
 struct NiPointer_TESObjectREFR;
-struct TESObjectREFR;
 struct Object3;
 struct NiRefObject;
 
 struct NiPointer_TESObjectREFR
 {
     TESObjectREFR* m_pObject; // +0x0
-};
-
-struct TESObjectREFR
-{
-    uint8_t pad0[0x28];
-    int m_uiRefCount; // +0x28
 };
 
 struct Object3
@@ -3439,19 +3432,12 @@ void TESObjectREFR_Events_UnregisterForPackage(Object* apSink)
 // @f4 0x140436c30  shared/tesforms/world/TESObjectREFR_Events.cpp:1133
 namespace ns_TESObjectREFR_Events_SendPackage {
 struct NiPointer_TESObjectREFR;
-struct TESObjectREFR;
 struct Object3;
 struct NiRefObject;
 
 struct NiPointer_TESObjectREFR
 {
     TESObjectREFR* m_pObject; // +0x0
-};
-
-struct TESObjectREFR
-{
-    uint8_t pad0[0x28];
-    int m_uiRefCount; // +0x28
 };
 
 struct Object3

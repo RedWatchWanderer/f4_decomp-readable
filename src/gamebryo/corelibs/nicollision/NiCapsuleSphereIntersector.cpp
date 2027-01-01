@@ -1,6 +1,10 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bfe8e0  gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector.cpp:29
 namespace ns_NiCapsuleSphereIntersector_ctor {
@@ -49,32 +53,6 @@ NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(NiCapsuleBV* kCapsule, Ni
 }   // namespace ns_NiCapsuleSphereIntersector_ctor
 
 // @f4 0x141bfe970  gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector.cpp:38
-// Source: FNV nicapsulesphereintersector.cpp, x64 layouts verified.
-struct NiPoint3
-{
-    float x, y, z;
-
-    NiPoint3(const NiPoint3& a):x(a.x),y(a.y),z(a.z){}
-    NiPoint3()
-    {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ)
-    {}
-    NiPoint3 operator+(const NiPoint3& kPt) const
-    {
-        return NiPoint3(x + kPt.x, y + kPt.y, z + kPt.z);
-    }
-    NiPoint3 operator*(float fScalar) const
-    {
-        return NiPoint3(x * fScalar, y * fScalar, z * fScalar);
-    }
-    NiPoint3& operator+=(const NiPoint3& kPt)
-    {
-        x += kPt.x;
-        y += kPt.y;
-        z += kPt.z;
-        return *this;
-    }
-};
 
 struct OriginDirectionPair
 {

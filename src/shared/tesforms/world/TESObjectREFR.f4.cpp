@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2274,13 +2277,6 @@ void TESObjectREFR::ReenableInputForPlayer()
 
 // @f4 0x1403fa580  shared/tesforms/world/TESObjectREFR.cpp:19482
 namespace ns_TESObjectREFR_DropItemIntoWorld {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    void operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; }
-    void operator+=(const NiPoint3& p) { x += p.x; y += p.y; z += p.z; }
-};
 struct __declspec(align(16)) NiMatrix3 {
     float m_pEntry[3][4];
     NiPoint3 operator*(const NiPoint3& p) const {
@@ -2391,16 +2387,16 @@ ObjectRefHandle TESObjectREFR::DropItemIntoWorld(TESBoundObject* apObject, int a
     else {
         point = data.location;
         if (this != TESObjectREFR_pPlayerRefr || !PlayerCharacter_GetDropPoint(pPlayer, apObject, point, true, true)) {
-            NiMatrix3 rotation;
-            NiMatrix3_FromEulerAnglesXYZ(&rotation, data.angle.x, data.angle.y, data.angle.z);
-            point += rotation * NiPoint3(0.0f, 50.0f, 30.0f);
+            NiMatrix3 rot;
+            NiMatrix3_FromEulerAnglesXYZ(&rot, data.angle.x, data.angle.y, data.angle.z);
+            point += rot * NiPoint3(0.0f, 50.0f, 30.0f);
         }
     }
-    NiPoint3 rot = apRotate ? *apRotate : data.angle;
+    NiPoint3 angle = apRotate ? *apRotate : data.angle;
     TESWorldSpace* world = GetWorldSpace();
     NEW_REFR_DATA refData;
     refData.kLocation = point;
-    refData.kDirection = rot;
+    refData.kDirection = angle;
     refData.pObject = apObject;
     refData.pInterior = pParentCell;
     refData.pWorld = world;
@@ -7617,25 +7613,6 @@ public:
     BSFixedString cModel;
 };
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
-
 class NiTransform {
 public:
     NiTransform() : m_fScale(1.0f) {}
@@ -11297,21 +11274,6 @@ void LocalFn(TESObjectREFR* self, NiPoint3* arOutLoc) {
 
 // @f4 0x14040f080  shared/tesforms/world/TESObjectREFR.cpp:11979
 namespace ns_TESObjectREFR_GetEditorLocation {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 

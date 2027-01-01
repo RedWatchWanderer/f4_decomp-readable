@@ -972,7 +972,7 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Forwards both arguments to the global object's dispatch entry with kind 0x4b.
-void* Scaleform_AllocatorBaseLH_75_Alloc(void* pheapAddr, void* size)
+void* Scaleform_AllocatorBaseLH_75_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     DispatchKind kind;
     kind.kind = 0x4b;

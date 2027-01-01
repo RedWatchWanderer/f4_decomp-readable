@@ -8584,7 +8584,7 @@ struct Unk {
     void* value08;
 };
 
-void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData(Unk* self) {
+void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData(Unk* self, unsigned __int64 maskValue) {
     return self->value08;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData
@@ -8596,11 +8596,11 @@ public:
     void* unk00;
     void* unk08;
 
-    void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr();
+    void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr(unsigned __int64 maskValue);
 };
 
 // Returns the pointer held at offset 8 of the object.
-void* Unk14230A460::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr()
+void* Unk14230A460::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr(unsigned __int64 maskValue)
 {
     return unk08;
 }
@@ -9263,18 +9263,15 @@ struct FontData : Font {
 // src: PC_PDB_2019 0x14230af70
 float FontData::GetGlyphHeight(unsigned int glyphIndex) const
 {
-    if ((glyphIndex & 0xffff) == 0xffff)
-        goto fallback;
-    if (AdvanceTable_Data_Size == 0)
-        goto fallback;
+    if ((glyphIndex & 0xffff) == 0xffff || AdvanceTable_Data_Size == 0) {
+        return GetGlyphHeightFallback(glyphIndex);
+    }
     {
         size_t index = glyphIndex;
         if (index < AdvanceTable_Data_Size)
             return (float)AdvanceTable_Data_Data[index].Height / 20.0f;
     }
     return 0.0f;
-fallback:
-    return GetGlyphHeightFallback(glyphIndex);
 }
 
 } }

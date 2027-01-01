@@ -162,11 +162,11 @@ struct lambda {
 // src: PC_PDB_2019 0x14128f880
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(aDelta - owner->fOffset30, 0.0f, 0.0f) + testPt;
+    NiPoint3 extentTest = NiPoint3(aDelta - owner->fOffset30, 0.0f, 0.0f) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
-    const float extentTest = 0.00001f;
-    pcamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    const float fzeroTolerance = 0.00001f;
+    pcamera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, fzeroTolerance);
     if (!(screenX >= 0.7f))
         return -1;
     return screenX > 0.7f;
@@ -214,11 +214,11 @@ struct lambda {
 // src: PC_PDB_2019 0x14128f940
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(aDelta + rmodel->HorizontalBound, 0.0f, 0.0f) + *testPt;
+    NiPoint3 extentTest = NiPoint3(aDelta + rmodel->HorizontalBound, 0.0f, 0.0f) + *testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
-    const float extentTest = 0.00001f;
-    pcamera->camera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    const float fzeroTolerance = 0.00001f;
+    pcamera->camera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, fzeroTolerance);
     if (!(screenX >= 0.25f))
         return -1;
     return screenX > 0.25f;
@@ -253,11 +253,11 @@ struct OffsetLambda {
 // src: PC_PDB_2019 0x14128fa00
 int OffsetLambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta - owner->fZoomOffset + owner->fHeightOffset) + testPt;
+    NiPoint3 extentTest = NiPoint3(0.0f, 0.0f, aDelta - owner->fZoomOffset + owner->fHeightOffset) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
-    const float extentTest = 0.00001f;
-    pcamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    const float fzeroTolerance = 0.00001f;
+    pcamera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, fzeroTolerance);
     if (!(screenY >= 0.7f))
         return -1;
     return screenY > 0.7f;
@@ -292,11 +292,11 @@ struct lambda {
 // src: PC_PDB_2019 0x14128fac0
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta + owner->fZoomOffset + owner->fHeightOffset) + testPt;
+    NiPoint3 extentTest = NiPoint3(0.0f, 0.0f, aDelta + owner->fZoomOffset + owner->fHeightOffset) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
-    const float extentTest = 0.00001f;
-    pcamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    const float fzeroTolerance = 0.00001f;
+    pcamera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, fzeroTolerance);
     if (!(screenY >= 0.25f))
         return -1;
     return screenY > 0.25f;

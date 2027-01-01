@@ -7193,11 +7193,11 @@ const BSFixedString& CombatBehaviorTreeValueNode<unsigned int>::GetClassType()
         atexit(atexit_CombatBehaviorTreeValueNode_type_uint_CombatBehaviorChargingMovement);
     }
 
-    const char* ptype = type.QString();
-    if (!ptype || !*ptype) {
-        char name[260] = "CombatBehaviorTreeValueNode - ";
-        strcat_s(name, sizeof(name), unsigned_int_RTTI_Type_Descriptor._name_internal_method(&type_info_root_node));
-        type = BSFixedString(name);
+    const char* typeName = type.QString();
+    if (!typeName || !*typeName) {
+        char ptype[260] = "CombatBehaviorTreeValueNode - ";
+        strcat_s(ptype, sizeof(ptype), unsigned_int_RTTI_Type_Descriptor._name_internal_method(&type_info_root_node));
+        type = BSFixedString(ptype);
     }
     return type;
 }
@@ -7252,11 +7252,11 @@ const BSFixedString& CombatBehaviorTreeValueNode<float>::GetClassType()
         atexit(atexit_CombatBehaviorTreeValueNode_type_float_CombatBehaviorChargingMovement);
     }
 
-    const char* ptype = type.QString();
-    if (!ptype || !*ptype) {
-        char name[260] = "CombatBehaviorTreeValueNode - ";
-        strcat_s(name, sizeof(name), float_RTTI_Type_Descriptor._name_internal_method(&type_info_root_node));
-        type = BSFixedString(name);
+    const char* typeName = type.QString();
+    if (!typeName || !*typeName) {
+        char ptype[260] = "CombatBehaviorTreeValueNode - ";
+        strcat_s(ptype, sizeof(ptype), float_RTTI_Type_Descriptor._name_internal_method(&type_info_root_node));
+        type = BSFixedString(ptype);
     }
     return type;
 }
@@ -9124,35 +9124,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -9325,35 +9296,6 @@ public:
     long m_uiRefCount;
 };
 
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 struct BSIntrusiveRefCounted
 {

@@ -46,6 +46,8 @@
 #include "layout/BSPathSmootherPOVNode.h"
 #include "layout/BSPrecisionTimer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1424cc740  bspathfinding/BSPathSmootherPOV.cpp:75
 namespace ns_BSPathSmootherPOVSearch_ctor {
 struct BSPathSmootherPOVSearch;
@@ -1498,11 +1500,11 @@ struct PtrArray {
     uint32_t capacity; // +0x10
     uint32_t pad14;
     uint32_t size;     // +0x18
-    int Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start) const;
+    int Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start, const ArrayEqualFunctor<BSNavmesh*,BSNavmesh*>& arFunctor) const;
 };
 
 // Returns the index of the first item equal to item at or after start, or -1.
-int PtrArray::Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start) const
+int PtrArray::Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t start, const ArrayEqualFunctor<BSNavmesh*,BSNavmesh*>& arFunctor) const
 {
     int result = -1;
     for (uint32_t i = start; i < size && result == -1; ++i) {
@@ -1555,7 +1557,8 @@ struct BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator
     uint32_t iSize;
 };
 
-uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator* arArray, const BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex)
+uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator* arArray, const BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSFastNavmeshEdgeHandle,BSFastNavmeshEdgeHandle>& arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t index = aiStartIndex;
@@ -1759,41 +1762,39 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_B
         AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* node = arpRetNode;
         if (afCost >= node->fCost) {
             result = ASTAR_OLD_COST_IS_BETTER;
-            goto done;
+        } else {
+            if (node->ppPrevNode)
+                *node->ppPrevNode = node->pNextNode;
+            if (node->pNextNode)
+                node->pNextNode->ppPrevNode = node->ppPrevNode;
+            node->ppPrevNode = 0;
+            node->pNextNode = 0;
+            arpRetNode->fCost = afCost;
+            result = ASTAR_MUST_SET_LINKDATA;
         }
-        if (node->ppPrevNode)
-            *node->ppPrevNode = node->pNextNode;
-        if (node->pNextNode)
-            node->pNextNode->ppPrevNode = node->ppPrevNode;
-        node->ppPrevNode = 0;
-        node->pNextNode = 0;
-        arpRetNode->fCost = afCost;
-        result = ASTAR_MUST_SET_LINKDATA;
-        goto done;
-    }
-
-    BSPathSmootherPOVNode const* pData = arHelper.rNodeData;
-    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* zeroNode = 0;
-    AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* node = BSTObjectArena_Reserve_BSPathSmootherPOVNode(arHelper.rHeap);
-    if (node) {
-        node->fCost = 0.0f;
-        node->fHeuristic = 0.0f;
-        node->NodeData.rPOV = pData->rPOV;
-        unsigned int* pValue = &node->NodeData.eDir;
-        *pValue = pData->eDir;
-        node->iKey = 0;
-        node->pParentAStarNode = 0;
-        node->ppPrevNode = 0;
-        node->pNextNode = 0;
     } else {
-        node = zeroNode;
+        BSPathSmootherPOVNode const* pData = arHelper.rNodeData;
+        AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* zeroNode = 0;
+        AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* node = BSTObjectArena_Reserve_BSPathSmootherPOVNode(arHelper.rHeap);
+        if (node) {
+            node->fCost = 0.0f;
+            node->fHeuristic = 0.0f;
+            node->NodeData.rPOV = pData->rPOV;
+            unsigned int* pValue = &node->NodeData.eDir;
+            *pValue = pData->eDir;
+            node->iKey = 0;
+            node->pParentAStarNode = 0;
+            node->ppPrevNode = 0;
+            node->pNextNode = 0;
+        } else {
+            node = zeroNode;
+        }
+        arpRetNode = node;
+        node->iKey = aiKey;
+        arpRetNode->fCost = afCost;
+        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(&self->map, aiKey, arpRetNode);
+        result = ASTAR_CREATED_NEW_NODE;
     }
-    arpRetNode = node;
-    node->iKey = aiKey;
-    arpRetNode->fCost = afCost;
-    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(&self->map, aiKey, arpRetNode);
-    result = ASTAR_CREATED_NEW_NODE;
-done:
     return result;
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper

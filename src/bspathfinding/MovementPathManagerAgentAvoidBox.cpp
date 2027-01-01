@@ -814,18 +814,18 @@ class SavedObject
 {
 public:
     virtual void unknown000();
-    virtual uint32_t unknown008();             // the object's type
+    virtual uint32_t GetType();             // the object's type
     virtual void unknown010();
-    virtual void unknown018(SaveStream& stream);   // writes the object
+    virtual void Write(SaveStream& stream);   // writes the object
 };
 
 bool BSPathingStreamWrite_Write_BSTSmartPointer(SaveStream& stream, SavedObject* const& object)
 {
     if (object)
     {
-        uint32_t type = object->unknown008();
+        uint32_t type = object->GetType();
         stream.DoWrite(type);
-        object->unknown018(stream);
+        object->Write(stream);
     }
     else
     {

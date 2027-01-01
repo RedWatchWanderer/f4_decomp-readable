@@ -20,6 +20,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class TESForm;
+
 // @f4 0x14072bac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESConditionItem_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -571,7 +573,7 @@ struct TESConditionItem
 };
 
 // src: reasoned name — copies the payload and then the sub-object at 0x18.
-void CopyRecord(TESConditionItem* self, const TESConditionItem* apCopy)
+void CopyRecord(TESConditionItem* self, const TESConditionItem* apCopy, TESForm* apOwner)
 {
     self->m_pField08 = apCopy->m_pField08;
     self->Data_hRunOnRef = apCopy->Data_hRunOnRef;

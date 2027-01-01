@@ -796,21 +796,16 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 ke
     v1026 = (__int64)(v1023 + t3);
     t4 = (__int64)(v1026 << (int)3);
     v1027 = (__int64)(v1004 + t4);
-    if ((__int64)*(__int64*)((char*)(v1027)) != (__int64)(-2)) {
-        if ((__int64)*(__int64*)((char*)(v1027) + 8) == v1023) {
-            LocalL:;
-            if ((__int64)*(__int64*)((char*)(v1027) + 8) == v1023) {
-                if ((__int64)*(__int64*)((char*)(v1027) + 16) == v1007) goto LCopy;
-            }
+    if ((__int64)*(__int64*)((char*)(v1027)) != (__int64)(-2) && (__int64)*(__int64*)((char*)(v1027) + 8) == v1023) {
+        for (;;) {
+            if ((__int64)*(__int64*)((char*)(v1027) + 8) == v1023 && (__int64)*(__int64*)((char*)(v1027) + 16) == v1007) goto LCopy;
             v1024 = (__int64)(*(__int64*)((char*)(v1027)));
-            if (v1024 != (__int64)(-1)) {
-                v1028 = (__int64)(v1024 + (__int64)1);
-                t10 = (__int64)(v1028 << (int)1);
-                v1029 = (__int64)(v1024 + t10);
-                t11 = (__int64)(v1029 << (int)3);
-                v1027 = (__int64)(v1004 + t11);
-                goto LocalL;
-            }
+            if (v1024 == (__int64)(-1)) break;
+            v1028 = (__int64)(v1024 + (__int64)1);
+            t10 = (__int64)(v1028 << (int)1);
+            v1029 = (__int64)(v1024 + t10);
+            t11 = (__int64)(v1029 << (int)3);
+            v1027 = (__int64)(v1004 + t11);
         }
     }
     v1024 = (__int64)((__int64)(-1));

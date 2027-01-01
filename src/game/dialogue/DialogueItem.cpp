@@ -22,6 +22,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140ca07d0  game/dialogue/DialogueItem.cpp:41
 namespace ns_DialogueItem_ctor {
 // Default constructor of a query object: it initialises the two sub-objects,
@@ -985,7 +987,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DialogueResponse(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_DialogueResponse(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<DialogueResponse*,DialogueResponse*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

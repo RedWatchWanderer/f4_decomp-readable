@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/builders/PathBuilderSafeStraightLine in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,18 +13,11 @@
 #include "BSScrapArray.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/PathingRequestSafeStraightLine.h"
+#include "NiPoint3.h"
 
 // @f4 0x1407a6630  shared/pathfinding/builders/PathBuilderSafeStraightLine.cpp:44
 namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine {
 // src: PC_PDB_2019 0x1407a6630
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    void operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; }
-    void operator+=(const NiPoint3& p) { x += p.x; y += p.y; z += p.z; }
-    void operator*=(float scale) { x *= scale; y *= scale; z *= scale; }
-};
 struct Triangle {
     unsigned short Vertices[3], Triangles[3];
     float fHeight;

@@ -72,6 +72,9 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/HackingGame_WordMapping.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace HackingGame { class WordBucket; }
+
 // @f4 0x140bc6cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -898,49 +901,48 @@ void TerminalMenu::SetBodyText() throw()
         if (item->conditions.IsTrue(TerminalMenuUtils_spTerminalRef.get(), pPlayer)) {
             text = BGSLocalizedString_QString(&item->text);
             if (text) {
-                if (*text)
-                    goto display;
+                if (*text) {
+                    DisplayString strdisplayText;
+                    strdisplayText.pString = 0;
+                    strdisplayText.sLen = strdisplayText.sMaxLen = 0;
+                    strdisplayText.Set(text, 0);
+                    {
+                        MemoryManager::AutoScrapBuffer buffer(size_t(strdisplayText.length()) + 1, 8);
+                        const char* in = strdisplayText.c_str();
+                        char* out = static_cast<char*>(buffer.pPtr);
+                        while (in && *in) {
+                            if (*in != '\r')
+                                *out++ = *in;
+                            ++in;
+                        }
+                        *out = 0;
+                        strdisplayText.Set(static_cast<char*>(buffer.pPtr), 0);
+                    }
+                    if (TerminalMenuUtils_spTerminalRef) {
+                        ExtraTextDisplayData* data = ExtraDataList_GetTextData(TerminalMenuUtils_spTerminalRef->GetExtraList());
+                        if (data)
+                            data->ReplaceTagsInString(strdisplayText);
+                    }
+                    Scaleform::GFx::Value& element = gfxMenuElements[4];
+                    Scaleform::GFx::Value value;
+                    value.pObjectInterface = 0;
+                    value.Type = 2;
+                    value.mValue.boolean = true;
+                    element.pObjectInterface->SetMember(element.mValue.object, "disableInput", value, (element.Type & 0x8f) == 10);
+                    if (value.IsManagedValue())
+                        value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
+                    SetDisplayText(strdisplayText.c_str());
+                    char* allocation = strdisplayText.pString;
+                    if (allocation)
+                        MemoryManager::Instance().Deallocate(allocation, false);
+                    return;
+                }
                 break;
             }
         }
     }
     SetElementVisibility(TME_DISPLAY_TEXT, false);
     return;
-
-display:
-    DisplayString strdisplayText;
-    strdisplayText.pString = 0;
-    strdisplayText.sLen = strdisplayText.sMaxLen = 0;
-    strdisplayText.Set(text, 0);
-    {
-        MemoryManager::AutoScrapBuffer buffer(size_t(strdisplayText.length()) + 1, 8);
-        const char* in = strdisplayText.c_str();
-        char* out = static_cast<char*>(buffer.pPtr);
-        while (in && *in) {
-            if (*in != '\r')
-                *out++ = *in;
-            ++in;
-        }
-        *out = 0;
-        strdisplayText.Set(static_cast<char*>(buffer.pPtr), 0);
-    }
-    if (TerminalMenuUtils_spTerminalRef) {
-        ExtraTextDisplayData* data = ExtraDataList_GetTextData(TerminalMenuUtils_spTerminalRef->GetExtraList());
-        if (data)
-            data->ReplaceTagsInString(strdisplayText);
-    }
-    Scaleform::GFx::Value& element = gfxMenuElements[4];
-    Scaleform::GFx::Value value;
-    value.pObjectInterface = 0;
-    value.Type = 2;
-    value.mValue.boolean = true;
-    element.pObjectInterface->SetMember(element.mValue.object, "disableInput", value, (element.Type & 0x8f) == 10);
-    if (value.IsManagedValue())
-        value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
-    SetDisplayText(strdisplayText.c_str());
-    char* allocation = strdisplayText.pString;
-    if (allocation)
-        MemoryManager::Instance().Deallocate(allocation, false);
 }
 }   // namespace ns_TerminalMenu_SetBodyText
 
@@ -976,18 +978,18 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* apObjectInterface, 
 
 void TerminalMenu::SetResponseText(const char* apText, uint32_t auiHowLongMS)
 {
-    const char* text = (apText != 0) ? apText : "";
+    const char* responseText = (apText != 0) ? apText : "";
 
-    Value value;
-    value.pObjectInterface = 0;
-    value.Type = 0;
-    UIUtils_CreateManagedString(pUIMovie, &value, text);
+    Value text;
+    text.pObjectInterface = 0;
+    text.Type = 0;
+    UIUtils_CreateManagedString(pUIMovie, &text, responseText);
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, "responseText", &value, (MenuObj.Type & 0x8F) == 0xA);
-    if ((uint8_t)(value.Type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, "responseText", &text, (MenuObj.Type & 0x8F) == 0xA);
+    if ((uint8_t)(text.Type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(text.pObjectInterface, &text, text.mValue);
 
-    if (*text != 0)
+    if (*responseText != 0)
         uiResponseTextTimeout = auiHowLongMS + appTimer_uiLastTime;
     else
         uiResponseTextTimeout = 0;
@@ -3622,7 +3624,8 @@ struct BSTArray_HackingGame_WordBucket
     uint32_t iSize;
 };
 
-int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
+int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<HackingGame::WordBucket,unsigned int>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -4444,11 +4447,6 @@ extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_2833ebb6(void* self, void* param);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_e727f3b9(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {

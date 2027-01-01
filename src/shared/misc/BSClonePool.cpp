@@ -31,6 +31,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1401c9f70  shared/misc/BSClonePool.cpp:42
 namespace ns_BSClonePools_ctor {
 extern int MemoryManager_Instance_uiinitFence;
@@ -965,10 +967,11 @@ struct ResourceArray
     uint32_t growth;
     uint32_t count;
 
-    int32_t Find_BSClonePool(Resource* const& resource, uint32_t start) const;
+    int32_t Find_BSClonePool(Resource* const& resource, uint32_t start, const ArrayEqualFunctor<NiPointer<NiAVObject>,NiAVObject*>& arFunctor) const;
 };
 
-int32_t ResourceArray::Find_BSClonePool(Resource* const& resource, uint32_t start) const
+int32_t ResourceArray::Find_BSClonePool(Resource* const& resource, uint32_t start,
+    const ArrayEqualFunctor<NiPointer<NiAVObject>,NiAVObject*>& arFunctor) const
 {
     int32_t found = -1;
     for (uint32_t index = start; index < count && found == -1; ++index)

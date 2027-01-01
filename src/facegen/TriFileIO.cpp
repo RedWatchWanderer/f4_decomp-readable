@@ -689,25 +689,25 @@ bool fffReadTriFile(FutBinaryFileC& file, FffTriFileDataS& triData, unsigned aui
             if (!file.read(tmp4, sizeof(tmp4), 1))
                 return false;
     }
-    char tmp[260];
+    char vec[260];
     for (unsigned nn = 0; nn < triHdr.numVtxLabel; ++nn) {
         unsigned index, uitmp;
         if (!file.read(&index, sizeof(index), 1) || !file.read(&uitmp, sizeof(uitmp), 1))
             return false;
-        if (uitmp && !file.read(tmp, 1, uitmp))
+        if (uitmp && !file.read(vec, 1, uitmp))
             return false;
     }
     for (unsigned nn = 0; nn < triHdr.numSurfLabel; ++nn) {
         unsigned index, uitmp;
         if (!file.read(&index, sizeof(index), 1))
             return false;
-        FR2Vect3TC<float> vec;
-        vec.x1 = 0;
-        vec.x2 = 0;
-        vec.x3 = 0;
-        if (!file.read(&vec, sizeof(vec), 1) || !file.read(&uitmp, sizeof(uitmp), 1))
+        FR2Vect3TC<float> tmp;
+        tmp.x1 = 0;
+        tmp.x2 = 0;
+        tmp.x3 = 0;
+        if (!file.read(&tmp, sizeof(tmp), 1) || !file.read(&uitmp, sizeof(uitmp), 1))
             return false;
-        if (uitmp && !file.read(tmp, 1, uitmp))
+        if (uitmp && !file.read(vec, 1, uitmp))
             return false;
     }
     if (triHdr.extraInfo & 1) {
@@ -748,10 +748,10 @@ bool fffReadTriFile(FutBinaryFileC& file, FffTriFileDataS& triData, unsigned aui
             if (!file.read(&length, sizeof(length), 1))
                 return false;
             if (length) {
-                if (!file.read(tmp, 1, length))
+                if (!file.read(vec, 1, length))
                     return false;
                 if (length > 1)
-                    morph.label = tmp;
+                    morph.label = vec;
             }
             if (!file.read(&morph.fScale, sizeof(float), 1) ||
                 !file.read(shortVertA.begin(), sizeof(short), 3 * shortVertA.size))
@@ -805,10 +805,10 @@ bool fffReadTriFile(FutBinaryFileC& file, FffTriFileDataS& triData, unsigned aui
             if (!file.read(&uitmp, sizeof(uitmp), 1))
                 return false;
             if (uitmp) {
-                if (!file.read(tmp, 1, uitmp))
+                if (!file.read(vec, 1, uitmp))
                     return false;
                 if (uitmp > 1)
-                    morphs[nn].label = tmp;
+                    morphs[nn].label = vec;
             }
             morphs[nn].firstVtxOffset = offset;
             FffTriStatMorphS& statMorph = morphs[nn];

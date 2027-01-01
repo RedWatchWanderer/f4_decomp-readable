@@ -349,7 +349,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -433,7 +433,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_FloatC
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_FloatComponent
 
@@ -450,7 +450,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -534,7 +534,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera
 
@@ -551,7 +551,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -635,7 +635,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera_2
 
@@ -652,7 +652,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -736,7 +736,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera_3
 
@@ -753,7 +753,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -837,7 +837,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera_4
 
@@ -854,7 +854,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -938,7 +938,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNTB_UnpackedBlockD
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNTB_UnpackedBlockData_FloatComponent
 
@@ -955,7 +955,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -1039,7 +1039,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu(Wor
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu
@@ -1057,7 +1057,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -1141,7 +1141,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_2(W
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_2
@@ -1159,7 +1159,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -1243,7 +1243,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_3(W
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_3
@@ -1261,7 +1261,7 @@ struct HeapTable {
     void* slot_08;
     void* slot_10;
     void* slot_18;
-    void (*release)(Heap* heap, void* memory, uint32_t size);
+    void (*bufFree)(Heap* heap, void* memory, uint32_t size);
 };
 
 class hkMatrix4f;
@@ -1345,7 +1345,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_4(W
     ReleaseStack(memory, (count * 64 + 127) & 0xffffff80);
 
     if ((int32_t)flags >= 0)
-        hkContainerHeapAllocator_s_alloc.table->release(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.table->bufFree(&hkContainerHeapAllocator_s_alloc, memory, (flags & 0x3fffffff) * 64);
 }
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_4

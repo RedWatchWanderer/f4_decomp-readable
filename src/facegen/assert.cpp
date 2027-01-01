@@ -5,7 +5,7 @@
 
 // @f4 0x1429367a0  facegen/assert.cpp:39
 // Does nothing (an empty override or callback).
-void fr2Error()
+void fr2Error(const char* fname, int line, const char* msg)
 {
 }
 

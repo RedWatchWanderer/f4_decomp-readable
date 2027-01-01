@@ -1565,16 +1565,6 @@ void BSTScatterTableBase::Grow()
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObject_bool_256
 
 // @f4 0x141b95e10  gamebryo/corelibs/nimain/NiObject.cpp:189
-class DispatchInterface_28 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t DeepCopyStream_SaveHeader(uint64_t self)
 {
@@ -1582,8 +1572,7 @@ uint64_t DeepCopyStream_SaveHeader(uint64_t self)
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult1);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
     return callResult1;
 }
 
