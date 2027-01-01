@@ -23,8 +23,6 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
 #include "BSTEventSource.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/CellAttachDetachEvent.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/StaticAvoidNodeArray.h"
@@ -32,6 +30,8 @@
 #include "types/ScrapHeap.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140f4d2e0  game/ai/movement/StaticAvoidNodeManager.cpp:43
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -134,6 +134,8 @@ void StaticAvoidNodeManager_dtor(StaticAvoidNodeManager* self) {
 
 // @f4 0x140f4d3e0  game/ai/movement/StaticAvoidNodeManager.cpp:58
 namespace ns_StaticAvoidNodeManager_ProcessEvent {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 enum BSEventNotifyControl { Continue, Stop };
 class TESObjectCELL;
 
@@ -568,50 +570,7 @@ uint32_t BSCRC32_CRC_BSNavmeshInfo_BSIntToType(Key** aData, int aInitialValue, C
 }   // namespace ns_BSCRC32_CRC_BSNavmeshInfo_BSIntToType
 
 // @f4 0x140f4dfb0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray {
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterTableEntry* pTerminator;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, uint64_t** arFunctor)
-{
-    bool removed = false;
-    if (apTable) {
-        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (pentry->next) {
-            ScatterTableEntry* previous = 0;
-            do {
-                if (pentry->key == *arKey) {
-                    removed = true;
-                    **arFunctor = pentry->value;
-                    ScatterTableEntry* pfree = pentry->next;
-                    if (pfree == table->pTerminator) {
-                        if (previous)
-                            previous->next = table->pTerminator;
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->next = 0;
-                    }
-                    ++table->uiFree;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->pTerminator);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*, unsigned int, const BSNavmeshInfo* const&, BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x140f4e090  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_StaticAvoidNode_BSScrapArrayAllocator {
@@ -747,174 +706,16 @@ bool BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::CopyTo<StaticAvoidNode, B
 }   // namespace ns_BSTArray_CopyTo_StaticAvoidNode
 
 // @f4 0x140f4e6e0  bscore/BSTScatterTable.h:342
-struct Node {
-    uint64_t Key;
-    uint64_t Value;
-    Node* pNext;
-};
-
-struct Map {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    Node* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_StaticAvoidNodeManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
-};
-
-bool Map::BSTScatterTableKernel_GetAt_StaticAvoidNodeManager(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
-    Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(uiSize - 1) & hash];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == *key) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *outVal = found->Value;
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*, unsigned int, const BSNavmeshInfo* const&, StaticAvoidNodeArray*&) const;
 
 // @f4 0x140f4e750  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_StaticAvoidNodeArray {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_StaticAvoidNodeArray(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_StaticAvoidNodeArray
+template void BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableBase::KillTable(void (&)(const BSNavmeshInfo* const&, StaticAvoidNodeArray* const&), bool);
 
 // @f4 0x140f4e810  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_StaticAvoidNodeArray(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_StaticAvoidNodeArray(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::SetAt(BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*, unsigned int, const BSNavmeshInfo* const&, StaticAvoidNodeArray* const&, BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140f4e980  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_StaticAvoidNodeArray(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_StaticAvoidNodeArray(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableBase::SetAtImpl(const BSNavmeshInfo* const&, StaticAvoidNodeArray* const&, BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140f4ea10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ctor {
@@ -968,56 +769,7 @@ void BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_dtor(Arr* self)
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140f4ed60  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_StaticAvoidNodeArray {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_StaticAvoidNodeArray(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_StaticAvoidNodeArray
+template BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140f4eeb0
 namespace ns_StaticAvoidNodeArray_dtor {
@@ -1213,25 +965,7 @@ template unsigned int BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::AddUnini
 template unsigned int BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f4f350  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray
+template BSTScatterTableEntry<BSNavmeshInfo const*, StaticAvoidNodeArray*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const*, StaticAvoidNodeArray*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140f4f420  bscore/BSTArray.inl:1188
 template void BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::Clear(bool);
@@ -1240,173 +974,29 @@ template void BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f4f4e0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshInfo const*, StaticAvoidNodeArray*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSNavmeshInfo const*, StaticAvoidNodeArray*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140f4f5e0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2
+template const BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry* BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*, unsigned int, const BSNavmeshInfo* const&) const;
 
 // @f4 0x140f4f660  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_StaticAvoidNodeArray {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_StaticAvoidNodeArray(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *found = 0;
-    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_StaticAvoidNodeArray
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableBase::GetAtImpl(const BSNavmeshInfo* const&, StaticAvoidNodeArray*&) const;
 
 // @f4 0x140f4f700  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSNavmeshInfo*, StaticAvoidNodeArray*>: one slot of the hash table.
-struct BSNavmeshInfoStaticAvoidNodeArrayEntry {
-    void* Key;
-    void* Value;
-    BSNavmeshInfoStaticAvoidNodeArrayEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSNavmeshInfo* and values StaticAvoidNodeArray*: the counts of a hash table.
-struct BSNavmeshInfoStaticAvoidNodeArrayEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSNavmeshInfoStaticAvoidNodeArrayEntry* GetNewEntry(BSNavmeshInfoStaticAvoidNodeArrayEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSNavmeshInfoStaticAvoidNodeArrayEntry* BSNavmeshInfoStaticAvoidNodeArrayEntryKernel::GetNewEntry(BSNavmeshInfoStaticAvoidNodeArrayEntry* apTable)
-{
-    BSNavmeshInfoStaticAvoidNodeArrayEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry* BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*);
 
 // @f4 0x140f4f7a0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const*>::Hash(const BSNavmeshInfo* const&) const;
 
 // @f4 0x140f4f830  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
 template void BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f4f860  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray()
 {
 }
+template void BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::NoOpFunctor(const BSNavmeshInfo* const&, StaticAvoidNodeArray* const&);
 
 // @f4 0x140f4f870  bscore/BSTArray.inl:367
 struct UnknownRecord
@@ -1423,269 +1013,31 @@ int BSTArray_StaticAvoidNode_BSScrapArrayAllocator_QAllocSize(const UnknownRecor
 }
 
 // @f4 0x140f4f880  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_StaticAvoidNodeArray {
-extern char BSTScatterTableKernel_deadbeef_StaticAvoidNodeArray;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_StaticAvoidNodeArray() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_StaticAvoidNodeArray() const
-{
-    return &BSTScatterTableKernel_deadbeef_StaticAvoidNodeArray;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_StaticAvoidNodeArray
+template BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry* BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140f4f890  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_StaticAvoidNodeArray {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_StaticAvoidNodeArray();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_StaticAvoidNodeArray() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_StaticAvoidNodeArray
+template void BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableBase::Rehash();
 
 // @f4 0x140f4f9a0  bscore/BSTArray.inl:1040
 template void BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140f4fa00  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_StaticAvoidNodeArray {
-// BSTHashMapBase_RemoveAt_StaticAvoidNodeArray: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_StaticAvoidNodeArray(void* const& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_StaticAvoidNodeArray(void* const& aKey, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_StaticAvoidNodeArray
+template bool BSTHashMap<BSNavmeshInfo const*, StaticAvoidNodeArray*>::MapBase::RemoveAt(const BSNavmeshInfo* const&, StaticAvoidNodeArray*&);
 
 // @f4 0x140f4fa60  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::RemoveAt(BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*, unsigned int, const BSNavmeshInfo* const&, StaticAvoidNodeArray*&);
 
 // @f4 0x140f4fa90  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray {
-// The lookup owner keeps its bucket table at offset 0x20.  src: reasoned name
-struct LookupOwner {
-    void* owner;
-    uint64_t generation;
-    uint64_t reserved;
-    uint64_t checksum;
-    void* table;
-};
-
-// Hashes the key into the 32-bit value written through out.  src: modding community
-void BSCRC32_GenerateCRC_uint64(uint32_t* out, const void* key, int flags, uint64_t seed);
-
-// One table operation using the precomputed hash and an in/out result slot.  src: reasoned name
-void BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(LookupOwner* self, void* table, uint32_t hash, const void* key, uint64_t* slot);
-
-// Hash the key, then run one table operation with the hash and caller-supplied slot.
-// src: reasoned name (no RTTI or string binds this address, Q9)
-void BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray(LookupOwner* self, const void** aKey, uint64_t initial, uint64_t seed)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0, seed);
-
-    uint64_t slot = initial;
-    BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(self, self->table, hash, aKey, &slot);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableBase::RemoveAtImpl(const BSNavmeshInfo* const&, StaticAvoidNodeArray*&);
 
 // @f4 0x140f4faf0  bscore/BSTArray.inl:451
 template bool BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f4fb40  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_StaticAvoidNodeArray(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_StaticAvoidNodeArray(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableKernel::SetAt(BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableEntry*);
 
 // @f4 0x140f4fc90  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_StaticAvoidNodeArray(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_StaticAvoidNodeArray(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSNavmeshInfo const*, StaticAvoidNodeArray*>::TableBase::SetAtImpl(const BSNavmeshInfo* const&, StaticAvoidNodeArray* const&);
 
 // @f4 0x140f4fd20  bscore/BSTArray.inl:380
 template bool BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::SetSize(unsigned int);

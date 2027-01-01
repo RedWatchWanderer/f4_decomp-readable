@@ -1,4 +1,6 @@
 // Functions of game/interface/companionapp/commands/ToggleRadioStationCommand in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -14,6 +16,7 @@
 #include "shared/TableEntry.h"
 #include "BSFixedString.h"
 #include "layout/BSFixedString.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1409fb9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ToggleRadioStationCommand_lambda_3917b636_operator_call {
@@ -397,31 +400,8 @@ bool ToggleRadioStationCommand_lambda_355c5e4f_helper_func_cdecl(void* aHandle) 
 }   // namespace ns_ToggleRadioStationCommand_lambda_355c5e4f_helper_func_cdecl
 
 // @f4 0x1409fc210  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const layout::BSFixedString* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            layout::BSStringPool_Entry* key = keyp->pData;
-            do {
-                if (nd->key == reinterpret_cast<unsigned long long>(key)) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+class PipboyValue;
+template bool BSTDefaultScatterTable<BSFixedString, PipboyValue*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, PipboyValue*>::TableEntry*, unsigned int, const BSFixedString&, PipboyValue*&) const;
 
 // @f4 0x1409fc280  game/interface/PipboyObject.h:138
 namespace ns_PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand {
@@ -543,87 +523,12 @@ void* ToggleRadioStationCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ToggleRadioStationCommand_scalar_deleting_dtor
 
 // @f4 0x1409fc440  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand_2
+class PipboyValue;
+template const BSTDefaultScatterTable<BSFixedString, PipboyValue*>::TableEntry* BSTDefaultScatterTable<BSFixedString, PipboyValue*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, PipboyValue*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1409fc4a0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_PipboyValue {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_PipboyValue(BSTScatterTableBase *table, const BSFixedString* aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-
-    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr *found = 0;
-    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_PipboyValue
+class PipboyValue;
+template bool BSTDefaultScatterTable<BSFixedString, PipboyValue*>::TableBase::GetAtImpl(const BSFixedString&, PipboyValue*&) const;
 
 // @f4 0x142a76e50  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

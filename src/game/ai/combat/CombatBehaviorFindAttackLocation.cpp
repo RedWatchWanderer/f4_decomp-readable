@@ -22,7 +22,6 @@
 #include "shared/ArrayCount.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/BSFastNavmeshTriHandle.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BehaviorThread.h"
 #include "shared/ChildLink.h"
 #include "shared/CombatObjectBase.h"
@@ -88,7 +87,6 @@
 #include "shared/BSPathingRequest.h"
 #include "TESForm.h"
 #include "shared/BGSObjectInstance.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "shared/CombatPathRequestFlight.h"
 #include "shared/CombatPathingGoalPolicyCharge.h"
 #include "fields/CombatBehaviorTreeNode.h"
@@ -125,6 +123,8 @@
 #include "layout/NiPointer_CombatPath.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x141107520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFindAttackLocation_lambda_3917b636_operator_call {
@@ -3261,46 +3261,7 @@ uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextFindAtt
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x14110be80  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_CombatNavmeshSearchNode {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_KillTable_CombatNavmeshSearchNode(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (uisize != 0) {
-            --uisize;
-            if (*reinterpret_cast<void* const*>(table + 48) != nullptr) {
-                aFunctor(table, table + 8);
-                *reinterpret_cast<void**>(table + 48) = nullptr;
-            }
-            table += 56;
-        }
-        if (abFreeMemory) {
-            HeapFree(*reinterpret_cast<void**>(self + 0x20));
-            *reinterpret_cast<uint32_t*>(self + 4) = 0;
-            *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        }
-    } else {
-        *reinterpret_cast<uint32_t*>(self + 4) = 0;
-    }
-    uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-    *reinterpret_cast<uint32_t*>(self + 8) = cap;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_CombatNavmeshSearchNode
+template void BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::KillTable(void (&)(const unsigned int&, const CombatNavmeshSearchNode&), bool);
 
 // @f4 0x14110bf40  game/ai/combat/CombatBlackboard.h:101
 namespace ns_CombatBlackboard_Set {
@@ -3314,30 +3275,7 @@ void FUN_0x(void* a, void* arKey, float (**fn)(void*, void*))
 }   // namespace ns_CombatBlackboard_Set
 
 // @f4 0x14110c160  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatNavmeshSearchNode_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_CombatNavmeshSearchNode(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_CombatNavmeshSearchNode_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_CombatNavmeshSearchNode(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatNavmeshSearchNode_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::SetAtImpl(const unsigned int&, const CombatNavmeshSearchNode&, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14110c1f0  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFindAttackLocation {
@@ -4307,15 +4245,7 @@ BSTArray_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator* BSTArray_BSTTupl
 }   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator_ctor
 
 // @f4 0x14110cb00  bscore/BSTScatterTable.h:1679
-namespace ns_BSTDefaultScatterTable_unsigned_int_CombatNavmeshSearchNode_ctor {
-void BSTScatterTableBase_ctor_CombatNavmeshSearchNode(void* apThis);
-
-void* BSTDefaultScatterTable_unsigned_int_CombatNavmeshSearchNode_ctor(void* apThis)
-{
-	BSTScatterTableBase_ctor_CombatNavmeshSearchNode(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTDefaultScatterTable_unsigned_int_CombatNavmeshSearchNode_ctor
+template BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::BSTDefaultScatterTable(unsigned int);
 
 // @f4 0x14110cb90  bscore/bsthashmap.h:457
 namespace ns_BSTHashMap_ctor_CombatNavmeshSearchNode {
@@ -4390,150 +4320,10 @@ Object* BSTHashMapBase_ctor_CombatNavmeshSearchNode_BSTDefaultScatterTable(Objec
 }   // namespace ns_BSTHashMapBase_ctor_CombatNavmeshSearchNode_BSTDefaultScatterTable
 
 // @f4 0x14110cc50  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_CombatNavmeshSearchNode {
-void BSTScatterTableBase_ctor_CombatNavmeshSearchNode(void* apThis);
-
-void* BSTScatterTable_ctor_CombatNavmeshSearchNode(void* apThis)
-{
-	BSTScatterTableBase_ctor_CombatNavmeshSearchNode(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_CombatNavmeshSearchNode
+template BSTScatterTable<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x14110cc90  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_CombatNavmeshSearchNode {
-
-template <class Key>
-struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-
-extern uint32_t BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode;
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitFence);
-extern void* MemoryManager_Allocate(void* apManager, size_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-inline void* AllocateMemory(size_t auiSize)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
-}
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-    uint8_t ucPad;
-
-    Entry* Allocate(uint32_t auiSize)
-    {
-        return static_cast<Entry*>(AllocateMemory(static_cast<size_t>(auiSize) * sizeof(Entry)));
-    }
-};
-
-template <class Key, class Value, class Storage, class HashPolicy, class Allocator, uint32_t MinSize>
-struct BSTScatterTableTraits
-{
-    typedef Key key_type;
-    typedef Value mapped_type;
-    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
-    typedef Allocator allocator_type;
-};
-
-template <class Traits>
-class BSTScatterTableKernel
-{
-public:
-    typedef typename Traits::entry_type entry_type;
-
-    static uint32_t NextPowerOfTwo(uint32_t auiSize)
-    {
-        if (auiSize)
-        {
-            uint32_t uiPower = 1;
-            uint32_t uiShift = 31;
-            while (uiPower < auiSize && uiShift--)
-            {
-                uiPower <<= 1;
-            }
-            return uiPower;
-        }
-        return 0;
-    }
-
-    BSTScatterTableKernel(uint32_t auiSize)
-    {
-        uint32_t uiCap = NextPowerOfTwo(auiSize);
-        uiSize = uiCap;
-        uiFreeCount = uiCap;
-        uiFreeOffset = uiCap;
-        pSentinel = reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode);
-    }
-
-    uint32_t uiPad00;
-    uint32_t uiSize;
-    uint32_t uiFreeCount;
-    uint32_t uiFreeOffset;
-    entry_type* pSentinel;
-};
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
-{
-public:
-    typedef typename Traits::entry_type entry_type;
-
-protected:
-    BSTScatterTableBase(uint32_t auiSize);
-
-    entry_type* pTable;
-};
-
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    T* p;
-};
-
-
-typedef BSTScatterTableTraits<
-    unsigned int,
-    CombatNavmeshSearchNode,
-    BSTScatterTableDefaultKVStorage,
-    BSTScatterTableDefaultHashPolicy<unsigned int>,
-    BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage> >,
-    8>
-    CombatNavmeshTableTraits;
-
-// src: PC_PDB_2019 0x14110cc90
-template <>
-BSTScatterTableBase<CombatNavmeshTableTraits>::BSTScatterTableBase(unsigned int auiSize)
-    : BSTScatterTableKernel<CombatNavmeshTableTraits>(auiSize),
-      pTable(auiSize ? Allocate(uiSize) : 0)
-{
-    if (auiSize && pTable)
-    {
-        uint32_t uiCount = uiSize;
-        entry_type* pEntry = pTable;
-        while (uiCount--)
-        {
-            pEntry->pNext = 0;
-            ++pEntry;
-        }
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ctor_CombatNavmeshSearchNode
+template BSTScatterTableBase<BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x14110cf20
 namespace ns_CombatBehaviorContext_CombatBehaviorContextFindAttackLocation_ctor {
@@ -6177,55 +5967,7 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator::BSTArray_BS
 }   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator_dtor
 
 // @f4 0x14110e2a0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_CombatNavmeshSearchNode {
-struct BSTScatterTableEntry_unsigned_int;
-struct BSTScatterTableBase   // the members used here
-{
-    char pad00[0x4];
-    unsigned int uiSize;   // 0x04
-    unsigned int uiFree;   // 0x08
-    unsigned int uiLastFree;   // 0x0c
-    char pad10[0x10];
-    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
-};
-
-extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_CombatNavmeshSearchNode(void* entry, void* val);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
-}
-
-void BSTScatterTableBase_dtor_CombatNavmeshSearchNode(BSTScatterTableBase* self)
-{
-    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
-    if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
-            if (*reinterpret_cast<void**>(entries + 48)) {
-                BSTScatterTableKernel_NoOpFunctor_CombatNavmeshSearchNode(entries, entries + 8);
-                *reinterpret_cast<void**>(entries + 48) = nullptr;
-            }
-            entries += 56;
-        }
-        void* buf = self->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->pTable = nullptr;
-        self->uiLastFree = 0;
-    } else {
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_CombatNavmeshSearchNode
+template BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14110e3c0
 namespace ns_CombatBehaviorContext_CombatBehaviorContextFindAttackLocation_dtor {
@@ -9700,25 +9442,7 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindAttackLocatio
 template unsigned int BSTArray<BSTTuple<BGSWorldLocation,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141110cb0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatNavmeshSearchNode {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_CombatNavmeshSearchNode(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 56;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatNavmeshSearchNode
+template BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141110fc0  game/ai/combat/CombatPath.h:273
 namespace ns_CombatPathT_BuildPath_CombatBehaviorFindAttackLocation {
@@ -10472,23 +10196,7 @@ void CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathing
 }   // namespace ns_CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141111cf0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatNavmeshSearchNode {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_CombatNavmeshSearchNode(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatNavmeshSearchNode
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141111d40  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
@@ -10567,59 +10275,14 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x141111de0  bscore/BSTScatterTable.h:211
-struct Self {
-    void* f0;
-    void* Value_pNavMesh;
-    void* f2;
-    void* f3;
-    void* f4;
-    void* f5;
-    void* pNext;
-};
-
-void BSTScatterTableKernel_DestructEntry_CombatNavmeshSearchNode(Self* apEntry)
-{
-    apEntry->pNext = nullptr;
-}
+template void BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::DestructEntry(BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*);
 
 // @f4 0x141111df0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<BSTTuple<BGSWorldLocation,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141111e00  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_CombatNavmeshSearchNode {
-struct BSTScatterTableBase;
-struct Arg1;
-
-struct BSTScatterTableBase
-{
-	char pad00[0x4];
-	unsigned int uiSize;
-	char pad08[0x18];
-	unsigned __int64 pTable;
-};
-
-struct Arg1
-{
-	unsigned __int64 pCurr;
-	unsigned __int64 pEnd;
-};
-
-Arg1* BSTScatterTableBase_EndImpl_CombatNavmeshSearchNode(BSTScatterTableBase* apThis, Arg1* apArg1)
-{
-	unsigned __int64 u202 = apThis->pTable;
-	if (u202)
-	{
-	unsigned __int64 v1 = ((unsigned __int64)apThis->uiSize * 0x38) + u202;
-	apArg1->pCurr = v1;
-	apArg1->pEnd = v1;
-	return apArg1;
-	}
-	apArg1->pCurr = 0;
-	apArg1->pEnd = 0;
-	return apArg1;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_CombatNavmeshSearchNode
+template BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::ConstIterator BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::EndImpl() const;
 
 // @f4 0x141111f10  game/ai/combat/CombatBehaviorTreeNode.inl:119
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardData {
@@ -11200,45 +10863,7 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindAtt
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x1411124b0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_CombatNavmeshSearchNode {
-struct BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode {
-    uint32_t Key;
-    uint32_t unk04;
-    uint64_t Value_pNavMesh;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pTerminator;
-};
-
-BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* BSTScatterTableKernel_GetAt_CombatNavmeshSearchNode(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* apTable, uint32_t aHashValue, uint32_t* aKey)
-{
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* found = 0;
-    if (apTable != 0) {
-        BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pentry = &apTable[(table->uiSize - 1) & aHashValue];
-        if (pentry != 0 && pentry->pNext != 0) {
-            uint32_t wanted = *aKey;
-            do {
-                if (pentry->Key == wanted) {
-                    found = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry != 0 && pentry != table->pTerminator);
-        }
-    }
-    return found;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatNavmeshSearchNode
+template const BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x141112500  game/ai/combat/CombatBlackboard.inl:714
 // Returns the object it was given (src: reasoned name).
@@ -11693,42 +11318,7 @@ uint32_t CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextF
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x141112d00  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode {
-class BSTScatterTableKernel
-{
-public:
-    struct Entry
-    {
-        uint8_t unknown000[0x30];
-        void* pNext;
-    };
-
-    Entry* BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(Entry* entries);
-
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-};
-
-BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(Entry* apTable)
-{
-    Entry* presult = 0;
-    if (uiFree != 0)
-    {
-        uint32_t mask = uiSize - 1;
-        do
-        {
-            uiLastFree = (uiLastFree - 1) & mask;
-            Entry* pentry = &apTable[uiLastFree];
-            if (pentry->pNext == 0)
-                presult = pentry;
-        } while (presult == 0);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode
+template BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*);
 
 // @f4 0x141113920  game/ai/combat/CombatBehaviorContext.inl:67
 namespace ns_CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextFindAttackLocation {
@@ -11786,33 +11376,7 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathing
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141113980  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_CombatNavmeshSearchNode {
-// BSTScatterTableKernel_GetOccupied_CombatNavmeshSearchNode: the first entry in [a_begin, a_end) whose pointer at +0x30 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode {
-    uint64_t unk00;  // 00
-    uint64_t Value_pNavMesh;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    void*    pNext;  // 30
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* a_it, const BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* a_end)
-{
-    return a_it < a_end && a_it->pNext == 0;
-}
-
-BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* BSTScatterTableKernel_GetOccupied_CombatNavmeshSearchNode(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* apStart, BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* apEnd)
-{
-    while (IsEmpty(apStart, apEnd)) {
-        ++apStart;
-    }
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_CombatNavmeshSearchNode
+template BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::GetOccupied(BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*, const BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*);
 
 // @f4 0x1411139a0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFindAttackLocation {
@@ -12446,61 +12010,16 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindAttackLocati
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x1411140d0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation(layout::BSTScatterTableKernel_unsigned_int_CombatNavmeshSearchNode* rcx, uint64_t apTable, uint32_t auiHashValue)
-{
-    uint32_t val = rcx->uiSize;
-    uint64_t masked_idx = static_cast<uint64_t>(val - 1);
-
-    masked_idx &= auiHashValue;
-    masked_idx *= 0x38;
-
-    return masked_idx + apTable;
-}
+template BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*, unsigned int);
 
 // @f4 0x1411140f0  bscore/BSTScatterTable.h:215
-namespace ns_BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation_2(layout::BSTScatterTableKernel_unsigned_int_CombatNavmeshSearchNode* rcx, uint64_t apTable, uint32_t auiHashValue)
-{
-    uint32_t val = rcx->uiSize;
-    uint64_t masked_idx = static_cast<uint64_t>(val - 1);
-
-    masked_idx &= auiHashValue;
-    masked_idx *= 0x38;
-
-    return masked_idx + apTable;
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation_2
+template const BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::HashToEntry(const BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*, unsigned int) const;
 
 // @f4 0x141114110  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatNavmeshSearchNode(layout::BSTScatterTableKernel_unsigned_int_CombatNavmeshSearchNode* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x141114120  bscore/BSTScatterTable.h:701
-namespace ns_BSTScatterTableKernel_InitializeTable_CombatNavmeshSearchNode {
-struct EntryNode0120
-{
-    void* data;
-};
-
-void BSTScatterTableKernel_InitializeTable_CombatNavmeshSearchNode(layout::BSTScatterTableKernel_unsigned_int_CombatNavmeshSearchNode* bucketCount, void* apTable)
-{
-    if (!apTable)
-        return;
-
-    uint32_t uisize = bucketCount->uiSize;
-    if (!uisize)
-        return;
-
-    EntryNode0120* entry = (EntryNode0120*)((uint8_t*)apTable + 0x30);
-    while (uisize--) {
-        entry->data = 0;
-        entry = (EntryNode0120*)((uint8_t*)entry + 0x38);
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_CombatNavmeshSearchNode
+template void BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::InitializeTable(BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*);
 
 // @f4 0x141114680  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel {
@@ -13484,12 +13003,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextFindAttackLoc
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x1411153c0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatNavmeshSearchNode {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatNavmeshSearchNode()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatNavmeshSearchNode
+template void BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::NoOpFunctor(const unsigned int&, const CombatNavmeshSearchNode&);
 
 // @f4 0x1411153d0  game/ai/combat/CombatSharedPath.h:26
 namespace ns_CombatSharedPath_Parameters {
@@ -13510,104 +13024,13 @@ extern "C" uint64_t* CombatSharedPath_Parameters(uint64_t* self, CombatFlagsT_in
 }   // namespace ns_CombatSharedPath_Parameters
 
 // @f4 0x141115420  bscore/bsthashmap.h:216
-namespace ns_BSTHashMapBase_QContainsKey_CombatNavmeshSearchNode {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode(void*);
-
-void BSTHashMapBase_QContainsKey_CombatNavmeshSearchNode(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_QContainsKey_CombatNavmeshSearchNode
+template bool BSTHashMap<unsigned int, CombatNavmeshSearchNode>::MapBase::QContainsKey(const unsigned int&) const;
 
 // @f4 0x141115430  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_CombatNavmeshSearchNode {
-struct BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode { uint32_t Key; char pad[0x2c]; BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pNext; };
-
-struct BSTScatterTableKernel {
-    uint8_t pad0[4];
-    uint32_t uiSize;
-    uint8_t pad8[8];
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pTerminator;
-
-    __forceinline BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* find(const BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries, uint32_t hash, const uint32_t& key) const
-    {
-        BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* result = 0;
-        if (entries) {
-            BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entry = (BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode*)&entries[hash & (uiSize - 1)];
-            if (entry && entry->pNext) {
-                do {
-                    if (entry->Key == key) { result = entry; break; }
-                    entry = entry->pNext;
-                } while (entry && entry != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-bool BSTScatterTableKernel_QContainsKey_CombatNavmeshSearchNode(BSTScatterTableKernel* table, const BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* apTable, uint32_t auiHashValue, const uint32_t& aKey) { return table->find(apTable, auiHashValue, aKey) ? true : false; }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_CombatNavmeshSearchNode
+template bool BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::QContainsKey(const BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x141115480  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode {
-struct BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode
-{
-    uint32_t Key;                     // 0x00
-    char pad04[0x2c];
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pNext;        // 0x30: null when the slot is empty
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t pad00;
-    uint32_t uiSize;                // 0x04: power of two
-    char pad08[0x8];
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pTerminator;    // 0x10: end of a chain
-    char pad18[0x8];
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pTable;     // 0x20
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-static inline BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* Find(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries, uint32_t hash, const uint32_t* key)
-{
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* result = 0;
-    if (entries)
-    {
-        BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entry = &entries[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Key == *key)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    return result;
-}
-
-// True when the table holds an entry for the key.
-bool BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode(BSTScatterTableBase* table, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entry = Find(table, table->pTable, hash, aKey);
-    return entry ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode
+template bool BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::QContainsKeyImpl(const unsigned int&) const;
 
 // @f4 0x141115550  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextFindAttackLocation {
@@ -13771,83 +13194,7 @@ uint8_t CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathi
 }   // namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x1411158a0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_CombatNavmeshSearchNode {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value[5];
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_CombatNavmeshSearchNode
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries;
-};
-
-void BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_CombatNavmeshSearchNode* table, BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries, unsigned int hash, BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* source);
-
-void BSTScatterTableBase_Rehash_CombatNavmeshSearchNode(Table_BSTScatterTableBase_Rehash_CombatNavmeshSearchNode* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries = (BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_CombatNavmeshSearchNode
+template void BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::Rehash();
 
 // @f4 0x141115a10  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextFindAttackLocation {
@@ -15039,100 +14386,10 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSea
 }   // namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard
 
 // @f4 0x1411168b0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode {
-    uint32_t Key;
-    uint8_t val[44];
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pNext;
-};
-
-struct ScatterTable;
-
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* sentinel;
-
-    __forceinline BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* GetNewEntry(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries) {
-        BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* freeEntry = 0;
-        if (freeCount) {
-            uint32_t mask = capacity - 1;
-            do {
-                lastFreeIndex = (lastFreeIndex - 1) & mask;
-                BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* cand = &entries[lastFreeIndex];
-                if (!cand->pNext) {
-                    freeEntry = cand;
-                }
-            } while (!freeEntry);
-            --freeCount;
-        }
-        return freeEntry;
-    }
-    bool SetAt(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries, uint32_t hash, BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* srcEntry);
-};
-
-// src: PC_PDB_2019 0x1411168b0
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* entries, uint32_t auiHashValue, BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* apEntry) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode), apEntry, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode));
-            phead->pNext = sentinel;
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* freeEntry = GetNewEntry(entries);
-            uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-            BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode), apEntry, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode));
-                freeEntry->pNext = phead->pNext;
-                phead->pNext = freeEntry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode), phead, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode));
-                pcoll->pNext = freeEntry;
-                memcpy_s(phead, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode), apEntry, sizeof(BSTScatterTableEntry_unsigned_int_CombatNavmeshSearchNode));
-                phead->pNext = sentinel;
-            }
-            result = true;
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*);
 
 // @f4 0x141116a40  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatNavmeshSearchNode_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_CombatNavmeshSearchNode(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_CombatNavmeshSearchNode_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_CombatNavmeshSearchNode(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatNavmeshSearchNode_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableBase::SetAtImpl(const unsigned int&, const CombatNavmeshSearchNode&);
 
 // @f4 0x141116bd0  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFindAttackLocation {

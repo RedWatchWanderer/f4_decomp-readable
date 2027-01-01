@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/PipboyMapMenu in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
@@ -17,9 +19,6 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/EntryManager.h"
 #include "shared/EventSourceSpinLock.h"
 #include "shared/HandleEntry.h"
@@ -41,6 +40,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSPointerHandle.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace LocalMapCameraUpdate { struct Event; }
@@ -1676,6 +1677,14 @@ unsigned QuestMarkerCallback::PipboyMapMenu_lambda_de7ec03b_operator_call(unsign
 
 // @f4 0x140b89f40  game/interface/menus/PipboyMapMenu.cpp:881
 namespace ns_PipboyMapMenu_lambda_8f66fd66_operator_call {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // PipboyMapMenu_lambda_8f66fd66_operator_call: a Pip-Boy object visitor that searches the object's array member for an element matching a value and
 // records the object's ID.
 
@@ -1999,6 +2008,14 @@ BSContainer::ForEachResult FindArrayElementFunctor::PipboyMapMenu_lambda_8f66fd6
 
 // @f4 0x140b8a050  game/interface/menus/PipboyMapMenu.cpp:903
 namespace ns_PipboyMapMenu_lambda_90dd128d_operator_call {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // PipboyMapMenu_lambda_90dd128d_operator_call: a Pip-Boy array visitor that finds the element whose form ID member matches a form and records the
 // element's ID.
 
@@ -3585,66 +3602,13 @@ namespace LocalMapRendered { struct Event; }
 template void BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b8bd60  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_MapMarkerData {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_MapMarkerData(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_MapMarkerData
+class MapMarkerData;
+class PipboyObject;
+template BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableBase::ConstIterator BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableBase::EndImpl() const;
 
 // @f4 0x140b8bd90  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_TESObjectREFR_PipboyObject {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_TESObjectREFR_PipboyObject(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_TESObjectREFR_PipboyObject
+class PipboyObject;
+template BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableBase::ConstIterator BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableBase::EndImpl() const;
 
 // @f4 0x140b8bdc0  game/interface/PipboyMapData.h:133
 namespace ns_PipboyMapData_GetLocalMapExtents {
@@ -3659,46 +3623,13 @@ void* PipboyMapData::GetLocalMapExtents() { return pLocalMapExtents; }
 }   // namespace ns_PipboyMapData_GetLocalMapExtents
 
 // @f4 0x140b8bdd0  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_MapMarkerData {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* BSTScatterTableKernel_GetOccupied_MapMarkerData(BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* apStart, BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* c, BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_MapMarkerData
+class MapMarkerData;
+class PipboyObject;
+template BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableEntry* BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableKernel::GetOccupied(BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableEntry*, const BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableEntry*);
 
 // @f4 0x140b8bdf0  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry* c, BSTScatterTableEntry* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject
+class PipboyObject;
+template BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableKernel::GetOccupied(BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableEntry*, const BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableEntry*);
 
 // @f4 0x140b8be10  game/interface/PipboyMapData.h:132
 namespace ns_PipboyMapData_GetWorldMapExtents {

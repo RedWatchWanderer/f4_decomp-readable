@@ -34,6 +34,7 @@
 #include "TESForm.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSEquipSlot.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
@@ -7419,25 +7420,8 @@ void CombatMagicEffectDataManager::AddEffectData(uint64_t auiKey, CombatMagicEff
 }   // namespace ns_CombatMagicEffectDataManager_AddEffectData
 
 // @f4 0x1410761f0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData
+struct CombatMagicEffectData;
+template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141076240  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterArmor {

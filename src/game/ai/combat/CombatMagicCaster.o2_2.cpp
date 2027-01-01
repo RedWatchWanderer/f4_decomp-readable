@@ -15,6 +15,7 @@
 #include "shared/RefObject.h"
 #include "shared/CombatObjectBase.h"
 #include "shared/CombatInventoryItemMagicT.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1410679c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm {
@@ -2934,56 +2935,8 @@ void* CombatMagicCasterWard_ctor(CombatMagicCasterWard* apArg1, CombatInventoryI
 }   // namespace ns_CombatMagicCasterWard_ctor
 
 // @f4 0x14106b680  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_CombatMagicEffectData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_CombatMagicEffectData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_CombatMagicEffectData
+struct CombatMagicEffectData;
+template BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14106b7a0
 namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {

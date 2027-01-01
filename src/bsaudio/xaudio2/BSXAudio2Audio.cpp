@@ -1,4 +1,6 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -30,6 +32,8 @@
 #include "types/BSAudioListener.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "shared/IBSTCreator.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -901,36 +905,10 @@ TargetObject* BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor(Target
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor
 
 // @f4 0x141af2550  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<BSAudio> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<BSAudio>* const&);
 
 // @f4 0x141af2580  bscore/BSTScatterTable.h:70
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct PairItem {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    PairItem* BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue);
-};
-
-PairItem* PairItem::BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<BSAudio>* const&);
 
 // @f4 0x141af25c0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_XAudio2Monitor_8_ctor {

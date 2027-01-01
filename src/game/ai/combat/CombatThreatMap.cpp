@@ -21,9 +21,6 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/CombatObjectBase.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -56,6 +53,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_CombatThreat.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1410a6260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -1497,6 +1495,14 @@ void CombatThreatMap_AddThreat_Actor(CombatThreatMap* manager, Actor* apActor, B
 
 // @f4 0x1410a8630  game/ai/combat/CombatThreatMap.cpp:721
 namespace ns_CombatThreatMap_GetThreat {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // Game/AI/Combat/CombatThreatMap.cpp
 
 namespace BSCRC32
@@ -2643,6 +2649,8 @@ void CombatThreatMap::CombatThreatMap_SaveGame(SaveStream* apSaveGameBuffer)
 
 // @f4 0x1410a9450  game/ai/combat/CombatThreatMap.cpp:1031
 namespace ns_CombatThreatMap_LoadGame {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1410a9450
 
 namespace BSCRC32
@@ -7450,23 +7458,7 @@ CombatThreatProjectile* BSTDerivedCreator_CombatThreatProjectile_CombatObjectBas
 }   // namespace ns_BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Create
 
 // @f4 0x1410ad280  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatThreat {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_CombatThreat(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatThreat
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1410ad2c0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
@@ -8008,12 +8000,7 @@ bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::Insert(
 template bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1410ad970  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatThreat {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatThreat()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatThreat
+template void BSTDefaultScatterTable<unsigned int, NiPointer<CombatThreat>>::TableKernel::NoOpFunctor(const unsigned int&, const NiPointer<CombatThreat>&);
 
 // @f4 0x1410ad980  game/ai/combat/CombatThreatMap.h:65
 namespace ns_CombatThreat_QDamage {
@@ -8105,20 +8092,7 @@ float BGSAttackData_QStrikeAngle(FloatAt30* self)
 }
 
 // @f4 0x1410ad9e0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatThreat {
-extern char BSTScatterTableKernel_deadbeef_CombatThreat;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_CombatThreat() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatThreat() const
-{
-    return &BSTScatterTableKernel_deadbeef_CombatThreat;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatThreat
+template BSTDefaultScatterTable<unsigned int, NiPointer<CombatThreat>>::TableEntry* BSTDefaultScatterTable<unsigned int, NiPointer<CombatThreat>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1410ad9f0  game/ai/combat/CombatThreatMap.h:59
 namespace ns_CombatThreat_QThreatLinearVelocity {

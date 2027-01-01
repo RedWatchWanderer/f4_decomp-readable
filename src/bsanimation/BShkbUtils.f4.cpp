@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -16,7 +17,6 @@
 #include "BSNonReentrantSpinLock.h"
 #include "Setting.h"
 #include <intrin.h>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkStringMapOperations.h"
@@ -25,7 +25,6 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/ArrayQuickSortFunctor.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "shared/BSStaticStringT.h"
 #include "hkbContext.h"
 #include "types/ScrapHeap.h"
@@ -36,6 +35,7 @@
 #include "types/hkLoader.h"
 #include "types/hkbAssetLoader.h"
 #include "enums/hkbNodeType.h"
+#include "BSTScrapHashMap.h"
 
 // @f4 0x141703050  bsanimation/BShkbUtils.cpp:309
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1665,6 +1665,13 @@ hkbNode *BShkbUtils::GraphTraverser::Next() {
 
 // @f4 0x1417060b0  bsanimation/BShkbUtils.cpp:1269
 namespace ns_BShkbUtils_SetupStateMachineTemplateMap {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
 // BShkbUtils::SetupStateMachineTemplateMap
 // src: PC_PDB_2019 0x1417060b0
 
@@ -3246,109 +3253,7 @@ namespace BSResource
 }   // namespace ns_BSResource_Replicate_BSAnimationDBData
 
 // @f4 0x14170c100  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
-// Destroys a scatter table of BSFixedString pairs that lives in a scrap heap: releases every used entry,
-// returns the entry block to the scrap heap and empties the table.
-
-
-
-// src: PC_PDB_2019 (class name)
-template <class Key>
-struct BSTScatterTableDefaultHashPolicy {
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* next;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Entry>
-class BSTScatterTableScrapAllocator {
-public:
-    void Deallocate(Entry* entries) { heap->Deallocate(entries); }
-
-    ScrapHeap* heap;  // src: reasoned name
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int Unknown>
-struct BSTScatterTableTraits {
-    typedef Key KeyType;
-    typedef Value ValueType;
-    typedef BSTScatterTableEntry<Key, Value, Storage> EntryType;
-    typedef Allocator AllocatorType;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    typedef typename Traits::KeyType KeyType;
-    typedef typename Traits::ValueType ValueType;
-    typedef typename Traits::EntryType EntryType;
-
-    // src: PC_PDB_2019 (symbol name)
-    static void NoOpFunctor(const KeyType& key, const ValueType& value);
-
-    uint32_t unk00;
-    uint32_t capacity;  // src: reasoned name
-    uint32_t free;      // src: reasoned name
-    uint32_t lastFree;  // src: reasoned name
-    const EntryType* sentinel;  // src: reasoned name
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
-public:
-    typedef typename Traits::EntryType EntryType;
-
-protected:
-    BSTScatterTableBase(unsigned int initialCapacity);
-    ~BSTScatterTableBase();
-
-public:
-    typename Traits::AllocatorType allocator;  // src: reasoned name
-    EntryType* pTable;                         // src: reasoned name
-};
-
-typedef BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage,
-                              BSTScatterTableDefaultHashPolicy<BSFixedString>,
-                              BSTScatterTableScrapAllocator<BSTScatterTableEntry<
-                                  BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> >,
-                              8>
-    BSFixedStringScrapTableTraits;
-
-// src: PC_PDB_2019 0x14170c100
-template <>
-BSTScatterTableBase<BSFixedStringScrapTableTraits>::~BSTScatterTableBase()
-{
-    if (pTable) {
-        EntryType* entry = pTable;
-        uint32_t count = this->capacity;
-        while (count) {
-            --count;
-            if (entry->next) {
-                NoOpFunctor(entry->key, entry->value);
-                entry->next = 0;
-                entry->~EntryType();
-            }
-            ++entry;
-        }
-        allocator.Deallocate(pTable);
-        this->capacity = 0;
-        pTable = 0;
-    } else {
-        this->capacity = 0;
-    }
-    this->free = this->capacity;
-    this->lastFree = this->capacity;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
+template BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14170c270  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbStateMachine_ProspectiveTransitionInfo_dtor {

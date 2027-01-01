@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -16,7 +17,6 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "Setting.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/ChainTarget.h"
 #include "shared/HashEntry.h"
 #include "shared/HashMap.h"
@@ -25,10 +25,8 @@
 #include "shared/ScatterTable.h"
 #include "NiPointer.h"
 #include "shared/NiTNewInterface.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NiBinaryStream.h"
 #include "NiObjectNET.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "NiAVObject.h"
 #include "shared/NiTObjectArray.h"
 #include "fields/NiControllerManager.h"
@@ -43,6 +41,8 @@
 #include "types/NiInterpolator.h"
 #include "types/NiControllerManager.h"
 #include "types/NiQuatTransform.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x141c0c090  gamebryo/corelibs/nianimation/NiControllerManager.cpp:874
 namespace ns_NiControllerManager_CreateClone {
@@ -714,6 +714,7 @@ void NiControllerManager_RemoveSequence(void* self, NiControllerSequence* pkSequ
 
 // @f4 0x141c0d9a0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:289
 namespace ns_NiControllerManager_RemoveAllSequences {
+struct BSTScatterTableDefaultKVStorage {};
 
 
 template <class T>
@@ -972,6 +973,14 @@ bool NiControllerManager::DeactivateSequenceAndRemoveFromActive(NiControllerSequ
 
 // @f4 0x141c0db10  gamebryo/corelibs/nianimation/NiControllerManager.cpp:308
 namespace ns_NiControllerManager_CrossFade_BSFixedString {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class BSFixedString {
 public:
     const char* QString() const;
@@ -3907,203 +3916,20 @@ void CreateNS_NiControllerManager_Create(void)
 }
 
 // @f4 0x141c0fc00  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_NiControllerSequence {
-struct Slot {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* field_18;
-    Slot* pTable;
-};
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_NiControllerSequence(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
-{
-    Slot* pentry = container->pTable;
-    if (pentry) {
-        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
-                BSFixedString_dtor(pentry);
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->uiSize = 0;
-            container->pTable = 0;
-        }
-    } else {
-        container->uiSize = 0;
-    }
-    container->uiFree = container->uiSize;
-    container->uiLastFree = container->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_NiControllerSequence
+template void BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::KillTable(void (&)(const BSFixedString&, NiControllerSequence* const&), bool);
 
 // @f4 0x141c0fcc0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor {
-// BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& a_other) throw();
-
-	const char* pData;
-};
-
-// One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
-// null marks a free slot).
-struct BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr
-{
-	BSFixedString Key;           // 00
-	void* Value;                 // 08
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* pNext;     // 10
-
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* a_next) :
-		Key(a_key), Value(a_value), pNext(a_next)
-	{
-	}
-};
-
-// CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
-
-// Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* a_entry, BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* a_next, const BSFixedString& a_key, void* const& a_value);
-
-struct ScatterTable
-{
-	uint32_t unk00;                // 00
-	uint32_t m_size;               // 04
-	uint32_t m_free;               // 08
-	uint32_t m_lastFree;           // 0C
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* m_eolPtr;   // 10
-
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* BSTScatterTableKernel_GetNewEntry_NiControllerSequence(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* a_entries);
-
-	// The entry holding the key in the chain that starts at a_start, or null.
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* Find(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* a_start, const BSFixedString& a_key) const
-	{
-		BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* iter = a_start;
-		do {
-			if (iter->Key.pData == a_key.pData) {
-				return iter;
-			}
-			iter = iter->pNext;
-		} while (iter != m_eolPtr);
-		return 0;
-	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
-};
-
-// Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
-{
-	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->pNext) {
-			new (entry) BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr(aKey, aValue, m_eolPtr);
-			--m_free;
-			inserted = true;
-		} else {
-			BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* found = Find(entry, aKey);
-			if (found) {
-				found->Value = aValue;
-				inserted = true;
-			} else {
-				BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_NiControllerSequence(a_entries);
-				if (freeEntry) {
-					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* home = &a_entries[hash & (m_size - 1)];
-					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_NiControllerSequence(freeEntry, entry->pNext, aKey, aValue);
-						entry->pNext = freeEntry;
-					} else {
-						BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* prev = home;
-						while (prev->pNext != entry) {
-							prev = prev->pNext;
-						}
-						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr));
-						prev->pNext = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_NiControllerSequence(entry, m_eolPtr, aKey, aValue);
-					}
-					inserted = true;
-				}
-			}
-		}
-	}
-	return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*, unsigned int, const BSFixedString&, NiControllerSequence* const&, BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141c0fe30  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_NiControllerSequence(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_NiControllerSequence(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::SetAtImpl(const BSFixedString&, NiControllerSequence* const&, BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141c0ff60  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_ctor(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
+template BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, NiControllerSequence* const&);
 
 // @f4 0x141c0ff90  bscore/BSTScatterTable.h:70
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct PairItem {
-    const char* name;
-    uint64_t val;
-    uint64_t pNext;
-
-    PairItem* BSTScatterTableEntry_ctor_NiControllerSequence(uint64_t apNext, const void* aKey, const uint64_t& aValue);
-};
-
-PairItem* PairItem::BSTScatterTableEntry_ctor_NiControllerSequence(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    val = aValue;
-    pNext = apNext;
-    return this;
-}
+template BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, NiControllerSequence* const&);
 
 // @f4 0x141c10060  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiControllerSequence {
@@ -4299,100 +4125,10 @@ NiTSet* NiTSet_ctor(NiTSet* apThis, unsigned int uiInitialSize)
 }   // namespace ns_NiTSet_ctor
 
 // @f4 0x141c102b0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_NiControllerSequence {
-// One chained hash-table slot.
-struct BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr
-{
-    void* Key;        // 00
-    void* Value;      // 08
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* pNext;  // 10
-};
-
-// The table: bucket array at 0x20.
-struct HashTable
-{
-    int unk00;
-    uint32_t count;    // 04
-    uint32_t limit;    // 08
-    uint32_t uiLastFree;    // 0C
-    void* end;         // 10
-    int m_version;
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* buckets;  // 20
-};
-
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void BSTScatterTableKernel_NoOpFunctor_NiControllerSequence(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry, void** value);
-void BSFixedString_dtor(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry);
-void MemoryManager_UpdateInitState(void* global, void* flag);
-void MemoryManager_Deallocate(void* global, void* block, int mode);
-
-// Releases every node of the table and frees its bucket array.
-void BSTScatterTableBase_dtor_NiControllerSequence(HashTable* table)
-{
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry = table->buckets;
-    if (entry != 0)
-    {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
-        {
-            --remaining;
-            if (entry->pNext != 0)
-            {
-                BSTScatterTableKernel_NoOpFunctor_NiControllerSequence(entry, &entry->Value);
-                entry->pNext = 0;
-                BSFixedString_dtor(entry);
-            }
-            ++entry;
-        }
-        entry = table->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, entry, 0);
-        table->count = 0;
-        table->limit = 0;
-        table->buckets = 0;
-        table->uiLastFree = 0;
-    }
-    else
-    {
-        table->count = 0;
-        table->limit = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_NiControllerSequence
+template BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141c10480  bscore/BSTScatterTable.h:75
-namespace ns_BSTScatterTableEntry_operator_assign_NiControllerSequence {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned __int64 Value;
-	unsigned __int64 pNext;
-};
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 Value;
-	unsigned __int64 pNext;
-};
-
-void BSFixedString_operator_assign();
-
-Object* BSTScatterTableEntry_operator_assign_NiControllerSequence(Object* apThis, Arg1* aRhs)
-{
-	BSFixedString_operator_assign();
-	apThis->Value = aRhs->Value;
-	apThis->pNext = aRhs->pNext;
-	return apThis;
-}
-}   // namespace ns_BSTScatterTableEntry_operator_assign_NiControllerSequence
+template const BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>& BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>::operator=(const BSTScatterTableEntry&);
 
 // @f4 0x141c104c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
@@ -4803,25 +4539,7 @@ template unsigned int NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<
 }   // namespace ns_NiTArray_AddLastEmpty
 
 // @f4 0x141c10ad0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NiControllerSequence {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_NiControllerSequence(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiControllerSequence
+template BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141c10c50  gamebryo/corelibs/nianimation/NiControllerManager.inl:127
 // Resolve the name argument.
@@ -4896,38 +4614,10 @@ void NiBlendAccumTransformInterpolator::ClearAccumulatedTransform()
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c10e40  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence {
-void BSFixedString_ctor_2(ChainTarget* target, void* key);
-
-// Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
-{
-    if (apEntry == 0)
-        return;
-    BSFixedString_ctor_2(apEntry, aKey);
-    apEntry->unk08 = *aValue;
-    apEntry->pNext = apNext;
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence
+template void BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*, BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*, const BSFixedString&, NiControllerSequence* const&);
 
 // @f4 0x141c10e90  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141c10ee0  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate {
@@ -5020,40 +4710,7 @@ void BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator(void* obje
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator
 
 // @f4 0x141c11100  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSFixedString, NiControllerSequence*>: one slot of the hash table.
-struct BSFixedStringNiControllerSequenceEntry {
-    void* Key;
-    void* Value;
-    BSFixedStringNiControllerSequenceEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values NiControllerSequence*: the counts of a hash table.
-struct BSFixedStringNiControllerSequenceEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringNiControllerSequenceEntry* GetNewEntry(BSFixedStringNiControllerSequenceEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringNiControllerSequenceEntry* BSFixedStringNiControllerSequenceEntryKernel::GetNewEntry(BSFixedStringNiControllerSequenceEntry* apTable)
-{
-    BSFixedStringNiControllerSequenceEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry* BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*);
 
 // @f4 0x141c11180  gamebryo/corelibs/nianimation/NiControllerManager.h:61
 namespace ns_NiControllerManager_GetRTTI {
@@ -5112,76 +4769,16 @@ NiObjectNET* NiTimeController::NiTimeController_GetTarget()
 }   // namespace ns_NiTimeController_GetTarget
 
 // @f4 0x141c111b0  bscore/bsthashmap.h:394
-namespace ns_BSTHashMapBase_GetValue_NiControllerSequence {
-struct StandInStruct {
-    uint64_t pCurr;
-    uint64_t pEnd;
-};
-
-void BSTHashMapBase_GetValue_NiControllerSequence(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
-{
-    uint64_t* ptr = (uint64_t*)aWhere->pCurr;
-    if (ptr != 0)
-    {
-        *aValue = ptr[1];
-    }
-}
-}   // namespace ns_BSTHashMapBase_GetValue_NiControllerSequence
+template void BSTHashMap<BSFixedString, NiControllerSequence*>::MapBase::GetValue(const BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::ConstIterator&, NiControllerSequence*&) const;
 
 // @f4 0x141c111d0  bscore/BSTScatterTable.h:1369
-namespace ns_BSTScatterTableBase_GetValueImpl_NiControllerSequence {
-struct StandInStruct {
-    uint64_t pCurr;
-    uint64_t pEnd;
-};
-
-void BSTScatterTableBase_GetValueImpl_NiControllerSequence(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
-{
-    uint64_t* ptr = (uint64_t*)aWhere->pCurr;
-    if (ptr != 0)
-    {
-        *aValue = ptr[1];
-    }
-}
-}   // namespace ns_BSTScatterTableBase_GetValueImpl_NiControllerSequence
+template void BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::GetValueImpl(const BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::ConstIterator&, NiControllerSequence*&) const;
 
 // @f4 0x141c111f0  bscore/BSTScatterTable.h:217
-struct Entry18
-{
-	void* Key;
-	void* Value;
-	void* pNext;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry_NiControllerSequence(char* apThis, Entry18* apTable, unsigned int auiHashValue)
-{
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
-}
+template BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry* BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::HashToEntry(BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*, unsigned int);
 
 // @f4 0x141c11210  bscore/BSTScatterTable.h:701
-namespace ns_BSTScatterTableKernel_InitializeTable_NiControllerSequence {
-struct BSTScatterTableKernel
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_NiControllerSequence(BSTScatterTableKernel* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_NiControllerSequence
+template void BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::InitializeTable(BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*);
 
 // @f4 0x141c11230  gamebryo/corelibs/nianimation/NiControllerManager.h:240
 void* NiControllerManager_IsNiControllerManager(void* value)
@@ -5190,28 +4787,10 @@ void* NiControllerManager_IsNiControllerManager(void* value)
 }
 
 // @f4 0x141c11240  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiControllerSequence {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiControllerSequence()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiControllerSequence
+template void BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::NoOpFunctor(const BSFixedString&, NiControllerSequence* const&);
 
 // @f4 0x141c11250  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiControllerSequence {
-extern char BSTScatterTableKernel_deadbeef_NiControllerSequence;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_NiControllerSequence() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_NiControllerSequence() const
-{
-    return &BSTScatterTableKernel_deadbeef_NiControllerSequence;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiControllerSequence
+template BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry* BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141c11260  gamebryo/corelibs/nimain/nitset.inl:192
 namespace ns_NiTSet_Realloc_NiPointer {
@@ -5256,78 +4835,7 @@ void NiTSet<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControl
 }   // namespace ns_NiTSet_Realloc_NiPointer
 
 // @f4 0x141c11300  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_NiControllerSequence {
-
-struct BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entries, uint32_t hash, BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_NiControllerSequence(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entries = static_cast<BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_NiControllerSequence
+template void BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::Rehash();
 
 // @f4 0x141c11430  gamebryo/corelibs/nimain/NiTArray.inl:362
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
@@ -5366,13 +4874,7 @@ void NiTArray_RemoveAll_NiControllerSequence(UnkPointerArray* self) {
 }
 
 // @f4 0x141c114a0  bscore/bsthashmap.h:410
-void BSTScatterTableBase_RemoveAtImpl_NiControllerSequence(void*, void*);
-
-void* BSTHashMapBase_RemoveAt_NiControllerSequence(void* apArg1, void* apArg2)
-{
-    BSTScatterTableBase_RemoveAtImpl_NiControllerSequence(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
-    return apArg2;
-}
+template BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::Iterator BSTHashMap<BSFixedString, NiControllerSequence*>::MapBase::RemoveAt(const BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::Iterator&);
 
 // @f4 0x141c114c0  gamebryo/corelibs/nimain/NiTArray.inl:298
 namespace ns_NiTArray_RemoveAt_NiControllerSequence {
@@ -5475,202 +4977,19 @@ NiPointer NiTArray::NiTArray_RemoveAt_NiControllerSequence(uint32_t uiIndex) thr
 }   // namespace ns_NiTArray_RemoveAt_NiControllerSequence
 
 // @f4 0x141c115b0  bscore/BSTScatterTable.h:1442
-namespace ns_BSTScatterTableBase_RemoveAtImpl_NiControllerSequence {
-namespace BSCRC32 {
-void GenerateCRC(unsigned int& hash, uint64_t value, unsigned int seed);
-}
-
-template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <> struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
-    static size_t Hash(const BSFixedString& key) {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
-        return hash;
-    }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* next;
-};
-
-template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int InitialSize>
-struct BSTScatterTableTraits {
-    typedef BSTScatterTableEntry<Key, Value, Storage> Entry;
-    typedef HashPolicy Hash;
-};
-
-template <class Traits> class BSTScatterTableBase {
-    typedef typename Traits::Entry Entry;
-public:
-    struct Iterator {
-        Entry* pCurr;
-        Entry* pEnd;
-
-        // Q14: keep the bounded empty-slot test as a single iterator predicate.
-        static bool IsEmptySlot(const Entry* slot, const Entry* end) {
-            return slot < end && !slot->next;
-        }
-    };
-
-protected:
-    Iterator RemoveAtImpl(const Iterator& aWhere);
-    unsigned int pad;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    Entry* sentinel;
-    void* allocatorState;
-    Entry* entries;
-};
-
-typedef BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage> SequenceEntry;
-typedef BSTScatterTableTraits<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage,
-    BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<SequenceEntry>, 8> SequenceTraits;
-
-// src: PC_PDB_2019 0x141c115b0
-template <>
-BSTScatterTableBase<SequenceTraits>::Iterator BSTScatterTableBase<SequenceTraits>::RemoveAtImpl(const Iterator& aWhere)
-{
-    Entry* current = aWhere.pCurr;
-    if (current) {
-        Entry* removed = current->next;
-        if (removed) {
-            if (removed == sentinel) {
-                Entry* pprev = &entries[(capacity - 1) & SequenceTraits::Hash::Hash(current->key)];
-                if (pprev != current) {
-                    while (pprev->next != current)
-                        pprev = pprev->next;
-                    pprev->next = sentinel;
-                }
-                removed = current++;
-            } else {
-                *current = *removed;
-                if (removed < current)
-                    ++current;
-            }
-            removed->next = 0;
-            removed->key.~BSFixedString();
-            ++freeCount;
-        }
-        while (Iterator::IsEmptySlot(current, aWhere.pEnd))
-            ++current;
-    }
-    Iterator result = { current, aWhere.pEnd };
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_NiControllerSequence
+template BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::Iterator BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::RemoveAtImpl(const BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::Iterator&);
 
 // @f4 0x141c116b0  bscore/BSTScatterTable.h:1621
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned __int64 Value;
-};
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 Value;
-};
-
-void BSFixedString_operator_assign();
-
-void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager(Object* apThis, Arg1* aRhs)
-{
-	BSFixedString_operator_assign();
-	unsigned __int64 v0 = aRhs->Value;
-	apThis->Value = v0;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager
+template void BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence*>::Set(const BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence*>&);
 
 // @f4 0x141c116e0  bscore/BSTScatterTable.h:1619
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2 {
-struct Arg2;
-struct Object;
-
-struct Arg2
-{
-	unsigned __int64 u0;
-};
-
-struct Object
-{
-	char pad00[0x8];
-	unsigned __int64 Value;
-};
-
-void BSFixedString_operator_assign();
-
-void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2(Object* apThis, void*, Arg2* aValue)
-{
-	BSFixedString_operator_assign();
-	unsigned __int64 v0 = aValue->u0;
-	apThis->Value = v0;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2
+template void BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence*>::Set(const BSFixedString&, NiControllerSequence* const&);
 
 // @f4 0x141c11780  bscore/bsthashmap.h:182
-namespace ns_BSTHashMapBase_SetAt_NiControllerSequence {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(void*);
-
-void BSTHashMapBase_SetAt_NiControllerSequence(Object* apArg1)
-{
-    BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_SetAt_NiControllerSequence
+template bool BSTHashMap<BSFixedString, NiControllerSequence*>::MapBase::SetAt(const BSFixedString&, NiControllerSequence* const&);
 
 // @f4 0x141c11790  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiControllerSequence(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiControllerSequence(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*);
 
 // @f4 0x141c118e0  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_SetAt_NiControllerSequence {
@@ -5783,7 +5102,6 @@ uint32_t NiTArray_SetAtGrow_NiControllerSequence(NiTArray* object, uint32_t uiIn
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiControllerSequence(HashMap* map);
-
 void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
@@ -5793,6 +5111,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatter
     while (!BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_NiControllerSequence(map);
 }
+template bool BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::SetAtImpl(const BSFixedString&, NiControllerSequence* const&);
 
 // @f4 0x141c11c70  gamebryo/corelibs/nianimation/NiControllerManager.h:74
 // Does nothing (an empty override or callback).
@@ -5822,30 +5141,10 @@ void InitializeLowestFloat(NiQuatTransform* value, bool bValid)
 }
 
 // @f4 0x141c11cb0  bscore/BSTScatterTable.h:1617
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence {
-struct BSTScatterTableDefaultKVStorage {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence(BSTScatterTableDefaultKVStorage* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence
+template void BSTScatterTableDefaultKVStorage<BSFixedString, NiControllerSequence*>::SetValue(NiControllerSequence* const&);
 
 // @f4 0x141c11cc0  bscore/BSTScatterTable.h:79
-namespace ns_BSTScatterTableEntry_SetValue_NiControllerSequence {
-struct BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableEntry_SetValue_NiControllerSequence(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableEntry_SetValue_NiControllerSequence
+template void BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>::SetValue(NiControllerSequence* const&);
 
 // @f4 0x141c11cd0  gamebryo/corelibs/nianimation/NiControllerManager.h:71
 // Does nothing (an empty override or callback).

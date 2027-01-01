@@ -19,7 +19,6 @@
 #include <stddef.h>
 #include "shared/ArrayCount.h"
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/Collector.h"
 #include "shared/CountedList.h"
 #include "shared/EntryFilter.h"
@@ -48,8 +47,6 @@
 #include "shared/RefCountedObject.h"
 #include "shared/ScatterEntry.h"
 #include "BSPointerHandle.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "fields/CombatInventory.h"
@@ -79,6 +76,8 @@
 #include "layout/NiPointer_CombatInventoryItem.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTScatterTable.h"
+#include "BSTSet.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct FindEquippedItemFunctor;
@@ -7603,6 +7602,13 @@ void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis)
 
 // @f4 0x141049ae0  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_BGSObjectInstance {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -8924,46 +8930,10 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048_Allocate(BSTArrayA
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048_Allocate
 
 // @f4 0x14104af30  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14104af80  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTSetKeyValuePolicy {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x14104b090  game/ai/combat/CombatInventoryItem.h:52
 namespace ns_CombatInventoryItemSlot_CheckRequiredSlots {
@@ -9233,42 +9203,19 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048::BSTArrayAllocator
 
 // @f4 0x14104b460  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_uint(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14104b4a0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x14104b4f0  game/ai/combat/CombatInventory.h:98
 namespace ns_CombatInventoryItemDataMap_DecrementCount {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class TESBoundObject;
 
 class BGSObjectInstance {
@@ -9803,16 +9750,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_BSTSetKeyValuePolicy
 
 // @f4 0x14104bd00  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash {
-void BSCRC32_GenerateCRC(uint32_t* result, void* argument, uint32_t a, uint32_t b);
-
-uint32_t BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash(void* self, void* aKey)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aKey, 0x10, 0);
-    return result;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSObjectInstance>::Hash(const BGSObjectInstance&) const;
 
 // @f4 0x14104bdc0  bscore/BSTArray.inl:1486
 template bool BSTArray<CombatInventoryItem*, BSScrapArrayAllocator>::InitialReserve(unsigned int);

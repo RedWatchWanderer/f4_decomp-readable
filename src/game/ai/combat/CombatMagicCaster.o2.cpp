@@ -52,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141059010  game/ai/combat/CombatMagicCaster.cpp:2063
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -3121,85 +3122,12 @@ void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
 }   // namespace ns_Actor_ForEachMagicCaster_CheckForHostileCasterFunctor
 
 // @f4 0x14105cea0  bscore/BSTScatterTable.h:342
-// Hash lookup: walks one bucket chain of 24-byte entries and hands back the
-// value of the entry whose key matches.
-// src: reasoned name (hash bucket lookup)
-
-struct HashEntry {
-    void* Key;        // 0x00
-    void* Value;      // 0x08
-    HashEntry* pNext;  // 0x10
-};
-
-struct HashTable {
-    uint32_t unk00;       // 0x00
-    uint32_t uiSize; // 0x04
-    uint32_t uiFree;       // 0x08
-    uint32_t uiLastFree;       // 0x0c
-    HashEntry* end;       // 0x10
-};
-
-bool BSTScatterTableKernel_GetAt_CombatMagicCaster(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
-{
-    HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->uiSize - 1) & hash];
-        if (entry != 0 && entry->pNext != 0) {
-            void* wanted = *key;
-            do {
-                if (entry->Key == wanted) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->end);
-        }
-    }
-    bool ok = found != 0;
-    if (ok)
-        *out = found->Value;
-    return ok;
-}
+struct CombatMagicEffectData;
+template bool BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry*, unsigned int, const unsigned __int64&, CombatMagicEffectData*&) const;
 
 // @f4 0x14105cf10  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_CombatMagicEffectData {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_CombatMagicEffectData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_CombatMagicEffectData
+struct CombatMagicEffectData;
+template void BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableBase::KillTable(void (&)(const unsigned __int64&, CombatMagicEffectData* const&), bool);
 
 // @f4 0x14105cfd0  game/ai/combat/CombatObject.h:47
 struct RefCounted
@@ -3226,97 +3154,12 @@ void CombatObjectT_Load_CombatInventoryItemMagic(void* apLoadGameBuffer, RefCoun
 }
 
 // @f4 0x14105d010  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor
+struct CombatMagicEffectData;
+template bool BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry*, unsigned int, const unsigned __int64&, CombatMagicEffectData* const&, BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14105d180  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_CombatMagicEffectData(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_CombatMagicEffectData(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableKernel
+struct CombatMagicEffectData;
+template bool BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableBase::SetAtImpl(const unsigned __int64&, CombatMagicEffectData* const&, BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14105d210
 namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_ctor {

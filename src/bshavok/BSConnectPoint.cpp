@@ -27,7 +27,6 @@
 #include "Setting.h"
 #include <windows.h>
 #include "shared/ArrayCount.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/Member10_Object.h"
 #include "shared/Member8_Object.h"
 #include "shared/PointerEntry.h"
@@ -56,6 +55,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x141d66700  bshavok/BSConnectPoint.cpp:215
 void* BSConnectPoint_Children_CreateClone(void* value)
@@ -5120,6 +5120,7 @@ void BSTArray_BSGeometry_ptr_BSScrapArrayAllocator::BSTArray_BSGeometry_BSScrapA
 
 // @f4 0x141d6aef0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFlattenedBoneRef {
+struct BSTScatterTableDefaultKVStorage {};
 class NiRefObject
 {
 public:
@@ -7476,142 +7477,10 @@ bool SmartPtrArray::BSTArray_SetSize_BSConnectPoint(uint32_t newSize) {
 }
 
 // @f4 0x141d6c3c0  bscore/BSTScatterTable.h:1617
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiPointer {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_uiRefCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_uiRefCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
-// The source of the copy: a reference-counted pointer and a 32-bit value.
-struct BSFlattenedBoneRef
-{
-	NiPointer<NiRefObject> spBaseObj;  // 00
-	unsigned int           iBone;   // 08
-};
-
-// A reference-counted pointer at +8 and a 32-bit value at +0x10; BSTScatterTableDefaultKVStorage_SetValue_NiPointer copies both from a source, the pointer
-// as a counted assignment written out (new reference taken before the old one is dropped).
-struct BSTScatterTableDefaultKVStorage
-{
-	void*                  Key;     // 00
-	NiPointer<NiRefObject> Value_spBaseObj;  // 08
-	unsigned int           Value_iBone;   // 10
-
-	void BSTScatterTableDefaultKVStorage_SetValue_NiPointer(const BSFlattenedBoneRef& a_source);
-};
-
-void BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage_SetValue_NiPointer(const BSFlattenedBoneRef& aValue)
-{
-	NiRefObject* object = aValue.spBaseObj.m_pObject;
-	NiRefObject* old = Value_spBaseObj.m_pObject;
-	if (old != object) {
-		if (object) {
-			_InterlockedIncrement(&object->m_uiRefCount);
-		}
-		Value_spBaseObj.m_pObject = object;
-		if (old) {
-			old->DecRefCount();
-		}
-	}
-	Value_iBone = aValue.iBone;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiPointer
+template void BSTScatterTableDefaultKVStorage<NiPointer<NiAVObject>, BSFlattenedBoneRef>::SetValue(const BSFlattenedBoneRef&);
 
 // @f4 0x141d6c420  bscore/BSTScatterTable.h:79
-namespace ns_BSTScatterTableEntry_SetValue_NiAVObject {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_uiRefCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_uiRefCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
-// The source of the copy: a reference-counted pointer and a 32-bit value.
-struct BSFlattenedBoneRef
-{
-	NiPointer<NiRefObject> spBaseObj;  // 00
-	unsigned int           iBone;   // 08
-};
-
-// A reference-counted pointer at +8 and a 32-bit value at +0x10; BSTScatterTableEntry_SetValue_NiAVObject copies both from a source, the pointer
-// as a counted assignment written out (new reference taken before the old one is dropped).
-struct BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef
-{
-	void*                  Key;     // 00
-	NiPointer<NiRefObject> Value_spBaseObj;  // 08
-	unsigned int           Value_iBone;   // 10
-
-	void BSTScatterTableEntry_SetValue_NiAVObject(const BSFlattenedBoneRef& a_source);
-};
-
-void BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef::BSTScatterTableEntry_SetValue_NiAVObject(const BSFlattenedBoneRef& aValue)
-{
-	NiRefObject* object = aValue.spBaseObj.m_pObject;
-	NiRefObject* old = Value_spBaseObj.m_pObject;
-	if (old != object) {
-		if (object) {
-			_InterlockedIncrement(&object->m_uiRefCount);
-		}
-		Value_spBaseObj.m_pObject = object;
-		if (old) {
-			old->DecRefCount();
-		}
-	}
-	Value_iBone = aValue.iBone;
-}
-}   // namespace ns_BSTScatterTableEntry_SetValue_NiAVObject
+template void BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage>::SetValue(const BSFlattenedBoneRef&);
 
 // @f4 0x141d6c480  bshavok/BSConnectPoint.cpp:131
 struct NamedObject;

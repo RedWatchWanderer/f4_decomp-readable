@@ -33,8 +33,6 @@
 #include <string.h>
 #include <float.h>
 #include "shared/BSPathingSolution.h"
-#include "shared/BSTHashMapTraits.h"
-#include "shared/BSTScatterTableTraits.h"
 #include "shared/CombatObjectBase.h"
 #include "shared/HashMap.h"
 #include "shared/KeyReference.h"
@@ -52,7 +50,6 @@
 #include "shared/CombatPathDestinationLocation.h"
 #include "shared/CombatPathDestinationRef.h"
 #include "NiPointer.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/OwnedObject.h"
 #include "shared/CombatPathController.h"
 #include "shared/BGSSaveGameBuffer.h"
@@ -90,6 +87,7 @@
 #include "layout/NiPointer_CombatPathController.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -5325,6 +5323,9 @@ void CombatPathController::CombatPathController_LoadGame(LoadSource* apLoadGameB
 
 // @f4 0x1411de880  game/ai/combat/CombatPath.cpp:1797
 namespace ns_CombatPathManager_ctor {
+template <class Key, class Value> struct BSTHashMapTraits {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+template <class Key, class Value> struct BSTScatterTableTraits {};
 class CombatPath;
 class CombatPathManager;
 extern "C" CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -8810,16 +8811,7 @@ uint32_t CombatAnimatedPath_GetRequestType() {
 }   // namespace ns_CombatAnimatedPath_GetRequestType
 
 // @f4 0x1411e1c90  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_CombatPath_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_CombatPath_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_CombatPath_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<CombatPath const*>::Hash(const CombatPath* const&) const;
 
 // @f4 0x1411e1e70  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatPath {

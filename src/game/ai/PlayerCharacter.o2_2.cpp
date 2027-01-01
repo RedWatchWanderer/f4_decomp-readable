@@ -1,4 +1,6 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -38,6 +40,14 @@
 #include "NiPoint3.h"
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
+#include "types/SayOnceTimeStampStruct.h"
+#include "types/FriendshipFactionsStruct.h"
+#include "types/StolenItemValueStruct.h"
+#include "BSPointerHandle.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTScrapHashMap.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140ee02f0  bscore/BSTArray.inl:731
 namespace FatmanDeaths { struct Event; }
@@ -274,130 +284,28 @@ uint32_t HkRefPtrHknpBSMouseSpringActionArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_hknpBSMouseSpringAction
 
 // @f4 0x140ee0cb0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_SayOnceTimeStampStruct {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_SayOnceTimeStampStruct(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SayOnceTimeStampStruct
+struct SayOnceTimeStampStruct;
+template BSTScatterTableEntry<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140ee0d00  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestTargetArray {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_QuestTargetArray(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestTargetArray
+class TESQuest;
+class QuestTargetArray;
+template BSTScatterTableEntry<TESQuest*, QuestTargetArray*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest*, QuestTargetArray*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140ee0d50  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CrimeGoldStruct {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_CrimeGoldStruct(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CrimeGoldStruct
+template BSTScatterTableEntry<TESFaction const*, CrimeGoldStruct, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const*, CrimeGoldStruct, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140ee0da0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_FriendshipFactionsStruct {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_FriendshipFactionsStruct(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_FriendshipFactionsStruct
+struct FriendshipFactionsStruct;
+template BSTScatterTableEntry<TESFaction const*, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const*, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140ee0df0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_StolenItemValueStruct {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_StolenItemValueStruct(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StolenItemValueStruct
+struct StolenItemValueStruct;
+template BSTScatterTableEntry<TESFaction const*, StolenItemValueStruct, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const*, StolenItemValueStruct, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140ee0e40  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_VatsEffectTarget {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_VatsEffectTarget(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_VatsEffectTarget
+class VatsEffectTarget;
+template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140ee0eb0  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate {
@@ -960,30 +868,12 @@ void BSTArray_ConstructDefaultItems_BGSInstancedQuestObjective(BSTArray_BGSInsta
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSInstancedQuestObjective
 
 // @f4 0x140ee2030  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_SayOnceTimeStampStruct(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
-{
-    if (!(apEntry == 0)) {
-        const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aKey);
-        *reinterpret_cast<uint32_t*>(apEntry) = value1;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aValue);
-        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
-        *reinterpret_cast<uint64_t*>(apEntry + 0x4) = value3;
-    }
-}
+template void BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::ConstructEntry(BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry*, BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry*, const unsigned int&, const SayOnceTimeStampStruct&);
 
 // @f4 0x140ee2050  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_TESQuest(void* apEntry, void* apNext, void* aKey, void* aValue)
-{
-    if (apEntry != nullptr)
-    {
-        void* ptr = *(void**)aKey;
-        *(void**)apEntry = ptr;
-
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
-        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
-    }
-}
+class TESQuest;
+class QuestTargetArray;
+template void BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry*, BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry*, TESQuest* const&, QuestTargetArray* const&);
 
 // @f4 0x140ee2070  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
@@ -1132,118 +1022,25 @@ void* BSTSingletonSDMOpStaticBuffer_ViewCaster_Create(void) {
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_ViewCaster_Create
 
 // @f4 0x140ee2180  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_SayOnceTimeStampStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_SayOnceTimeStampStruct(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SayOnceTimeStampStruct
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140ee21c0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestTargetArray {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_QuestTargetArray(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestTargetArray
+class TESQuest;
+class QuestTargetArray;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest*, QuestTargetArray*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESQuest*, QuestTargetArray*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140ee2200  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_CrimeGoldStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_CrimeGoldStruct(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CrimeGoldStruct
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const*, CrimeGoldStruct, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESFaction const*, CrimeGoldStruct, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140ee2240  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_FriendshipFactionsStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_FriendshipFactionsStruct(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_FriendshipFactionsStruct
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const*, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESFaction const*, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140ee2280  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_StolenItemValueStruct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_StolenItemValueStruct(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_StolenItemValueStruct
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const*, StolenItemValueStruct, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESFaction const*, StolenItemValueStruct, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140ee22c0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_VatsEffectTarget {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_VatsEffectTarget(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_VatsEffectTarget
+class VatsEffectTarget;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140ee2310  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate {
@@ -1574,240 +1371,32 @@ void PlayerCharacter_EndDialogue(PlayerCharacter* object)
 }   // namespace ns_PlayerCharacter_EndDialogue
 
 // @f4 0x140ee2870  bscore/BSTScatterTable.h:1354
-namespace ns_BSTScatterTableBase_EndImpl_PlayerCharacter {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_PlayerCharacter(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_PlayerCharacter
+template BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableBase::Iterator BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableBase::EndImpl();
 
 // @f4 0x140ee28a0  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_PlayerCharacter_2 {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_PlayerCharacter_2(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_PlayerCharacter_2
+template BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableBase::ConstIterator BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableBase::EndImpl() const;
 
 // @f4 0x140ee28d0  bscore/BSTScatterTable.h:1354
-namespace ns_BSTScatterTableBase_EndImpl_TESQuest {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_TESQuest(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_TESQuest
+class TESQuest;
+class QuestTargetArray;
+template BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableBase::Iterator BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableBase::EndImpl();
 
 // @f4 0x140ee2900  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_CrimeGoldStruct {
-struct Entry {
-    char data[0x20];
-};
-struct BSTScatterTableBase_ConstIterator {
-    Entry* pCurr;
-    Entry* pEnd;
-};
-struct BSTScatterTableBase {
-    char pad00[4];
-    uint32_t uiSize;             // 04
-    char pad08[0x18];
-    Entry* pTable;   // 20
-};
-
-// The empty range at the end of the entries (both null when there are none).
-BSTScatterTableBase_ConstIterator* BSTScatterTableBase_EndImpl_CrimeGoldStruct(BSTScatterTableBase* object, BSTScatterTableBase_ConstIterator* range)
-{
-    Entry* entries = object->pTable;
-    if (entries) {
-        Entry* end = entries + object->uiSize;
-        range->pCurr = end;
-        range->pEnd = end;
-        return range;
-    }
-    range->pCurr = 0;
-    range->pEnd = 0;
-    return range;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_CrimeGoldStruct
+template BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableBase::ConstIterator BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableBase::EndImpl() const;
 
 // @f4 0x140ee2930  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_FriendshipFactionsStruct {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_FriendshipFactionsStruct(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_FriendshipFactionsStruct
+template BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableBase::ConstIterator BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableBase::EndImpl() const;
 
 // @f4 0x140ee2960  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_StolenItemValueStruct {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_StolenItemValueStruct(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_StolenItemValueStruct
+template BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableBase::ConstIterator BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableBase::EndImpl() const;
 
 // @f4 0x140ee2990  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_TESObjectREFR_VatsEffectTarget {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_TESObjectREFR_VatsEffectTarget(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_TESObjectREFR_VatsEffectTarget
+class VatsEffectTarget;
+template BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::ConstIterator BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::EndImpl() const;
 
 // @f4 0x140ee29c0  bscore/BSTScatterTable.h:1340
-struct Arr { uint8_t unknown0[4]; uint32_t uiSize; uint8_t unknown8[0x18]; void* pTable; };
-struct Out { void* pCurr; void* pEnd; };
-// Resolves the indexed 24-byte record into both out slots (null when no data).
-Out* BSTScatterTableBase_EndImpl_VatsEffectTarget_BSTScatterTableScrapAllocator(Arr* arr, Out* out)
-{
-    void* data = arr->pTable;
-    if (data) {
-        void* p = (char*)data + (size_t)arr->uiSize * 24;
-        out->pCurr = p;
-        out->pEnd = p;
-    } else {
-        out->pCurr = 0;
-        out->pEnd = 0;
-    }
-    return out;
-}
+class VatsEffectTarget;
+template BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::ConstIterator BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::EndImpl() const;
 
 // @f4 0x140ee29f0  shared/sky/Sky.h:522
 struct Sky
@@ -1844,251 +1433,36 @@ void BSTHashMapBase_GetAt_SayOnceTimeStampStruct(void* context, Record* const* r
 }
 
 // @f4 0x140ee2a20  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_TESQuest {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_QuestTargetArray(void*);
-
-void BSTHashMapBase_GetAt_TESQuest(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_QuestTargetArray(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_TESQuest
+class TESQuest;
+class QuestTargetArray;
+template bool BSTHashMap<TESQuest*, QuestTargetArray*>::MapBase::GetAt(TESQuest* const&, QuestTargetArray*&) const;
 
 // @f4 0x140ee2a30  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_CrimeGoldStruct {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_CrimeGoldStruct(void*);
-
-void BSTHashMapBase_GetAt_CrimeGoldStruct(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_CrimeGoldStruct(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_CrimeGoldStruct
+template bool BSTHashMap<TESFaction const*, CrimeGoldStruct>::MapBase::GetAt(const TESFaction* const&, CrimeGoldStruct&) const;
 
 // @f4 0x140ee2a40  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_FriendshipFactionsStruct {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct(void*);
-
-void BSTHashMapBase_GetAt_FriendshipFactionsStruct(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_FriendshipFactionsStruct
+template bool BSTHashMap<TESFaction const*, FriendshipFactionsStruct>::MapBase::GetAt(const TESFaction* const&, FriendshipFactionsStruct&) const;
 
 // @f4 0x140ee2a50  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_StolenItemValueStruct {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(void*);
-
-void BSTHashMapBase_GetAt_StolenItemValueStruct(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_StolenItemValueStruct
+template bool BSTHashMap<TESFaction const*, StolenItemValueStruct>::MapBase::GetAt(const TESFaction* const&, StolenItemValueStruct&) const;
 
 // @f4 0x140ee2a60  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t value;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pTerminator;
-
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator(BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator(BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator
+template const BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry* BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x140ee2ac0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter_2 {
-// src: reasoned name unknown; kept as the placeholder.
-
-struct BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr
-{
-    uint64_t Key;              // 00
-    uint64_t Value;            // 08
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* pNext;      // 10
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;            // 00
-    uint32_t uiSize;         // 04
-    uint64_t unk08;            // 08
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* pTerminator;  // 10
-
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter_2(BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* entries, uint32_t hash, const uint64_t* key);
-};
-
-// Looks up the entry whose key equals *key in the bucket chain selected by hash.
-BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter_2(BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
-{
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* presult = nullptr;
-    if (apTable) {
-        BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == *aKey) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter_2
+class TESQuest;
+class QuestTargetArray;
+template const BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry* BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry*, unsigned int, TESQuest* const&) const;
 
 // @f4 0x140ee2b70  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter_3 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_PlayerCharacter_3(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_PlayerCharacter_3(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter_3
+template const BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableKernel::GetAt(const BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableEntry*, unsigned int, const TESFaction* const&) const;
 
 // @f4 0x140ee2bd0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter_4 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_PlayerCharacter_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_PlayerCharacter_4(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter_4
+template const BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableKernel::GetAt(const BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableEntry*, unsigned int, const TESFaction* const&) const;
 
 // @f4 0x140ee2c30  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSPointerHandle_VatsEffectTarget {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry* pTerminator;
-
-    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSPointerHandle_VatsEffectTarget(BSTScatterTableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSPointerHandle_VatsEffectTarget(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSPointerHandle_VatsEffectTarget
+class VatsEffectTarget;
+template const BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x140ee2c90  gamebryo/corelibs/nimain/nitmapbase.inl:148
 struct Cls {
@@ -2115,190 +1489,18 @@ extern "C" bool NiTMapBase_GetAt_uchar(Cls* self, uint32_t key, uint8_t* val)
 }
 
 // @f4 0x140ee2d30  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_QuestTargetArray {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_QuestTargetArray(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr *found = 0;
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_QuestTargetArray
+class TESQuest;
+class QuestTargetArray;
+template bool BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableBase::GetAtImpl(TESQuest* const&, QuestTargetArray*&) const;
 
 // @f4 0x140ee2dd0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_CrimeGoldStruct {
-
-
-struct BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct {
-  const TESFaction* Key;
-  CrimeGoldStruct Value;
-  BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pNext;
-};
-
-struct BSTScatterTableBase {
-  char gap0;
-  uint32_t uiSize;
-  uint32_t uiFree;
-  uint32_t uiLastFree;
-  BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pTerminator;
-  char gap18[8];
-  BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pTable;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t data, uint32_t seed);
-
-bool BSTScatterTableBase_GetAtImpl_CrimeGoldStruct(BSTScatterTableBase* table, const TESFaction* const* aKey, CrimeGoldStruct* aValue)
-{
-  uint32_t hash;
-  BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)*aKey, 0);
-
-  BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pTable = table->pTable;
-  BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* found = nullptr;
-  if (pTable != nullptr)
-  {
-    BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* entry = &pTable[hash & (table->uiSize - 1)];
-    if (entry != nullptr && entry->pNext != nullptr)
-    {
-      do
-      {
-        if (entry->Key == *aKey)
-        {
-          found = entry;
-          break;
-        }
-        entry = entry->pNext;
-      } while (entry != nullptr && entry != table->pTerminator);
-    }
-  }
-
-  const bool result = found != nullptr;
-  if (result)
-    *aValue = found->Value;
-  return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_CrimeGoldStruct
+template bool BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableBase::GetAtImpl(const TESFaction* const&, CrimeGoldStruct&) const;
 
 // @f4 0x140ee2e70  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry* pTerminator;
-    uint64_t unk18;
-    HashEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct(BSTScatterTableBase* map, const uint64_t* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    HashEntry* found = nullptr;
-    if (map->pTable) {
-        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != map->pTerminator);
-        }
-    }
-    bool result = found != nullptr;
-    if (result) {
-        *aValue = found->value;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct
+template bool BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableBase::GetAtImpl(const TESFaction* const&, FriendshipFactionsStruct&) const;
 
 // @f4 0x140ee2f10  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_StolenItemValueStruct {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry* pTerminator;
-    uint64_t unk18;
-    HashEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(BSTScatterTableBase* map, const uint64_t* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    HashEntry* found = nullptr;
-    if (map->pTable) {
-        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != map->pTerminator);
-        }
-    }
-    bool result = found != nullptr;
-    if (result) {
-        *aValue = found->value;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_StolenItemValueStruct
+template bool BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableBase::GetAtImpl(const TESFaction* const&, StolenItemValueStruct&) const;
 
 // @f4 0x140ee2ff0  game/ai/PlayerCharacter.h:719
 // src: reasoned - read qword at offset 0xc78
@@ -2497,251 +1699,32 @@ float BGSScene::GetMaxDialogueFOV(__int64 afChangeRate)
 }   // namespace ns_BGSScene_GetMaxDialogueFOV
 
 // @f4 0x140ee3310  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_SayOnceTimeStampStruct {
-// The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_SayOnceTimeStampStruct(BSFixedStringIBSTCreatorIProcedureEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_SayOnceTimeStampStruct(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
-{
-    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].next) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SayOnceTimeStampStruct
+template BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry* BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry*);
 
 // @f4 0x140ee3370  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_QuestTargetArray {
-// BSTScatterTableEntry<TESQuest*, QuestTargetArray*>: one slot of the hash table.
-struct BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys TESQuest* and values QuestTargetArray*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* GetNewEntry(BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* apTable)
-{
-    BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_QuestTargetArray
+class TESQuest;
+class QuestTargetArray;
+template BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry* BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry*);
 
 // @f4 0x140ee33d0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_CrimeGoldStruct {
-struct BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct {
-    uint64_t Key, u8, u10;
-    BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t u0;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-};
-BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* BSTScatterTableKernel_GetNewEntry_CrimeGoldStruct(BSTScatterTableKernel* t, BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* apTable) {
-    BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* presult = 0;
-    if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
-        do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pentry = &apTable[t->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        t->uiFree--;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CrimeGoldStruct
+template BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableKernel::GetNewEntry(BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableEntry*);
 
 // @f4 0x140ee3420  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct {
-// The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(BSFixedStringIBSTCreatorIProcedureEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
-{
-    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].next) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct
+template BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableKernel::GetNewEntry(BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableEntry*);
 
 // @f4 0x140ee3480  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct {
-// The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct(BSFixedStringIBSTCreatorIProcedureEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
-{
-    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].next) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct
+template BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableKernel::GetNewEntry(BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableEntry*);
 
 // @f4 0x140ee34e0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_PlayerCharacter {
-// BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>> and values BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PlayerCharacter
+class VatsEffectTarget;
+template BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x140ee3540  bscore/BSTScatterTable.h:236
-
-
-HashEntry* BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2(HashTable* table, HashEntry* apTable)
-{
-    HashEntry* presult = nullptr;
-    const uint32_t freeCount = table->freeCount;
-    if (freeCount != 0)
-    {
-        const uint32_t mask = table->capacity - 1;
-        size_t cursor = table->freeCursor;
-        do
-        {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
-            cursor = index;
-            table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* pentry = &apTable[index];
-            presult = pentry->next == nullptr ? pentry : presult;
-        }
-        while (presult == nullptr);
-        table->freeCount = freeCount - 1;
-    }
-    return presult;
-}
+class VatsEffectTarget;
+template BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x140ee3740  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_TESFaction_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
-
-// Hashes a pointer key for a scatter table.
-struct PointerKeyHashPolicy {
-    uint32_t Hash(const void* const& key) const;
-};
-
-// src: reasoned name (CRC of the pointer key with a zero seed)
-uint32_t PointerKeyHashPolicy::Hash(const void* const& aKey) const
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESFaction_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<TESFaction const*>::Hash(const TESFaction* const&) const;
 
 // @f4 0x140ee3970  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_PlayerCamera_BSTSingletonSDMOpStaticBuffer_InitSDM {
@@ -3281,46 +2264,29 @@ NiTMapItem<uint32_t, uint8_t>* NiTMap_unsigned_int_unsigned_char_NewItem(NiTMap<
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_NewItem
 
 // @f4 0x140ee4680  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_SayOnceTimeStampStruct()
-{
-}
+template void BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::NoOpFunctor(const unsigned int&, const SayOnceTimeStampStruct&);
 
 // @f4 0x140ee4690  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_QuestTargetArray()
-{
-}
+class TESQuest;
+class QuestTargetArray;
+template void BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::NoOpFunctor(TESQuest* const&, QuestTargetArray* const&);
 
 // @f4 0x140ee46a0  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CrimeGoldStruct()
-{
-}
+template void BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableKernel::NoOpFunctor(const TESFaction* const&, const CrimeGoldStruct&);
 
 // @f4 0x140ee46b0  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_FriendshipFactionsStruct()
-{
-}
+template void BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableKernel::NoOpFunctor(const TESFaction* const&, const FriendshipFactionsStruct&);
 
 // @f4 0x140ee46c0  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_StolenItemValueStruct()
-{
-}
+template void BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableKernel::NoOpFunctor(const TESFaction* const&, const StolenItemValueStruct&);
 
 // @f4 0x140ee46d0  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_PlayerCharacter()
-{
-}
+class VatsEffectTarget;
+template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140ee46e0  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_PlayerCharacter_2()
-{
-}
+class VatsEffectTarget;
+template void BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140ee46f0  bscore/bstevent.h:207
 struct BGSActorCellEvent;
@@ -3733,208 +2699,25 @@ uint8_t PlayerCharacter_QCanUpdateSync(const uint8_t* rcx) {
 }
 
 // @f4 0x140eed5f0  bscore/bsthashmap.h:216
-namespace ns_BSTHashMapBase_QContainsKey_SayOnceTimeStampStruct {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_SayOnceTimeStampStruct(void*);
-
-void BSTHashMapBase_QContainsKey_SayOnceTimeStampStruct(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_SayOnceTimeStampStruct(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_QContainsKey_SayOnceTimeStampStruct
+template bool BSTHashMap<unsigned int, SayOnceTimeStampStruct>::MapBase::QContainsKey(const unsigned int&) const;
 
 // @f4 0x140eed600  bscore/bsthashmap.h:216
-namespace ns_BSTHashMapBase_QContainsKey_VatsEffectTarget {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(void*);
-
-void BSTHashMapBase_QContainsKey_VatsEffectTarget(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_QContainsKey_VatsEffectTarget
+class VatsEffectTarget;
+template bool BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::MapBase::QContainsKey(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x140eed610  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_SayOnceTimeStampStruct {
-struct BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* value;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int pad0C;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pTerminator;
-};
-
-bool BSTScatterTableKernel_QContainsKey_SayOnceTimeStampStruct(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* apTable, unsigned int auiHashValue, const unsigned int* aKey)
-{
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* found = 0;
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* entry;
-    if (apTable) {
-        entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->pNext != 0) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_SayOnceTimeStampStruct
+template bool BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::QContainsKey(const BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x140eed670  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_VatsEffectTarget {
-struct BSTScatterTableEntry
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int pad0C;
-    BSTScatterTableEntry* pTerminator;
-};
-
-bool BSTScatterTableKernel_QContainsKey_VatsEffectTarget(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, unsigned int auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey)
-{
-    BSTScatterTableEntry* found = 0;
-    BSTScatterTableEntry* entry;
-    if (apTable) {
-        entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->pNext != 0) {
-            do {
-                if (entry->Key == aKey->iBits) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_VatsEffectTarget
+class VatsEffectTarget;
+template bool BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QContainsKey(const BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x140eed6d0  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_SayOnceTimeStampStruct {
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, int unused);
-
-struct BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct
-{
-    unsigned int Key;     // 0x00
-    void* value;          // 0x08
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pNext;      // 0x10
-};
-
-struct HashTable
-{
-    unsigned int pad;     // 0x00
-    unsigned int capacity; // 0x04
-    unsigned int free;    // 0x08
-    unsigned int grow;    // 0x0C
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* eol;       // 0x10
-    void* allocator;      // 0x18
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* entries;   // 0x20
-};
-
-bool BSTScatterTableBase_QContainsKeyImpl_SayOnceTimeStampStruct(HashTable* table, const unsigned int* aKey)
-{
-    unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* found = 0;
-    if (table->entries) {
-        BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* entry = &table->entries[hash & (table->capacity - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->eol);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_SayOnceTimeStampStruct
+template bool BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableBase::QContainsKeyImpl(const unsigned int&) const;
 
 // @f4 0x140eed760  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget {
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, int unused);
-
-struct BSTScatterTableEntry
-{
-    unsigned int Key;     // 0x00
-    void* Value;          // 0x08
-    BSTScatterTableEntry* pNext;      // 0x10
-};
-
-struct HashTable
-{
-    unsigned int pad;     // 0x00
-    unsigned int capacity; // 0x04
-    unsigned int free;    // 0x08
-    unsigned int grow;    // 0x0C
-    BSTScatterTableEntry* eol;       // 0x10
-    void* allocator;      // 0x18
-    BSTScatterTableEntry* entries;   // 0x20
-};
-
-bool BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(HashTable* table, const layout::BSPointerHandle_TESObjectREFR* aKey)
-{
-    unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, aKey->iBits, 0);
-    BSTScatterTableEntry* found = 0;
-    if (table->entries) {
-        BSTScatterTableEntry* entry = &table->entries[hash & (table->capacity - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == aKey->iBits) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->eol);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget
+class VatsEffectTarget;
+template bool BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::QContainsKeyImpl(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x140eed9c0  game/ai/PlayerCharacter.h:1213
 namespace ns_PlayerCharacter_QLastRiddenMount {
@@ -4484,184 +3267,50 @@ void* BSBezierCurve::QSamples() {
 }
 
 // @f4 0x140eeda90  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_SayOnceTimeStampStruct {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_SayOnceTimeStampStruct(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_SayOnceTimeStampStruct
+template unsigned int BSTHashMap<unsigned int, SayOnceTimeStampStruct>::MapBase::QSize() const;
 
 // @f4 0x140eedaa0  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_TESBoundObject_uint {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_TESBoundObject_uint(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_TESBoundObject_uint
+template unsigned int BSTHashMap<TESBoundObject const*, unsigned int>::MapBase::QSize() const;
 
 // @f4 0x140eedab0  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_CrimeGoldStruct {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_CrimeGoldStruct(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_CrimeGoldStruct
+template unsigned int BSTHashMap<TESFaction const*, CrimeGoldStruct>::MapBase::QSize() const;
 
 // @f4 0x140eedac0  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_FriendshipFactionsStruct {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_FriendshipFactionsStruct(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_FriendshipFactionsStruct
+template unsigned int BSTHashMap<TESFaction const*, FriendshipFactionsStruct>::MapBase::QSize() const;
 
 // @f4 0x140eedad0  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_StolenItemValueStruct {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_StolenItemValueStruct(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_StolenItemValueStruct
+template unsigned int BSTHashMap<TESFaction const*, StolenItemValueStruct>::MapBase::QSize() const;
 
 // @f4 0x140eedae0  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_PlayerCharacter {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_PlayerCharacter(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_PlayerCharacter
+class VatsEffectTarget;
+template unsigned int BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x140eedaf0  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_PlayerCharacter_2 {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_PlayerCharacter_2(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_PlayerCharacter_2
+class VatsEffectTarget;
+template unsigned int BSTScrapHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x140eedb00  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_SayOnceTimeStampStruct {
-struct BSTScatterTableBase {
-    int unk00;
-    int uiSize;
-    int uiFree;
-};
-
-// Difference between the two counters held by the object.
-int BSTScatterTableBase_QSizeImpl_SayOnceTimeStampStruct(BSTScatterTableBase* obj)
-{
-    return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_SayOnceTimeStampStruct
+template unsigned int BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableBase::QSizeImpl() const;
 
 // @f4 0x140eedb10  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_TESBoundObject_uint {
-struct BSTScatterTableBase {
-    int unk00;
-    int uiSize;
-    int uiFree;
-};
-
-// Difference between the two counters held by the object.
-int BSTScatterTableBase_QSizeImpl_TESBoundObject_uint(BSTScatterTableBase* obj)
-{
-    return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_TESBoundObject_uint
+template unsigned int BSTDefaultScatterTable<TESBoundObject const*, unsigned int>::TableBase::QSizeImpl() const;
 
 // @f4 0x140eedb20  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_CrimeGoldStruct {
-// src: reasoned name (reads two counters and returns their difference)
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-};
-
-int BSTScatterTableBase_QSizeImpl_CrimeGoldStruct(BSTScatterTableBase* obj)
-{
-	return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_CrimeGoldStruct
+template unsigned int BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableBase::QSizeImpl() const;
 
 // @f4 0x140eedb30  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_FriendshipFactionsStruct {
-// src: reasoned name (reads two counters and returns their difference)
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-};
-
-int BSTScatterTableBase_QSizeImpl_FriendshipFactionsStruct(BSTScatterTableBase* obj)
-{
-	return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_FriendshipFactionsStruct
+template unsigned int BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableBase::QSizeImpl() const;
 
 // @f4 0x140eedb40  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_StolenItemValueStruct {
-// src: reasoned name (reads two counters and returns their difference)
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-};
-
-int BSTScatterTableBase_QSizeImpl_StolenItemValueStruct(BSTScatterTableBase* obj)
-{
-	return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_StolenItemValueStruct
+template unsigned int BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableBase::QSizeImpl() const;
 
 // @f4 0x140eedb50  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_PlayerCharacter {
-// src: reasoned name (reads two counters and returns their difference)
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-};
-
-int BSTScatterTableBase_QSizeImpl_PlayerCharacter(BSTScatterTableBase* obj)
-{
-	return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_PlayerCharacter
+class VatsEffectTarget;
+template unsigned int BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::QSizeImpl() const;
 
 // @f4 0x140eedb60  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_PlayerCharacter_2 {
-// src: reasoned name (reads two counters and returns their difference)
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-};
-
-int BSTScatterTableBase_QSizeImpl_PlayerCharacter_2(BSTScatterTableBase* obj)
-{
-	return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_PlayerCharacter_2
+class VatsEffectTarget;
+template unsigned int BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::QSizeImpl() const;
 
 // @f4 0x140eedb70  game/ai/camera/ThirdPersonState.h:73
 // ThirdPersonState_QSkipDialogueCamera: reads a global byte flag.
@@ -4727,116 +3376,29 @@ struct bhkCharacterController {
 int bhkCharacterController::QSupportCount() { return iSupportCount; }
 
 // @f4 0x140eedbc0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_SayOnceTimeStampStruct {
-extern char BSTScatterTableKernel_deadbeef_SayOnceTimeStampStruct;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_SayOnceTimeStampStruct() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_SayOnceTimeStampStruct() const
-{
-    return &BSTScatterTableKernel_deadbeef_SayOnceTimeStampStruct;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_SayOnceTimeStampStruct
+template BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableEntry* BSTDefaultScatterTable<unsigned int, SayOnceTimeStampStruct>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140eedbd0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_QuestTargetArray {
-extern char BSTScatterTableKernel_deadbeef_QuestTargetArray;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_QuestTargetArray() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_QuestTargetArray() const
-{
-    return &BSTScatterTableKernel_deadbeef_QuestTargetArray;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_QuestTargetArray
+class TESQuest;
+class QuestTargetArray;
+template BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry* BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140eedbe0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_CrimeGoldStruct {
-extern char BSTScatterTableKernel_deadbeef_CrimeGoldStruct;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_CrimeGoldStruct() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CrimeGoldStruct() const
-{
-    return &BSTScatterTableKernel_deadbeef_CrimeGoldStruct;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CrimeGoldStruct
+template BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, CrimeGoldStruct>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140eedbf0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_FriendshipFactionsStruct {
-extern char BSTScatterTableKernel_deadbeef_FriendshipFactionsStruct;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_FriendshipFactionsStruct() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_FriendshipFactionsStruct() const
-{
-    return &BSTScatterTableKernel_deadbeef_FriendshipFactionsStruct;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_FriendshipFactionsStruct
+template BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, FriendshipFactionsStruct>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140eedc00  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_StolenItemValueStruct {
-extern char BSTScatterTableKernel_deadbeef_StolenItemValueStruct;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_StolenItemValueStruct() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_StolenItemValueStruct() const
-{
-    return &BSTScatterTableKernel_deadbeef_StolenItemValueStruct;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_StolenItemValueStruct
+template BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableEntry* BSTDefaultScatterTable<TESFaction const*, StolenItemValueStruct>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140eedc10  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter {
-extern char BSTScatterTableKernel_deadbeef_7;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter() const
-{
-    return &BSTScatterTableKernel_deadbeef_7;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter
+class VatsEffectTarget;
+template BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140eedc20  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter_2 {
-extern char BSTScatterTableKernel_deadbeef_6;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter_2() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter_2() const
-{
-    return &BSTScatterTableKernel_deadbeef_6;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_PlayerCharacter_2
+class VatsEffectTarget;
+template BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140eedc30  shared/misc/handletypes.h:118
 namespace ns_HandleDetail_AsKeyStorage_QValue_BSTSmartPointer {
@@ -4851,112 +3413,32 @@ void* HandleDetail_AsKeyStorage_QValue_BSTSmartPointer(UnkObject* self) {
 }   // namespace ns_HandleDetail_AsKeyStorage_QValue_BSTSmartPointer
 
 // @f4 0x140eedc40  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_SayOnceTimeStampStruct {
-struct UnkObject {
-    uint32_t Key;
-    unsigned char Value[0x8];
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_SayOnceTimeStampStruct(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_SayOnceTimeStampStruct
+template const SayOnceTimeStampStruct& BSTScatterTableDefaultKVStorage<unsigned int, SayOnceTimeStampStruct>::QValue() const;
 
 // @f4 0x140eedc50  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_TESFaction_CrimeGoldStruct_QValue {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x10];
-};
-
-void* BSTScatterTableDefaultKVStorage_TESFaction_CrimeGoldStruct_QValue(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESFaction_CrimeGoldStruct_QValue
+template const CrimeGoldStruct& BSTScatterTableDefaultKVStorage<TESFaction const*, CrimeGoldStruct>::QValue() const;
 
 // @f4 0x140eedc60  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_FriendshipFactionsStruct {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x8];
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_FriendshipFactionsStruct(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_FriendshipFactionsStruct
+template const FriendshipFactionsStruct& BSTScatterTableDefaultKVStorage<TESFaction const*, FriendshipFactionsStruct>::QValue() const;
 
 // @f4 0x140eedc70  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_TESFaction_StolenItemValueStruct_QValue {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x8];
-};
-
-void* BSTScatterTableDefaultKVStorage_TESFaction_StolenItemValueStruct_QValue(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESFaction_StolenItemValueStruct_QValue
+template const StolenItemValueStruct& BSTScatterTableDefaultKVStorage<TESFaction const*, StolenItemValueStruct>::QValue() const;
 
 // @f4 0x140eedc80  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_SayOnceTimeStampStruct {
-struct UnkObject {
-    uint32_t Key;
-    unsigned char Value[0x8];
-};
-
-void* BSTScatterTableEntry_QValue_SayOnceTimeStampStruct(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_SayOnceTimeStampStruct
+template const SayOnceTimeStampStruct& BSTScatterTableEntry<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140eedc90  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_CrimeGoldStruct {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x10];
-};
-
-void* BSTScatterTableEntry_QValue_CrimeGoldStruct(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_CrimeGoldStruct
+template const CrimeGoldStruct& BSTScatterTableEntry<TESFaction const*, CrimeGoldStruct, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140eedca0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_FriendshipFactionsStruct {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x8];
-};
-
-void* BSTScatterTableEntry_QValue_FriendshipFactionsStruct(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_FriendshipFactionsStruct
+template const FriendshipFactionsStruct& BSTScatterTableEntry<TESFaction const*, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140eedcb0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_StolenItemValueStruct {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x8];
-};
-
-void* BSTScatterTableEntry_QValue_StolenItemValueStruct(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_StolenItemValueStruct
+template const StolenItemValueStruct& BSTScatterTableEntry<TESFaction const*, StolenItemValueStruct, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140eedcc0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_VatsEffectTarget {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_VatsEffectTarget(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_VatsEffectTarget
+class VatsEffectTarget;
+template const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140eedcd0  bscore/BSTValueEvent.h:377
 namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_QValue {

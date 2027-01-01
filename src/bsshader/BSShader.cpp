@@ -20,6 +20,7 @@
 #include "types/BSMergeInstancedTriShape.h"
 #include "types/ID3D11InputLayout.h"
 #include "enums/BSContainer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x142890be0  bsshader/BSShader.cpp:386
 namespace ns_BSShader_SetupMaterial {
@@ -3387,46 +3388,12 @@ void* BSTScatterTableHeapAllocator_Allocate_ComputeShader(ArrayAllocator*, uint3
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ComputeShader
 
 // @f4 0x142894220  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_DomainShader {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_DomainShader(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DomainShader
+namespace BSGraphics { class DomainShader; }
+template BSTScatterTableEntry<unsigned int, BSGraphics::DomainShader*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSGraphics::DomainShader*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142894270  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_HullShader {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_HullShader(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HullShader
+namespace BSGraphics { class HullShader; }
+template BSTScatterTableEntry<unsigned int, BSGraphics::HullShader*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSGraphics::HullShader*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1428942c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PixelShader {
@@ -3490,42 +3457,12 @@ void BSTScatterTableHeapAllocator_Deallocate_ComputeShader(void*, void* apBlock)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ComputeShader
 
 // @f4 0x142894440  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_DomainShader {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_DomainShader(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DomainShader
+namespace BSGraphics { class DomainShader; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSGraphics::DomainShader*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSGraphics::DomainShader*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142894480  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_HullShader {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_HullShader(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HullShader
+namespace BSGraphics { class HullShader; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSGraphics::HullShader*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSGraphics::HullShader*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1428944c0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PixelShader {
@@ -4144,16 +4081,12 @@ void BSTScatterTableKernel_NoOpFunctor_VertexShader()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_VertexShader
 
 // @f4 0x142894d00  bscore/BSTScatterTable.h:1615
-// BSTScatterTableDefaultKVStorage_QKey_BSGraphics: hands its argument back unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_BSGraphics(void* self)
-{
-    return self;
-}
+namespace BSGraphics { class DomainShader; }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSGraphics::DomainShader*>::QKey() const;
 
 // @f4 0x142894d10  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_unsigned_int_BSGraphics_HullShader_QKey(void* self) {
-    return self;
-}
+namespace BSGraphics { class HullShader; }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSGraphics::HullShader*>::QKey() const;
 
 // @f4 0x142894d20  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_ComputeShader {
@@ -4169,14 +4102,12 @@ int BSTScatterTableEntry_QKey_ComputeShader(BSTScatterTableEntry* self)
 }   // namespace ns_BSTScatterTableEntry_QKey_ComputeShader
 
 // @f4 0x142894d30  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_DomainShader(void* self) {
-    return self;
-}
+namespace BSGraphics { class DomainShader; }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSGraphics::DomainShader*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x142894d40  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_HullShader(void* self) {
-    return self;
-}
+namespace BSGraphics { class HullShader; }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSGraphics::HullShader*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x142894d50  bsshader/bsshadertechniqueidmap.h:64
 namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QKey {
@@ -4263,28 +4194,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ve
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_VertexShader
 
 // @f4 0x142894db0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_DomainShader {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_DomainShader(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_DomainShader
+namespace BSGraphics { class DomainShader; }
+template BSGraphics::DomainShader* const& BSTScatterTableDefaultKVStorage<unsigned int, BSGraphics::DomainShader*>::QValue() const;
 
 // @f4 0x142894dc0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_HullShader {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_HullShader(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_HullShader
+namespace BSGraphics { class HullShader; }
+template BSGraphics::HullShader* const& BSTScatterTableDefaultKVStorage<unsigned int, BSGraphics::HullShader*>::QValue() const;
 
 // @f4 0x142894dd0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_ComputeShader {
@@ -4298,28 +4213,12 @@ void* BSTScatterTableEntry_QValue_ComputeShader(BSTScatterTableEntry* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_ComputeShader
 
 // @f4 0x142894de0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_DomainShader {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_DomainShader(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_DomainShader
+namespace BSGraphics { class DomainShader; }
+template BSGraphics::DomainShader* const& BSTScatterTableEntry<unsigned int, BSGraphics::DomainShader*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x142894df0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_HullShader {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_HullShader(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_HullShader
+namespace BSGraphics { class HullShader; }
+template BSGraphics::HullShader* const& BSTScatterTableEntry<unsigned int, BSGraphics::HullShader*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x142894e00  bsshader/bsshadertechniqueidmap.h:66
 namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QValue {

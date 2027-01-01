@@ -10,6 +10,7 @@
 #include "types/CombatController.h"
 #include "types/CombatBlackboard.h"
 #include "layout/BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141083500  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
@@ -93,70 +94,24 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
 }
 
 // @f4 0x141083590  bscore/BSTScatterTable.h:217
-namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster {
-struct Entry18
-{
-	void* Key;
-	void* Value;
-	void* pNext;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* apThis, Entry18* apTable, unsigned int auiHashValue)
-{
-	return &apTable[auiHashValue & (apThis->uiSize - 1)];
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster
+struct CombatMagicEffectData;
+template BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry*, unsigned int);
 
 // @f4 0x1410835b0  bscore/BSTScatterTable.h:215
-namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2 {
-struct Entry18
-{
-	void* Key;
-	void* Value;
-	void* pNext;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* apThis, Entry18* apTable, unsigned int auiHashValue)
-{
-	return &apTable[auiHashValue & (apThis->uiSize - 1)];
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2
+struct CombatMagicEffectData;
+template const BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry*, unsigned int) const;
 
 // @f4 0x1410835d0  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+struct CombatMagicEffectData;
+template unsigned int BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1410835e0  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+struct CombatMagicEffectData;
+template void BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::InitializeTable(BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry*);
 
 // @f4 0x141083600  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData()
-{
-}
+struct CombatMagicEffectData;
+template void BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::NoOpFunctor(const unsigned __int64&, CombatMagicEffectData* const&);
 
 // @f4 0x141083610  game/ai/combat/CombatState.h:132
 namespace ns_CombatState_QAnticipatedThreatArray {
@@ -281,16 +236,12 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatM
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager
 
 // @f4 0x1410836a0  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_QKey_CombatMagicEffectData(void* value)
-{
-    return value;
-}
+struct CombatMagicEffectData;
+template const unsigned __int64& BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData*>::QKey() const;
 
 // @f4 0x1410836b0  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_CombatMagicEffectData(void* value)
-{
-    return value;
-}
+struct CombatMagicEffectData;
+template const unsigned __int64& BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1410836c0  game/ai/combat/CombatMagicCaster.h:50
 namespace ns_CombatMagicItemData_QMagic {
@@ -352,20 +303,8 @@ unsigned int CombatState::QTargetDetected() {
 }   // namespace ns_CombatState_QTargetDetected
 
 // @f4 0x141083700  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData {
-extern char BSTScatterTableKernel_deadbeef_CombatMagicEffectData;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData() const
-{
-    return &BSTScatterTableKernel_deadbeef_CombatMagicEffectData;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData
+struct CombatMagicEffectData;
+template BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141083710  game/ai/combat/CombatThreatMap.h:62
 struct Self {
@@ -383,106 +322,20 @@ int* CombatThreat_QThreatRef(Self* self, int* out)
 }
 
 // @f4 0x141083720  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData
+struct CombatMagicEffectData;
+template CombatMagicEffectData* const& BSTScatterTableDefaultKVStorage<unsigned __int64, CombatMagicEffectData*>::QValue() const;
 
 // @f4 0x141083730  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_CombatMagicEffectData {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_CombatMagicEffectData(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_CombatMagicEffectData
+struct CombatMagicEffectData;
+template CombatMagicEffectData* const& BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141083740  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_CombatMagicEffectData {
-struct BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_CombatMagicEffectData(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entries = static_cast<BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_CombatMagicEffectData
+struct CombatMagicEffectData;
+template void BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableBase::Rehash();
 
 // @f4 0x141083880  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -514,23 +367,12 @@ bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHea
     }
     return inserted;
 }
+struct CombatMagicEffectData;
+template bool BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableEntry*);
 
 // @f4 0x1410839d0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_CombatMagicEffectData(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_CombatMagicEffectData(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator
+struct CombatMagicEffectData;
+template bool BSTDefaultScatterTable<unsigned __int64, CombatMagicEffectData*>::TableBase::SetAtImpl(const unsigned __int64&, CombatMagicEffectData* const&);
 
 // @f4 0x141083ac0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterArmor {

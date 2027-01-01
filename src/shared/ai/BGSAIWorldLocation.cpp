@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAIWorldLocation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -43,6 +44,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTSmartPointer_Stream.h"
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140001060  shared/ai/BGSAIWorldLocation.cpp:31
 namespace ns_BGSAIWorldLocation_dtor {
@@ -2994,18 +2996,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_IAIWorldLocation
 
 // @f4 0x140004470  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation {
-// Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation
+template unsigned int BSTScatterTableDefaultHashPolicy<BSFixedString>::Hash(const BSFixedString&) const;
 
 // @f4 0x1400044c0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_BSStaticTriShapeDB {

@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSPackageProcedureSDM in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -29,6 +30,7 @@
 #include "types/BGSProcedureHoldPositionExecState.h"
 #include "layout/BSTScatterTableKernel_BSFixedString_IBSTCreator_IProcedureTreeExecState.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1406be6b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -2616,52 +2618,16 @@ void* BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_QTypeS()
 }   // namespace ns_BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_QTypeS
 
 // @f4 0x1406bf740  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_IProcedureTreeExecState {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_IProcedureTreeExecState(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_IProcedureTreeExecState
+template const IBSTCreator<IProcedureTreeExecState>* const& BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*>::QValue() const;
 
 // @f4 0x1406bf750  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_IProcedureTreeItem {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_IProcedureTreeItem(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_IProcedureTreeItem
+template const IBSTCreator<IProcedureTreeItem>* const& BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeItem> const*>::QValue() const;
 
 // @f4 0x1406bf760  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_IProcedureTreeExecState {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_IProcedureTreeExecState(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_IProcedureTreeExecState
+template const IBSTCreator<IProcedureTreeExecState>* const& BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1406bf770  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_IProcedureTreeItem {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_IProcedureTreeItem(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_IProcedureTreeItem
+template const IBSTCreator<IProcedureTreeItem>* const& BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeItem> const*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1406bf780  shared/ai/BGSProcedure.h:377
 
@@ -3260,82 +3226,22 @@ void BSTScatterTableKernel_SetTableCounters_IProcedureTreeItem(ThreeInts* ptr, i
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_IProcedureTreeItem
 
 // @f4 0x1406c01a0  bscore/BSTScatterTable.h:1617
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IAIWorldLocation {
-struct BSTScatterTableDefaultKVStorage {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableDefaultKVStorage_SetValue_IAIWorldLocation(BSTScatterTableDefaultKVStorage* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IAIWorldLocation
+template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IAIWorldLocation> const*>::SetValue(const IBSTCreator<IAIWorldLocation>* const&);
 
 // @f4 0x1406c01b0  bscore/BSTScatterTable.h:1617
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeExecState {
-struct BSTScatterTableDefaultKVStorage {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeExecState(BSTScatterTableDefaultKVStorage* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeExecState
+template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*>::SetValue(const IBSTCreator<IProcedureTreeExecState>* const&);
 
 // @f4 0x1406c01c0  bscore/BSTScatterTable.h:1617
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeItem {
-struct BSTScatterTableDefaultKVStorage {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeItem(BSTScatterTableDefaultKVStorage* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_IProcedureTreeItem
+template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeItem> const*>::SetValue(const IBSTCreator<IProcedureTreeItem>* const&);
 
 // @f4 0x1406c01d0  bscore/BSTScatterTable.h:79
-namespace ns_BSTScatterTableEntry_SetValue_IAIWorldLocation {
-struct BSTScatterTableEntry {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableEntry_SetValue_IAIWorldLocation(BSTScatterTableEntry* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableEntry_SetValue_IAIWorldLocation
+template void BSTScatterTableEntry<BSFixedString, IBSTCreator<IAIWorldLocation> const*, BSTScatterTableDefaultKVStorage>::SetValue(const IBSTCreator<IAIWorldLocation>* const&);
 
 // @f4 0x1406c01e0  bscore/BSTScatterTable.h:79
-namespace ns_BSTScatterTableEntry_SetValue_IProcedureTreeExecState {
-struct BSTScatterTableEntry {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableEntry_SetValue_IProcedureTreeExecState(BSTScatterTableEntry* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableEntry_SetValue_IProcedureTreeExecState
+template void BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*, BSTScatterTableDefaultKVStorage>::SetValue(const IBSTCreator<IProcedureTreeExecState>* const&);
 
 // @f4 0x1406c01f0  bscore/BSTScatterTable.h:79
-namespace ns_BSTScatterTableEntry_SetValue_IProcedureTreeItem {
-struct BSTScatterTableEntry {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableEntry_SetValue_IProcedureTreeItem(BSTScatterTableEntry* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableEntry_SetValue_IProcedureTreeItem
+template void BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeItem> const*, BSTScatterTableDefaultKVStorage>::SetValue(const IBSTCreator<IProcedureTreeItem>* const&);
 
 // @f4 0x1406c0200  shared/ai/BGSProcedureTree.h:183
 namespace ns_BGSProcedureTreeBranch_Validate {

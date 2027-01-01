@@ -21,9 +21,6 @@
 #include "shared/AllocatorStub.h"
 #include "shared/ArrayQuickSortFunctor.h"
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/ChainTarget.h"
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
@@ -62,6 +59,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/InventoryInterface_Handle.h"
 #include "NiPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -5824,65 +5822,7 @@ template bool IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(cons
 }   // namespace ns_IsInSortedArray_TESBoundObject_BSTArrayHeapAllocator
 
 // @f4 0x140b017f0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_uint_int {
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
-
-struct BSTScatterTableEntry_unsigned_int_int
-{
-    unsigned int Key;
-    unsigned int Value;
-    void *pNext;
-};
-
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    void *pTerminator;
-    void *unk18;
-    BSTScatterTableEntry_unsigned_int_int *pTable;
-
-    void BSTScatterTableBase_KillTable_uint_int(void (*callback)(BSTScatterTableEntry_unsigned_int_int *, unsigned int *), unsigned char freeFlag);
-};
-
-// src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void BSTScatterTableBase::BSTScatterTableBase_KillTable_uint_int(void (*aFunctor)(BSTScatterTableEntry_unsigned_int_int *, unsigned int *), unsigned char abFreeMemory)
-{
-    BSTScatterTableEntry_unsigned_int_int *pentry = this->pTable;
-
-    if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
-            if (pentry->pNext != 0) {
-                aFunctor(pentry, &pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-
-        if (abFreeMemory) {
-            void *block = this->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            this->uiSize = 0;
-            this->pTable = 0;
-        }
-    } else {
-        this->uiSize = 0;
-    }
-
-    unsigned int c = this->uiSize;
-    this->uiFree = c;
-    this->uiLastFree = c;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint_int
+template void BSTDefaultScatterTable<unsigned int, int>::TableBase::KillTable(void (&)(const unsigned int&, const int&), bool);
 
 // @f4 0x140b018b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu {
@@ -6201,30 +6141,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Hand
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu
 
 // @f4 0x140b01de0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_uint_int(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_uint_int(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned int, int>::TableBase::SetAtImpl(const unsigned int&, const int&, BSTDefaultScatterTable<unsigned int, int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140b01e70  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_TESBoundObject {
@@ -6604,57 +6521,7 @@ void BSTScatterTableBase_dtor_InventoryInterface(BSTScatterTableBase* table)
 }   // namespace ns_BSTScatterTableBase_dtor_InventoryInterface
 
 // @f4 0x140b02850  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint_int {
-struct BSTScatterTableEntry_unsigned_int;
-struct BSTScatterTableBase   // the members used here
-{
-    char pad00[0x4];
-    unsigned int uiSize;   // 0x04
-    unsigned int uiFree;   // 0x08
-    unsigned int uiLastFree;   // 0x0c
-    char pad10[0x10];
-    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
-};
-
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void BSTScatterTableKernel_NoOpFunctor_uint_int(void* key, void* val);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_dtor_uint_int(BSTScatterTableBase* self) {
-    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
-    if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
-            if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_uint_int(table, table + 4);
-                *reinterpret_cast<void**>(table + 8) = nullptr;
-            }
-            table += 0x10;
-        }
-        HeapFree(self->pTable);
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->pTable = nullptr;
-        self->uiLastFree = 0;
-        return;
-    }
-    self->uiSize = 0;
-    self->uiFree = 0;
-    self->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint_int
+template BSTDefaultScatterTable<unsigned int, int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140b029d0
 namespace ns_BarterMenuTentativeInventoryUIInterface_dtor {
@@ -7316,25 +7183,7 @@ void* BSTScatterTableHeapAllocator_Allocate_InventoryInterface(ArrayAllocator*, 
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_InventoryInterface
 
 // @f4 0x140b033e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_int_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_int_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_int_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140b034f0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryInterface {
@@ -7371,23 +7220,7 @@ void BSTScatterTableHeapAllocator_Deallocate_InventoryInterface(void*, void* apB
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_InventoryInterface
 
 // @f4 0x140b03630  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_int {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_uint_int(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_int
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140b03740  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
@@ -7470,39 +7303,18 @@ bool BSTScatterTableBase_GetAtImpl_InventoryInterface(const BSTScatterTableBase*
 
 // @f4 0x140b03880  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-bool BSTScatterTableBase_GetAtImpl_uint_int(const void* table, const uint32_t* key, uint32_t* outValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
-    const uint8_t* found = nullptr;
-
-    if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
-        if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
-            do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
-        }
-    }
-
-    bool ok = (found != nullptr);
-    if (ok) {
-        *outValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<unsigned int, int>::TableBase::GetAtImpl(const unsigned int&, int&) const;
 
 // @f4 0x140b03920  game/interface/menus/BarterMenu.h:89
 namespace ns_BarterMenu_ItemBarterData_GetBarterQuantity {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -7770,39 +7582,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_InventoryInterface
 
 // @f4 0x140b03a10  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_int {
-struct BSTScatterTableEntry_unsigned_int_int
-{
-    uint64_t value;     // 00
-    BSTScatterTableEntry_unsigned_int_int* pNext;    // 08
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-BSTScatterTableEntry_unsigned_int_int* BSTScatterTableKernel_GetNewEntry_uint_int(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_int* apTable)
-{
-    BSTScatterTableEntry_unsigned_int_int* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_unsigned_int_int* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_int
+template BSTDefaultScatterTable<unsigned int, int>::TableEntry* BSTDefaultScatterTable<unsigned int, int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, int>::TableEntry*);
 
 // @f4 0x140b03a60  bscore/BSTScatterTable.h:171
 // addr: 0x140cd2190
@@ -7824,28 +7604,7 @@ Node* BSTScatterTableKernel_GetOccupied_InventoryInterface(Node* apStart, Node* 
 }
 
 // @f4 0x140b03a80  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_uint_int {
-// 16-byte scatter-table entry: an entry is in use when its chain link is set.
-struct BSTScatterTableEntry_unsigned_int_int
-{
-    void* value;         // 00
-    BSTScatterTableEntry_unsigned_int_int* pNext;  // 08
-};
-
-// Returns the first entry in [entry, end) that is in use, or end.
-BSTScatterTableEntry_unsigned_int_int* BSTScatterTableKernel_GetOccupied_uint_int(BSTScatterTableEntry_unsigned_int_int* apStart, BSTScatterTableEntry_unsigned_int_int* apEnd)
-{
-    bool found = false;
-    while (!found && apStart < apEnd)
-    {
-        if (apStart->pNext)
-            found = true;
-        else
-            ++apStart;
-    }
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_uint_int
+template BSTDefaultScatterTable<unsigned int, int>::TableEntry* BSTDefaultScatterTable<unsigned int, int>::TableKernel::GetOccupied(BSTDefaultScatterTable<unsigned int, int>::TableEntry*, const BSTDefaultScatterTable<unsigned int, int>::TableEntry*);
 
 // @f4 0x140b03aa0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_InventoryInterface_Handle_Hash {
@@ -7948,10 +7707,10 @@ void BSTScatterTableKernel_NoOpFunctor_InventoryInterface()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryInterface
 
 // @f4 0x140b03d90  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint_int()
 {
 }
+template void BSTDefaultScatterTable<unsigned int, int>::TableKernel::NoOpFunctor(const unsigned int&, const int&);
 
 // @f4 0x140b03da0  bsmenu/IMenu.h:78
 namespace ns_IMenu_PostDisplay {
@@ -8179,82 +7938,7 @@ void BSTScatterTableBase_Rehash_InventoryInterface(Table_BSTScatterTableBase_Reh
 }   // namespace ns_BSTScatterTableBase_Rehash_InventoryInterface
 
 // @f4 0x140b04250  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_uint_int {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry_unsigned_int_int
-{
-    unsigned int Key;
-    unsigned int pad04;
-    BSTScatterTableEntry_unsigned_int_int* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_uint_int
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry_unsigned_int_int* entries;
-};
-
-void BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_uint_int* table, BSTScatterTableEntry_unsigned_int_int* entries, unsigned int hash, BSTScatterTableEntry_unsigned_int_int* source);
-
-void BSTScatterTableBase_Rehash_uint_int(Table_BSTScatterTableBase_Rehash_uint_int* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry_unsigned_int_int* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_int* entries = (BSTScatterTableEntry_unsigned_int_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_int), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry_unsigned_int_int* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint_int
+template void BSTDefaultScatterTable<unsigned int, int>::TableBase::Rehash();
 
 // @f4 0x140b04360  bscore/BSTArray.inl:1040
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
@@ -8361,76 +8045,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_InventoryInterface(const uint32_t& 
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_InventoryInterface
 
 // @f4 0x140b044d0  bscore/BSTScatterTable.h:1442
-namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_int {
-struct BSTScatterTableEntry_unsigned_int_int {
-    uint32_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_unsigned_int_int* pNext;
-};
-
-struct BSTScatterTableBase_Iterator {
-    BSTScatterTableEntry_unsigned_int_int* pCurr;
-    BSTScatterTableEntry_unsigned_int_int* pEnd;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_int* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry_unsigned_int_int* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-static bool IsEmptyEntry(const BSTScatterTableEntry_unsigned_int_int* entry, const BSTScatterTableEntry_unsigned_int_int* end) {
-    return entry < end && entry->pNext == 0;
-}
-
-// Removes the current entry from its chain (or moves a later entry into its place), then advances the range
-// past empty slots.
-BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_int_Iterator(BSTScatterTableBase* table, BSTScatterTableBase_Iterator* __restrict result, BSTScatterTableBase_Iterator* __restrict aWhere) {
-    BSTScatterTableEntry_unsigned_int_int* current = aWhere->pCurr;
-    if (current != 0) {
-        BSTScatterTableEntry_unsigned_int_int* next = current->pNext;
-        if (next != 0) {
-            BSTScatterTableEntry_unsigned_int_int* vacated;
-            if (next == table->pTerminator) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, current->Key, 0);
-                BSTScatterTableEntry_unsigned_int_int* bucket = &table->pTable[(table->uiSize - 1) & hash];
-                if (bucket != current) {
-                    BSTScatterTableEntry_unsigned_int_int* previous = bucket;
-                    while (previous->pNext != current) {
-                        previous = previous->pNext;
-                    }
-                    previous->pNext = table->pTerminator;
-                }
-                vacated = current;
-                ++current;
-            } else {
-                current->Key = next->Key;
-                current->Value = next->Value;
-                current->pNext = next->pNext;
-                if (next < current) {
-                    ++current;
-                }
-                vacated = next;
-            }
-            vacated->pNext = 0;
-            ++table->uiFree;
-        }
-        while (IsEmptyEntry(current, aWhere->pEnd)) {
-            ++current;
-        }
-    }
-    result->pCurr = current;
-    result->pEnd = aWhere->pEnd;
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_int
+template BSTDefaultScatterTable<unsigned int, int>::TableBase::Iterator BSTDefaultScatterTable<unsigned int, int>::TableBase::RemoveAtImpl(const BSTDefaultScatterTable<unsigned int, int>::TableBase::Iterator&);
 
 // @f4 0x140b045c0  game/interface/InventoryUserUIInterface.h:83
 namespace ns_InventoryUserUIInterfaceEntry_RemoveStackID {
@@ -8614,58 +8229,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
 // @f4 0x140b04800  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator {
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, int>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, int>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, int>::TableEntry*);
 
 // @f4 0x140b04990  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
@@ -8692,28 +8256,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Hand
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
 // @f4 0x140b04a20  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_uint_int(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_uint_int(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, int>::TableBase::SetAtImpl(const unsigned int&, const int&);
 
 // @f4 0x142a828c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu {

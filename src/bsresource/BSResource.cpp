@@ -32,6 +32,7 @@
 #include "enums/BSResource.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -5515,19 +5516,12 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_GlobalP
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_GlobalPaths
 
 // @f4 0x141b83040  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QKey {
-// Returns its argument unchanged.
-void* BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QKey(void* object)
-{
-    return object;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QKey
+namespace BSResource { class IEntryDB; }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSResource::IEntryDB*>::QKey() const;
 
 // @f4 0x141b83050  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_IEntryDB(void* value)
-{
-    return value;
-}
+namespace BSResource { class IEntryDB; }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSResource::IEntryDB*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141b83060  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_IEntryDB {
@@ -5546,28 +5540,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_IE
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_IEntryDB
 
 // @f4 0x141b83070  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QValue {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSResource_IEntryDB_QValue
+namespace BSResource { class IEntryDB; }
+template BSResource::IEntryDB* const& BSTScatterTableDefaultKVStorage<unsigned int, BSResource::IEntryDB*>::QValue() const;
 
 // @f4 0x141b83080  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_IEntryDB {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_IEntryDB(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_IEntryDB
+namespace BSResource { class IEntryDB; }
+template BSResource::IEntryDB* const& BSTScatterTableEntry<unsigned int, BSResource::IEntryDB*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141b83090  bsresource/BSResource.cpp:1033
 namespace ns_BSResource_ExtensionToDB_Register {

@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSPackageData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -46,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1406a93d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
@@ -2677,36 +2680,10 @@ uint64_t BGSPackageDataSaveableTemplate_ctor(uint64_t self)
 }   // namespace ns_BGSPackageDataSaveableTemplate_ctor_float
 
 // @f4 0x1406ab3d0  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IPackageData {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IPackageData(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IPackageData
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IPackageData> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<IPackageData>* const&);
 
 // @f4 0x1406ab400  bscore/BSTScatterTable.h:70
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct PairItem {
-    const char* name;
-    uint64_t val;
-    uint64_t pNext;
-
-    PairItem* BSTScatterTableEntry_ctor_IPackageData(uint64_t apNext, const void* aKey, const uint64_t& aValue);
-};
-
-PairItem* PairItem::BSTScatterTableEntry_ctor_IPackageData(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    val = aValue;
-    pNext = apNext;
-    return this;
-}
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<IPackageData>* const&);
 
 // @f4 0x1406ab450
 namespace ns_BGSPackageDataBool_ctor {

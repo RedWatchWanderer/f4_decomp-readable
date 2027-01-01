@@ -1,4 +1,6 @@
 // Functions of bsanimation/BSBehaviorGraphSwapSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -20,9 +22,6 @@
 #include <locale.h>
 #include "shared/ArenaPage.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/BlockPool.h"
 #include "shared/ChainNode.h"
@@ -53,6 +52,8 @@
 #include "layout/BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData.h"
 #include "layout/BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc.h"
 #include "layout/hkMap_unsigned_int64.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1416f3220  bsanimation/BSBehaviorGraphSwapSingleton.cpp:230
 namespace ns_BSBehaviorGraphSwapSingleton_dtor {
@@ -1346,6 +1347,14 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
 
 // @f4 0x1416f6c40  bsanimation/BSBehaviorGraphSwapSingleton.cpp:1107
 namespace ns_AddStateMachineTemplateToMap {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class hkbStateMachine;
 
 namespace BSCRC32
@@ -1956,6 +1965,14 @@ template unsigned Find<BehaviorGraphSwapData, SwapPredicate, BSTArrayHeapAllocat
 
 // @f4 0x1416f7400  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_hkbStateMachine {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class hkbStateMachine;
 
 namespace BSCRC32
@@ -5848,39 +5865,7 @@ void BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>::DestructItems(
 }   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1416fadf0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1416fae50  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton {
@@ -5963,46 +5948,11 @@ uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr(uint64_t se
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr
 
 // @f4 0x1416faf80  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_hkbStateMachine {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* BSTScatterTableKernel_GetOccupied_hkbStateMachine(BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* apStart, BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* c, BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbStateMachine
+class hkbStateMachine;
+template BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableEntry* BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableKernel::GetOccupied(BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableEntry*, const BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableEntry*);
 
 // @f4 0x1416fafa0  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry* c, BSTScatterTableEntry* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers
+template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::GetOccupied(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*, const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*);
 
 // @f4 0x1416fafc0  bssystem/BSTSmartPointer.h:74
 __int64 GetPtr_hkbAnimationBindingWithTriggers(const __int64* aPtr)
@@ -6115,24 +6065,10 @@ bool QueueWithOverflow::QueueWithOverflow_HasItems() const
 }   // namespace ns_QueueWithOverflow_HasItems_hkRefPtr
 
 // @f4 0x1416fb0a0  bscore/BSTScatterTable.h:215
-struct Entry18
-{
-	void* Key;
-	void* Value;
-	void* pNext;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers(char* apThis, Entry18* apTable, unsigned int auiHashValue)
-{
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
-}
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::HashToEntry(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*, unsigned int) const;
 
 // @f4 0x1416fb0c0  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers(unsigned int* ring, unsigned int auiHashValue)
-{
-    return (ring[1] - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1416fb0d0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_GlobalTransitionDataQueuePolicy {

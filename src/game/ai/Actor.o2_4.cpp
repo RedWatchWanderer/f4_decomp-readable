@@ -63,6 +63,7 @@
 #include "layout/TESRace.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x140deabc0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -5409,16 +5410,8 @@ void* BSTScatterTableDefaultKVStorage_QValue_BSTFreeListElem(UnkObject* self) {
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTFreeListElem
 
 // @f4 0x140df04c0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_bhkNPCollisionObject {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_bhkNPCollisionObject(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_bhkNPCollisionObject
+struct DamageImpactData;
+template DamageImpactData* const& BSTScatterTableDefaultKVStorage<bhkNPCollisionObject*, DamageImpactData*>::QValue() const;
 
 // @f4 0x140df04d0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSResponse {
@@ -5457,16 +5450,8 @@ void* BSTScatterTableEntry_QValue_BSTFreeListElem(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_BSTFreeListElem
 
 // @f4 0x140df0500  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_bhkNPCollisionObject {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_bhkNPCollisionObject(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_bhkNPCollisionObject
+struct DamageImpactData;
+template DamageImpactData* const& BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140df0510  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSResponse {

@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -13,6 +14,8 @@
 #include <string.h>
 #include "shared/AlwaysMatch.h"
 #include "enums/BSStorageDefs.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141474b60  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:288
 namespace ns_GameScript_TrackedStatsEventHandler_LoadGame {
@@ -900,66 +903,5 @@ template void BSTArray<TrackedStatTarget>::ConditionalRemove<lambda_1c5c8b85905e
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_1c5c8b85
 
 // @f4 0x141476c20  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StatsEventList {
-extern void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(void* ptr);
-extern void BSFixedString_dtor(void* str);
-
-struct SmartPtr {
-    void* ptr;
-    __forceinline ~SmartPtr() {
-        BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(ptr);
-    }
-};
-
-struct BSTScatterTableEntry {
-    BSFixedString Key;
-    SmartPtr Value;
-    BSTScatterTableEntry* pNext;
-
-    __forceinline ~BSTScatterTableEntry() {
-        pNext = 0;
-    }
-};
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* sentinel;
-
-    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
-};
-
-// src: PC_PDB_2019 0x141476c20
-bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->pNext) {
-            BSTScatterTableEntry* prev = 0;
-            do {
-                if (cur->Key.pData == arKey->pData) {
-                    BSTScatterTableEntry* pfree = cur->pNext;
-                    removed = true;
-                    if (pfree == sentinel) {
-                        if (prev) {
-                            prev->pNext = sentinel;
-                        }
-                        cur->~BSTScatterTableEntry();
-                    } else {
-                        cur->~BSTScatterTableEntry();
-                        memcpy_s(cur, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
-                        pfree->pNext = 0;
-                    }
-                    ++freeCount;
-                } else {
-                    prev = cur;
-                    cur = cur->pNext;
-                }
-            } while (!removed && cur != sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StatsEventList
+namespace GameScript { namespace Internal { class StatsEventList; } }
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList, BSTSmartPointerIntrusiveRefCount>>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSFixedString&, BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList, BSTSmartPointerIntrusiveRefCount>>::TableKernel::AlwaysMatchFunctor&);

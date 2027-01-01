@@ -27,7 +27,6 @@
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "Setting.h"
 #include "shared/RefCountedObject.h"
 #include "shared/SubgraphHandle.h"
@@ -65,6 +64,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTObjectArena_BSTTuple_BSTTuple_BSFixedString.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140f90250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
@@ -5380,59 +5380,11 @@ void BSTScatterTableKernel_DestructEntry_BSResponse(void** apEntry)
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BSResponse
 
 // @f4 0x140f98e60  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_short_BSTScatterTableHeapAllocator {
-// One bucket of the table: a 16-bit key, a 16-bit value, and the next entry of
-// the bucket's collision chain.  src: reasoned from the target listing
-struct BSTScatterTableEntry_short_short
-{
-    uint16_t Key;
-    uint16_t Value;
-    uint32_t unk04;
-    BSTScatterTableEntry_short_short* pNext;
-};
-
-// The lookup side of the table.  src: reasoned from the target listing
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry_short_short* pTerminator;
-    uint64_t unk18;
-    BSTScatterTableEntry_short_short* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint16_t key, uint32_t seed);
-
-bool BSTScatterTableBase_GetAtImpl_short_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint16_t* aKey, uint16_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_short_short* result = 0;
-    BSTScatterTableEntry_short_short* entry = 0;
-    if (table->pTable != 0)
-        entry = &table->pTable[hash & (table->uiSize - 1)];
-
-    if (entry != 0 && entry->pNext != 0) {
-        do {
-            if (entry->Key == *aKey) {
-                result = entry;
-                break;
-            }
-            entry = entry->pNext;
-        } while (entry != 0 && entry != table->pTerminator);
-    }
-
-    bool found = result != 0;
-    if (found)
-        *aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_short_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<short, short>::TableBase::GetAtImpl(const short&, short&) const;
 
 // @f4 0x140f98ef0  game/ai/animation/BGSAnimationSystemUtils.cpp:111
 namespace ns_BSRagdollDriverInterface_GetRagdollBoneIndexImpl {
+struct BSTScatterTableDefaultKVStorage {};
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
@@ -5707,18 +5659,7 @@ short BSRagdollDriverInterface::GetRagdollBoneIndexImpl(const hkbContext& arCont
 }   // namespace ns_BSRagdollDriverInterface_GetRagdollBoneIndexImpl
 
 // @f4 0x140f99010  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_short_Hash {
-uint64_t BSCRC32_GenerateCRC_2(uint64_t, uint32_t, uint32_t);
-
-uint32_t BSTScatterTableDefaultHashPolicy_short_Hash(uint64_t self, uint64_t aKey)
-{
-    uint32_t outputValue1;
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(aKey);
-    BSCRC32_GenerateCRC_2(reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value1), 0);
-    const uint32_t value3 = outputValue1;
-    return value3;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_short_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<short>::Hash(const short&) const;
 
 // @f4 0x140f99060  bscore/bstsingleton.h:184
 struct Singleton;
