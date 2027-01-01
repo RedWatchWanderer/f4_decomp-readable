@@ -156,9 +156,9 @@ public:
 	virtual bool CheckAim(unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance(CombatAimController* apThis, void*, unsigned __int64 arLocation)
+bool CombatAimController_CheckAim_ActorStance(CombatAimController* apThis, void*, unsigned __int64 arLocation)
 {
-	apThis->CheckAim(arLocation);
+	return apThis->CheckAim(arLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3
 
@@ -181,9 +181,9 @@ public:
 	virtual bool CheckAim(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance_2(CombatAimController* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
+bool CombatAimController_CheckAim_ActorStance_2(CombatAimController* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
 {
-	apThis->CheckAim(arLocation, arTargetLocation);
+	return apThis->CheckAim(arLocation, arTargetLocation);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_2
 
@@ -218,9 +218,9 @@ struct Arg3
 	Memberd0_Arg3 kd0;
 };
 
-void CombatAimController_CheckAim_TESObjectREFR(CombatAimController* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
+bool CombatAimController_CheckAim_TESObjectREFR(CombatAimController* apThis, void*, unsigned __int64 arLocation, Arg3* arTarget)
 {
-	apThis->CheckAim(arLocation, &arTarget->kd0);
+	return apThis->CheckAim(arLocation, &arTarget->kd0);
 }
 }   // namespace ns_CombatAimController_CheckAim_TESObjectREFR
 
@@ -243,9 +243,9 @@ public:
 	virtual bool CheckAim(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckExactAim(CombatAimController* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
+bool CombatAimController_CheckExactAim(CombatAimController* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
 {
-	apThis->CheckAim(arLocation, arAimLocation);
+	return apThis->CheckAim(arLocation, arAimLocation);
 }
 }   // namespace ns_CombatAimController_CheckExactAim
 
@@ -2277,9 +2277,9 @@ public:
 
 // src: RTTI (slot 6 of CombatProjectileAimController's vtable) and a reasoned name. Aims at the given point shifted by
 // the controller's aim offset, with no limit on the vertical spread.
-void AimAtOffset(CombatProjectileAimController* controller, void* arStance, void* arLocation, const NiPoint3& arTargetLocation)
+bool AimAtOffset(CombatProjectileAimController* controller, void* arStance, void* arLocation, const NiPoint3& arTargetLocation)
 {
-    controller->CheckExactAim(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->TargetLocationOffset);
+    return controller->CheckExactAim(arStance, arLocation, NiPoint3(0.0f, 0.0f, FLT_MAX), arTargetLocation + controller->TargetLocationOffset);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2
 

@@ -1936,7 +1936,7 @@
 },
 {
 "address":"0x140f3a700",
-"symbol":"?IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger@@YAXPEAUTargetVtbl@@PEAX11@Z",
+"symbol":"?IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger@@YA_NPEAUTargetVtbl@@PEAX11@Z",
 "size":40
 },
 {
@@ -4095,7 +4095,7 @@
 },
 {
 "address":"0x140f3b9b0",
-"symbol":"?MovementMessage_GetMessageType@@YAX_J@Z",
+"symbol":"?MovementMessage_GetMessageType@@YAI_J@Z",
 "size":7
 },
 {

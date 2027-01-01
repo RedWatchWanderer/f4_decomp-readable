@@ -1937,16 +1937,16 @@ public:
     int unk0cc;
     NiPoint3 data_Location;  // 0xd0
 
-    void CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
+    bool CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
 };
 
 bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3* from, const NiPoint3* to, float scale, const NiPoint3* dir, float angle, NiPoint3* result);
 
-void Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
+bool Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
     NiPoint3 projectileVelocity;
     GetLinearVelocity(&projectileVelocity);
     float scale = GetGravity();
-    CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
+    return CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2
 

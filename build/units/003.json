@@ -169528,7 +169528,7 @@
 },
 {
 "address":"0x140f8f930",
-"symbol":"?AnimationStreamLoadGame_DoGetVersion@AnimationStreamLoadGame@ns_AnimationStreamLoadGame_DoGetVersion@@QEAAXXZ",
+"symbol":"?AnimationStreamLoadGame_DoGetVersion@AnimationStreamLoadGame@ns_AnimationStreamLoadGame_DoGetVersion@@QEAAEXZ",
 "size":11
 },
 {
