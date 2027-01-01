@@ -1148,7 +1148,7 @@ namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_GetWaterHeight {
 struct hknpBody
 {
     char pad0[0x30];
-    const __m128 m_transform_m_translation; // +0x30
+    __m128 m_transform_m_translation; // +0x30
 };
 
 extern "C" void* bhkNPCollisionObject_GetBody(void* pObject);
