@@ -216,7 +216,7 @@ public:
     void Deallocate(void* ptr, bool aligned);
 };
 
-enum REGION_DATA_ID { RDI_NONE };
+enum REGION_DATA_ID { REGION_DATA_NONE };
 
 class TESRegionData {
 public:

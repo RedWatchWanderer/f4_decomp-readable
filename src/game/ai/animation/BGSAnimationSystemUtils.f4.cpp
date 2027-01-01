@@ -2542,8 +2542,8 @@ struct BGSBehaviorRootData {
 };
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct LocalLambda {
@@ -2571,7 +2571,7 @@ ForEachResult LocalLambda::operator()(const BGSBehaviorRootData* arRootData) con
 
     (*apSaveGameBuffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
 
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_338fdea3_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2729,8 +2729,8 @@ struct AnimationRootData {
 };
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct lambda_d31be99fbe2e481d5d3d6764fbbcd177 {
@@ -2760,7 +2760,7 @@ ForEachResult lambda_d31be99fbe2e481d5d3d6764fbbcd177::operator()(const Animatio
 
     (*apSaveGameBuffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
 
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_d31be99f_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3118,7 +3118,7 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct SaveRootDataFunctor {
@@ -3134,7 +3134,7 @@ struct SaveRootDataFunctor {
     for (BSFixedString &path : data.AnimationPathA)
       pBuffer->SaveString(path.QString(), 0);
     pBuffer->SaveData(&data.bFirst);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
   }
 };
 
@@ -3163,8 +3163,8 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const BSTObjec
   char *pPageEnd = pcurr->cBuffer + sizeof(pcurr->cBuffer);
   while (uinumObj) {
     --uinumObj;
-    if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::kStop)
-      return BSContainer::kStop;
+    if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::Stop)
+      return BSContainer::Stop;
     pPos += sizeof(BGSBehaviorRootData);
     if (pPos >= pPageEnd) {
       pcurr = pcurr->pNext;
@@ -3174,7 +3174,7 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const BSTObjec
       }
     }
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_338fdea3
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3281,7 +3281,7 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct SaveRootDataFunctor {
@@ -3299,7 +3299,7 @@ struct SaveRootDataFunctor {
     for (BSFixedString &path : data.AnimationPathA)
       pBuffer->SaveString(path.QString(), 0);
     pBuffer->SaveData(&data.bFirst);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
   }
 };
 
@@ -3328,8 +3328,8 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_d31be99f(const BSTObjec
   char *pPageEnd = pcurr->cBuffer + sizeof(pcurr->cBuffer);
   while (uinumObj) {
     --uinumObj;
-    if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::kStop)
-      return BSContainer::kStop;
+    if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::Stop)
+      return BSContainer::Stop;
     pPos += sizeof(BGSBehaviorRootData);
     if (pPos >= pPageEnd) {
       pcurr = pcurr->pNext;
@@ -3339,7 +3339,7 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_d31be99f(const BSTObjec
       }
     }
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_d31be99f
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

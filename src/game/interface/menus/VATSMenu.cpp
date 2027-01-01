@@ -2348,8 +2348,8 @@ void VatsMenuObj::CancelTargetSelect()
 namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_WeaponFiredEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2551,7 +2551,7 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const WeaponFiredEvent& arEvent, 
             pPlayer->ModActorValue(2, pPlayer->GetActionCostActorValue(), -fVATSAPCostWeaponThrown.uValue.f);
         }
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 
 }
@@ -2561,8 +2561,8 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const WeaponFiredEvent& arEvent, 
 namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_TESContainerChangedEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2670,7 +2670,7 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const TESContainerChangedEvent& a
             pPlayer->ModActorValue(2, pPlayer->GetActionCostActorValue(), -fVATSAPCostStimpak.uValue.f);
         }
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 
 }
@@ -3231,8 +3231,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3349,7 +3349,7 @@ BSContainer::ForEachResult lambda_4f0f5dedbf81ee8a9b4d04d19f6a670a::operator()(B
         }
     }
     bremovedAction = bremovedAction || arShouldRemove;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_4f0f5ded_operator_call
 
@@ -6299,8 +6299,8 @@ namespace ns_BSTArray_ForEach_lambda_08706dcb {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -6370,7 +6370,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_08706dcb(ActorHandleArray* pA
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_08706dcb
 
@@ -6379,7 +6379,7 @@ namespace ns_BSTArray_ForEach_lambda_0aaf944f {
 // src: PC_PDB_2019 0x140be1660
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // BSTSmallArray<VATSMenuPrivate::ActionInfo,3> (0xb8 bytes); only visited here.
@@ -6424,10 +6424,10 @@ BSContainer::ForEachResult ActionListArray::ForEach(const ActionListFunctor& fun
 {
     ActionInfoSmallArray* it = begin();
     ActionInfoSmallArray* last = end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -6498,8 +6498,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6536,11 +6536,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (T* pIter = begin(), *pEnd = end(); pIter != pEnd; ++pIter)
         {
             eResult = functor(*pIter);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -6610,7 +6610,7 @@ struct PotentialVATSTarget
 
 typedef VATSMenuPrivate::PotentialVATSTarget TargetEntry;
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct FindValidTargetFunctor
 {
@@ -6619,7 +6619,7 @@ struct FindValidTargetFunctor
     ForEachResult operator()(const TargetEntry& arEntry) const
     {
         *found = arEntry.bVisible && VATSMenuPrivate::IsValidVATSTarget(arEntry.hTarget, true);
-        return *found ? kStop : kContinue;
+        return *found ? Stop : Continue;
     }
 };
 
@@ -6659,10 +6659,10 @@ public:
 // src: PC_PDB_2019 0x140be18e0 (BSTArray<VATSMenuPrivate::PotentialVATSTarget>::ForEach<lambda>; placeholder name)
 ForEachResult PotentialVATSTargetArray::BSTArray_ForEach_lambda_518534b9(const FindValidTargetFunctor& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;

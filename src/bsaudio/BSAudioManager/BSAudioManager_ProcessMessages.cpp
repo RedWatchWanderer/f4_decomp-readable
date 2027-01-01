@@ -21,7 +21,7 @@ public:
 };
 
 class BSSoundMessage;
-enum PROCESS_AUDIO_MESSAGE_RESULT { PAMR_PROCESSED, KeepMessage, StopProcessing };
+enum PROCESS_AUDIO_MESSAGE_RESULT { PAMR_PROCESSED, PAMR_DEFERRED, PAMR_THREAD_SUSPENDED };
 class SoundMessageList {
 public:
   BSSoundMessage *pHead, *pTail;
@@ -139,7 +139,7 @@ void BSAudioManager::ProcessMessages() {
     while (!messages->IsEmpty() && !breturnFromThreadSuspension) {
       pmsg = messages->RemoveHead();
       PROCESS_AUDIO_MESSAGE_RESULT eresult = ProcessMessage(pmsg);
-      breturnFromThreadSuspension = eresult == StopProcessing;
+      breturnFromThreadSuspension = eresult == PAMR_THREAD_SUSPENDED;
       if (eresult == PAMR_PROCESSED)
         pGarbageMessages->Push(pmsg);
     }

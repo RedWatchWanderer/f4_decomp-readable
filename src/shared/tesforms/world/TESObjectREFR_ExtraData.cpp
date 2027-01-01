@@ -7155,8 +7155,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7165,7 +7165,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7231,7 +7231,7 @@ struct StartSounds {
     BSContainer::ForEachResult operator()(BSFixedString& name, BSTSmartPointer<ExtraAnimSounds::SoundData>& data)
     {
         BGSAnimSoundStateManager::StartSavedSound(ref, name, data->sound, data->value);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     TESObjectREFR& ref;
@@ -7256,8 +7256,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_22e5717a<StartS
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -7277,8 +7277,8 @@ namespace BSContainer {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -7317,8 +7317,8 @@ public:
 template <class Func>
 BSContainer::ForEachResult TESLeveledList::ForEachNonListFormRecursive(const Func& arFunc) const
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    for (unsigned int i = 0; i < ucBaseListCount && eresult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    for (unsigned int i = 0; i < ucBaseListCount && eresult == BSContainer::Continue; ++i)
     {
         if (pLeveledListA[i].pForm)
         {
@@ -7341,7 +7341,7 @@ struct MatchesProjectileSourceCategory
             rbMatches = GetProjectileSourceCategory(apForm) == riCategory;
         else
             rbMatches = false;
-        return rbMatches ? BSContainer::kContinue : BSContainer::kStop;
+        return rbMatches ? BSContainer::Continue : BSContainer::Stop;
     }
 
     bool& rbMatches;

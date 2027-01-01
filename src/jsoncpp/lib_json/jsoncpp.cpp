@@ -970,7 +970,7 @@ namespace Json {
 class Reader {
 public:
     enum TokenType {
-        tokenNone = 0,
+        tokenEndOfStream = 0,
         tokenObjectBegin,
         tokenObjectEnd,
         tokenArrayBegin,

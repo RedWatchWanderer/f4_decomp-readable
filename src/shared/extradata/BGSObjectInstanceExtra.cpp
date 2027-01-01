@@ -3263,8 +3263,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3954,8 +3954,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4094,7 +4094,7 @@ struct CollectLimbModsFunctor
                 apChild->SetAppCulled(true);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSBodyPart*& pbodyPart;                                           // 00
@@ -4128,10 +4128,10 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_26eedc1a(const NiNode& arN
     NiAVObject* pchild;
     for (unsigned int uicurChild = 0; rpNode->GetChildAt(uicurChild, pchild); ++uicurChild)
     {
-        if (pchild && (*rpFunctor)(pchild) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (pchild && (*rpFunctor)(pchild) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_26eedc1a
 
@@ -5257,8 +5257,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5332,17 +5332,17 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_94790ec9(const BGSObjectI
 
     for (uint32_t i = 0; i < uimodcount; i++) {
         ModIndexData* pItem = &pItems[i];
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         TESForm* pForm = TESForm::GetFormByNumericID(pItem->iModFormID);
         if (pForm && pForm->cFormType == OMOD_ID) {
             const ModFilterContext* pContext = arFunctor.arFunctor;
             if (!pItem->bDisabled && (!*pContext->abIgnoreCollections || !(static_cast<bool>((pForm->iFormFlags >> 7) & 1)))) {
                 const ModMatchFunctor* pMatch = pContext->arFunctor;
                 *pMatch->bfound = (pMatch->arCheckMod == pForm && *pMatch->auiCheckIndex == static_cast<uint32_t>(pItem->cIndex) && *pMatch->acCheckRank == pItem->cRank);
-                eResult = (*pMatch->bfound) ? BSContainer::kAbort : BSContainer::kContinue;
+                eResult = (*pMatch->bfound) ? BSContainer::Stop : BSContainer::Continue;
             }
         }
-        if (eResult == BSContainer::kAbort)
+        if (eResult == BSContainer::Stop)
             break;
     }
 }

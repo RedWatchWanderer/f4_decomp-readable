@@ -5426,7 +5426,7 @@ float Sky::GetEndSunsetColors()
 namespace ns_TESWeather_GetFogColorScale {
 class TESWeather {
 public:
-    enum ColorType { FogNear = 1, FogFar = 12, FogHighNear = 17, FogHighFar = 18 };
+    enum ColorType { FOG_NEAR = 1, FOG_FAR = 12, FOG_HIGH_NEAR = 17, FOG_HIGH_FAR = 18 };
     enum ColorTime : int;
     float GetFogColorScale(ColorType aeColorType, ColorTime aeColorTime);
 private:
@@ -5440,10 +5440,10 @@ float TESWeather::GetFogColorScale(ColorType aeColorType, ColorTime aeColorTime)
 {
     unsigned int row = 0;
     switch (aeColorType) {
-    case FogNear: break;
-    case FogFar: row = 1; break;
-    case FogHighNear: row = 2; break;
-    case FogHighFar: row = 3; break;
+    case FOG_NEAR: break;
+    case FOG_FAR: row = 1; break;
+    case FOG_HIGH_NEAR: row = 2; break;
+    case FOG_HIGH_FAR: row = 3; break;
     default: row = FogScaleRowCount; break;
     }
 

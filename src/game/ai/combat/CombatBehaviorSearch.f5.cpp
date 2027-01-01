@@ -489,7 +489,7 @@ template <class T> inline T Max(T aA, T aB)
     return aA > aB ? aA : aB;
 }
 
-enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_EYE = 2 };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_HEAD = 2 };
 
 
 template <class HandleType> class BSPointerHandleManager;
@@ -1297,7 +1297,7 @@ void CombatBehaviorSearchLocation::Update()
                         {
                             CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
                             if (CombatCoverActorUtilities::CheckCoverSafe(spattacker, spCoverLocation, newSearchLocation.WorldLoc.Point) &&
-                                CombatCoverActorUtilities::CheckCoverAim(spattacker, spCoverLocation, newSearchLocation.WorldLoc.Point + CombatUtilities::GetTargetAttackOffset(sptarget, ACTOR_LOS_LOCATION_EYE)))
+                                CombatCoverActorUtilities::CheckCoverAim(spattacker, spCoverLocation, newSearchLocation.WorldLoc.Point + CombatUtilities::GetTargetAttackOffset(sptarget, ACTOR_LOS_LOCATION_HEAD)))
                             {
                                 SearchLocation = newSearchLocation;
                                 SearchPathingLocation = searchPathingLocation;

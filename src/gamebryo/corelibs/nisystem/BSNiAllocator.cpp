@@ -257,7 +257,7 @@ inline MemoryManager& GetMemoryManager() {
         MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
-enum NiMemEventType { NI_UNKNOWN, NI_OPER_NEW, NI_OPER_NEW_ARRAY, NI_OPER_DELETE, NI_OPER_DELETE_ARRAY, NI_MALLOC, NI_REALLOC, NI_FREE, NI_CALLOC, NI_ALIGNEDMALLOC, NI_ALIGNEDREALLOC, NI_ALIGNEDFREE, NI_EXTERNALALLOC, NI_EXTERNALFREE, NI_EXT14, NI_EXT15, NI_ALIGNEDEXTERNALFREE };
+enum NiMemEventType { NI_UNKNOWN, NI_OPER_NEW, NI_OPER_NEW_ARRAY, NI_OPER_DELETE, NI_OPER_DELETE_ARRAY, NI_MALLOC, NI_REALLOC, NI_ALIGNEDMALLOC, NI_ALIGNEDREALLOC, NI_FREE, NI_ALIGNEDFREE, NI_EXTERNAL_MALLOC, NI_EXTERNAL_REALLOC, NI_EXTERNAL_ALIGNEDMALLOC, NI_EXTERNAL_ALGINEDREALLOC, NI_EXTERNAL_FREE, NI_EXTERNAL_ALIGNEDFREE };
 class BSNiAllocator {
 public:
     virtual void DeallocateExternal(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes);
@@ -265,7 +265,7 @@ public:
 
 // src: PC_PDB_2019 0x141b3f6a0
 void BSNiAllocator::DeallocateExternal(void* pvMemory, NiMemEventType eEventType, size_t) {
-    if (eEventType == NI_ALIGNEDEXTERNALFREE)
+    if (eEventType == NI_EXTERNAL_ALIGNEDFREE)
         GetMemoryManager().Deallocate(pvMemory, true);
     else
         GetMemoryManager().Deallocate(pvMemory, false);
@@ -277,7 +277,7 @@ namespace ns_BSNiAllocator_ReallocateExternal {
 enum NiMemEventType
 {
     NI_UNKNOWN = 0,
-    NI_EXTERNAL_ALIGNEDREALLOC = 14
+    NI_EXTERNAL_ALGINEDREALLOC = 14
 };
 
 struct MemoryManager
@@ -305,7 +305,7 @@ public:
 // src: PC_PDB_2019 0x141b3f710
 void* BSNiAllocator::ReallocateExternal(void* pvMemory, unsigned __int64& stSizeInBytes, unsigned __int64& stAlignment, NiMemEventType eEventType, bool bProvideAccurateSizeOnDeallocate, unsigned __int64 stSizeCurrent, char const* pcFile, int iLine, char const* pcFunction)
 {
-    if (eEventType == NI_EXTERNAL_ALIGNEDREALLOC)
+    if (eEventType == NI_EXTERNAL_ALGINEDREALLOC)
         return GetMemoryManager().MemoryManager_Reallocate_uint(pvMemory, stSizeInBytes, (uint32_t)stAlignment, true);
     return GetMemoryManager().MemoryManager_Reallocate_uint(pvMemory, stSizeInBytes, 0, false);
 }

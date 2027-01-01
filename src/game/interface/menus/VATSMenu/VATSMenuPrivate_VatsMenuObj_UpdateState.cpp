@@ -876,9 +876,9 @@ namespace VATSMenuPrivate
 {
     enum MenuStateIndex
     {
-        MENU_STATE_PART_SELECT = 3,
+        STATE_TARGET_SELECT = 3,
         STATE_FREE_LOOK = 4,
-        MENU_STATE_PLAYBACK = 5
+        STATE_PLAYBACK = 5
     };
     struct MenuStateInfo
     {
@@ -1053,7 +1053,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
 
     switch (eStateIndex)
     {
-    case MENU_STATE_PLAYBACK:
+    case STATE_PLAYBACK:
     {
         BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spcurrentCommand;
         if (VATS::QInstance()->GetCurrentAction(spcurrentCommand))
@@ -1122,7 +1122,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
             Invoke("DisableAbortButton", 0);
         break;
     }
-    case MENU_STATE_PART_SELECT:
+    case STATE_TARGET_SELECT:
     {
         if (!CanShowMenu())
         {
@@ -1259,7 +1259,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
             {
                 VATS::QInstance()->UpdateVATSLight(GetPlayer()->GetLocation(), static_cast<TESObjectREFR*>(spcurrentTarget));
                 if (PartSelectionInput.HasInput())
-                    SetMenuState(MENU_STATE_PART_SELECT);
+                    SetMenuState(STATE_TARGET_SELECT);
             }
         }
         else

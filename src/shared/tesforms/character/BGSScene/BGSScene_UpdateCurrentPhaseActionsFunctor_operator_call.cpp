@@ -10,8 +10,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -283,7 +283,7 @@ BSContainer::ForEachResult BGSScene::UpdateCurrentPhaseActionsFunctor::operator(
                     }
                     apAction->UpdateAction(pParentScene);
                     if (((uint8_t)(pParentScene->m_uFlags >> 4) & 1) != 0)
-                        return BSContainer::kStop;
+                        return BSContainer::Stop;
                 }
                 else if (apAction->GetActionType() == SAT_PACKAGE)
                 {
@@ -292,6 +292,6 @@ BSContainer::ForEachResult BGSScene::UpdateCurrentPhaseActionsFunctor::operator(
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 

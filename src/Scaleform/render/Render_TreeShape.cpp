@@ -2718,7 +2718,7 @@ namespace Scaleform {
 namespace Render {
 
 class State;
-enum StateType { State_None, State_Internal, State_Scale9 };
+enum StateType { State_None, State_BlendMode, State_Scale9 };
 
 class StateBag
 {

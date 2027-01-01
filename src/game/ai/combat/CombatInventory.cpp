@@ -5611,8 +5611,8 @@ namespace ns_BSTArray_ForEach_CombatInventoryItem {
 
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5672,7 +5672,7 @@ BSContainer::ForEachResult BSTArray_ForEach_CombatInventoryItem(
 {
     BSTSmartPointer<CombatInventoryItem>* it = self->begin();
     BSTSmartPointer<CombatInventoryItem>* last = self->end();
-    BSContainer::ForEachResult result = BSContainer::CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     ItemRef cur;
     for (; it != last; ++it) {
         cur.p = (CombatItem*)it->ptr;
@@ -5682,8 +5682,8 @@ BSContainer::ForEachResult BSTArray_ForEach_CombatInventoryItem(
                        functor.arItem->spInstanceData.ptr == tmp.spInstanceData.ptr) ? 1u : 0u;
             *functor.pitem = (*(unsigned char*)&eq) ? (CombatInventoryItem*)cur.p : 0;
         }
-        result = (*functor.pitem == 0) ? BSContainer::CONTINUE : BSContainer::STOP;
-        if (result != BSContainer::CONTINUE)
+        result = (*functor.pitem == 0) ? BSContainer::Continue : BSContainer::Stop;
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -6073,8 +6073,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -6083,7 +6083,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -6158,7 +6158,7 @@ struct SaveCounts {
     {
         key.SaveGame(buffer);
         buffer->SaveSimpleData(count);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSSaveFormBuffer*& buffer;
@@ -6183,8 +6183,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e5e79c06<SaveCo
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -6429,8 +6429,8 @@ int BGSEquipSlot_ForEachSlot_lambda_b98759fa_lambda_ea74cc97(BGSEquipSlot* node,
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_ea74cc97 {
 namespace BSContainer {
 enum ForEachResult {
-	kStop = 0,
-	kContinue = 1
+	Stop = 0,
+	Continue = 1
 };
 }
 
@@ -6481,12 +6481,12 @@ BSContainer::ForEachResult BGSEquipSlot::ForEachSlot(const SlotFunctor& arFuncto
 {
 	ParentFunctor parent = {};
 	if (!ParentSlotA.empty() && !(uiFlags & 1)) {
-		BSContainer::ForEachResult eResult = BSContainer::kContinue;
+		BSContainer::ForEachResult eResult = BSContainer::Continue;
 		BGSEquipSlot* const* it = ParentSlotA.begin();
 		BGSEquipSlot* const* itEnd = ParentSlotA.end();
 		for (; it != itEnd; ++it) {
 			eResult = (*it)->BGSEquipSlot_ForEachSlot_lambda_b98759fa_lambda_ea74cc97(parent, arFunctor);
-			if (eResult != BSContainer::kContinue)
+			if (eResult != BSContainer::Continue)
 				break;
 		}
 		return eResult;

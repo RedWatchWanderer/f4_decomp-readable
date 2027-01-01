@@ -2728,7 +2728,7 @@ enum GUN_STATE {
 };
 
 namespace MagicSystem {
-enum CastingSource { kLeftHand };
+enum CastingSource { LEFT_HAND };
 }
 
 
@@ -2875,8 +2875,8 @@ void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
         return;
     }
 
-    if (pPlayer_2->HasCastableSpell(MagicSystem::kLeftHand) && !pPlayer_2->IsBlocking()) {
-        HandleMagicEvent(arEvent, MagicSystem::kLeftHand);
+    if (pPlayer_2->HasCastableSpell(MagicSystem::LEFT_HAND) && !pPlayer_2->IsBlocking()) {
+        HandleMagicEvent(arEvent, MagicSystem::LEFT_HAND);
         return;
     }
 
@@ -3432,7 +3432,7 @@ inline bool IsAutomatic(const TESObjectWEAP::InstanceData &data) {
   return ((data.flags >> 15) & 1) != 0;
 }
 namespace MagicSystem {
-enum CastingSource { Left, Right };
+enum CastingSource { LEFT_HAND, RIGHT_HAND };
 }
 class Actor;
 struct ActorVTable {
@@ -3575,9 +3575,9 @@ void AttackBlockHandler::HandleRightAttackEvent(
       bRightAttackQueued = false;
     if (pPlayer_2->IsSheathed() && bRightAttackQueued)
       pPlayer_2->methods->DrawWeaponMagicHands(pPlayer_2, true);
-    else if (pPlayer_2->HasCastableSpell(MagicSystem::Right) &&
+    else if (pPlayer_2->HasCastableSpell(MagicSystem::RIGHT_HAND) &&
              !pPlayer_2->WantsBlocking())
-      HandleMagicEvent(arEvent, MagicSystem::Right);
+      HandleMagicEvent(arEvent, MagicSystem::RIGHT_HAND);
     else if (bRightAttackQueued) {
       DoRightAttack();
       fRightAttackHeldSeconds = 0;

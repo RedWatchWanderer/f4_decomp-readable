@@ -15,8 +15,8 @@ void SolveClothJob(void* apData);
 namespace BSJobs {
 enum SyncType {
     SYNC_NONE,
-    SYNC_FENCE,
-    SYNC_BARRIER
+    SYNC_SIGNAL,
+    SYNC_SYNCHRONIZE
 };
 
 class JobList {
@@ -104,8 +104,8 @@ void bhkWorld::BuildClothJobsForStep(BSJobs::JobList* apJobList, bool (*apFilter
                 }
             }
             if (ui < bhkWorld_uiNumClothStepsS - 1) {
-                apJobList->InsertSyncPoint(BSJobs::SYNC_FENCE);
-                apJobList->InsertSyncPoint(BSJobs::SYNC_BARRIER);
+                apJobList->InsertSyncPoint(BSJobs::SYNC_SIGNAL);
+                apJobList->InsertSyncPoint(BSJobs::SYNC_SYNCHRONIZE);
             }
         }
     }

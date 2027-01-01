@@ -149,7 +149,7 @@ public:
 	{
 		IS_CONVEX_SHAPE = 1 << 0,
 		IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-		SUPPORTS_BPLANE_COLLISIONS = 1 << 6,
+		SUPPORTS_COLLISIONS_WITH_INTERIOR_TRIANGLES = 1 << 6,
 		USE_SMALL_FACE_INDICES = 1 << 8
 	};
 
@@ -523,7 +523,7 @@ hknpConvexPolytopeShape* __cdecl hknpConvexPolytopeShape::createFromVerticesInte
 		}
 		if (maxNumVerticesPerFace <= 16)
 		{
-			shape->m_flags |= SUPPORTS_BPLANE_COLLISIONS;
+			shape->m_flags |= SUPPORTS_COLLISIONS_WITH_INTERIOR_TRIANGLES;
 		}
 	}
 

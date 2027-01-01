@@ -12180,14 +12180,14 @@ template <int Stat> class RefCountCollector;
 class Value
 {
 public:
-    enum KindType { kNamespace = 10 };
+    enum KindType { kString = 10 };
     unsigned int Flags;
     char pad04[4];
     void* Bonus;
     char value[0x18];
     KindType GetKind() const { return (KindType)(Flags & 0x1f); }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
-    bool IsGarbageCollectable() const { return GetKind() > kNamespace && !IsWeakRef(); }
+    bool IsGarbageCollectable() const { return GetKind() > kString && !IsWeakRef(); }
 };
 
 void ForEachChild_GC_Internal(RefCountCollector<328>* prcc, const Value& v, void (*op)(RefCountCollector<328>*, const RefCountBaseGC<328>**));
@@ -12454,9 +12454,9 @@ public:
         void* VObj[2];
     };
 
-    enum KindType { kNumber = 4, kNamespace = 9 };
+    enum KindType { kNumber = 4, kClassTraits = 9 };
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {
@@ -12696,7 +12696,7 @@ public:
         kNumber = 4,
         kInt = 2,
         kUInt = 3,
-        kNamespace = 10
+        kString = 10
     };
 
     struct VU { double VNumber; double VPad; };
@@ -13413,7 +13413,7 @@ namespace Scaleform
         public:
             enum CharacterDefType
             {
-                Sprite = 2
+                MovieData = 2
             };
 
             virtual void vf00();
@@ -13423,7 +13423,7 @@ namespace Scaleform
             virtual CharacterDefType GetType() const;
         };
 
-        class Sprite
+        class MovieData
         {
         public:
                 virtual void vf000();
@@ -13510,18 +13510,18 @@ namespace Scaleform
                     class MovieClip
                     {
                     public:
-                        Sprite* GetSprite() const { return pDispObj; }
+                        MovieData* GetSprite() const { return pDispObj; }
                         const MovieDataDef::SceneInfo* GetSceneInfoByName(const ASString& name) const;
 
                         void* unk00[12];
-                        Sprite* pDispObj;
+                        MovieData* pDispObj;
                     };
 
                     // src: PC_PDB_2019 0x142252300
                     const MovieDataDef::SceneInfo* MovieClip::GetSceneInfoByName(const ASString& name) const
                     {
-                        Sprite* spr = GetSprite();
-                        if (spr->GetDef()->GetType() == CharacterDef::Sprite)
+                        MovieData* spr = GetSprite();
+                        if (spr->GetDef()->GetType() == CharacterDef::MovieData)
                         {
                             UPInt cnt = 0;
                             MovieDataDef::LoadTaskData* pdata = spr->GetResourceMovieDef()->GetDataDef()->pData;
@@ -16670,10 +16670,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -16702,7 +16702,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
             private:

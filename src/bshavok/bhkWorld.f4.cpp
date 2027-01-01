@@ -516,8 +516,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_padding00_690[0x690];
@@ -1166,7 +1166,7 @@ public:
 };
 class hclConstraintStiffnessModelUtil {
 public:
-    enum Type { STANDARD, LEGACY, DEFAULT };
+    enum Type { STANDARD, NONE, DEFAULT };
     static void setStiffnessModel(hclClothInstance *, Type, float, float);
 };
 struct hclOperatorExecutionData {
@@ -2375,7 +2375,7 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
 class hknpWorld {
 public:
-    enum AdditionMode { ADD_BODY_NOW = 0 };
+    enum AdditionMode { DO_NOT_ADD_BODY = 0 };
     enum AdditionFlagsEnum { NO_ADDITION_FLAGS = 0 };
 };
 
@@ -2438,7 +2438,7 @@ hknpRagdoll* bhkWorld::CreateRagdollInstance(hknpRagdollData& arPhysicsSystem, c
     hknpRagdoll* result = nullptr;
     if (hknpRagdoll* storage = hknpRagdoll::Allocate()) {
         result = ::new (storage) hknpRagdoll(&arPhysicsSystem, GetWorldNP(), arInitialTransf,
-                                             hknpWorld::ADD_BODY_NOW, hknpWorld::NO_ADDITION_FLAGS,
+                                             hknpWorld::DO_NOT_ADD_BODY, hknpWorld::NO_ADDITION_FLAGS,
                                              hknpPhysicsSystem::DEFAULT_FLAGS);
     }
     if (world) {
@@ -3357,8 +3357,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_padding00_690[0x690];

@@ -841,7 +841,7 @@ public:
 enum COL_LAYER
 {
     L_UNIDENTIFIED = 0,
-    L_COUNT = 0x40
+    MAXLAYERSIZE = 0x40
 };
 
 // src: PDB 1.10.155 (class CFilter: the member, the size, 0x4)
@@ -1207,7 +1207,7 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
             hknpAllHitsCollector collector;
             pd.pnpCollector = &collector;
             pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
-            if (eFXColliderLayer == L_COUNT)
+            if (eFXColliderLayer == MAXLAYERSIZE)
             {
                 // Q14: the filter singleton read before the name is built
                 const bhkCollisionFilter* pcollisionFilter = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;

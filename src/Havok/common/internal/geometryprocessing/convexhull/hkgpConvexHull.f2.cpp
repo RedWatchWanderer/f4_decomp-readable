@@ -21,7 +21,7 @@ class hkgpConvexHull : public hkReferencedObject {
   hkgpConvexHullImpl *m_data;
 
 public:
-  enum Inputs { SOURCE, INTERNAL };
+  enum Inputs { SOURCE_VERTICES, INTERNAL_VERTICES };
   struct Vertex;
   int getNumVertices() const;
   Vertex *getFirstVertex() const;
@@ -36,7 +36,7 @@ hkAabb hkgpConvexHull::getBoundingBox(Inputs inputs, float scale,
                                       float radialScale) const {
   hkAabb &bounds = m_data->m_boundingBoxes[inputs];
   if (bounds.isEmpty() && getNumVertices() > 0) {
-    if (inputs == SOURCE) {
+    if (inputs == SOURCE_VERTICES) {
       Vertex *v = getFirstVertex();
       const hkVector4f &point = getSourcePosition(v);
       bounds.m_min = point;

@@ -429,7 +429,7 @@ typedef BSTArray<BSString, BSScrapArrayAllocator> ButtonNames;
 class UIMessage;
 class MessageBoxData;
 class MessageMenuManager;
-enum WARNING_TYPES { kPriorityWarning = 26, kNoWarning = 34 };
+enum WARNING_TYPES { WARN_INGAME_MESSAGE = 26, MAX_WARNING_TYPES = 34 };
 namespace BSStringUtilities {
 bool IsWhitespace(char);
 }
@@ -486,7 +486,7 @@ class MessageBoxData : public UIMessage {
         pCallback = handler;
         if (handler)
             handler->IncRef();
-        eMenuDepth = warning == kPriorityWarning ? 10 : 17;
+        eMenuDepth = warning == WARN_INGAME_MESSAGE ? 10 : 17;
         bModal = isModal;
         bEnsureUnique = unique;
     }
@@ -578,8 +578,8 @@ void MessageMenuManager::Create_VariableButtons(const char *apHeaderText, const 
     {
         ScopedMessageLock<false> lock(&MessageRWLock);
         allowed = (MenuState::GetInstance() && !MenuState::GetInstance()->IsClosing()) ||
-                  (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA.size < 20 || aWarningContext == kPriorityWarning) &&
-                   aWarningContext != kNoWarning && !DisabledWarningsA[aWarningContext]);
+                  (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA.size < 20 || aWarningContext == WARN_INGAME_MESSAGE) &&
+                   aWarningContext != MAX_WARNING_TYPES && !DisabledWarningsA[aWarningContext]);
     }
     if (!allowed)
         return;

@@ -1075,9 +1075,9 @@ public:
 class IMovementQueryPathingState {
 public:
     enum REQUEST_QUERY_RESULT {
-        REQUEST_QUERY_RESULT_NONE = 0,
-        REQUEST_QUERY_RESULT_PROCESSING = 1,
-        REQUEST_QUERY_RESULT_COMPLETED = 2
+        REQUEST_QUERY_FALSE = 0,
+        REQUEST_QUERY_TRUE = 1,
+        REQUEST_QUERY_DONT_KNOW = 2
     };
 };
 
@@ -1111,20 +1111,20 @@ IMovementQueryPathingState::REQUEST_QUERY_RESULT MovementPathManagerArbiter::IsR
     const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) const
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
-    IMovementQueryPathingState::REQUEST_QUERY_RESULT eResult = IMovementQueryPathingState::REQUEST_QUERY_RESULT_NONE;
+    IMovementQueryPathingState::REQUEST_QUERY_RESULT eResult = IMovementQueryPathingState::REQUEST_QUERY_FALSE;
     if (spRequest.pPtr == aspRequest.pPtr) {
         switch (eState) {
         case STATE_NONE:
-            eResult = IMovementQueryPathingState::REQUEST_QUERY_RESULT_NONE;
+            eResult = IMovementQueryPathingState::REQUEST_QUERY_FALSE;
             break;
         case STATE_QUEUED:
-            eResult = IMovementQueryPathingState::REQUEST_QUERY_RESULT_PROCESSING;
+            eResult = IMovementQueryPathingState::REQUEST_QUERY_TRUE;
             break;
         case STATE_PROCESSING:
-            eResult = IMovementQueryPathingState::REQUEST_QUERY_RESULT_PROCESSING;
+            eResult = IMovementQueryPathingState::REQUEST_QUERY_TRUE;
             break;
         case STATE_COMPLETED:
-            eResult = IMovementQueryPathingState::REQUEST_QUERY_RESULT_NONE;
+            eResult = IMovementQueryPathingState::REQUEST_QUERY_FALSE;
             break;
         }
     }

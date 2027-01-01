@@ -4546,7 +4546,7 @@ unsigned int FindFirstGreaterEqualSorted<Explosion::ExplodedLimb, CompareExplode
 namespace ns_BSTArray_ForEach_lambda_6b8bcab9 {
 // BSTArray<BSSoundHandle,BSTSmallArrayHeapAllocator<32> >::ForEach<<lambda_6b8bcab96e4a6fe27364a0b74a53b3f9> >
 // src: PC_PDB_2019 0x140fb4100
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class BSSoundHandle
 {
@@ -4578,11 +4578,11 @@ public:
     T* end() { return uiSize == 0 ? NULL : (T*)A::GetData() + uiSize; }
     template <class F> BSContainer::ForEachResult ForEach(const F& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (T* it = begin(), *last = end(); it != last; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;

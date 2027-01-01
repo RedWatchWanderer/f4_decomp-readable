@@ -1295,7 +1295,7 @@ public:
   bool operator!=(const BSFixedString &o) const { return pData != o.pData; }
 };
 
-enum BSEventNotifyControl { kContinue = 0, kStopSending = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 namespace SPECIALMenuEvent {
 struct NameChangedEvent {
   const char *pFullName;
@@ -1364,7 +1364,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(const SPECIALMenuEvent::Na
          currentname != BSFixedString(arEvent.pFullName) && currentname != BSFixedString(sDefaultPlayerName_uValue_str)))
       CreateNewPlayerID();
   }
-  return kContinue;
+  return Continue;
 }
 }   // namespace ns_BGSSaveLoadManager_ProcessEvent
 
@@ -1829,7 +1829,7 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct lambda_50a8b7ee28d5089266454c6919cbed2f
@@ -1883,7 +1883,7 @@ BSContainer::ForEachResult TESObjectCELL::ForEachReference<lambda_50a8b7ee28d508
             pRef->InitHavok();
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_50a8b7ee
 

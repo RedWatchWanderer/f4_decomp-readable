@@ -29,8 +29,8 @@ class hkTrackerTypeTreeNode {
 public:
     // src: Havok (enum name)
     enum Type {
-        TYPE_REFERENCE = 1,   // src: reasoned name
-        TYPE_POINTER = 2,     // src: reasoned name
+        TYPE_POINTER = 1,   // src: reasoned name
+        TYPE_REFERENCE = 2,     // src: reasoned name
         TYPE_ARRAY = 0x13     // src: reasoned name
     };
 
@@ -55,11 +55,11 @@ class hkTrackerTypeTreeParser {
 public:
     // src: Havok (enum name)
     enum TokenType {
-        TOKEN_POINTER = 0,        // src: reasoned name
-        TOKEN_REFERENCE = 1,      // src: reasoned name
+        TOKEN_REFERENCE = 0,        // src: reasoned name
+        TOKEN_POINTER = 1,      // src: reasoned name
         TOKEN_OPEN_SQUARE = 0xc,  // src: reasoned name
         TOKEN_CLOSE_SQUARE = 0xd, // src: reasoned name
-        TOKEN_INT = 0xe           // src: reasoned name
+        TOKEN_INT_VALUE = 0xe           // src: reasoned name
     };
 
     // src: Havok (class name)
@@ -93,22 +93,22 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseType(TokenRange& ran
 
     while (range.m_start < range.m_end) {
         switch (range.m_start->m_token) {
-            case TOKEN_POINTER: {
-                hkTrackerTypeTreeNode* ptrNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_POINTER);
+            case TOKEN_REFERENCE: {
+                hkTrackerTypeTreeNode* ptrNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_REFERENCE);
                 ptrNode->m_contains = node;
                 range.m_start++;
                 node = ptrNode;
                 break;
             }
-            case TOKEN_REFERENCE: {
-                hkTrackerTypeTreeNode* refNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_REFERENCE);
+            case TOKEN_POINTER: {
+                hkTrackerTypeTreeNode* refNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_POINTER);
                 refNode->m_contains = node;
                 range.m_start++;
                 node = refNode;
                 break;
             }
             case TOKEN_OPEN_SQUARE: {
-                if (range.m_start + 3 > range.m_end || range.m_start[1].m_token != TOKEN_INT || range.m_start[2].m_token != TOKEN_CLOSE_SQUARE) {
+                if (range.m_start + 3 > range.m_end || range.m_start[1].m_token != TOKEN_INT_VALUE || range.m_start[2].m_token != TOKEN_CLOSE_SQUARE) {
                     return 0;
                 }
                 hkTrackerTypeTreeNode* arrayNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_ARRAY);
@@ -144,9 +144,9 @@ public:
 	enum Type
 	{
 		TYPE_CLASS_TEMPLATE = 3,
-		TYPE_NAMED_CLASS = 16,
-		TYPE_NAMED_ENUM = 17,
-		TYPE_NAMED_STRUCT = 18,
+		TYPE_NAMED = 16,
+		TYPE_ENUM = 17,
+		TYPE_CLASS = 18,
 		TYPE_INT_VALUE = 20,
 	};
 
@@ -238,12 +238,12 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 		range.m_start = token + 2;
 		hkStringBuf newPrefix(prefix);
 		newPrefix.append(token[1].m_string.m_start, token[1].m_string.length());
-		return cache.newNamedNode(hkTrackerTypeTreeNode::TYPE_NAMED_ENUM, newPrefix.cString(), true);
+		return cache.newNamedNode(hkTrackerTypeTreeNode::TYPE_ENUM, newPrefix.cString(), true);
 	}
 	case 2:
 	case 3:
 	{
-		const hkTrackerTypeTreeNode::Type namedType = token->m_token == 2 ? hkTrackerTypeTreeNode::TYPE_NAMED_CLASS : hkTrackerTypeTreeNode::TYPE_NAMED_STRUCT;
+		const hkTrackerTypeTreeNode::Type namedType = token->m_token == 2 ? hkTrackerTypeTreeNode::TYPE_NAMED : hkTrackerTypeTreeNode::TYPE_CLASS;
 		if (token->m_token == 3)
 			++token;
 		if (token >= end || token->m_token != 2)

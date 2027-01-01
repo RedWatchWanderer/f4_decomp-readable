@@ -3366,8 +3366,8 @@ class StyledText
 public:
     enum NewLinePolicy
     {
-        NLP_ReplaceCRLF,
-        NLP_CompressCRLF
+        NLP_CompressCRLF,
+        NLP_ReplaceCRLF
     };
 
     unsigned __int64 GetLength() const;
@@ -3387,8 +3387,8 @@ public:
 
     enum ViewNotificationMasks
     {
-        ViewNotify_SignificantTextChange = 0x2,
-        ViewNotify_TextChange = 0x4
+        ViewNotify_TextChange = 0x2,
+        ViewNotify_ScrollingParamsChange = 0x4
     };
 
     enum RTFlagsType
@@ -3401,7 +3401,7 @@ public:
 
     StyledText::NewLinePolicy GetNewLinePolicy() const
     {
-        return (RTFlags & RTFlags_ReplaceCRLF) ? StyledText::NLP_ReplaceCRLF : StyledText::NLP_CompressCRLF;
+        return (RTFlags & RTFlags_ReplaceCRLF) ? StyledText::NLP_CompressCRLF : StyledText::NLP_ReplaceCRLF;
     }
 
     void AppendText(const wchar_t* pwStr, unsigned __int64 strLen);
@@ -3421,7 +3421,7 @@ void DocView::AppendText(const wchar_t* pwStr, unsigned __int64 strLen)
         pDocument->AppendString(pwStr, strLen, GetNewLinePolicy(), ptxtfmt, pparafmt);
     else
         pDocument->AppendString(pwStr, strLen, GetNewLinePolicy());
-    OnDocumentChanged(ViewNotify_SignificantTextChange | ViewNotify_TextChange);
+    OnDocumentChanged(ViewNotify_TextChange | ViewNotify_ScrollingParamsChange);
 }
 
 }

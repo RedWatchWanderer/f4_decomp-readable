@@ -15,8 +15,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -232,11 +232,11 @@ struct RecordIngredientFunctor
 BSContainer::ForEachResult RecordIngredientFunctor::operator()(TESForm* apForm, void*) const
 {
     if (!apForm->IsBoundObject() || IsEmptyName(TESFullName_GetFullName_TESForm(apForm)))
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
 
     TESBoundObject* pingredient = reinterpret_cast<TESBoundObject*>(apForm);
     if (pinitData->kCounts.Contains(pingredient))
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
 
     uint32_t totalAvailable = 0;
     CountIngredientFunctor kCount = { pingredient, totalAvailable };
@@ -276,5 +276,5 @@ BSContainer::ForEachResult RecordIngredientFunctor::operator()(TESForm* apForm, 
     }
 
     pinitData->kCounts.Insert(pingredient, totalAvailable);
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }

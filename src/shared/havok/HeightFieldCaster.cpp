@@ -1655,7 +1655,7 @@ namespace
 namespace ns_CollectCellsMarkedHiRes {
 struct TESObjectCELL;
 struct TESObjectLAND;
-namespace BSContainer { enum ForEachResult { kContinue = 1, kStop = 0 }; }
+namespace BSContainer { enum ForEachResult { Continue = 1, Stop = 0 }; }
 
 extern "C" {
 extern unsigned char CellsWithHiRes_at_8[];
@@ -1710,7 +1710,7 @@ BSContainer::ForEachResult CollectCellsMarkedHiRes(TESObjectCELL* apCell)
                 CellDims_sMaxCellX = (short)x;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 } // namespace
@@ -5866,7 +5866,7 @@ struct hknpShapeQueryInfo
 
 namespace hknpCollisionQueryType
 {
-enum Enum { UNDEFINED = 0, CLOSEST_POINTS = 4 };
+enum Enum { UNDEFINED = 0, GET_CLOSEST_POINTS = 4 };
 }
 
 struct hknpCollisionResult
@@ -6118,7 +6118,7 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
     if (result) {
         hknpCollisionResult collisionResult;
         collisionResult.m_fraction = distance.getReal();
-        collisionResult.m_queryType = hknpCollisionQueryType::CLOSEST_POINTS;
+        collisionResult.m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
         collisionResult.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, pointOnTarget);
         collisionResult.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), targetToQueryNormal);
         collisionResult.m_queryBodyInfo.set(queryShapeInfo, queryShapeFilterData);
@@ -6398,7 +6398,7 @@ class hknpShape
 public:
 	enum ScaleMode
 	{
-		kScaleMode_Uniform = 0
+		SCALE_SURFACE = 0
 	};
 };
 

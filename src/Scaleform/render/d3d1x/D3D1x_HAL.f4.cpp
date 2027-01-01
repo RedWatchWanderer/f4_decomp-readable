@@ -4425,7 +4425,7 @@ extern "C" const DepthStencilModeDesc Scaleform_Render_HAL_DepthStencilModeTable
 class HAL {
 public:
     virtual ~HAL();
-    enum DepthStencilMode { DepthStencil_Disabled = 0 };
+    enum DepthStencilMode { DepthStencil_Invalid = 0 };
 
 protected:
     unsigned char halState[0x218];

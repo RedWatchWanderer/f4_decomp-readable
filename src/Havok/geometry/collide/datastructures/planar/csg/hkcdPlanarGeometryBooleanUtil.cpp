@@ -66,7 +66,7 @@ class hkcdPlanarGeometryBooleanUtil
 public:
     enum Operation
     {
-        OPERATION_NONE = 0
+        OP_UNION = 0
     };
 
     struct BooleanState;
@@ -1668,9 +1668,9 @@ class hkcdConvexCellsTree3D;
 // The boolean operation to apply.
 enum Operation
 {
-    OPERATION_UNION,
-    OPERATION_INTERSECTION,
-    OPERATION_DIFFERENCE
+    OP_UNION,
+    OP_INTERSECTION,
+    OP_DIFFERENCE
 };
 
 class hkcdBspBooleanImpl

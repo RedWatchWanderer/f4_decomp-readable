@@ -175,7 +175,7 @@ namespace ns_RobotModMenu_ShouldShowModSlot_uchar {
 
 
 namespace BSContainer {
-enum ForEachResult { STOP, CONTINUE };
+enum ForEachResult { Stop, Continue };
 }
 
 
@@ -268,7 +268,7 @@ public:
                 T* position = begin();
         T*& it = position;   // Q14: the walk goes through a reference
         for (T* last = end(); it != last; ++it) {
-            if (function(*it) != BSContainer::CONTINUE)
+            if (function(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -447,8 +447,8 @@ public:
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -611,7 +611,7 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
                 BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal::value_type* it = items->begin();
                 BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal::value_type* end = items->end();
                 for (; it != end; ++it) {
-                    if (lambda(it->First, it->Second) == BSContainer::kStop) {
+                    if (lambda(it->First, it->Second) == BSContainer::Stop) {
                         break;
                     }
                 }
@@ -1425,8 +1425,8 @@ protected:
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -1564,7 +1564,7 @@ void RobotModMenu::FindWeaponMods(TESBoundObject* apObject, Scaleform::GFx::Valu
         TESForm** it = forms->begin();
         TESForm** end = forms->end();
         for (; it != end; ++it) {
-            if (lambda(*it) == BSContainer::kStop) {
+            if (lambda(*it) == BSContainer::Stop) {
                 break;
             }
         }
@@ -2235,8 +2235,8 @@ public:
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -2303,7 +2303,7 @@ void RobotModMenu::UpdateItemList(int aiIndex)
         BGSKeyword** it = categories->begin();
         BGSKeyword** end = categories->end();
         for (; it != end; ++it) {
-            if (lambda(*it) == BSContainer::kStop) {
+            if (lambda(*it) == BSContainer::Stop) {
                 break;
             }
         }
@@ -3032,7 +3032,7 @@ public:
     };
 
     enum ValueType {
-        Undefined = 0, Null = 1, UInt = 4, Number = 5, Array = 9,
+        Undefined = 0, Null = 1, UInt = 4, Number = 5, Binary = 9,
         DisplayObject = 10, Managed = 0x40, TypeMask = 0x8f
     };
 
@@ -3352,7 +3352,7 @@ void RobotModMenu::onUpdateItemCard()
         Value entryVal;
         Value newEntryParam;
         ItemInfoList.GetMember("InfoObj", &infoObj);
-        if (infoObj.GetType() == Value::Array)
+        if (infoObj.GetType() == Value::Binary)
             infoObj.pObjectInterface->RemoveElements(infoObj.mValue.pData, 0, -1);
         else
             pUIMovie->CreateArray(&infoObj);
@@ -4316,8 +4316,8 @@ BSPointerHandle<TESObjectREFR> QBuildRobot();
 
 namespace BSContainer {
 enum ForEachResult {
-    ForEachResult_Stop = 0,
-    ForEachResult_Continue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4346,7 +4346,7 @@ void RobotModMenu::CacheResistInfo()
         for (; cur != end; ++cur) {
             ActorValueInfo* info = *cur;
             if (info && info->eAVType == 4 && !info->unk16cBit1()) {
-                if (RobotModMenu_lambda_5d7d6ba5_operator_call(&functor, info) == BSContainer::ForEachResult_Stop)
+                if (RobotModMenu_lambda_5d7d6ba5_operator_call(&functor, info) == BSContainer::Stop)
                     break;
             }
         }

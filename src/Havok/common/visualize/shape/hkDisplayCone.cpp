@@ -20,10 +20,10 @@ struct hkGeometry;
 
 enum hkDisplayGeometryType
 {
+    HK_DISPLAY_RECTANGLE,
     HK_DISPLAY_SPHERE,
     HK_DISPLAY_BOX,
-    HK_DISPLAY_CAPSULE,
-    HK_DISPLAY_CYLINDER,
+    HK_DISPLAY_AABB,
     HK_DISPLAY_CONE
 };
 

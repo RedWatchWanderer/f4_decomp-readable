@@ -724,7 +724,7 @@ public:
 // src: PDB 1.10.155 (enumeration DEFAULT_OBJECT, the enumerator the code passes)
 enum DEFAULT_OBJECT
 {
-    DO_ACTION_AOE_ATTACK = 0x97
+    DO_ACTION_LIMB_CRITICAL = 0x97
 };
 
 class BGSDefaultObjectManager;
@@ -946,7 +946,7 @@ namespace GameScript
                             else if (pactor->CanMove())
                             {
                                 pactor->Stagger(STAGGER_EXTRA_LARGE,
-                                                static_cast<BGSAction*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_AOE_ATTACK)), 0);
+                                                static_cast<BGSAction*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().QDefaultObject(DO_ACTION_LIMB_CRITICAL)), 0);
                             }
 
                             BGSBodyPartData* pbodyPartData = pactor->GetBodyPartData();

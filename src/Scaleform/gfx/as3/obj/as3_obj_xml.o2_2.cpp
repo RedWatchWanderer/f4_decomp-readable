@@ -3506,7 +3506,7 @@ namespace Impl {
 class SparseArray
 {
 public:
-    enum OP { opInsert, opRemove };
+    enum OP { opCut, opRemove };
     void RemoveMultipleAt(unsigned long long ind, unsigned long long num, OP op);
 
     unsigned long long Length;
@@ -4222,9 +4222,9 @@ namespace Scaleform
         {
             enum Boolean3
             {
-                boolean_undefined = 0,
-                boolean_true = 1,
-                boolean_false = 2
+                undefined3 = 0,
+                true3 = 1,
+                false3 = 2
             };
 
             namespace Instances
@@ -4255,11 +4255,11 @@ Scaleform::GFx::AS3::Boolean3 Scaleform_GFx_AS3_Instances_fl_XMLAttr_EqualsInter
 {
     Scaleform::GFx::AS3::Boolean3 result =
         object->Scaleform::GFx::AS3::Instances::fl::XML::EqualsInternal(other);
-    if (result == Scaleform::GFx::AS3::boolean_undefined)
+    if (result == Scaleform::GFx::AS3::undefined3)
     {
         result = (object->unknown058 == other.unknown058)
-            ? Scaleform::GFx::AS3::boolean_true
-            : Scaleform::GFx::AS3::boolean_false;
+            ? Scaleform::GFx::AS3::true3
+            : Scaleform::GFx::AS3::false3;
     }
     return result;
 }
@@ -4339,9 +4339,9 @@ private:
 // src: PC_PDB_2019 enum type; values inferred from the comparison paths.
 enum Boolean3
 {
-    Boolean3_Undefined,
-    Boolean3_True,
-    Boolean3_False
+    undefined3,
+    true3,
+    false3
 };
 
 // src: PC_PDB_2019 pointer type in the XML layouts.
@@ -4484,18 +4484,18 @@ private:
 Boolean3 XMLElement::EqualsInternal(const XML& other)
 {
     Boolean3 result = XML::EqualsInternal(other);
-    if (result == Boolean3_Undefined)
+    if (result == undefined3)
     {
         const XMLElement& element = static_cast<const XMLElement&>(other);
         if (!(*Ns == *element.Ns))
-            return Boolean3_False;
+            return false3;
 
         const size_t attrCount = Attrs.GetSize();
         if (attrCount != element.Attrs.GetSize())
-            return Boolean3_False;
+            return false3;
         const size_t childCount = Children.GetSize();
         if (childCount != element.Children.GetSize())
-            return Boolean3_False;
+            return false3;
 
         for (size_t index = 0; index < attrCount; ++index)
         {
@@ -4511,7 +4511,7 @@ Boolean3 XMLElement::EqualsInternal(const XML& other)
             }
 
             if (!found)
-                return Boolean3_False;
+                return false3;
         }
 
         for (size_t childIndex = 0; childIndex < childCount; ++childIndex)
@@ -4525,10 +4525,10 @@ Boolean3 XMLElement::EqualsInternal(const XML& other)
                 AbstractEqual(r, left, right);
             }
             if (!r)
-                return Boolean3_False;
+                return false3;
         }
 
-        result = Boolean3_True;
+        result = true3;
     }
     return result;
 
@@ -5197,7 +5197,7 @@ namespace AS3 {
 class Value
 {
 public:
-    enum KindType { kUndefined = 0, kNamespace = 10, kObject = 12 };
+    enum KindType { kUndefined = 0, kString = 10, kObject = 12 };
     unsigned int Flags;
     void* Bonus;
     void* pValue;
@@ -5206,7 +5206,7 @@ public:
     bool IsNull() const
     {
         unsigned int k = GetKind();
-        return ((k - kObject) <= 3 || k == kNamespace) && pValue == 0;
+        return ((k - kObject) <= 3 || k == kString) && pValue == 0;
     }
     ASStringNode* GetStringNode() const { return (ASStringNode*)pValue; }
 };
@@ -13060,10 +13060,10 @@ class Object;
 class GlobalSlotIndex { public: unsigned Index; unsigned Get() const { return Index; } };
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
     void Assign(Object* v);
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void Release() {
         if (IsRefCounted()) {
@@ -13286,9 +13286,9 @@ public:
 };
 class Value {
 public:
-    enum KindType { kUndefined = 0, kThunkFunction = 9 };
+    enum KindType { kUndefined = 0, kClassTraits = 9 };
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kThunkFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void Release() {
         if (IsRefCounted()) {
@@ -18063,9 +18063,9 @@ class Object;
 
 class Value {
 public:
-    enum KindType { kUndefined = 0, kString = 10, kObject = 12, kClass = 13, kFunction = 14, kNamespace = 15 };
+    enum KindType { kUndefined = 0, kString = 10, kObject = 12, kClass = 13, kFunction = 14, kThunkFunction = 15 };
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsObjectStrict() const { const KindType k = GetKind(); return k >= kObject && k <= kNamespace; }
+    bool IsObjectStrict() const { const KindType k = GetKind(); return k >= kObject && k <= kThunkFunction; }
     bool IsNull() const { return (IsObjectStrict() || GetKind() == kString) && value.pObj == 0; }
     bool IsUndefined() const { return GetKind() == kUndefined; }
     bool IsNullOrUndefined() const { return IsUndefined() || IsNull(); }
@@ -21417,11 +21417,11 @@ namespace AS3 {
 
 namespace Abc {
 enum NamespaceKind {
-    NAMESPACE_KIND_PUBLIC = 0,
-    NAMESPACE_KIND_INTERNAL,
-    NAMESPACE_KIND_PROTECTED,
-    NAMESPACE_KIND_PRIVATE,
-    NAMESPACE_KIND_EXPLICIT
+    NS_Public = 0,
+    NS_Protected,
+    NS_StaticProtected,
+    NS_Private,
+    NS_Explicit
 };
 }
 
@@ -23478,11 +23478,11 @@ namespace Scaleform
                 enum ErrorID
                 {
                     eOutOfMemoryError = 1000,
-                    eXMLPrefixNotBound = 1085,
+                    eXMLUnterminatedElementTag = 1085,
                     eXMLMarkupMustBeWellFormed = 1088,
                     eXMLMalformedElement = 1090,
                     eXMLUnterminatedCData = 1091,
-                    eXMLUnterminatedElement = 1097,
+                    eXMLUnterminatedProcessingInstruction = 1097,
                     eXMLDuplicateAttribute = 1104
                 };
 
@@ -23647,7 +23647,7 @@ namespace Scaleform
                             throwError = false;
                         }
                         else if (pCurrElem && kind == kElement)
-                            errorID = VM::eXMLPrefixNotBound;
+                            errorID = VM::eXMLUnterminatedElementTag;
                         else
                             errorID = VM::eXMLMarkupMustBeWellFormed;
                         break;
@@ -23656,7 +23656,7 @@ namespace Scaleform
                         break;
                     case XML_ERROR_TAG_MISMATCH:
                         if (kind == kElement)
-                            errorID = VM::eXMLPrefixNotBound;
+                            errorID = VM::eXMLUnterminatedElementTag;
                         break;
                     case XML_ERROR_NO_ELEMENTS:
                         if (isList)
@@ -23665,7 +23665,7 @@ namespace Scaleform
                             throwError = false;
                         }
                         if (pCurrElem && kind == kElement)
-                            errorID = VM::eXMLPrefixNotBound;
+                            errorID = VM::eXMLUnterminatedElementTag;
                         else
                             throwError = false;
                         break;
@@ -23673,7 +23673,7 @@ namespace Scaleform
                         errorID = VM::eXMLDuplicateAttribute;
                         break;
                     case XML_ERROR_UNCLOSED_TOKEN:
-                        errorID = VM::eXMLUnterminatedElement;
+                        errorID = VM::eXMLUnterminatedProcessingInstruction;
                         break;
                     case XML_ERROR_UNCLOSED_CDATA_SECTION:
                         errorID = VM::eXMLUnterminatedCData;
@@ -24613,7 +24613,7 @@ namespace Instances { namespace fl { class Namespace; } }
 class Value
 {
 public:
-    enum KindType { kNamespace = 9, kNamespaceObj = 11 };
+    enum KindType { kClassTraits = 9, kNamespaceObj = 11 };
     enum { kKindMask = 0x1f };
 
     union VU
@@ -24624,7 +24624,7 @@ public:
     };
 
     KindType GetKind() const { return KindType(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {
@@ -24854,7 +24854,7 @@ class ThunkFunction;
 class Value {
 public:
     enum KindType {
-        kThunkFunction = 11,
+        kNamespace = 11,
         kKindMask = 0x1f
     };
 
@@ -24890,7 +24890,7 @@ public:
 // src: PC_PDB_2019 0x14219a210
 void Value::PickUnsafe(Instances::ThunkFunction* v)
 {
-    SetKind(kThunkFunction);
+    SetKind(kNamespace);
     value = VU(v);
 }
 

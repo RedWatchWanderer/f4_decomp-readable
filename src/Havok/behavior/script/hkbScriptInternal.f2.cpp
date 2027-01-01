@@ -1116,8 +1116,8 @@ namespace hks {
 
 // Opcode labels describe their observed arithmetic operations.
 enum Opcode {
-    Add = 0x28, Subtract = 0x2a, Multiply = 0x2c, Divide = 0x2e,
-    Modulo = 0x30, Power = 0x32, Negate = 0x35, Unsupported37 = 0x37
+    HKS_OPCODE_ADD = 0x28, HKS_OPCODE_SUB = 0x2a, HKS_OPCODE_MUL = 0x2c, HKS_OPCODE_DIV = 0x2e,
+    HKS_OPCODE_MOD = 0x30, HKS_OPCODE_POW = 0x32, HKS_OPCODE_UNM = 0x35, HKS_OPCODE_LEN = 0x37
 };
 
 class CodeGenerator {
@@ -1144,32 +1144,32 @@ int CodeGenerator::constantFold(Opcode op, ExpDescription& e1, ExpDescription& e
     float right = e2.m_data.number;
     float result = 0.0f;
     switch (op) {
-    case Add:
+    case HKS_OPCODE_ADD:
         result = left + right;
         break;
-    case Subtract:
+    case HKS_OPCODE_SUB:
         result = left - right;
         break;
-    case Multiply:
+    case HKS_OPCODE_MUL:
         result = left * right;
         break;
-    case Divide:
+    case HKS_OPCODE_DIV:
         if (right == 0.0f)
             return 0;
         result = left / right;
         break;
-    case Modulo:
+    case HKS_OPCODE_MOD:
         if (right == 0.0f)
             return 0;
         result = left - floorf(left / right) * right;
         break;
-    case Power:
+    case HKS_OPCODE_POW:
         result = powf(left, right);
         break;
-    case Negate:
+    case HKS_OPCODE_UNM:
         result = -left;
         break;
-    case Unsupported37:
+    case HKS_OPCODE_LEN:
         return 0;
     }
     e1.m_data.number = result;

@@ -6,8 +6,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kBreak = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -174,5 +174,5 @@ BSContainer::ForEachResult lambda_f09adf5ee9c8e1133c65616dc07da57a::operator()(c
     {
         SetIconBit(nextIcons, arData);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

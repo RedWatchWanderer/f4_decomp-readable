@@ -1679,7 +1679,7 @@ void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_isOk(const hkMap* self,
 // @f4 0x1417eae10  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:461
 class hkTypeManager {
 public:
-    enum SubType { SUB_TYPE_POINTER = 6 };
+    enum SubType { SUB_TYPE_CLASS = 6 };
     struct Type {
         Type* findTerminal();
         SubType m_subType;
@@ -1690,7 +1690,7 @@ public:
 
 // (anonymous namespace)::Writer::mayContainPointers(hkTypeManager::Type* t)
 unsigned int Writer_mayContainPointers(void* apWriter, hkTypeManager::Type* t) {
-    return t->findTerminal()->m_subType == hkTypeManager::SUB_TYPE_POINTER;
+    return t->findTerminal()->m_subType == hkTypeManager::SUB_TYPE_CLASS;
 }
 
 // @f4 0x1417eae50  Havok/common/base/container/pointermap/hkMap.cxx:304

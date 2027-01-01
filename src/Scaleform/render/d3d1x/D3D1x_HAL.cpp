@@ -5833,9 +5833,9 @@ namespace Render {
 class CacheablePrimitive {
 public:
     enum CacheState {
-        CacheState_NotCached,
-        CacheState_Cached,
-        CacheState_CacheInvalid
+        Cache_Uncached,
+        Cache_PreTarget,
+        Cache_Target
     };
 
     CacheState GetCacheState() const;
@@ -6516,11 +6516,11 @@ namespace Scaleform {
 namespace Render {
 
 enum DrawModeType {
-    DrawMode_Normal
+    DrawMode_Fill
 };
 
 enum PrimitiveFillType {
-    PrimitiveFill_None
+    PrimFill_None
 };
 
 // src: PC_PDB_2019 0x14214c940
@@ -6599,7 +6599,7 @@ enum FilterType
     Filter_GradientBevel = 5,
     Filter_Blur_End = Filter_GradientBevel,
     Filter_ColorMatrix = 8,
-    Filter_CacheAsBitmap = 9,
+    Filter_Convolution = 9,
     Filter_DisplacementMap = 10
 };
 
@@ -8132,8 +8132,8 @@ namespace Scaleform {
 namespace Render {
 
 enum RenderBufferType {
-    RenderBufferType_Invalid = 0,
-    RenderBufferType_Normal = 1
+    RBuffer_None = 0,
+    RBuffer_Default = 1
 };
 
 class RenderBufferManager;
@@ -8173,10 +8173,10 @@ namespace Render {
 
 enum RenderBufferType
 {
-    RBT_Unknown = 0,
-    RBT_Vertex,
-    RBT_Index,
-    RBT_Texture
+    RBuffer_None = 0,
+    RBuffer_Default,
+    RBuffer_User,
+    RBuffer_Temporary
 };
 
 class RenderBuffer
@@ -9035,8 +9035,8 @@ public:
     enum RasterModeType
     {
         RasterMode_None     = 0,
-        RasterMode_Line     = 1,
-        RasterMode_LineAA   = 2,
+        RasterMode_Wireframe     = 1,
+        RasterMode_Point   = 2,
         RasterMode_Triangle = 3
     };
 };
@@ -9052,7 +9052,7 @@ public:
 
 bool HAL::IsRasterModeSupported(Scaleform::Render::HAL::RasterModeType mode) const
 {
-    return mode != RasterMode_LineAA;
+    return mode != RasterMode_Point;
 }
 
 }   // namespace D3D1x
@@ -10145,7 +10145,7 @@ namespace ns_Scaleform_Render_StaticShaderManager_SetBlendFill {
 extern unsigned char Scaleform_Render_StaticShaderManager_warned;
 namespace Scaleform {
 namespace Render {
-enum BlendMode { BlendLayer=2, BlendLighten=5, BlendDarken, BlendDifference, BlendOverlay=13, BlendHardLight };
+enum BlendMode { Blend_Layer=2, Blend_Lighten=5, Blend_Darken, Blend_Difference, Blend_Overlay=13, Blend_HardLight };
 template<class T> class Matrix2x4 { public: T M[2][4]; };
 class Texture;
 struct VertexFormat;
@@ -10198,12 +10198,12 @@ template<class S, class V, class U, class I, class T>
 void StaticShaderManager<S,V,U,I,T>::SetBlendFill(BlendMode mode, const Matrix2x4<float>& mvp, Texture **ptextures, const Matrix2x4<float>* texgen, const VertexFormat *pvf, I *psi) {
   int shader=S::DefaultShader;
   switch(mode) {
-  case BlendLayer: shader=0x160001; break;
-  case BlendLighten: shader=0x160000; break;
-  case BlendDarken: shader=0x160010; break;
-  case BlendDifference: shader=0x160002; break;
-  case BlendOverlay: shader=0x160008; break;
-  case BlendHardLight: shader=0x160004; break;
+  case Blend_Layer: shader=0x160001; break;
+  case Blend_Lighten: shader=0x160000; break;
+  case Blend_Darken: shader=0x160010; break;
+  case Blend_Difference: shader=0x160002; break;
+  case Blend_Overlay: shader=0x160008; break;
+  case Blend_HardLight: shader=0x160004; break;
   default: if (!Scaleform_Render_StaticShaderManager_warned) Scaleform_Render_StaticShaderManager_warned=1; break;
   }
   psi->SetStaticShader(static_cast<typename S::ShaderType>(shader),pvf);

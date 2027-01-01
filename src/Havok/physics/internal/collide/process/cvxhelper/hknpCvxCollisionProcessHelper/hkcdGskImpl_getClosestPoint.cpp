@@ -166,7 +166,7 @@ class hkcdGskBase
 		enum ReduceDimensionResult
 		{
 			REDUCE_DIMENSION_OK,
-			REDUCE_DIMENSION_STOP
+			REDUCE_DIMENSION_PENETRATION
 		};
 
 		class ShapeInterface
@@ -859,7 +859,7 @@ __forceinline hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( h
 		return REDUCE_DIMENSION_OK;
 	}
 _penetration:
-	return REDUCE_DIMENSION_STOP;
+	return REDUCE_DIMENSION_PENETRATION;
 }
 
 // src: Havok 2014.1 Common/Base/Monitor/hkMonitorStream.h and hkMonitorStream.inl

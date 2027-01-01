@@ -891,7 +891,7 @@ public:
 
 enum RAYCASTPATH_RESULT
 {
-    RAYCASTPATH_RESULT_0 = 0
+    RCP_NONE = 0
 };
 
 enum RAYCAST_REQUEST_TYPE
@@ -1159,7 +1159,7 @@ struct BSRayCastPathRequest {
   BSTArray<class BSNavmeshEdgeLocation> Edges;
   BSRayCastPathRequest() : spInitialPathRequest(0) {}
 };
-enum RAYCASTPATH_RESULT { RCP_NONE, Success, Failure };
+enum RAYCASTPATH_RESULT { RCP_NONE, RCP_SUCCESS, RCP_FAILED };
 struct BSRayCastPath {
   int eType;
   RAYCASTPATH_RESULT eResult;
@@ -1208,13 +1208,13 @@ PathingTaskData::GetRayCastPath(const BSPathingLocation &aStartLocation,
       case RCP_NONE:
         bYielding = true;
         break;
-      case Success:
+      case RCP_SUCCESS:
         BSTArray_CopyTo_BSPathManager(&p->Nodes, &aRetPath);
         break;
-      case Failure:
+      case RCP_FAILED:
         break;
       default:
-        result = Failure;
+        result = RCP_FAILED;
         break;
       }
       RayCastLock.Unlock();
@@ -1295,7 +1295,7 @@ struct BSRayCastPathRequest {
   BSTArray<struct BSNavmeshEdgeLocation> Edges;
   BSRayCastPathRequest() : spInitialPathRequest(0) {}
 };
-enum RAYCASTPATH_RESULT : int { RCP_NONE, Success, Failure };
+enum RAYCASTPATH_RESULT : int { RCP_NONE, RCP_SUCCESS, RCP_FAILED };
 struct BSRayCastPath {
   int eType;
   RAYCASTPATH_RESULT eResult;
@@ -1346,13 +1346,13 @@ PathingTaskData::GetRayCastPathToNavmesh(
       case RCP_NONE:
         bYielding = true;
         break;
-      case Success:
+      case RCP_SUCCESS:
         BSTArray_CopyTo_BSPathManager(&p->Nodes, &aRetPath);
         break;
-      case Failure:
+      case RCP_FAILED:
         break;
       default:
-        result = Failure;
+        result = RCP_FAILED;
         break;
       }
       RayCastLock.Unlock();
@@ -2047,7 +2047,7 @@ protected:
 class BSPathingNode;
 template <class T> class BSScrapArray;
 
-enum RAYCASTPATH_RESULT { kRayCastPathFailed = 2 };
+enum RAYCASTPATH_RESULT { RCP_FAILED = 2 };
 
 class PathingTaskData {
 public:
@@ -2171,7 +2171,7 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathi
     const BSPathingLocation& aStartLocation, const BSPathingLocation& aGoalLocation, BSScrapArray<BSPathingNode>& aRetPath)
 {
     BSTSmartPointer<PathingTaskData> task;
-    RAYCASTPATH_RESULT result = kRayCastPathFailed;
+    RAYCASTPATH_RESULT result = RCP_FAILED;
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(RequestDataMapLock);
         if (RequestToTaskletDataMap.GetAt(aspRequest.get(), task))
@@ -2207,7 +2207,7 @@ struct BSNavmeshEdgeLocation;
 class BSPathingNode;
 template <class T> class BSScrapArray;
 
-enum RAYCASTPATH_RESULT { kRayCastPathFailed = 2 };
+enum RAYCASTPATH_RESULT { RCP_FAILED = 2 };
 
 class PathingTaskData {
 public:
@@ -2333,7 +2333,7 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointe
     BSScrapArray<BSPathingNode>& aRetPath, bool abStart)
 {
     BSTSmartPointer<PathingTaskData> task;
-    RAYCASTPATH_RESULT result = kRayCastPathFailed;
+    RAYCASTPATH_RESULT result = RCP_FAILED;
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(RequestDataMapLock);
         if (RequestToTaskletDataMap.GetAt(aspRequest.get(), task))
@@ -2585,8 +2585,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2748,8 +2748,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -3833,7 +3833,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1 };
+    enum ForEachResult { Continue = 1 };
 }
 
 namespace
@@ -3849,7 +3849,7 @@ namespace
     {
         BSActorPathingMessage message(1, aspTaskData->request, aspTaskData->solution);
         aspTaskData->queue->Push(message);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_ClearDataMapFunctor_operator_call

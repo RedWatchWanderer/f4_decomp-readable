@@ -193,7 +193,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -215,7 +215,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {

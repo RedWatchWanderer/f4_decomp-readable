@@ -13937,7 +13937,7 @@ struct HighProcessData
 class AIProcess
 {
 public:
-    enum HEAD_TRACK_TYPE { kDefault, kAction, kCombat, kDialog, kScript, kProcedure };
+    enum HEAD_TRACK_TYPE { HEAD_TRACK_TYPE_DEFAULT, HEAD_TRACK_TYPE_ACTION, HEAD_TRACK_TYPE_COMBAT, HEAD_TRACK_TYPE_DIALOG, HEAD_TRACK_TYPE_SCRIPT, HEAD_TRACK_TYPE_PROCEDURE };
     bool CanSetActionHeadTrackTarget() const;
 private:
     MiddleLowProcessData* pMiddleLow;
@@ -13951,7 +13951,7 @@ bool AIProcess::CanSetActionHeadTrackTarget() const
     bool bresult = false;
     if (pHigh) {
         bool bfound = false;
-        for (int type = kProcedure; type >= kAction && !bfound; --type)
+        for (int type = HEAD_TRACK_TYPE_PROCEDURE; type >= HEAD_TRACK_TYPE_ACTION && !bfound; --type)
             bfound = pHigh->HasHeadTrackTarget(type);
         bresult = !bfound;
     }
@@ -14071,7 +14071,7 @@ class HighProcessData;
 extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;
 class AIProcess {
 public:
-    enum HEAD_TRACK_TYPE { HEAD_TRACK_DEFAULT };
+    enum HEAD_TRACK_TYPE { HEAD_TRACK_TYPE_DEFAULT };
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;

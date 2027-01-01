@@ -950,9 +950,9 @@ public:
 namespace BSVisit {
 // src: Reasoned names for traversal control and the visitor's captured flag.
 enum BSVisitControl {
-    kContinue,
-    kStop,
-    kSkipChildren
+    Continue,
+    Stop,
+    SkipChildren
 };
 
 struct FindInactiveCollision {
@@ -962,7 +962,7 @@ struct FindInactiveCollision {
     {
         const bool inactive = !collision->IsActive();
         hasInactiveCollision = inactive;
-        return hasInactiveCollision ? kContinue : kStop;
+        return hasInactiveCollision ? Continue : Stop;
     }
 };
 
@@ -974,20 +974,20 @@ template <>
 BSVisitControl TraverseScenegraphNPCollision(
     NiAVObject* apAVObject, const FindInactiveCollision& visitor)
 {
-    const BSVisitControl continueTraversal = kContinue;
+    const BSVisitControl continueTraversal = Continue;
     BSVisitControl econtrol = continueTraversal;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
         if (pcolObj && pcolObj->IsNPCollisionObject()) {
             econtrol = visitor(static_cast<bhkNPCollisionObject*>(pcolObj));
         }
-        if (econtrol == kSkipChildren) {
+        if (econtrol == SkipChildren) {
             econtrol = continueTraversal;
         } else {
             NiNode* pnode = apAVObject->IsNiNode();
             if (pnode) {
                 unsigned int icount = pnode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i) {
+                for (unsigned int i = 0; i < icount && econtrol != Stop; ++i) {
                     econtrol = TraverseScenegraphNPCollision(pnode->m_kChildren.GetAt(i), visitor);
                 }
             }

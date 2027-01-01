@@ -81,7 +81,7 @@ namespace Scaleform
             public:
                 enum ErrorID
                 {
-                    eNullArgumentError = 2007,
+                    eNullPointerError = 2007,
                     eArgumentError = 2015
                 };
 
@@ -155,7 +155,7 @@ namespace Scaleform
                         if (!rect)
                         {
                             VM& vm = GetVM();
-                            return vm.ThrowArgumentError(VM::Error(VM::eNullArgumentError, vm));
+                            return vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
                         }
                         Render::DrawableImage* image = getDrawableImageFromBitmapData(this);
                         if (!image)

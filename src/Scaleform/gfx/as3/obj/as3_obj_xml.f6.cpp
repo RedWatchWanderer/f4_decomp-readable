@@ -18,7 +18,7 @@ public:
         enum DataType
         {
             tStr,
-            tStrDataPtr,
+            tStrBuffer,
             tDataPtr
         };
         union SinkDataType
@@ -96,7 +96,7 @@ public:
         enum DataType
         {
             tStr,
-            tStrDataPtr,
+            tStrBuffer,
             tDataPtr
         };
         union SinkDataType

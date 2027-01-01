@@ -1449,8 +1449,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1499,7 +1499,7 @@ BSContainer::ForEachResult lambda_dbc67aaad4fa36487a8649231cc60bc6::operator()(
     if (spactor)
         breturnVal = breturnVal || (spactor->uiFlags0C & 0x40000) != 0;
     // Go on with the next interaction.
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PassengerInteraction_lambda_dbc67aaa_operator_call
 
@@ -1940,8 +1940,8 @@ class BGSKeyword;
 // src: PC_PDB_2019
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -1949,7 +1949,7 @@ enum ForEachResult {
 class RefrInteraction {
 public:
     enum INTERACT_METHOD {
-        kPassenger = 1
+        PASSENGER_MOUNT = 1
     };
 
     virtual ~RefrInteraction();
@@ -2002,14 +2002,14 @@ struct FindOccupiedSeat {
     BSContainer::ForEachResult operator()(
         BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> interaction) const throw()
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (interaction.get() &&
-            interaction.get()->GetInteractionMethod() == RefrInteraction::kPassenger) {
+            interaction.get()->GetInteractionMethod() == RefrInteraction::PASSENGER_MOUNT) {
             SeatSearch& seatSearch = search;
             if (interaction.get()->seatKeyword == seatSearch.availableSeat) {
                 seatSearch.availableSeat = nullptr;
             }
-            result = seatSearch.availableSeat ? BSContainer::kContinue : BSContainer::kStop;
+            result = seatSearch.availableSeat ? BSContainer::Continue : BSContainer::Stop;
         }
         return result;
     }
@@ -2065,10 +2065,10 @@ BSContainer::ForEachResult InteractionArray::ForEach(const FindOccupiedSeat& fun
     auto&& current = begin(); // Q14: Traverse with the iterator returned by begin().
     const Iterator finish = end();
 
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (; current != finish; ++current) {
         result = functor(*current);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -2339,8 +2339,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2389,7 +2389,7 @@ struct lambda_dbc67aaad4fa36487a8649231cc60bc6
         if (spactor)
             bFound = bFound || (spactor->uiFlags0C & 0x40000) != 0;
         // Go on with the next interaction.
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2432,10 +2432,10 @@ BSTArray<BSTSmartPointer<RefrInteraction>, BSTArrayHeapAllocator>::ForEach<lambd
         // Q14: the element is reached through a const reference to the iterator; dereferencing the iterator
         // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
         const iterator& itCurrent = it;
-        if (functor(*itCurrent) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*itCurrent) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_dbc67aaa
 
@@ -2499,8 +2499,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2559,13 +2559,13 @@ struct PassengerInteractionFunctor
 {
     __forceinline BSContainer::ForEachResult operator()(BSTSmartPointer<RefrInteraction> spInteraction) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (spInteraction) {
             if (spInteraction->GetType() == RefrInteraction::kPassenger) {
                 PassengerSearch& rSearch = *arFunctor;
                 if (spInteraction->pTarget == rSearch.apSeatKeyword)
                     rSearch.bseatAvailable = false;
-                result = rSearch.bseatAvailable ? BSContainer::kContinue : BSContainer::kStop;
+                result = rSearch.bseatAvailable ? BSContainer::Continue : BSContainer::Stop;
             }
         }
         return result;
@@ -2597,10 +2597,10 @@ public:
     __forceinline BSContainer::ForEachResult ForEachIn(iterator aIt, const F& functor) const
     {
         T* aEnd = end().pItem;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (; aIt.pItem != aEnd; ++aIt) {
             result = functor(*aIt);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;

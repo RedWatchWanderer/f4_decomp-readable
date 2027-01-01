@@ -1910,8 +1910,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1975,7 +1975,7 @@ BSContainer::ForEachResult lambda_95acb38feef556d7018db3c4fdc1d21f::operator()(B
         arRemove = true;
     }
     // Go on with the next entry.
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_95acb38f_operator_call
 

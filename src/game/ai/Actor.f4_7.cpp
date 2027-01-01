@@ -373,8 +373,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -879,7 +879,7 @@ BSContainer::ForEachResult lambda_31ff2ca609117dfbcd029adba8696161::operator()(c
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_31ff2ca6_operator_call
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

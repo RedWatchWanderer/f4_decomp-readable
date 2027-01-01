@@ -556,8 +556,8 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -601,11 +601,11 @@ public:
         T* last = end();
         for (; it != last; ++it) {
             BSContainer::ForEachResult result = functor(*it);
-            if (result != BSContainer::kContinue) {
+            if (result != BSContainer::Continue) {
                 return result;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -1115,8 +1115,8 @@ struct BSTTuple {
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -1175,12 +1175,12 @@ void CookingMenu::UpdateModSlotList()
             entryList.RemoveElements(0);
             {
                 _lambda_a56343be926347fb7db98628a45fd6f6_ lambda = { this, entryList };
-                BSContainer::ForEachResult result = BSContainer::kContinue;
+                BSContainer::ForEachResult result = BSContainer::Continue;
                 BSTTuple<NiAVObject*, const BGSKeyword*>* it = SlotObjects.begin();
                 BSTTuple<NiAVObject*, const BGSKeyword*>* end = SlotObjects.end();
                 for (; it != end; ++it) {
                     result = lambda(*it);
-                    if (result != BSContainer::kContinue) {
+                    if (result != BSContainer::Continue) {
                         break;
                     }
                 }
@@ -1393,8 +1393,8 @@ static_assert(offsetof(WorkbenchMenuBase, ModChoiceArray) == 720, "ModChoiceArra
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -1417,7 +1417,7 @@ BSContainer::ForEachResult Unknown_Lambda::CookingMenu_lambda_1a3c5b5d_operator_
         __this->ModChoiceArray.Add(kdata);
         added = true;
     }
-    return added ? BSContainer::kStop : BSContainer::kContinue;
+    return added ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_CookingMenu_lambda_1a3c5b5d_operator_call
 
@@ -1687,8 +1687,8 @@ public:
 namespace BSContainer {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1716,7 +1716,7 @@ BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operato
     tmpObj.SetMember("slotName", Scaleform::GFx::Value(pkeyword->GetDisplayName()));
     tmpObj.SetMember("enabled", Scaleform::GFx::Value(true));
     entryList->PushBack(tmpObj);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CookingMenu_lambda_a56343be_operator_call
 
@@ -1927,8 +1927,8 @@ static_assert(offsetof(WorkbenchMenuBase, ModChoiceArray) == 720, "ModChoiceArra
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -1939,9 +1939,9 @@ struct Unknown_Lambda {
         if (apKeyword == *ppKeyword) {
             WorkbenchMenuBase::ModChoiceData data(*ppRecipe, *ppObject, 0);
             pMenu->ModChoiceArray.Add(data);
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSKeyword** ppKeyword;
@@ -1968,7 +1968,7 @@ public:
 void BGSTypedKeywordValueArray_9::BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(const Unknown_Lambda& aFunc) const
 {
     for (uint32_t i = 0; i < uiSize; ++i) {
-        if (aFunc(BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter), pArray[i].KeywordIndex)) == BSContainer::kStop) {
+        if (aFunc(BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter), pArray[i].KeywordIndex)) == BSContainer::Stop) {
             break;
         }
     }

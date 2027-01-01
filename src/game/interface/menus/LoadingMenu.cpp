@@ -141,8 +141,8 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
 };
 
 class IUIMessageData;
@@ -250,13 +250,13 @@ public:
 // src: PC_PDB_2019 0x141296f60
 UI_MESSAGE_RESULTS LoadingMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = kMessageResult_Handled;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show:
         UIUtils::KillScreenEffects();
         if (LoadingMenu_bLoadingToNewGame_S) {
             LoadingMenu_bLoadingToNewGame_S = false;
-            return kMessageResult_Ignore;
+            return UIMR_IGNORE;
         }
         pLoadLocation = 0;
         bLoadingIntoInterior = false;

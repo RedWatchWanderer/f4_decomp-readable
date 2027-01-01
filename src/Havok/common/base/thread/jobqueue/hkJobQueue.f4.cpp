@@ -1164,7 +1164,7 @@ struct hkJobQueueHwSetup
     enum SpuSchedulePolicy
     {
         SEMAPHORE_WAIT_OR_SWITCH_ELF,
-        SPIN_WAIT,
+        RULE_BASED_QUIT_OR_TIMEOUT,
         SPIN_WAIT_AND_SWITCH_ELF
     };
 

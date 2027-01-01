@@ -133,7 +133,7 @@ class ResourceWeakLib
 public:
     struct ResourceNode
     {
-        enum NodeType { Node_Resource, Node_Slot };
+        enum NodeType { Node_Resource, Node_Resolver };
 
         struct HashOp
         {

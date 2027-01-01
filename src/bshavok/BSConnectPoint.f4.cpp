@@ -617,8 +617,8 @@ namespace ns_NiNode_ForEachChild_lambda_8e277268 {
 
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -867,7 +867,7 @@ struct SkinAttachVisitor {
             uint32_t uiBoneIdx = 0;
             BoneRemapFunctor kBoneFunc = { ppRootNode, &pSkin, &uiBoneIdx, &pBoneMap };
             for (void* pBone : pSkin->BoneA) {
-                if (BSConnectPoint_lambda_41e9f0a5_operator_call(&kBoneFunc, pBone) != BSContainer::kContinue)
+                if (BSConnectPoint_lambda_41e9f0a5_operator_call(&kBoneFunc, pBone) != BSContainer::Continue)
                     break;
             }
 
@@ -875,7 +875,7 @@ struct SkinAttachVisitor {
             pSkin->pRootParent = *ppRootNode;
             (*ppRootNode)->AttachChild(pGeom, true);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     NiNode** ppRootNode;
@@ -886,9 +886,9 @@ struct SkinAttachVisitor {
 // src: PC_PDB_2019 0x141d69ba0
 template <>
 BSContainer::ForEachResult NiNode::ForEachChild<SkinAttachVisitor>(const SkinAttachVisitor& aFunctor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     uint32_t i = 0;
-    while (eResult == BSContainer::kContinue && i < m_kChildren.m_usSize) {
+    while (eResult == BSContainer::Continue && i < m_kChildren.m_usSize) {
         NiAVObject* pChild = m_kChildren.m_pBase[i].m_pObject;
         if (pChild)
             eResult = aFunctor(pChild);

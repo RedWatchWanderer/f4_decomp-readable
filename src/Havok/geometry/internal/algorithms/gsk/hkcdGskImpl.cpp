@@ -22,9 +22,9 @@ protected:
     // src: REASONED, based on the three return values and simplex updates.
     enum NextCase
     {
-        NEXT_POINT_TRIANGLE = 0,
-        NEXT_PENETRATION = 1,
-        NEXT_EDGE_EDGE = 2
+        NEXT_IS_POINT_TRIANGLE = 0,
+        NEXT_IS_PENETRATION = 1,
+        NEXT_IS_EDGE_EDGE = 2
     };
 
     // PDB signature uses PEIAVhkVector4f for the three restricted pointers.
@@ -213,7 +213,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
             hkVector4 zero; zero.setZero();
             if (dots.greater(zero).allAreSet(hkVector4ComparisonMask::MASK_XYZ))
             {
-                return NEXT_PENETRATION;
+                return NEXT_IS_PENETRATION;
             }
         }
         else
@@ -252,7 +252,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
             if (mask == hkVector4ComparisonMask::MASK_XYZ)
             {
                 vertexA[0] = closerVertexA;
-                return NEXT_POINT_TRIANGLE;
+                return NEXT_IS_POINT_TRIANGLE;
             }
         }
 
@@ -262,7 +262,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
 
         vertexB[0].setSelect(distSqr1.less(distSqr0), vertexB[0], vertexB[1]);
         vertexB[1] = b2;
-        return NEXT_EDGE_EDGE;
+        return NEXT_IS_EDGE_EDGE;
     }
 
     hkVector4 normal = *supportOut;
@@ -290,7 +290,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
         hkVector4 zero; zero.setZero();
         if (dots.greater(zero).allAreSet(hkVector4ComparisonMask::MASK_XYZ))
         {
-            return NEXT_PENETRATION;
+            return NEXT_IS_PENETRATION;
         }
     }
 
@@ -327,7 +327,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
     if (mask == hkVector4ComparisonMask::MASK_XYZ)
     {
         vertexA[0] = vertexA[1];
-        return NEXT_POINT_TRIANGLE;
+        return NEXT_IS_POINT_TRIANGLE;
     }
     if (mask == hkVector4ComparisonMask::MASK_YZ)
     {
@@ -380,7 +380,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
     {
         vertexB[0] = vertexB[2];
     }
-    return NEXT_EDGE_EDGE;
+    return NEXT_IS_EDGE_EDGE;
 }
 
 hkcdGskBase::NextCase hkcdGskBase::processEdgeTriangle(hkVector4f* __restrict vertexA, hkVector4f* __restrict vertexB,
@@ -1328,8 +1328,8 @@ class hkcdWingedEdge
 public:
 	enum WingedEdgeStatus
 	{
-		WINGED_EDGE_OK = 0,
-		WINGED_EDGE_FAILED = 2
+		HKCD_WINGED_EDGE_OK = 0,
+		HKCD_WINGED_EDGE_FAIL = 2
 	};
 
 	struct Triangle;
@@ -1416,7 +1416,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 	{
 		if (!currentEdge)
 		{
-			return WINGED_EDGE_FAILED;
+			return HKCD_WINGED_EDGE_FAIL;
 		}
 		Triangle* currentT = newTriangles[i];
 		Triangle* nextT = (i + 1 < numTriangles) ? newTriangles[i + 1] : newTriangles[0];
@@ -1442,7 +1442,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 
 		if (!calculateTriangleDataWithCheck(currentT, v1->m_position, v2->m_position, v3->m_position))
 		{
-			return WINGED_EDGE_FAILED;
+			return HKCD_WINGED_EDGE_FAIL;
 		}
 
 		Edge* nextEdge = currentEdge->m_next->m_vertex->m_referee;
@@ -1451,7 +1451,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 	}
 
 	resetTriangleAndVertexStates();
-	return (edgeChain != currentEdge) ? WINGED_EDGE_FAILED : WINGED_EDGE_OK;
+	return (edgeChain != currentEdge) ? HKCD_WINGED_EDGE_FAIL : HKCD_WINGED_EDGE_OK;
 }
 }   // namespace ns_hkcdWingedEdge_initializePolytopeExpansion
 
@@ -1463,8 +1463,8 @@ class hkcdWingedEdge
 public:
 	enum WingedEdgeStatus
 	{
-		WINGED_EDGE_OK = 0,
-		WINGED_EDGE_FAILED = 2
+		HKCD_WINGED_EDGE_OK = 0,
+		HKCD_WINGED_EDGE_FAIL = 2
 	};
 
 	struct Triangle;
@@ -1510,7 +1510,7 @@ public:
 		{
 			if (!currentEdge)
 			{
-				return WINGED_EDGE_FAILED;
+				return HKCD_WINGED_EDGE_FAIL;
 			}
 			Triangle* currentT = newTriangles[i];
 			Triangle* nextT = (i + 1 < numTriangles) ? newTriangles[i + 1] : newTriangles[0];
@@ -1536,7 +1536,7 @@ public:
 
 			if (!calculateTriangleDataWithCheck(currentT, v1->m_position, v2->m_position, v3->m_position))
 			{
-				return WINGED_EDGE_FAILED;
+				return HKCD_WINGED_EDGE_FAIL;
 			}
 
 			Edge* nextEdge = currentEdge->m_next->m_vertex->m_referee;
@@ -1545,7 +1545,7 @@ public:
 		}
 
 		resetTriangleAndVertexStates();
-		return (edgeChain != currentEdge) ? WINGED_EDGE_FAILED : WINGED_EDGE_OK;
+		return (edgeChain != currentEdge) ? HKCD_WINGED_EDGE_FAIL : HKCD_WINGED_EDGE_OK;
 	}
 
 	__forceinline void allocateTriangles(Triangle** triangles, int numTriangles)
@@ -1722,7 +1722,7 @@ public:
   Vertex m_vertex[55];
   Triangle *m_freeTriangle[100];
   Triangle m_triangles[100];
-  enum WingedEdgeStatus { Valid, Invalid = 2 };
+  enum WingedEdgeStatus { Valid, HKCD_WINGED_EDGE_FAIL = 2 };
   friend class hkcdConvexPenetrationUtil;
 
 protected:
@@ -1749,7 +1749,7 @@ protected:
       state = hkcdWingedEdge::Triangle::Uncertain;
     nearestTriangle->m_state = state;
     if (state != Triangle::Visible)
-      return Invalid;
+      return HKCD_WINGED_EDGE_FAIL;
     return findVisibleTriangles(nearestTriangle, pointOfView, chainLength,
                                 edgeChain);
   }
@@ -1762,7 +1762,7 @@ protected:
     Edge *edge = edgeChain;
     for (int i = 0; i < chainLength; ++i) {
       if (!edge)
-        return Invalid;
+        return HKCD_WINGED_EDGE_FAIL;
       Triangle &tri = *newTriangles[i];
       Triangle &next =
           *(i + 1 < chainLength ? newTriangles[i + 1] : newTriangles[0]);
@@ -1784,7 +1784,7 @@ protected:
       if (tri.calculateTriangleDataWithCheck(
               first->m_position, second->m_position, pointOfView->m_position) ==
           HK_FAILURE)
-        return Invalid;
+        return HKCD_WINGED_EDGE_FAIL;
       Vertex *vertex = edge->m_next->m_vertex;
       edge = vertex->m_referee;
       vertex->m_referee = 0;
@@ -1794,16 +1794,16 @@ protected:
     for (int i = 0; i < m_numVertices; ++i)
       m_vertex[i].m_referee = 0;
     if (edgeChain != edge)
-      return Invalid;
+      return HKCD_WINGED_EDGE_FAIL;
     return Valid;
   }
 };
 
 namespace hkcdGsk {
 enum GetClosestPointStatus {
-  InsufficientExpansion = 1,
-  TriangleCapacity = 3,
-  InvalidBoundary = 7
+  STATUS_OK_PENETRATING = 1,
+  STATUS_PD_OUT_OF_MEMORY = 3,
+  STATUS_PD_UNSOLVABLE = 7
 };
 }
 
@@ -1830,7 +1830,7 @@ hkResult hkcdConvexPenetrationUtil::tryToExpandPolytope(
   hkVector4f dot3;
   dot3._setRotatedInverseDir(rot, nearestTriangle->m_normal);
   if (dot3.less(m_epsTol).anyIsSet<hkVector4ComparisonMask::MASK_XYZ>()) {
-    failureReason = hkcdGsk::InsufficientExpansion;
+    failureReason = hkcdGsk::STATUS_OK_PENETRATING;
     return HK_FAILURE;
   }
   hkcdWingedEdge::Triangle origNearestTriangle = *nearestTriangle;
@@ -1840,7 +1840,7 @@ hkResult hkcdConvexPenetrationUtil::tryToExpandPolytope(
   if (we.findVisibilityBoundaryEdges(nearestTriangle, newVertex->m_position,
                                      chainLength,
                                      edgeChain) != hkcdWingedEdge_WingedEdgeStatus::HKCD_WINGED_EDGE_OK) {
-    failureReason = hkcdGsk::InvalidBoundary;
+    failureReason = hkcdGsk::STATUS_PD_UNSOLVABLE;
     return HK_FAILURE;
   }
   int numAllocated = we.m_numTriangles;
@@ -1850,7 +1850,7 @@ hkResult hkcdConvexPenetrationUtil::tryToExpandPolytope(
       --we.m_numFreeTriangle;
     }
     *nearestTriangle = origNearestTriangle;
-    failureReason = hkcdGsk::TriangleCapacity;
+    failureReason = hkcdGsk::STATUS_PD_OUT_OF_MEMORY;
     return HK_FAILURE;
   }
   hkcdWingedEdge::Triangle *newTriangles[100];
@@ -1869,7 +1869,7 @@ hkResult hkcdConvexPenetrationUtil::tryToExpandPolytope(
   }
   if (we.initializePolytopeExpansion(newTriangles, chainLength, edgeChain,
                                      newVertex) != hkcdWingedEdge_WingedEdgeStatus::HKCD_WINGED_EDGE_OK) {
-    failureReason = hkcdGsk::InvalidBoundary;
+    failureReason = hkcdGsk::STATUS_PD_UNSOLVABLE;
     return HK_FAILURE;
   }
   return HK_SUCCESS;

@@ -8746,7 +8746,7 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_81a9
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct BGSInventoryItem
@@ -8763,11 +8763,11 @@ struct GoldCountFunctor
     uint32_t* pCount;
     BSContainer::ForEachResult operator()(const BGSInventoryItem& item) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (TESContainer_IsGold(item.pObject))
         {
             *pCount = item.SumStackCounts();
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
         }
         return result;
     }
@@ -8785,11 +8785,11 @@ BSContainer::ForEachResult ItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllo
 {
     const BGSInventoryItem* it = begin();
     const BGSInventoryItem* last = end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (; it != last; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -8859,7 +8859,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_8c8cb381(void* arFunctor)
 // @f4 0x14041bd90  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_a4994c7e {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESBoundObject;
@@ -8955,11 +8955,11 @@ struct KeywordFinder {
     const BGSKeyword*& rpFoundKeyword;
 
     BSContainer::ForEachResult operator()(const BGSKeyword* apKeyword) const {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apKeyword && apKeyword->QInGameFlag5()) {
             if (!rExtraSource.spExtraList->QAttractionKeywordIgnored(apKeyword)) {
                 if (rKeywordSource.HasKeyword(apKeyword, 0)) {
-                    eResult = BSContainer::kStop;
+                    eResult = BSContainer::Stop;
                     rpFoundKeyword = apKeyword;
                 }
             }
@@ -8974,10 +8974,10 @@ template <>
 BSContainer::ForEachResult BSTArray<const BGSKeyword*, BSScrapArrayAllocator>::ForEach<KeywordFinder>(const KeywordFinder& functor) const {
     const_iterator item = begin();
     const_iterator last = end();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (; item != last; ++item) {
         eResult = functor(*item);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -9123,7 +9123,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_a7805508(void* arFunctor)
 // @f4 0x14041c010  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESBoundObject : public TESForm {};
@@ -9197,7 +9197,7 @@ struct lambda_aa46ac5a19399fc874b078246864fa45 {
             item, excludedKeyword, keywordForm, bestItem, bestValue, indices, stackIndex
         };
         BGSInventoryItem_ForEachStack_lambda_aac15f3f(&item, visit);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9208,10 +9208,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor) con
     const_iterator item = begin();
     const_iterator last = end();
     for (; item != last; ++item) {
-        if (functor(*item) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*item) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 template BSContainer::ForEachResult
@@ -9251,7 +9251,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_aa46ac5a(void* arFunctor)
 // @f4 0x14041c120  bscore/BSTArray.h:700
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -9288,7 +9288,7 @@ struct FindDifferentStackFunctor {
     BSContainer::ForEachResult operator()(const uint32_t& auiIndex) const {
         const BGSInventoryItem::Stack* pStack = pItem->GetStackAt(auiIndex);
         *pbDifferent = pStack && !pReference->spExtra->CompareListForUI(*pStack->spExtra);
-        return *pbDifferent ? BSContainer::kContinue : BSContainer::kStop;
+        return *pbDifferent ? BSContainer::Continue : BSContainer::Stop;
     }
     const BGSInventoryItem* pItem;             // 00
     bool* pbDifferent;                         // 08
@@ -9312,10 +9312,10 @@ public:
 };
 
 BSContainer::ForEachResult ScrapIndexArray::BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45(const FindDifferentStackFunctor& functor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -10126,8 +10126,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10136,7 +10136,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10181,7 +10181,7 @@ struct FindFormIDFunctor {
         } else if (!bSkipRefHandleCheck) {
             item.ForEachExtraList(*this);
         }
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     uint32_t uiSearchForID;
@@ -10194,10 +10194,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<FindFormIDFunctor>(FindFormIDFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -10419,8 +10419,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10429,7 +10429,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10467,7 +10467,7 @@ struct FindOutfitFunctor {
         if (!pTargetObj || pTargetObj == item.pObject) {
             item.ForEachExtraList(*this);
         }
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     uint8_t pad00[0x8];
@@ -10481,10 +10481,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<FindOutfitFunctor>(FindOutfitFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -10548,8 +10548,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10558,7 +10558,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10601,10 +10601,10 @@ struct BGSInventoryItem {
 struct TESObjectREFR::FindRefFunctor {
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (item.pObject == rRef->data_pObjectReference) {
             item.ForEachExtraList(*this);
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
         }
         return result;
     }
@@ -10617,10 +10617,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<TESObjectREFR::FindRefFunctor>(TESObjectREFR::FindRefFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -10684,8 +10684,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10694,7 +10694,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10742,10 +10742,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<FindTextDataFunctor>(FindTextDataFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -10989,8 +10989,8 @@ namespace ns_BSTArray_ForEach_GetBestLightFunctor {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }  // namespace BSContainer
 
@@ -11034,11 +11034,11 @@ BSContainer::ForEachResult InventoryScoringFunctor_operator_call(GetBestLightFun
 BSContainer::ForEachResult BSTArray_ForEach_GetBestLightFunctor(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>* inventoryArray,
                                         GetBestLightFunctor* functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem* it = inventoryArray->begin(), *itEnd = inventoryArray->end(); it != itEnd; ++it)
     {
         result = InventoryScoringFunctor_operator_call(functor, it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -11530,8 +11530,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -11540,7 +11540,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -11625,7 +11625,7 @@ struct InitWornFunctor {
                 }
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     uint8_t pad00[0x8];
@@ -11642,10 +11642,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<InitWornFunctor>(InitWornFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -12506,8 +12506,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12574,7 +12574,7 @@ struct ContainerVisitor
         {
             *localOwner->total += itemArg->SumStackCounts();
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -12596,13 +12596,13 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const ContainerV
         ContainerObject* entry = pContainerObjectsA[i];
         if (entry)
         {
-            if (arFunc(entry) == BSContainer::kAbort)
+            if (arFunc(entry) == BSContainer::Stop)
             {
-                return BSContainer::kAbort;
+                return BSContainer::Stop;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_12f4dc6f
 
@@ -12612,8 +12612,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -12688,7 +12688,7 @@ BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_1ebd4f6f(T
 			functor->pObject = 0;
 		}
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_1ebd4f6f
 
@@ -12703,8 +12703,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12765,7 +12765,7 @@ public:
             bFound = true;
         else if (!bSkipRefHandleCheck)
             arItem.ForEachExtraList(*this);
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     uint32_t uiSearchForID;       // 00
@@ -12778,7 +12778,7 @@ struct ForEachContainerObjectFindFormID
 {
     BSContainer::ForEachResult operator()(ContainerObject* apObject) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apObject)
         {
             rItem.SetFromContainerObject(apObject->pObj, apObject->i_count);
@@ -12806,12 +12806,12 @@ public:
 template <class T>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const T& arFunc)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
         ContainerObject* pObject = pContainerObjectsA[i];
         eresult = arFunc(pObject);
-        if (eresult != BSContainer::kContinue)
+        if (eresult != BSContainer::Continue)
             i = uiNumContainerObjects;
     }
     return eresult;
@@ -12882,8 +12882,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12926,7 +12926,7 @@ struct Lambda_63fc9b834b1d800de286947d5b4937f8
 
     BSContainer::ForEachResult operator()(ContainerObject* entry) const
     {
-        BSContainer::ForEachResult result = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (entry)
         {
             uint32_t count = entry->i_count;
@@ -12941,11 +12941,11 @@ struct Lambda_63fc9b834b1d800de286947d5b4937f8
                 }
                 stack->uiCount = count;
             }
-            result = BSContainer::FOR_EACH_CONTINUE;
+            result = BSContainer::Continue;
             if (item->pObject == functor->ref->form)
             {
                 BGSInventoryItem_ForEachExtraList_TESObjectREFR_FindRefFunctor(item, functor);
-                result = BSContainer::FOR_EACH_STOP;
+                result = BSContainer::Stop;
             }
         }
         return result;
@@ -12965,11 +12965,11 @@ public:
 // src: PC_PDB_2019 0x14041e2f0
 BSContainer::ForEachResult TESContainer::TESContainer_ForEachContainerObject_lambda_63fc9b83(Lambda_63fc9b834b1d800de286947d5b4937f8 const& arFunc)
 {
-    BSContainer::ForEachResult eresult = BSContainer::FOR_EACH_CONTINUE;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
         eresult = arFunc(pContainerObjectsA[i]);
-        if (eresult != BSContainer::FOR_EACH_CONTINUE)
+        if (eresult != BSContainer::Continue)
         {
             i = uiNumContainerObjects;
         }
@@ -13252,7 +13252,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_6f174649(TESContainer* conta
 // @f4 0x14041e520  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_78193e8b {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESBoundObject {};
@@ -13291,7 +13291,7 @@ public:
     {
         if (!pTargetObj || pTargetObj == current.pObject)
             current.ForEachExtraList(*this);
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -13316,7 +13316,7 @@ struct lambda_78193e8b5be37364e6f477ea2835835e {
     FindOutfitFunctor& functor;
 
     BSContainer::ForEachResult operator()(const ContainerObject* entry) const {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (entry) {
             unsigned int count = entry->i_count;
             BGSInventoryItem& current = item;
@@ -13334,10 +13334,10 @@ template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
     using namespace BSContainer;
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
         result = arFunc(pContainerObjectsA[i]);
-        if (result != kContinue)
+        if (result != Continue)
             i = uiNumContainerObjects;
     }
     return result;
@@ -13555,8 +13555,8 @@ namespace BSContainer
 // src: PC_PDB_2019
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -13683,7 +13683,7 @@ struct InitWornContainerObject
     {
         rItem.SetObject(apObject->pObj, apObject->i_count);
         rFunctor(rItem);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSInventoryItem& rItem;
@@ -13709,11 +13709,11 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const InitWornCo
         ContainerObject* pObject = pContainerObjectsA[i];
         if (pObject)
         {
-            if (arFunc(pObject) == BSContainer::kStop)
-                return BSContainer::kStop;
+            if (arFunc(pObject) == BSContainer::Stop)
+                return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_ac7e0394
 
@@ -13834,8 +13834,8 @@ extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_c493f158(TESConta
 namespace ns_TESContainer_ForEachContainerObject_lambda_d0eca752 {
 // Result of one visit in a for-each walk: stop the walk or go on to the next element.
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct ExtraDataList;
@@ -13891,10 +13891,10 @@ struct TESContainer {
 // on it; the walk stops at the first entry for which the search finds a stack.
 ForEachResult TESContainer_ForEachContainerObject_lambda_d0eca752(TESContainer* container, EntryVisitor* arFunc)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (uint32_t i = 0; i < container->uiNumContainerObjects; ++i) {
         ContainerObject* entry = container->pContainerObjectsA[i];
-        ForEachResult visit = kContinue;
+        ForEachResult visit = Continue;
         if (entry) {
             uint32_t count = entry->i_count;
             BGSInventoryItem* item = arFunc->ritem;
@@ -13905,25 +13905,25 @@ ForEachResult TESContainer_ForEachContainerObject_lambda_d0eca752(TESContainer* 
             FindLeveledItemObjectFunctor* search = arFunc->arFunctor;
             search->pCurrentItem = arFunc->ritem;
             search->uiStackID = 0;
-            ForEachResult step = kContinue;
+            ForEachResult step = Continue;
             Stack* stack = search->pCurrentItem->spStackData;
-            while (step == kContinue && stack) {
+            while (step == Continue && stack) {
                 if (ExtraDataList_GetExtraLevelItemFormID(stack->spExtra) == search->iLevItemFormID) {
                     search->pFoundObj = search->pCurrentItem->pObject;
                     search->uiCount = stack->uiCount;
-                    step = kStop;
+                    step = Stop;
                 } else {
                     ++search->uiStackID;
                     search->pFoundObj = NULL;
                     search->uiCount = 0;
-                    step = kContinue;
+                    step = Continue;
                 }
                 stack = stack->spNextStack;
             }
-            visit = search->pFoundObj == NULL ? kContinue : kStop;
+            visit = search->pFoundObj == NULL ? Continue : Stop;
         }
         result = visit;
-        if (result != kContinue) {
+        if (result != Continue) {
             i = container->uiNumContainerObjects;
         }
     }
@@ -14354,8 +14354,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14422,25 +14422,25 @@ struct TESContainer : BaseFormComponent
 
 inline BSContainer::ForEachResult GoldCountVisitor::operator()(const BGSInventoryItem& item) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (TESContainer::IsGold(item.pObject))
     {
         goldCount = item.SumStackCounts();
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
     }
     return result;
 }
 
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const ContainerGoldCountVisitor& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
-        BSContainer::ForEachResult eObjectResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eObjectResult = BSContainer::Continue;
         if (pContainerObjectsA[i])
             eObjectResult = arFunc(*pContainerObjectsA[i]);
         eResult = eObjectResult;
-        if (eObjectResult != BSContainer::kContinue)
+        if (eObjectResult != BSContainer::Continue)
             i = uiNumContainerObjects;
     }
     return eResult;
@@ -14459,8 +14459,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14520,7 +14520,7 @@ struct ForEachContainerObjectAddToList
 {
     BSContainer::ForEachResult operator()(ContainerObject* apObject) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apObject)
         {
             rItem.SetFromContainerObject(apObject->pObj, apObject->i_count);
@@ -14551,12 +14551,12 @@ public:
 template <class T>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const T& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
         ContainerObject* pObject = pContainerObjectsA[i];
         eResult = arFunc(pObject);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             i = uiNumContainerObjects;
     }
     return eResult;
@@ -14910,8 +14910,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -15025,7 +15025,7 @@ public:
     public:
         BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack* apStack)
         {
-            BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             bool bAnyStack = uiStackID == (unsigned int)-1;
             if (!bAnyStack && uiStackID)
             {
@@ -15035,7 +15035,7 @@ public:
             {
                 bEquipped = (apStack->usFlags & 7) != 0;
                 if (bEquipped || !bAnyStack)
-                    eResult = BSContainer::FER_STOP;
+                    eResult = BSContainer::Stop;
             }
             return eResult;
         }
@@ -15068,8 +15068,8 @@ void TESObjectREFR::ForEachEquippedItem(T& arFunctor) const
         if (BGSInventoryItem_IsEquipped_uint(&*it, 0) && it->pObject == arFunctor.pObject)
         {
             BGSInventoryItem::Stack* pStack = it->pStackData;
-            BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-            for (; eResult == BSContainer::FER_CONTINUE && pStack; pStack = pStack->pNextStack)
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            for (; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
                 eResult = arFunctor(pStack);
             break;
         }
@@ -15161,7 +15161,7 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESBoundObject;
@@ -15185,10 +15185,10 @@ public:
 // src: PC_PDB_2019 0x14041fa30
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<CollectUsedUniqueIDsVisitor>(CollectUsedUniqueIDsVisitor& arFunctor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const Stack* pstack = spStackData;
-    while (eResult == BSContainer::kContinue && pstack) {
-        eResult = arFunctor(pstack->spExtra) ? BSContainer::kContinue : BSContainer::kStop;
+    while (eResult == BSContainer::Continue && pstack) {
+        eResult = arFunctor(pstack->spExtra) ? BSContainer::Continue : BSContainer::Stop;
         pstack = pstack->spNextStack;
     }
     return eResult;
@@ -15298,7 +15298,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(FindFo
 
 // @f4 0x14041fbd0  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_FindOutfitFunctor {
-namespace BSContainer { enum ForEachResult { kContinue = 0, kStop = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 class BSExtraData { public: char unk00[0x18]; unsigned int iID; };
 class ExtraDataList { public: char unk00[8]; BaseExtraList ExtraData; BSReadWriteLock ExtraRWLock; };
 struct FindOutfitFunctor { const BGSOutfit* rOutfit; void* pTargetObj; unsigned char bFound; };
@@ -15316,7 +15316,7 @@ public:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindOutfitFunctor>(FindOutfitFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kStop;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     Stack* pstack = spStackData;
     while (pstack)
     {
@@ -15334,8 +15334,8 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindOutfitFunctor>
             bFound = false;
         arFunctor.bFound = (unsigned char)bFound;
         pstack = pstack->spNextStack;
-        eResult = ((unsigned char)bFound != 0) ? BSContainer::kContinue : BSContainer::kStop;
-        if (eResult == BSContainer::kStop)
+        eResult = ((unsigned char)bFound != 0) ? BSContainer::Stop : BSContainer::Continue;
+        if (eResult == BSContainer::Continue)
             continue;
         break;
     }
@@ -15351,8 +15351,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -15410,11 +15410,11 @@ class TESObjectREFR::FindRefFunctor
 public:
     BSContainer::ForEachResult operator()(ExtraDataList* apList)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apList->GetOriginalReferenceHandle() == MakeRefHandle(&rRef))
         {
             bFound = true;
-            eResult = BSContainer::FER_STOP;
+            eResult = BSContainer::Stop;
         }
         else
         {
@@ -15451,8 +15451,8 @@ public:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<TESObjectREFR::FindRefFunctor>(TESObjectREFR::FindRefFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (Stack* pstack = spStackData; eResult == BSContainer::FER_CONTINUE && pstack; pstack = pstack->spNextStack)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (Stack* pstack = spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack)
         eResult = arFunctor(pstack->spExtra);
     return eResult;
 }
@@ -15509,8 +15509,8 @@ class TESObjectREFR;
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -15573,13 +15573,13 @@ public:
 
         BSContainer::ForEachResult operator()(ExtraDataList* apList)
         {
-            BSContainer::ForEachResult result = BSContainer::kContinue;
+            BSContainer::ForEachResult result = BSContainer::Continue;
             BSExtraData* pExtra = GetOutfitItemExtraData(apList);
             if (pExtra && static_cast<ExtraOutfitItem*>(pExtra)->iID == uiOutfitID) {
                 SecondData kData;
                 SetSecondDataFn(apList, uiStackIndex, kData);
                 OutfitObjectCollectionA.Add(pCurrentObject, kData);
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
             } else {
                 ++uiStackIndex;
             }
@@ -15619,8 +15619,8 @@ public:
 
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(TESObjectREFR::HandleOutfitItemsFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (Stack* pstack = spStackData; result == BSContainer::kContinue && pstack; pstack = pstack->spNextStack) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = arFunctor(pstack->spExtra);
     }
     return result;
@@ -17583,8 +17583,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -17593,7 +17593,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -17642,7 +17642,7 @@ struct UniqueStack7f190115 {
         if (self != &stack && stack.uiCount != 0 && self->HaveEquivalentStackData(&stack)) {
             unique = false;
         }
-        return unique ? BSContainer::kContinue : BSContainer::kStop;
+        return unique ? BSContainer::Continue : BSContainer::Stop;
     }
 
     const InventoryStackState*& self;
@@ -17653,9 +17653,9 @@ struct UniqueStack7f190115 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_7f190115<UniqueStack7f190115>(UniqueStack7f190115& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* stack = spStackData;
-    while (result == BSContainer::kContinue && stack) {
+    while (result == BSContainer::Continue && stack) {
         result = functor(*stack);
         stack = stack->spNextStack;
     }
@@ -17689,8 +17689,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -17699,7 +17699,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -17782,7 +17782,7 @@ struct FindRefStackE49b2a42 {
         } else {
             ++index;
         }
-        return found == -1 ? BSContainer::kContinue : BSContainer::kStop;
+        return found == -1 ? BSContainer::Continue : BSContainer::Stop;
     }
 
     const BSPointerHandle<TESObjectREFR>& handle;
@@ -17794,9 +17794,9 @@ struct FindRefStackE49b2a42 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_e49b2a42<FindRefStackE49b2a42>(FindRefStackE49b2a42& functor)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (eresult == BSContainer::kContinue && pstack) {
+    while (eresult == BSContainer::Continue && pstack) {
         eresult = functor(*pstack);
         pstack = pstack->spNextStack;
     }
@@ -17830,8 +17830,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -17840,7 +17840,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -17887,7 +17887,7 @@ struct CountInventoryFunctor {
                 count += n < 1 ? 1 : n;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     TESBoundObject* object;
@@ -17900,9 +17900,9 @@ struct CountInventoryFunctor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CountInventoryFunctor>(CountInventoryFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = functor(*pstack);
         pstack = pstack->spNextStack;
     }
@@ -18984,8 +18984,8 @@ namespace ns_TraverseAttachReferences_lambda_df62b8da {
 // src: PDB 1.10.155 -- TESObjectREFR::FinishLoadGame traversal lambda
 enum BSVisitControl {
     kVisitContinue = 0,
-    kVisitStop = 1,
-    kVisitSkip = 2
+    Stop = 1,
+    SkipChildren = 2
 };
 
 class NiRefObject {
@@ -19041,12 +19041,12 @@ int TraverseAttachReferences_lambda_df62b8da(TESObjectREFR* apRefr, VisitVisitor
         unsigned int active = IAnimationGraphManagerHolder_HasAnimationGraphManager(apRefr->graphHolder);
         *arFunc->animGraphInAttachHier = static_cast<unsigned char>(active);
         int etraversal = *arFunc->animGraphInAttachHier != NVAPI_INACTIVE;
-        if (etraversal == kVisitSkip)
+        if (etraversal == SkipChildren)
             return BSVisit::Continue;
 
         link = ExtraDataList_GetAttachRefChildren(apRefr->spExtraList);
         while (link != nullptr) {
-            if (etraversal == kVisitStop)
+            if (etraversal == Stop)
                 break;
             spattachChild.m_pObject = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(link, &spattachChild);
@@ -19463,9 +19463,9 @@ namespace BSVisit
 {
     enum BSVisitControl
     {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1,
-        BSVISIT_SKIP_CHILDREN = 2
+        Continue = 0,
+        Stop = 1,
+        SkipChildren = 2
     };
 }
 
@@ -19483,11 +19483,11 @@ struct FindNodeLambda
 
     BSVisit::BSVisitControl operator()(NiAVObject* apAVObject) const
     {
-        BSVisit::BSVisitControl eResult = BSVisit::BSVISIT_CONTINUE;
+        BSVisit::BSVisitControl eResult = BSVisit::Continue;
         if (apAVObject->m_kName.pData == FixedStrings_strLimbNodeName.pData)
         {
             pdismemberedLimbsRoot = apAVObject;
-            eResult = BSVisit::BSVISIT_SKIP_CHILDREN;
+            eResult = BSVisit::SkipChildren;
         }
         else
         {
@@ -19504,13 +19504,13 @@ namespace BSVisit
     // src: PC_PDB_2019 0x140423580
     BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apAVObject, const FindNodeLambda& visitor)
     {
-        BSVisitControl econtrol = BSVISIT_CONTINUE;
+        BSVisitControl econtrol = Continue;
         if (apAVObject)
         {
             econtrol = visitor(apAVObject);
-            if (econtrol == BSVISIT_SKIP_CHILDREN)
+            if (econtrol == SkipChildren)
             {
-                econtrol = BSVISIT_CONTINUE;
+                econtrol = Continue;
             }
             else
             {
@@ -19518,7 +19518,7 @@ namespace BSVisit
                 if (pnode)
                 {
                     const unsigned int icount = pnode->m_kChildren.GetSize();
-                    for (unsigned int i = 0; i < icount && econtrol != BSVISIT_STOP; ++i)
+                    for (unsigned int i = 0; i < icount && econtrol != Stop; ++i)
                         econtrol = TraverseScenegraphAVObjects(pnode->m_kChildren.GetAt(i), visitor);
                 }
             }
@@ -20272,9 +20272,9 @@ namespace BSVisit
 {
 enum BSVisitControl
 {
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
+    Continue = 0,
+    Stop = 1,
+    SkipChildren = 2
 };
 }
 
@@ -20351,7 +20351,7 @@ struct FindNPCollisionVisitor
     BSVisit::BSVisitControl operator()(NiCollisionObject* apCollisionObject) const
     {
         *pcolObj = apCollisionObject;
-        return *pcolObj != 0 ? BSVisit::kStop : BSVisit::kContinue;
+        return *pcolObj != 0 ? BSVisit::Stop : BSVisit::Continue;
     }
 };
 
@@ -20359,7 +20359,7 @@ struct FindNPCollisionVisitor
 // BSVisit::TraverseScenegraphNPCollision<<lambda_cdd2bb87b239c9bcd6ebe5cfff6b9008> > in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): BSVisit::TraverseScenegraphNPCollision<<lambda_cdd2bb87b239c9bcd6ebe5cfff6)
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a(NiAVObject* apAVObject, const FindNPCollisionVisitor& visitor)
 {
-    BSVisit::BSVisitControl eResult = BSVisit::kContinue;
+    BSVisit::BSVisitControl eResult = BSVisit::Continue;
     if (apAVObject)
     {
         NiCollisionObject* pCollisionObject = apAVObject->m_spCollisionObject;
@@ -20367,9 +20367,9 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a(Ni
         {
             eResult = visitor(pCollisionObject);
         }
-        if (eResult == BSVisit::kSkipChildren)
+        if (eResult == BSVisit::SkipChildren)
         {
-            eResult = BSVisit::kContinue;
+            eResult = BSVisit::Continue;
         }
         else
         {
@@ -20377,7 +20377,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a(Ni
             if (pNode)
             {
                 uint32_t uiCount = pNode->m_children.GetSize();
-                for (uint32_t i = 0; i < uiCount && eResult != BSVisit::kStop; ++i)
+                for (uint32_t i = 0; i < uiCount && eResult != BSVisit::Stop; ++i)
                 {
                     eResult = BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a(pNode->m_children.GetAt(i), visitor);
                 }
@@ -20394,9 +20394,9 @@ namespace BSVisit
 {
 enum BSVisitControl
 {
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
+    Continue = 0,
+    Stop = 1,
+    SkipChildren = 2
 };
 }
 
@@ -20473,14 +20473,14 @@ struct FindNPCollisionVisitor
     BSVisit::BSVisitControl operator()(NiCollisionObject* apCollisionObject) const
     {
         *ppCollisionObject = apCollisionObject;
-        return *ppCollisionObject != 0 ? BSVisit::kStop : BSVisit::kContinue;
+        return *ppCollisionObject != 0 ? BSVisit::Stop : BSVisit::Continue;
     }
 };
 
 // src: PC_PDB_2019 0x140424040
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(NiAVObject* apAVObject, const FindNPCollisionVisitor& visitor)
 {
-    BSVisit::BSVisitControl econtrol = BSVisit::kContinue;
+    BSVisit::BSVisitControl econtrol = BSVisit::Continue;
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
@@ -20488,9 +20488,9 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(Ni
         {
             econtrol = visitor(pcolObj);
         }
-        if (econtrol == BSVisit::kSkipChildren)
+        if (econtrol == BSVisit::SkipChildren)
         {
-            econtrol = BSVisit::kContinue;
+            econtrol = BSVisit::Continue;
         }
         else
         {
@@ -20498,7 +20498,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(Ni
             if (pnode)
             {
                 uint32_t icount = pnode->m_children.GetSize();
-                for (uint32_t i = 0; i < icount && econtrol != BSVisit::kStop; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != BSVisit::Stop; ++i)
                 {
                     econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_cdd2bb87(pnode->m_children.GetAt(i), visitor);
                 }

@@ -918,8 +918,8 @@ namespace BSGraphics
     // How the renderer samples a texture bound to an effect input slot.
     enum TextureFilterMode : int
     {
-        TF_Nearest = 0,
-        TF_Linear = 1
+        TEXTURE_FILTER_MODE_NEAREST = 0,
+        TEXTURE_FILTER_MODE_BILERP = 1
     };
 }
 
@@ -1104,9 +1104,9 @@ namespace BSGraphics
 {
     enum TextureFilterMode
     {
-        TF_None,
-        TF_Point,
-        TF_Linear,
+        TEXTURE_FILTER_MODE_NEAREST,
+        TEXTURE_FILTER_MODE_BILERP,
+        TEXTURE_FILTER_MODE_TRILERP,
         TF_Anisotropic
     };
 }

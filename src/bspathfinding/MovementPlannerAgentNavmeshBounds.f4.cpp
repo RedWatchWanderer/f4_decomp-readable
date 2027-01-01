@@ -69,7 +69,7 @@ struct BSWriteLockPolicy {
 // src: PC_PDB_2019, MovementPathManagerAgentReturnData layout
 struct MovementPathManagerAgentReturnData {
     enum AGENT_RESULT {
-        kContinue = 0,
+        CONTINUE_PATHING = 0,
         SHOULD_REPATH = 3
     };
 
@@ -223,7 +223,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
     MovementPathManagerAgentReturnData& arReturnData)
 {
     BSAutoLock<BSReadWriteLock, BSWriteLockPolicy> lock(Lock);
-    arReturnData.eResult = MovementPathManagerAgentReturnData::kContinue;
+    arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
     fTimeSinceLastRequest += arUpdateData.fTimeDelta;
 
     const IMovementQueryPathingState* pathingState = static_cast<const IMovementQueryPathingState*>(

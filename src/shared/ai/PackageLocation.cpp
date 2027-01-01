@@ -1467,8 +1467,8 @@ public:
 };
 
 enum PACK_LOC_TYPE : signed char {
-    kInCell = 1,
-    kEditorLocation = 13
+    PLT_CELL = 1,
+    PLT_EDITOR_CELL = 13
 };
 
 class PackageLocation {
@@ -1486,12 +1486,12 @@ private:
 TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& arActor) const {
     TESObjectCELL* presultCell = 0;
     switch (eLocType) {
-    case kInCell:
+    case PLT_CELL:
         if (cell) {
             presultCell = (cell->cellFlags & TESObjectCELL::kInterior) != 0 ? cell : 0;
         }
         break;
-    case kEditorLocation:
+    case PLT_EDITOR_CELL:
         return arActor.GetEditorLocationInteriorCell();
     }
     return presultCell;
@@ -1647,20 +1647,20 @@ private:
 // src: modding-community facts (the values, named after the editor's list of package location types)
 enum PACK_LOC_TYPE
 {
-    PACK_LOC_NEAR_REFERENCE = 0,
-    PACK_LOC_IN_CELL = 1,
-    PACK_LOC_NEAR_PACKAGE_START = 2,
-    PACK_LOC_NEAR_EDITOR_LOCATION = 3,
-    PACK_LOC_OBJECT_ID = 4,
-    PACK_LOC_NEAR_LINKED_REFERENCE = 6,
-    PACK_LOC_AT_PACKAGE_LOCATION = 7,
-    PACK_LOC_ALIAS_REFERENCE = 8,
-    PACK_LOC_ALIAS_LOCATION = 9,
-    PACK_LOC_TARGET = 10,
-    PACK_LOC_TARGET_LOCATION = 11,
-    PACK_LOC_NEAR_SELF = 12,
-    PACK_LOC_NEAR_EDITOR_LOCATION_CELL = 13,
-    PACK_LOC_ALIAS_REF_COLLECTION = 14
+    PLT_REFERENCE = 0,
+    PLT_CELL = 1,
+    PLT_CURRLOC = 2,
+    PLT_EDITORLOC = 3,
+    PLT_OBJECT = 4,
+    PLT_LINKEDREF = 6,
+    PLT_FIRSTLOC = 7,
+    PLT_REF_ALIAS = 8,
+    PLT_LOC_ALIAS = 9,
+    PLT_INTERRUPT_DATA = 10,
+    PLT_PACK_DATA_TARGET = 11,
+    PLT_SELF = 12,
+    PLT_EDITOR_CELL = 13,
+    PLT_REF_COLLECTION = 14
 };
 
 // src: reasoned name (the handle that stands for no reference, kept by the game as a data object of its own)
@@ -1680,7 +1680,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetLocRefHandle() const
     {
         BSPointerHandle<TESObjectREFR> hRef(BSUntypedPointerHandle_21_5_hNull);
-        if (eLocType == PACK_LOC_NEAR_REFERENCE)
+        if (eLocType == PLT_REFERENCE)
             hRef.m_handle.m_handle = iRefHandle;
         return hRef;
     }
@@ -1704,33 +1704,33 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
     // package-start branch first the function compiles to different code, 8 bytes shorter (that branch then
     // stands at the top with a return of its own); as a case of the switch it is 12 or 16 bytes shorter (the
     // type is then not compared by itself ahead of the switch).
-    if (eLocType != PACK_LOC_NEAR_PACKAGE_START) {
+    if (eLocType != PLT_CURRLOC) {
         // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
         // function compiles to different code, 4 bytes shorter.
         switch (eLocType) {
-        case PACK_LOC_NEAR_REFERENCE: {
+        case PLT_REFERENCE: {
             // The reference the location names. The reference the lookup added is dropped again before the
             // pointer is returned.
             BSScopedHandleRef<TESObjectREFR> spref(GetLocRefHandle());
             pRef = spref;
             break;
         }
-        case PACK_LOC_NEAR_LINKED_REFERENCE:
+        case PLT_LINKEDREF:
             // The linked reference of the actor; it is asked for a second time once it is known to exist.
             if (apActor && apActor->GetLinkedRef(0))
                 pRef = apActor->GetLinkedRef(0);
             break;
-        case PACK_LOC_NEAR_EDITOR_LOCATION:
-        case PACK_LOC_NEAR_EDITOR_LOCATION_CELL:
+        case PLT_EDITORLOC:
+        case PLT_EDITOR_CELL:
             // The actor itself, when there is one.
             if (apActor)
                 pRef = apActor;
             break;
-        case PACK_LOC_NEAR_SELF:
+        case PLT_SELF:
             // The actor itself, null or not.
             pRef = apActor;
             break;
-        case PACK_LOC_OBJECT_ID:
+        case PLT_OBJECT:
         case PLT_TYPE: {
             // The object the process of the actor picked as the location, else the actor itself.
             BSScopedHandleRef<TESObjectREFR> spref(apActor->pCurrentProcess->GetGenericLocation());

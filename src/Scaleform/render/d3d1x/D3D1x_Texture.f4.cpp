@@ -413,7 +413,7 @@ template<class T> struct List {
 
 namespace Render {
 enum WrapMode { Wrap_Repeat, Wrap_Clamp, Wrap_Count };
-enum SampleMode { Sample_Point, Sample_Linear, Sample_Count };
+enum SampleMode { Sample_Point, Sample_Shift, Sample_Count };
 
 struct ImageFillMode {
     uint8_t Fill;

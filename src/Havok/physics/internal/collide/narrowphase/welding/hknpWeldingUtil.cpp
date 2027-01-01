@@ -37,7 +37,7 @@ public:
 	enum FlagsEnum
 	{
 		IS_CONVEX_SHAPE = 1 << 0,
-		IS_QUAD = 1 << 12
+		IS_QUAD_SHAPE = 1 << 12
 	};
 
 	// Slots between hkReferencedObject and getLeafShapes are unused here.
@@ -195,7 +195,7 @@ struct hknpShapeCollector
 			triangle->m_convexRadius = m_convexRadius;
 			triangle->m_flags = flags;
 			triangle->m_userData = m_parentShape->m_userData;
-			if ( !( flags & hknpShape::IS_QUAD ) )
+			if ( !( flags & hknpShape::IS_QUAD_SHAPE ) )
 			{
 				hkVector4f* vertices = triangle->m_vertices.begin();
 				vertices[3] = vertices[0];
@@ -666,7 +666,7 @@ public:
 
 class hknpWeldingUtil {
 public:
-    enum motionWeldSetupResult { SUCCESS, PENETRATING, VELOCITY_TOO_LOW, BEYOND_CAST };
+    enum motionWeldSetupResult { SUCCESS, PENETRATING, VELOCITY_TOO_LOW, FURTHER_THAN_CAST_DISTANCE };
     static motionWeldSetupResult setupMotionWeldConfigBodyB(const hknpCdBody&, const hknpCdBodyBase&,
         const hknpManifold&, const hkSimdFloat32&, hkcdWeldingUtil::MotionWeldConfig*, hkcdVertex*, hknpShapeCollector*);
 };
@@ -686,7 +686,7 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
     hkSimdFloat32 inverse;
     inverse.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(projection);
     if ((gskDistance * inverse + tolerance).isGreater(config->m_maxAllowedTotalCastDistance))
-        return BEYOND_CAST;
+        return FURTHER_THAN_CAST_DISTANCE;
     const hknpShape* shapeB = cdBodyB.m_rootShape;
     const hkTransformf* trB;
     if (shapeB->m_dispatchType == hknpCollisionDispatchType::COMPOSITE) {

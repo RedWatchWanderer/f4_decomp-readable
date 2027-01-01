@@ -1431,7 +1431,7 @@ struct BigObject {
 
 extern __declspec(thread) BigObject* CombatBehaviorController_pCurrentThread;
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct Lambda_6c9e92a3ac8059111caa1eac5ddce15f {
     BSContainer::ForEachResult operator()(Actor* apTarget) const;
@@ -1467,7 +1467,7 @@ BSContainer::ForEachResult Lambda_6c9e92a3ac8059111caa1eac5ddce15f::operator()(A
             }
         }
     }
-    return __this->pAttackData == nullptr ? BSContainer::kContinue : BSContainer::kStop;
+    return __this->pAttackData == nullptr ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_CombatBehaviorMelee_lambda_6c9e92a3_operator_call
 

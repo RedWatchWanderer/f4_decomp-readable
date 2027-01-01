@@ -1184,8 +1184,8 @@ void ContainerMenuBase_lambda_6b86165f_helper_func_cdecl(void* apItem1, uint32_t
 namespace ns_ContainerMenuBase_lambda_3a6dacf1_operator_call {
 namespace BSContainer {
 	enum ForEachResult {
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -1244,7 +1244,7 @@ BSContainer::ForEachResult ContainerItemLambda::operator()(const InventoryItem& 
 			continue;
 		break;
 	}
-	return *hasJunk ? BSContainer::kStop : BSContainer::kContinue;
+	return *hasJunk ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_3a6dacf1_operator_call
 
@@ -1849,7 +1849,7 @@ struct EntryList {
     }
   }
 };
-enum VisitControl { Continue = 1 };
+enum VisitControl { TimedOut = 1 };
 struct CollectInventoryStacks {
   EntryList &processedStacksA;
   unsigned short &uistackID;
@@ -1881,7 +1881,7 @@ VisitControl CollectInventoryStacks::operator()(Stack &arStack) const {
     BSTArrayBase_dtor(&newEntryInfo.Second.base);
   }
   ++uistackID;
-  return Continue;
+  return TimedOut;
 }
 }   // namespace ns_ContainerMenuBase_lambda_24ffc356_operator_call
 
@@ -2281,7 +2281,7 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_b3c08ac7 {
 // TESContainer::ForEachContainerObject, instantiated for a functor that
 // records each object into an entry and stops once the entry is found.
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 class TESBoundObject;
 struct ContainerObject {
@@ -2316,10 +2316,10 @@ struct TESContainer {
 };
 
 ForEachResult TESContainer_ForEachContainerObject_lambda_b3c08ac7(TESContainer* self, ContainerFunc& arFunc) {
-    ForEachResult eResult = kContinue;
+    ForEachResult eResult = Continue;
     for (uint32_t i = 0; i < self->uiNumContainerObjects; ++i) {
         ContainerObject* pObject = self->pContainerObjectsA[i];
-        ForEachResult eLocal = kContinue;
+        ForEachResult eLocal = Continue;
         if (pObject) {
             uint32_t uiCount = pObject->i_count;
             BGSInventoryItem* pEntry = arFunc.ritem;
@@ -2330,7 +2330,7 @@ ForEachResult TESContainer_ForEachContainerObject_lambda_b3c08ac7(TESContainer* 
             eLocal = (ForEachResult)!*pCheck->bplayerOwned;
         }
         eResult = eLocal;
-        if (eLocal != kContinue) i = self->uiNumContainerObjects;
+        if (eLocal != Continue) i = self->uiNumContainerObjects;
     }
     return eResult;
 }
@@ -2587,7 +2587,7 @@ struct EntryList {
     }
   }
 };
-enum VisitControl { Continue = 1 };
+enum VisitControl { TimedOut = 1 };
 struct lambda_24ffc3563a4f51455df628a8d59cdda0 {
   EntryList &entries;
   unsigned short &stackIndex;
@@ -2618,7 +2618,7 @@ inline VisitControl lambda_24ffc3563a4f51455df628a8d59cdda0::operator()(Stack &a
     BSTArrayBase_dtor(&newEntryInfo.indices.base);
   }
   ++stackIndex;
-  return Continue;
+  return TimedOut;
 }
 
 class BGSInventoryItem {
@@ -2630,8 +2630,8 @@ public:
 
 // src: PC_PDB_2019 0x140b0f3b0
 template <class T> VisitControl BGSInventoryItem::ForEachStack(const T &arFunctor) const {
-  VisitControl eResult = Continue;
-  for (Stack *pStack = spStackData; eResult == Continue && pStack; pStack = pStack->spNextStack)
+  VisitControl eResult = TimedOut;
+  for (Stack *pStack = spStackData; eResult == TimedOut && pStack; pStack = pStack->spNextStack)
     eResult = arFunctor(*pStack);
   return eResult;
 }

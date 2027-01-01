@@ -32,7 +32,7 @@ struct WeakProxy
 class Value
 {
 public:
-    enum KindType { kNamespace = 9, kString = 10, kLastObj = 15, kLastClosure = 17 };
+    enum KindType { kClassTraits = 9, kString = 10, kThunkFunction = 15, kVTableIndClosure = 17 };
     __forceinline Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), V1(other.V1), V2(other.V2)
     {
@@ -40,7 +40,7 @@ public:
             other.AddRef();
     }
     __forceinline int GetKind() const { return (int)(Flags & 0x1f); }
-    __forceinline bool IsRefCounted() const { return GetKind() > kNamespace; }
+    __forceinline bool IsRefCounted() const { return GetKind() > kClassTraits; }
     __forceinline bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     __forceinline void SetWith(bool) { Flags &= ~0x100u; }
     __forceinline void AddRef() const

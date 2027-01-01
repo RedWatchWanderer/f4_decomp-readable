@@ -179,8 +179,8 @@ class TESObjectREFR;
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -798,8 +798,8 @@ void* PipboyPlayerInfoData::QDataObject() { return rPlayerInfoObject; }
 namespace ns_PipboyPlayerInfoData_ProcessEvent_LevelIncrease {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -996,7 +996,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const LevelIncrease::Eve
     LockDataGroup();
     *rPlayerInfoObject.GetPrimitiveMember<uint32_t>(PipboyPlayerInfoData_LevelKeySC) = rEvent.uiNewLevel;
     UnlockDataGroup();
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_LevelIncrease
 
@@ -1004,8 +1004,8 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const LevelIncrease::Eve
 namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkPointIncreaseEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1197,7 +1197,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const PerkPointIncreaseE
     LockDataGroup();
     *rPlayerInfoObject.GetPrimitiveMember<uint32_t>(PipboyPlayerInfoData_PerkPointsKeySC) = arEvent._PerkCount;
     UnlockDataGroup();
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkPointIncreaseEvent
 
@@ -1261,7 +1261,7 @@ struct Event {
 };
 }
 
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 
 
 template <class Event>
@@ -1314,7 +1314,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryListEv
         arEvent.ChangeType == Event::kObjectChange) {
         UpdateCarryWeightData();
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_BGSInventoryListEvent
 
@@ -2137,8 +2137,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2233,7 +2233,7 @@ struct CollectEquippedWeaponDamageFunctor
             if ((eIcon < PipboyInventoryData::ICON_AMMO_FIRST || eIcon > PipboyInventoryData::ICON_AMMO_LAST) && bIsWeapon)
                 PipboyInventoryUtils::FillDamageTypeInfo(arItem, pStack, *rpArray);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     DamageTypeArray*& rpDamageTypes;
@@ -2244,11 +2244,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<CollectEquippedWeaponDamageFunctor>(const CollectEquippedWeaponDamageFunctor& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -3457,8 +3457,8 @@ void PipboyPrimitiveValue_char_OnValueChanged(void)
 namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3507,7 +3507,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >::Proce
         BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent
 

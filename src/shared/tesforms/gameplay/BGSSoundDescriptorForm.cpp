@@ -1661,8 +1661,8 @@ namespace MainStatus
 
 enum BSEventNotifyControl
 {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class T>
@@ -1715,7 +1715,7 @@ BSEventNotifyControl AlternatesInitializer::AlternatesInitializer_ProcessEvent(c
         table.m_limit = 0;
     }
 
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_AlternatesInitializer_ProcessEvent
 

@@ -3607,8 +3607,8 @@ void Scaleform_Render_PrimitiveBatch_CalcMeshSizes(RangeView* view, uint32_t* vi
 namespace ns_Scaleform_Render_PrimitiveFillData_CheckVertexFormat {
 // src: PC_PDB_2019 0x14232bee0
 namespace Scaleform { namespace Render {
-enum PrimitiveFillType { PFT_None = 0 };
-enum VertexElementType { VET_C=0x200, VET_E=0x1211, VET_U=0x300, VET_W=0x2211 };
+enum PrimitiveFillType { PrimFill_None = 0 };
+enum VertexElementType { VET_C=0x200, VET_FactorAlpha8=0x1211, VET_U=0x300, VET_T0Weight8=0x2211 };
 struct VertexElement { unsigned int Offset; unsigned int field; };
 struct VertexFormat {
     unsigned int Size; unsigned int pad0; VertexElement* pElements; char pad1[0x10];
@@ -3927,7 +3927,7 @@ typedef struct {
 class PrimitiveBatch {
 public:
     enum BatchType {
-        Batch_None = 0
+        DP_Single = 0
     };
 
     void* pPrev;

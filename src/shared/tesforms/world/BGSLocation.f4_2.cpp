@@ -220,9 +220,9 @@ public:
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_CRITICAL,
+    IO_TASK_PRIORITY_VERY_HIGH,
     IO_TASK_PRIORITY_HIGH,
-    IO_TASK_PRIORITY_MID,
-    IO_TASK_PRIORITY_LOW
+    IO_TASK_PRIORITY_MID
 };
 
 class IOTask
@@ -240,7 +240,7 @@ class TESForm;
 class QueuedPromoteReferencesTask : public IOTask
 {
 public:
-    QueuedPromoteReferencesTask() : IOTask(IO_TASK_PRIORITY_MID, true) {}
+    QueuedPromoteReferencesTask() : IOTask(IO_TASK_PRIORITY_HIGH, true) {}
     virtual ~QueuedPromoteReferencesTask();
 
     BSTArray<TESObjectREFR*> RefDataArray;

@@ -856,8 +856,8 @@ public:
 
 enum ENUM_FORM_ID
 {
-    kWeapon = 43,   // TESObjectWEAP
-    kAmmo = 44      // TESAmmo
+    WEAP_ID = 43,   // TESObjectWEAP
+    AMMO_ID = 44      // TESAmmo
 };
 
 class TESFile;
@@ -1250,7 +1250,7 @@ void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper,
     if (!arParams.bQueueEquip && apEquipper->IsAttacking(equipIndex))
     {
         ENUM_FORM_ID eType = static_cast<ENUM_FORM_ID>(apEquipItem->cFormType);
-        if (eType == kWeapon || eType == kAmmo)
+        if (eType == WEAP_ID || eType == AMMO_ID)
             apEquipper->InterruptAttack();
     }
 

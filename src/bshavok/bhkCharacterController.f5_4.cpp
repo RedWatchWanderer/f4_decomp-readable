@@ -292,7 +292,7 @@ class hknpShape : public hkReferencedObject
     enum FlagsEnum
     {
         IS_COMPOSITE_SHAPE = 1 << 2,
-        IS_QUAD = 1 << 12
+        IS_QUAD_SHAPE = 1 << 12
     };
 
     virtual hknpShapeType::Enum getType() const;
@@ -489,7 +489,7 @@ class hknpShapeCollector
             triangle->m_flags = flags;
             triangle->m_convexRadius = m_convexRadius;
             triangle->m_userData = m_parentShape->m_userData;
-            if (!(flags & hknpShape::IS_QUAD))
+            if (!(flags & hknpShape::IS_QUAD_SHAPE))
             {
                 hkVector4f *vertices = triangle->m_vertices.begin();
                 vertices[3] = vertices[0];

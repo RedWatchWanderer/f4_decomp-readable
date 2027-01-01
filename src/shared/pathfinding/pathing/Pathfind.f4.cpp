@@ -575,7 +575,7 @@ bool Pathing::BuildTeleportDoorPath(const BSPathingLocation& aOrigin, const BSPa
 namespace ns_Pathing_ComputeLowPathDistance {
 
 namespace BSPathing {
-	enum DOOR_LOCK_DISPOSITION { DOOR_LOCK_DISPOSITION_0, DOOR_LOCK_DISPOSITION_1 };
+	enum DOOR_LOCK_DISPOSITION { DOOR_LOCK_DISPOSITION_NORMAL, DOOR_LOCK_DISPOSITION_IGNORELOCKS };
 }
 
 class TeleportPath {
@@ -597,7 +597,7 @@ bool Pathing::ComputeLowPathDistance(BSPathingLocation& aStartLocation, BSPathin
 {
 	TeleportPath tp;
 	bool result;
-	if (BuildLowPath(aStartLocation, aGoalLocation, &tp, 0, BSPathing::DOOR_LOCK_DISPOSITION_1, true)) {
+	if (BuildLowPath(aStartLocation, aGoalLocation, &tp, 0, BSPathing::DOOR_LOCK_DISPOSITION_IGNORELOCKS, true)) {
 		*apReturnDistance = tp.ComputeLength();
 		result = true;
 	} else {
@@ -1181,8 +1181,8 @@ namespace BSCRC32 {
 }
 
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class T>
@@ -1547,7 +1547,7 @@ BSEventNotifyControl Pathing::ProcessEvent(const CellAttachDetachEvent& arEvent,
 {
     BSAutoLock<BSSpinLock> lock(CellCacheLock);
     if ((static_cast<uint8_t>(arEvent.rCell.iFormFlags >> 13) & 1) || (arEvent.eType != CellAttachDetachEvent::kAttach && arEvent.eType != CellAttachDetachEvent::kDetach)) {
-        return kContinue;
+        return Continue;
     }
 
     PathingCellInfo cellInfo;
@@ -1576,7 +1576,7 @@ BSEventNotifyControl Pathing::ProcessEvent(const CellAttachDetachEvent& arEvent,
         LoadedCells.RemoveAt(cellInfo);
     }
 
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_Pathing_ProcessEvent
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -2898,8 +2898,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3004,11 +3004,11 @@ inline BSTArrayIterator<T> EndOf(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 template <class T, class F>
 inline BSContainer::ForEachResult ForEachItem(BSTArray<T, BSTArrayHeapAllocator>& arArray, F& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (BSTArrayIterator<T> kIter = BeginOf(arArray), kEnd = EndOf(arArray); kIter != kEnd; ++kIter)
     {
         eResult = arFunctor(*kIter);
-        if (eResult != BSContainer::CONTINUE)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -3021,7 +3021,7 @@ struct FetchNavmeshPtr
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh>& aspNavmesh)
     {
         AddItem(rArray, aspNavmesh);
-        return BSContainer::CONTINUE;
+        return BSContainer::Continue;
     }
 
     Array& rArray;
@@ -3039,7 +3039,7 @@ public:
         {
             if (!aspNavMesh->IsDeleted())
                 return rFunctor(aspNavMesh);
-            return BSContainer::CONTINUE;
+            return BSContainer::Continue;
         }
 
         F& rFunctor;
@@ -3098,17 +3098,17 @@ public:
  unsigned short usPreferredStartIndex;unsigned char uiFlags;
  bool GetNavMesh(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>&)const;
 };
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {enum ForEachResult {Stop,Continue};}
 namespace {
  template<class Array>struct FetchConnectedNavmeshPtrFunctor {Array& rArray;BSContainer::ForEachResult operator()(const BSNavmeshInfo& arInfo);};
  typedef BSScrapArray<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> > NavmeshArray;
  // src: PC_PDB_2019 0x140773350
  template<>BSContainer::ForEachResult FetchConnectedNavmeshPtrFunctor<NavmeshArray>::operator()(const BSNavmeshInfo& arInfo) {
-  BSContainer::ForEachResult result=BSContainer::kStop;
+  BSContainer::ForEachResult result=BSContainer::Stop;
   BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> spmesh;
   if(arInfo.GetNavMesh(spmesh)&&rArray.Find(spmesh)==~0u) {
    rArray.Add(spmesh);
-   result=BSContainer::kContinue;
+   result=BSContainer::Continue;
   }
   return result;
  }
@@ -3152,17 +3152,17 @@ public:
  unsigned short usPreferredStartIndex;unsigned char uiFlags;
  bool GetNavMesh(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>&)const;
 };
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {enum ForEachResult {Stop,Continue};}
 namespace {
  template<class Array>struct FetchConnectedNavmeshPtrFunctor {Array& rArray;BSContainer::ForEachResult operator()(const BSNavmeshInfo& arInfo);};
  typedef BSTArray<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator> NavmeshArray;
  // src: PC_PDB_2019 0x140773450
  template<>BSContainer::ForEachResult FetchConnectedNavmeshPtrFunctor<NavmeshArray>::operator()(const BSNavmeshInfo& arInfo) {
-  BSContainer::ForEachResult result=BSContainer::kStop;
+  BSContainer::ForEachResult result=BSContainer::Stop;
   BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> spmesh;
   if(arInfo.GetNavMesh(spmesh)&&rArray.Find(spmesh)==~0u) {
    rArray.Add(spmesh);
-   result=BSContainer::kContinue;
+   result=BSContainer::Continue;
   }
   return result;
  }
@@ -3173,8 +3173,8 @@ namespace {
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena {
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -3337,10 +3337,10 @@ template <>
 BSContainer::ForEachResult FetchConnectedNavmeshPtrFunctor<NavmeshArena>::operator()(const BSNavmeshInfo& arInfo)
 {
     BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh;
-    BSContainer::ForEachResult result = BSContainer::kStop;
+    BSContainer::ForEachResult result = BSContainer::Stop;
     if (arInfo.GetNavMesh(spmesh) && Find(rCollection, spmesh, ArrayEqualFunctor<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>>()) == 0xffffffff) {
         rCollection.Add(spmesh);
-        result = BSContainer::kContinue;
+        result = BSContainer::Continue;
     }
     return result;
 }
@@ -3580,8 +3580,8 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -3817,7 +3817,7 @@ struct FetchNavmeshPtrIntoScrapMap {
     __forceinline BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh>& aspNavmesh)
     {
         rMap.SetAt(aspNavmesh->GetID(), aspNavmesh);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh> >& rMap;
@@ -3840,6 +3840,6 @@ BSContainer::ForEachResult NavMeshArray::NonDeletedWrapper<FetchNavmeshPtrIntoSc
 {
     if (!aspNavmesh->IsDeleted())
         rFunctor(aspNavmesh);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshArray_NonDeletedWrapper_FetchNavmeshPtrIntoScrapMap_operator_call

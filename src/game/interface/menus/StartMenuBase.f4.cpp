@@ -432,7 +432,7 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
+    UIMR_HANDLED = 0,
 };
 
 
@@ -502,7 +502,7 @@ public:
 // src: PC_PDB_2019 0x140bbc4b0
 UI_MESSAGE_RESULTS StartMenuBase::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = kMessageResult_Handled;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show: {
         InitMainList();

@@ -283,9 +283,9 @@ namespace BTar
 {
     enum Result
     {
-        kOK = 0,
-        kBadFormat = 1,
-        kReadError = 3
+        SUCCESS = 0,
+        BAD_HEADER = 1,
+        CANT_READ = 3
     };
 }
 
@@ -321,25 +321,25 @@ namespace
 BTar::Result ReadHeader(const BSStorage& aSource, unsigned short& arOutVersion, unsigned short& arOutFileCount)
 {
     unsigned int magicNum = 0;
-    BTar::Result eResult = aSource.ReadT(magicNum) ? BTar::kReadError : BTar::kOK;
-    if (eResult == BTar::kOK)
+    BTar::Result eResult = aSource.ReadT(magicNum) ? BTar::CANT_READ : BTar::SUCCESS;
+    if (eResult == BTar::SUCCESS)
     {
         if (magicNum != 0x52415442)
-            eResult = BTar::kBadFormat;
+            eResult = BTar::BAD_HEADER;
         else
         {
             if (aSource.ReadT(arOutVersion) == BSStorageDefs::kSuccess)
             {
                 if (arOutVersion != 1)
-                    eResult = BTar::kBadFormat;
+                    eResult = BTar::BAD_HEADER;
                 else
                 {
                     if (aSource.ReadT(arOutFileCount))
-                        eResult = BTar::kReadError;
+                        eResult = BTar::CANT_READ;
                 }
             }
             else
-                eResult = BTar::kReadError;
+                eResult = BTar::CANT_READ;
         }
     }
     return eResult;

@@ -396,9 +396,9 @@ class FileFinder
 public:
     enum FILE_LOCATION
     {
-        kNotFound = 0,      // guess
+        NOTFOUND = 0,      // guess
         HARDDRIVE = 1,        // guess
-        kInArchive = 2      // guess
+        ARCHIVE = 2      // guess
     };
 
 protected:
@@ -413,7 +413,7 @@ protected:
 FileFinder::FILE_LOCATION FileFinder::LookForFile(char* apFilePath, unsigned int aiFlags, unsigned int aiArchiveType)
 {
     if (!(aiFlags & 1) && ArchiveManager::FindFile(apFilePath, (ARCHIVE_TYPE)aiArchiveType))
-        return kInArchive;
+        return ARCHIVE;
 
     if (!ArchiveManager_bUseArchives || ArchiveManager_bInvalidateOlderFiles)
         aiFlags = 0;
@@ -440,7 +440,7 @@ FileFinder::FILE_LOCATION FileFinder::LookForFile(char* apFilePath, unsigned int
             }
         }
     }
-    return kNotFound;
+    return NOTFOUND;
 }
 }   // namespace ns_FileFinder_LookForFile
 

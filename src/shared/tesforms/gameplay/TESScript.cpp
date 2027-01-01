@@ -4371,8 +4371,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -4381,7 +4381,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -4417,7 +4417,7 @@ template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_BSContainer_ForEachResult_cdecl_TESForm<BSContainer::ForEachResult(TESForm*)>(ENUM_FORM_ID type, BSContainer::ForEachResult (&functor)(TESForm*))
 {
     for (TESForm*& form : pFormArrayA[type]) {
-        if (form && functor(form) == BSContainer::kStop) {
+        if (form && functor(form) == BSContainer::Stop) {
             break;
         }
     }

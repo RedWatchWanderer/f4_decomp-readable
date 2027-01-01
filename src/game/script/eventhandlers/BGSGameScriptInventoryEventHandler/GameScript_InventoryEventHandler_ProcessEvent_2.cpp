@@ -10,8 +10,8 @@
 
 enum BSEventNotifyControl
 {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 enum MEM_CONTEXT
@@ -573,5 +573,5 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
         rGameVM.SendEventToObjectAndRelated(uiNewContHandle, sOnItemAddedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
     }
 
-    return kContinue;
+    return Continue;
 }

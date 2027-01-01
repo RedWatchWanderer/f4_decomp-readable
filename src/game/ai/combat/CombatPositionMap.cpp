@@ -364,8 +364,8 @@ public:
 class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer> {
 public:
     enum POSITION {
-        POS_0 = 0,
-        POS_1 = 1,
+        PRIMARY = 0,
+        SECONDARY = 1,
         POS_COUNT = 2
     };
 

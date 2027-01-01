@@ -2925,9 +2925,9 @@ bool TESRace::QCanUseEquipType(unsigned int auiEquipType) const
 
 // @f4 0x140604140  shared/tesforms/character/TESRace.cpp:2746
 namespace ns_TESRace_GetTintingTemplateEntryByID {
-// The result of a ForEach functor: kContinue keeps iterating, kStop ends the pass.
+// The result of a ForEach functor: Continue keeps iterating, Stop ends the pass.
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BGSCharacterTint {
@@ -3025,7 +3025,7 @@ BGSCharacterTint::Template::Entry* TESRace::GetTintingTemplateEntryByID(unsigned
     for (int s = 0; !pret && s < 2u; ++s) {
         FindEntryByIDFunctor kFindEntry = { &ausID, &pret };
         ForEachGroupFunctor kForEachGroup = { &eResult, &kFindEntry };
-        BSContainer::ForEachResult eGroupResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eGroupResult = BSContainer::Continue;
         FaceRelatedData* pData = pFaceRelatedData[s];
         if (pData && pData->pTintingTemplate)
             eGroupResult = BSTArray_ForEach_lambda_d338042d(pData->pTintingTemplate, kForEachGroup);
@@ -6766,7 +6766,7 @@ namespace BGSCharacterTint
 }
 
 typedef BGSCharacterTint::Template::Entry Element;
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct FindByIDVisitor
 {
@@ -6777,7 +6777,7 @@ struct FindByIDVisitor
     {
         if (apElement->usID == id)
             found = apElement;
-        return found ? kStop : kContinue;
+        return found ? Stop : Continue;
     }
 };
 
@@ -6829,10 +6829,10 @@ public:
 // src: PC_PDB_2019 0x140609db0 (BSTArray<BGSCharacterTint::Template::Entry*>::ForEach<lambda>; placeholder name)
 ForEachResult TintTemplateEntryArray::BSTArray_ForEach_lambda_4936ae54(const ForwardingFunctor& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -6845,8 +6845,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6900,7 +6900,7 @@ struct FindPresetByIDFunctor
                 break;
             }
         }
-        return rpPreset == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return rpPreset == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 
     const uint32_t& auiID;
@@ -6916,11 +6916,11 @@ public:
 // src: PC_PDB_2019 0x140609e30
 BSContainer::ForEachResult GroupArray::BSTArray_ForEach_lambda_51f05ed0(const FindPresetByIDFunctor& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (const_iterator it = begin(), last = end(); it != last; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -6933,8 +6933,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -7011,11 +7011,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::ForEach<FindMorphGroupFunctor>(const FindMorphGroupFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -7028,8 +7028,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -7106,11 +7106,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::ForEach<FindMorphGroupFunctor>(const FindMorphGroupFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -7256,7 +7256,7 @@ namespace ns_BSTArray_ForEach_lambda_df889c68 {
 // BSTArray<BGSCharacterTint::Template::Group*,BSTArrayHeapAllocator>::ForEach<<lambda_df889c6879e79c6a09d8e88334df9ee7> >
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class T>
@@ -7295,10 +7295,10 @@ public:
         const iterator last = end();
         for (; it != last; ++it)
         {
-            if (functor(*it) != BSContainer::kContinue)
-                return BSContainer::kStop;
+            if (functor(*it) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7326,7 +7326,7 @@ struct InnerLambda
     BSContainer::ForEachResult operator()(BGSCharacterTint::Template::Entry* apEntry) const
     {
         apEntry->InitItem(**pppTarget);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7337,7 +7337,7 @@ struct Lambda
     {
         InnerLambda f = { pppTarget };
         apGroup->Entries.ForEach(f);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7352,10 +7352,10 @@ BSContainer::ForEachResult GroupArray::BSTArray_ForEach_lambda_df889c68(const La
     const iterator last = end();
     for (; it != last; ++it)
     {
-        if (functor(*it) != BSContainer::kContinue)
-            return BSContainer::kStop;
+        if (functor(*it) != BSContainer::Continue)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_df889c68
 

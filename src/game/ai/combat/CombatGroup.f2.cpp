@@ -1633,7 +1633,7 @@ public:
 // src: PC_PDB_2019 (DETECTION_PRIORITY)
 enum DETECTION_PRIORITY
 {
-    DETECTION_PRIORITY_COMBAT = 3
+    DETECTION_PRIORITY_NORMAL = 3
 };
 
 // src: PC_PDB_2019 (DetectionState)
@@ -1766,7 +1766,7 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
             {
                 if (Actor_GetProcessLevel(pMember) == PROCESS_TYPE_HIGH)
                 {
-                    DetectionState* pState = pMember->RequestDetectionState(sptarget, DETECTION_PRIORITY_COMBAT);
+                    DetectionState* pState = pMember->RequestDetectionState(sptarget, DETECTION_PRIORITY_NORMAL);
                     if (apCombatTarget->DetectionLevel.Merge(pState ? pState->DetectionLevel : DetectionLevels()))
                     {
                         bool b360LOS = pState ? pState->b360LOS : false;

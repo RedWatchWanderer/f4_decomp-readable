@@ -206,8 +206,8 @@ class BSBatchRenderer
   public:
     enum GEOMETRY_GROUP_ENUM
     {
-        kNone = -1,
-        kLast = 22
+        GG_NONE = -1,
+        GG_WATER_DEPTH = 22
     };
     class GeometryGroup;
     char passState[0x358];
@@ -320,14 +320,14 @@ void BSBatchRenderer::RegisterPassGeometryGroup(BSRenderPass *apRenderPass, GEOM
                           data->startIndex, data->numIndices);
             data->rendererData = apRenderPass->pGeometry->vtable->GetRendererData(apRenderPass->pGeometry);
         }
-        if (aeGroup == kNone)
+        if (aeGroup == GG_NONE)
         {
             RegisterPass(apRenderPass);
             return;
         }
         Dispatch(apRenderPass, aeGroup, abAddToFront);
     }
-    else if (aeGroup == kNone)
+    else if (aeGroup == GG_NONE)
     {
         MemoryContext inner(30);
         apRenderPass->pShader->SetupBoneMatrices(*apRenderPass->pGeometry, 0, 0, 0);

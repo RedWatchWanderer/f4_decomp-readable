@@ -495,7 +495,7 @@ struct hknpBinaryBodyEvent : hknpEvent {
 };
 
 namespace hknpEventType {
-enum Enum { CONTACT_IMPULSE_CLIPPED = 3 };
+enum Enum { CONTACT_IMPULSE = 3 };
 }
 struct hknpContactSolverEvent : hknpBinaryBodyEvent {
     const hknpMxContactJacobianBase<NumLanes> *m_contactJacobian;
@@ -503,7 +503,7 @@ struct hknpContactSolverEvent : hknpBinaryBodyEvent {
     hknpContactSolverEvent(hknpEventType::Enum type, int size, hknpBodyId a, hknpBodyId b);
     __forceinline hknpContactSolverEvent(hknpBodyId a, hknpBodyId b, const hknpMxContactJacobianBase<NumLanes> *jac,
                                          int lane)
-        : hknpBinaryBodyEvent(hknpEventType::CONTACT_IMPULSE_CLIPPED, a, b, sizeof(*this)) {
+        : hknpBinaryBodyEvent(hknpEventType::CONTACT_IMPULSE, a, b, sizeof(*this)) {
         m_contactJacobian = jac;
         m_manifoldIndex = lane;
         m_contactSolverType = hknpContactSolverType::MX;
@@ -572,7 +572,7 @@ static __forceinline void exportLane(const hknpSimulationThreadContext &tl, cons
                                                  j, lane);
                     tl.m_commandWriter.val()->exec(event);
                 } else {
-                    hknpContactSolverEvent event(hknpEventType::CONTACT_IMPULSE_CLIPPED,
+                    hknpContactSolverEvent event(hknpEventType::CONTACT_IMPULSE,
                                                  sizeof(hknpContactSolverEvent), j->m_manifoldData[lane].m_bodyIdA,
                                                  j->m_manifoldData[lane].m_bodyIdB);
                     event.m_primaryType = 2;

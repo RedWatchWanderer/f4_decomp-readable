@@ -1744,7 +1744,7 @@ public:
         kUInt = 3,
         kNumber = 4,
         kThunk = 5,
-        kVoid = 6,
+        kMethodInd = 6,
         kVTableInd = 7,
         kInstanceTraits = 8,
         kClassTraits = 9,
@@ -4206,10 +4206,10 @@ class SlotInfo
 public:
     enum BindingType
     {
-        BT_Data = 0x0,
-        BT_Method = 0xC,
-        BT_Getter = 0xD,
-        BT_MethodAndGetter = 0xE
+        BT_Unknown = 0x0,
+        BT_Get = 0xC,
+        BT_Set = 0xD,
+        BT_GetSet = 0xE
     };
 };
 
@@ -4222,9 +4222,9 @@ public:
 // src: PC_PDB_2019 0x1420a8f50
 SlotInfo::BindingType Traits::GetNewBT(SlotInfo::BindingType bt, SlotInfo::BindingType new_bt)
 {
-    if ((bt == SlotInfo::BT_Method && new_bt == SlotInfo::BT_Getter) ||
-        (bt == SlotInfo::BT_Getter && new_bt == SlotInfo::BT_Method))
-        return SlotInfo::BT_MethodAndGetter;
+    if ((bt == SlotInfo::BT_Get && new_bt == SlotInfo::BT_Set) ||
+        (bt == SlotInfo::BT_Set && new_bt == SlotInfo::BT_Get))
+        return SlotInfo::BT_GetSet;
     return bt;
 }
 }
@@ -5923,7 +5923,7 @@ private:
 class SlotInfo
 {
 public:
-    enum ValTarget { TargetValue };
+    enum ValTarget { valGet };
 
     __declspec(nothrow) CheckResult GetSlotValueUnsafe(VM& vm, Value& result, const Value& receiver,
                                    const VTable* vtable, ValTarget target) const; // Q14: Slot lookup returns a status.
@@ -6031,7 +6031,7 @@ CheckResult Object::GetProperty(const Multiname& prop_name, Value& value)
     if (prop)
     {
         Value v;
-        if (prop.GetSlotValueUnsafe(vm, v, SlotInfo::TargetValue))
+        if (prop.GetSlotValueUnsafe(vm, v, SlotInfo::valGet))
         {
             v.Swap(value);
             return true;
@@ -8353,7 +8353,7 @@ public:
 class SlotInfo {
 public:
     enum ValTarget {
-        vtDefault = 0
+        valGet = 0
     };
 
     CheckResult GetSlotValueUnsafe(VM& vm, Value& value, const Value& _this, const VTable* vt, ValTarget vtt) const;
@@ -10725,9 +10725,9 @@ namespace TR
 // The set the state's value arrays are merged from.
 enum MergeSet
 {
-    MERGE_SET_0,
-    MERGE_SET_1,
-    MERGE_SET_2
+    msOpStack,
+    msScopeStack,
+    msRegisterFile
 };
 
 // One inline value array of the state.
@@ -10754,13 +10754,13 @@ ValueArray const& State::GetValueArray(MergeSet ms) const
     ValueArray const* pArray = 0;
     switch (ms)
     {
-    case MERGE_SET_0:
+    case msOpStack:
         pArray = &m_arrayB;
         break;
-    case MERGE_SET_1:
+    case msScopeStack:
         pArray = &m_arrayC;
         break;
-    case MERGE_SET_2:
+    case msRegisterFile:
         pArray = &m_arrayA;
         break;
     }
@@ -10788,9 +10788,9 @@ namespace TR
 // The set the state's value arrays are merged from.
 enum MergeSet
 {
-    MERGE_SET_0,
-    MERGE_SET_1,
-    MERGE_SET_2
+    msOpStack,
+    msScopeStack,
+    msRegisterFile
 };
 
 // One inline value array of the state.
@@ -10817,13 +10817,13 @@ ValueArray const& State::GetValueArray(MergeSet ms) const
     ValueArray const* pArray = 0;
     switch (ms)
     {
-    case MERGE_SET_0:
+    case msOpStack:
         pArray = &m_arrayB;
         break;
-    case MERGE_SET_1:
+    case msScopeStack:
         pArray = &m_arrayC;
         break;
-    case MERGE_SET_2:
+    case msRegisterFile:
         pArray = &m_arrayA;
         break;
     }
@@ -10910,8 +10910,8 @@ public:
 
     enum KindType {
         kUndefined = 0,
-        kClass = 8,
-        kFunction = 9
+        kInstanceTraits = 8,
+        kClassTraits = 9
     };
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1F); }
@@ -10959,10 +10959,10 @@ Traits* Helper::GetTraits(const Value& v) const {
     case Value::kUndefined:
         tr = h->GetVM()->TraitsVoid;
         break;
-    case Value::kClass:
+    case Value::kInstanceTraits:
         tr = v.VTraits;
         break;
-    case Value::kFunction:
+    case Value::kClassTraits:
         tr = v.VTraits;
         break;
     default:
@@ -11642,9 +11642,9 @@ class MovieRoot
 public:
     enum ActionLevel
     {
-        ActionLevel_Queue = 0,
-        ActionLevel_Base = 1,
-        ActionLevel_Clip = 3
+        AL_Highest = 0,
+        AL_High = 1,
+        AL_Frame = 3
     };
 
     void ExecuteActionQueue(ActionLevel level);
@@ -11872,9 +11872,9 @@ bool ObjectInterface::GotoAndPlay(void* pdata, unsigned int frame, bool stop)
     pObject->SetPlaying(stop ? 1 : 0);
 
     pRoot->pFrameOwner->FrameCounterObj->QueueFrameActions();
-    pRoot->ExecuteActionQueue(AS3::MovieRoot::ActionLevel_Queue);
-    pRoot->ExecuteActionQueue(AS3::MovieRoot::ActionLevel_Base);
-    pRoot->ExecuteActionQueue(AS3::MovieRoot::ActionLevel_Clip);
+    pRoot->ExecuteActionQueue(AS3::MovieRoot::AL_Highest);
+    pRoot->ExecuteActionQueue(AS3::MovieRoot::AL_High);
+    pRoot->ExecuteActionQueue(AS3::MovieRoot::AL_Frame);
     return true;
 }
 
@@ -13633,7 +13633,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 class MovieRoot
 {
 public:
-    enum ActionLevel { AL_Highest, AL_High, AL_Manual, AL_Frame };
+    enum ActionLevel { AL_Highest, AL_High, AL_EnterFrame, AL_Frame };
     struct ActionEntry
     {
         ActionEntry* pNextEntry;
@@ -13694,7 +13694,7 @@ struct ActionEntry {
 };
 
 enum ActionLevel {
-    ActionLevel_Base = 0
+    AL_Highest = 0
 };
 
 struct ActionQueueType {
@@ -14731,18 +14731,18 @@ class Value {
 public:
     enum KindType {
         kUndefined,
-        kNull,
         kBoolean,
+        kInt,
+        kUInt,
         kNumber,
+        kThunk,
+        kMethodInd,
+        kVTableInd,
+        kInstanceTraits,
+        kClassTraits,
         kString,
-        kObject,
-        kMovieClip,
-        kFunction,
         kNamespace,
-        kArray,
-        kQName,
-        kMethodInfo,
-        kClassClosure,
+        kObject,
         kClass = 13
     };
 

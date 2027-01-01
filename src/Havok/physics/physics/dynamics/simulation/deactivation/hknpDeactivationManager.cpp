@@ -2023,7 +2023,7 @@ struct hknpCdBodyBase
 };
 struct hknpCollisionCacheDestructReason
 {
-	enum Enum { DUMMY = 0 };
+	enum Enum { CONVEX = 0 };
 };
 struct hknpCdBody;
 struct hknpInternalCollideSharedData;

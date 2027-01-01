@@ -467,7 +467,7 @@ class EffectItem;
 class TESBoundObject;
 class EffectSetting;
 
-namespace MagicSystem { enum CastingSource { kCastingSourceNone = 0 }; }
+namespace MagicSystem { enum CastingSource { LEFT_HAND = 0 }; }
 
 // The target mangling is ?Activate@ActiveEffectFactory@@YA... -> 'YA' is a
 // namespace-scope free function, not a static member ('SA').
@@ -1028,14 +1028,14 @@ namespace MagicSystem
 {
     enum SpellType
     {
-        kSpell = 0,
-        kDisease = 1,
-        kPower = 2,
-        kLesserPower = 3,
-        kAbility = 4,
-        kPoison = 5,
-        kEnchantment = 6,
-        kAlchemy = 7
+        SPELL = 0,
+        DISEASE = 1,
+        POWER = 2,
+        LESSER_POWER = 3,
+        ABILITY = 4,
+        POISON = 5,
+        ENCHANTMENT = 6,
+        POTION = 7
     };
 }
 
@@ -1243,9 +1243,9 @@ void MagicTarget::Dispel(MagicSystem::SpellType aeSpellType)
             if (pEffect && !pEffect->QDispelled())
             {
                 MagicItem* pSpell = pEffect->QSpell();
-                AlchemyItem* pAlchemy = pSpell->GetSpellType() == MagicSystem::kAlchemy ? static_cast<AlchemyItem*>(pEffect->QSpell()) : 0;
+                AlchemyItem* pAlchemy = pSpell->GetSpellType() == MagicSystem::POTION ? static_cast<AlchemyItem*>(pEffect->QSpell()) : 0;
                 bool bPoison = pAlchemy ? pAlchemy->IsPoison() : false;
-                if (pEffect->QSpell()->GetSpellType() == aeSpellType || (bPoison && aeSpellType == MagicSystem::kPoison))
+                if (pEffect->QSpell()->GetSpellType() == aeSpellType || (bPoison && aeSpellType == MagicSystem::POISON))
                     pEffect->Dispel(true);
             }
         }
@@ -5282,8 +5282,8 @@ public:
 // Result of a for-each visitor
 enum ForEachResult
 {
-    VisitStop = 0,
-    VisitContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // An active effect on a target
@@ -5376,7 +5376,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
             apVisitor->removeeffectA->Add(peffect);
         }
     }
-    return VisitContinue;
+    return Continue;
 }
 }   // namespace ns_MagicTarget_lambda_52cab948_operator_call
 
@@ -5695,8 +5695,8 @@ public:
 // Result of a for-each visitor
 enum ForEachResult
 {
-    VisitStop = 0,
-    VisitContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // A visitor that dispels effects of one archetype; its first field points to that archetype's value
@@ -5722,7 +5722,7 @@ ForEachResult MagicTarget_lambda_603a3462_operator_call(Visitor* apVisitor, cons
             peffect->Dispel(true);
         }
     }
-    return VisitContinue;
+    return Continue;
 }
 }   // namespace ns_MagicTarget_lambda_603a3462_operator_call
 
@@ -6898,7 +6898,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject()
 namespace ns_BSTArray_ForEach_HasSameUsageEffect {
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class ActiveEffect
@@ -6952,10 +6952,10 @@ namespace
     {
         BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& arspEffect)
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             if (arspEffect && arspEffect->pUsage == pUsage) {
                 spFoundEffect = arspEffect;
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
             return eResult;
         }
@@ -6992,12 +6992,12 @@ template <class T, class A>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, A>::ForEach(F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter)
     {
         CallFunctorT<F, iterator> kCall(functor, kIter);
         eResult = kCall();
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -7428,7 +7428,7 @@ public:
     EffectItem* pEffect;
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct FindEffectFunctor
 {
@@ -7440,7 +7440,7 @@ struct FindEffectFunctor
     {
         if (apEffect && apEffect->pSpell == spell && apEffect->pEffect == effectItem)
             found = apEffect;
-        return found ? kStop : kContinue;
+        return found ? Stop : Continue;
     }
 };
 
@@ -7475,10 +7475,10 @@ public:
 // src: PC_PDB_2019 0x140c6fed0 (BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<lambda>; a template over a lambda, so placeholder name)
 ForEachResult ActiveEffectList::BSTArray_ForEach_lambda_31314e80(const FindEffectFunctor& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -7923,7 +7923,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_603a3462()
 namespace ns_BSTArray_ForEach_lambda_777eb10d {
 // BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<<lambda_777eb10d8304d61b253faf882e59cba2> >
 // src: PC_PDB_2019 0x140c703b0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 
 template <class T> class BSTSmartPointer
@@ -7952,11 +7952,11 @@ public:
     T* end() { return size == 0 ? NULL : (T*)data + size; }
     template <class F> BSContainer::ForEachResult ForEach(const F& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (T* it = begin(), *last = end(); it != last; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -8251,7 +8251,7 @@ public:
     TESBoundObject* pSource;
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct FindEnchantmentEffectFunctor
 {
@@ -8262,7 +8262,7 @@ struct FindEnchantmentEffectFunctor
     ForEachResult operator()(ActiveEffect* const& apEffect) const
     {
         found = apEffect && apEffect->pSpell == spell && apEffect->pSource == source;
-        return found ? kStop : kContinue;
+        return found ? Stop : Continue;
     }
 };
 
@@ -8297,10 +8297,10 @@ public:
 // src: PC_PDB_2019 0x140c70810 (BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<lambda>; placeholder name)
 ForEachResult ActiveEffectList::BSTArray_ForEach_lambda_b6c43b3c(const FindEnchantmentEffectFunctor& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -8472,8 +8472,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8540,14 +8540,14 @@ struct ApplyActiveEffectFunctor
         if (effect)
         {
             if (effect->pSpell != *match)
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
 
             void* value = *this->value;
             effect->pDisplacementSpell = value;
             ActiveEffectVFunc* vtable = *reinterpret_cast<ActiveEffectVFunc**>(effect);
             vtable[0x38 / 8](effect, 0.0f, true);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8556,11 +8556,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<ApplyActiveEffectFunctor>(const ApplyActiveEffectFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -9176,7 +9176,7 @@ namespace ns_BSTArray_ForEach_FindActiveEffectByIDFunctor {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class ActiveEffect
@@ -9229,10 +9229,10 @@ class FindActiveEffectByIDFunctor
 public:
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& arspEffect)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (arspEffect && arspEffect->usUniqueID == usID) {
             spFoundEffect = arspEffect;
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         }
         return eResult;
     }
@@ -9268,12 +9268,12 @@ template <class T, class A>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, A>::ForEach(F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter)
     {
         CallFunctorT<F, iterator> kCall(functor, kIter);
         eResult = kCall();
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -9462,8 +9462,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9474,7 +9474,7 @@ public:
     {
         ActiveEffect* effect = aEffect.pPtr;
         bFound = effect && effect->pSpell == pCheckSpell && !effect->pEffect->IsUsageMonitorEffect();
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     MagicItem* pCheckSpell;
@@ -9501,11 +9501,11 @@ BSContainer::ForEachResult ActiveEffectArray::ForEach<IsSpellTargetFunctor>(IsSp
 {
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>* it = begin();
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>* last = end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     while (it != last)
     {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
         ++it;
     }
@@ -9570,7 +9570,7 @@ public:
 };
 namespace MagicSystem {
     enum SpellType {
-        kSpellType_Spell = 0
+        SPELL = 0
     };
 }
 
@@ -11727,8 +11727,8 @@ struct BSTSmartPointer_ActiveEffect {
 };
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct FindEffectFunctor {
@@ -11744,10 +11744,10 @@ struct FindEffectFunctor {
 
     ForEachResult Visit(EffectSetting* apEffect)
     {
-        ForEachResult result = kContinue;
+        ForEachResult result = Continue;
         if (Match(apEffect)) {
             foundIndex = index;
-            result = kStop;
+            result = Stop;
         } else {
             ++index;
         }
@@ -11762,10 +11762,10 @@ struct FindEffectKeywordOnTargetFunctor : FindEffectFunctor {
 
 ForEachResult FindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor_operator_call(BSTSmartPointer_ActiveEffect& arspEffect)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     if (arspEffect.pPtr) {
         result = Visit(arspEffect.pPtr->effect);
-        if (result == kStop) {
+        if (result == Stop) {
             pSpell = arspEffect.pPtr->spell;
         }
     }
@@ -11804,7 +11804,7 @@ uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
 // @f4 0x140c726c0  game/magic/MagicTarget.cpp:279
 namespace ns_IsSpellTargetFunctor_operator_call {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class MagicItem;
@@ -11847,7 +11847,7 @@ BSContainer::ForEachResult IsSpellTargetFunctor::operator()(
 {
     const ActiveEffect* effect = arspEffect.get();
     bFound = effect && effect->GetMagicItem() == pCheckSpell && !effect->GetEffect()->MatchesReferenceEffectSetting();
-    return bFound ? BSContainer::kStop : BSContainer::kContinue;
+    return bFound ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_IsSpellTargetFunctor_operator_call
 
@@ -11857,8 +11857,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12014,7 +12014,7 @@ BSContainer::ForEachResult IsSpellTypeTargetFunctor::operator()(const BSTSmartPo
 {
     bFound = arspEffect.pPtr && arspEffect.pPtr->pSpell && arspEffect.pPtr->pSpell->GetSpellType() == eSpellType
         && !arspEffect.pPtr->IsDispelled();
-    return bFound ? BSContainer::kStop : BSContainer::kContinue;
+    return bFound ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_IsSpellTypeTargetFunctor_operator_call
 

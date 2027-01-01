@@ -72,7 +72,7 @@ public:
         enum DataType
         {
             tStr,
-            tStrDataPtr,
+            tStrBuffer,
             tDataPtr
         };
         union SinkDataType
@@ -12791,13 +12791,13 @@ namespace AS3 {
 
     class Value {
     public:
-        enum KindType { kThunkClosure = 9 };
+        enum KindType { kClassTraits = 9 };
         enum { kKindMask = 0x1f, kWeakRefBit = 9 };
 
         __forceinline ~Value() { Release(); }
 
         KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-        bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+        bool IsRefCounted() const { return GetKind() > kClassTraits; }
         bool IsWeakRef() const { return ((Flags >> kWeakRefBit) & 1) != 0; }
 
         __forceinline void Release()

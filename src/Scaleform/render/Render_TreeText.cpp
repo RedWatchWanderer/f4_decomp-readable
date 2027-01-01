@@ -2292,7 +2292,7 @@ struct EntryPage {
 }
 class TreeText : public ContextImpl::Entry {
 public:
-    enum VAlignment { Top, Center, Bottom };
+    enum VAlignment { Top, VAlign_Center, VAlign_Bottom };
     void SetVAlignment(VAlignment alignment);
 };
 void TreeText::SetVAlignment(VAlignment a) {
@@ -2303,8 +2303,8 @@ void TreeText::SetVAlignment(VAlignment a) {
     if (doc) {
         unsigned value;
         switch (a) {
-        case Center: value = 3; break;
-        case Bottom: value = 2; break;
+        case VAlign_Center: value = 3; break;
+        case VAlign_Bottom: value = 2; break;
         default: value = 1; break;
         }
         doc->format &= ~12;

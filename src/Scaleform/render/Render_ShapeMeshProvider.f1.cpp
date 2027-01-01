@@ -442,9 +442,9 @@ template <class T> class Rect : public RectData<T> {
 };
 
 enum BoundEdges {
-    BoundEdge_None = 0,
-    BoundEdge_Left = 1,
-    BoundEdge_Right = 2,
+    Bound_OuterEdges = 0,
+    Bound_FillEdges = 1,
+    Bound_AllEdges = 2,
     BoundEdge_Default = 3
 };
 
@@ -497,13 +497,13 @@ void ExpandBoundsToFill(const ShapeDataInterface& shape, const Matrix2x4<float>&
         bool expand;
         switch (edgesToCheck)
         {
-        case BoundEdge_None:
+        case Bound_OuterEdges:
             expand = (pos.x == 0) != (pos.y == 0);
             break;
-        case BoundEdge_Left:
+        case Bound_FillEdges:
             expand = pos.x != pos.y;
             break;
-        case BoundEdge_Right:
+        case Bound_AllEdges:
             expand = true;
             break;
         default:

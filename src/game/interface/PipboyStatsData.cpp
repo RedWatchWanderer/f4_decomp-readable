@@ -803,8 +803,8 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SE
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 namespace BGSInventoryItemEvent {
@@ -955,7 +955,7 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
         }
     }
 
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_BGSInventoryItemEvent
 
@@ -1250,8 +1250,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1397,8 +1397,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 

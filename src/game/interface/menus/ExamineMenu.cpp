@@ -742,7 +742,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetMember(MovieObjectInterface* interfa
 struct Scaleform_GFx_Value {
     enum Type {
         Undefined = 0,
-        Integer = 3,
+        String = 3,
         Array = 9,
         DisplayObject = 10,
         TypeMask = 0x8f
@@ -758,7 +758,7 @@ struct Scaleform_GFx_Value {
     uintptr_t DataAux;
 
     Scaleform_GFx_Value() : pObjectInterface(0), type(Undefined) {}
-    explicit Scaleform_GFx_Value(int32_t value) : pObjectInterface(0), type(Integer) { mValue.integer = value; }
+    explicit Scaleform_GFx_Value(int32_t value) : pObjectInterface(0), type(String) { mValue.integer = value; }
 
     bool IsDisplayObject() const { return (type & TypeMask) == DisplayObject; }
     bool IsArray() const { return (type & TypeMask) == Array; }
@@ -904,7 +904,7 @@ void ExamineMenu::ExamineMenu_SetInspectModeState(MenuMode aeState)
                 Scaleform_GFx_Value element;
                 Scaleform_GFx_Value val;
                 Scaleform_GFx_Value accounted;
-                val.type = Scaleform_GFx_Value::Integer;
+                val.type = Scaleform_GFx_Value::String;
                 val.mValue.integer = 0;
                 entryList.GetElement(uiindex, element);
                 if (element.GetMember("accountedFor", accounted))
@@ -1736,13 +1736,13 @@ public:
         VT_Undefined     = 0x00,
         VT_Null          = 0x01,
         VT_Boolean       = 0x02,
-        VT_Number        = 0x03,
-        VT_String        = 0x04,
-        VT_StringW       = 0x05,
-        VT_Object        = 0x06,
-        VT_Array         = 0x07,
-        VT_Movie         = 0x08,
-        VT_Sprite        = 0x09,
+        VT_Int        = 0x03,
+        VT_UInt        = 0x04,
+        VT_Number       = 0x05,
+        VT_String        = 0x06,
+        VT_StringW         = 0x07,
+        VT_Object         = 0x08,
+        VT_Array        = 0x09,
         VT_DisplayObject = 0x0a
     };
 
@@ -1793,7 +1793,7 @@ public:
 
     bool IsNumber() const
     {
-        return (Type & VTC_TypeMask) == VT_Number;
+        return (Type & VTC_TypeMask) == VT_Int;
     }
 
     // Reads a member of the object; display objects take the strict member path.
@@ -1944,8 +1944,8 @@ namespace InterfaceStrings {
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -2202,7 +2202,7 @@ void ExamineMenu::SetUpExamineMenu()
     BGSConstructibleObject** it = BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipeCount == 0 ? 0 : BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipes;
     BGSConstructibleObject** end = BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipeCount == 0 ? 0 : BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipes + BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipeCount;
     for (; it != end; ++it) {
-        if (*it && lambda(*it) == BSContainer::kStop) {
+        if (*it && lambda(*it) == BSContainer::Stop) {
             break;
         }
     }
@@ -2464,8 +2464,8 @@ int BSsprintf(char* aBuffer, size_t aSize, const char* aFmt, ...) throw(); // Q1
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2642,7 +2642,7 @@ public:
         for (BSTArrayIterator<TESForm*> it = forms.begin(), endIt = forms.end(); it != endIt; ++it) {
             TESForm* form = *it;
             if (form && form->cFormType == aeType && !IsFormDeleted(form)) {
-                if (arFunc(form) == BSContainer::kStop) {
+                if (arFunc(form) == BSContainer::Stop) {
                     break;
                 }
             }
@@ -2747,7 +2747,7 @@ struct CheckConstructible {
         if (cobj->createdObject == mod) {
             *showRank = (cobj->requiredItems != NULL);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2792,10 +2792,10 @@ BSContainer::ForEachResult lambda_26b7e685bc4f0e64598357e284cdff9f::operator()(B
         entryList->PushBack(*obj);
         *bnameFound = true;
 
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_26b7e685_operator_call
 
@@ -2924,7 +2924,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 extern TESForm *nsUIUtils_pModdedObject;
@@ -2973,7 +2973,7 @@ BSContainer::ForEachResult ExamineMenu_lambda_86f9aa59_operator_call(ModChoiceCa
       }
     }
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_86f9aa59_operator_call
 
@@ -3899,8 +3899,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3927,13 +3927,13 @@ BSContainer::ForEachResult ExamineMenuAddLooseModFunctor::ExamineMenu_lambda_f84
             pPlayer_2->AddInventoryItem((TESBoundObject*)plooseMod, spitemExtraData, 1, 0, 0, 0);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_f844683a_operator_call
 
 // @f4 0x140b258a0  game/interface/menus/ExamineMenu.cpp:3174
 namespace ns_ExamineMenu_lambda_bbb8598a_operator_call {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 
@@ -4115,7 +4115,7 @@ BSContainer::ForEachResult lambda_bbb8598a179371a9789aca7fa2c6737e::operator()(c
             bRemoved = true;
         }
     }
-    return bRemoved ? BSContainer::kStop : BSContainer::kContinue;
+    return bRemoved ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_bbb8598a_operator_call
 
@@ -4140,7 +4140,7 @@ uint32_t ExamineMenu_lambda_a13df6d2_operator_call(lambda_a13df6d2* self, char* 
 
 // @f4 0x140b26070  game/interface/menus/ExamineMenu.cpp:3304
 namespace ns_ExamineMenu_lambda_b0fc7712_operator_call {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 namespace Workshop { unsigned int AdjustComponentCount(bool abFlag, unsigned int auiCount); }
 
 class TESBoundObject;
@@ -4190,9 +4190,9 @@ BSContainer::ForEachResult OuterLambda::ExamineMenu_lambda_b0fc7712_operator_cal
     uint32_t required = 0;
     InnerLambda kInner = { apForm, auiCount, required, spareChangeCounts };
     for (BSTTuple_TESBoundObject_ptr_unsigned_int& rEntry : componentSourcesA)
-        if (kInner.ExamineMenu_lambda_b1e4a6d1_operator_call(rEntry) != BSContainer::kContinue)
+        if (kInner.ExamineMenu_lambda_b1e4a6d1_operator_call(rEntry) != BSContainer::Continue)
             break;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_b0fc7712_operator_call
 
@@ -4318,7 +4318,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 typedef BSTTuple<TESForm *, unsigned int> ComponentCount;
@@ -4380,7 +4380,7 @@ BSContainer::ForEachResult lambda_b1e4a6d1034bd4eb0ac0de06d3c5c3ac::operator()(
     }
     AddComponentCount(spareChangeCounts, component, extra);
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_b1e4a6d1_operator_call
 
@@ -4892,7 +4892,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 // The capture names and the item type are inferred from the form ID comparison.
@@ -4940,7 +4940,7 @@ BSContainer::ForEachResult lambda_97e1174ecee85f203e836bde3cd9e043::operator()(u
         if (matched)
             break;
     }
-    return bresult ? BSContainer::kStop : BSContainer::kContinue;
+    return bresult ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_97e1174e_operator_call
 
@@ -7136,8 +7136,8 @@ namespace Attachment {
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -7186,8 +7186,8 @@ public:
     template <class F>
     __forceinline BSContainer::ForEachResult ForEachStack(F& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (Stack* stack = spStackData; result == BSContainer::kContinue && stack; stack = stack->spNextStack) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (Stack* stack = spStackData; result == BSContainer::Continue && stack; stack = stack->spNextStack) {
             result = functor(*stack);
         }
         return result;
@@ -7297,7 +7297,7 @@ struct GetRankFunctor {
     __forceinline BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& stack) const
     {
         rank = stack.spExtra->GetModRank();
-        return rank ? BSContainer::kStop : BSContainer::kContinue;
+        return rank ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -7648,8 +7648,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -7717,7 +7717,7 @@ struct ExamineLambda
         if (!item && form) item = reinterpret_cast<TESBoundObject*>(form);
         if (item)
             ref->AddInventoryItem(item, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(), e.Second, 0, 0, 0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7725,10 +7725,10 @@ struct ExamineLambda
 BSContainer::ForEachResult BSTArray_ForEach_lambda_5b5cf832(BSTArray_BSTTuple_TESForm_unsigned_int* arr, const ExamineLambda& functor)
 {
     for (BSTTuple_TESForm_ptr_unsigned_int* it = arr->begin(), *e = arr->end(); it != e; ++it) {
-        if (functor(*it) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*it) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_5b5cf832
 
@@ -8001,8 +8001,8 @@ int Array::BSTArray_ForEach_lambda_a26b14a3(void* functor)
 namespace ns_BSTArray_ForEach_lambda_b1e4a6d1 {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -8044,14 +8044,14 @@ BSContainer::ForEachResult ExamineMenu_lambda_b1e4a6d1_operator_call(const Spare
 // BSTArray<BSTTuple<TESBoundObject*, unsigned int>, BSScrapArrayAllocator>::ForEach<spare-change visitor>  // src: PC_PDB_2019 0x140b2ad50
 BSContainer::ForEachResult BSTArray<BSTTuple_TESBoundObject_ptr_unsigned_int, BSScrapArrayAllocator>::ForEach(const SpareChangeFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BSTTuple_TESBoundObject_ptr_unsigned_int* current = begin(), *last = end(); current != last; ++current)
     {
         BSTTuple_TESBoundObject_ptr_unsigned_int entry;
         entry.First = current->First;
         entry.Second = current->Second;
         result = ExamineMenu_lambda_b1e4a6d1_operator_call(&functor, entry);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -9627,8 +9627,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -9637,7 +9637,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -9690,8 +9690,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_97e1174e<Work97
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -12171,8 +12171,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12216,7 +12216,7 @@ namespace BGSMod
 
         BSContainer::ForEachResult operator()(const Property::Mod& arMod) const
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             if (*pFilter != 3)
             {
                 if (arMod.uiType == 1)
@@ -12271,8 +12271,8 @@ BSContainer::ForEachResult BGSMod::Container::BGSMod_Container_ForEachPropertyMo
     uint32_t uiModCount;
     GetChunk(1, pData, uiModCount);
     const Property::Mod* pMods = static_cast<const Property::Mod*>(pData);
-    BSContainer::ForEachResult eres = BSContainer::kContinue;
-    for (uint32_t i = 0; eres == BSContainer::kContinue && i < uiModCount; ++i)
+    BSContainer::ForEachResult eres = BSContainer::Continue;
+    for (uint32_t i = 0; eres == BSContainer::Continue && i < uiModCount; ++i)
         eres = arFunctor(pMods[i]);
     return eres;
 }
@@ -12322,7 +12322,7 @@ namespace InventoryInterface
     };
 }
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class BGSInventoryItem
 {
@@ -12357,7 +12357,7 @@ struct FindStackLambda
     uint32_t& ruiIndex;
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         ExtraDataList* pExtra = arStack.spExtra;
         if (pExtra)
         {
@@ -12366,7 +12366,7 @@ struct FindStackLambda
             {
                 pOwner->kHandle = ruiHandleID;
                 pOwner->uiStackIndex = ruiIndex;
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
         }
         ++ruiIndex;
@@ -12376,7 +12376,7 @@ struct FindStackLambda
 
 template <class F> BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const F& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     Stack* pstack = spStackData;
     do
     {
@@ -12384,7 +12384,7 @@ template <class F> BSContainer::ForEachResult BGSInventoryItem::ForEachStack(con
             break;
         eResult = arFunctor(*pstack);
         pstack = pstack->spNextStack;
-    } while (eResult == BSContainer::kContinue);
+    } while (eResult == BSContainer::Continue);
     return eResult;
 }
 
@@ -14963,7 +14963,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetElement(ObjectInterface*, void*, uin
 
 struct Value {
     ObjectInterface* pObjectInterface;
-    enum ValueType { Undefined, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
+    enum ValueType { Object, Boolean = 2, UInt32 = 4, Int64 = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
         bool boolean;
@@ -14975,7 +14975,7 @@ struct Value {
     } mValue;
     void* DataAux;
 
-    Value() : pObjectInterface(0), type(Undefined) {}
+    Value() : pObjectInterface(0), type(Object) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     bool Get(const char* member, Value& result) const {
@@ -14989,7 +14989,7 @@ struct Value {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
             pObjectInterface = 0;
         }
-        type = Undefined;
+        type = Object;
     }
     uint32_t Size() const { return Scaleform_GFx_Value_ObjectInterface_GetArraySize(pObjectInterface, mValue.object); }
     bool At(uint32_t index, Value& value) const { return Scaleform_GFx_Value_ObjectInterface_GetElement(pObjectInterface, mValue.object, index, &value); }
@@ -15019,7 +15019,7 @@ void ComponentCountVerifyFunc::Visit(void* context, Value* val) {
                 perItemComponents *= providedComponents.mValue.integer;
             uint32_t accountedBeforeUpdate = accountedFor.mValue.integer;
             accountedFor.Clear();
-            accountedFor.type = Value::UInt;
+            accountedFor.type = Value::UInt32;
             accountedFor.mValue.integer = accountedBeforeUpdate + perItemComponents;
             currObj.Get("requiredCount", requiredCount);
             if (previous < requiredCount.mValue.integer && accountedFor.mValue.integer >= requiredCount.mValue.integer)

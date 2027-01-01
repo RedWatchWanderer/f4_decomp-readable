@@ -197,8 +197,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kForEachResultStop = 0,
-    kForEachResultContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -272,7 +272,7 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
 {
     BSFixedString const* it = self->begin();
     BSFixedString const* stop = self->end();
-    BSContainer::ForEachResult result = BSContainer::kForEachResultContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (; it != stop; ++it)
     {
         unsigned int type = *functor.aeType;
@@ -297,8 +297,8 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
 
         *functor.bHasMessage = found;
         result = *functor.bHasMessage
-            ? BSContainer::kForEachResultStop : BSContainer::kForEachResultContinue;
-        if (result != BSContainer::kForEachResultContinue)
+            ? BSContainer::Stop : BSContainer::Continue;
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -309,8 +309,8 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
 namespace ns_BSTArray_ForEach_UIMessage {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -383,9 +383,9 @@ struct FindUIMessageFunc {
     BSContainer::ForEachResult operator()(const std::unique_ptr<UIMessage>& msg) {
         if ((menuName.QLength() == 0 || msg->menuName == menuName) && msg->type == type) {
             found = true;
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 }
@@ -397,10 +397,10 @@ BSContainer::ForEachResult
 BSTArray<std::unique_ptr<UIMessage>, BSTSmallArrayHeapAllocator<512> >::ForEach<FindUIMessageFunc>(
     FindUIMessageFunc& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const_iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result == BSContainer::kStop) {
+        if (result == BSContainer::Stop) {
             break;
         }
     }

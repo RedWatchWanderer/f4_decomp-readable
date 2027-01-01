@@ -19,8 +19,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -121,7 +121,7 @@ BSContainer::ForEachResult GetAllGoodLocationsFunctor::operator()(TESForm* apFor
         || TestFlag<5>(pLocation->iFormFlags)
         || !TESQuest_CanLocBeAlias(pLocation, TestFlag<9>(this->pAlias->uiFlags), TestFlag<16>(this->pAlias->uiFlags)))
     {
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     ExtraDataList_SetLocation(this->spRef.m_pObject->spExtraList.pPtr, pLocation);
@@ -154,7 +154,7 @@ BSContainer::ForEachResult GetAllGoodLocationsFunctor::operator()(TESForm* apFor
     }
 
     if (splocref.m_pObject == nullptr)
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     splocref.m_pObject->DecRefCount();
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

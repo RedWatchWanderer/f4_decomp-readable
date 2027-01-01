@@ -1138,7 +1138,7 @@ template <class Event>
 class BSTEventSource;
 
 enum BSEventNotifyControl {
-    kContinue = 0
+    Continue = 0
 };
 
 struct Entry {
@@ -1209,7 +1209,7 @@ BSEventNotifyControl PipboyMapData::PipboyMapData_ProcessEvent_LocationMarkerArr
     }
 
     PipboyMapData_UpdateWorldMapExtents(reinterpret_cast<PipboyMapData*>(reinterpret_cast<uint8_t*>(this) - 0xc8));
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_LocationMarkerArrayUpdate
 
@@ -1241,7 +1241,7 @@ public:
     BGSKeyword* clearableLocationKeyword;
 };
 struct TESLocationClearedEvent { const BGSLocation* pLoc; };
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template<class T> class BSTEventSink {
 public:
     virtual ~BSTEventSink();
@@ -1323,7 +1323,7 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TESLocationClearedEvent& 
         }
         PipboyDataGroup_UnlockDataGroup(this);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_TESLocationClearedEvent
 
@@ -7232,8 +7232,8 @@ void PipboyPrimitiveValue_BGSLocalizedString_OnValueChanged(void)
 namespace ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -7274,7 +7274,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerUpdateEvent >::ProcessEve
         BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent
 

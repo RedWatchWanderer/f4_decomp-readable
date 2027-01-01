@@ -1132,8 +1132,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1142,7 +1142,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1183,9 +1183,9 @@ struct ValidateAndAddToObjectListFunctor {
     {
         TESBoundObject* object = item.pObject;
         if (ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList(object, HasIndexedStackActivity(&item, 0)) && stopAtFirst) {
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     uint8_t pad00[0x20];
@@ -1197,10 +1197,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<ValidateAndAddToObjectListFunctor>(ValidateAndAddToObjectListFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

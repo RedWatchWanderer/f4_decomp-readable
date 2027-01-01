@@ -47,12 +47,12 @@ class IMemoryPagePolicy {
 public:
     enum AllocationStatus {
         ALLOC_SUCCESS = 0,
-        ALLOC_FAILURE = 1,
-        ALLOC_LIMIT_EXCEEDED = 2
+        ALLOC_FAILED = 1,
+        ALLOC_WAIT = 2
     };
     enum NewPageStrategy {
-        STRATEGY_DEFAULT = 0,
-        STRATEGY_IGNORE_LIMIT = 1
+        STRATEGY_ALLOC_CAN_WAIT = 0,
+        STRATEGY_ALLOC_IF_NEEDED = 1
     };
     virtual void V0();
     virtual void V1();
@@ -89,13 +89,13 @@ IMemoryPagePolicy::AllocationStatus SimpleAllocMemoryPagePolicy::AllocatePage(ui
         if (BSScript_IMemoryPagePolicy_CreatePage(uiallocSize, &apNewPage)) {
             uiCurrentMemorySize += uiallocSize;
         } else {
-            status = ALLOC_FAILURE;
+            status = ALLOC_FAILED;
         }
         bOutOfMemory = (status != ALLOC_SUCCESS);
     } else {
         bool outOfMem = false;
-        if (aeStrategy != STRATEGY_IGNORE_LIMIT && !bIgnoreMemoryLimit) {
-            status = ALLOC_LIMIT_EXCEEDED;
+        if (aeStrategy != STRATEGY_ALLOC_IF_NEEDED && !bIgnoreMemoryLimit) {
+            status = ALLOC_WAIT;
             outOfMem = true;
         } else {
             bOutOfMemory = bIgnoreMemoryLimit;
@@ -104,7 +104,7 @@ IMemoryPagePolicy::AllocationStatus SimpleAllocMemoryPagePolicy::AllocatePage(ui
                 uint32_t uioverflow = uiCurrentMemorySize - uiMaxAllocatedMemoryC;
                 uiMaxAdditionalAllocations = (uiMaxAdditionalAllocations > uioverflow) ? uiMaxAdditionalAllocations : uioverflow;
             } else {
-                status = ALLOC_FAILURE;
+                status = ALLOC_FAILED;
                 outOfMem = true;
             }
         }
@@ -143,9 +143,9 @@ class MemoryPage;
 
 struct IMemoryPagePolicy {
     enum AllocationStatus {
-        kAllocSuccess = 0,
-        kAllocFailed = 1,
-        kAllocNoMemory = 2
+        ALLOC_SUCCESS = 0,
+        ALLOC_FAILED = 1,
+        ALLOC_WAIT = 2
     };
 
     virtual ~IMemoryPagePolicy();
@@ -179,7 +179,7 @@ public:
 BSScript::IMemoryPagePolicy::AllocationStatus BSScript::SimpleAllocMemoryPagePolicy::GetLargestAvailablePage(BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr>& apNewPage)
 {
     MemoryContextScope kContext(0x12);
-    AllocationStatus eStatus = kAllocSuccess;
+    AllocationStatus eStatus = ALLOC_SUCCESS;
     Unk_05();
     {
         BSAutoLock<BSSpinLock> kLock(kDataLock);
@@ -190,9 +190,9 @@ BSScript::IMemoryPagePolicy::AllocationStatus BSScript::SimpleAllocMemoryPagePol
             if (CreatePage(uiPageSize, apNewPage))
                 uiCurrentMemorySize += uiPageSize;
             else
-                eStatus = kAllocFailed;
+                eStatus = ALLOC_FAILED;
         } else {
-            eStatus = kAllocNoMemory;
+            eStatus = ALLOC_WAIT;
         }
     }
     return eStatus;

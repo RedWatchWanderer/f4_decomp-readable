@@ -701,7 +701,7 @@ struct ParticleData {
 class BSParticleShaderEmitter : public NiRefObject {
 public:
     enum EMITTER_TYPE {
-        EMITTER_TYPE_0
+        EMIT_GEOMETRY
     };
 
     virtual ~BSParticleShaderEmitter();

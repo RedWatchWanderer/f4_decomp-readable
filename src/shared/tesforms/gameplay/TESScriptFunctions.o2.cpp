@@ -14290,7 +14290,7 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_CONTINUE = 0,
+        Stop = 0,
     };
 }
 
@@ -14414,7 +14414,7 @@ BSContainer::ForEachResult TESScriptFunctions_lambda_059e7a10_operator_call(Appl
     NiPoint4 hkimpulse;
     ToHavokVector(fscaleImpulse * apThis->impulseAxis, hkimpulse);
     hknpBSWorld_applyBodyLinearImpulse(apThis->pphysicsWorld, rBody.m_id, hkimpulse);
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Stop;
 }
 }   // namespace ns_TESScriptFunctions_lambda_059e7a10_operator_call
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -12,7 +12,7 @@
 #include "types/HolotapePlayEvent.h"
 
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 class GameVM;
 struct TESEquipEvent;
 
@@ -226,6 +226,6 @@ InventoryEventHandler::ProcessEvent(const HolotapeChatterEvent &arEvt,
       }
     }
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript

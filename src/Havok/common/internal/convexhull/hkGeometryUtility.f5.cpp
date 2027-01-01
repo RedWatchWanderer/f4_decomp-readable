@@ -31,7 +31,7 @@ template <class T> class hkLocalArray : public hkArray<T> {
     }
 };
 
-enum hkGeomObbMode { HK_GEOM_OBB_OPTIMIZE = 2 };
+enum hkGeomObbMode { HK_GEOM_OBB_MODE_BETTER_FIT_BUT_SLOWER = 2 };
 class hkGeometryUtility {
   public:
     static void createConvexGeometry(const hkStridedVertices &, hkGeometry &);
@@ -79,7 +79,7 @@ void hkGeometryUtility::calcObb(const hkStridedVertices &stridedVertsIn, hkVecto
     makeOBBUsingAxes_hkGeometryUtility(vertices, count, sizeof(hkVector4f), &halfExtentsCov, &axesCov, &positionCov);
     hkVector4f extentsCov = halfExtentsCov;
     hkSimdFloat32 volumeCov = extentsCov.horizontalMul<3>();
-    if (mode == HK_GEOM_OBB_OPTIMIZE) {
+    if (mode == HK_GEOM_OBB_MODE_BETTER_FIT_BUT_SLOWER) {
         volumeAabb = doSteepestDescent(vertices, count, sizeof(hkVector4f), axesAabb, axesAabb, 20);
         makeOBBUsingAxes_hkGeometryUtility(vertices, count, sizeof(hkVector4f), &halfExtentsAabb, &axesAabb, &positionAabb);
         volumeCov = doSteepestDescent(vertices, count, sizeof(hkVector4f), axesCov, axesCov, 20);

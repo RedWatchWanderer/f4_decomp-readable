@@ -243,7 +243,7 @@ void hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVector
 
 class hclLocalRangeConstraintSet : public hclConstraintSet {
 public:
-    enum ShapeType { SHAPE_SPHERE, SHAPE_CAPSULE };
+    enum ShapeType { SHAPE_SPHERE, SHAPE_CYLINDER };
     struct LocalConstraint {};
     hkArray<LocalConstraint, hkContainerHeapAllocator> m_localConstraints;
     unsigned int m_referenceMeshBufferIdx;
@@ -2444,7 +2444,7 @@ class hclLocalRangeConstraintSet : public hclConstraintSet
 public:
     enum ShapeType
     {
-        SHAPE_STADIUM = 0
+        SHAPE_SPHERE = 0
     };
 
     struct LocalConstraint
@@ -2679,7 +2679,7 @@ class hclLocalRangeConstraintSet : public hclConstraintSet
 public:
     enum ShapeType
     {
-        SHAPE_STADIUM = 0
+        SHAPE_SPHERE = 0
     };
 
     struct LocalConstraint

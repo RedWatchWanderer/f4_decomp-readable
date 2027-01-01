@@ -122,7 +122,7 @@ namespace ns_hkMultipleVertexBuffer_lock {
 class hkMeshVertexBuffer : public hkReferencedObject
 {
 public:
-    enum LockResult { SUCCESS, FAILURE };
+    enum LockResult { RESULT_FAILURE, RESULT_SUCCESS };
 
     struct LockInput
     {

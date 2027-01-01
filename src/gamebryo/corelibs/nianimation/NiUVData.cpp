@@ -22,7 +22,7 @@ public:
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
 struct NiAnimationKey {
-    enum KeyType { NoInterp, Linear, Bezier, TCB, Euler, Step };
+    enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY };
 };
 typedef NiAnimationKey::KeyType KeyType;
 typedef NiFloatKey* (*CreateKeys)(NiStream&, unsigned);
@@ -451,10 +451,10 @@ class NiAnimationKey {
 public:
     enum KeyType : unsigned int {
         NOINTERP = 0,
-        LINEAR = 1,
-        BEZIER = 2,
-        TV_CUBIC = 3,
-        TV_EASE = 4
+        LINKEY = 1,
+        BEZKEY = 2,
+        TCBKEY = 3,
+        EULERKEY = 4
     };
 
     unsigned char pad00[4];

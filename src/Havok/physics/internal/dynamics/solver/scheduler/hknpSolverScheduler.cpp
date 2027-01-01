@@ -168,7 +168,7 @@ class hknpSolverStepInfo;
 
 
 struct hknpSolverSchedulerTaskData {
-    enum ProcessType { SOLVE, SUB_INTEGRATE, GARBAGE_COLLECT_INACTIVE_CACHES, ADD_ACTIVE_BODY_PAIRS };
+    enum ProcessType { PROCESS_STEP_JACOBIAN_CONSTRAINT, PROCESS_STEP_SUBINTEGRATE, PROCESS_GC_INACTIVE_CACHES, PROCESS_ADD_ACTIVE_BODY_PAIRS };
 
     hknpSolverSchedulerTaskData() {}
     explicit hknpSolverSchedulerTaskData(ProcessType type)

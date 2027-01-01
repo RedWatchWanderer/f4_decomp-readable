@@ -2584,7 +2584,7 @@ namespace MagicSystem
 {
 enum SoundID
 {
-	kSoundID_None = 0
+	ESSID_DRAWSHEATHE_LPM = 0
 };
 }
 

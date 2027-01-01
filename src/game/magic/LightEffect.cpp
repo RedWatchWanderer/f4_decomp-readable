@@ -1203,7 +1203,7 @@ void LightEffect_dtor(LightEffect* apThis)
 // src: PC_PDB_2019 0x140c625b0
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 
@@ -1290,7 +1290,7 @@ public:
 
 BSContainer::ForEachResult AttachLightHitEffectVisitor::operator()(ReferenceEffect& effect)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (effect.GetAttached()) {
         NiAVObject* pnode = effect.GetAttachRoot();
         NiAVObject* pnamedAttachNode = pnode->GetObjectByName(FixedStrings_strAttachLight);
@@ -1299,7 +1299,7 @@ BSContainer::ForEachResult AttachLightHitEffectVisitor::operator()(ReferenceEffe
         if (pnode && pnode != excludedObject)
             attachObject = pnode;
         if (attachObject)
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
     } else {
         allAttached = false;
     }

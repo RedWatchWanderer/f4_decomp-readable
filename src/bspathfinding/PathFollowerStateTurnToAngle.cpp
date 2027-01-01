@@ -198,7 +198,7 @@ public:
 
 class IPathFollowerState {
 public:
-  enum PATH_FOLLOWER_STATE_RESULT { PFSR_CONTINUE = 0, PFSR_FINISHED = 1 };
+  enum PATH_FOLLOWER_STATE_RESULT { PATH_FOLLOWER_STATE_RESULT_CONTINUE = 0, PATH_FOLLOWER_STATE_RESULT_DONE = 1 };
   virtual ~IPathFollowerState();
 };
 class PathFollowerStateTurnToAngle : public IPathFollowerState {
@@ -214,11 +214,11 @@ IPathFollowerState::PATH_FOLLOWER_STATE_RESULT
 PathFollowerStateTurnToAngle::Update(const PathFollowerStateUpdateData &arData,
                                      MovementPlannerAgentReturnDataSmallDelta &arReturnPlannerData,
                                      MovementTweenerAgentOutputData &) {
-  PATH_FOLLOWER_STATE_RESULT result = PFSR_CONTINUE;
+  PATH_FOLLOWER_STATE_RESULT result = PATH_FOLLOWER_STATE_RESULT_CONTINUE;
   IMovementQueryState *pqueryFaceTarget = arData.pRegisterInterface
       ? arData.pRegisterInterface->GetInterface(IMovementQueryState_TypeString) : 0;
   if ((pqueryFaceTarget && !pqueryFaceTarget->IsFaceTargetDone()) || FaceTarget.IsWithinTolerance(arData.rMovementState))
-    result = PFSR_FINISHED;
+    result = PATH_FOLLOWER_STATE_RESULT_DONE;
   else {
     NiPoint3 targetAngle = arData.CurrentEuler;
     if (!IMovementState_RequestedMoving(&arData.rMovementState))

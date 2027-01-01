@@ -388,7 +388,7 @@ public:
   TESObjectCELL *pParentCell;
   char data_Angle[0x10];
 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
+enum DETECTION_PRIORITY { DETECTION_PRIORITY_NONE = 0, DETECTION_PRIORITY_NORMAL = 3 };
 class Actor : public TESObjectREFR {
 public:
   bool Request360LOS(Actor *apTarget, DETECTION_PRIORITY aePriority) throw();
@@ -508,7 +508,7 @@ bool CombatAimController::HasTargetLOS() const {
     CombatHandlePtr_Actor spattacker(GetAttacker());
     CombatTargetPtr sptarget(GetTarget());
     if (spattacker.pObject && sptarget.pObject && sptarget.pActor)
-      bresult = spattacker.pObject->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+      bresult = spattacker.pObject->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_NORMAL);
     else
       bresult = true;
   } else {

@@ -184,12 +184,12 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, Scalefor
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(MovieInterface*, void*, const char*, Scaleform_GFx_Value*, bool);
 struct Scaleform_GFx_Value {
     MovieInterface* pObjectInterface;
-    enum Type { Undefined, Boolean = 2, String = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
+    enum Type { Undefined, Boolean = 2, Bool = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } mValue;
     void* DataAux;
     Scaleform_GFx_Value() : pObjectInterface(0), type(Undefined) {}
     explicit Scaleform_GFx_Value(bool v) : pObjectInterface(0), type(Boolean) { mValue.boolean = v; }
-    explicit Scaleform_GFx_Value(const char* v) : pObjectInterface(0), type(String) { mValue.text = v; }
+    explicit Scaleform_GFx_Value(const char* v) : pObjectInterface(0), type(Bool) { mValue.text = v; }
     explicit Scaleform_GFx_Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
     explicit Scaleform_GFx_Value(float value) : pObjectInterface(0), type(Number) { mValue.floating = value; }
     ~Scaleform_GFx_Value() { Clear(); }
@@ -1062,7 +1062,7 @@ private:
 
 class MapMarker {
 public:
-    enum MARKER_SCOPE { kLocal, kWorld };
+    enum MARKER_SCOPE { MS_WORLD, MS_LOCAL };
 };
 
 enum MARKER_TYPE { kPlayer = 0x56 };
@@ -1238,8 +1238,8 @@ public:
 
 namespace MapMarker {
     enum MARKER_SCOPE {
-        kScope_World,  // src: reasoned name
-        kScope_Local   // src: reasoned name
+        MS_WORLD,  // src: reasoned name
+        MS_LOCAL   // src: reasoned name
     };
 }
 
@@ -1661,7 +1661,7 @@ private:
 
 class MapMarker {
 public:
-    enum MARKER_SCOPE { kLocal, kWorld };
+    enum MARKER_SCOPE { MS_WORLD, MS_LOCAL };
 };
 
 enum MARKER_TYPE { kPowerArmor = 0x57 };
@@ -2625,7 +2625,7 @@ struct MarkerIndices {
 
 namespace BSContainer {
     // src: Pip-Boy array visitor symbols and the continuation convention
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 struct lambda_f1f1bb7acb73fefcb8df7877b23d295a {
@@ -2665,9 +2665,9 @@ BSContainer::ForEachResult lambda_f1f1bb7acb73fefcb8df7877b23d295a::operator()(u
         const MarkerIndices& secondIndices = linkedWorkshopLocs[index];
         const uint32_t secondSize = arMarkerArray.GetArraySize();
         if (secondIndices.second < secondSize)
-            return BSContainer::kStop;
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapMenu_lambda_f1f1bb7a_operator_call
 

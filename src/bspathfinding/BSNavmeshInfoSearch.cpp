@@ -276,9 +276,9 @@ public:
 
 enum CREATE_ASTARNODE_RESULT
 {
-    ASTARNODE_CREATED,
-    ASTARNODE_UPDATED,
-    ASTARNODE_EXISTING_CHEAPER
+    ASTAR_CREATED_NEW_NODE,
+    ASTAR_MUST_SET_LINKDATA,
+    ASTAR_OLD_COST_IS_BETTER
 };
 
 template <class Data, class Edge>
@@ -375,13 +375,13 @@ CREATE_ASTARNODE_RESULT AStarSearch<const BSNavmeshInfo*, BSPathingDoorPtr, 22>:
     {
         if (afCost >= arpRetNode->fCost)
         {
-            eResult = ASTARNODE_EXISTING_CHEAPER;
+            eResult = ASTAR_OLD_COST_IS_BETTER;
         }
         else
         {
             arpRetNode->Unlink();
             arpRetNode->fCost = afCost;
-            eResult = ASTARNODE_UPDATED;
+            eResult = ASTAR_MUST_SET_LINKDATA;
         }
     }
     else
@@ -390,7 +390,7 @@ CREATE_ASTARNODE_RESULT AStarSearch<const BSNavmeshInfo*, BSPathingDoorPtr, 22>:
         arpRetNode->iKey = aiKey;
         arpRetNode->fCost = afCost;
         kNodeMap.SetAtImpl(aiKey, arpRetNode);
-        eResult = ASTARNODE_CREATED;
+        eResult = ASTAR_CREATED_NEW_NODE;
     }
     return eResult;
 }
@@ -1904,9 +1904,9 @@ struct BSTSmartPointerIntrusiveRefCount;
 
 enum CREATE_ASTARNODE_RESULT
 {
-    CREATE_ASTARNODE_CREATED = 0,
-    CREATE_ASTARNODE_EXISTING = 1,
-    CREATE_ASTARNODE_FAILED = 2
+    ASTAR_CREATED_NEW_NODE = 0,
+    ASTAR_MUST_SET_LINKDATA = 1,
+    ASTAR_OLD_COST_IS_BETTER = 2
 };
 
 template <class L, class E>
@@ -1959,13 +1959,13 @@ AStarNode<const BSNavmeshInfo*, DoorPtr>* AStarSearch<const BSNavmeshInfo*, Door
     CopyConstructNodeHelper<const BSNavmeshInfo*, DoorPtr> helper = { NodeHeap, &aNodeData };
     switch (GetOrCreateAStarNode(aiKey, afCost, helper, pastarNode))
     {
-    case CREATE_ASTARNODE_CREATED:
+    case ASTAR_CREATED_NEW_NODE:
         pastarNode->fHeuristic = afHeuristic;
         SearchQueue.AddNode(pastarNode);
         break;
-    case CREATE_ASTARNODE_EXISTING:
+    case ASTAR_MUST_SET_LINKDATA:
         break;
-    case CREATE_ASTARNODE_FAILED:
+    case ASTAR_OLD_COST_IS_BETTER:
         return 0;
     default:
         return 0;
@@ -2007,7 +2007,7 @@ struct AStarSearch {
     AStarNode* pStartAStarNode;
 };
 
-enum CREATE_ASTARNODE_RESULT { CAR_CREATED = 0, CAR_FAILED = 2 };
+enum CREATE_ASTARNODE_RESULT { ASTAR_CREATED_NEW_NODE = 0, CAR_FAILED = 2 };
 
 extern "C" CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(AStarSearch*, unsigned long long, float, const CopyConstructNodeHelper&, AStarNode*&);
 extern "C" void AStarQueue_AddNode(void*, AStarNode*);
@@ -2020,7 +2020,7 @@ AStarNode* AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_
     kHelper.rNodeData = aNodeData;
     AStarNode* pResult;
     switch (AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(self, aiKey, afCost, kHelper, pNode)) {
-    case CAR_CREATED:
+    case ASTAR_CREATED_NEW_NODE:
         pNode->fHeuristic = afHeuristic;
         AStarQueue_AddNode(self->kQueue, pNode);
         pResult = pNode;

@@ -862,8 +862,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1076,14 +1076,14 @@ BSContainer::ForEachResult BSScriptUtilities_lambda_7a04f86c_operator_call(Write
     } else {
         apClosure->bsuccess = apClosure->bsuccess && apClosure->arOutput.WriteData<unsigned int>(0) == 0;
     }
-    return apClosure->bsuccess ? BSContainer::kContinue : BSContainer::kStop;
+    return apClosure->bsuccess ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScriptUtilities_lambda_7a04f86c_operator_call
 
 // @f4 0x142711780  bsscript/BSScriptUtilities.cpp:946
 namespace ns_BSScriptUtilities_lambda_0a851708_operator_call {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BSStorageDefs {
@@ -1220,7 +1220,7 @@ BSContainer::ForEachResult BSScriptUtilities_lambda_0a851708_operator_call(Write
   } else {
     apClosure->bsuccess = apClosure->bsuccess && apClosure->arOutput.Write<unsigned int>(0) == BSStorageDefs::kNone;
   }
-  return apClosure->bsuccess ? BSContainer::kContinue : BSContainer::kStop;
+  return apClosure->bsuccess ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScriptUtilities_lambda_0a851708_operator_call
 
@@ -1228,7 +1228,7 @@ BSContainer::ForEachResult BSScriptUtilities_lambda_0a851708_operator_call(Write
 namespace ns_BSScriptUtilities_lambda_f85adb58_operator_call {
 // <lambda_f85adb581cccb68194607cd78f76c131>::operator()
 // src: PC_PDB_2019 0x142711ef0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 
 
@@ -1292,7 +1292,7 @@ BSContainer::ForEachResult Lambda::operator()(const BSFixedString& arName) const
         bResult = bResult && kTable.WriteString(kStorage, kTypeName);
     }
     bsuccess = bResult;
-    return bsuccess ? BSContainer::kContinue : BSContainer::kStop;
+    return bsuccess ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScriptUtilities_lambda_f85adb58_operator_call
 
@@ -2018,7 +2018,7 @@ void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aIn
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct ScrapArrayFunctor {
@@ -2122,7 +2122,7 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        for (BSContainer::ForEachResult eResult = BSContainer::kContinue; it != itEnd && eResult == BSContainer::kContinue; ++it) {
+        for (BSContainer::ForEachResult eResult = BSContainer::Continue; it != itEnd && eResult == BSContainer::Continue; ++it) {
             eResult = aFunctor(*it);
         }
     }
@@ -2231,7 +2231,7 @@ struct OrderNamesClosure {
                 arNames[uiIndex] = aEntry.first;
             }
         }
-        return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
     bool& bSuccess;
     BSScrapArray<BSFixedString>& arNames;
@@ -2328,7 +2328,7 @@ void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aIn
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct ScrapArrayFunctor {
@@ -2432,7 +2432,7 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        for (BSContainer::ForEachResult eResult = BSContainer::kContinue; it != itEnd && eResult == BSContainer::kContinue; ++it) {
+        for (BSContainer::ForEachResult eResult = BSContainer::Continue; it != itEnd && eResult == BSContainer::Continue; ++it) {
             eResult = aFunctor(*it);
         }
     }
@@ -2541,7 +2541,7 @@ struct OrderNamesClosure {
                 arNames[uiIndex] = aEntry.first;
             }
         }
-        return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
     bool& bSuccess;
     BSScrapArray<BSFixedString>& arNames;

@@ -546,7 +546,7 @@ inline BSPointerHandle<T, Handle>::BSPointerHandle(T* apObject) : Handle(BSPoint
 
 enum PTYPE
 {
-    PTYPE_FIND = 0x1B,
+    PTYPE_DO_NOTHING = 0x1B,
     PTYPE_VAMPIRE_FEED = 0x25
 };
 
@@ -952,7 +952,7 @@ void PlayerCharacter::InitiateVampireFeedPackage(Actor* apTarget, TESObjectREFR*
         uint32_t uiIndex = apTarget->pCurrentProcess->GetFurnitureIndex();
         AIProcess_SetFurnitureIndex(pCurrentProcess, uiIndex);
         PutCreatedPackage(ppack, false, true, false);
-        TESPackage* pFindPackage = TESPackage::CreatePackage(PTYPE_FIND);
+        TESPackage* pFindPackage = TESPackage::CreatePackage(PTYPE_DO_NOTHING);
         pFindPackage->PackData_iPackFlags |= 4;
         pFindPackage->CalculateProcedureType(nullptr);
         apTarget->PutCreatedPackage(pFindPackage, true, true, false);
@@ -3472,7 +3472,7 @@ class TESBoundObject;
 class Actor;
 
 enum EXTRA_FLAGS_ENUM { EXTRA_FLAG_ACTIVATING = 1, EXTRA_FLAG_BLOCKED = 2, EXTRA_FLAG_NO_INTERACTION = 8 };
-enum SOUND_LEVEL { SOUND_LEVEL_QUIET = 2, SOUND_LEVEL_NORMAL = 4 };
+enum SOUND_LEVEL { SOUND_LEVEL_SILENT = 2, SOUND_LEVEL_QUIET = 4 };
 
 class BGSAnimationSubGraphDataSingleton
 {
@@ -3818,7 +3818,7 @@ bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHan
         if (aspActivateRef.get() && bactivationSuccess)
         {
             if (aspActivateRef->pObjectReference->formType != 0x20 || !aspActivateRef->GetTeleport())
-                SetActionSoundValue(AiFormulas::GetSoundLevelValue(IsSneaking() ? SOUND_LEVEL_QUIET : SOUND_LEVEL_NORMAL, 1.0f));
+                SetActionSoundValue(AiFormulas::GetSoundLevelValue(IsSneaking() ? SOUND_LEVEL_SILENT : SOUND_LEVEL_QUIET, 1.0f));
         }
         else
             UIUtils::PlayMenuSound((const BGSSoundDescriptorForm*)GetCached(), true);
@@ -4098,11 +4098,11 @@ struct hknpMotionPropertiesId
 {
     enum Preset
     {
-        STATIC = 0,
-        DYNAMIC,
-        KEYFRAMED,
-        FROZEN,
-        DEBRIS,
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC,
+        PRESET_KEYFRAMED,
+        PRESET_FROZEN,
+        PRESET_DEBRIS,
         NUM_PRESETS
     };
 };
@@ -4315,7 +4315,7 @@ void PlayerCharacter::HavokActivateDroppedReference()
             {
                 NiAVObject* p3d = spref->Get3D();
                 bhkWorldLock lock(pphysicsWorld, bhkWorldLock::kWrite);
-                bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::DYNAMIC, true, true, true);
+                bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
                 bhkWorld::Activate(p3d, true, true, false);
             }
             DroppedRefList.Remove(pcurrent->m_item);
@@ -5674,8 +5674,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5789,8 +5789,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -9354,7 +9354,7 @@ public:
     char remainingHitDataAndHandles[0x100-sizeof(HitData)];
     bool bUsesHitData;
 };
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template<class Event> class BSTEventSource;
 template<class Event> class BSTEventSink {
 public:
@@ -9422,7 +9422,7 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const TESHitEvent& arEvent, B
         }
         SendHUDMessage_ShowHitIndicator();
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_TESHitEvent
 
@@ -9430,7 +9430,7 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const TESHitEvent& arEvent, B
 #pragma push_macro("REFR_SLOT")
 #pragma push_macro("REFR_SLOTS")
 namespace ns_PlayerCharacter_ProcessEvent_UserEventEnabledEvent {
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 enum DEFAULT_OBJECT { kActionSheathe = 0x39 };
 enum ACTOR_ACTION_TYPE { kMovementAction = 1 };
 
@@ -9570,7 +9570,7 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const UserEventEnabledEvent& 
         BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = source;
     }
     source->source.Notify(refresh);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_UserEventEnabledEvent
 #pragma pop_macro("REFR_SLOT")
@@ -12030,8 +12030,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -12161,7 +12161,7 @@ BSContainer::ForEachResult NearbyDoorCollector::operator()(const void* apKey, Ob
             doorA->InsertSorted(spref);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_81a98a73_operator_call
 
@@ -12720,8 +12720,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -12747,7 +12747,7 @@ BSContainer::ForEachResult LocalUnknown_Lambda::PlayerCharacter_lambda_5f30213e_
     if (spactor) {
         return rFunctor.PlayerCharacter_lambda_e5433ec1_operator_call(*spactor);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_5f30213e_operator_call
 
@@ -13280,8 +13280,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -13302,7 +13302,7 @@ public:
             if (pNPC && ((uint8_t)(pNPC->actorBaseFlags >> 7) & 1))
                 spref->HandleUpdatePlayerLevel();
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -13341,7 +13341,7 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         const_iterator it = cbegin();
         const_iterator itEnd = cend();
         for (; it != itEnd; ++it) {
@@ -13349,7 +13349,7 @@ public:
             // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
             const const_iterator& itCurrent = it;
             eResult = functor(*itCurrent);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -13397,8 +13397,8 @@ BSContainer::ForEachResult ProcessLists::ForAllActors<CheckGetMatchesPCLevelVisi
 {
     // Q14: the count is tested before the visitor's answer; with the answer tested first, or with a plain loop over
     // the four lists that returns early, the loop is laid out differently.
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; i < 4 && eResult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; i < 4 && eResult == BSContainer::Continue; ++i)
         eResult = AllProcessArrays[i]->ForEach(aVisitor);
     return eResult;
 }
@@ -13559,8 +13559,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -13616,7 +13616,7 @@ BSTArray<ActorHandle, BSTArrayHeapAllocator>::ForEach<lambda_5f30213e88f720f5c33
     const lambda_5f30213e88f720f5c33feba8a09438bf& functor) const
 {
     (void)functor;
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const_iterator it = begin();
     const_iterator itEnd = end();
     for (; it != itEnd; ++it)
@@ -13834,7 +13834,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // Name is a guess: the inner lambda's closure type; PlayerCharacter_lambda_b9221fcd_operator_call is its operator().
@@ -13849,7 +13849,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? PlayerCharacter_lambda_b9221fcd_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? PlayerCharacter_lambda_b9221fcd_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -13917,8 +13917,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 
@@ -13941,8 +13941,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14070,7 +14070,7 @@ struct lambda_e15454ee7c98f4f52d50859e6b3f00c4
                 pSearch->rFoundRefs.PushBack(spref.m_pObject);
             }
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
@@ -14589,8 +14589,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14669,7 +14669,7 @@ struct lambda_620b808ca8d3c5cc09086ec6c3d8b724
     // Stop at the first member whose cell is attached.
     BSContainer::ForEachResult operator()(Actor* apMember) const
     {
-        return TESObjectREFR_IsCellAttached(apMember) ? BSContainer::kStop : BSContainer::kContinue;
+        return TESObjectREFR_IsCellAttached(apMember) ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -14678,8 +14678,8 @@ template <>
 BSContainer::ForEachResult CombatGroup::ForEachMemberT<const lambda_620b808ca8d3c5cc09086ec6c3d8b724>(
     const lambda_620b808ca8d3c5cc09086ec6c3d8b724& arFunctor, Actor* apIgnoreMember) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; i < MemberArray.GetSize() && eResult == BSContainer::kContinue; ++i) {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; i < MemberArray.GetSize() && eResult == BSContainer::Continue; ++i) {
         CombatHandlePtrProxy<Actor> member(MemberArray[i].hMember);
         BSScopedHandleRef<Actor> spmember(member.spObject);
         if (spmember && spmember != apIgnoreMember)
@@ -15415,8 +15415,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_RESULT_STOP = 0,
-        FOR_EACH_RESULT_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -15455,13 +15455,13 @@ public:
 // src: PC_PDB_2019 0x140ede140
 BSContainer::ForEachResult FindReplacementSlotFunctor::operator()(const BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5> >& arhRune, unsigned int auiArrayIndex)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_RESULT_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     NiPointer<Projectile> sprune;
     BSPointerHandleManagerInterface<Projectile, HandleManager>::GetSmartPointer(arhRune, sprune);
     if (!sprune)
     {
         uiReplacementIndex = auiArrayIndex;
-        eResult = BSContainer::FOR_EACH_RESULT_STOP;
+        eResult = BSContainer::Stop;
     }
     else if (!(fMaxAge >= sprune->fAge))
     {
@@ -15643,8 +15643,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -15687,7 +15687,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerAutoAimActorEvent>::ProcessEvent(
     } else {
         requester->ProcessEvent(BSTValueEvent<PlayerAutoAimActorEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_ProcessEvent
 
@@ -15763,8 +15763,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -15807,7 +15807,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerCommandTypeEvent>::ProcessEvent(c
     } else {
         requester->ProcessEvent(BSTValueEvent<PlayerCommandTypeEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_ProcessEvent
 

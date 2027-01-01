@@ -147,7 +147,7 @@ class BGSCameraShot {
 
 public:
   bool followsPlayback() const { return ((Data.iFlags >> 5) & 1) != 0; }
-  enum CAM_USER { Default, Player, Synchronized };
+  enum CAM_USER { CAM_NONE, CAM_VATS, CAM_DIALOGUE };
   void InitCamera(TESObjectREFR *, TESObjectREFR *, float, CAM_USER, float,
                   float);
 };
@@ -157,7 +157,7 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
                                float afPlaybackTimer, CAM_USER aeCamUser,
                                float afTargetOffscreenBorder,
                                float afTargetOffscreenSpring) {
-  if (aeCamUser == Synchronized) {
+  if (aeCamUser == CAM_DIALOGUE) {
     BGSCameraShotContext *context = BGSCameraShot_rContext;
     context->bSynchronizedAnimActive = false;
     context->fCameraPosPitch = context->fCameraPosYaw = 0;
@@ -165,7 +165,7 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
   BGSCameraShot_rContext->eCamUser = aeCamUser;
   BGSCameraShot_rContext->fTargetOffscreenBorder = afTargetOffscreenBorder;
   BGSCameraShot_rContext->TargetOffscreenSpring.fSpringConstant = afTargetOffscreenSpring;
-  BGSCameraShot_rContext->bReferenceRelative = aeCamUser == Synchronized;
+  BGSCameraShot_rContext->bReferenceRelative = aeCamUser == CAM_DIALOGUE;
   BGSCameraShot_rContext->hAttackerRef = BSPointerHandle_TESObjectREFR::get(apAttackerRef);
   BGSCameraShot_rContext->hTargetRef = BSPointerHandle_TESObjectREFR::get(apTargetRef);
   BGSCameraShot_rContext->bResetSprings =

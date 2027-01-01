@@ -101,8 +101,8 @@ namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // src: PC_PDB_2019 (BSContainer::ArrayElementDeleter<T>)

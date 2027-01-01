@@ -4205,8 +4205,8 @@ namespace ns_BSTArray_ForEach_lambda_d7600ad0 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4327,7 +4327,7 @@ BSContainer::ForEachResult Unknown_Parents::BSTArray_ForEach_lambda_d7600ad0(con
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d7600ad0
 
@@ -5464,8 +5464,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5518,9 +5518,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         Stack* pStack = spStackData.get();
-        while (eResult == BSContainer::kContinue && pStack)   // Q14: result test first keeps the stack walk top-tested, as in the game
+        while (eResult == BSContainer::Continue && pStack)   // Q14: result test first keeps the stack walk top-tested, as in the game
         {
             eResult = arFunctor(*pStack);
             pStack = pStack->spNextStack.get();
@@ -5549,11 +5549,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -5575,7 +5575,7 @@ struct CountStackLambda
             ruiCount1 += arStack.uiCount;
         else if (rpKeywordForm->HasKeyword(rpKeyword2, arStack.spExtra->GetInstanceData()))
             ruiCount2 += arStack.uiCount;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -5595,7 +5595,7 @@ struct lambda_b936e10c806ebe91ac6aee7897ab0cd1
             const CountStackLambda kCount = { pKeywordForm, rpKeyword1, ruiCount1, rpKeyword2, ruiCount2 };
             arItem.ForEachStack(kCount);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -5690,8 +5690,8 @@ extern "C" bool IsValidSnapPoint(const void* connectPoint);
 // BSContainer::ForEachResult  // src: RTTI
 enum ForEachResult
 {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct BSFixedString
@@ -5718,7 +5718,7 @@ struct SnapPointVisitor
     ForEachResult operator()(const BSTSmartPointer_BSConnectPoint_Parent& handle) const
     {
         bresult = IsValidSnapPoint(&handle);
-        return !bresult ? kContinue : kAbort;
+        return !bresult ? Continue : Stop;
     }
 };
 
@@ -5729,7 +5729,7 @@ struct ForEachParentFilterFunctor
 
     ForEachResult operator()(const BSTSmartPointer_BSConnectPoint_Parent& handle) const
     {
-        ForEachResult result = kContinue;
+        ForEachResult result = Continue;
         if ((apParentNameFilter != nullptr
              && handle.pPtr->ParentName.pData == (const char*)anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr
              && ConnectPointNamesMatch(apParentNameFilter, &handle.pPtr->Name))
@@ -5761,11 +5761,11 @@ ForEachResult ConnectPointArray::ForEachParent(const ForEachParentFilterFunctor&
 {
     const BSTSmartPointer_BSConnectPoint_Parent* it = begin();
     const BSTSmartPointer_BSConnectPoint_Parent* endIt = end();
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (; it != endIt; ++it)
     {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -6137,7 +6137,7 @@ public:
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
     enum AVType {
-        kDerived = 5,
+        CONDITION = 5,
         kAll = 10
     };
 
@@ -6179,8 +6179,8 @@ public:
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6192,7 +6192,7 @@ struct ClearDamageLambda {
     {
         arWorkshop->kActorValueOwner.RestoreActorValue(*apInfo, -arWorkshop->kActorValueOwner.GetModifier(2, *apInfo));
         arWorkshop->kActorValueOwner.SetBaseActorValue(*apInfo, 0.0f);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     // The same call operator, as compiled out of line in the game.
@@ -6206,7 +6206,7 @@ struct FilteredActorValueVisitor {
     {
         if ((eType == ActorValue::kAll || apInfo->eAVType == (uint32_t)eType) && !apInfo->GetIsHidden())
             return rFunctor.Workshop_lambda_4ff8b408_operator_call(apInfo);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     const ClearDamageLambda& rFunctor;
     ActorValue::AVType eType;
@@ -6215,7 +6215,7 @@ struct FilteredActorValueVisitor {
 // src: PC_PDB_2019 0x1402235a0
 void ActorValue::ForEachActorValue(const ClearDamageLambda& arFunctor, AVType aeType)
 {
-    if (aeType == kDerived)
+    if (aeType == CONDITION)
     {
         QInstance().DerivedA.ForEach(arFunctor);
     }
@@ -7960,7 +7960,7 @@ void TESDataHandler_ForEachFormOfType_lambda_ef5863bb(TESDataHandler* owner, int
 // @f4 0x140224e50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSTSet {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace PowerUtils {
@@ -8033,10 +8033,10 @@ extern "C" void BSTScatterTableBase_ForEachImpl_BSTSet(Table const* self, GridAd
         } while (!done);
     }
     Entry* end2 = self->pTable ? self->pTable + self->uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (p != end2) {
         do {
-            if (result != BSContainer::kContinue) break;
+            if (result != BSContainer::Continue) break;
             result = aFunctor(p->key, p->value);
             do { p += 1; } while (p < end1 && p->next == 0);
         } while (p != end2);
@@ -8292,8 +8292,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -8302,7 +8302,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -8347,7 +8347,7 @@ struct FindConnectedForm {
     BSContainer::ForEachResult operator()(const PowerUtils::GridConnection& connection) const
     {
         form = TESForm::TESForm_GetFormByNumericID(connection.uiConnection);
-        return form ? BSContainer::kStop : BSContainer::kContinue;
+        return form ? BSContainer::Stop : BSContainer::Continue;
     }
 
     TESForm*& form;
@@ -8383,8 +8383,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_6c7925db<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Item);
         do {
             ++entry;
@@ -9467,7 +9467,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class LambdaD67039b4 { public: void* findAllWorkshopsFunctor; };
 typedef LambdaD67039b4 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -9512,7 +9512,7 @@ extern TES* tes_2;
 static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell, LoadedRefFunc const& arFunc)
 {
     apCell->ForEachReference(arFunc.findAllWorkshopsFunctor);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x140226c20
@@ -9524,7 +9524,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
     } else {
         ForEachResult r = pGridCellA->ForEachAttachedCell(arFunc);
         result = r;
-        if (r == BSContainer::kContinue) {
+        if (r == BSContainer::Continue) {
             TESObjectCELL* pskyCell = GetSkyCell();
             if (pskyCell && pskyCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                 VisitCell(pskyCell, arFunc);
@@ -9542,7 +9542,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class Lambda0d86108d;
 typedef Lambda0d86108d LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -9595,7 +9595,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_0d86108d(arFunc);
@@ -9616,7 +9616,7 @@ struct NiDirectionalLight;
 class lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
 class lambda_e6d372fb0353050c23c27b164e4f5965 : public lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
 typedef lambda_e6d372fb0353050c23c27b164e4f5965 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -9669,7 +9669,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_e6d372fb(arFunc);
@@ -10986,11 +10986,11 @@ int BSTArray_ForEachReverse_uint(F4Remover* remover, F4Holder* holder)
 // @f4 0x140228490  shared/tesforms/world/BGSLocation.h:362
 namespace ns_BGSLocation_ForEachSpecialRef_lambda_420da21a {
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 using BSContainer::ForEachResult;
-using BSContainer::kContinue;
-using BSContainer::kStop;
+using BSContainer::Continue;
+using BSContainer::Stop;
 
 struct UniqueNPCData;
 
@@ -11057,12 +11057,12 @@ struct WorkshopVisitor {
     RefHandle& result;
 
     ForEachResult operator()(const SpecialRefData& ref) const {
-        ForEachResult visitResult = kContinue;
+        ForEachResult visitResult = Continue;
         if (MapMarkerRefType_DO_pForm && ref.pType == MapMarkerRefType_DO_pForm) {
             TESForm* form = TESForm_GetFormByNumericID(ref.RefData.iRefID);
             if (form && form->cFormType == 0x40)
                 result = static_cast<TESObjectREFR*>(form)->GetHandle();
-            visitResult = kStop;
+            visitResult = Stop;
         }
         return visitResult;
     }
@@ -11078,12 +11078,12 @@ extern void BSTArray_ForEach_lambda_5f65c589(const BSTArray<BSTTuple<BGSLocation
 // src: PC_PDB_2019 0x140228490
 template<> ForEachResult BGSLocation::ForEachSpecialRef(WorkshopVisitor& aVisitor) const
 {
-    ForEachResult eres = kContinue;
+    ForEachResult eres = Continue;
     const unsigned uicount = SpecialRefsA.size;
-    for (unsigned i = 0; i < uicount && eres == kContinue; ++i)
+    for (unsigned i = 0; i < uicount && eres == Continue; ++i)
         eres = aVisitor(SpecialRefsA[i]);
 
-    if (eres == kContinue) {
+    if (eres == Continue) {
         SpecialRefData tempdata;
         NewSpecialRefVisitor visitor = { tempdata, eres, aVisitor };
         BSTArray_ForEach_lambda_5f65c589(&NewSpecialRefsA, visitor);
@@ -11119,7 +11119,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BGSInventoryItem {
@@ -11153,7 +11153,7 @@ struct WorkshopKeywordCounts {
             firstCount += stack.uiCount;
         else if (keywordForm->HasKeyword(secondKeyword, stack.spExtra->GetInstanceData()))
             secondCount += stack.uiCount;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -11161,9 +11161,9 @@ struct WorkshopKeywordCounts {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<WorkshopKeywordCounts>(const WorkshopKeywordCounts& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const Stack* pstack = spStackData.ptr;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = arFunctor(*pstack);
         pstack = pstack->spNextStack.ptr;
     }
@@ -12308,8 +12308,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12354,7 +12354,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_06d9d0e3(const BSTB
             if (*child)
             {
                 BSContainer::ForEachResult result = BSTBTreePolicy_IterateNode_lambda_06d9d0e3(*child, arFunctor);
-                if (result != BSContainer::kContinue)
+                if (result != BSContainer::Continue)
                     return result;
             }
             const DisconnectLambda& lam = *arFunctor.rFunctor;
@@ -12364,9 +12364,9 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_06d9d0e3(const BSTB
             ++child;
             ++entry;
         } while (--count);
-        return *child ? BSTBTreePolicy_IterateNode_lambda_06d9d0e3(*child, arFunctor) : BSContainer::kContinue;
+        return *child ? BSTBTreePolicy_IterateNode_lambda_06d9d0e3(*child, arFunctor) : BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_06d9d0e3
 
@@ -12376,8 +12376,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12561,7 +12561,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_0dd64cbf(const BSTB
             if (*child)
             {
                 BSContainer::ForEachResult eresult = BSTBTreePolicy_IterateNode_lambda_0dd64cbf(*child, arFunctor);
-                if (eresult != BSContainer::kContinue)
+                if (eresult != BSContainer::Continue)
                     return eresult;
             }
             TESObjectREFR* e = *entry;
@@ -12573,9 +12573,9 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_0dd64cbf(const BSTB
             ++child;
             ++entry;
         } while (--uientry);
-        return *child ? BSTBTreePolicy_IterateNode_lambda_0dd64cbf(*child, arFunctor) : BSContainer::kContinue;
+        return *child ? BSTBTreePolicy_IterateNode_lambda_0dd64cbf(*child, arFunctor) : BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_0dd64cbf
 
@@ -12686,8 +12686,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12732,7 +12732,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(const BSTB
             if (*child)
             {
                 BSContainer::ForEachResult result = BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, arFunctor);
-                if (result != BSContainer::kContinue)
+                if (result != BSContainer::Continue)
                     return result;
             }
             const ConnectLambda& lam = *arFunctor.rFunctor;
@@ -12741,9 +12741,9 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(const BSTB
             PowerUtils::ConnectToRadiator(*lam.arPowerRadiator, *e, *lam.arExtra);
             ++child;
         } while (--count);
-        return *child ? BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, arFunctor) : BSContainer::kContinue;
+        return *child ? BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, arFunctor) : BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_9c9d2e4e
 
@@ -12751,8 +12751,8 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(const BSTB
 namespace ns_BSTBTreePolicy_IterateNode_lambda_9fa51917 {
 // BSContainer::ForEachResult  // src: PDB 1.10.155
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
 // BSTScrapSet<TESObjectREFR *>::Entry  // src: PDB 1.10.155
@@ -12812,7 +12812,7 @@ ForEachResult BSTBTreePolicy_IterateNode_lambda_9fa51917(const BSTBTreePolicy_No
             if (pChild != nullptr)
             {
                 ForEachResult result = BSTBTreePolicy_IterateNode_lambda_9fa51917(pChild, arFunctor);
-                if (result != kContinue)
+                if (result != Continue)
                     return result;
             }
             TESObjectREFR* pKey = pEntry->Elem;
@@ -12839,11 +12839,11 @@ ForEachResult BSTBTreePolicy_IterateNode_lambda_9fa51917(const BSTBTreePolicy_No
                 BSTBTreePolicy_Node* pLast = *pNode;
                 if (pLast != nullptr)
                     return BSTBTreePolicy_IterateNode_lambda_9fa51917(pLast, arFunctor);
-                return kContinue;
+                return Continue;
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_9fa51917
 

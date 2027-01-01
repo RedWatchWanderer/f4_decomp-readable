@@ -902,11 +902,11 @@ public:
 extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
 
 enum DIRECTION_VAL {
-    DIRECTION_NONE,
-    DIRECTION_UP,
-    DIRECTION_RIGHT,
-    DIRECTION_DOWN,
-    DIRECTION_LEFT
+    DV_NONE,
+    DV_UP,
+    DV_RIGHT,
+    DV_DOWN,
+    DV_LEFT
 };
 
 class GFxConvertHandler {
@@ -922,16 +922,16 @@ void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL aeDir, bool abPress
     Scaleform::Key::Code code = Scaleform::Key::Escape;
     Scaleform::GFx::Event::EventType type = abPressed ? Scaleform::GFx::Event::KeyDown : Scaleform::GFx::Event::KeyUp;
     switch (aeDir) {
-    case DIRECTION_UP:
+    case DV_UP:
         code = Scaleform::Key::Up;
         break;
-    case DIRECTION_RIGHT:
+    case DV_RIGHT:
         code = Scaleform::Key::Right;
         break;
-    case DIRECTION_DOWN:
+    case DV_DOWN:
         code = Scaleform::Key::Down;
         break;
-    case DIRECTION_LEFT:
+    case DV_LEFT:
         code = Scaleform::Key::Left;
         break;
     }

@@ -1312,7 +1312,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class T, class Policy>
@@ -1397,7 +1397,7 @@ BSContainer::ForEachResult GameScript::ObjectBindPolicy::ResolveObjectListFuncto
         if (obj.spObject.pObject && obj.kScript.IsValid())
             policy.ResolveProperties(akHandle, obj.spObject, obj.kScript, false);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveObjectListFunctor_operator_call
 
@@ -2338,7 +2338,7 @@ int32_t Find_unsigned_int64_BSTArrayHeapAllocator_unsigned_int64(BSTArray_unsign
 
 // @f4 0x141321710  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_SimpleValue {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct SimpleValue { uint64_t a; uint64_t b; uint64_t c; };
 
@@ -2366,11 +2366,11 @@ struct Array : BSScrapArrayAllocator, BSTArrayBase
 // src: PC_PDB_2019 0x141321710
 BSContainer::ForEachResult Array::ForEach(const Functor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (SimpleValue* it = begin(), *last = end(); it != last; ++it)
     {
         result = functor.BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -2635,8 +2635,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2645,7 +2645,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2709,8 +2709,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_6431ab12<Work64
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2828,8 +2828,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2838,7 +2838,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2906,8 +2906,8 @@ void PropertyTable::BSTScatterTableBase_ForEachImpl_ConvertPropertyFunctor<GameS
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2919,7 +2919,7 @@ void PropertyTable::BSTScatterTableBase_ForEachImpl_ConvertPropertyFunctor<GameS
 // @f4 0x141321c80  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_QueuedObject {
 namespace BSContainer {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+enum ForEachResult { Continue = 1, Stop = 0 };
 }
 
 template <class T> class BSTSmallSharedArray { public: unsigned char _pad[0x20]; };
@@ -2963,10 +2963,10 @@ void BSTScatterTableBase_ForEachImpl_QueuedObject(BSTScatterTableBase const* _th
         } while (!done);
     }
     BSTScatterTableEntry* end2 = _this->pTable ? _this->pTable + _this->uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (p != end2) {
         do {
-            if (result != BSContainer::kContinue) break;
+            if (result != BSContainer::Continue) break;
             result = aFunctor(p->Key, p->Value);
             do { p += 1; } while (p < end1 && p->pNext == 0);
         } while (p != end2);

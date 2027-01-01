@@ -345,12 +345,12 @@ enum BS_TASK_STATE
 {
     BS_TASK_STATE_PENDING = 0,
     BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_ACTIVE = 2,
-    BS_TASK_STATE_POSTPROCESSING = 3,
-    BS_TASK_STATE_COMPLETED = 4,
-    BS_TASK_STATE_MOVED = 5,
+    BS_TASK_STATE_MOVING = 2,
+    BS_TASK_STATE_RUNNING = 3,
+    BS_TASK_STATE_FINISHED = 4,
+    BS_TASK_STATE_COMPLETED = 5,
     BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_FAILED = 7
+    BS_TASK_STATE_POST_PROCESSING = 7
 };
 
 // src: PC_PDB_2019 (BSTEventSource<enum BSTaskManagerWaitAction>; the shared BSTEventSource.h layout, plus the
@@ -458,24 +458,24 @@ bool IOManager::TryCancelTask(IOTask* apTask, void* apTaskOwner)
                 bDone = true;
             }
             break;
-        case BS_TASK_STATE_ACTIVE:
+        case BS_TASK_STATE_MOVING:
             {
                 BSTaskManagerWaitAction eAction = BS_TASK_MANAGER_WAIT_ACTION_NONE;
                 BSTEventSource<BSTaskManagerWaitAction>::Notify(eAction);
                 Sleep(0);
             }
             break;
-        case BS_TASK_STATE_MOVED:
-            if (apTask->TrySetState(BS_TASK_STATE_MOVED, BS_TASK_STATE_CANCELED))
+        case BS_TASK_STATE_COMPLETED:
+            if (apTask->TrySetState(BS_TASK_STATE_COMPLETED, BS_TASK_STATE_CANCELED))
             {
-                apTask->Cancel(BS_TASK_STATE_MOVED, apTaskOwner);
+                apTask->Cancel(BS_TASK_STATE_COMPLETED, apTaskOwner);
                 bResult = true;
                 bDone = true;
             }
             break;
-        case BS_TASK_STATE_POSTPROCESSING:
-        case BS_TASK_STATE_COMPLETED:
-        case BS_TASK_STATE_FAILED:
+        case BS_TASK_STATE_RUNNING:
+        case BS_TASK_STATE_FINISHED:
+        case BS_TASK_STATE_POST_PROCESSING:
             bResult = false;
             bDone = true;
             break;
@@ -924,10 +924,10 @@ namespace ns_IOManager_CancelAllTasks {
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_0,
-    IO_TASK_PRIORITY_1,
-    IO_TASK_PRIORITY_2,
-    IO_TASK_PRIORITY_3,
-    IO_TASK_PRIORITY_4,
+    IO_TASK_PRIORITY_VERY_HIGH,
+    IO_TASK_PRIORITY_HIGH,
+    IO_TASK_PRIORITY_MID,
+    IO_TASK_PRIORITY_LOW,
     IO_TASK_PRIORITY_5,
     IO_TASK_PRIORITY_6
 };

@@ -1018,7 +1018,7 @@ enum DefaultActionIndex {
   ExitInteraction = 139,
   AlternateExitInteraction = 141
 };
-enum INTERACTION_EXIT { NormalExit, AlternateExit, InstantExit };
+enum INTERACTION_EXIT { INTERACTION_EXIT_NORMAL, INTERACTION_EXIT_QUICK, INTERACTION_EXIT_INSTANT };
 extern BGSAction *AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState() throw();
 class RefrInteraction {
 public:
@@ -1083,13 +1083,13 @@ bool RefrInteraction::EndInteraction(
     bool instant = false;
     BGSAction *action = 0;
     switch (aeExitType) {
-    case NormalExit:
+    case INTERACTION_EXIT_NORMAL:
       action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[ExitInteraction];
       break;
-    case AlternateExit:
+    case INTERACTION_EXIT_QUICK:
       action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[AlternateExitInteraction];
       break;
-    case InstantExit:
+    case INTERACTION_EXIT_INSTANT:
       action = AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState();
       instant = true;
       break;
@@ -1098,7 +1098,7 @@ bool RefrInteraction::EndInteraction(
                              sptarget.ptr, 0.0f);
     ended = arspInteraction.pPtr->EndInteractionImpl(actionData, instant);
     BGSAction *targetAction =
-        aeExitType == InstantExit
+        aeExitType == INTERACTION_EXIT_INSTANT
             ? BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[AlternateExitInteraction]
             : action;
     TESActionData targetActionData(ActionInput::Normal, sptarget.ptr,

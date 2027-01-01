@@ -156,8 +156,8 @@ class hknpExternMeshShape : public hknpCompositeShape
 public:
     enum RebuildFlagsEnum
     {
-        REBUILD_TREE_INCREMENTAL = 1,
-        REBUILD_KEEP_POINTS = 2,
+        REBUILD_USE_DOUBLE_BUFFERING = 1,
+        REBUILD_REFIT_ONLY = 2,
     };
 
     hkResult rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags, hkReal degenerateTriangleTolerance);
@@ -176,7 +176,7 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
 
     hknpExternMeshShapeData* data = const_cast<hknpExternMeshShapeData*>(m_boundingVolumeData);
     hknpExternMeshShapeBuildContext& buildContext = *data->m_buildContext;
-    buildContext.m_refitOnly = flags.anyIsSet(REBUILD_KEEP_POINTS) != 0;
+    buildContext.m_refitOnly = flags.anyIsSet(REBUILD_REFIT_ONLY) != 0;
 
     const int numTriangles = m_geometry->getNumTriangles();
     const int shapeKeyMask = (1 << m_numShapeKeyBits) - 1;
@@ -262,7 +262,7 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
         _timerStreamPtr144->addTimer("TtRebuild");
         hkTimeBlock timer144(_timerStreamPtr144);
 
-        if (flags.anyIsSet(REBUILD_TREE_INCREMENTAL))
+        if (flags.anyIsSet(REBUILD_USE_DOUBLE_BUFFERING))
         {
             if (buildContext.m_refitOnly)
             {

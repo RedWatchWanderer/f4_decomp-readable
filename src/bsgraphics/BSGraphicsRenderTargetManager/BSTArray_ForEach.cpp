@@ -6,8 +6,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -78,9 +78,9 @@ struct FindRenderTarget
         if (apHandles->Properties == *pProperties)
         {
             *ppFound = apHandles;
-            return BSContainer::FER_STOP;
+            return BSContainer::Stop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 
     const BSGraphics::RenderTargetProperties* pProperties;  // 0x00
@@ -95,8 +95,8 @@ BSContainer::ForEachResult BSTArray<RenderTargetHandles*, BSTArrayHeapAllocator>
     const iterator itEnd = rkArray.end();
     for (iterator it = itBegin; it != itEnd; ++it)
     {
-        if (functor(*it) == BSContainer::FER_STOP)
-            return BSContainer::FER_STOP;
+        if (functor(*it) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }

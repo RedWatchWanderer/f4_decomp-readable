@@ -817,10 +817,10 @@ public:
 class BGSMovementType {
 public:
     enum BaseMoveType {
-        kWalk = 0,
-        kRun = 1,
-        kSneak = 2,
-        kSprint = 3
+        DEFAULT = 0,
+        SWIM = 1,
+        FLY = 2,
+        SNEAK = 3
     };
 
     static BGSMovementType* GetDefaultMovementType(BaseMoveType aeType);
@@ -830,16 +830,16 @@ public:
 BGSMovementType* BGSMovementType::GetDefaultMovementType(BaseMoveType aeType) {
     BGSMovementType* result = nullptr;
     switch (aeType) {
-    case kWalk:
+    case DEFAULT:
         result = (BGSMovementType*)BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().defaultObjects[221];
         break;
-    case kRun:
+    case SWIM:
         result = (BGSMovementType*)BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().defaultObjects[222];
         break;
-    case kSneak:
+    case FLY:
         result = (BGSMovementType*)BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().defaultObjects[223];
         break;
-    case kSprint:
+    case SNEAK:
         result = (BGSMovementType*)BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().defaultObjects[224];
         break;
     }

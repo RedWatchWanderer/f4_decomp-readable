@@ -2709,8 +2709,8 @@ public:
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -2740,9 +2740,9 @@ extern unsigned int BGSEquipIndex_DEFAULT;
 struct MeleeAttackStateFunctor {
     BSContainer::ForEachResult operator()(ATTACK_STATE_ENUM aeState, const BGSObjectInstance& arInstance, unsigned int auiValue) const {
         if (static_cast<unsigned int>(aeState - 15) <= 1 || static_cast<unsigned int>(aeState - 8) <= 3) {
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2847,7 +2847,7 @@ BSContainer::ForEachResult Actor::ForEachAttackState(const MeleeAttackStateFunct
     AttackStateItemVisitor kItemVisitor = {bfoundMeleeAttackState, arFunctor};
     EquippedItemVisitor kVisitor = {kItemVisitor};
     BSContainer::ForEachResult eResult = AIProcess_ForEachEquippedItem_lambda_766a347b(pCurrentProcess, 0x2B, kVisitor);
-    if (eResult == BSContainer::kContinue && !bfoundMeleeAttackState && meleeAttackState != ATTACK_STATE_NONE) {
+    if (eResult == BSContainer::Continue && !bfoundMeleeAttackState && meleeAttackState != ATTACK_STATE_NONE) {
         BGSObjectInstance kUnarmed(nullptr, nullptr);
         eResult = arFunctor(static_cast<ATTACK_STATE_ENUM>(meleeAttackState), kUnarmed, BGSEquipIndex_DEFAULT);
     }

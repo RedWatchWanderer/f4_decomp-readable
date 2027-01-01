@@ -431,9 +431,9 @@ class TESBoundObject; // src: PDB 1.10.155
 enum ITEM_REMOVE_REASON
 {
     IRR_NONE = 0,
-    IRR_DROP = 1,
-    IRR_STEAL = 2,
-    IRR_SELL = 3,
+    IRR_STEALING = 1,
+    IRR_SELLING = 2,
+    IRR_DROPPING = 3,
     IRR_STORE_IN_CONTAINER = 4
 };
 
@@ -705,7 +705,7 @@ struct BSAutoReadLock {
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESBoundObject;
@@ -748,7 +748,7 @@ public:
     virtual BSContainer::ForEachResult operator()(BGSInventoryItem &arItem);
     void HandleEntries() {
       for (OutfitEntry &entry : EntryA)
-        if (HandleEntry(entry) != BSContainer::kContinue)
+        if (HandleEntry(entry) != BSContainer::Continue)
           break;
     }
     static void SetSecondDataAsStackIndex(ExtraDataList &arList, unsigned auiIndex, SecondData &arData);
@@ -1490,8 +1490,8 @@ namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 

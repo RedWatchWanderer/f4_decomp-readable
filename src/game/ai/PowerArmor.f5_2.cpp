@@ -379,8 +379,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -418,6 +418,6 @@ BSContainer::ForEachResult lambda_8b84efe274851cdef829927212ac9d4d::operator()(c
             bblocked = true;
     }
     // Go on searching until one is found.
-    return bblocked ? BSContainer::kStop : BSContainer::kContinue;
+    return bblocked ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_PowerArmor_lambda_8b84efe2_operator_call

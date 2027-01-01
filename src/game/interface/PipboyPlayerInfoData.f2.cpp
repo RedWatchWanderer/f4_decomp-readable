@@ -18,7 +18,7 @@
 
 // @f4 0x140c3beb0  game/interface/PipboyPlayerInfoData.cpp:211
 namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents {
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 
 template <class T> class BSTEventSink {
 public:
@@ -165,13 +165,13 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
       FillArmorData();
     }
   }
-  return kContinue;
+  return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents
 
 // @f4 0x140c3c330  game/interface/PipboyPlayerInfoData.cpp:374
 namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed {
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 namespace HourPassed { struct Event; }
 template<class T> class BSTEventSink {
 public:
@@ -292,7 +292,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const HourPassed::Event&
         rPlayerInfoObject.GetMember<PipboyPrimitiveValue<float> >(PipboyPlayerInfoData_TimeHourKeySC)->Set(fcurrentTime);
     }
     PipboyDataGroup_UnlockDataGroup(this);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed
 

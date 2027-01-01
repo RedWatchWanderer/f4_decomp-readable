@@ -131,7 +131,7 @@ void StaticAvoidNodeManager_dtor(StaticAvoidNodeManager* self) {
 
 // @f4 0x140f4d3e0  game/ai/movement/StaticAvoidNodeManager.cpp:58
 namespace ns_StaticAvoidNodeManager_ProcessEvent {
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 class TESObjectCELL;
 
 struct CellAttachDetachEvent {
@@ -245,7 +245,7 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_StaticAvoidNodeManager_ProcessEvent
 

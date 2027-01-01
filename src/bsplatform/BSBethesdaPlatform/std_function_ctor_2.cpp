@@ -6,7 +6,7 @@ class BSTArrayHeapAllocator;
 
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    enum BNetResult { BNET_SUCCESS };
     class BSLegalDocument;
 }
 

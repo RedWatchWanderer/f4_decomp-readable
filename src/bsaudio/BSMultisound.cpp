@@ -355,8 +355,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kBreak = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -378,7 +378,7 @@ struct Lambda
     BSContainer::ForEachResult operator()(BSMultisoundComponent& aComponent) const
     {
         *pbResult = BSSoundHandle_IsValid(&aComponent.soundHandle);
-        return *pbResult == false ? BSContainer::kContinue : BSContainer::kBreak;
+        return *pbResult == false ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -400,11 +400,11 @@ BSContainer::ForEachResult MultisoundArray::ForEach(const Lambda& functor)
 {
     BSMultisoundComponent* it = begin();
     BSMultisoundComponent* last = end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (; it != last; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

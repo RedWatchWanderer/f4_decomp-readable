@@ -1927,7 +1927,7 @@ typedef Render::Rect<float> Rect;
 typedef Render::Matrix2x4<float> Matrix;
 class Movie {
 public:
-  enum HitTestType { Bounds, Shape, Button, ShapeNoInvisible };
+  enum HitTestType { HitTest_Bounds, HitTest_Shapes, HitTest_ButtonEvents, HitTest_ShapesNoInvisible };
 };
 struct InteractiveObject;
 struct TopMostDescr {
@@ -2022,19 +2022,19 @@ bool MovieImpl::HitTest(float x, float y, HitTestType testCond,
     if (!movieLocalBounds.contains(ptMv) && !movie->methods->has3D(movie))
       continue;
     switch (testCond) {
-    case Bounds:
+    case HitTest_Bounds:
       if (movie->methods->pointTestLocal(movie, ptMv, 0))
         return true;
       break;
-    case Shape:
+    case HitTest_Shapes:
       if (movie->methods->pointTestLocal(movie, ptMv, 1))
         return true;
       break;
-    case ShapeNoInvisible:
+    case HitTest_ShapesNoInvisible:
       if (movie->methods->pointTestLocal(movie, ptMv, 3))
         return true;
       break;
-    case Button: {
+    case HitTest_ButtonEvents: {
       TopMostDescr descr(controllerIdx);
       if (pASMovieRoot->AVMVersion == 1) {
         if (movie->methods->getTopMost(movie, ptMv, descr) == 1)

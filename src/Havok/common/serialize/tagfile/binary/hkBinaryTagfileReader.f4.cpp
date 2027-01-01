@@ -1095,7 +1095,7 @@ void IntReader::readArray(hkDataArray& arr)
 namespace ns_Reader_readClass {
 struct hkLegacyType {
     // Relevant numeric codes are inferred from the serialized member dispatch.
-    enum Type { TYPE_CLASS = 8, TYPE_STRUCT = 9, TYPE_TUPLE = 32 };
+    enum Type { TYPE_OBJECT = 8, TYPE_STRUCT = 9, TYPE_TUPLE = 32 };
 };
 class hkTypeManager {
   public:
@@ -1262,7 +1262,7 @@ hkResult Reader::readClass() {
             tupleSize = 0;
         const char *className;
         int baseType = type & 15;
-        if (baseType == hkLegacyType::TYPE_CLASS || baseType == hkLegacyType::TYPE_STRUCT) {
+        if (baseType == hkLegacyType::TYPE_OBJECT || baseType == hkLegacyType::TYPE_STRUCT) {
             className = Reader_readString(this);
             if (className)
                 m_world->findClass(className);
@@ -1642,7 +1642,7 @@ public:
 };
 namespace hkBinaryTagfile {
 enum TagType {
-    TAG_INVALID = -1,
+    TAG_EOF = -1,
     TAG_FILE_INFO = 1,
     TAG_METADATA,
     TAG_OBJECT,

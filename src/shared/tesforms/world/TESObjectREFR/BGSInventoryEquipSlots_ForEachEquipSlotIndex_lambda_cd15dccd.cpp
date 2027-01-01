@@ -175,15 +175,15 @@ struct InitWornWeaponSlot {
   }
 };
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 // src: PC_PDB_2019 0x14041f340
 BSContainer::ForEachResult BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_cd15dccd(const BGSInventoryEquipSlots *self, const InitWornWeaponSlot &arFunctor) {
   for (unsigned i = 0, mask = 1; i < 3; ++i, mask = _rotl(mask, 1)) {
     if (self->uiSlots & mask) {
       if (!arFunctor(i))
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }

@@ -1268,9 +1268,9 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2,
 };
 
 class IUIMessageData;
@@ -1985,7 +1985,7 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
         break;
     }
     }
-    return kMessageResult_PassOn;
+    return UIMR_PASS_ON;
 }
 }   // namespace ns_WorkshopMenu_ProcessMessage
 
@@ -2668,8 +2668,8 @@ struct Unknown_ContextScope {
 
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2714,7 +2714,7 @@ BSEventNotifyControl WorkshopMenu::ProcessEvent(const UserEventEnabledEvent& arE
         UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QWorkshopMenu(), UIMT_HIDE);
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_WorkshopMenu_ProcessEvent_UserEventEnabledEvent
 
@@ -3480,7 +3480,7 @@ public:
     FXWorkshopMenu* pWorkshopMenuBase;   // 0x438
 };
 
-enum ItemCardType { ICT_BUILD, ICT_REPAIR, ICT_COMPONENTS, ICT_SCRAP, ICT_LOGIC_GATE, ICT_COUNT };
+enum ItemCardType { ICT_BUILD, ICT_REPAIR, ICT_COMPONENTS, ICT_SCRAP, ICT_LOGIC, ICT_COUNT };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -3849,7 +3849,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
     bool scrappable = false;
     if (spref && Workshop::IsWorkshopItem(*spref) && PowerUtils_GetLogicOperation(spref))
     {
-        cardType = ICT_LOGIC_GATE;
+        cardType = ICT_LOGIC;
     }
     else if (!precipe && spref)
     {
@@ -3863,7 +3863,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
     if (bdestroyed)
         cardType = ICT_REPAIR;
 
-    if (cardType == ICT_LOGIC_GATE)
+    if (cardType == ICT_LOGIC)
     {
         LogicGateItems kItems = { &spref, this, &entryList };
         spref->pExtra->ExtraDataList_ForEachPowerLink_lambda_9946887a(kItems);
@@ -4830,7 +4830,7 @@ class Value
 {
 public:
     enum ValueType {
-        VT_Undefined = 0, VT_Boolean = 2, VT_Int = 4, VT_String = 6, VT_DisplayObject = 10,
+        VT_Undefined = 0, VT_Boolean = 2, VT_UInt = 4, VT_String = 6, VT_DisplayObject = 10,
         VTC_ManagedBit = 0x40, VTC_TypeMask = 0x8f
     };
     class ObjectInterface
@@ -4843,7 +4843,7 @@ public:
 
     Value() : pObjectInterface(0), Type(VT_Undefined) {}
     Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(int v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
+    Value(int v) : pObjectInterface(0), Type(VT_UInt) { mValue.IValue = v; }
     Value(const char* ps) : pObjectInterface(0), Type(VT_String) { mValue.pString = ps; }
     ~Value()
     {

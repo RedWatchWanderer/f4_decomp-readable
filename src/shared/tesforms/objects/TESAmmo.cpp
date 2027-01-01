@@ -1229,7 +1229,7 @@ struct BGSInventoryItem_Stack {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // The closure: adds each stack's value, scaled by its health and a multiplier, to a running total.
@@ -1250,7 +1250,7 @@ BSContainer::ForEachResult lambda_6d0ff64618133919ea31a0498591426b::operator()(c
         fstackHealth = 1.0f;
     unsigned int uiValue = pObject->uiValue;
     uiTotal += (unsigned int)(((float)uiValue) * (arStack.uiCount * fstackHealth) * fMult);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESAmmo_lambda_6d0ff646_operator_call
 
@@ -1896,7 +1896,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_6d0ff646 {
 // BGSInventoryItem::ForEachStack<<lambda_6d0ff64618133919ea31a0498591426b> >
 // addr: 0x14030db60
 // src: public symbol name, PC_PDB_2019 0x14030db60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class ExtraBase
 {
@@ -1942,7 +1942,7 @@ public:
             if (!(fHealth >= 0.0f))
                 fHealth = 1.0f;
             uiTotal += (unsigned int)((float)arStack.uiCount * fHealth * (float)pObject->uiValue * fMult);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -1954,7 +1954,7 @@ public:
 
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_6d0ff646(const Lambda& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const Stack* pstack = spStackData;
     do
     {
@@ -1963,7 +1963,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
         BSContainer::ForEachResult res = arFunctor(*pstack);
         result = res;
         pstack = pstack->spNextStack;
-    } while (result == BSContainer::kContinue);
+    } while (result == BSContainer::Continue);
     return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_6d0ff646

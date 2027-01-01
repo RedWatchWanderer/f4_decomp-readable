@@ -1810,8 +1810,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1902,8 +1902,8 @@ void StopHandlesForReceiver(ReceiverData& arRcvrData, bool abStaticToo)
     if (pEntries)
         pEnd = pEntries + uiCapacity;
 
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    while (pIter != pEnd && eResult == BSContainer::FER_CONTINUE)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    while (pIter != pEnd && eResult == BSContainer::Continue)
     {
         RadioKey kKey;
         eResult = kFunctor.RadioManager_lambda_cfe156ac_operator_call(kKey, pIter->pValue);
@@ -3231,8 +3231,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3240,7 +3240,7 @@ BSContainer::ForEachResult RadioManager_lambda_16aee748_operator_call(FindOtherA
 {
     *visitor->otherDetected = aRepeaterRef != *visitor->aQueryRepeater && BSTScatterTableBase_GetAtImpl_TransmitterData(&TransmitterMap_at_8, aRepeaterRef, *visitor->potherTransData) &&
                       (*visitor->potherTransData)->bPlayerDetected;
-    return *visitor->otherDetected ? BSContainer::kStop : BSContainer::kContinue;
+    return *visitor->otherDetected ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_16aee748_operator_call
 
@@ -3620,7 +3620,7 @@ template <class T>
 inline const T& Max(const T& a, const T& b) { return a > b ? a : b; }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace {
@@ -3644,7 +3644,7 @@ BSContainer::ForEachResult RepeaterVisitor::RadioManager_lambda_689284be_operato
         prange->bDetected = prange->bDetected || pdata->bDetected;
         rsources.Add(pdata);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 }
@@ -3933,7 +3933,7 @@ public:
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace BSCRC32 {
@@ -4111,8 +4111,8 @@ public:
     {
         iterator it = begin();
         iterator itEnd = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        while (it != itEnd && result == BSContainer::kContinue) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        while (it != itEnd && result == BSContainer::Continue) {
             result = functor(it->first, it->second);
             ++it;
         }
@@ -4197,7 +4197,7 @@ BSContainer::ForEachResult TransmitterVisitor::RadioManager_lambda_0eebc84f_oper
     }
     float fstrength = 1.0f - prange->BestSignalLevel;
     rfMinStrength = !(rfMinStrength >= fstrength) ? rfMinStrength : fstrength;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 }
@@ -6811,8 +6811,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -6821,7 +6821,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -6910,8 +6910,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_11b8970e<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -7044,8 +7044,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7054,7 +7054,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7143,8 +7143,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_689284be<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -11312,8 +11312,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kContinue = 0,
-        kStop = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -15175,7 +15175,7 @@ void BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent::BSTEventSource
 namespace ns_LoadGameListener_ProcessEvent {
 enum BSEventNotifyControl : int
 {
-    BSEventNotifyControl_Continue = 0
+    Continue = 0
 };
 
 
@@ -15251,7 +15251,7 @@ BSEventNotifyControl LoadGameListener::ProcessEvent(const TESLoadGameEvent& a_ev
     LoadGameFunctor functor;
     BSTScatterTableBase_ForEachImpl_lambda_a048067f(TransmitterMap_at_8, functor);
     BSReadWriteLock_UnlockWrite(&RadioStateLock);
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_LoadGameListener_ProcessEvent
 
@@ -15271,8 +15271,8 @@ struct MemoryContextScope
 // src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 // src: PC_PDB_2019 (TESForm; only the form type is used here)
@@ -15325,7 +15325,7 @@ namespace
             if (pform && pform->GetFormType() == kFormType_CELL)
                 UpdateInteriorReception(reinterpret_cast<TESObjectCELL*>(pform));
         }
-        return BSEventNotifyControl_Continue;
+        return Continue;
     }
 }
 }   // namespace ns_PlayerCellListener_ProcessEvent

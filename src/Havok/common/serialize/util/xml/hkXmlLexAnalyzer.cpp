@@ -188,8 +188,8 @@ class hkXmlLexAnalyzer : public hkReferencedObject {
 public:
   enum Token {
     TOKEN_EOF = 5,
-    TOKEN_END_BRACKET,
-    TOKEN_END_PROCESSING,
+    TOKEN_END_BLOCK,
+    TOKEN_END_QBLOCK,
     TOKEN_EQUALS = 9,
     TOKEN_SLASH = 11
   };
@@ -216,7 +216,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_matchInBrackets() {
       if (m_state & 2) {
         if (m_buffer.getChar() == '>') {
           m_state &= ~3;
-          return TOKEN_END_PROCESSING;
+          return TOKEN_END_QBLOCK;
         }
         m_buffer.rewindChar();
       }
@@ -229,7 +229,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_matchInBrackets() {
       if (m_state & 2)
         return _handleError("Expecting ?> to close <? section");
       m_state &= ~1;
-      return TOKEN_END_BRACKET;
+      return TOKEN_END_BLOCK;
     case '/':
       return TOKEN_SLASH;
     case '"':

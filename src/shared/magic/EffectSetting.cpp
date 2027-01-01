@@ -1450,7 +1450,7 @@ extern "C" void* EffectSetting_GetSound(const EffectSetting* self, uint32_t aeID
 // @f4 0x14006fe10  shared/magic/EffectSetting.cpp:831
 namespace ns_EffectSetting_SetSound {
 namespace MagicSystem {
-enum SoundID { kSoundNone };
+enum SoundID { ESSID_DRAWSHEATHE_LPM };
 }
 
 class BGSSoundDescriptorForm;

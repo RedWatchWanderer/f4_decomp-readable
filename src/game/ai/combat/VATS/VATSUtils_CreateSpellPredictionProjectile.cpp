@@ -49,10 +49,10 @@ class MagicItem;
 
 namespace MagicSystem {
     enum CastingSource {
-        kLeftHand = 0,
-        kRightHand = 1,
-        kOther = 2,
-        kInstant = 3
+        LEFT_HAND = 0,
+        RIGHT_HAND = 1,
+        OTHER = 2,
+        INSTANT = 3
     };
 }
 
@@ -349,7 +349,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
                 NiNode* pMagicNode = 0;   // the caster's magic node, used again for the origin and the rotation below (the PDB lists no such local)
                 MagicCaster* pcaster;   // the player's magic caster for the chosen hand, used for the casting source and the node (the PDB lists no such local)
                 if (bisDualCasting)
-                    pcaster = pPlayer->GetMagicCaster(MagicSystem::kLeftHand);
+                    pcaster = pPlayer->GetMagicCaster(MagicSystem::LEFT_HAND);
                 else
                     pcaster = pPlayer->GetMagicCaster(aeCastingSource);
                 if (pcaster) {

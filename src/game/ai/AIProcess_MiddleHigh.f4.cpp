@@ -733,7 +733,7 @@ static_assert(sizeof(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPo
 
 // @f4 0x140e6f170  game/ai/AIProcess_MiddleHigh.cpp:793
 namespace ns_EquippedWeaponData_PreloadWeapon {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_HIGH = 0, IO_TASK_PRIORITY_DEFAULT = 3 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_HIGH = 0, IO_TASK_PRIORITY_MID = 3 };
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -838,7 +838,7 @@ public:
 // src: PC_PDB_2019 0x140e6f170
 void EquippedWeaponData::PreloadWeapon(Actor *apActor, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon) {
   if (arWeapon.pObject) {
-    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_HIGH : IO_TASK_PRIORITY_DEFAULT;
+    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_HIGH : IO_TASK_PRIORITY_MID;
     spWeaponPreload = new QueuedFile(ePriority, 0, true);
     BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(ePriority, spWeaponPreload.ptr);
     arWeapon.pObject->preloadable.QueueModelsImpl(queued, ePriority, spWeaponPreload.ptr, arWeapon.spInstanceData);
@@ -883,7 +883,7 @@ public:
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
+    SIT_SLEEP_NORMAL = 0,
     SIT_SLEEP_STATE_COUNT = 9,
 };
 
@@ -1014,7 +1014,7 @@ void AIProcess::ClearFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState)
         spcurrentFurniture->SetMarkerReserved(pMiddleHigh->uiOccupiedMarker, &arActor, false, false);
     if (!arActor.kActorState.IsInFurniture())
         ClearOccupiedFurniture(arActor, aNewState);
-    else if (aNewState == SIT_SLEEP_STATE_NORMAL)
+    else if (aNewState == SIT_SLEEP_NORMAL)
         arActor.StopInteractingQuick(true, false, true);
     pMiddleHigh->pFurnitureData = 0;
     NiPoint3& rOffset = pMiddleHigh->kFurnitureOffset;
@@ -1040,8 +1040,8 @@ class Actor;
 class TESObjectREFR;
 
 enum SIT_SLEEP_STATE {
-    SIT_SLEEP_STATE_NONE = 0,
-    SIT_SLEEP_STATE_SIT = 1,
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_WANT_TO_SIT = 1,
     SIT_SLEEP_STATE_SLEEP = 9
 };
 
@@ -2745,7 +2745,7 @@ enum WEAPON_STATE
 enum KNOCK_STATE_ENUM
 {
     KNOCK_STATE_NORMAL = 0,
-    KNOCK_STATE_QUEUED = 7
+    KNOCK_STATE_DOWN = 7
 };
 
 class ActorState
@@ -2890,7 +2890,7 @@ void AIProcess::ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState
         pFaceData->SetDead(false, false);
     KNOCK_STATE_ENUM eKnockState;
     if (aQueryMobilityForKnockState && &arActor != TESObjectREFR_pPlayerRefr && arActor.GetMobilityCrippled() == 2)
-        eKnockState = KNOCK_STATE_QUEUED;
+        eKnockState = KNOCK_STATE_DOWN;
     else
         eKnockState = KNOCK_STATE_NORMAL;
     arActor.SetKnockState(eKnockState);
@@ -2907,7 +2907,7 @@ void AIProcess::ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState
 
 // @f4 0x140e74780  game/ai/AIProcess_MiddleHigh.cpp:1610
 namespace ns_AIProcess_QueueBodyPartData {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3258,15 +3258,15 @@ private:
 };
 
 enum SIT_SLEEP_STATE {
-    kNormal,
-    kWantToSit,
-    kWaitingForSitAnimation,
+    SIT_SLEEP_NORMAL,
+    SIT_SLEEP_WANT_TO_SIT,
+    SIT_SLEEP_WAITING_FOR_SIT_ANIM,
     kSitting,
-    kWantToStand,
-    kWantToSleep,
-    kWaitingForSleepAnimation,
-    kSleeping,
-    kWantToWake
+    SIT_SLEEP_WANT_TO_STAND,
+    SIT_SLEEP_WANT_TO_SLEEP,
+    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM,
+    SIT_SLEEP_IS_SLEEPING,
+    SIT_SLEEP_WANT_TO_WAKE
 };
 
 
@@ -3445,9 +3445,9 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
         return;
 
     const SIT_SLEEP_STATE ecurrentSitSleepStateC = actor->GetSitSleepState();
-    const bool wasOccupied = ecurrentSitSleepStateC == kSitting || ecurrentSitSleepStateC == kSleeping;
-    const bool bisDownC = state == kSitting || state == kSleeping;
-    if ((state == kWantToSit || state == kWantToSleep || (ecurrentSitSleepStateC == kNormal && bisDownC)) && pMiddleHigh) {
+    const bool wasOccupied = ecurrentSitSleepStateC == kSitting || ecurrentSitSleepStateC == SIT_SLEEP_IS_SLEEPING;
+    const bool bisDownC = state == kSitting || state == SIT_SLEEP_IS_SLEEPING;
+    if ((state == SIT_SLEEP_WANT_TO_SIT || state == SIT_SLEEP_WANT_TO_SLEEP || (ecurrentSitSleepStateC == SIT_SLEEP_NORMAL && bisDownC)) && pMiddleHigh) {
         pMiddleHigh->hOccupiedFurniture = pMiddleHigh->reservedFurniture;
         pMiddleHigh->iOccupiedFurnitureMarkerId = pMiddleHigh->reservedFurnitureMarker;
     }
@@ -3465,17 +3465,17 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
 
     if (state != ecurrentSitSleepStateC) {
         switch (state) {
-        case kWantToSit:
-        case kWantToSleep:
+        case SIT_SLEEP_WANT_TO_SIT:
+        case SIT_SLEEP_WANT_TO_SLEEP:
             pMiddleHigh->fAnimGraphEventTimeout = fFurnitureAnimationStartTimeout_uValue_str;
             break;
-        case kWaitingForSitAnimation:
-        case kWantToStand:
-        case kWaitingForSleepAnimation:
-        case kWantToWake:
+        case SIT_SLEEP_WAITING_FOR_SIT_ANIM:
+        case SIT_SLEEP_WANT_TO_STAND:
+        case SIT_SLEEP_WAITING_FOR_SLEEP_ANIM:
+        case SIT_SLEEP_WANT_TO_WAKE:
             pMiddleHigh->fAnimGraphEventTimeout = fFurnitureAnimationTimeout_uValue_str;
             break;
-        case kSleeping:
+        case SIT_SLEEP_IS_SLEEPING:
             if (pMiddleHigh)
                 pMiddleHigh->fSleepingTimer = 5.0f;
             // Fall through to the effects common to sitting and sleeping.
@@ -3491,7 +3491,7 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
             }
             pMiddleHigh->fAnimGraphEventTimeout = 0.0f;
             break;
-        case kNormal:
+        case SIT_SLEEP_NORMAL:
             if (furniture.get()) {
                 ObjectRefHandleSmartPointer actorRef(actor->GetHandle());
                 TESObjectREFR_Events::SendFurniture(actorRef, furniture, TESFurnitureEvent::kExit);
@@ -3513,10 +3513,10 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
             break;
         }
 
-        if (state == kWantToSit || state == kWantToSleep || (ecurrentSitSleepStateC == kNormal && bisDownC))
+        if (state == SIT_SLEEP_WANT_TO_SIT || state == SIT_SLEEP_WANT_TO_SLEEP || (ecurrentSitSleepStateC == SIT_SLEEP_NORMAL && bisDownC))
             SetupAnimationForSitSleep(*actor, furniture.get());
 
-        if (!bisMount && state == kNormal) {
+        if (!bisMount && state == SIT_SLEEP_NORMAL) {
             BSTSmartPointer<BSAnimationGraphManager> furnitureManager;
             BSTSmartPointer<BSAnimationGraphManager> actorManager;
             if (furniture.get() && furniture->GetAnimationGraphManager(furnitureManager) && actor->GetAnimationGraphManager(actorManager))
@@ -3524,7 +3524,7 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
         }
 
         BSTSmartPointer<RefrInteraction> interaction;
-        if (actor->HasExtraDataA9() && (state == kNormal || state == kSitting) && actor->GetInteraction(interaction)) {
+        if (actor->HasExtraDataA9() && (state == SIT_SLEEP_NORMAL || state == kSitting) && actor->GetInteraction(interaction)) {
             NiPointer<Actor> interactingActor;
             NiPointer<Actor> targetActor;
             if (interaction->GetActor(interactingActor) && interaction->GetTargetAsActor(targetActor)) {
@@ -3532,16 +3532,16 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
                 Actor_SetMountDismount(targetActor.get(), false);
             }
         }
-        if (ecurrentSitSleepStateC == kSleeping)
+        if (ecurrentSitSleepStateC == SIT_SLEEP_IS_SLEEPING)
             actor->UseGraphTransform();
     }
 
     bhkCharacterController* pcon = pMiddleHigh->spCharController;
     if (pcon) {
         bhkWorld* world = actor->GetParentCell() ? actor->GetParentCell()->GetHavokWorld() : 0;
-        if (state == kWantToSit || state == kWantToSleep) {
+        if (state == SIT_SLEEP_WANT_TO_SIT || state == SIT_SLEEP_WANT_TO_SLEEP) {
             SetupCharacterControllerForSitSleep(*actor, furniture.get(), uifurnitureMarkerID);
-        } else if (state == kNormal && ecurrentSitSleepStateC != state) {
+        } else if (state == SIT_SLEEP_NORMAL && ecurrentSitSleepStateC != state) {
             CFilter filter = pcon->GetCollisionFilterInfo();
             if (filter.GetLayer() == kLayerCharController)
                 filter.EnableCharacterCollision();
@@ -3570,15 +3570,15 @@ void AIProcess::SetSitSleepState(Actor* actor, SIT_SLEEP_STATE state)
     }
 
     actor->ActorState::SetSitSleepState(state);
-    if (state == kNormal && ecurrentSitSleepStateC != kNormal) {
+    if (state == SIT_SLEEP_NORMAL && ecurrentSitSleepStateC != SIT_SLEEP_NORMAL) {
         if (GetOccupiedFurnitureHandle() == GetFurnitureHandle())
-            ClearFurniture(*actor, kNormal);
-        ClearOccupiedFurniture(*actor, kNormal);
+            ClearFurniture(*actor, SIT_SLEEP_NORMAL);
+        ClearOccupiedFurniture(*actor, SIT_SLEEP_NORMAL);
     }
     ActorSounds::UpdateAwakeSound(*actor);
 
     const bool exitingFurniture = wasOccupied && !bisDownC;
-    if (furniture.get() && ((ecurrentSitSleepStateC == kNormal && state != kNormal) || exitingFurniture)) {
+    if (furniture.get() && ((ecurrentSitSleepStateC == SIT_SLEEP_NORMAL && state != SIT_SLEEP_NORMAL) || exitingFurniture)) {
         if (actor != TESObjectREFR_pPlayerRefr || pPlayer_2->AllowsFurnitureEvents()) {
             if (exitingFurniture)
                 TESObjectREFR_Events::SendExitFurniture(furniture, NiPointer<TESObjectREFR>(actor));
@@ -6164,7 +6164,7 @@ class TESWorldSpace;
 struct Owner;
 
 enum IO_TASK_PRIORITY : int;
-enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };
+enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL = 0 };
 
 class TESObjectCELL {
 public:
@@ -6685,7 +6685,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor)
         }
         case kGetUp:
             ProcessGetUp(apActor);
-            if (apActor->actorState.GetSitSleepState() == kNotSittingOrSleeping)
+            if (apActor->actorState.GetSitSleepState() == SIT_SLEEP_NORMAL)
                 AddToProcedureIndexRunning(apActor, 1);
             break;
         case kActivateTarget:
@@ -6842,7 +6842,7 @@ private:
 };
 
 
-enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };
+enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL = 0 };
 enum PROCESS_TYPE { kMiddleHighProcess = 1 };
 
 class ActorState {
@@ -7119,11 +7119,11 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     if (resolvedLocation && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
                         location = resolvedLocation;
                     const ActorState& state = apActor->actorState;
-                    if (state.GetSitSleepState() != kNotSittingOrSleeping &&
+                    if (state.GetSitSleepState() != SIT_SLEEP_NORMAL &&
                         !apActor->GetCurrentPackage()->IsActorAtLocation(apActor, false, -1.0f, false) && pMiddleHigh)
                         apActor->StopInteractingQuick(true, true, true);
                     ProcessTravel(apActor, true, true, -1, false);
-                    advance = state.GetSitSleepState() == kNotSittingOrSleeping && apActor->GetCurrentPackage() &&
+                    advance = state.GetSitSleepState() == SIT_SLEEP_NORMAL && apActor->GetCurrentPackage() &&
                               apActor->GetCurrentPackage()->PackData_cPackType != TESPackage::kTravelPackage &&
                               apActor->GetCurrentPackage()->IsActorAtLocation(apActor, false, -1.0f, false) &&
                               Actor_GetProcessLevel(apActor) == kMiddleHighProcess && (!location || !location->IsFurniture());
@@ -7223,29 +7223,29 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     advance = ProcessEatOneHour_MiddleHigh(apActor);
                     break;
                 case kFollow:
-                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && pMiddleHigh)
+                    if (apActor->GetSitSleepState() != SIT_SLEEP_NORMAL && pMiddleHigh)
                         apActor->StopInteractingQuick(true, true, true);
                     advance = ProcessFollowOneHour_MiddleHigh(apActor, true);
                     break;
                 case kEscort:
-                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && pMiddleHigh)
+                    if (apActor->GetSitSleepState() != SIT_SLEEP_NORMAL && pMiddleHigh)
                         apActor->StopInteractingQuick(true, true, true);
                     advance = ProcessEscortOneHour_MiddleHigh(apActor);
                     break;
                 case kAlarm:
-                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && pMiddleHigh)
+                    if (apActor->GetSitSleepState() != SIT_SLEEP_NORMAL && pMiddleHigh)
                         apActor->StopInteractingQuick(true, true, true);
                     ProcessAlarm_MiddleHigh(apActor);
                     advance = false;
                     break;
                 case kPursue:
-                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && pMiddleHigh)
+                    if (apActor->GetSitSleepState() != SIT_SLEEP_NORMAL && pMiddleHigh)
                         apActor->StopInteractingQuick(true, true, true);
                     ProcessPursue(apActor, 0);
                     advance = false;
                     break;
                 case kFlee:
-                    if (apActor->GetSitSleepState() != kNotSittingOrSleeping && pMiddleHigh)
+                    if (apActor->GetSitSleepState() != SIT_SLEEP_NORMAL && pMiddleHigh)
                         apActor->StopInteractingQuick(true, true, true);
                     ProcessFlee(apActor);
                     advance = false;
@@ -10409,8 +10409,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -10452,11 +10452,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const T& item : *this)
         {
             eResult = arFunctor(item);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -10478,7 +10478,7 @@ struct ReleaseMuzzleFlashFunctor
         EquippedItemData* pData = arItem.pData;
         DeferredDeleter::Add(pData->pMuzzleFlash);
         pData->pMuzzleFlash = 0;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -10498,15 +10498,15 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<ReleaseMuzzleFlashFunc
     BSAutoLock<BSSpinLock> kLock(pMiddleHigh ? &pMiddleHigh->EquippedItemsLock : 0);
     const BSTArray<EquippedItem, BSTArrayHeapAllocator>* pItems = pMiddleHigh ? &pMiddleHigh->EquippedItems : 0;
     if (!pItems)
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
 
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (BSTArray<EquippedItem, BSTArrayHeapAllocator>::const_iterator it = pItems->begin(), end = pItems->end(); it != end; ++it)
     {
         if ((*it).pObject->cFormType == aeFormType)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
     }

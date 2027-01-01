@@ -1153,8 +1153,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1249,7 +1249,7 @@ BSContainer::ForEachResult SaveAnimObjectFunctor::AnimationObjects_lambda_19b3bd
         uint8_t flag = 0;
         saveStream->vf38(&flag);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationObjects_lambda_19b3bd4f_operator_call
 
@@ -1444,8 +1444,8 @@ int BSTArray_ForEach_lambda_19b3bd4f(ElementList* list, void* functor)
 namespace ns_BSTArray_ForEach_lambda_c40ca313 {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1483,7 +1483,7 @@ struct LoadMatchingGraphs {
             animObject->IAnimationGraphManagerHolder_LoadAnimationGraphManager(projectName);
             loaded = true;
         }
-        return loaded ? BSContainer::kStop : BSContainer::kContinue;
+        return loaded ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -1500,10 +1500,10 @@ public:
 // src: PC_PDB_2019 0x140f8eef0
 BSContainer::ForEachResult AnimationObjectArray::BSTArray_ForEach_lambda_c40ca313(const LoadMatchingGraphs& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (value_type* it = begin(), *last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

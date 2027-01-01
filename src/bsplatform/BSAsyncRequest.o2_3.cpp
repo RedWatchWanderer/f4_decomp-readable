@@ -192,7 +192,7 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 // src: PDB 1.10.155
@@ -411,7 +411,7 @@ public:
     void* pStr;
 };
 namespace BSPlatform {
-enum BNetResult { BNetResult_None };
+enum BNetResult { BNET_SUCCESS };
 class BSAsyncRequestBase {
 public:
     virtual ~BSAsyncRequestBase();
@@ -453,7 +453,7 @@ public:
     void* pStr;
 };
 namespace BSPlatform {
-enum BNetResult { BNetResult_None };
+enum BNetResult { BNET_SUCCESS };
 class BSAsyncRequestBase {
 public:
     virtual ~BSAsyncRequestBase();

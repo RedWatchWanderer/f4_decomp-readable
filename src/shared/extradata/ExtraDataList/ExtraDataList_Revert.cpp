@@ -152,7 +152,7 @@ struct ActorVisitor {
     TESObjectREFR **apActor;
 };
 namespace BSContainer {
-enum ForEachResult { Continue, Stop };
+enum ForEachResult { Stop, Continue };
 }
 extern BSContainer::ForEachResult BSTArray_ForEach_lambda_aa2ddf94(void *, const ActorVisitor &);
 extern BSContainer::ForEachResult BSTArray_ForEach_lambda_6accfa94(void *, const LinkedRefVisitor &);

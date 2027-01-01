@@ -9750,8 +9750,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -9792,7 +9792,7 @@ namespace BSScript
 		const int written = (*bretVal && ObjectBindPolicy::WritePropertyValue(*pStorage, *aHandleReaderWriter, asName, aValue)) ? 1 : 0;
 		*bretVal = static_cast<unsigned char>(written);
 		// Keep visiting only while every property has been written.
-		return *bretVal != 0 ? BSContainer::kContinue : BSContainer::kStop;
+		return *bretVal != 0 ? BSContainer::Continue : BSContainer::Stop;
 	}
 }
 }   // namespace ns_BSScriptObjectBindPolicy_lambda_e352e1db_operator_call
@@ -10175,7 +10175,7 @@ extern "C" void BSTSmallSharedArray_CopyTo(BSTSmallSharedArray* self, BSTArray* 
 
 // @f4 0x1426e6df0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CalculateAttachmentSizeFunctor {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -10207,7 +10207,7 @@ namespace BSScript
             BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount>& arScript)
             {
                 uiSize += ObjectBindPolicy::GetBoundInfoSaveSize(arScript.get());
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             }
 
             unsigned int uiSize;
@@ -10239,11 +10239,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::ForEach<BSScript::ObjBindPolicyInternal::CalculateAttachmentSizeFunctor>(BSScript::ObjBindPolicyInternal::CalculateAttachmentSizeFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>& item : *this)
     {
         result = functor(item);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -10305,8 +10305,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -10346,7 +10346,7 @@ public:
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount>& arScript)
     {
         bFound = bFound || (arScript.ptr && arScript.ptr->eScriptType != 3 && kFunctor(arScript));
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     const IFindBoundObjectFunctor& kFunctor;
@@ -10376,8 +10376,8 @@ template <class Functor>
 BSContainer::ForEachResult BSTSmallSharedArray<T>::ForEach(Functor& arFunctor) const
 {
     const T* plist = (uiSize > 1) ? pExternalStorage : reinterpret_cast<const T*>(InternalStorage);
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    for (unsigned int uiindex = 0; uiindex < uiSize && eresult == BSContainer::kContinue; ++uiindex)
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    for (unsigned int uiindex = 0; uiindex < uiSize && eresult == BSContainer::Continue; ++uiindex)
     {
         eresult = arFunctor(plist[uiindex]);
     }
@@ -10430,7 +10430,7 @@ namespace ns_BSTArray_ForEach_WriteAttachmentFunctor {
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace BSScript {
@@ -10449,7 +10449,7 @@ public:
     public:
         BSContainer::ForEachResult operator()(const BoundScript* script) const {
             WriteBoundInfo(rStorage, HandleReaderWriter, script);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
 
         BSStorage& rStorage;
@@ -10509,11 +10509,11 @@ template <>
 BSContainer::ForEachResult BSTArray<BoundScriptPtr, BSScrapArrayAllocator>::ForEach<WriteAttachmentFunctor>(
     WriteAttachmentFunctor& functor) {
     for (const BoundScriptPtr& script : *this) {
-        if (functor(script.get()) == BSContainer::kStop) {
-            return BSContainer::kStop;
+        if (functor(script.get()) == BSContainer::Stop) {
+            return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_WriteAttachmentFunctor
 
@@ -10543,8 +10543,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10553,7 +10553,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10604,7 +10604,7 @@ struct AddPropertySizes {
     BSContainer::ForEachResult operator()(BSFixedString& name, BSScript::BoundScript::SimpleValue& value)
     {
         total += calculator.BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(name, value);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     uint32_t& total;
@@ -10630,8 +10630,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_478989ba<AddPro
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -10666,8 +10666,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10676,7 +10676,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10730,7 +10730,7 @@ struct WriteProperties {
     BSContainer::ForEachResult operator()(BSFixedString& name, BSScript::BoundScript::SimpleValue& value)
     {
         ok = ok && BSScript::ObjectBindPolicy::BSScript_ObjectBindPolicy_WritePropertyValue(storage, handles, name, value);
-        return ok ? BSContainer::kContinue : BSContainer::kStop;
+        return ok ? BSContainer::Continue : BSContainer::Stop;
     }
 
     bool& ok;
@@ -10757,8 +10757,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e352e1db<WriteP
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -10804,8 +10804,8 @@ namespace BSContainer
 {
     enum ForEachResult : int
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -10863,7 +10863,7 @@ namespace BSScript
             BSContainer::ForEachResult operator()(const BoundScript::Property& arProperty)
             {
                 bSuccess = bSuccess && BSScript_ObjectBindPolicy_WritePropertyValue(rStorage, HandleReaderWriter, arProperty.Name, arProperty.Value);
-                return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+                return bSuccess ? BSContainer::Continue : BSContainer::Stop;
             }
 
             BSStorage& rStorage;                           // 0x00
@@ -10876,11 +10876,11 @@ namespace BSScript
 template <class Functor>
 BSContainer::ForEachResult BSScript::BoundScript::ForEachProperty(Functor& arFunc) const
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     const uint32_t uicount = uiPropertyCount;
     for (uint32_t uiprop = 0; uiprop < uicount; ++uiprop)
     {
-        if (eresult != BSContainer::kContinue)
+        if (eresult != BSContainer::Continue)
             break;
         eresult = arFunc(((const Property*)((const char*)this + 0x18))[uiprop]);
     }
@@ -12914,7 +12914,7 @@ int Owner::SetValue(void* akHandle)
 // @f4 0x1426e9940  bsscript/BSScriptObjectBindPolicy.cpp:432
 namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_operator_call {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -12968,7 +12968,7 @@ public:
 BSContainer::ForEachResult FindBoundObjectOnChildFunctor::operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount>& akObj)
 {
     bFound = bFound || (akObj.pPtr && (akObj.pPtr->uiFlags & 7) != 3 && kFunctor.Visit(akObj));
-    return bFound ? BSContainer::kStop : BSContainer::kContinue;
+    return bFound ? BSContainer::Stop : BSContainer::Continue;
 }
 
 }
@@ -12981,8 +12981,8 @@ namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -13019,8 +13019,8 @@ public:
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
         const T* pData = GetData();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::kContinue; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::Continue; ++i)
             eResult = arFunctor(pData[i]);
         return eResult;
     }
@@ -13060,7 +13060,7 @@ struct FindDeletedChildFunctor
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript>& akChild)
     {
         bFound = bFound || (akChild && akChild->IsDeleted());
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     BSFixedString sName;
@@ -13087,7 +13087,7 @@ BSContainer::ForEachResult FindBoundObjectOnParentFunctor::operator()(const BSTS
         rChildScripts.ForEach(kChildFunctor);
         bFound = !kChildFunctor.bFound;
     }
-    return bFound ? BSContainer::kStop : BSContainer::kContinue;
+    return bFound ? BSContainer::Stop : BSContainer::Continue;
 }
 
 }

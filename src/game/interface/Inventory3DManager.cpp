@@ -2603,9 +2603,9 @@ void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aIn
 const char* BSstristr(const char* apString1, const char* apString2);
 
 enum BSVisitControl {
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
+    Continue = 0,
+    Stop = 1,
+    SkipChildren = 2
 };
 
 struct CalcWorldBoundVisitor;
@@ -2720,7 +2720,7 @@ BSVisitControl Inventory3DManager_lambda_e8e2c18f_operator_call(CalcWorldBoundVi
         }
         if (!BSstristr(apObj->m_kName.QString(), "TritiumDot") &&
             !BSstristr(apObj->m_kName.QString(), "ScreenGlowEffect"))
-            return kContinue;
+            return Continue;
     }
 
 addToTable:
@@ -2737,7 +2737,7 @@ addToTable:
         table->Rehash();
     if (_InterlockedDecrement(&apObj->m_uiRefCount) == 0)
         apObj->DeleteThis();
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_Inventory3DManager_lambda_e8e2c18f_operator_call
 

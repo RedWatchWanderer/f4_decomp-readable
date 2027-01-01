@@ -236,7 +236,7 @@ class Movie;
 class Event {
 public:
     enum EventType {
-        None,
+        Unknown,
         MouseMove,
         MouseDown,
         MouseUp,
@@ -285,9 +285,9 @@ enum UI_MESSAGE_TYPE {
 };
 
 enum UI_MESSAGE_RESULTS {
-    kHandled = 0,
-    kIgnore = 1,
-    kPassOn = 2
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2
 };
 
 
@@ -626,7 +626,7 @@ class LocationRotationInterpolator {
 public:
     // src: reasoned from GetPercent 0x14125a1c0 (1: sine ease-out, otherwise cosine ease-in-out)
     enum LOCATION_INTERPOLATOR_TYPE {
-        LIT_EASE_IN_OUT = 0,
+        LIT_EASE_IN_EASE_OUT = 0,
         LIT_EASE_OUT = 1
     };
 
@@ -689,7 +689,7 @@ extern LocationRotationInterpolator BookMovement;   // `anonymous namespace'::Bo
 // src: PC_PDB_2019 0x141257b90
 UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS eresult = kHandled;
+    UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
 
     if (!spBookModel && !JobListManager::CheckState(JobListManager::RS_RUNNING))
         LoadBook();
@@ -716,7 +716,7 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
                     }
                 } else if (pevent->Type == Scaleform::GFx::Event::KeyUp &&
                            static_cast<const Scaleform::GFx::KeyEvent*>(pevent)->KeyCode == Scaleform::Key::Shift) {
-                    eresult = kPassOn;
+                    eresult = UIMR_PASS_ON;
                     bhandled = true;
                 }
                 if (!bhandled)
@@ -754,7 +754,7 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
                     rotMat.FromEulerAnglesXYZ(1.5707964f, 3.1415927f, 0.0f);
                     const float fopenTime = fBookOpenTime.uValue.f;
                     BookMovement.StartInterpolation(BookMenu_BookLoc, BookMenu_BookRot, newLoc, rotMat, 0.0f, 1.0f, BookMenu_fScale, 1.0f,
-                                                     LocationRotationInterpolator::LIT_EASE_IN_OUT, fopenTime);
+                                                     LocationRotationInterpolator::LIT_EASE_IN_EASE_OUT, fopenTime);
                 }
 
                 if (uiStartAnimating <= 5) {

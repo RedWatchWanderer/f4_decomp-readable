@@ -170,8 +170,8 @@ public:
 class CombatAimController : public CombatObject {
 public:
     enum PRIORITY {
-        PRIORITY_0,
-        PRIORITY_1,
+        NONE,
+        VERY_LOW,
         LOW
     };
 

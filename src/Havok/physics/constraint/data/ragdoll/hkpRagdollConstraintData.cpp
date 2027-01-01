@@ -759,8 +759,8 @@ class hkpConstraintAtom
 public:
 	enum SolvingMethod
 	{
-		SOLVING_METHOD_0 = 0,
-		SOLVING_METHOD_1 = 1
+		METHOD_STABILIZED = 0,
+		METHOD_OLD = 1
 	};
 };
 
@@ -779,11 +779,11 @@ void hkpRagdollConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod
 {
 	switch (method)
 	{
-	case hkpConstraintAtom::SOLVING_METHOD_0:
+	case hkpConstraintAtom::METHOD_STABILIZED:
 		m_atoms_m_setupStabilization_m_enabled = 1;
 		m_atoms_m_ballSocket_m_solvingMethod = 0;
 		break;
-	case hkpConstraintAtom::SOLVING_METHOD_1:
+	case hkpConstraintAtom::METHOD_OLD:
 		m_atoms_m_setupStabilization_m_enabled = 0;
 		m_atoms_m_ballSocket_m_solvingMethod = 1;
 		break;

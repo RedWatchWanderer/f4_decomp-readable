@@ -588,14 +588,14 @@ extern BGSKeyword *PlayerCannotEquipKeyword_pForm;
 class ActorEquipManager {
 public:
   enum CanEquipResult {
-    kOK,
-    kFail,
-    kMiscFlagged,
-    kNeedPowerArmor,
-    kPowerArmorBlocked,
-    kEquipped,
-    kBroken,
-    kKeyword
+    SUCCESS,
+    INVALID_ITEM,
+    NO_MOD_EQUIP,
+    PA_WHILE_NOT_IN_PA,
+    NON_PA_WHILE_IN_PA,
+    EQUIP_STATE_LOCKED,
+    ITEM_BROKEN,
+    NO_EQUIP_KEYWORD
   };
   CanEquipResult CanEquip(Actor &arActor,
                           const InventoryInterface::Handle &arhItem,
@@ -607,7 +607,7 @@ ActorEquipManager::CanEquipResult
 ActorEquipManager::CanEquip(Actor &arActor,
                             const InventoryInterface::Handle &arhItem,
                             unsigned auiStackID) {
-  CanEquipResult result = kOK;
+  CanEquipResult result = SUCCESS;
   const BGSInventoryItem *pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
   if (pitem) {
     const BGSInventoryItem::Stack *pstack = pitem->GetStackAt(auiStackID);
@@ -615,12 +615,12 @@ ActorEquipManager::CanEquip(Actor &arActor,
       BGSKeywordForm *pbaseKeywords = BGSKeywordForm::GetFormAsKeywordForm(pitem->pObject);
       bool wearingPowerArmor = PowerArmor::QActorInPowerArmor(arActor);
       if (pstack->IsEquipped())
-        result = kEquipped;
+        result = EQUIP_STATE_LOCKED;
       else if (ExtraDataList_IsBroken(pstack->spExtra))
-        result = kBroken;
+        result = ITEM_BROKEN;
       else if (&arActor == TESObjectREFR_pPlayerRefr &&
                pstack->HasKeyword(PlayerCannotEquipKeyword_pForm, pbaseKeywords))
-        result = kKeyword;
+        result = NO_EQUIP_KEYWORD;
       TESBoundObject *object = pitem->pObject;
       switch (pitem->pObject->GetFormType()) {
       case ARMO_ID: {
@@ -628,20 +628,20 @@ ActorEquipManager::CanEquip(Actor &arActor,
         bool bitemIsPowerArmorArmor = pstack->HasKeyword(PowerArmor_GetArmorKeyword(), pbaseKeywords);
         if (!wearingPowerArmor) {
           if (bitemIsPowerArmorArmor)
-            result = kNeedPowerArmor;
+            result = PA_WHILE_NOT_IN_PA;
         } else if (!bitemIsPowerArmorArmor) {
           const ActorValueInfo *pheadCondition = PowerArmor::GetInternalHeadCondition(arActor);
           if (pheadCondition && armor->Protects(*pheadCondition, true))
-            result = kOK;
+            result = SUCCESS;
           else
-            result = kPowerArmorBlocked;
+            result = NON_PA_WHILE_IN_PA;
         }
         break;
       }
       case MISC_ID: {
         TESObjectMISC *misc = FormCast<TESObjectMISC>(object);
         if (misc->GetFormType() == MISC_ID && misc->IsFlag7())
-          result = kMiscFlagged;
+          result = NO_MOD_EQUIP;
         break;
       }
       case WEAP_ID: {
@@ -650,18 +650,18 @@ ActorEquipManager::CanEquip(Actor &arActor,
             reinterpret_cast<const TESObjectWEAP::InstanceData *>(
                 weapon->GetBaseInstanceData());
         if (wearingPowerArmor && pweapdata && (pweapdata->eType == -1 || pweapdata->eType == 0))
-          result = kPowerArmorBlocked;
+          result = NON_PA_WHILE_IN_PA;
         break;
       }
       case ALCH_ID:
         if (ActorUtils::IsIncorrectHealObject(*object, arActor))
-          result = kFail;
+          result = INVALID_ITEM;
         break;
       }
     } else
-      result = kFail;
+      result = INVALID_ITEM;
   } else
-    result = kFail;
+    result = INVALID_ITEM;
   return result;
 }
 }   // namespace ns_ActorEquipManager_CanEquip
@@ -1286,8 +1286,8 @@ struct Closure
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // ActorEquipManager::UnequipSpell
@@ -1307,7 +1307,7 @@ ForEachResult ActorEquipManager_lambda_3a54c598_operator_call(const Closure* clo
             ActorEquipManager_UnequipObject(equipManager, actor, arEquippedItem.Item, 0xffffffff, arEquippedItem.pEquipSlot, 0xffffffff, queueUnequip, true, false, false, 0);
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_3a54c598_operator_call
 
@@ -2217,8 +2217,8 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9
 
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct BGSObjectInstance {
@@ -2244,7 +2244,7 @@ struct SlotFinder {
             rpSlot = arEntry.pEquipSlot;
         else if (!rWanted.spInstanceData && arEntry.Item.pObject == rWanted.pObject)
             rpSlot = arEntry.pEquipSlot;
-        return kContinue;
+        return Continue;
     }
 
     const BGSObjectInstance& rWanted;   // +0x00
@@ -2271,7 +2271,7 @@ ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach
     if (uiSize == 0) pEnd = 0; else pEnd = pData + uiSize;
     for (; pIter != pEnd; ++pIter)
         functor(*pIter);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9
 

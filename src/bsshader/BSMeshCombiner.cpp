@@ -205,9 +205,9 @@ namespace BSVisit
 {
     enum BSVisitControl
     {
-        BSVisitControl_Continue = 0,
-        BSVisitControl_Stop = 1,
-        BSVisitControl_StopRecurse = 2
+        Continue = 0,
+        Stop = 1,
+        SkipChildren = 2
     };
 }
 
@@ -281,12 +281,12 @@ struct lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c
 // src: PC_PDB_2019 0x14283e780
 BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAVObject* ap3D) const
 {
-    BSVisit::BSVisitControl eRet = BSVisit::BSVisitControl_Continue;
+    BSVisit::BSVisitControl eRet = BSVisit::Continue;
     if (BSFadeNode* pFadeNode = ap3D->IsFadeNode())
     {
         if (BSLeafAnimNode* pAnimNode = pFadeNode->IsLeafAnimNode())
         {
-            eRet = BSVisit::BSVisitControl_StopRecurse;
+            eRet = BSVisit::SkipChildren;
             BSMeshCombiner_LeafGeometryVisitor kVisitor = { abPreserveMarkers, pAnimNode, __this, uitotal };
             BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(pAnimNode, kVisitor);
         }

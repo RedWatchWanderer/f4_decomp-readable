@@ -831,8 +831,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -850,7 +850,7 @@ BSContainer::ForEachResult RadioManager_lambda_a8793249_operator_call(const Freq
         if (pPipboyReceiver->Transmitters.GetAt(ahTransRef, prangeInfo))
             *self->binRange = prangeInfo->bInRange;
     }
-    return *self->binRange ? BSContainer::kStop : BSContainer::kContinue;
+    return *self->binRange ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_a8793249_operator_call
 
@@ -1281,7 +1281,7 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_57ffba7b {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class K, class T> struct RadioMap {
@@ -1371,8 +1371,8 @@ extern void ReceiverData_SetTunedFreq(ReceiverData *self, float afFreq);
 static inline void ForEachTransmitter(const BestTransmitterClosure &arClosure) {
   TransmitterMap::Iterator it = TransmitterMap_2.storage.begin();
   TransmitterMap::Iterator itEnd = TransmitterMap_2.storage.end();
-  BSContainer::ForEachResult eresult = BSContainer::kContinue;
-  for (; it != itEnd && eresult == BSContainer::kContinue; ++it) {
+  BSContainer::ForEachResult eresult = BSContainer::Continue;
+  for (; it != itEnd && eresult == BSContainer::Continue; ++it) {
     ObjectRefHandle htransRef = it.pCurrent->key;
     eresult = RadioManager_lambda_a8e809a9_operator_call(&arClosure, htransRef, it.pCurrent->value);
   }

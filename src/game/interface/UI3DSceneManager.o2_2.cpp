@@ -23,7 +23,7 @@ extern "C" float NiPoint3_ZERO_z;
 
 enum INTERFACE_LIGHT_SCHEME
 {
-    LIGHT_SCHEME_NONE = 0
+    ILS_NONE = 0
 };
 
 

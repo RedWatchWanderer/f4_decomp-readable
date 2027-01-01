@@ -92,7 +92,7 @@ private:
 class hkbTransitionEffect : public hkbGenerator
 {
 protected:
-    enum SelfTransitionMode { SELF_TRANSITION_MODE_RESET = 1 };
+    enum SelfTransitionMode { SELF_TRANSITION_MODE_CONTINUE = 1 };
     SelfTransitionMode computeSelfTransitionMode(const hkbContext& context, hkbGenerator* generator);
 
     hkEnum<SelfTransitionMode, hkInt8> m_selfTransitionMode;
@@ -143,7 +143,7 @@ void hkbGeneratorTransitionEffect::activate(const hkbContext& context)
     m_duration = 0.0f;
     m_toGeneratorState = TO_GENERATOR_INACTIVE;
     m_justActivated = true;
-    m_echoTransitionGenerator = computeSelfTransitionMode(context, m_transitionGenerator) != SELF_TRANSITION_MODE_RESET;
+    m_echoTransitionGenerator = computeSelfTransitionMode(context, m_transitionGenerator) != SELF_TRANSITION_MODE_CONTINUE;
     m_toGeneratorSelfTransitionMode = computeSelfTransitionMode(context, m_toGenerator);
     m_defaultEventMode = context.m_character->m_projectData->m_defaultEventMode;
     m_effectiveBlendInDuration = m_blendInDuration;

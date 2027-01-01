@@ -2576,8 +2576,8 @@ extern BSNonReentrantSpinLock RegisteredPluginArchiveLock;   // RegisteredPlugin
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2598,7 +2598,7 @@ BSEventNotifyControl ArchiveClearRegistrationListener::ProcessEvent(const BSReso
     RegisteredPluginArchiveLock.Lock();
     RegisteredPluginArchiveStreams_at_8.clear();
     RegisteredPluginArchiveLock.Unlock();
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }
 }   // namespace ns_ArchiveClearRegistrationListener_ProcessEvent

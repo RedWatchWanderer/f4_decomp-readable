@@ -115,7 +115,7 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // The lambda in PowerArmor.cpp that removes the first component of the armor's recipe (its own name cannot be spelled).
@@ -141,6 +141,6 @@ BSContainer::ForEachResult lambda_5211d43015a6aeaf6b12b8eacc684276::operator()(T
             }
         }
     }
-    return bfound ? BSContainer::kStop : BSContainer::kContinue;
+    return bfound ? BSContainer::Stop : BSContainer::Continue;
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

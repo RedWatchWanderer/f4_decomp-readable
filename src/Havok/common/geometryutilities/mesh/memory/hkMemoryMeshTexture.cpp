@@ -445,7 +445,7 @@ namespace ns_hkEnum_hkMeshTexture_FilterMode_signed_char_ctor {
 
 namespace hkMeshTexture {
     enum TextureUsageType {
-        TEXTURE_USAGE_UNKNOWN = 0
+        UNKNOWN = 0
     };
 }
 

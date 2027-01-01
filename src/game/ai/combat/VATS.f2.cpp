@@ -1359,8 +1359,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1430,7 +1430,7 @@ BSContainer::ForEachResult IdentifyNearestCombatantFunctor::operator()(CombatGro
             }
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_IdentifyNearestCombatantFunctor_operator_call
 
@@ -1440,7 +1440,7 @@ namespace ns_VATSCameraContext_UpdateCurrentCameraAction {
 
 enum ATTACK_STATE_ENUM {
     ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_SWING = 3
+    ATTACK_STATE_HIT = 3
 };
 
 namespace ActionPoints {
@@ -1711,7 +1711,7 @@ void VATSCameraContext::UpdateCurrentCameraAction(
 
     if (ActionPoints_IsMeleeAttackAction(arCommand.eAction)) {
         if (eCameraAction == BGSCameraShot::kAction_Shoot) {
-            if (aeAttackerState >= ATTACK_STATE_SWING || (spref.m_pObject && spref.m_pObject->IsDead(false))) {
+            if (aeAttackerState >= ATTACK_STATE_HIT || (spref.m_pObject && spref.m_pObject->IsDead(false))) {
                 eCameraAction = BGSCameraShot::kAction_Hit;
             }
             if (eCameraAction == BGSCameraShot::kAction_Hit && fCameraMinTimer == 0.0f) {

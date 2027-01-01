@@ -1383,8 +1383,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1393,7 +1393,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1432,7 +1432,7 @@ struct FirstIsLoop {
     BSContainer::ForEachResult operator()(BGSSoundDescriptorForm* sound) const
     {
         isLoop = sound->BGSSoundDescriptorForm_GetIsLoop();
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 
     bool& isLoop;
@@ -1468,8 +1468,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_39952a63<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Item);
         do {
             ++entry;
@@ -1616,8 +1616,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1737,8 +1737,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey);
     }
 
@@ -1846,7 +1846,7 @@ namespace
         BSContainer::ForEachResult operator()(BGSSoundDescriptorForm* const& arpForm)
         {
             bAudible = arpForm && arpForm->IsAudible(fDistance);
-            return bAudible ? BSContainer::kStop : BSContainer::kContinue;
+            return bAudible ? BSContainer::Stop : BSContainer::Continue;
         }
         float fDistance;
         bool bAudible;
@@ -1890,8 +1890,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1900,7 +1900,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1942,7 +1942,7 @@ struct HasChildFormFunctor {
         if (!found && sound && depth) {
             found = sound->BGSSoundDescriptorForm_HasChildForm(child, depth - 1);
         }
-        return found ? BSContainer::kStop : BSContainer::kContinue;
+        return found ? BSContainer::Stop : BSContainer::Continue;
     }
 
     TESForm* child;
@@ -1982,8 +1982,8 @@ void SoundSet::BSTScatterTableBase_ForEachImpl_HasChildFormFunctor<SetForEachShi
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Item);
         do {
             ++entry;
@@ -2018,8 +2018,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2028,7 +2028,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2083,7 +2083,7 @@ struct SetForEachShimFunctor {
     BSContainer::ForEachResult operator()(BGSSoundDescriptorForm*& key)
     {
         functor(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     F& functor;
@@ -2108,8 +2108,8 @@ void SoundSet::BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor<SetForE
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -2454,8 +2454,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kContinue = 0,
-        kStop = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2513,8 +2513,8 @@ BSContainer::ForEachResult BSTSetBase_SetForEachShimFunctor_AudibilityTestFuncto
 namespace ns_BSTSetBase_SetForEachShimFunctor_HasChildFormFunctor_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2551,7 +2551,7 @@ namespace {
             if (!found && akKey && maxDepth) {
                 found = BGSSoundDescriptorForm_HasChildForm(akKey, target, maxDepth - 1);
             }
-            return found ? BSContainer::kAbort : BSContainer::kContinue;
+            return found ? BSContainer::Stop : BSContainer::Continue;
         }
     };
 }

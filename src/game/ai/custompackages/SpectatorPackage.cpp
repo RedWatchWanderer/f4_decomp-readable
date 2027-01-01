@@ -706,7 +706,7 @@ public:
     enum AVOID_NODE_TYPE
     {
         AVOID_NODE_SPHERE = 0,    // name assumed
-        AVOID_NODE_CAPSULE = 1    // name assumed
+        AVOID_NODE_CYLINDER = 1    // name assumed
     };
 
     BSPathingAvoidNode() {}
@@ -717,7 +717,7 @@ public:
     }
 
     BSPathingAvoidNode(const NiPoint3& arStart, NiPoint3 kEnd, float afRadius, float afCost)
-        : Point1(arStart), Point2(kEnd), fRadius(afRadius), fCost(afCost), eType(AVOID_NODE_CAPSULE)
+        : Point1(arStart), Point2(kEnd), fRadius(afRadius), fCost(afCost), eType(AVOID_NODE_CYLINDER)
     {
     }
 

@@ -2392,7 +2392,7 @@ namespace AS3
     public:
         enum ErrorID
         {
-            eNotImplementedYet = 1001,
+            eNotImplementedError = 1001,
             eCheckTypeFailedError = 1034
         };
 
@@ -2525,7 +2525,7 @@ void Scaleform::GFx::AS3::VectorBase<double>::Concat<Scaleform::GFx::AS3::Instan
             if (vm.GetClassTraitsArray().IsParentTypeOf(argClassTraits))
             {
                 // Concatenating a plain Array is not supported.
-                GetVM().ThrowError(VM::Error(VM::eNotImplementedYet, GetVM()));
+                GetVM().ThrowError(VM::Error(VM::eNotImplementedError, GetVM()));
                 return;
             }
 
@@ -10142,7 +10142,7 @@ class VM {
 public:
     enum ErrorID {
         eTypeCoercionFailedError = 0x40a,
-        eWrongArgumentCountError = 0x458
+        eCoerceArgumentCountError = 0x458
     };
     class Error {
     public:
@@ -10267,7 +10267,7 @@ void Vector_String::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3:
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eWrongArgumentCountError, *vm));
+        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_Call
@@ -10310,7 +10310,7 @@ class VM {
 public:
     enum ErrorID {
         eTypeCoercionFailedError = 0x40a,
-        eWrongArgumentCountError = 0x458
+        eCoerceArgumentCountError = 0x458
     };
     class Error {
     public:
@@ -10435,7 +10435,7 @@ void Vector_double::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3:
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eWrongArgumentCountError, *vm));
+        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_double_Call
@@ -10478,7 +10478,7 @@ class VM {
 public:
     enum ErrorID {
         eTypeCoercionFailedError = 0x40a,
-        eWrongArgumentCountError = 0x458
+        eCoerceArgumentCountError = 0x458
     };
     class Error {
     public:
@@ -10603,7 +10603,7 @@ void Vector_int::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Va
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eWrongArgumentCountError, *vm));
+        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_int_Call
@@ -10647,7 +10647,7 @@ class VM {
 public:
     enum ErrorID {
         eTypeCoercionFailedError = 0x40a,
-        eWrongArgumentCountError = 0x458
+        eCoerceArgumentCountError = 0x458
     };
     class Error {
     public:
@@ -10771,7 +10771,7 @@ void Vector_object::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3:
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eWrongArgumentCountError, *vm));
+        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_Call
@@ -10814,7 +10814,7 @@ class VM {
 public:
     enum ErrorID {
         eTypeCoercionFailedError = 0x40a,
-        eWrongArgumentCountError = 0x458
+        eCoerceArgumentCountError = 0x458
     };
     class Error {
     public:
@@ -10939,7 +10939,7 @@ void Vector_uint::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::V
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eWrongArgumentCountError, *vm));
+        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_uint_Call
@@ -10982,10 +10982,10 @@ public:
         kUInt,
         kNumber,
         kThunk,
+        kMethodInd,
         kVTableInd,
         kInstanceTraits,
         kClassTraits,
-        kThunkFunction,
         kString
     };
     enum {
@@ -11038,7 +11038,7 @@ public:
 // src: PC_PDB_2019 0x1422c0570
 CheckResult ArrayBase::CheckCallable(const Value& callback) const {
     const Value::KindType kind = callback.GetKind();
-    if (kind > Value::kNumber && static_cast<unsigned int>(kind - Value::kClassTraits) > 3) {
+    if (kind > Value::kNumber && static_cast<unsigned int>(kind - Value::kInstanceTraits) > 3) {
         return true;
     }
     VM& vm = GetVM();
@@ -11452,9 +11452,9 @@ public:
     // The boxed element kinds this unit needs.
     enum ValueType
     {
-        VT_Int    = 2,
-        VT_UInt   = 3,
-        VT_Number = 4
+        VT_Boolean    = 2,
+        VT_Int   = 3,
+        VT_UInt = 4
     };
 
     explicit Value(long v);
@@ -11479,7 +11479,7 @@ public:
 // Boxes an integer as an int value.
 inline Value::Value(long v)
 {
-    Type = VT_Int;
+    Type = VT_Boolean;
     Unk08 = 0;
     V.Int32Value = v;
 }
@@ -14168,7 +14168,7 @@ struct Obj : public RefCountBaseGC<328> {};
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -14187,7 +14187,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), ValLo(other.ValLo), ValHi(other.ValHi) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -14207,7 +14207,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -14487,7 +14487,7 @@ struct Obj : public RefCountBaseGC<328> {};
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -14506,7 +14506,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), ValLo(other.ValLo), ValHi(other.ValHi) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -14526,7 +14526,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -14806,7 +14806,7 @@ struct Obj : public RefCountBaseGC<328> {};
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -14825,7 +14825,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), ValLo(other.ValLo), ValHi(other.ValHi) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -14845,7 +14845,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -15125,7 +15125,7 @@ struct Obj : public RefCountBaseGC<328> {};
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -15144,7 +15144,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), ValLo(other.ValLo), ValHi(other.ValHi) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -15164,7 +15164,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -15444,7 +15444,7 @@ struct Obj : public RefCountBaseGC<328> {};
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -15463,7 +15463,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), ValLo(other.ValLo), ValHi(other.ValHi) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -15483,7 +15483,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -15574,7 +15574,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -15598,7 +15598,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -15617,7 +15617,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -15755,7 +15755,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -15774,7 +15774,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -15794,7 +15794,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -16196,7 +16196,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -16220,7 +16220,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -16239,7 +16239,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -16377,7 +16377,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -16396,7 +16396,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -16416,7 +16416,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -16516,7 +16516,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -16540,7 +16540,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -16559,7 +16559,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -16866,7 +16866,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -16885,7 +16885,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -16905,7 +16905,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -17280,7 +17280,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -17304,7 +17304,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -17323,7 +17323,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -17461,7 +17461,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -17480,7 +17480,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -17500,7 +17500,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -17600,7 +17600,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -17624,7 +17624,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -17643,7 +17643,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -17781,7 +17781,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -17800,7 +17800,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -17820,7 +17820,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -18171,7 +18171,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -18195,7 +18195,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -18214,7 +18214,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -18352,7 +18352,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -18371,7 +18371,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -18391,7 +18391,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -18491,7 +18491,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -18515,7 +18515,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -18534,7 +18534,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -18672,7 +18672,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -18691,7 +18691,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -18711,7 +18711,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -19013,7 +19013,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -19037,7 +19037,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -19056,7 +19056,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -19194,7 +19194,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -19213,7 +19213,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -19233,7 +19233,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -19333,7 +19333,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -19357,7 +19357,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -19376,7 +19376,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -19514,7 +19514,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -19533,7 +19533,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -19553,7 +19553,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -19906,7 +19906,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -19930,7 +19930,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -19949,7 +19949,7 @@ public:
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* self);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -20087,7 +20087,7 @@ struct LocalVU {
 
 class Value {
 public:
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -20106,7 +20106,7 @@ public:
 
     Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 other.AddRefWeakRef();
             } else {
@@ -20126,7 +20126,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Val
 extern "C" void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* val, Scaleform::GFx::AS3::Obj* obj);
 
 Scaleform::GFx::AS3::Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             ReleaseWeakRef();
         } else {
@@ -21014,7 +21014,7 @@ class VM {
 public:
     enum ErrorID {
         eCheckTypeFailedError = 0x40A,
-        eFixedRangeError = 0x466
+        eVectorFixedError = 0x466
     };
     class Error {
     public:
@@ -21087,7 +21087,7 @@ void VectorBase<double>::PushBack(unsigned int argc, const Value* argv, const Cl
 {
     if (Fixed) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eFixedRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
     }
     if (Fixed) {
         return;
@@ -22207,7 +22207,7 @@ class VM {
 public:
     enum ErrorID {
         eCheckTypeFailedError = 0x40a,
-        eVectorRangeError = 0x465,
+        eOutOfRangeError = 0x465,
         eVectorFixedError = 0x466
     };
     class Error {
@@ -22265,12 +22265,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<long>::Set(
 {
     if (Fixed && ind >= static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<uint32_t>(ValueA.Size)) {
@@ -22365,7 +22365,7 @@ class VM {
 public:
     enum ErrorID {
         eCheckTypeFailedError = 0x40a,
-        eVectorRangeError = 0x465
+        eOutOfRangeError = 0x465
     };
     class Error {
     public:
@@ -22405,12 +22405,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<double>::Set(
 {
     if (Fixed && ind >= static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<uint32_t>(ValueA.Size)) {
@@ -22523,7 +22523,7 @@ class VM {
 public:
     enum ErrorID {
         eCheckTypeFailedError = 0x40a,
-        eVectorRangeError = 0x465
+        eOutOfRangeError = 0x465
     };
     class Error {
     public:
@@ -22563,12 +22563,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<
 {
     if (Fixed && ind >= static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<uint32_t>(ValueA.Size)) {
@@ -22663,7 +22663,7 @@ class VM {
 public:
     enum ErrorID {
         eCheckTypeFailedError = 0x40a,
-        eVectorRangeError = 0x465
+        eOutOfRangeError = 0x465
     };
     class Error {
     public:
@@ -22704,12 +22704,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::GFx:
 {
     if (Fixed && ind >= static_cast<unsigned long>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<unsigned long>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<unsigned long>(ValueA.Size)) {

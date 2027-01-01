@@ -518,12 +518,12 @@ class TESRegionObject
 public:
     enum REGION_OBJECT_VALID
     {
-        VALID = 0,
+        ROV_VALID = 0,
         ROV_INVALID_GENERAL = 1,
-        DELETED = 2,
-        NOT_BOUND_OBJECT = 5,
-        NO_MODEL = 6,
-        EMPTY_MODEL = 7
+        ROV_INVALID_DELETED = 2,
+        ROV_INVALID_NOT_OBJECT = 5,
+        ROV_INVALID_NOT_MODEL = 6,
+        ROV_INVALID_MODEL_LENGTH = 7
     };
 
     static REGION_OBJECT_VALID ValidObject(TESForm* apForm);
@@ -535,20 +535,20 @@ TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apFor
     if (!apForm)
         return ROV_INVALID_GENERAL;
     if (apForm->IsDeleted())
-        return DELETED;
+        return ROV_INVALID_DELETED;
     if (apForm->cFormType != LTEX_ID) {
         if (!dynamic_cast<TESBoundObject*>(apForm))
-            return NOT_BOUND_OBJECT;
+            return ROV_INVALID_NOT_OBJECT;
         TESModel* pmodel = dynamic_cast<TESModel*>(apForm);
         if (!pmodel) {
             if (apForm->cFormType != SOUN_ID)
-                return NO_MODEL;
+                return ROV_INVALID_NOT_MODEL;
         } else if (apForm->cFormType != SOUN_ID) {
             if (!pmodel->cModel.QLength())
-                return EMPTY_MODEL;
+                return ROV_INVALID_MODEL_LENGTH;
         }
     }
-    return VALID;
+    return ROV_VALID;
 }
 }   // namespace ns_TESRegionObject_ValidObject
 

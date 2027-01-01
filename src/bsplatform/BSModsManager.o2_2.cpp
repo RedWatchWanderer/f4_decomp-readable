@@ -46,7 +46,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -200,7 +200,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -335,7 +335,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -486,7 +486,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -622,7 +622,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -758,7 +758,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -894,7 +894,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -1030,7 +1030,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -1171,7 +1171,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -1318,7 +1318,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -1475,7 +1475,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -1699,7 +1699,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -1928,7 +1928,7 @@ public:
 
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -1989,7 +1989,7 @@ void BSModsManager::OnCreateUGC(uint64_t aOperationId, bnet::UniquePtr<bnet::Ugc
       else
         eresult = GetBNetResult(aeErrorCode);
       if (prequest->callback) {
-        if (aspResult.get() && eresult == BNETRESULT_OK) {
+        if (aspResult.get() && eresult == BNET_SUCCESS) {
           prequest->callback(eresult, aOperationId, aspResult.get()->id.c_str());
         } else {
           prequest->callback(eresult, aOperationId, "");
@@ -2025,7 +2025,7 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0, BNETRESULT_UGC_111 = 0x111, BNETRESULT_UGC_112 = 0x112 };
+enum BNetResult { BNET_SUCCESS = 0, BNET_UGC_TITLE_UNAVAILABLE = 0x111, BNET_UGC_FORBIDDEN_CONTENT = 0x112 };
 
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
@@ -2068,11 +2068,11 @@ private:
 
 inline BNetResult GetUGCResult(bnet::BNetError aeError, const bnet::HttpResponseInfo& arInfo) {
   if (!aeError)
-    return BNETRESULT_OK;
+    return BNET_SUCCESS;
   if (arInfo.m_status == 409 && arInfo.m_code == 9000)
-    return BNETRESULT_UGC_111;
+    return BNET_UGC_TITLE_UNAVAILABLE;
   if (arInfo.m_status == 400 && arInfo.m_code == 5001)
-    return BNETRESULT_UGC_112;
+    return BNET_UGC_FORBIDDEN_CONTENT;
   return GetBNetResult(aeError);
 }
 
@@ -2183,8 +2183,8 @@ namespace BSPlatform
 {
     enum BNetResult
     {
-        BNET_RESULT_OK = 0,
-        BNET_RESULT_WRONG_CURRENCY = 0x10d   // guessed name
+        BNET_SUCCESS = 0,
+        BNET_DATA_NOT_FOUND = 0x10d   // guessed name
     };
 
     BNetResult GetBNetResult(bnet::BNetError aeError);
@@ -2296,11 +2296,11 @@ namespace BSPlatform
             if (prequest) {
                 BNetResult eresult = GetBNetResult(aeErrorCode);
                 BSUserContent userContent;
-                if (aspResult && eresult == BNET_RESULT_OK) {
+                if (aspResult && eresult == BNET_SUCCESS) {
                     if (_stricmp(aspResult->m_currencyId.c_str(), BSPlatform_GetProductName()) == 0)
                         userContent.SetContent(*aspResult);
                     else
-                        eresult = BNET_RESULT_WRONG_CURRENCY;
+                        eresult = BNET_DATA_NOT_FOUND;
                 }
                 if (prequest->callback)
                     prequest->callback(eresult, aOperationId, userContent);
@@ -2315,7 +2315,7 @@ namespace BSPlatform
 namespace ns_BSPlatform_BSModsManager_OnDeleteUGC {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 struct BSAsyncRequestBase
@@ -2603,7 +2603,7 @@ enum SeekMode {};
 } // namespace BSStorageDefs
 
 namespace BSPlatform {
-enum BNetResult { kSuccess = 0, kWriteFailed = 276 };
+enum BNetResult { kSuccess = 0, BNET_ILLEGAL_FILE_OPERATION = 276 };
 BNetResult GetBNetResult(bnet::BNetError);
 class BSBNetLogger {
 public:
@@ -2680,7 +2680,7 @@ void BSModsManager::OnDownloadBinaryData(
     } else {
       prequest->upStorageOut.reset();
       if (prequest->callback)
-        prequest->callback(kWriteFailed, aOperationId, prequest->GetFileName());
+        prequest->callback(BNET_ILLEGAL_FILE_OPERATION, aOperationId, prequest->GetFileName());
       pParent->DeleteRequest(aOperationId);
     }
   } else {
@@ -2727,7 +2727,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_OK = 0, BNET_RESULT_NOT_FOUND = 4 };
+enum BNetResult { BNET_SUCCESS = 0, BNET_UNKNOWN_ERROR = 4 };
 BNetResult GetBNetResult(bnet::BNetError aeErrorCode);
 
 class BSBNetLogger {
@@ -2783,10 +2783,10 @@ void BSModsManager::OnDownloadImage(unsigned __int64 aOperationId, bnet::UniqueP
                 if (aeErrorCode == bnet::BNET_OK) {
                     if (pChunk->IsEmpty()) {
                         if (prequest->callback)
-                            prequest->callback(BNET_RESULT_OK, aOperationId);
+                            prequest->callback(BNET_SUCCESS, aOperationId);
                     } else {
                         if (prequest->callback)
-                            prequest->callback(BNET_RESULT_NOT_FOUND, aOperationId);
+                            prequest->callback(BNET_UNKNOWN_ERROR, aOperationId);
                     }
                 } else {
                     if (prequest->callback)
@@ -3021,7 +3021,7 @@ void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long
 namespace ns_BSPlatform_BSModsManager_OnUnfollow {
 namespace BSPlatform
 {
-    enum BNetResult { Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 
     class BSAsyncRequestBase
     {
@@ -3071,7 +3071,7 @@ void BSPlatform_BSModsManager_OnUnfollow(BSPlatform_BSModsManager* manager, Requ
         CompletionRequest* prequest = dynamic_cast<CompletionRequest*>(prequestBase);
         if (prequest)
         {
-            BSPlatform::BNetResult eresult = BSPlatform::Success;
+            BSPlatform::BNetResult eresult = BSPlatform::BNET_SUCCESS;
             if (arHttpResponseInfo->m_status != 400 || arHttpResponseInfo->m_code != 0x3301)
             {
                 eresult = BSPlatform_GetBNetResult(aeErrorCode);
@@ -3090,7 +3090,7 @@ void BSPlatform_BSModsManager_OnUnfollow(BSPlatform_BSModsManager* manager, Requ
 namespace ns_BSPlatform_BSModsManager_OnRateContent {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -3152,7 +3152,7 @@ void BSModsManager::OnRateContent(unsigned long long aOperationId, void* aVoid,
 namespace ns_BSPlatform_BSModsManager_OnFlagContent {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -3311,7 +3311,7 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { BNET_RESULT_OK = 0 };   // only success (0) is named here
+enum BNetResult { BNET_SUCCESS = 0 };   // only success (0) is named here
 
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
@@ -3399,7 +3399,7 @@ void BSModsManager::OnGetAuthoredContentList(unsigned __int64 aOperationId,
     if (prequest) {
         BNetResult eresult = GetBNetResult(aeErrorCode);
         BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
-        if (eresult == BNET_RESULT_OK && aspResult && aspResult->m_content) {
+        if (eresult == BNET_SUCCESS && aspResult && aspResult->m_content) {
             for (bnet::UgcContent* it = aspResult->m_content->begin();
                  it != aspResult->m_content->end(); ++it) {
                 if (pParent->bEditor || IsValidForCurrentPlatform(*it))

@@ -14,8 +14,8 @@ extern const void* std_Func_impl_vftable_lambda_de53ae05[];
 
 enum BSEventNotifyControl
 {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 namespace PlayerDifficultySettingChanged
@@ -246,6 +246,6 @@ namespace GameScript
         BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> pCallback;
 
         rGameVM.SendEventToObjectAndRelated(hobjHandle, sOnDifficultyChangedEventC, kPackArgs, kFilter, pCallback);
-        return kContinue;
+        return Continue;
     }
 }

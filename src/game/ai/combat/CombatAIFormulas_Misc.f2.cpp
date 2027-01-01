@@ -70,7 +70,7 @@ public:
 enum FLY_STATE
 {
     FLY_STATE_NONE = 0,     // guess (Skyrim value names)
-    FLY_STATE_PERCHED = 5   // guess
+    FLY_STATE_PERCHING = 5   // guess
 };
 
 class ActorState : public IMovementState
@@ -87,7 +87,7 @@ public:
     bool IsFlying() const
     {
         FLY_STATE eState = GetFlyState();
-        return eState != FLY_STATE_NONE && eState != FLY_STATE_PERCHED;
+        return eState != FLY_STATE_NONE && eState != FLY_STATE_PERCHING;
     }
 
     uint32_t uiFlags01;  // guess

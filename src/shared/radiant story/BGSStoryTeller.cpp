@@ -1085,8 +1085,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1126,7 +1126,7 @@ BSContainer::ForEachResult FreeQuestInfosFunctor::operator()(TESQuest* const& ap
     {
         abRemove = apQuest->IsRunning() && !apQuest->IsStopping();
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStoryTeller_lambda_a33c8ffa_operator_call
 
@@ -1913,8 +1913,8 @@ int Find_BSTTuple_uint(PairArray* array, const PairKey* key)
 namespace ns_BSTArray_ForEach_GetRunningQuestTopicInfoFunctor {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1948,7 +1948,7 @@ BSContainer::ForEachResult QuestArray::BSTArray_ForEach_GetRunningQuestTopicInfo
 {
     TESQuest** pBuffer = begin();
     TESQuest** last = end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pBuffer != last) {
         do {
             uint16_t flags = (*pBuffer)->flags;
@@ -1958,7 +1958,7 @@ BSContainer::ForEachResult QuestArray::BSTArray_ForEach_GetRunningQuestTopicInfo
             else
                 matched = false;
             result = static_cast<BSContainer::ForEachResult>(!matched);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++pBuffer;
         } while (pBuffer != last);
@@ -2624,14 +2624,14 @@ class BGSStoryTeller {public:bool GetIsQuestStarted(TESQuest*)const;};
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern void BeginStartUpQuest_bool_BGSStoryTeller(bool,BGSStoryTeller*,TESQuest*);
-namespace BSContainer {enum ForEachResult {STOP,CONTINUE};}
+namespace BSContainer {enum ForEachResult {Stop,Continue};}
 namespace {
 struct StartUpStartUpQuestsFunctor {BSContainer::ForEachResult operator()(TESForm*);};
 // src: PC_PDB_2019 0x1407fcca0
 BSContainer::ForEachResult StartUpStartUpQuestsFunctor::operator()(TESForm* apForm) {
  TESQuest* quest=static_cast<TESQuest*>(apForm);
  if(quest && quest->Data().TestFlag(4) && !pSaveLoadGame->GetChange(apForm,BGSChangeFlags(2)) && !BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetIsQuestStarted(quest))BeginStartUpQuest_bool_BGSStoryTeller(false,BSTSingletonSDMBase_pinstanceS_BGSStoryTeller,quest);
- return BSContainer::CONTINUE;
+ return BSContainer::Continue;
 }
 }
 }   // namespace ns_StartUpStartUpQuestsFunctor_operator_call

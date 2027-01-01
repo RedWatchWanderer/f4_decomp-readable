@@ -193,7 +193,7 @@ namespace Scaleform
             enum ValueType
             {
                 VT_Undefined = 0x00,
-                VT_Bool = 0x02,
+                VT_Boolean = 0x02,
                 VT_Int = 0x03,
                 VT_UInt = 0x04,
                 VT_Number = 0x05,
@@ -205,7 +205,7 @@ namespace Scaleform
             Value() : pObjectInterface(0), Type(VT_Undefined) {}
             Value(int aiValue) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = aiValue; }
             Value(unsigned long auiValue) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = auiValue; }
-            Value(bool abValue) : pObjectInterface(0), Type(VT_Bool) { mValue.BValue = abValue; }
+            Value(bool abValue) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = abValue; }
             Value(const char* apString) : pObjectInterface(0), Type(VT_String) { mValue.pString = apString; }
 
             ~Value()

@@ -201,9 +201,9 @@ public:
     enum ErrorCode
     {
         ERROR_OK = 0,
-        ERROR_INVALID_INPUT = 3,
+        ERROR_INVALID_ARGUMENT = 3,
         ERROR_NO_TOME = 6,
-        ERROR_NO_OUTPUT_BUFFER = 7
+        ERROR_UNSUPPORTED_OPERATION = 7
     };
     enum DebugFlags
     {
@@ -381,18 +381,18 @@ Query::ErrorCode QueryExt::queryShadowCullerInternal(ReceiverMaskCuller* culler,
             {
                 if (!vis->m_outputBuffer)
                 {
-                    err = ERROR_NO_OUTPUT_BUFFER;
+                    err = ERROR_UNSUPPORTED_OPERATION;
                     break;
                 }
                 const ImpOcclusionBuffer* buffer = implementation<const ImpOcclusionBuffer>(vis->m_outputBuffer);
                 if (!buffer->m_valid)
                 {
-                    err = ERROR_NO_OUTPUT_BUFFER;
+                    err = ERROR_UNSUPPORTED_OPERATION;
                     break;
                 }
                 if (!buffer->m_buffer)
                 {
-                    err = ERROR_NO_OUTPUT_BUFFER;
+                    err = ERROR_UNSUPPORTED_OPERATION;
                     break;
                 }
                 worldToClip = buffer->m_worldToClip;
@@ -440,7 +440,7 @@ Query::ErrorCode QueryExt::queryShadowCullerInternal(ReceiverMaskCuller* culler,
             }
             else if (!planesOk)
             {
-                err = ERROR_INVALID_INPUT;
+                err = ERROR_INVALID_ARGUMENT;
                 break;
             }
 
@@ -519,7 +519,7 @@ Query::ErrorCode QueryExt::queryShadowCullerInternal(ReceiverMaskCuller* culler,
             }
             return ERROR_OK;
         }
-        err = ERROR_INVALID_INPUT;
+        err = ERROR_INVALID_ARGUMENT;
     } while (0);
     return err;
 }

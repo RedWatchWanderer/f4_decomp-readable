@@ -558,8 +558,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -568,7 +568,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -614,11 +614,11 @@ BSContainer::ForEachResult BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator
     BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA> >(BSContainer::ArrayElementDeleter<STARTSCENEACTIONDATA>& functor)
 {
     for (STARTSCENEACTIONDATA*& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            return BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_STARTSCENEACTIONDATA
 

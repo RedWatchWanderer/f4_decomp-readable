@@ -238,8 +238,8 @@ public:
         Type_ImageBase,
         Type_Image,
         Type_RawImage,
-        Type_DrawableImage,
-        Type_Other
+        Type_GradientImage,
+        Type_TextureImage
     };
     virtual ImageType GetImageType() const;
 };

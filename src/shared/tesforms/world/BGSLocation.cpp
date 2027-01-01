@@ -681,8 +681,8 @@ public:
 
 enum ForEachResult
 {
-    kContinue = 0,
-    kStop = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct BossRefTypeChecker
@@ -693,7 +693,7 @@ struct BossRefTypeChecker
     ForEachResult operator()(LocalTESForm* apForm)
     {
         bFound = apForm && apForm->ucFormType == 5 && pRef->TESObjectREFR_HasLocationRefType((BGSLocationRefType*)apForm);
-        return bFound ? kStop : kContinue;
+        return bFound ? Continue : Stop;
     }
 };
 
@@ -720,10 +720,10 @@ struct FormArray
         LocalTESForm** itEnd = end();
         for (; it != itEnd; ++it)
         {
-            if (arFunctor(*it) == kStop)
-                return kStop;
+            if (arFunctor(*it) == Continue)
+                return Continue;
         }
-        return kContinue;
+        return Stop;
     }
 };
 
@@ -1775,7 +1775,7 @@ struct SpecialRefMetaData
 {
     enum FLAG
     {
-        kFlag_0 = 0,
+        DEAD = 0,
         kFlag_1 = 1
     };
 
@@ -5072,8 +5072,8 @@ class LocalBGSLocationRefType;
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct LocationRefLambda
@@ -5087,7 +5087,7 @@ struct LocationRefLambda
         uint32_t uiFormID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(apRefType));
         TESObjectREFR::AddCompileIndex(uiFormID, (*ppForm)->GetFile(-1));
         *pbContinue = (uiFormID != *puiFormID);
-        return *pbContinue ? kContinue : kStop;
+        return *pbContinue ? Continue : Stop;
     }
 };
 
@@ -5118,11 +5118,11 @@ ForEachResult RefTypeArray::BSTArray_ForEach_lambda_05377137(const LocationRefLa
 {
     iterator it = begin();
     LocalBGSLocationRefType** itEnd = end();
-    ForEachResult eResult = kContinue;
+    ForEachResult eResult = Continue;
     for (; it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != kContinue)
+        if (eResult != Continue)
             break;
     }
     return eResult;
@@ -5334,8 +5334,8 @@ struct Captures
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 #define begin(p) ((p)->size == 0 ? 0 : static_cast<LocalBSTTuple*>((p)->data))
@@ -5365,7 +5365,7 @@ ForEachResult BSTArray_ForEach_lambda_8bef89a6(const RefTypeArray* apArray, cons
     RefTypeArray::iterator it;
     it.p = begin(apArray);
     LocalBSTTuple* itEnd = end(apArray);
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (; it != itEnd; ++it)
     {
         functor->tempdata->pType = (*it).pType;
@@ -5381,9 +5381,9 @@ ForEachResult BSTArray_ForEach_lambda_8bef89a6(const RefTypeArray* apArray, cons
             if (*pCap->apOutCount)
                 ++**pCap->apOutCount;
         }
-        *functor->eres = (*pCap->bfound && !*pCap->apOutCount) ? kStop : kContinue;
+        *functor->eres = (*pCap->bfound && !*pCap->apOutCount) ? Stop : Continue;
         result = *functor->eres;
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -5676,8 +5676,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5686,7 +5686,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5727,7 +5727,7 @@ struct ResetZones870b8723 {
         if (zone->Data_pLocation == location) {
             zone->SetDetachTime(0xFFFFFFFF);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSLocation* location;
@@ -5749,7 +5749,7 @@ template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_870b8723<ResetZones870b8723>(ENUM_FORM_ID type, ResetZones870b8723& functor)
 {
     for (TESForm*& form : pFormArrayA[type]) {
-        if (form && functor(form) == BSContainer::kStop) {
+        if (form && functor(form) == BSContainer::Stop) {
             break;
         }
     }
@@ -5825,8 +5825,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5835,7 +5835,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5857,8 +5857,8 @@ public:
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
-    kRACE = 0x11,
-    kLCTN = 0x6b
+    RACE_ID = 0x11,
+    LCTN_ID = 0x6b
 };
 
 
@@ -5885,8 +5885,8 @@ public:
 template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfTypeT_BGSLocation_lambda_15106a3c<BGSLocation, LocationWork15106a3c>(LocationWork15106a3c& functor)
 {
-    for (TESForm*& form : pFormArrayA[kLCTN]) {
-        if (form && functor(static_cast<BGSLocation*>(form)) == BSContainer::kStop) {
+    for (TESForm*& form : pFormArrayA[LCTN_ID]) {
+        if (form && functor(static_cast<BGSLocation*>(form)) == BSContainer::Stop) {
             break;
         }
     }
@@ -5919,8 +5919,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5929,7 +5929,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5961,7 +5961,7 @@ struct SaveSpecialRefs {
     {
         buffer->SaveFormID(formID, 0);
         buffer->SaveDataEndian(&data, 8, 1, 0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSSaveGameBuffer*& buffer;
@@ -5986,8 +5986,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_SpecialRefMetaData<Sav
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -6275,7 +6275,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e4c28a65(FormSearch* arFunc)
 // @f4 0x140385400  shared/fileio/TESDataHandler.h:719
 namespace ns_TESDataHandler_ForEachInteriorCell_lambda_cc98261c {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 
@@ -6285,7 +6285,7 @@ struct ResetDetachTime {
     BSContainer::ForEachResult operator()(TESObjectCELL* cell) const {
         if (cell->GetLocation() == location)
             cell->SetDetachTime(~0u, false);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -6315,10 +6315,10 @@ template<class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell
     }
     for (; uistart < uicount; ++uistart) {
         TESObjectCELL* pcell = arrayInteriorCells.m_pBase[uistart];
-        if (pcell && arFunc(pcell) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (pcell && arFunc(pcell) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 template BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell(const ResetDetachTime&, TESObjectCELL*);

@@ -1074,16 +1074,16 @@ inline void* AllocateBlock(int32_t numBytes)
 
 enum SubType
 {
-    kSubType_Void = 0,
-    kSubType_Invalid = 1,
-    kSubType_Byte = 2,
-    kSubType_Real = 3,
-    kSubType_Int = 4,
-    kSubType_Cstring = 5,
-    kSubType_Class = 6,
-    kSubType_Pointer = 7,
-    kSubType_Array = 8,
-    kSubType_Tuple = 9
+    SUB_TYPE_INVALID = 0,
+    SUB_TYPE_VOID = 1,
+    SUB_TYPE_BYTE = 2,
+    SUB_TYPE_REAL = 3,
+    SUB_TYPE_INT = 4,
+    SUB_TYPE_CSTRING = 5,
+    SUB_TYPE_CLASS = 6,
+    SUB_TYPE_POINTER = 7,
+    SUB_TYPE_ARRAY = 8,
+    SUB_TYPE_TUPLE = 9
 };
 
 struct Type
@@ -1215,7 +1215,7 @@ hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const Type* t, i
 {
     switch (t->m_subType)
     {
-    case kSubType_Array:
+    case SUB_TYPE_ARRAY:
     {
         void* memory = AllocateBlock(sizeof(ArrayArrayImplementation));
         ArrayArrayImplementation* arrays = memory ? new (memory) ArrayArrayImplementation(world, t) : 0;
@@ -1227,10 +1227,10 @@ hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const Type* t, i
         }
         return arrays;
     }
-    case kSubType_Tuple:
+    case SUB_TYPE_TUPLE:
     {
         const Type* elementType = t->m_parent;
-        if (elementType->m_subType == kSubType_Real)
+        if (elementType->m_subType == SUB_TYPE_REAL)
         {
             void* memory = AllocateBlock(sizeof(VecArrayImplementation));
             return memory ? new (memory) VecArrayImplementation(world, t) : 0;
@@ -1239,27 +1239,27 @@ hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const Type* t, i
         void* memory = AllocateBlock(0x30);
         return memory ? ArrayOfTuplesImplementation_ctor(memory, world, elements, hkTypeManager_Type_getTupleSize(t)) : 0;
     }
-    case kSubType_Int:
+    case SUB_TYPE_INT:
     {
         void* memory = AllocateBlock(sizeof(VariableIntArrayImplementation));
         return memory ? new (memory) VariableIntArrayImplementation(world) : 0;
     }
-    case kSubType_Cstring:
+    case SUB_TYPE_CSTRING:
     {
         void* memory = AllocateBlock(sizeof(CstringArrayImplementation));
         return memory ? new (memory) CstringArrayImplementation(world, t) : 0;
     }
-    case kSubType_Real:
+    case SUB_TYPE_REAL:
     {
         void* memory = AllocateBlock(sizeof(RealArrayImplementation));
         return memory ? new (memory) RealArrayImplementation(world, t) : 0;
     }
-    case kSubType_Byte:
+    case SUB_TYPE_BYTE:
     {
         void* memory = AllocateBlock(sizeof(ByteArrayImplementation));
         return memory ? new (memory) ByteArrayImplementation(world, t) : 0;
     }
-    case kSubType_Pointer:
+    case SUB_TYPE_POINTER:
     {
         const Type* targetType = t->m_parent;
         if (hkTypeManager_Type_getTypeName(targetType) && !world->FindClass(hkTypeManager_Type_getTypeName(targetType)))
@@ -1267,7 +1267,7 @@ hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const Type* t, i
         void* memory = AllocateBlock(sizeof(PointerArrayImplementation));
         return memory ? new (memory) PointerArrayImplementation(world, t) : 0;
     }
-    case kSubType_Class:
+    case SUB_TYPE_CLASS:
     {
         hkDataClassImpl* klass = world->FindClass(hkTypeManager_Type_getTypeName(t));
         if (!klass)
@@ -6113,14 +6113,14 @@ namespace ns_hkDataObjectDict_readAccess {
 class hkTypeManager {
 public:
   enum SubType {
-    TYPE_BYTE = 2,
-    TYPE_REAL = 3,
-    TYPE_INT = 4,
-    TYPE_CSTRING = 5,
-    TYPE_CLASS = 6,
-    TYPE_POINTER = 7,
-    TYPE_ARRAY = 8,
-    TYPE_TUPLE = 9
+    SUB_TYPE_BYTE = 2,
+    SUB_TYPE_REAL = 3,
+    SUB_TYPE_INT = 4,
+    SUB_TYPE_CSTRING = 5,
+    SUB_TYPE_CLASS = 6,
+    SUB_TYPE_POINTER = 7,
+    SUB_TYPE_ARRAY = 8,
+    SUB_TYPE_TUPLE = 9
   };
   struct Type {
     SubType m_subType;
@@ -6250,38 +6250,38 @@ hkDataObjectDict::_readAccess(const _hkDataObject_MemberHandle *handle,
         m_memberData._expandOne(*m_class->getWorld()->m_allocator);
     member.m_name = handle->name;
     const hkTypeManager::Type *type = handle->type;
-    if (type->m_subType == hkTypeManager::TYPE_ARRAY) {
+    if (type->m_subType == hkTypeManager::SUB_TYPE_ARRAY) {
       member.m_value.array =
           hkDataArrayDict_create(m_class->getWorld(), type->m_parent, 0u);
       ++member.m_value.array->m_count;
-    } else if (type->m_subType == hkTypeManager::TYPE_TUPLE) {
+    } else if (type->m_subType == hkTypeManager::SUB_TYPE_TUPLE) {
       const hkTypeManager::Type *element = type->m_parent;
       member.m_value.array = hkDataArrayDict_create(m_class->getWorld(), element, 0);
       member.m_value.array->setSize(hkTypeManager_Type_getTupleSize(type));
       ++member.m_value.array->m_count;
       if (handle->defaultValue &&
-          element->m_subType == hkTypeManager::TYPE_REAL) {
+          element->m_subType == hkTypeManager::SUB_TYPE_REAL) {
         int size = hkTypeManager_Type_getTupleSize(type);
         const float *values = static_cast<const float *>(handle->defaultValue);
         for (int i = 0; i < size; ++i)
           member.m_value.array->setReal(i, values[i]);
       }
-    } else if (type->m_subType == hkTypeManager::TYPE_POINTER)
+    } else if (type->m_subType == hkTypeManager::SUB_TYPE_POINTER)
       member.m_value.object = 0;
-    else if (type->m_subType == hkTypeManager::TYPE_CLASS) {
+    else if (type->m_subType == hkTypeManager::SUB_TYPE_CLASS) {
       hkDataClass dataClass = {
           m_class->getWorld()->findClass(hkTypeManager_Type_getTypeName(type))};
       hkDataObject object(m_class->getWorld()->newObject(dataClass, true));
       member.m_value.object = object.m_impl;
       ++member.m_value.object->m_count;
     } else if (handle->defaultValue) {
-      if (type->m_subType == hkTypeManager::TYPE_BYTE ||
-          type->m_subType == hkTypeManager::TYPE_INT)
+      if (type->m_subType == hkTypeManager::SUB_TYPE_BYTE ||
+          type->m_subType == hkTypeManager::SUB_TYPE_INT)
         member.m_value.integer =
             *static_cast<const hkInt64 *>(handle->defaultValue);
-      else if (type->m_subType == hkTypeManager::TYPE_REAL)
+      else if (type->m_subType == hkTypeManager::SUB_TYPE_REAL)
         member.m_value.real = *static_cast<const float *>(handle->defaultValue);
-      else if (type->m_subType == hkTypeManager::TYPE_CSTRING)
+      else if (type->m_subType == hkTypeManager::SUB_TYPE_CSTRING)
         member.m_value.string =
             hkString_strDup(static_cast<const char *>(handle->defaultValue));
     } else
@@ -6733,7 +6733,7 @@ namespace hkTypeManager
     class Type;
     enum SubType
     {
-        SUB_TYPE_VOID = 0
+        SUB_TYPE_INVALID = 0
     };
 }
 
@@ -9273,7 +9273,7 @@ namespace ns_hkDataObjectDict_assign_float {
 
 namespace hkTypeManager {
 enum SubType {
-    TYPE_FLOAT = 3
+    SUB_TYPE_REAL = 3
 };
 }
 
@@ -9301,7 +9301,7 @@ public:
 
 void hkDataObjectDict_assign_float(hkDataObjectDict* object, const _hkDataObject_MemberHandle* handle, float r)
 {
-    hkDataObjectDict::MemberAccess mem = object->_writeAccess(handle, hkTypeManager::TYPE_FLOAT);
+    hkDataObjectDict::MemberAccess mem = object->_writeAccess(handle, hkTypeManager::SUB_TYPE_REAL);
     object->m_memberData_m_data[mem.index].value = r;
 }
 }   // namespace ns_hkDataObjectDict_assign_float
@@ -9309,7 +9309,7 @@ void hkDataObjectDict_assign_float(hkDataObjectDict* object, const _hkDataObject
 // @f4 0x1417d2a90  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1160
 namespace ns_hkDataObjectDict_assign_hkDataArrayImpl {
 struct hkTypeManager {
-    enum SubType { SUB_TYPE_ARRAY = 1 };
+    enum SubType { SUB_TYPE_VOID = 1 };
     struct Type {
         int m_subType;
         hkBool isEqual(const Type* other) const;
@@ -9346,7 +9346,7 @@ struct hkDataObjectDict : hkDataObjectImpl {
 void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, hkDataArrayImpl* value)
 {
     value->addReference();
-    MemberAccess mem = _writeAccess(handle, hkTypeManager::SUB_TYPE_ARRAY);
+    MemberAccess mem = _writeAccess(handle, hkTypeManager::SUB_TYPE_VOID);
     const hkTypeManager::Type* vt = value->getType();
     const hkTypeManager::Type* mt = mem.info->m_type->m_parent;
     if (mt->isEqual(vt))
@@ -10614,17 +10614,17 @@ namespace hkTypeManager {
 
 enum SubType
 {
-	SUBTYPE_VOID = 0,
-	SUBTYPE_BYTE,
-	SUBTYPE_INT,
-	SUBTYPE_REAL,
-	SUBTYPE_VEC_4,
-	SUBTYPE_VEC_8,
-	SUBTYPE_VEC_12,
-	SUBTYPE_VEC_16,
-	SUBTYPE_OBJECT,
-	SUBTYPE_STRUCT,
-	SUBTYPE_CSTRING,
+	SUB_TYPE_INVALID = 0,
+	SUB_TYPE_VOID,
+	SUB_TYPE_BYTE,
+	SUB_TYPE_REAL,
+	SUB_TYPE_INT,
+	SUB_TYPE_CSTRING,
+	SUB_TYPE_CLASS,
+	SUB_TYPE_POINTER,
+	SUB_TYPE_ARRAY,
+	SUB_TYPE_TUPLE,
+	SUB_TYPE_COUNT_OF,
 	SUBTYPE_CLASS,
 	SUBTYPE_POINTER,
 	SUBTYPE_TUPLE

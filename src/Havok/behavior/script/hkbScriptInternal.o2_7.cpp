@@ -1641,8 +1641,8 @@ struct CompilerToken {
 class CompilerLexer : public CompilerTokens {
 public:
     enum TextModes {
-        TEXT_MODE_NORMAL = 0,
-        TEXT_MODE_LUA = 1
+        ASCII = 0,
+        UTF8 = 1
     };
 
     void setTextMode(TextModes textMode);

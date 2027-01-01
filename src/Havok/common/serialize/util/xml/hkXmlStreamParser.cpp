@@ -757,14 +757,14 @@ namespace ns_hkXmlStreamParser_parseBlock {
 class hkXmlLexAnalyzer {
 public:
     enum Token {
-        TOKEN_EOF = 0,
+        TOKEN_START_BLOCK = 0,
         TOKEN_OPEN = 1,
-        TOKEN_EMPTY = 2,
-        TOKEN_CLOSE = 3,
-        TOKEN_ERROR = 6,
-        TOKEN_IDENT = 8,
-        TOKEN_EQ = 9,
-        TOKEN_STR = 0xa,
+        TOKEN_TEXT = 2,
+        TOKEN_WHITESPACE = 3,
+        TOKEN_END_BLOCK = 6,
+        TOKEN_IDENTIFIER = 8,
+        TOKEN_EQUALS = 9,
+        TOKEN_QUOTED_STRING = 0xa,
         TOKEN_SLASH = 0xb,
     };
 
@@ -774,10 +774,10 @@ public:
 class hkXmlStreamParser {
 public:
     enum Token {
-        TOKEN_ERROR = 6,
+        TOKEN_END_BLOCK = 6,
         TOKEN_OPEN = 1,
-        TOKEN_EMPTY = 2,
-        TOKEN_CLOSE = 3,
+        TOKEN_TEXT = 2,
+        TOKEN_WHITESPACE = 3,
     };
 
     uint8_t m_unk00[0x48];
@@ -792,37 +792,37 @@ protected:
 hkXmlStreamParser::Token hkXmlStreamParser::_parseBlock() {
     hkXmlLexAnalyzer::Token tok = m_lex.advance();
     if (tok == hkXmlLexAnalyzer::TOKEN_SLASH) {
-        if (m_lex.advance() != hkXmlLexAnalyzer::TOKEN_IDENT) {
-            return TOKEN_ERROR;
+        if (m_lex.advance() != hkXmlLexAnalyzer::TOKEN_IDENTIFIER) {
+            return TOKEN_END_BLOCK;
         }
         _pushLexeme();
-        return (m_lex.advance() == hkXmlLexAnalyzer::TOKEN_ERROR)
-            ? TOKEN_CLOSE
-            : TOKEN_ERROR;
+        return (m_lex.advance() == hkXmlLexAnalyzer::TOKEN_END_BLOCK)
+            ? TOKEN_WHITESPACE
+            : TOKEN_END_BLOCK;
     }
-    if (tok != hkXmlLexAnalyzer::TOKEN_IDENT) {
-        return TOKEN_ERROR;
+    if (tok != hkXmlLexAnalyzer::TOKEN_IDENTIFIER) {
+        return TOKEN_END_BLOCK;
     }
     _pushLexeme();
     tok = m_lex.advance();
     while (true) {
-        if (tok == hkXmlLexAnalyzer::TOKEN_ERROR) {
+        if (tok == hkXmlLexAnalyzer::TOKEN_END_BLOCK) {
             _extractAttributes();
             return TOKEN_OPEN;
         }
-        if (tok != hkXmlLexAnalyzer::TOKEN_IDENT) {
+        if (tok != hkXmlLexAnalyzer::TOKEN_IDENTIFIER) {
             if (tok != hkXmlLexAnalyzer::TOKEN_SLASH) {
-                return TOKEN_ERROR;
+                return TOKEN_END_BLOCK;
             }
             hkXmlLexAnalyzer::Token t = m_lex.advance();
             _extractAttributes();
-            return (t == hkXmlLexAnalyzer::TOKEN_ERROR)
-                ? TOKEN_EMPTY
-                : TOKEN_ERROR;
+            return (t == hkXmlLexAnalyzer::TOKEN_END_BLOCK)
+                ? TOKEN_TEXT
+                : TOKEN_END_BLOCK;
         }
         _pushLexeme();
-        if (m_lex.advance() != hkXmlLexAnalyzer::TOKEN_EQ || m_lex.advance() != hkXmlLexAnalyzer::TOKEN_STR) {
-            return TOKEN_ERROR;
+        if (m_lex.advance() != hkXmlLexAnalyzer::TOKEN_EQUALS || m_lex.advance() != hkXmlLexAnalyzer::TOKEN_QUOTED_STRING) {
+            return TOKEN_END_BLOCK;
         }
         _pushLexeme();
         tok = m_lex.advance();
@@ -1103,15 +1103,15 @@ public:
     enum Token
     {
         TOKEN_OPEN_BLOCK,
-        TOKEN_OPEN_QBLOCK,
+        TOKEN_START_QBLOCK,
         TOKEN_DATA,
         TOKEN_WHITESPACE,
         TOKEN_COMMENT,
         TOKEN_EOF,
-        TOKEN_ERROR,
-        TOKEN_CLOSE_QBLOCK,
-        TOKEN_NAME,
-        TOKEN_ASSIGN,
+        TOKEN_END_BLOCK,
+        TOKEN_END_QBLOCK,
+        TOKEN_IDENTIFIER,
+        TOKEN_EQUALS,
         TOKEN_QUOTED_STRING,
         TOKEN_SLASH
     };
@@ -1137,13 +1137,13 @@ class hkXmlStreamParser : public hkReferencedObject
 public:
     enum Token
     {
-        TOKEN_NULL,
+        TOKEN_QBLOCK,
         TOKEN_OPEN_BLOCK,
         TOKEN_OPEN_BLOCK_SELF_CLOSING,
         TOKEN_CLOSE_BLOCK,
         TOKEN_DATA,
         TOKEN_WHITESPACE,
-        TOKEN_ERROR,
+        TOKEN_END_BLOCK,
         TOKEN_EOF
     };
 
@@ -1175,7 +1175,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
         {
         case hkXmlLexAnalyzer::TOKEN_OPEN_BLOCK:
             return _parseBlock();
-        case hkXmlLexAnalyzer::TOKEN_OPEN_QBLOCK:
+        case hkXmlLexAnalyzer::TOKEN_START_QBLOCK:
             return _parseQBlock();
         case hkXmlLexAnalyzer::TOKEN_DATA:
             return TOKEN_DATA;
@@ -1186,7 +1186,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
         case hkXmlLexAnalyzer::TOKEN_COMMENT:
             break;
         default:
-            return TOKEN_ERROR;
+            return TOKEN_END_BLOCK;
         }
         lexToken = m_lex.advance();
     }

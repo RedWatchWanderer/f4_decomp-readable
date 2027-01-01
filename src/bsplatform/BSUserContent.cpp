@@ -3131,7 +3131,7 @@ namespace ns_BSTArray_CopyTo_BNetPlatform {
 
 namespace BSPlatform {
     enum BNetPlatform {
-        kNone = 0
+        BNET_WINDOWS = 0
     };
 }
 
@@ -3241,7 +3241,7 @@ namespace ns_BSTArray_CopyTo_DLC {
 namespace BSPlatform {
     namespace BSUserContent {
         enum DLC {
-            kDLCNone = 0
+            UGC_DLC_NONE = 0
         };
     }
 }
@@ -3628,7 +3628,7 @@ unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::Add(BSPlatf
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add_BSUserContent {
 // src: PDB 1.10.155
 
-namespace BSPlatform { enum BNetPlatform { kNone = 0 }; }
+namespace BSPlatform { enum BNetPlatform { BNET_WINDOWS = 0 }; }
 
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -4690,7 +4690,7 @@ namespace BSPlatform
     // The platform identifiers stored in the array.  // src: PDB 1.10.155
     enum BNetPlatform
     {
-        BNetPlatform_Unknown = 0
+        BNET_WINDOWS = 0
     };
 }
 
@@ -4753,7 +4753,7 @@ namespace BSPlatform
     {
         enum DLC
         {
-            DLC_Unknown = 0
+            UGC_DLC_NONE = 0
         };
     }
 }

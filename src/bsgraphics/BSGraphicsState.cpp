@@ -999,9 +999,9 @@ namespace BSGraphics
     // src: PC_PDB_2019
     enum CreateDefaultTextureMode
     {
-        CREATE_DEFAULT_TEXTURE_MODE_SOLID = 0,
-        CREATE_DEFAULT_TEXTURE_MODE_RANDOM = 1,
-        CREATE_DEFAULT_TEXTURE_MODE_VALUES = 2
+        CREATE_DEFAULT_TEXTURE_MODE_RGBA = 0,
+        CREATE_DEFAULT_TEXTURE_MODE_GRAYSCALE_NOISE = 1,
+        CREATE_DEFAULT_TEXTURE_MODE_GRAYSCALE_PATTERN = 2
     };
 
     void CreateDefaultTexture(NiPointer<NiTexture>& texture, const char* name, uint32_t width, uint32_t height,
@@ -1038,11 +1038,11 @@ void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& aNiTexture, const ch
     {
         for (uint32_t i = 0; i < auiWidth; ++i)
         {
-            if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_RANDOM)
+            if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_GRAYSCALE_NOISE)
             {
                 r = g = b = a = BSRandom::UnsignedInt(0, 256);
             }
-            else if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_VALUES)
+            else if (aeMode == CREATE_DEFAULT_TEXTURE_MODE_GRAYSCALE_PATTERN)
             {
                 r = g = b = a = auiPattern[y * auiWidth + i];
             }
@@ -1121,7 +1121,7 @@ namespace ns_BSTArray_ForEach_lambda_899f2f99 {
 class NiCamera;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace BSGraphics {
@@ -1179,7 +1179,7 @@ BSContainer::ForEachResult BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAll
     for (BSGraphics::CameraStateData& camera : *this)
         functor(camera);
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_899f2f99
 

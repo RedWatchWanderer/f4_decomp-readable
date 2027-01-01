@@ -2455,8 +2455,8 @@ void BSTEventSource_ExplosiveIndicatorResultEvent::BSTEventSource_ExplosiveIndic
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExplosiveIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2505,7 +2505,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveI
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExplosiveIndicatorResultEvent
 
@@ -2513,8 +2513,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveI
 namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -2565,7 +2565,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >
         BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ProcessEvent
 

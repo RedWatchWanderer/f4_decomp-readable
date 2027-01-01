@@ -20,8 +20,8 @@ enum CastingType {
 };
 
 enum CastingSource {
-    CASTING_SOURCE_LEFT_HAND = 0,
-    CASTING_SOURCE_INSTANT = 3
+    LEFT_HAND = 0,
+    INSTANT = 3
 };
 }  // namespace MagicSystem
 
@@ -242,11 +242,11 @@ bool MagicUtilities::UsesResourceWhileCharging(const MagicItem* apSpell, MagicSy
     default:
         return false;
     }
-    if (apSpell->GetCastingType() == MagicSystem::CASTING_TYPE_CONSTANT_EFFECT || aeSource == MagicSystem::CASTING_SOURCE_INSTANT) {
+    if (apSpell->GetCastingType() == MagicSystem::CASTING_TYPE_CONSTANT_EFFECT || aeSource == MagicSystem::INSTANT) {
         return false;
     }
     ActorValueInfo* pChargeAV;
-    if (aeSource == MagicSystem::CASTING_SOURCE_LEFT_HAND) {
+    if (aeSource == MagicSystem::LEFT_HAND) {
         pChargeAV = ActorValue::QInstance().pUnknown120;
     } else {
         pChargeAV = ActorValue::QInstance().pUnknown200;
@@ -275,8 +275,8 @@ enum CastingType {
 };
 
 enum CastingSource {
-    CASTING_SOURCE_LEFT_HAND = 0,
-    CASTING_SOURCE_INSTANT = 3
+    LEFT_HAND = 0,
+    INSTANT = 3
 };
 }  // namespace MagicSystem
 
@@ -497,11 +497,11 @@ bool MagicUtilities::UsesResourceOnRelease(const MagicItem* apSpell, MagicSystem
     default:
         return false;
     }
-    if (apSpell->GetCastingType() == MagicSystem::CASTING_TYPE_CONSTANT_EFFECT || aeSource == MagicSystem::CASTING_SOURCE_INSTANT) {
+    if (apSpell->GetCastingType() == MagicSystem::CASTING_TYPE_CONSTANT_EFFECT || aeSource == MagicSystem::INSTANT) {
         return false;
     }
     ActorValueInfo* pChargeAV;
-    if (aeSource == MagicSystem::CASTING_SOURCE_LEFT_HAND) {
+    if (aeSource == MagicSystem::LEFT_HAND) {
         pChargeAV = ActorValue::QInstance().pUnknown120;
     } else {
         pChargeAV = ActorValue::QInstance().pUnknown200;
@@ -554,7 +554,7 @@ const ACTOR_VALUE_MODIFIER kTemporaryModifier = AVM_TEMPORARY;
 // src: PC_PDB_2019 traversal result type. This visitor continues the traversal.
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // src: Actor's reference and magic target base order.
@@ -587,12 +587,12 @@ BSContainer::ForEachResult lambda_676bdbe26358cb721b8ba65552e2eb11::operator()(c
 {
     Modifiers* pmodifiers = Actor_GetModifiers(&actor, arInfo);
     if (!pmodifiers || 0.0f == pmodifiers->fModifiers[kTemporaryModifier]) {
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     if (reinterpret_cast<ActorMagicTargetDispatch&>(actor).HasActorValueEffect(arInfo)) {
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     actor.ModActorValue(kTemporaryModifier, arInfo, -pmodifiers->fModifiers[kTemporaryModifier]);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

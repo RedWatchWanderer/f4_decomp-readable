@@ -49,7 +49,7 @@ struct TagState {
 // src: Shared QueryContext symbols and the allocator, error and tag fields.
 struct QueryContext {
     enum Error {
-        OutOfMemory = 2
+        InvalidParameter = 2
     };
 
     unsigned endIndex() const
@@ -155,7 +155,7 @@ TraversalStorage::TraversalStorage(QueryContext& context)
     int count = map.entryCount;
     if (count < 0xffff) {
         QueryContext* query = this->context;
-        if (query->error != QueryContext::OutOfMemory) {
+        if (query->error != QueryContext::InvalidParameter) {
             StackAlloc& allocator = query->allocator;
             size_t bytes = sizeof(IndexAllocation) + sizeof(uint16_t) * count;
             IndexAllocation* allocation = static_cast<IndexAllocation*>(allocator.allocate(bytes, nullptr));
@@ -170,7 +170,7 @@ TraversalStorage::TraversalStorage(QueryContext& context)
                 return;
             }
         }
-        query->error = QueryContext::OutOfMemory;
+        query->error = QueryContext::InvalidParameter;
     }
 }
 

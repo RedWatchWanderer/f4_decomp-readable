@@ -279,9 +279,9 @@ namespace bhkCollisionQuery
     enum ResultsState : uint32_t
     {
         RS_INVALID = 0,
-        RESULTS_READY = 1,
-        RESULTS_PENDING = 2,
-        RESULTS_INVALID = 3
+        RS_READY = 1,
+        RS_PENDING = 2,
+        RS_EXPIRED = 3
     };
 
     ResultsState GetResults(bhkCollisionQueryResultHandle const& arRequestHandle,
@@ -298,7 +298,7 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
 {
     if (arRequestHandle.ullData != 0xFFFFFFFFFFFFFFFFui64)
     {
-        ResultsState eState = RESULTS_INVALID;
+        ResultsState eState = RS_EXPIRED;
 
         RequestBufferALock.LockForRead();
 
@@ -349,7 +349,7 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
             if (kSlot.uiResultIdx != 0xFFFFFFFFu)
             {
                 arResults.pCollisionResultA = &pResults[kSlot.uiResultIdx];
-                eState = RESULTS_READY;
+                eState = RS_READY;
                 arResults.uiResultSize = kSlot.ucResultSize;
                 arResults.eQueryType = static_cast<bhkCollisionQueryType>(iType);
                 if (apOriginalRequest)
@@ -358,7 +358,7 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
         }
         else if (ullIndex >= requestedBegin && ullIndex <= ullPendingUpper)
         {
-            eState = RESULTS_PENDING;
+            eState = RS_PENDING;
         }
 
     done:

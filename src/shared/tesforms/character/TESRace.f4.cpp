@@ -1005,7 +1005,7 @@ bool TESRace::ImportBodyMorphBoneModifiers(SEX aeSex, bool aClearIfNotFound) {
 
 // @f4 0x1406054f0  shared/tesforms/character/TESRace.cpp:3920
 namespace ns_TESRace_ImportBodyMorphBoneBaseScales {
-enum SEX { Male, Female, SexCount };
+enum SEX { SEX_MALE, SEX_FEMALE, SexCount };
 
 namespace Json {
 enum ValueType { nullValue };

@@ -1321,8 +1321,8 @@ namespace BGSInventoryListEvent {
 
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1414,7 +1414,7 @@ public:
     void ForEach(const Functor& arFunctor) {
         BSAutoLock<BSReadWriteLock, InventoryReadLockPolicy> lock(RWLock);
         for (InventoryArrayIterator<BGSInventoryItem> it = BeginItems(), end = EndItems(); it != end; ++it) {
-            if (arFunctor(*it) == BSContainer::kAbort) {
+            if (arFunctor(*it) == BSContainer::Stop) {
                 break;
             }
         }
@@ -1440,7 +1440,7 @@ void BGSInventoryList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
 
     ForEach([&](BGSInventoryItem& arItem) {
         arItem.InitLoadGame(apLoadGameBuffer);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     });
 
     apLoadGameBuffer->pForm = pform;
@@ -1689,7 +1689,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // The lambda's enclosing class (the function is in BGSInventoryList.cpp); only the owner handle at +0x74 is used.
@@ -1735,9 +1735,9 @@ BSContainer::ForEachResult lambda_6706c0046e2f7160a7798cee567b09b0::operator()(B
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(__this->hOwner, spowner);
         if (spowner)
             arItem.SetEquipState(true, rpExtra, spowner->GetEquipSlot(aEquipIndex), auiNumber, abForceEquip, false);
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryList_lambda_6706c004_operator_call
 
@@ -1794,7 +1794,7 @@ uint32_t BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject*,
 namespace ns_BGSInventoryList_ForEach_SaveGameFunctor {
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 
@@ -1931,7 +1931,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESContainer : public BaseFormComponent {
@@ -1960,17 +1960,17 @@ struct lambda_3e19872cdd7ba1f74cc79c25dd728fb9 {
                 pThis->Items.Add(entry->pObj, extra, count < 1 ? 1u : count);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
 // src: PC_PDB_2019 0x1401afc60
 template<class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc) const {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (unsigned i = 0; i < uiNumContainerObjects; ++i) {
         result = arFunc(pContainerObjectsA[i]);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

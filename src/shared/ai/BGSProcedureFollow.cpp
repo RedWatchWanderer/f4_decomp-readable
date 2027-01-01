@@ -2885,8 +2885,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -2983,7 +2983,7 @@ BSContainer::ForEachResult EnterIntoCombatToProtectLeaderFunctor::operator()(Com
 			pActor->DecRefCount();
 		}
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_EnterIntoCombatToProtectLeaderFunctor_operator_call
 

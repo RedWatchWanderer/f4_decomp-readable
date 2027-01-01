@@ -1968,8 +1968,8 @@ namespace Scaleform
         {
             MCL_Uncached,
             MCL_InFlight,
-            MCL_PrevFrame,
             MCL_ThisFrame,
+            MCL_PrevFrame,
             MCL_LRUTail,
             MCL_PendingFree,
             MCL_ItemCount
@@ -2068,7 +2068,7 @@ namespace Scaleform
                 CacheList.EvictPendingFree(VertexBuffers.GetAllocator());
                 destroyPendingBuffers();
 
-                UPInt totalFrameSize = CacheList.GetSlotSize(MCL_ThisFrame);
+                UPInt totalFrameSize = CacheList.GetSlotSize(MCL_PrevFrame);
                 UPInt lruTailSize = CacheList.GetSlotSize(MCL_LRUTail);
                 UPInt expectedSize = totalFrameSize + Alg::Min(lruTailSize, LRUTailSize);
                 expectedSize += expectedSize / 4;
@@ -2577,7 +2577,7 @@ public:
 
 class MeshBuffer {
 public:
-    enum AllocType { AllocDefault = 0 };
+    enum AllocType { AT_None = 0 };
 };
 
 class MeshCache {
@@ -3571,7 +3571,7 @@ public:
 enum MeshCacheListType
 {
     MCL_Uncached,
-    MCL_InCreation,
+    MCL_InFlight,
     MCL_ThisFrame,
     MCL_PrevFrame,
     MCL_LRUTail,

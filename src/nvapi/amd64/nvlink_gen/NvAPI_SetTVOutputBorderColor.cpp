@@ -5,7 +5,7 @@ enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
 struct NvDisplayHandle__;
-enum NV_TV_BORDER_COLOR { NV_TV_BORDER_COLOR_zero = 0 };
+enum NV_TV_BORDER_COLOR { NV_TV_BORDER_COLOR_BLACK = 0 };
 
 extern int g_module_numApiInUse[];
 extern void* nvapi_vtbl_207;

@@ -35,8 +35,8 @@ struct hclTransformSetUsage
 	enum Component
 	{
 		COMPONENT_TRANSFORM = 0,
-		COMPONENT_INVERSE_TRANSFORM = 1,
-		COMPONENT_MAX = 2
+		COMPONENT_INVTRANSPOSE = 1,
+		NUM_COMPONENTS = 2
 	};
 
 	struct TransformTracker
@@ -55,7 +55,7 @@ class hclTransformSetUsageTracker
 	public:
 		struct ComponentTransformTrackers
 		{
-			hclTransformSetUsage::TransformTracker m_trackers[hclTransformSetUsage::COMPONENT_MAX];
+			hclTransformSetUsage::TransformTracker m_trackers[hclTransformSetUsage::NUM_COMPONENTS];
 		};
 };
 

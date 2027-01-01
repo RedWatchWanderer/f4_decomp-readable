@@ -14766,7 +14766,7 @@ namespace AS3 {
 class VM
 {
 public:
-    enum ErrorID { eNullPointerError = 1009 };
+    enum ErrorID { eConvertNullToObjectError = 1009 };
     class Error
     {
     public:
@@ -14823,7 +14823,7 @@ void Rectangle::containsPoint(bool& result, Point* point)
     if (!point)
     {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eNullPointerError, vm));
+        vm.ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, vm));
         return;
     }
     const double px = point->x;
@@ -15763,7 +15763,7 @@ namespace AS3 {
 class VM
 {
 public:
-    enum ErrorID { eNullPointerError = 1009 };
+    enum ErrorID { eConvertNullToObjectError = 1009 };
     class Error
     {
     public:
@@ -15820,7 +15820,7 @@ void Rectangle::equals(bool& result, Rectangle* toCompare)
     if (!toCompare)
     {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eNullPointerError, vm));
+        vm.ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, vm));
         return;
     }
     result = x == toCompare->x && y == toCompare->y && width == toCompare->width && height == toCompare->height;
@@ -16371,7 +16371,7 @@ namespace AS3 {
 class VM {
 public:
     enum ErrorID {
-        eNullPointerError = 0x3f1
+        eConvertNullToObjectError = 0x3f1
     };
 
     class Error {
@@ -16409,7 +16409,7 @@ public:
 void Vector3D::nearEquals(bool& result, Vector3D* toCompare, double tolerance, bool allFour) {
     if (!toCompare) {
         VM* vm = *reinterpret_cast<VM**>(pTraits + 0x80);
-        vm->ThrowUninitializedError(VM::Error(VM::eNullPointerError, *vm));
+        vm->ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, *vm));
         return;
     }
     result = (Abs(x - toCompare->x) < tolerance) &&

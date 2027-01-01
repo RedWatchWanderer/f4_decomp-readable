@@ -1546,12 +1546,12 @@ public:
   enum Type {
     None,
     Identifier,
-    String,
-    Integer,
+    StringLit,
+    IntLit,
     Float,
-    Boolean,
-    Local,
-    Member
+    BoolLit,
+    LocalVar,
+    MemberVar
   };
   Type kType;
   __declspec(align(4)) unsigned char cValBuffer[8];
@@ -1562,7 +1562,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == StringLit || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       BSFixedString_dtor(reinterpret_cast<BSFixedString __unaligned *>(cValBuffer));
   }
 };

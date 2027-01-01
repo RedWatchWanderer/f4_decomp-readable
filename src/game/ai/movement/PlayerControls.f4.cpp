@@ -235,23 +235,23 @@ class ActionQueue;
 class TESIdleForm;
 class TESAmmo;
 enum DEFAULT_OBJECT {
-  LeftAttack = 33,
-  RightAttack = 37,
-  DualAttack = 41,
-  Activate = 43,
-  LeftPowerAttack = 58,
-  RightPowerAttack,
-  DualPowerAttack,
-  RightSyncAttack = 62,
-  Reload = 108,
-  Melee = 112,
-  FireSingle,
-  FireCharge,
-  FireChargeHold,
-  FireAuto,
-  FireEmpty,
-  BeginLoopingActivate = 374,
-  EndLoopingActivate
+  DO_ACTION_LEFTATTACK = 33,
+  DO_ACTION_RIGHTATTACK = 37,
+  DO_ACTION_DUALATTACK = 41,
+  DO_ACTION_ACTIVATE = 43,
+  DO_ACTION_LEFT_POWER_ATTACK = 58,
+  DO_ACTION_RIGHT_POWER_ATTACK,
+  DO_ACTION_DUAL_POWER_ATTACK,
+  DO_ACTION_RIGHT_SYNC_ATTACK = 62,
+  DO_ACTION_RELOAD = 108,
+  DO_ACTION_MELEE = 112,
+  DO_ACTION_FIRESINGLE,
+  DO_ACTION_FIRECHARGE,
+  DO_ACTION_FIRECHARGEHOLD,
+  DO_ACTION_FIREAUTO,
+  DO_ACTION_FIREEMPTY,
+  DO_ACTION_BEGIN_LOOPING_ACTIVATE = 374,
+  DO_ACTION_END_LOOPING_ACTIVATE
 };
 class ActionInput {
 public:
@@ -445,23 +445,23 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
   TESObjectREFR *target = 0;
   bool needsWeapon = false, firing = false;
   switch (aeAction) {
-  case Reload:
+  case DO_ACTION_RELOAD:
     SendHUDMessage_OnPlayerReloaded();
     break;
-  case FireSingle:
-  case FireCharge:
-  case FireChargeHold:
-  case FireAuto:
+  case DO_ACTION_FIRESINGLE:
+  case DO_ACTION_FIRECHARGE:
+  case DO_ACTION_FIRECHARGEHOLD:
+  case DO_ACTION_FIREAUTO:
     firing = true;
     // Firing also needs the equipped weapon and facing target.
-  case LeftAttack:
-  case RightAttack:
-  case DualAttack:
-  case LeftPowerAttack:
-  case RightPowerAttack:
-  case DualPowerAttack:
-  case RightSyncAttack:
-  case Melee: {
+  case DO_ACTION_LEFTATTACK:
+  case DO_ACTION_RIGHTATTACK:
+  case DO_ACTION_DUALATTACK:
+  case DO_ACTION_LEFT_POWER_ATTACK:
+  case DO_ACTION_RIGHT_POWER_ATTACK:
+  case DO_ACTION_DUAL_POWER_ATTACK:
+  case DO_ACTION_RIGHT_SYNC_ATTACK:
+  case DO_ACTION_MELEE: {
     needsWeapon = true;
     EquippedWeapon equipped(pPlayer_2, BGSEquipIndex_DEFAULT);
     const auto &weapon = equipped.get();
@@ -469,9 +469,9 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
     target = CombatUtilities_GetFacingTarget(player, Actor_GetAttackReach(player, weapon), 0);
     break;
   }
-  case Activate:
-  case BeginLoopingActivate:
-  case EndLoopingActivate: {
+  case DO_ACTION_ACTIVATE:
+  case DO_ACTION_BEGIN_LOOPING_ACTIVATE:
+  case DO_ACTION_END_LOOPING_ACTIVATE: {
     const PickReference sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
     target = sppickRef;
     break;
@@ -511,9 +511,9 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
           unsigned uicurrentAmmoCount = Actor_GetCurrentAmmoCount(spControllingActor, weaponEquipIndex);
           if (ammo) {
             if (!uicurrentAmmoCount)
-              DoAction(Reload, ActionInput::AP_TRY);
+              DoAction(DO_ACTION_RELOAD, ActionInput::AP_TRY);
           } else {
-            DoAction(FireEmpty, ActionInput::AP_TRY);
+            DoAction(DO_ACTION_FIREEMPTY, ActionInput::AP_TRY);
             BGSAudio_PlayOneShot_BGSSoundDescriptorForm(weapon.instanceData() ? weapon.instanceData()->pAttackFailSound
                                                 : weapon.object()->WeaponData.pAttackFailSound,
                           0, 0, 0);
@@ -1752,12 +1752,12 @@ enum GUN_STATE : int {
 };
 
 enum DEFAULT_OBJECT : int {
-    DEFAULT_OBJECT_ATTACK = 0x21
+    DO_ACTION_LEFTATTACK = 0x21
 };
 
 namespace ActionInput {
 enum ACTIONPRIORITY : int {
-    PRIORITY_NORMAL = 2
+    AP_TRY = 2
 };
 }
 
@@ -1818,7 +1818,7 @@ void PlayerControlsActionHandler::operator()()
             }
         }
     } else {
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_ATTACK, ActionInput::PRIORITY_NORMAL);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_LEFTATTACK, ActionInput::AP_TRY);
         const bool inIronSights = (pPlayer_2->flags >> 4) & 1;
         if (!inIronSights) {
             if (!__this->eCheckForPowerAttack) {

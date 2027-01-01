@@ -22,10 +22,10 @@ struct hknpShapeType {
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 
@@ -489,7 +489,7 @@ __forceinline bool closestFilterAllows(
     inputB.m_shapeKey = shapeKey;
     inputB.m_shape = childShape;
 
-    return filter->isCollisionEnabled(hknpCollisionQueryType::CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
+    return filter->isCollisionEnabled(hknpCollisionQueryType::GET_CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
 }
 
 template <bool USE_MASK, typename QUERY, typename NODE_CONTEXT>
@@ -517,7 +517,7 @@ __forceinline void processClosestLeaf(
     if (q->m_queryContext->m_shapeTagCodec != nullptr) {
         q->m_targetShapeTagCodec->decode(
             instance.m_shapeTag,
-            hknpCollisionQueryType::CLOSEST_POINTS,
+            hknpCollisionQueryType::GET_CLOSEST_POINTS,
             q->m_targetShapeInfo->m_body,
             q->m_targetShapeInfo->m_rootShape,
             q->m_shape,

@@ -15,8 +15,8 @@
 namespace ns_BSScaleformManager_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -124,7 +124,7 @@ BSEventNotifyControl BSScaleformManager::ProcessEvent(const SFRendererInitialize
     BSScaleformImageLoader* pImageLoader = new BSScaleformImageLoader(pRenderer->GetTextureManager());
     spImageLoader.Attach(pImageLoader);
     pLoader->SetState(14, pImageLoader);
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_BSScaleformManager_ProcessEvent
 

@@ -11675,7 +11675,7 @@ public:
 class VM
 {
 public:
-    enum ErrorID { eOutOfRangeError = 0x3ed };
+    enum ErrorID { eArrayIndexNotIntegerError = 0x3ed };
 
     class Error
     {
@@ -11747,7 +11747,7 @@ void Array::AS3Constructor(unsigned int argc, const Value* argv)
         if (bad)
         {
             VM& vm = *pTraits->pVM;
-            vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+            vm.ThrowSecurityError(VM::Error(VM::eArrayIndexNotIntegerError, vm));
             return;
         }
         SA.Resize((unsigned int)(int64_t)num);
@@ -18429,7 +18429,7 @@ namespace AS3 {
 // A script value: the kind in the low five bits of Flags, bit 9 marks a weak reference.
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kLastPlainKind = 9 };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kClassTraits = 9 };
     enum { kKindMask = 0x1f, kWeakRef = 0x200 };
 
     union VU {
@@ -18446,7 +18446,7 @@ public:
     };
 
     KindType GetKind() const { return (KindType)(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kLastPlainKind; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void SetKind(KindType kind) { Flags = (Flags & ~kKindMask) | kind; }
 
@@ -20634,7 +20634,7 @@ public:
 class VM
 {
 public:
-    enum ErrorID { eInvalidArgumentError = 1004 };
+    enum ErrorID { eInvokeOnIncompatibleObjectError = 1004 };
     class Error
     {
     public:
@@ -20656,7 +20656,7 @@ void Namespace::AS3toString(const ThunkInfo& ti, VM& vm, const Value& _this, Val
 {
     if (_this.GetKind() != Value::kNamespace)
     {
-        vm.ThrowUninitializedError(VM::Error(VM::eInvalidArgumentError, vm));
+        vm.ThrowUninitializedError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
         return;
     }
     result.Assign(_this.AsNamespace().GetUri());
@@ -22069,7 +22069,7 @@ class ASString { public: void* pNode; };
 namespace AS3 {
 namespace Instances { namespace fl { class Namespace; } }
 namespace ClassTraits { class Traits; }
-class SlotInfo { public: enum BindingType { BT_Unknown, BT_Value }; };
+class SlotInfo { public: enum BindingType { BT_Unknown, BT_ValueArray }; };
 class AbsoluteIndex {
 public:
     explicit AbsoluteIndex(size_t ind) : Index(ind) {}
@@ -22103,7 +22103,7 @@ using namespace Scaleform::GFx::AS3;
 
 // src: PC_PDB_2019 0x1421801f0
 void Traits::AddSlotValueCPP(const ASString& name, Pickable<const Instances::fl::Namespace> ns, const ClassTraits::Traits* tr) {
-    AddSlotCPP(name, ns, tr, SlotInfo::BT_Value, AbsoluteIndex(FixedValueSlotNumber++), false);
+    AddSlotCPP(name, ns, tr, SlotInfo::BT_ValueArray, AbsoluteIndex(FixedValueSlotNumber++), false);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_AddSlotValueCPP
 
@@ -24048,10 +24048,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -24080,7 +24080,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
             private:
@@ -24705,7 +24705,7 @@ namespace Instances { class Function { public: char pad[0x20]; unsigned long Ref
 class Value
 {
 public:
-    enum KindType { kNamespace = 9, kFunction = 14 };
+    enum KindType { kClassTraits = 9, kFunction = 14 };
     enum { kKindMask = 0x1f };
 
     union VU
@@ -24716,7 +24716,7 @@ public:
     };
 
     KindType GetKind() const { return KindType(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {
@@ -24943,7 +24943,7 @@ public:
 namespace Instances { namespace fl { class Namespace : public RefCountBaseGC<328> {}; } }
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject, kClass, kThunk, kThunkFunction, kNamespace };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString, kNamespace, kObject, kClass, kFunction };
     union VU {
         VU() {}
         VU(Instances::fl::Namespace* v) : VNs(v) {}
@@ -24962,7 +24962,7 @@ using namespace Scaleform::GFx::AS3;
 
 // src: PC_PDB_2019 0x142180fa0
 void Value::AssignUnsafe(Instances::fl::Namespace* v) {
-    SetKind(kNamespace);
+    SetKind(kFunction);
     value = VU(v);
     if (v)
         v->AddRef();
@@ -27324,7 +27324,7 @@ class Value {
 public:
     enum KindType {
         kThunk = 5, kVTableInd = 7, kObject = 12, kFunction = 14,
-        kThunkFunction, kThunkClosure, kVTableClosure
+        kThunkFunction, kThunkClosure, kVTableIndClosure
     };
     KindType GetKind() const { return static_cast<KindType>(Flags & 31); }
     Object* GetObject() const { return value.first.object; }
@@ -27355,7 +27355,7 @@ bool Function::CoerceValue(const Value& value, Value& result) const
     case Value::kFunction:
     case Value::kThunkFunction:
     case Value::kThunkClosure:
-    case Value::kVTableClosure:
+    case Value::kVTableIndClosure:
         result.Assign(value);
         return true;
     }

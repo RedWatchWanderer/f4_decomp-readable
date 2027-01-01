@@ -610,8 +610,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -686,7 +686,7 @@ BSContainer::ForEachResult lambda_433b68d9b9a2d8f3d384ee7d2f831cca::operator()(
     unsigned int uiPos = auiColumn - uiselectedIndexOffset + ((auiRow == Workshop_uiCurrentRow) ? (bFlag ? 5 : 6) : 5);
     pThis->AddLoadTask(arLoadTaskA, apForm, usRow, uiPos,
                        !Workshop::GetAvailableCount(uitotal, auiRow, auiColumn) ? 1 : uitotal, auiColumn, auiUniqueIndex);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_WorkshopMenu_lambda_433b68d9_operator_call
 

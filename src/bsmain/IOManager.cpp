@@ -861,8 +861,8 @@ namespace ns_IOManager_RequeueTask {
 enum IO_TASK_PRIORITY
 {
     kPriorityLow = 0,
-    kPriorityNormal = 1,
-    kPriorityHigh = 2,
+    IO_TASK_PRIORITY_VERY_HIGH = 1,
+    IO_TASK_PRIORITY_HIGH = 2,
 };
 
 class IOTask
@@ -916,11 +916,11 @@ enum BSTaskManagerWaitAction
 
 enum BS_TASK_STATE
 {
-    BS_TASK_STATE_NONE = 0,
+    BS_TASK_STATE_PENDING = 0,
     BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVED = 2,
+    BS_TASK_STATE_MOVING = 2,
     BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHING = 4,
+    BS_TASK_STATE_FINISHED = 4,
     BS_TASK_STATE_COMPLETED = 5
 };
 
@@ -957,7 +957,7 @@ public:
 void IOManager::WaitForTask(IOTask* apTask)
 {
     unsigned int sleeper = 0;
-    while (apTask->eState == BS_TASK_STATE_RUNNING || apTask->eState == BS_TASK_STATE_FINISHING) {
+    while (apTask->eState == BS_TASK_STATE_RUNNING || apTask->eState == BS_TASK_STATE_FINISHED) {
         BSTaskManagerWaitAction eAction = BSTASKMANAGER_WAIT_ACTION_WAITING;
         Notify(eAction);
         if (sleeper < 10000) {
@@ -1105,7 +1105,7 @@ struct IOManagerThread {
     char eventState[0x44];
     void *TaskEvent;
 };
-enum IO_TASK_PRIORITY { IO_PRIORITY_HIGH, IO_PRIORITY_NONE = 6, IO_PRIORITY_DISABLED };
+enum IO_TASK_PRIORITY { IO_PRIORITY_HIGH, IO_PRIORITY_NONE = 6, IO_TASK_PRIORITY_INVALID };
 enum BSTaskManagerWaitAction { WAIT_BEGIN, WAIT_UPDATE };
 extern void BSTEventSource_BSTaskManagerWaitAction_Notify(void *self, const BSTaskManagerWaitAction &arEvent);
 class IOManager;
@@ -1145,7 +1145,7 @@ public:
 
 // src: PC_PDB_2019 0x141ca3a10
 void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
-    if (eLoadingQueuedPriority == IO_PRIORITY_DISABLED) return;
+    if (eLoadingQueuedPriority == IO_TASK_PRIORITY_INVALID) return;
     MemoryManager_CleanCompactingStore(MemoryManager::GetSingleton(), false);
     MemoryManager_CleanPools(MemoryManager::GetSingleton());
     BSTaskThread_sDoUpdateSleep = false;

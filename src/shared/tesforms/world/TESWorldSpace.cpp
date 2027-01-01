@@ -1068,7 +1068,7 @@ public:
 		PU_MAP = 2,
 		PU_WATER = 3,
 		PU_CLIMATE = 4,
-		PU_IMAGESPACE = 5
+		PU_UNUSED = 5
 	};
 
 	TESClimate* GetClimate() const;
@@ -1676,7 +1676,7 @@ public:
 		PU_MAP = 2,
 		PU_WATER = 3,
 		PU_CLIMATE = 4,
-		PU_IMAGESPACE = 5
+		PU_UNUSED = 5
 	};
 
 	WORLD_MAP_DATA* GetWorldMapData();
@@ -1723,7 +1723,7 @@ public:
 		PU_MAP = 2,
 		PU_WATER = 3,
 		PU_CLIMATE = 4,
-		PU_IMAGESPACE = 5
+		PU_UNUSED = 5
 	};
 
 	const char* GetWorldMapTextureName();
@@ -1828,7 +1828,7 @@ public:
 		PU_MAP = 2,
 		PU_WATER = 3,
 		PU_CLIMATE = 4,
-		PU_IMAGESPACE = 5
+		PU_UNUSED = 5
 	};
 
 	TESWaterForm* GetWaterType() const;
@@ -1894,7 +1894,7 @@ public:
 		PU_MAP = 2,
 		PU_WATER = 3,
 		PU_CLIMATE = 4,
-		PU_IMAGESPACE = 5
+		PU_UNUSED = 5
 	};
 
 	TESWaterForm* GetLODWaterType() const;
@@ -2034,8 +2034,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2148,8 +2148,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -4065,7 +4065,7 @@ class BSUntypedPointerHandle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -4088,7 +4088,7 @@ public:
     void ForEach(F& functor)
     {
         for (T* it = begin(), *itEnd = end(); it != itEnd; ++it) {
-            if (functor(*it) != BSContainer::kContinue)
+            if (functor(*it) != BSContainer::Continue)
                 return;
         }
     }
@@ -5188,7 +5188,7 @@ class TESFullName : public BaseFormComponent { BGSLocalizedString cFullName; };
 class TESTexture : public BaseFormComponent { BSFixedString strTextureName; };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESObjectCELL
@@ -5204,7 +5204,7 @@ template <class F> struct ForEachReferenceFunc
 
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (pCell)
             result = pCell->ForEachReference(rFunc);
         return result;
@@ -5223,13 +5223,13 @@ public:
 template <class F>
 BSContainer::ForEachResult TESWorldSpace::ForEachCell(F& aFunc, TESObjectCELL* apStartCell)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pPersistentCell)
         result = aFunc(pPersistentCell);
     const auto last = CellMap.end();
     auto it = CellMap.begin();
     if (apStartCell) {
-        while (it != last && result == BSContainer::kContinue) {
+        while (it != last && result == BSContainer::Continue) {
             TESObjectCELL* pCell = it.GetValue();
             ++it;
             if (apStartCell == pCell) {
@@ -5238,7 +5238,7 @@ BSContainer::ForEachResult TESWorldSpace::ForEachCell(F& aFunc, TESObjectCELL* a
             }
         }
     }
-    while (it != last && result == BSContainer::kContinue) {
+    while (it != last && result == BSContainer::Continue) {
         TESObjectCELL* pCell = it.GetValue();
         ++it;
         result = aFunc(pCell);
@@ -5525,8 +5525,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5535,7 +5535,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5564,9 +5564,9 @@ public:
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
-    kRACE = 0x11,
-    kWRLD = 0x4a,
-    kLCTN = 0x6b
+    RACE_ID = 0x11,
+    WRLD_ID = 0x4a,
+    LCTN_ID = 0x6b
 };
 
 
@@ -5585,14 +5585,14 @@ namespace {
 struct PutWorldFullLODRefsInSkyFunc {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
-        if (form->formType == kWRLD) {
+        if (form->formType == WRLD_ID) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(form);
             TESObjectCELL* persistent = world->pPersistentCell;
             if (persistent) {
                 persistent->AssignPersistentRefsToCell(world->GetSkyCell());
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 }
@@ -5613,7 +5613,7 @@ template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_PutWorldFullLODRefsInSkyFunc<PutWorldFullLODRefsInSkyFunc>(ENUM_FORM_ID type, PutWorldFullLODRefsInSkyFunc& functor)
 {
     for (TESForm*& form : pFormArrayA[type]) {
-        if (form && functor(form) == BSContainer::kStop) {
+        if (form && functor(form) == BSContainer::Stop) {
             break;
         }
     }
@@ -7668,7 +7668,7 @@ public:
 
 
 namespace BSContainer {
-    enum ForEachResult { kForEachResult_Stop = 0, kForEachResult_Continue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class T>
@@ -7681,7 +7681,7 @@ public:
 template <class T>
 BSContainer::ForEachResult CallFunctorForEachPerchInRefPtrArray<T>::operator()(unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> const* array) throw()
 {
-    BSContainer::ForEachResult result = BSContainer::kForEachResult_Continue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (array) {
         unsigned int uicount = array->size;
         for (unsigned int i = 0; i < uicount; ++i) {
@@ -7692,7 +7692,7 @@ BSContainer::ForEachResult CallFunctorForEachPerchInRefPtrArray<T>::operator()(u
                 unsigned char a = (unsigned char)(f >> 11);
                 unsigned char b = (unsigned char)(f >> 5);
                 if ((a & 1) == 0 && (b & 1) == 0 && p->IsPerch()) {
-                    if (!Functor(p)) { result = BSContainer::kForEachResult_Stop; break; }
+                    if (!Functor(p)) { result = BSContainer::Stop; break; }
                 }
             }
         }
@@ -7930,8 +7930,8 @@ uint32_t LinkedRefVisitor::AddMapMarkersScrapFunctor_operator_call(LinkedRef* ap
 namespace ns_AddSkyCellDataToArrayFunctor_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        FER_STOP = 0,
-        FER_CONTINUE = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -7995,7 +7995,7 @@ BSContainer::ForEachResult AddSkyCellDataToArrayFunctor::operator()(TESForm* apF
         data.uiSkyCellID = pskyCell->iFormID;
         rArray.Add(data);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AddSkyCellDataToArrayFunctor_operator_call
 
@@ -10859,8 +10859,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -10976,8 +10976,8 @@ protected:
     {
         ConstIterator it = begin();
         ConstIterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -11075,8 +11075,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -11192,8 +11192,8 @@ protected:
     {
         ConstIterator it = begin();
         ConstIterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 

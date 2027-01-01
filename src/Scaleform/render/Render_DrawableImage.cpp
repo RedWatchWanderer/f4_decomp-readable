@@ -12724,10 +12724,10 @@ unsigned int Scaleform_Render_DICommand_CopyChannel_GetType()
 // @f4 0x1422da570  Scaleform/render/Render_DrawableImage_Queue.h:592
 namespace ns_Scaleform_Render_DICommand_CopyPixels_GetType {
 namespace Scaleform { namespace Render {
-enum DICommandType { CopyPixels = 7 };
+enum DICommandType { DICommandType_CopyPixels = 7 };
 class DICommand_CopyPixels { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da570
-DICommandType DICommand_CopyPixels::GetType() const { return CopyPixels; }
+DICommandType DICommand_CopyPixels::GetType() const { return DICommandType_CopyPixels; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_CopyPixels_GetType
 
@@ -12744,13 +12744,13 @@ int Scaleform_Render_DICommand_CreateTexture_GetType()
 namespace ns_Scaleform_Render_DICommand_Draw_GetType {
 // The command type ids used by the display-list command enum.
 enum DICommandType {
-    DICT_Draw = 5
+    DICommandType_Draw = 5
 };
 
 // Scaleform_Render_DICommand_Draw_GetType: return the command-type id for a draw command.
 int Scaleform_Render_DICommand_Draw_GetType()
 {
-    return DICT_Draw;
+    return DICommandType_Draw;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Draw_GetType
 
@@ -12762,7 +12762,7 @@ namespace Scaleform {
 namespace Render {
 
 enum DICommandType {
-    DICT_GetColorBoundsRect = 10
+    DICommandType_FillRect = 10
 };
 
 struct DICommand {
@@ -12781,7 +12781,7 @@ struct DICommand_GetColorBoundsRect : DICommand {
 
 DICommandType DICommand_GetColorBoundsRect::GetType() const
 {
-    return DICT_GetColorBoundsRect;
+    return DICommandType_FillRect;
 }
 
 } // namespace Render
@@ -12799,20 +12799,20 @@ int Scaleform_Render_DICommand_FloodFill_GetType()
 // @f4 0x1422da5c0  Scaleform/render/Render_DrawableImage_Queue.h:709
 namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetType {
 namespace Scaleform { namespace Render {
-enum DICommandType { GetPixels = 12 };
+enum DICommandType { DICommandType_GetColorBoundsRect = 12 };
 class DICommand_GetPixels { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da5c0
-DICommandType DICommand_GetPixels::GetType() const { return GetPixels; }
+DICommandType DICommand_GetPixels::GetType() const { return DICommandType_GetColorBoundsRect; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetType
 
 // @f4 0x1422da5d0  Scaleform/render/Render_DrawableImage_Queue.h:728
 namespace ns_Scaleform_Render_DICommand_GetPixel32_GetType {
 namespace Scaleform { namespace Render {
-enum DICommandType { GetPixel32 = 13 };
+enum DICommandType { DICommandType_GetPixel32 = 13 };
 class DICommand_GetPixel32 { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da5d0
-DICommandType DICommand_GetPixel32::GetType() const { return GetPixel32; }
+DICommandType DICommand_GetPixel32::GetType() const { return DICommandType_GetPixel32; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_GetPixel32_GetType
 
@@ -12845,12 +12845,12 @@ namespace ns_Scaleform_Render_DICommand_Merge_GetType {
 // src: PC_PDB_2019 0x1422da610
 // Scaleform::Render::DICommand_Merge::GetType
 enum DICommandType {
-    DICT_Merge = 0x11
+    DICommandType_Merge = 0x11
 };
 
 DICommandType Scaleform_Render_DICommand_Merge_GetType()
 {
-    return DICT_Merge;
+    return DICommandType_Merge;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Merge_GetType
 
@@ -12859,22 +12859,22 @@ namespace ns_Scaleform_Render_DICommand_Noise_GetType {
 // src: PC_PDB_2019 0x1422da620
 // Scaleform::Render::DICommand_PerlinNoise::GetType
 enum DICommandType {
-    DICT_PerlinNoise = 0x12
+    DICommandType_Noise = 0x12
 };
 
 DICommandType Scaleform_Render_DICommand_Noise_GetType()
 {
-    return DICT_PerlinNoise;
+    return DICommandType_Noise;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Noise_GetType
 
 // @f4 0x1422da630  Scaleform/render/Render_DrawableImage_Queue.h:905
 namespace ns_Scaleform_Render_DICommand_PaletteMap_GetType {
 namespace Scaleform { namespace Render {
-enum DICommandType { PaletteMap = 19 };
+enum DICommandType { DICommandType_PaletteMap = 19 };
 class DICommand_PaletteMap { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da630
-DICommandType DICommand_PaletteMap::GetType() const { return PaletteMap; }
+DICommandType DICommand_PaletteMap::GetType() const { return DICommandType_PaletteMap; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_PaletteMap_GetType
 
@@ -12913,7 +12913,7 @@ namespace Scaleform {
 namespace Render {
 
 enum DICommandType {
-    DICT_PixelDissolve = 0x15
+    DICommandType_PixelDissolve = 0x15
 };
 
 struct DICommand_PixelDissolve {
@@ -12926,7 +12926,7 @@ struct DICommand_PixelDissolve {
 // src: PC_PDB_2019 0x1422da650
 Scaleform::Render::DICommandType Scaleform::Render::DICommand_PixelDissolve::GetType() const
 {
-    return DICT_PixelDissolve;
+    return DICommandType_PixelDissolve;
 }
 }   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_GetType
 
@@ -12936,7 +12936,7 @@ namespace Scaleform {
 namespace Render {
 
 enum DICommandType {
-    DICommandType_SetPixels = 0x18
+    DICommandType_Scroll = 0x18
 };
 
 class DICommand_SetPixels {
@@ -12947,7 +12947,7 @@ public:
 // src: PC_PDB_2019 0x1422da660
 DICommandType DICommand_SetPixels::GetType() const
 {
-    return DICommandType_SetPixels;
+    return DICommandType_Scroll;
 }
 
 } // namespace Render
@@ -12957,20 +12957,20 @@ DICommandType DICommand_SetPixels::GetType() const
 // @f4 0x1422da670  Scaleform/render/Render_DrawableImage_Queue.h:1003
 namespace ns_Scaleform_Render_DICommand_SetPixel32_GetType {
 namespace Scaleform { namespace Render {
-enum DICommandType { SetPixel32 = 22 };
+enum DICommandType { DICommandType_SetPixel32 = 22 };
 class DICommand_SetPixel32 { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da670
-DICommandType DICommand_SetPixel32::GetType() const { return SetPixel32; }
+DICommandType DICommand_SetPixel32::GetType() const { return DICommandType_SetPixel32; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixel32_GetType
 
 // @f4 0x1422da680  Scaleform/render/Render_DrawableImage_Queue.h:1029
 namespace ns_Scaleform_Render_DICommand_SetPixels_GetType {
 namespace Scaleform { namespace Render {
-enum DICommandType { Threshold = 23 };
+enum DICommandType { DICommandType_SetPixels = 23 };
 class DICommand_Threshold { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da680
-DICommandType DICommand_Threshold::GetType() const { return Threshold; }
+DICommandType DICommand_Threshold::GetType() const { return DICommandType_SetPixels; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixels_GetType
 
@@ -13679,8 +13679,8 @@ typedef int ImageFormat;
 
 enum ImageUse
 {
-    ImageUse_RenderTarget    = 0x0080,
-    ImageUse_MapRenderThread = 0x0400
+    ImageUse_MapRenderThread    = 0x0080,
+    ImageUse_RenderTarget = 0x0400
 };
 
 template<class T> struct Size
@@ -13749,7 +13749,7 @@ bool DrawableImage::createTextureFromManager(HAL* phal, TextureManager* tmanager
 {
     ImageSize texSize = ImageSize(Alg::Max<unsigned>(ISize.Width, 1u), Alg::Max<unsigned>(ISize.Height, 1u));
 
-    bool forcePOT = !tmanager->IsNonPow2Supported(tmanager->GetDrawableImageFormat(), ImageUse_RenderTarget|ImageUse_MapRenderThread);
+    bool forcePOT = !tmanager->IsNonPow2Supported(tmanager->GetDrawableImageFormat(), ImageUse_MapRenderThread|ImageUse_RenderTarget);
 
     if (forcePOT)
     {
@@ -13759,7 +13759,7 @@ bool DrawableImage::createTextureFromManager(HAL* phal, TextureManager* tmanager
 
     Texture* texture =
         tmanager->CreateTexture(Format, 1, texSize,
-                                ImageUse_RenderTarget|ImageUse_MapRenderThread,
+                                ImageUse_MapRenderThread|ImageUse_RenderTarget,
                                 pDelegateImage ? pDelegateImage.GetPtr() : this);
     if (!texture)
         return false;

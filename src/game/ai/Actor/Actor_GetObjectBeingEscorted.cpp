@@ -82,8 +82,8 @@ public:
   BSReadWriteLock RWLock;
 };
 enum PACK_TARG_TYPE : int {
-  TargetReference,
-  TargetObject,
+  PTT_REFERENCE,
+  PTT_OBJECT,
   PTT_TYPE,
   PTT_LINKEDREF
 };
@@ -163,7 +163,7 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
         actor->pCurrentProcess->CurrentPackage.pPackage->pPackTarg;
     if (target) {
       switch (target->GetTargType()) {
-      case TargetReference:
+      case PTT_REFERENCE:
       case PTT_LINKEDREF: {
         // The lookup releases its temporary before reading the borrowed
         // reference.
@@ -174,7 +174,7 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
         }
         break;
       }
-      case TargetObject:
+      case PTT_OBJECT:
         if (PackageTarget_GetTargObject(target) && PackageTarget_GetTargObject(target)->IsBoundObject())
           ptargetObj = PackageTarget_GetTargObject(target);
         break;

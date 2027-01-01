@@ -6,7 +6,7 @@ namespace hkaPredictiveCompressedAnimation
 {
 enum StorageClass
 {
-	STORAGE_CLASS_UNKNOWN = 0
+	STORAGE_STATIC = 0
 };
 }
 

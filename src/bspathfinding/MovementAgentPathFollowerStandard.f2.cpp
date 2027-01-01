@@ -748,8 +748,8 @@ public:
 };
 class IMovementSetPathFollowing {
 public:
-  enum STOP_MOVING_PREFERENCE { Immediate, AtGoal };
-  enum STOP_MOVING_RESULT { NoChange, Completed, Interrupted };
+  enum STOP_MOVING_PREFERENCE { STOP_MOVING_ALWAYS, STOP_MOVING_IF_IN_SOFT_RADIUS };
+  enum STOP_MOVING_RESULT { STOP_MOVING_NO_CHANGE, STOP_MOVING_PATH_WILL_COMPLETE, STOP_MOVING_PATH_WILL_FAIL };
   virtual ~IMovementSetPathFollowing();
   virtual STOP_MOVING_RESULT StopMoving(STOP_MOVING_PREFERENCE) throw();
 };
@@ -821,7 +821,7 @@ IMovementSetPathFollowing::STOP_MOVING_RESULT
 MovementAgentPathFollowerStandard::StopMoving(
     STOP_MOVING_PREFERENCE aePreference) throw() {
   WriteGuard guard(Lock);
-  STOP_MOVING_RESULT result = NoChange;
+  STOP_MOVING_RESULT result = STOP_MOVING_NO_CHANGE;
   if (IsFollowingPath()) {
     if (spPath && spPath->CurrentPathingNodes.size) {
       NiPoint3A location, goalPoint;
@@ -843,8 +843,8 @@ MovementAgentPathFollowerStandard::StopMoving(
             BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(idle);
           }
         }
-        result = Completed;
-      } else if (aePreference == Immediate) {
+        result = STOP_MOVING_PATH_WILL_COMPLETE;
+      } else if (aePreference == STOP_MOVING_ALWAYS) {
         if (BSPathingRequest *request = spRequest) {
           spRequest = 0;
           if (!_InterlockedDecrement(&request->uiRefCount))
@@ -859,7 +859,7 @@ MovementAgentPathFollowerStandard::StopMoving(
         fLastParameter = 0.0f;
         StartPathInterruptedState();
         FlushStoredIdle();
-        result = Interrupted;
+        result = STOP_MOVING_PATH_WILL_FAIL;
       }
     }
   }

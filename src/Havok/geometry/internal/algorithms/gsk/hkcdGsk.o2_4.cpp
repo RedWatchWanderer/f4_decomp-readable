@@ -17,9 +17,9 @@ protected:
     // src: REASONED, based on the three return values and simplex updates.
     enum NextCase
     {
-        NEXT_POINT_TRIANGLE = 0,
-        NEXT_PENETRATION = 1,
-        NEXT_EDGE_EDGE = 2
+        NEXT_IS_POINT_TRIANGLE = 0,
+        NEXT_IS_PENETRATION = 1,
+        NEXT_IS_EDGE_EDGE = 2
     };
 
     // PDB signature uses PEIAVhkVector4f for the three restricted pointers.
@@ -151,7 +151,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
             hkVector4 zero; zero.setZero();
             if (dots.greater(zero).allAreSet(hkVector4ComparisonMask::MASK_XYZ))
             {
-                return NEXT_PENETRATION;
+                return NEXT_IS_PENETRATION;
             }
         }
         else
@@ -190,7 +190,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
             if (mask == hkVector4ComparisonMask::MASK_XYZ)
             {
                 vertexA[0] = closerVertexA;
-                return NEXT_POINT_TRIANGLE;
+                return NEXT_IS_POINT_TRIANGLE;
             }
         }
 
@@ -200,7 +200,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
 
         vertexB[0].setSelect(distSqr1.less(distSqr0), vertexB[0], vertexB[1]);
         vertexB[1] = b2;
-        return NEXT_EDGE_EDGE;
+        return NEXT_IS_EDGE_EDGE;
     }
 
     hkVector4 normal = *supportOut;
@@ -228,7 +228,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
         hkVector4 zero; zero.setZero();
         if (dots.greater(zero).allAreSet(hkVector4ComparisonMask::MASK_XYZ))
         {
-            return NEXT_PENETRATION;
+            return NEXT_IS_PENETRATION;
         }
     }
 
@@ -265,7 +265,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
     if (mask == hkVector4ComparisonMask::MASK_XYZ)
     {
         vertexA[0] = vertexA[1];
-        return NEXT_POINT_TRIANGLE;
+        return NEXT_IS_POINT_TRIANGLE;
     }
     if (mask == hkVector4ComparisonMask::MASK_YZ)
     {
@@ -318,7 +318,7 @@ __forceinline hkcdGskBase::NextCase hkcdGskBase::classifyEdgeTriangle(hkVector4f
     {
         vertexB[0] = vertexB[2];
     }
-    return NEXT_EDGE_EDGE;
+    return NEXT_IS_EDGE_EDGE;
 }
 
 hkcdGskBase::NextCase hkcdGskBase::_processEdgeTriangle(hkVector4f* __restrict vertexA, hkVector4f* __restrict vertexB,

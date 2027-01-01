@@ -481,7 +481,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_c1e4796a()
 
 // @f4 0x1401462d0  shared/formcomponents/BGSOverridePackCollection.cpp:208
 namespace ns_PackListFilterFunc_operator_call {
-namespace BSContainer { enum ForEachResult { FOR_EACH_STOP = 0, FOR_EACH_CONTINUE = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 class TESFile { public: char unk00[0x14]; unsigned int uiparentQuestID; };
 class TESForm
 {
@@ -530,7 +530,7 @@ BSContainer::ForEachResult PackListFilterFunc::operator()(TESForm* apForm)
     }
     else
         bResult = false;
-    return bResult ? BSContainer::FOR_EACH_CONTINUE : BSContainer::FOR_EACH_STOP;
+    return bResult ? BSContainer::Continue : BSContainer::Stop;
 }
 }
 }   // namespace ns_PackListFilterFunc_operator_call

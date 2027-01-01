@@ -46,8 +46,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -62,5 +62,5 @@ BSContainer::ForEachResult Inventory3DManager_lambda_925c7cc0_operator_call(cons
 {
     std::string name(arMod->fullName.GetFullName());
     apCaptures->uiHash += std::hash<std::string>()(name);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

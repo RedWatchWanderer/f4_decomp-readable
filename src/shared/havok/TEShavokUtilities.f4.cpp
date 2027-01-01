@@ -417,14 +417,14 @@ class bhkAutoWorldMark
 public:
     enum MarkType
     {
-        kRead = 0,
-        kWrite = 1,
+        Read = 0,
+        Write = 1,
         Empty = 2
     };
 
     void Mark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->hknpBSWorld_markForRead();
         else
             pWorld->markForWrite();
@@ -432,7 +432,7 @@ public:
 
     void Unmark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->unmarkForRead();
         else
             pWorld->unmarkForWrite();
@@ -562,7 +562,7 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_
                     vel.normalize<3, HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
                     vel.mul(hkSimdFloat32(fMult));
                     vel.add(motion.m_linearVelocity);
-                    kWriteMark = bhkAutoWorldMark(pworld, bhkAutoWorldMark::kWrite);
+                    kWriteMark = bhkAutoWorldMark(pworld, bhkAutoWorldMark::Write);
                     phkWorld->setBodyLinearVelocity(apColObj->GetBodyId(), vel);
                 }
             }

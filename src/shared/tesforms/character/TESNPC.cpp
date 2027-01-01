@@ -1651,7 +1651,7 @@ class BGSCharacterMorph
 public:
     enum BODY_MORPH_REGION
     {
-        BMR_TORSO = 0,
+        BMR_HEAD = 0,
         BMR_COUNT = 5
     };
 };
@@ -2566,7 +2566,7 @@ const BSFixedString& QContainerMenu();
 }
 
 enum BSEventNotifyControl {
-    kContinue = 0
+    Continue = 0
 };
 
 class MenuOpenCloseEvent {
@@ -2652,7 +2652,7 @@ BSEventNotifyControl TESNPC::ProcessEvent(const MenuOpenCloseEvent& arEvent, BST
         }
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.UnregisterSink(this);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_TESNPC_ProcessEvent
 
@@ -4595,7 +4595,7 @@ class BGSHeadPart {
 public:
     // The kind of a head part.  src: PC_PDB_2019 BGSHeadPart::HeadPartType
     enum HeadPartType {
-        HPT_MISC = 0
+        HeadPartMisc = 0
     };
 
     uint64_t unk000;
@@ -5074,7 +5074,7 @@ class BGSDialogueBranch;
 class TESFaction;
 class TESObjectREFR;
 
-enum COMMAND_REFUSAL_TYPE { kAllowCommand = 0, kRefuseActorTarget = 1, kRefuseCrime = 3 };
+enum COMMAND_REFUSAL_TYPE { COMMAND_REFUSAL_NONE = 0, COMMAND_REFUSAL_ANY = 1, COMMAND_REFUSAL_MORAL = 3 };
 enum FIGHT_REACTION { kAlly = 2, kFriend = 3 };
 enum DIALOGUE_TYPE { kFavor = 4 };
 enum DIALOGUE_SUBTYPE { kFavorRefusal = 0x14, kFavorMoralRefusal = 0x16 };
@@ -5135,15 +5135,15 @@ COMMAND_REFUSAL_TYPE TESNPC::CalculateDoFavor(Actor* apActor, bool, TESObjectREF
             apActor->pCurrentProcess->ProcessGreet(apActor, kFavor, kFavorRefusal, pPlayer_2,
                                                           nullptr, false, false, true, false);
             apActor->pCurrentProcess->SetPCapLineFired(false);
-            return kRefuseActorTarget;
+            return COMMAND_REFUSAL_ANY;
         }
         if (targetActor->GetCrimeTrackingFaction() && afMoralityMult > 0.0f) {
             apActor->pCurrentProcess->ProcessGreet(apActor, kFavor, kFavorMoralRefusal, pPlayer_2,
                                                           nullptr, false, false, true, false);
-            return kRefuseCrime;
+            return COMMAND_REFUSAL_MORAL;
         }
     }
-    return kAllowCommand;
+    return COMMAND_REFUSAL_NONE;
 }
 }   // namespace ns_TESNPC_CalculateDoFavor
 
@@ -5295,10 +5295,10 @@ public:
   char raceData[0x60];
   TESObjectARMO *pFormSkin;
 };
-enum ENUM_FORM_ID { kNONE = 0, WEAP_ID = 0x2b };
+enum ENUM_FORM_ID { NO_FORM = 0, WEAP_ID = 0x2b };
 enum RESET_3D_FLAGS { RESET_3D_MODEL = 1, RESET_3D_HEAD = 0x800 };
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { LIMB_TORSO, LIMB_HEAD1 };
+enum LIMB_ENUM { LIMB_TORSO, LIMB_HEAD_1 };
 }
 
 struct BIPOBJECT {
@@ -5599,7 +5599,7 @@ void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
     apRef->InitFavorites(aspBipedAnim, WEAP_ID);
   if (pproc && pproc->Get3DUpdateFlag(RESET_3D_HEAD)) {
     ExtraDismemberedLimbs *pextra = pactor->spExtraList->GetDismembermentExtra();
-    if (pextra && pextra->GetDismemberedLimb(BGSBodyPartDefs::LIMB_HEAD1))
+    if (pextra && pextra->GetDismemberedLimb(BGSBodyPartDefs::LIMB_HEAD_1))
       return;
   }
   if (aspBipedAnim.pPtr != pPlayer_2->GetBiped(true).pPtr)
@@ -8462,8 +8462,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8590,8 +8590,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -11995,8 +11995,8 @@ struct SkillLoadState {
 };
 
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // Closure of the per-actor-value lambda in the NPC skill loader.
@@ -12018,7 +12018,7 @@ ForEachResult LoadSkillFunctor::TESNPC_lambda_42c641d7_operator_call(ActorValueI
             state->__this->PropertySheet.SetPropertyValue(*apForm, value);
         }
     }
-    return FOR_EACH_CONTINUE;
+    return Continue;
 }
 }   // namespace ns_TESNPC_lambda_42c641d7_operator_call
 
@@ -13895,7 +13895,7 @@ template BSContainer::ForEachResult BSTArray<BGSRelationship*, BSTArrayHeapAlloc
 namespace ns_BSTArray_ForEach_MakeFriendanEnemyofPlayerfunctor {
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESNPC;
@@ -13928,7 +13928,7 @@ struct MakeFriendanEnemyofPlayerfunctor
             TESNPC* pNPC = apRelationship->pNPC2;
             BGSRelationship::SetRelationshipLevel(pNPC, pPlayer_2->GetNPC(), (BGSRelationship::RELATIONSHIP_LEVEL)6);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -13952,10 +13952,10 @@ BSContainer::ForEachResult BSTArray<BGSRelationship*, BSTArrayHeapAllocator>::Fo
     BGSRelationship** last = end();
     for (; it != last; ++it)
     {
-        if (functor(*it) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*it) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_MakeFriendanEnemyofPlayerfunctor
 
@@ -14248,7 +14248,7 @@ public:
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
 public:
-    enum AVType { kType5 = 5, kAllTypes = 10 };
+    enum AVType { CONDITION = 5, kAllTypes = 10 };
     template <class F> static void ForEachActorValue(const F& arFunctor, AVType aeType);
 
     // Partial layout: one ActorValueInfo* per named actor value, then unnamed fields up to the array.
@@ -14547,7 +14547,7 @@ public:
 template <>
 void ActorValue::ForEachActorValue<lambda_52269e97c076955c498720647ab1a299>(const lambda_52269e97c076955c498720647ab1a299& arFunctor, AVType aeType)
 {
-    if (aeType == kType5)
+    if (aeType == CONDITION)
     {
         auto& values = QInstance().type5Values;
         for (auto it = values.begin(), end = values.end(); it != end; ++it)
@@ -14752,8 +14752,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14820,10 +14820,10 @@ public:
         for (unsigned int i = 0; i < m_kChildren.GetSize(); ++i)
         {
             NiAVObject* pChild = m_kChildren.GetAt(i);
-            if (pChild && aFunctor(pChild) == BSContainer::FER_STOP)
-                return BSContainer::FER_STOP;
+            if (pChild && aFunctor(pChild) == BSContainer::Stop)
+                return BSContainer::Stop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 
     unsigned char m_aucAVObjectData[0x120 - 0x30];
@@ -14991,15 +14991,15 @@ struct SetSegmentFromBodyPart
                 }
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
 // NiNode::ForEachChild over the TESNPC body-part segment lambda
 BSContainer::ForEachResult NiNode_ForEachChild_lambda_20415c28(const NiNode* apNode, const SetSegmentFromBodyPart& aFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int uicurChild = 0; eResult == BSContainer::FER_CONTINUE && uicurChild < apNode->m_kChildren.GetSize(); ++uicurChild)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int uicurChild = 0; eResult == BSContainer::Continue && uicurChild < apNode->m_kChildren.GetSize(); ++uicurChild)
     {
         NiAVObject* pchild = apNode->m_kChildren.GetAt(uicurChild);
         if (pchild)
@@ -15796,8 +15796,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -15806,7 +15806,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -15859,8 +15859,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_33965105<Work33
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -16281,8 +16281,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -16291,7 +16291,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -16344,8 +16344,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_7372973e<Work73
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

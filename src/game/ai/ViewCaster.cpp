@@ -3818,8 +3818,8 @@ uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(BS
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCasterUpdateEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3872,7 +3872,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCaster
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCasterUpdateEvent
 
@@ -3880,8 +3880,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCaster
 namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3932,7 +3932,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >::Proces
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ProcessEvent
 

@@ -665,11 +665,11 @@ inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR
 // Indices into the default object table (names from the executable's default object descriptions).
 enum DEFAULT_OBJECT
 {
-    DEFAULT_OBJECT_ACTION_IDLE_STOP = 70,
-    DEFAULT_OBJECT_ACTION_MOVE_START = 94,
-    DEFAULT_OBJECT_ACTION_TURN_RIGHT = 96,
-    DEFAULT_OBJECT_ACTION_TURN_LEFT = 97,
-    DEFAULT_OBJECT_ACTION_IDLE_STOP_INSTANT = 105,
+    DO_ACTION_IDLE_STOP = 70,
+    DO_ACTION_MOVE_START = 94,
+    DO_ACTION_TURN_RIGHT = 96,
+    DO_ACTION_TURN_LEFT = 97,
+    DO_ACTION_IDLE_STOP_INSTANT = 105,
     DEFAULT_OBJECT_COUNT = 394
 };
 
@@ -849,11 +849,11 @@ bool AIProcess::StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavo
         BGSAction* paction;
         if (!abInstant)
         {
-            paction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DEFAULT_OBJECT_ACTION_IDLE_STOP);
+            paction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DO_ACTION_IDLE_STOP);
         }
         else
         {
-            paction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DEFAULT_OBJECT_ACTION_IDLE_STOP_INSTANT);
+            paction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DO_ACTION_IDLE_STOP_INSTANT);
             if (paction)
             {
                 TESActionData actionData(ActionInput::ACTIONPRIORITY_0, &arActor, paction, pTarget);
@@ -866,7 +866,7 @@ bool AIProcess::StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavo
                 int isyncIdleLocomotion = 0;
                 if (arActor.GetGraphVariableInt(FixedStrings_strSyncLocomotionState, isyncIdleLocomotion) && isyncIdleLocomotion == 1)
                 {
-                    pmoveTurnStartAction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DEFAULT_OBJECT_ACTION_MOVE_START);
+                    pmoveTurnStartAction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DO_ACTION_MOVE_START);
                 }
                 else
                 {
@@ -874,9 +874,9 @@ bool AIProcess::StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavo
                     if (arActor.GetGraphVariableInt(FixedStrings_strSyncTurnState, isyncTurnState))
                     {
                         if (isyncTurnState == 0)
-                            pmoveTurnStartAction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DEFAULT_OBJECT_ACTION_TURN_RIGHT);
+                            pmoveTurnStartAction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DO_ACTION_TURN_RIGHT);
                         else if (isyncTurnState == 2)
-                            pmoveTurnStartAction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DEFAULT_OBJECT_ACTION_TURN_LEFT);
+                            pmoveTurnStartAction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DO_ACTION_TURN_LEFT);
                     }
                 }
                 if (pmoveTurnStartAction)
@@ -886,7 +886,7 @@ bool AIProcess::StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavo
                 }
             }
             else
-                paction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DEFAULT_OBJECT_ACTION_IDLE_STOP);
+                paction = BGSDefaultObjectManager::QInstance().GetDefaultObject<BGSAction>(DO_ACTION_IDLE_STOP);
         }
         if (!abInstant || bIdleRunning)
         {
@@ -5634,7 +5634,7 @@ class TESAmmo;
 
 enum ACTOR_LOS_LOCATION
 {
-    LOS_LOCATION_EYE = 0,
+    ACTOR_LOS_LOCATION_NONE = 0,
 };
 
 class TBO_InstanceData
@@ -7280,8 +7280,8 @@ enum PACK_TARG_TYPE
 {
     PTT_REFERENCE = 0,        // one reference
     PTT_OBJECT = 1,           // a base object
-    PTT_OBJECT_TYPE = 2,      // any object of a type
-    PTT_LINKED_REFERENCE = 3  // the actor's linked reference
+    PTT_TYPE = 2,      // any object of a type
+    PTT_LINKEDREF = 3  // the actor's linked reference
 };
 
 enum PACKAGE_OBJECT_TYPE
@@ -7425,7 +7425,7 @@ bool AIProcess::CheckIfHasObject_High(Actor* apActor, int ainumb)
     switch (eType)
     {
     case PTT_REFERENCE:
-    case PTT_LINKED_REFERENCE:
+    case PTT_LINKEDREF:
     {
         // The reference the package already settled on, else the one its target names.
         NiPointer<TESObjectREFR> sptarget = GetActorPackageThatIsRunning()->QTarget().get();
@@ -7440,7 +7440,7 @@ bool AIProcess::CheckIfHasObject_High(Actor* apActor, int ainumb)
         }
         break;
     }
-    case PTT_OBJECT_TYPE:
+    case PTT_TYPE:
         bdone = apActor->HasObjects(0, ptarg->GetTargObjectType(), ainumb, 0, pMiddleHigh->eUseItem);
         break;
     case PTT_OBJECT:
@@ -10462,7 +10462,7 @@ public:
 
 enum PROCESS_TYPE
 {
-    PROCESS_TYPE_NONE = 0   // src: reasoned
+    PROCESS_TYPE_HIGH = 0   // src: reasoned
 };
 
 class Actor : public TESObjectREFR

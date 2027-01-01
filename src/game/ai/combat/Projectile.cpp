@@ -8222,8 +8222,8 @@ uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* arWob
 namespace ns_Projectile_lambda_b505f105_operator_call {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -8318,7 +8318,7 @@ BSContainer::ForEachResult ProjectileRemoveLambda::Projectile_lambda_b505f105_op
     } else {
         arRemove = true;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Projectile_lambda_b505f105_operator_call
 
@@ -9485,8 +9485,8 @@ namespace BSContainer
 {
     enum ForEachResult : int
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9543,7 +9543,7 @@ struct QuickReleaseLambda
     {
         if (apItem && apItem->GetCastingType() == 1 && apItem->GetDelivery() == 1)
             (*m_ppRef)->TESObjectREFR_QuickRelease_MagicItem((MagicItem*)apItem, *m_ppOther, 0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9587,10 +9587,10 @@ BSContainer::ForEachResult EnchantmentArray::BSTArray_EnchantmentItem_BSTArrayHe
     EnchantmentIterator kEnd = end();
     for (; kIter != kEnd; ++kIter)
     {
-        if (functor(*kIter) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*kIter) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3
 
@@ -9865,8 +9865,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -9921,7 +9921,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
             Visit(arFunc.ritem, arFunc.arFunctor);
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_b4aa06fd
 

@@ -152,7 +152,7 @@ public:
 
 class BGSEntryPoint {
 public:
-  enum ENTRY_POINT { ACTIVATE = 0x51 };
+  enum ENTRY_POINT { SET_ACTIVATE_LABEL = 0x51 };
   static bool HandleEntryPoint(ENTRY_POINT aEntryPoint, Actor *apPerkOwner, ...) throw();
 };
 
@@ -220,7 +220,7 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
         unsigned __int64 newlinePos = BSStrrchr(aData.TextStr, '\n');
         if (newlinePos != (unsigned __int64)-1)
           aData.TextStr.Set(aData.TextStr.c_str() + 1 + newlinePos, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ACTIVATE, pPlayer_2, &pickRefInstance, &aData.TextStr);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_ACTIVATE_LABEL, pPlayer_2, &pickRefInstance, &aData.TextStr);
         aData.spCallbackObj = this;
       } else if (uiIndex < ActivateChoiceListA.size()) {
         aData.TextStr.Set(ActivateChoiceListA[uiIndex]->ButtonLabel.QString(), 0);

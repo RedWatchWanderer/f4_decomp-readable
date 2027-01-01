@@ -2323,9 +2323,9 @@ namespace ns_NiMalloc {
 enum NiMemEventType {
     NI_UNKNOWN,
     NI_OPER_NEW,
-    NI_OPER_NEW_ALIGNED,
+    NI_OPER_NEW_ARRAY,
     NI_OPER_DELETE,
-    NI_OPER_DELETE_ALIGNED,
+    NI_OPER_DELETE_ARRAY,
     NI_MALLOC
 };
 
@@ -2459,9 +2459,9 @@ namespace ns_NiFree {
 enum NiMemEventType {
     NI_UNKNOWN,
     NI_OPER_NEW,
-    NI_OPER_NEW_ALIGNED,
+    NI_OPER_NEW_ARRAY,
     NI_OPER_DELETE,
-    NI_OPER_DELETE_ALIGNED,
+    NI_OPER_DELETE_ARRAY,
     NI_MALLOC,
     NI_REALLOC,
     NI_ALIGNEDMALLOC,

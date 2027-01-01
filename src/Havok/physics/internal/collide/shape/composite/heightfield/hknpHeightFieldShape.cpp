@@ -3549,7 +3549,7 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 class hknpShape;

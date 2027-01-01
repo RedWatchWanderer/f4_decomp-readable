@@ -177,14 +177,14 @@ class BGSTerrainNode
 public:
     enum NodeState
     {
-        NS_FADE_IN = 0x8000,
-        NS_FADE_OUT = 0x10000,
-        NS_FADE_OUT_UNLOAD = 0x20000
+        FADE_IN = 0x8000,
+        FADE_OUT_UNLOAD = 0x10000,
+        FADE_OUT_SPLIT = 0x20000
     };
     enum CONTENT_TYPE
     {
-        CT_TERRAIN = 0,
-        CT_OBJECTS = 1,
+        NONE = 0,
+        LAND = 1,
         OBJECTS = 2
     };
 
@@ -221,17 +221,17 @@ void BGSTerrainNode::StartFade(NodeState aeFadeState)
         return;
     if (bEnableCrossfading_uValue_str && !BGSTerrainManager_bLoadScreen)
     {
-        uiNodeState &= ~(NS_FADE_IN | NS_FADE_OUT | NS_FADE_OUT_UNLOAD);
+        uiNodeState &= ~(FADE_IN | FADE_OUT_UNLOAD | FADE_OUT_SPLIT);
         uiNodeState |= aeFadeState;
-        fFade = (aeFadeState == NS_FADE_IN) ? 0.0f : 1.0f;
-        BlockHandle.GetEntry()->Data->UpdateLODFade(fFade, !(uiNodeState & NS_FADE_IN));
+        fFade = (aeFadeState == FADE_IN) ? 0.0f : 1.0f;
+        BlockHandle.GetEntry()->Data->UpdateLODFade(fFade, !(uiNodeState & FADE_IN));
         BGSTerrainManager_pActiveManager->AddFadeNode(this);
     }
-    else if (aeFadeState == NS_FADE_OUT)
+    else if (aeFadeState == FADE_OUT_UNLOAD)
     {
         UnloadData(OBJECTS);
     }
-    else if (aeFadeState == NS_FADE_OUT_UNLOAD)
+    else if (aeFadeState == FADE_OUT_SPLIT)
     {
         UnloadData(OBJECTS);
         uiNodeState &= 0xfffffe5f;

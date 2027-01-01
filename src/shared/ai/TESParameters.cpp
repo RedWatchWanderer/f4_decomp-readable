@@ -36,9 +36,9 @@ extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
 
 // How a condition's form parameters are stored.  src: reasoned name
 enum CONDITION_PARAM_TYPE {
-    CONDITION_PARAM_TYPE_0,
-    CONDITION_PARAM_TYPE_1,
-    CONDITION_PARAM_TYPE_2
+    CPT_DEFAULT,
+    CPT_ALIASES,
+    CPT_PACKDATA
 };
 
 class TESFile;
@@ -189,9 +189,9 @@ extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
 
 // How a condition's form parameters are stored.  src: reasoned name
 enum CONDITION_PARAM_TYPE {
-    CONDITION_PARAM_TYPE_0,
-    CONDITION_PARAM_TYPE_1,
-    CONDITION_PARAM_TYPE_2
+    CPT_DEFAULT,
+    CPT_ALIASES,
+    CPT_PACKDATA
 };
 
 class TESFile;
@@ -398,9 +398,9 @@ extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
 
 // How a condition's form parameters are stored.  src: reasoned name
 enum CONDITION_PARAM_TYPE {
-    CONDITION_PARAM_TYPE_0,
-    CONDITION_PARAM_TYPE_1,
-    CONDITION_PARAM_TYPE_2
+    CPT_DEFAULT,
+    CPT_ALIASES,
+    CPT_PACKDATA
 };
 
 
@@ -438,11 +438,11 @@ public:
 bool TESParameters::GetParamDataIsRemapped(const FUNCTION_DATA& arFuncData, uint32_t aiParam, CONDITION_PARAM_TYPE aeParamType)
 {
     switch (aeParamType) {
-    case CONDITION_PARAM_TYPE_0:
+    case CPT_DEFAULT:
         return false;
-    case CONDITION_PARAM_TYPE_1:
+    case CPT_ALIASES:
         return GetParamIsReference(arFuncData, aiParam);
-    case CONDITION_PARAM_TYPE_2:
+    case CPT_PACKDATA:
         if (GetParamIsTESForm(arFuncData, aiParam) && !GetParamIsReference(arFuncData, aiParam)) return false;
         return true;
     }

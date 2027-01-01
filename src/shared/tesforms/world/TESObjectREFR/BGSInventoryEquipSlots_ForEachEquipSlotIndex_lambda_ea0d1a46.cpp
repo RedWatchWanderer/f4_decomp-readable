@@ -14,7 +14,7 @@
 extern const unsigned BGSEquipIndex_DEFAULT;   // BGSEquipIndex::DEFAULT.uiIndex
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class BGSEquipIndex {
@@ -202,8 +202,8 @@ BSContainer::ForEachResult BGSInventoryEquipSlots::ForEachEquipSlotIndex(const I
   for (unsigned i = 0, mask = 1; i < 3; ++i, mask = _rotl(mask, 1)) {
     if (uiSlots & mask) {
       if (!arFunctor(i))
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }

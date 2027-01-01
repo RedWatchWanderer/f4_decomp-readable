@@ -1388,7 +1388,7 @@ namespace ns_LoadAppropriateDataFunctor_operator_call {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
 
-namespace BSContainer { enum ForEachResult : int { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult : int { Stop, Continue }; }
 class hkRootLevelContainer;
 class BSAnimationDBData {
 public:
@@ -1743,7 +1743,7 @@ BSContainer::ForEachResult LoadAppropriateDataFunctor::operator()(const BSFixedS
     }
     BehaviorRef behavior;
     if (!container)
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     hkaAnimationBinding *pbinding = 0;
     BShkbUtils::RetrieveBindingFromContainer(*container, pbinding, arName.QString());
     if (pbinding) {
@@ -1810,7 +1810,7 @@ BSContainer::ForEachResult LoadAppropriateDataFunctor::operator()(const BSFixedS
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 }

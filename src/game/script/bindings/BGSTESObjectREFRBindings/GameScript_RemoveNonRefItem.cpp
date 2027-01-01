@@ -41,7 +41,7 @@ enum ENUM_FORM_ID
     NO_FORM = 0,
     KYWD_ID = 4,
     CMPO_ID = 8,
-    kMisc = 0x23,
+    MISC_ID = 0x23,
     LVLI_ID = 0x38,
     ACHR_ID = 0x41,
     FLST_ID = 0x5e
@@ -818,7 +818,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
         {
             if (abRemoveByComponent)
             {
-                TESObjectMISC* pMisc = (pItem->cFormType == kMisc) ? static_cast<TESObjectMISC*>(pItem) : 0;
+                TESObjectMISC* pMisc = (pItem->cFormType == MISC_ID) ? static_cast<TESObjectMISC*>(pItem) : 0;
                 if (pMisc)
                 {
                     int numComponents = 0;

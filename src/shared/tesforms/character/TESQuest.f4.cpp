@@ -1288,8 +1288,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kContinue = 0,
-		kStop = 1
+		Stop = 0,
+		Continue = 1
 	};
 
 	template <class T>
@@ -5957,8 +5957,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5979,7 +5979,7 @@ BSContainer::ForEachResult Unknown_Lambda::TESQuest_lambda_2c176e51_operator_cal
     if (spref && spref->iFormID == auiFormID) {
         bretval = true;
     }
-    return bretval ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+    return bretval ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_2c176e51_operator_call
 
@@ -6314,8 +6314,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6352,7 +6352,7 @@ BSContainer::ForEachResult lambda_aef0cb9124e0518d5e0daec59236e7f7::operator()(u
         apSaveGameBuffer.SaveFormID(spref->GetFirstLocationRefType(), 0);
     }
     ++uicount;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_aef0cb91_operator_call
 
@@ -6436,8 +6436,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6459,7 +6459,7 @@ namespace
         // passed over and the walk goes on.
         BSContainer::ForEachResult operator()(const BSPointerHandle<Actor>& ahActor) const
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(ahActor));
             if (spref)
                 eResult = CheckRefAgainstConditionsFunc_operator_call_TESQuest(this, spref);
@@ -6493,9 +6493,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor)
     {
-        // Q14: the answer is declared before the two iterators; declared after them, it is set to kContinue
+        // Q14: the answer is declared before the two iterators; declared after them, it is set to Continue
         // again in front of every array instead of keeping the value the outer loop has just tested.
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         iterator it = ElementsBegin();
         iterator itEnd = ElementsEnd();
         for (; it != itEnd; ++it)
@@ -6504,7 +6504,7 @@ public:
             // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
             const iterator& itCurrent = it;
             eResult = functor(*itCurrent);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -6552,8 +6552,8 @@ BSContainer::ForEachResult ProcessLists::ForAllActors<CheckRefAgainstConditionsF
 {
     // Q14: the count is tested before the visitor's answer; with the answer tested first, or with a plain loop over
     // the four lists that returns early, the loop is laid out differently.
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; i < 4 && eResult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; i < 4 && eResult == BSContainer::Continue; ++i)
         eResult = AllProcessArrays[i]->ForEach(aVisitor);
     return eResult;
 }
@@ -6874,8 +6874,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6897,7 +6897,7 @@ namespace
         // passed over and the walk goes on.
         BSContainer::ForEachResult operator()(const BSPointerHandle<Actor>& ahActor) const
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(ahActor));
             if (spref)
                 eResult = CheckRefAgainstConditionsFunc_operator_call_TESQuest(this, spref);
@@ -6940,14 +6940,14 @@ BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach<CheckRefAgainst
 {
     iterator it = ElementsBegin();
     iterator itEnd = ElementsEnd();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (; it != itEnd; ++it)
     {
         // Q14: the element is reached through a const reference to the iterator; dereferencing the iterator
         // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
         const iterator& itCurrent = it;
         eResult = functor(*itCurrent);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -7149,8 +7149,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -7169,7 +7169,7 @@ struct lambda_70f841fb9da9444230baebd0b11ce1ca
             spref->SetLinkedRef(0, 0);
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(ahRef);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7198,11 +7198,11 @@ template <>
 void TESQuest::ForEachAliasedRef<lambda_70f841fb9da9444230baebd0b11ce1ca>(
     const lambda_70f841fb9da9444230baebd0b11ce1ca& arFunc) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; i < pAliasesA.size && eResult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; i < pAliasesA.size && eResult == BSContainer::Continue; ++i)
     {
         const BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>& rarray = hAliasedHandlesA[i];
-        for (uint32_t uj = 0; uj < rarray.size && eResult == BSContainer::kContinue; ++uj)
+        for (uint32_t uj = 0; uj < rarray.size && eResult == BSContainer::Continue; ++uj)
             eResult = arFunc(pAliasesA[i], rarray[uj]);
     }
 }
@@ -8144,7 +8144,7 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arsmartPointerOut);
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 namespace {
 struct CheckRefAgainstConditionsFunc;
@@ -8163,7 +8163,7 @@ struct CheckRefAgainstConditionsFunc {
 BSContainer::ForEachResult CheckRefAgainstConditionsFunc::operator()(BSPointerHandle<TESObjectREFR> ahRef) const {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (spref) {
         result = CheckRefAgainstConditionsFunc_operator_call_TESQuest(this, spref.m_pObject);
     }
@@ -8187,8 +8187,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8302,8 +8302,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 

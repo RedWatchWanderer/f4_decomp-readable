@@ -171,8 +171,8 @@ struct StatObjectMap
 namespace BSContainer {
 enum ForEachResult
 {
-	kStop = 0,
-	kContinue = 1
+	Stop = 0,
+	Continue = 1
 };
 }
 
@@ -258,5 +258,5 @@ BSContainer::ForEachResult PipboyLogData::PopulateStatsVisitor::Visit(const BSFi
 		statInfo.CreateMember(PipboyLogData_StatShowIfZeroKeySC, aShowIfZero);
 		rLogData.kStatObjects.kTable.Insert(arStatID, pStatInfo);
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }

@@ -2964,7 +2964,7 @@ namespace Scaleform {
 namespace Render {
 
 enum MeshCacheListType {
-    MCL_Free = 0
+    MCL_Uncached = 0
 };
 
 struct MeshCache;

@@ -2004,10 +2004,10 @@ namespace ns_Scaleform_GFx_ShapeDataBase_ReadEdge {
 namespace Scaleform { namespace Render {
 
 enum PathEdgeType {
-    PathEdge_None,
-    PathEdge_Line,
-    PathEdge_Quadratic,
-    PathEdge_Cubic
+    Edge_EndPath,
+    Edge_LineTo,
+    Edge_QuadTo,
+    Edge_CubicTo
 };
 
 // Where the decoder is in the shape's path stream, plus the scale and fill/stroke bits read so far.
@@ -2085,11 +2085,11 @@ Scaleform::Render::PathEdgeType Scaleform::GFx::ShapeDataBase::ReadEdge(Scalefor
     Scaleform::GFx::SwfShapeDecoder decoder;
     Scaleform_GFx_SwfShapeDecoder_ctor(&decoder, pos, Paths, scale);
     Scaleform::GFx::Edge edge;
-    Scaleform::Render::PathEdgeType edgeType = Scaleform::Render::PathEdge_None;
+    Scaleform::Render::PathEdgeType edgeType = Scaleform::Render::Edge_EndPath;
 
     if (decoder.pData[decoder.Stream_CurByteIndex] & (1 << (7 - decoder.Stream_CurBitIndex))) {
         edgeType = Scaleform_GFx_SwfShapeDecoder_ReadEdge(&decoder, &edge);
-        if (edgeType == Scaleform::Render::PathEdge_Quadratic) {
+        if (edgeType == Scaleform::Render::Edge_QuadTo) {
             coord[0] = (float)edge.Cx * pos->Sfactor;
             coord[1] = (float)edge.Cy * pos->Sfactor;
             coord[2] = (float)edge.Ax * pos->Sfactor;

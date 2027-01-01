@@ -103,7 +103,7 @@ class hkStringBuf
 public:
     enum ReplaceType
     {
-        REPLACE_ALL = 0,
+        REPLACE_ONE = 0,
         REPLACE_FIRST = 1,
     };
 

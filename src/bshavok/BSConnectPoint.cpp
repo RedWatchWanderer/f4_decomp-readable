@@ -1670,7 +1670,7 @@ public:
 
 // src: modding community, visitor control result
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 // src: reasoned name, captures used when moving children to the replacement node
@@ -1689,7 +1689,7 @@ BSContainer::ForEachResult AttachNewChild::BSConnectPoint_lambda_c6a322de_operat
         pdestNode->AttachChild(apChild, true);
         physicsBoneA.Add(apChild);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSConnectPoint_lambda_c6a322de_operator_call
 
@@ -2904,8 +2904,8 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_45517b40(Element
 namespace ns_BSTArray_ForEach_lambda_67436ce3 {
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3049,7 +3049,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_67436ce3(BSScrapArray<SystemI
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_67436ce3
 
@@ -3059,8 +3059,8 @@ namespace ns_NiNode_ForEachChild_lambda_9c565d60 {
 
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3118,8 +3118,8 @@ public:
 
 BSContainer::ForEachResult NiNode::ForEachChild(void const*) const
 {
-    BSContainer::ForEachResult res = BSContainer::CONTINUE;
-    for (unsigned int uicurChild = 0; res == BSContainer::CONTINUE && uicurChild < m_kChildren.m_usESize; ++uicurChild) {
+    BSContainer::ForEachResult res = BSContainer::Continue;
+    for (unsigned int uicurChild = 0; res == BSContainer::Continue && uicurChild < m_kChildren.m_usESize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
         if (pchild) {
             if (pchild->GetAsNiNode()) {
@@ -3193,8 +3193,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3272,8 +3272,8 @@ public:
 template <class T>
 BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int uicurChild = 0; eResult == BSContainer::FER_CONTINUE && uicurChild < m_kChildren.GetSize(); ++uicurChild)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int uicurChild = 0; eResult == BSContainer::Continue && uicurChild < m_kChildren.GetSize(); ++uicurChild)
     {
         NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
         if (pchild)
@@ -3290,7 +3290,7 @@ struct SetChildLocalTransformFunctor
     BSContainer::ForEachResult operator()(NiAVObject* pChild) const
     {
         pChild->m_kLocal = kTransform;
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 

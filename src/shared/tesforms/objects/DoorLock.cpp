@@ -805,8 +805,8 @@ struct ContainerObject {
 
 namespace BSContainer {
 enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -884,7 +884,7 @@ struct Unknown {
                 found.Add(object);
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
@@ -902,8 +902,8 @@ public:
 
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(Unknown& arFunc) const
 {
-    BSContainer::ForEachResult result = BSContainer::FER_CONTINUE;
-    for (uint32_t i = 0; i < uiNumContainerObjects && result == BSContainer::FER_CONTINUE; ++i) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t i = 0; i < uiNumContainerObjects && result == BSContainer::Continue; ++i) {
         ContainerObject* object = pContainerObjectsA[i];
         if (object) {
             result = arFunc(*object);

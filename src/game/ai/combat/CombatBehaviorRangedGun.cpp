@@ -387,7 +387,7 @@ class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorCont
 public:
 	enum ATTACK_TYPE
 	{
-		ATTACK_TYPE_0 = 0,
+		FIRE = 0,
 		BURST_FIRE = 1,
 		FIRE_CHARGE = 2
 	};
@@ -414,7 +414,7 @@ CombatBehaviorContextGun::ATTACK_TYPE CombatBehaviorContextGun::GetAttackType() 
 	{
 		return FIRE_CHARGE;
 	}
-	return ATTACK_TYPE_0;
+	return FIRE;
 }
 }   // namespace ns_CombatBehaviorContextGun_GetAttackType
 

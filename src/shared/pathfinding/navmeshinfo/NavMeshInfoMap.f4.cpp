@@ -133,7 +133,7 @@ void NavMeshInfoMap::GetAllNavMeshInfo(
 // @f4 0x14074f3c0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:1675
 namespace ns_NavMeshInfoMap_ForEach {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 
@@ -253,9 +253,9 @@ private:
 void NavMeshInfoMap::ForEach(IVisitor& arVisitor)
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoReadLock(meshInfosLock);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     auto it = meshInfos.begin();
-    while (it != meshInfos.end() && result == BSContainer::kContinue) {
+    while (it != meshInfos.end() && result == BSContainer::Continue) {
         result = arVisitor.Visit(it.GetValue());
         ++it;
     }
@@ -1591,8 +1591,8 @@ extern TES* tes_2;
 
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1622,7 +1622,7 @@ BSContainer::ForEachResult ClearPrecomputedPathFlag::Visit(const BSNavmeshInfo& 
         pactualInfo->uiFlags &= ~0x40;
         pactualInfo->SetAltered(true);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 }

@@ -2338,8 +2338,8 @@ namespace ns_BSTArray_ForEach_lambda_3bd7ec2c {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2389,7 +2389,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const Unknown_Tuple& item) const
     {
         pArray->Add(item.second);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2437,10 +2437,10 @@ public:
 
 BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_3bd7ec2c(const Unknown_Lambda& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (Unknown_Tuple& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            result = BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            result = BSContainer::Stop;
             break;
         }
     }
@@ -2521,8 +2521,8 @@ uint32_t KeywordStringSearchNode_AddChild(KeywordStringSearchNode* node, const B
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct DescendKeywordTree
@@ -2536,7 +2536,7 @@ struct DescendKeywordTree
         if (index == 0xFFFFFFFF)
             index = KeywordStringSearchNode_AddChild(node, keyword);
         *ppNode = (*ppNode)->children.pBuffer[index];
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -2563,10 +2563,10 @@ ForEachResult KeywordArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_la
     const BGSKeyword** last = end();
     for (; it != last; ++it)
     {
-        if (functor(*it) == kStop)
-            return kStop;
+        if (functor(*it) == Stop)
+            return Stop;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_29b20eac
 
@@ -3546,7 +3546,7 @@ namespace BSResource {
     ErrorCode ReplicateAt(const BSFixedString& arName, const ID& arID, bool abReplace, Location* apLocation) throw();
 }
 
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 
 namespace {
@@ -3581,7 +3581,7 @@ BSEventNotifyControl LooseAudioRegistrar::ProcessEvent(
 
     }
 
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_LooseAudioRegistrar_ProcessEvent
 

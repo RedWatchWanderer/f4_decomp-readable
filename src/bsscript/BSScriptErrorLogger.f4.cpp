@@ -493,7 +493,7 @@ struct LogEvent;
 
 class ErrorLogger : public BSTEventSource<LogEvent> {
 public:
-    enum Severity { kInfo = 0, kWarning = 1, kError = 2, kFatal = 3 };
+    enum Severity { ERR_INFO = 0, ERR_WARNING = 1, ERR_ERROR = 2, ERR_FATAL = 3 };
 
     struct PerThreadErrorCounts {
         PerThreadErrorCounts() : uiFatalCount(0), uiErrorCount(0), uiWarningCount(0) {}
@@ -526,19 +526,19 @@ struct LogEvent {
 void ErrorLogger::PostCachedError(const ICachedErrorMessage& aErrorFunctor, Severity aeSeverity)
 {
     AutoMemContext kContext(0x12);
-    if (aeSeverity >= kWarning && aeSeverity <= kFatal) {
+    if (aeSeverity >= ERR_WARNING && aeSeverity <= ERR_FATAL) {
         BSAutoLock<BSSpinLock> kLock(DataLock);
         PerThreadErrorCounts errorCounts;
         unsigned int threadID = GetCurrentThreadId();
         ThreadErrors.GetAt(threadID, errorCounts);
         switch (aeSeverity) {
-        case kWarning:
+        case ERR_WARNING:
             ++errorCounts.uiWarningCount;
             break;
-        case kError:
+        case ERR_ERROR:
             ++errorCounts.uiErrorCount;
             break;
-        case kFatal:
+        case ERR_FATAL:
             ++errorCounts.uiFatalCount;
             break;
         }
@@ -654,7 +654,7 @@ struct MemoryContext {
 namespace BSScript {
 class Stack;
 namespace ErrorLogger {
-enum Severity { kInfo, kWarning, kError, kFatal, kCritical };
+enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, kCritical };
 }
 
 // src: PC_PDB_2019 0x14270ac20
@@ -666,16 +666,16 @@ void FormatError(Stack *apStack, const char *asText,
   MemoryContext context;
   BSFixedString sseverity;
   switch (aeSeverity) {
-  case ErrorLogger::kInfo:
+  case ErrorLogger::ERR_INFO:
     sseverity = sInfoSeverityC;
     break;
-  case ErrorLogger::kWarning:
+  case ErrorLogger::ERR_WARNING:
     sseverity = sWarningSeverityC;
     break;
-  case ErrorLogger::kError:
+  case ErrorLogger::ERR_ERROR:
     sseverity = sErrorSeverityC;
     break;
-  case ErrorLogger::kFatal:
+  case ErrorLogger::ERR_FATAL:
     sseverity = sFatalSeverityC;
     break;
   case ErrorLogger::kCritical:
@@ -754,7 +754,7 @@ struct MemoryContext {
 namespace BSScript {
 class ErrorLogger {
 public:
-  enum Severity { Info, Warning, Error, Fatal, Unknown };
+  enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, Unknown };
 };
 
 // src: PC_PDB_2019 0x14270b000
@@ -772,16 +772,16 @@ void FormatError(const char *asSelfName, const char *asObjName,
     {
       BSFixedString sseverity;
       switch (aeSeverity) {
-      case ErrorLogger::Info:
+      case ErrorLogger::ERR_INFO:
         sseverity = sInfoSeverityC;
         break;
-      case ErrorLogger::Warning:
+      case ErrorLogger::ERR_WARNING:
         sseverity = sWarningSeverityC;
         break;
-      case ErrorLogger::Error:
+      case ErrorLogger::ERR_ERROR:
         sseverity = sErrorSeverityC;
         break;
-      case ErrorLogger::Fatal:
+      case ErrorLogger::ERR_FATAL:
         sseverity = sFatalSeverityC;
         break;
       case ErrorLogger::Unknown:
@@ -850,7 +850,7 @@ struct MemoryContext {
 
 namespace BSScript {
 namespace ErrorLogger {
-enum Severity { kInfo, kWarning, kError, kFatal, kCritical };
+enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, kCritical };
 }
 
 // src: PC_PDB_2019 0x14270b250
@@ -865,16 +865,16 @@ void FormatError(const char *asText, ErrorLogger::Severity aeSeverity,
   MemoryContext context;
   BSFixedString sseverity;
   switch (aeSeverity) {
-  case ErrorLogger::kInfo:
+  case ErrorLogger::ERR_INFO:
     sseverity = sInfoSeverityC;
     break;
-  case ErrorLogger::kWarning:
+  case ErrorLogger::ERR_WARNING:
     sseverity = sWarningSeverityC;
     break;
-  case ErrorLogger::kError:
+  case ErrorLogger::ERR_ERROR:
     sseverity = sErrorSeverityC;
     break;
-  case ErrorLogger::kFatal:
+  case ErrorLogger::ERR_FATAL:
     sseverity = sFatalSeverityC;
     break;
   case ErrorLogger::kCritical:
@@ -944,10 +944,10 @@ extern BSFixedString sFatalSeverityC;
 extern BSFixedString sInvalidSeverityC;
 
 enum Severity {
-    kInfo = 0,
-    kWarning = 1,
-    kError = 2,
-    kFatal = 3,
+    ERR_INFO = 0,
+    ERR_WARNING = 1,
+    ERR_ERROR = 2,
+    ERR_FATAL = 3,
     kInvalid = 4
 };
 
@@ -964,10 +964,10 @@ void lambda_96ccd3487d363b9ff44245908443dff5::operator()(BSFixedString& arsMessa
 {
     BSFixedString severityString;
     switch (aSeverity) {
-    case kInfo:    severityString = sInfoSeverityC;    break;
-    case kWarning: severityString = sWarningSeverityC; break;
-    case kError:   severityString = sErrorSeverityC;   break;
-    case kFatal:   severityString = sFatalSeverityC;   break;
+    case ERR_INFO:    severityString = sInfoSeverityC;    break;
+    case ERR_WARNING: severityString = sWarningSeverityC; break;
+    case ERR_ERROR:   severityString = sErrorSeverityC;   break;
+    case ERR_FATAL:   severityString = sFatalSeverityC;   break;
     case kInvalid: severityString = sInvalidSeverityC; break;
     }
 

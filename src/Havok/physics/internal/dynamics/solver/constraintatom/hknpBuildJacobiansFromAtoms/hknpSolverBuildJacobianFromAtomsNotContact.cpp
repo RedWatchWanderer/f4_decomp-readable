@@ -619,7 +619,7 @@ public:
 	// The numbers are the ones that the code writes; the names are inferred.
 	enum SchemaType
 	{
-		SCHEMA_TYPE_NOP = 3,
+		SCHEMA_TYPE_SHIFT_SOLVER_RESULTS_POINTER = 3,
 		SCHEMA_TYPE_1D_BILATERAL_USER_TAU = 7,
 		SCHEMA_TYPE_1D_FRICTION = 9,
 		SCHEMA_TYPE_1D_PULLEY = 0xb,
@@ -627,11 +627,11 @@ public:
 		SCHEMA_TYPE_1D_ANGULAR_LIMITS = 0xd,
 		SCHEMA_TYPE_1D_ANGULAR_FRICTION = 0xe,
 		SCHEMA_TYPE_1D_ANGULAR_MOTOR = 0xf,
-		SCHEMA_TYPE_STABLE_BALL_SOCKET = 0x11,
-		SCHEMA_TYPE_STABLE_STIFF_SPRING = 0x13,
-		SCHEMA_TYPE_STABLE_ANGULAR = 0x21,
-		SCHEMA_TYPE_DEFORMABLE_LIN = 0x24,
-		SCHEMA_TYPE_DEFORMABLE_ANG = 0x25
+		SCHEMA_TYPE_NP_STABLE_BALLSOCKET = 0x11,
+		SCHEMA_TYPE_NP_STABLE_STIFFSPRING = 0x13,
+		SCHEMA_TYPE_NP_3D_ANGULAR = 0x21,
+		SCHEMA_TYPE_NP_DEFORMABLE_LIN_3D = 0x24,
+		SCHEMA_TYPE_NP_DEFORMABLE_ANG_3D = 0x25
 	};
 };
 
@@ -646,7 +646,7 @@ public:
 	__forceinline void initNop(int numSolverResults)
 	{
 		*reinterpret_cast<hkFloat32*>(this) += 1.192092896e-07f;
-		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_NOP;
+		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_SHIFT_SOLVER_RESULTS_POINTER;
 		m_numSolverResults = hkUint8(numSolverResults);
 	}
 };
@@ -812,7 +812,7 @@ public:
 	__forceinline void init()
 	{
 		*reinterpret_cast<hkFloat32*>(this) += 1.192092896e-07f;
-		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_STABLE_STIFF_SPRING;
+		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_NP_STABLE_STIFFSPRING;
 	}
 
 	__forceinline void setArms(hkVector4fParameter vArmA, hkVector4fParameter vArmB);
@@ -882,7 +882,7 @@ public:
 	__forceinline void init()
 	{
 		*reinterpret_cast<hkFloat32*>(this) += 1.192092896e-07f;
-		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_STABLE_ANGULAR;
+		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_NP_3D_ANGULAR;
 	}
 
 	__forceinline void setConstants(hkSimdFloat32Parameter tauDivDt, hkSimdFloat32Parameter maxImpulse)
@@ -910,7 +910,7 @@ public:
 	__forceinline void init()
 	{
 		*reinterpret_cast<hkFloat32*>(this) += 1.192092896e-07f;
-		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_DEFORMABLE_LIN;
+		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_NP_DEFORMABLE_LIN_3D;
 	}
 
 	__forceinline void setConstants(hkSimdFloat32Parameter tauDivDt, hkSimdFloat32Parameter tau, hkSimdFloat32Parameter offsetLength, hkSimdFloat32Parameter maxOffsetLength)
@@ -965,7 +965,7 @@ public:
 	__forceinline void init()
 	{
 		*reinterpret_cast<hkFloat32*>(this) += 1.192092896e-07f;
-		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_DEFORMABLE_ANG;
+		*reinterpret_cast<hkUint8*>(this) = SCHEMA_TYPE_NP_DEFORMABLE_ANG_3D;
 	}
 
 	__forceinline void setConstants(hkSimdFloat32Parameter tauDivDt, hkSimdFloat32Parameter tau, hkSimdFloat32Parameter cosOffset, hkSimdFloat32Parameter cosMaxOffset)

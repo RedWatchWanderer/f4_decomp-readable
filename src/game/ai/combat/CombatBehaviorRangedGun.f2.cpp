@@ -164,9 +164,9 @@ class IMovementState : public IMovementInterface
 enum GUN_STATE
 {
     GUN_STATE_NONE = 0,
-    GUN_STATE_WANT_TO_FIRE = 1,
-    GUN_STATE_FIRING = 2,
-    GUN_STATE_WANT_TO_RELOAD = 3,
+    GUN_STATE_RELAXED = 1,
+    GUN_STATE_DOWN = 2,
+    GUN_STATE_ALERT = 3,
     GUN_STATE_RELOADING = 4
 };
 

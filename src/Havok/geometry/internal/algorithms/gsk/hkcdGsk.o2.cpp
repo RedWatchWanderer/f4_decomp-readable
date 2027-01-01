@@ -124,7 +124,7 @@ class hkcdGskBase
 		enum ReduceDimensionResult
 		{
 			REDUCE_DIMENSION_OK,
-			REDUCE_DIMENSION_STOP
+			REDUCE_DIMENSION_PENETRATION
 		};
 
 		class ShapeInterface
@@ -831,7 +831,7 @@ __forceinline hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( h
 		return REDUCE_DIMENSION_OK;
 	}
 _penetration:
-	return REDUCE_DIMENSION_STOP;
+	return REDUCE_DIMENSION_PENETRATION;
 }
 
 template <class SHAPE_INTERFACE>
@@ -1144,7 +1144,7 @@ class hkcdGskBase
 		enum ReduceDimensionResult
 		{
 			REDUCE_DIMENSION_OK,
-			REDUCE_DIMENSION_STOP
+			REDUCE_DIMENSION_PENETRATION
 		};
 
 		class ShapeInterface
@@ -1835,7 +1835,7 @@ __forceinline hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( h
 		return REDUCE_DIMENSION_OK;
 	}
 _penetration:
-	return REDUCE_DIMENSION_STOP;
+	return REDUCE_DIMENSION_PENETRATION;
 }
 
 struct hkcdGsk_Vector4ShapeInterface : public hkcdGskBase::ShapeInterface

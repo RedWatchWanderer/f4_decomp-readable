@@ -497,7 +497,7 @@ public:
     enum ErrorCode
     {
         ERROR_OK                    = 0,
-        ERROR_OUTSIDE_SCENE         = 2,
+        ERROR_OUT_OF_MEMORY         = 2,
         ERROR_INVALID_ARGUMENT      = 3,
         ERROR_UNSUPPORTED_OPERATION = 7
     };
@@ -869,7 +869,7 @@ inline Query::ErrorCode PortalRayTracer::init(PortalNode& startNode)
 {
     Cell startCell = m_query->findCell(m_start);
     if (!startCell.valid())
-        return Query::ERROR_OUTSIDE_SCENE;
+        return Query::ERROR_OUT_OF_MEMORY;
 
     MappedTile mappedTile;
     m_query->mapTile(mappedTile, startCell.slotIdx);

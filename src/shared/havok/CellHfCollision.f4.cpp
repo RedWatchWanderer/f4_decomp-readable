@@ -520,20 +520,20 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 
     template <class Container, class Functor>
     ForEachResult ForEach(Container& arContainer, Functor& arFunctor)
     {
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         typename Container::iterator itBegin = arContainer.begin();
         typename Container::iterator& it = itBegin;
         for (typename Container::iterator itEnd = arContainer.end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != kContinue)
+            if (eResult != Continue)
                 break;
         }
         return eResult;
@@ -568,7 +568,7 @@ struct RemoveFunctor
     BSContainer::ForEachResult operator()(NiPointer<bhkNPCollisionObject>& arspObject) const
     {
         arspObject->RemoveFromWorld();
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -846,20 +846,20 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 
     template <class Container, class Functor>
     ForEachResult ForEach(Container& arContainer, Functor& arFunctor)
     {
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         typename Container::iterator itBegin = arContainer.begin();
         typename Container::iterator& it = itBegin;
         for (typename Container::iterator itEnd = arContainer.end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != kContinue)
+            if (eResult != Continue)
                 break;
         }
         return eResult;
@@ -898,7 +898,7 @@ struct Lambda
         NiAVObject* pSceneObject = arspObject->pSceneObject;
         if (pSceneObject)
             pSceneObject->SetCollisionObject(0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -906,13 +906,13 @@ struct Lambda
 // BSTArray<NiPointer<bhkNPCollisionObject>,BSTArrayHeapAllocator>::ForEach<<lambda_99ec5571844cefe39206f0680e2ecd46> >
 BSContainer::ForEachResult BSTArray_ForEach_lambda_99ec5571(CollisionArray& arArray, const Lambda& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     CollisionArray::iterator itBegin = arArray.begin();
     CollisionArray::iterator& it = itBegin;
     for (CollisionArray::iterator itEnd = arArray.end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;

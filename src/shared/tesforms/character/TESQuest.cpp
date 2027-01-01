@@ -6589,13 +6589,13 @@ uint32_t MatchContext::TESQuest_GetAllMatchingInfosFunctor_operator_call(ObjectR
 namespace ns_TESQuest_GetAllMatchingInfos_DIALOGUE_TYPE {
 
 enum DIALOGUE_TYPE {
-    kDialogueKeywordOverride = 7,
+    DT_MISCELLANEOUS = 7,
     kDialogueNone = 8
 };
 
 enum DIALOGUE_SUBTYPE {
-    kDialogueSubtypeFirstKeyword = 0x58,
-    kDialogueSubtypeSecondKeyword = 0x68,
+    DST_MISC_HELLO = 0x58,
+    DST_MISC_IDLE = 0x68,
     kDialogueSubtypeNone = 0x7D
 };
 
@@ -6665,12 +6665,12 @@ bool TESQuest::GetAllMatchingInfos(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubt
     const BGSKeyword* phelloKeyword = HelloTopicSubtypeKeyword_DO_pForm;
     const BGSKeyword* pidleKeyword = IdleSubtypeKeyword_DO_pForm;
     if (phelloKeyword && apKeyword == phelloKeyword) {
-        dos.subtype = kDialogueSubtypeFirstKeyword;
-        dos.type = kDialogueKeywordOverride;
+        dos.subtype = DST_MISC_HELLO;
+        dos.type = DT_MISCELLANEOUS;
         dos.keyword = nullptr;
     } else if (pidleKeyword && apKeyword == pidleKeyword) {
-        dos.subtype = kDialogueSubtypeSecondKeyword;
-        dos.type = kDialogueKeywordOverride;
+        dos.subtype = DST_MISC_IDLE;
+        dos.type = DT_MISCELLANEOUS;
         dos.keyword = nullptr;
     } else {
         dos.subtype = aeSubtype;
@@ -6687,7 +6687,7 @@ namespace ns_TESQuest_GetAllMatchingInfos_GetAllMatchingInfosFunctor {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BSCRC32
@@ -6867,7 +6867,7 @@ bool TESQuest::GetAllMatchingInfos(GetAllMatchingInfosFunctor& arMatcher)
             }
             if (pfirst) {
                 arMatcher.eSubtype = (DIALOGUE_SUBTYPE)pfirst->usSubtype;
-                if (arMatcher(pfirst) == BSContainer::kContinue && pSecond) {
+                if (arMatcher(pfirst) == BSContainer::Continue && pSecond) {
                     arMatcher.eSubtype = (DIALOGUE_SUBTYPE)pSecond->usSubtype;
                     arMatcher(pSecond);
                 }
@@ -13257,8 +13257,8 @@ struct HeapObject {
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 
     template <class T>
@@ -13266,7 +13266,7 @@ namespace BSContainer {
         ForEachResult operator()(T*& element) const
         {
             delete element;
-            return kContinue;
+            return Continue;
         }
     };
 }
@@ -13318,10 +13318,10 @@ template <>
 BSContainer::ForEachResult BSTArray<SharedConditionCache*, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<SharedConditionCache> >(BSContainer::ArrayElementDeleter<SharedConditionCache>& functor)
 {
     for (SharedConditionCache*& element : *this) {
-        if (functor(element) != BSContainer::kContinue)
-            return BSContainer::kStop;
+        if (functor(element) != BSContainer::Continue)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_SharedConditionCache
 
@@ -13641,7 +13641,7 @@ namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFu
 
 // BSTArray<BGSBaseAlias*,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::SetForcedIntoFunc>
 // src: public symbol PC_PDB_2019 0x1405e76a0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 
 struct LocalFindForceIntoFunc
@@ -13681,7 +13681,7 @@ struct SetForcedIntoFunc
             apAlias->uiFlags |= 0x800;
         else
             apAlias->uiFlags &= ~0x800u;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -13705,7 +13705,7 @@ BSContainer::ForEachResult AliasArrayOwner::BSTArray_BGSBaseAlias_BSTArrayHeapAl
     BGSBaseAlias** itEnd = end();
     for (; it != itEnd; ++it)
         functor(*it);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFunc
 
@@ -13765,8 +13765,8 @@ struct LocalTESTopic
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // captures of the lambda: the result of the enclosing iteration
@@ -13779,17 +13779,17 @@ struct ReloadInfosLambda
     {
         BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
-        return kContinue;
+        return Continue;
     }
     ForEachResult operator()(LocalTESTopic* apTopic) const
     {
-        ForEachResult e = kContinue;
-        for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
+        ForEachResult e = Continue;
+        for (uint32_t i = 0; e == Continue && i < apTopic->uiInfoCount; ++i)
         {
             TESTopicInfo* pInfo = apTopic->ppTopicInfos[i];
             e = Reload(pInfo);
         }
-        *pResult = kContinue;
+        *pResult = Continue;
         return *pResult;
     }
 };
@@ -13811,13 +13811,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0(ReloadInfosLambda& functor)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -14060,8 +14060,8 @@ struct LocalTESTopic
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // captures of the lambda: the result of the enclosing iteration
@@ -14074,17 +14074,17 @@ struct ReloadInfosLambda
     {
         BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
-        return kContinue;
+        return Continue;
     }
     ForEachResult operator()(LocalTESTopic* apTopic) const
     {
-        ForEachResult e = kContinue;
-        for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
+        ForEachResult e = Continue;
+        for (uint32_t i = 0; e == Continue && i < apTopic->uiInfoCount; ++i)
         {
             TESTopicInfo* pInfo = apTopic->ppTopicInfos[i];
             e = Reload(pInfo);
         }
-        *pResult = kContinue;
+        *pResult = Continue;
         return *pResult;
     }
 };
@@ -14106,13 +14106,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0(ReloadInfosLambda& functor)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -14312,8 +14312,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14381,7 +14381,7 @@ struct LinkQuestAliasesFunctor
             }
             alias->UpdateLinkedAliases();
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -14390,11 +14390,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::ForEach<LinkQuestAliasesFunctor>(const LinkQuestAliasesFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -14512,8 +14512,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14584,7 +14584,7 @@ struct LinkQuestAliasesFunctor
             }
             alias->UpdateLinkedAliases();
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -14593,11 +14593,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::ForEach<LinkQuestAliasesFunctor>(const LinkQuestAliasesFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -14794,8 +14794,8 @@ struct LocalTESTopic
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // captures of the lambda: the result of the enclosing iteration
@@ -14808,17 +14808,17 @@ struct ReloadInfosLambda
     {
         BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
-        return kContinue;
+        return Continue;
     }
     ForEachResult operator()(LocalTESTopic* apTopic) const
     {
-        ForEachResult e = kContinue;
-        for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
+        ForEachResult e = Continue;
+        for (uint32_t i = 0; e == Continue && i < apTopic->uiInfoCount; ++i)
         {
             TESTopicInfo* pInfo = apTopic->ppTopicInfos[i];
             e = Reload(pInfo);
         }
-        *pResult = kContinue;
+        *pResult = Continue;
         return *pResult;
     }
 };
@@ -14840,13 +14840,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026(ReloadInfosLambda& functor)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -14865,8 +14865,8 @@ namespace BSContainer
 {
     enum ForEachResult : int
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -14893,7 +14893,7 @@ struct Releaser
             pTopic->pOwnerQuest = 0;
             delete pTopic;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -14908,13 +14908,13 @@ public:
 
 BSContainer::ForEachResult BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fc6c46d6(TopicArray<TESTopic> const* apArray, Releaser const& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     TESTopic** pBegin = apArray->begin();
     TESTopic** pEnd = apArray->end();
     for (; pBegin != pEnd; ++pBegin)
     {
         eResult = functor(*pBegin);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -14945,8 +14945,8 @@ struct LocalTESTopic
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // captures of the lambda: the result of the enclosing iteration
@@ -14959,17 +14959,17 @@ struct ReloadInfosLambda
     {
         BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
-        return kContinue;
+        return Continue;
     }
     ForEachResult operator()(LocalTESTopic* apTopic) const
     {
-        ForEachResult e = kContinue;
-        for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
+        ForEachResult e = Continue;
+        for (uint32_t i = 0; e == Continue && i < apTopic->uiInfoCount; ++i)
         {
             TESTopicInfo* pInfo = apTopic->ppTopicInfos[i];
             e = Reload(pInfo);
         }
-        *pResult = kContinue;
+        *pResult = Continue;
         return *pResult;
     }
 };
@@ -14991,13 +14991,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 
 ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2(ReloadInfosLambda& functor)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     iterator it = begin();
     LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -15185,7 +15185,7 @@ public:
     BGSKeyword* pKeyword;
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct ContainsKeywordDialogueFunctor
 {
@@ -15208,7 +15208,7 @@ struct ContainsKeywordDialogueFunctor
                 break;
             }
         }
-        return found ? kStop : kContinue;
+        return found ? Stop : Continue;
     }
 };
 
@@ -15248,10 +15248,10 @@ public:
 // src: PC_PDB_2019 0x1405e8820 (BSTArray<TESTopic*>::ForEach<ContainsKeywordDialogueFunctor>; placeholder name)
 ForEachResult TESTopicArray::BSTArray_ForEach_ContainsKeywordDialogueFunctor(ContainsKeywordDialogueFunctor& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -15388,8 +15388,8 @@ namespace BSContainer
 {
     enum ForEachResult : int
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -15440,7 +15440,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(Functor& functor)
             pScene->RestartActiveActionForAlias(functor.iAliasID);
         ++iter;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 template BSContainer::ForEachResult
@@ -15713,8 +15713,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -15782,12 +15782,12 @@ public:
 template <class F>
 void TESQuest::ForEachAliasedRef(const F& arFunc) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; i < pAliasesA.size && eResult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; i < pAliasesA.size && eResult == BSContainer::Continue; ++i)
     {
         uint32_t uiAliasID = pAliasesA[i]->uiAliasID;
         const HandleSmallArray& rHandles = hAliasedHandlesA[i];
-        for (uint32_t j = 0; j < rHandles.uiSize && eResult == BSContainer::kContinue; ++j)
+        for (uint32_t j = 0; j < rHandles.uiSize && eResult == BSContainer::Continue; ++j)
             eResult = arFunc(uiAliasID, rHandles[j]);
     }
 }
@@ -15799,7 +15799,7 @@ struct IsRefInOtherAliasFunctor
     {
         if (auiAliasID != pAlias->uiAliasID)
             rbFound = (hRef == ahRef);
-        return rbFound ? BSContainer::kStop : BSContainer::kContinue;
+        return rbFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool& rbFound;                  // 00
@@ -15819,8 +15819,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (enum name)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -15900,11 +15900,11 @@ BSContainer::ForEachResult TESQuest_lambda_aef0cb91_operator_call(UnkVisitor* vi
 
 void TESQuest_ForEachAliasedRef_lambda_aef0cb91(TESQuest* owner, UnkVisitor* arFunc)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    for (uint32_t ui = 0; ui < owner->pAliasesA.size && eresult == BSContainer::kContinue; ++ui) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    for (uint32_t ui = 0; ui < owner->pAliasesA.size && eresult == BSContainer::Continue; ++ui) {
         uint32_t uiid = static_cast<UnkEntry**>(owner->pAliasesA.data)[ui]->id;
         BSTSmallArray<uint32_t, 2>& handles = static_cast<BSTSmallArray<uint32_t, 2>*>(owner->hAliasedHandlesA.data)[ui];
-        for (uint32_t uj = 0; uj < handles.size && eresult == BSContainer::kContinue; ++uj) {
+        for (uint32_t uj = 0; uj < handles.size && eresult == BSContainer::Continue; ++uj) {
             uint32_t handle = handles[uj];
             eresult = TESQuest_lambda_aef0cb91_operator_call(arFunc, uiid, &handle);
         }
@@ -15920,8 +15920,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -16043,21 +16043,21 @@ inline BSContainer::ForEachResult lambda_cd9b20f196e5f2c63879ee1fb0f985d7::opera
 {
     if (ahRef == *phRef) {
         *puiAliasID = auiAliasID;
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x1405e8fc0
 template <class F>
 void TESQuest::ForEachAliasedRef(const F& arFunc) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t uiAlias = 0; uiAlias < pAliasesA.GetSize() && eResult == BSContainer::kContinue; uiAlias++) {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t uiAlias = 0; uiAlias < pAliasesA.GetSize() && eResult == BSContainer::Continue; uiAlias++) {
         // Q14: the alias ID is read before the handles of the alias are bound, as the compiled order shows
         uint32_t uiid = pAliasesA[uiAlias]->uiAliasID;
         const BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1>& handles = hAliasedHandlesA[uiAlias];
-        for (uint32_t uiRef = 0; uiRef < handles.GetSize() && eResult == BSContainer::kContinue; uiRef++)
+        for (uint32_t uiRef = 0; uiRef < handles.GetSize() && eResult == BSContainer::Continue; uiRef++)
             eResult = arFunc(uiid, handles[uiRef]);
     }
 }
@@ -16497,8 +16497,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -16507,7 +16507,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -16559,7 +16559,7 @@ struct FreeQuestData2c04837f {
         if (quest->IsFlag8000() && (quest->IsFlag4000() || !BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetIsQuestStarted(quest))) {
             quest->FreeAllChildData(false);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -16579,7 +16579,7 @@ template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_2c04837f<FreeQuestData2c04837f>(ENUM_FORM_ID type, FreeQuestData2c04837f& functor)
 {
     for (TESForm*& form : pFormArrayA[type]) {
-        if (form && functor(form) == BSContainer::kStop) {
+        if (form && functor(form) == BSContainer::Stop) {
             break;
         }
     }
@@ -16641,7 +16641,7 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 
 namespace BSContainer {
     // src: PC_PDB_2019 for the enum, reasoned name for the continue value.
-    enum ForEachResult : int { kContinue = 1 };
+    enum ForEachResult : int { Continue = 1 };
 }
 
 // src: reasoned names for the map's occupied entries and its allocator state.
@@ -16692,8 +16692,8 @@ void DialogueBranchTable::ForEachImpl(const UnloadTopicInfos& aFunctor) const
         }
     }
     const BSTScatterTableEntry* end = entries ? entries + capacity : nullptr;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (; current != end && result == BSContainer::kContinue;) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (; current != end && result == BSContainer::Continue;) {
         const DialogueTopics* topics = current->Value;
         if (topics) {
             BSContainer::ForEachResult& topicResult = aFunctor.eresult;
@@ -16711,7 +16711,7 @@ void DialogueBranchTable::ForEachImpl(const UnloadTopicInfos& aFunctor) const
                     pSaveLoadGame->UnloadForm(info, false);
                     ++index;
                 }
-                topicResult = BSContainer::kContinue;
+                topicResult = BSContainer::Continue;
             };
 
             for (; start.ptr != finish.ptr; ++start.ptr) {
@@ -16876,8 +16876,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -16886,7 +16886,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -16947,7 +16947,7 @@ struct SaveCounts {
     {
         buffer->SaveFormID(key, 0);
         buffer->SaveSimpleData(count);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSSaveGameBuffer*& buffer;
@@ -16972,8 +16972,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_cfce8604<SaveCo
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -17348,8 +17348,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kContinue = 0,
-        kStop = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -17382,10 +17382,10 @@ public:
     {
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (arFunctor(*it) == BSContainer::kStop)
-                return BSContainer::kStop;
+            if (arFunctor(*it) == BSContainer::Continue)
+                return BSContainer::Continue;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Stop;
     }
 };
 
@@ -17418,7 +17418,7 @@ public:
         {
             if (arpTopics)
                 arpTopics->ForEach(rFunctor);
-            return BSContainer::kContinue;
+            return BSContainer::Stop;
         }
 
         Functor& rFunctor;
@@ -17449,7 +17449,7 @@ namespace
                     break;
                 }
             }
-            return pFound ? BSContainer::kStop : BSContainer::kContinue;
+            return pFound ? BSContainer::Continue : BSContainer::Stop;
         }
 
         TESTopic* pFound;                // 0x00
@@ -17533,7 +17533,7 @@ void BSTScatterTableBase<BSTScatterTableTraits<Key, Value, Storage, HashPolicy, 
 {
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
-        if (aFunctor(it->kKey, it->kValue) == BSContainer::kStop)
+        if (aFunctor(it->kKey, it->kValue) == BSContainer::Continue)
             break;
     }
 }
@@ -17552,8 +17552,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -17565,11 +17565,11 @@ namespace BSContainer
 	template <class Container, class Functor>
 	ForEachResult ForEach(Container& arContainer, Functor& arFunctor)
 	{
-		ForEachResult eResult = kContinue;
+		ForEachResult eResult = Continue;
 		for (typename Container::iterator it = arContainer.begin(), itEnd = arContainer.end(); it != itEnd; ++it)
 		{
 			eResult = arFunctor(*it);
-			if (eResult != kContinue)
+			if (eResult != Continue)
 				break;
 		}
 		return eResult;
@@ -17663,7 +17663,7 @@ public:
 		{
 			if (arEntry.value)
 				BSContainer::ForEach(*arEntry.value, rFunctor);
-			return BSContainer::kContinue;
+			return BSContainer::Continue;
 		}
 
 		F& rFunctor;
@@ -17691,7 +17691,7 @@ void BSTScatterTableBase<TopicTraits>::ForEachImpl<TESQuest::ForEachTopicFunctor
 	const Entry* pStop = kAllocator.pEntries ? kAllocator.pEntries + uiCapacity : 0;
 	while (pCurrent != pStop)
 	{
-		if (aFunctor(*pCurrent) != BSContainer::kContinue)
+		if (aFunctor(*pCurrent) != BSContainer::Continue)
 			break;
 		do
 		{
@@ -17715,8 +17715,8 @@ struct TESTopic
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -17734,13 +17734,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
     template <class Functor>
     ForEachResult ForEach(Functor& aFunctor)
     {
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         TopicIterator it = begin();
         TESTopic** itEnd = end();
         for (; it != itEnd; ++it)
         {
             eResult = aFunctor(*it);
-            if (eResult != kContinue)
+            if (eResult != Continue)
                 break;
         }
         return eResult;
@@ -17755,7 +17755,7 @@ struct HasGreetingsFunctor
     {
         if (apTopic->eSubtype == 0x76)
             bHasHellos = true;
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -17767,7 +17767,7 @@ struct ForEachTopicFunctor
     {
         if (apTopics)
             return apTopics->ForEach(rFunctor);
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -17866,8 +17866,8 @@ struct TESTopic
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -17885,13 +17885,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
     template <class Functor>
     ForEachResult ForEach(Functor& aFunctor)
     {
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         TopicIterator it = begin();
         TESTopic** itEnd = end();
         for (; it != itEnd; ++it)
         {
             eResult = aFunctor(*it);
-            if (eResult != kContinue)
+            if (eResult != Continue)
                 break;
         }
         return eResult;
@@ -17906,7 +17906,7 @@ struct HasHellosFunctor
     {
         if (apTopic->eSubtype == 0x58)
             bHasHellos = true;
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -17918,7 +17918,7 @@ struct ForEachTopicFunctor
     {
         if (apTopics)
             return apTopics->ForEach(rFunctor);
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -18071,7 +18071,7 @@ void TraverseEntries(BSTScatterTableBase* table, void* aFunctor) {
 namespace ns_TESDataHandler_ForEachInteriorCell_CheckRefAgainstConditionsFunc {
 // TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >
 // src: PC_PDB_2019 0x1405ea310
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 namespace { struct CheckRefAgainstConditionsFunc { void* p; }; }
 
@@ -18100,7 +18100,7 @@ public:
 
 template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell(const F& arFunc, TESObjectCELL* apStartInt)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     unsigned int uicount = interiorCells.m_usSize;
     unsigned int i = 0;
     if (apStartInt)
@@ -18111,7 +18111,7 @@ template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCel
                 break;
         }
     }
-    for (; i < uicount && eresult == BSContainer::kContinue; i++)
+    for (; i < uicount && eresult == BSContainer::Continue; i++)
     {
         TESObjectCELL* pcell = interiorCells.m_pBase[i];
         if (pcell)
@@ -18206,7 +18206,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class CheckRefAgainstConditionsFunc;
 typedef CheckRefAgainstConditionsFunc LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -18259,7 +18259,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(arFunc);
@@ -18768,8 +18768,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -18787,13 +18787,13 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEach(Functor& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         iterator it = begin();
         iterator itEnd = end();
         for (; it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -18881,7 +18881,7 @@ public:
         {
             if ((!pBranch || apTopic->pOwnerBranch == pBranch) && apTopic->m_Data_iSubtype == eSubtype)
                 pResult = apTopic;
-            return pResult == 0 ? BSContainer::kContinue : BSContainer::kStop;
+            return pResult == 0 ? BSContainer::Continue : BSContainer::Stop;
         }
 
         TESTopic* pResult;            // name inferred
@@ -19061,7 +19061,7 @@ namespace ns_TESQuest_ForEachTopicArray_HasGreetingsFunctor {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESTopic
@@ -19083,8 +19083,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (iterator kIter = begin(), kEnd = end(); kIter != kEnd && eResult == BSContainer::kContinue; ++kIter)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (iterator kIter = begin(), kEnd = end(); kIter != kEnd && eResult == BSContainer::Continue; ++kIter)
             eResult = arFunctor(*kIter);
         return eResult;
     }
@@ -19131,7 +19131,7 @@ public:
         {
             if (apTopic->usSubtype == 0x76)
                 bHasGreetings = true;
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool bHasGreetings;
     };
@@ -19174,7 +19174,7 @@ namespace ns_TESQuest_ForEachTopicArray_HasHellosFunctor {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESTopic
@@ -19196,8 +19196,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (iterator kIter = begin(), kEnd = end(); kIter != kEnd && eResult == BSContainer::kContinue; ++kIter)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (iterator kIter = begin(), kEnd = end(); kIter != kEnd && eResult == BSContainer::Continue; ++kIter)
             eResult = arFunctor(*kIter);
         return eResult;
     }
@@ -19244,7 +19244,7 @@ public:
         {
             if (apTopic->usSubtype == 0x58)
                 bHasHellos = true;
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool bHasHellos;
     };
@@ -21112,8 +21112,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -21139,7 +21139,7 @@ struct TargetsUpdater {
                 }
             }
         }
-        return pObjective ? BSContainer::kContinue : BSContainer::kStop;
+        return pObjective ? BSContainer::Continue : BSContainer::Stop;
     }
     // Refreshes the target's references; true when it has any.
     bool UpdateTarget(TESQuestTarget* apTarget, ConditionCheckParams* params)
@@ -21179,7 +21179,7 @@ inline char TargetsUpdater::ObjectiveState() const
 void BGSQuestObjective::VisitTargets(TargetsUpdater& arFunc)
 {
     for (uint32_t i = 0; i < uiNumTargets; ++i) {
-        if (arFunc(pTargetsA[i]) == BSContainer::kStop) {
+        if (arFunc(pTargetsA[i]) == BSContainer::Stop) {
             i = uiNumTargets;
         }
     }
@@ -21199,9 +21199,9 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1,
-    kDelete = 2
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
 };
 }
 
@@ -21215,7 +21215,7 @@ struct LoadTopicInfoVisitor
     {
         BGSSaveLoadGame_LoadForm(pSaveLoadGame, info);
         info->iFormFlags &= ~0x200000u;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -21232,10 +21232,10 @@ BSContainer::ForEachResult TESTopic_VisitTopicInfos_lambda_58211eaf(TESTopic* to
 {
     for (unsigned int i = 0; HasMoreTopicInfos(topic, i); ++i)
     {
-        if (arFunc(topic->pTopicInfosA[i]) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (arFunc(topic->pTopicInfosA[i]) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESTopic_VisitTopicInfos_lambda_58211eaf
 
@@ -21300,8 +21300,8 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -21316,14 +21316,14 @@ struct UnloadTopicInfoFunctor {
     BSContainer::ForEachResult operator()(TESForm* form) const
     {
         pSaveLoadGame->UnloadForm(form, false);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
 BSContainer::ForEachResult TESTopic_VisitTopicInfos_lambda_b1cbd501(const TESTopic* self, const UnloadTopicInfoFunctor& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < self->uiNumTopicInfos; ++i) {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; eResult == BSContainer::Continue && i < self->uiNumTopicInfos; ++i) {
         eResult = arFunc(self->pTopicInfosA[i]);
     }
     return eResult;

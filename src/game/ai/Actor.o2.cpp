@@ -2701,7 +2701,7 @@ public:
       : sVisualLevel(asLevel), sSoundLevel(asMaxLevel) {}
 };
 enum DETECTION_TYPE { DETECTION_TYPE_0 = 0 };
-enum ACTOR_LOS_LOCATION { NoLOS, Eyes, ACTOR_LOS_LOCATION_HEAD, Head, Feet };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE, ACTOR_LOS_LOCATION_EYE, ACTOR_LOS_LOCATION_HEAD, ACTOR_LOS_LOCATION_TORSO, ACTOR_LOS_LOCATION_FEET };
 
 struct AITimeStamp {
   float fTimeStamp;
@@ -3130,7 +3130,7 @@ class Actor;
 
 enum ACTOR_LOS_LOCATION
 {
-    ACTOR_LOS_NONE = 0
+    ACTOR_LOS_LOCATION_NONE = 0
 };
 
 class TESForm
@@ -3284,7 +3284,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140dab330
-enum ACTOR_LOS_LOCATION { kLOSEye = 1 };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_EYE = 1 };
 
 // src: reasoned name for the dispatch table containing CalculateLOSLocation.
 struct ActorVirtualFunctions
@@ -3397,7 +3397,7 @@ NiAVObject* Actor::CalculateLOS(const NiPoint3& arTargetLocation, NiPoint3& arHi
     }
 
     NiPoint3 origin;
-    virtualFunctions->CalculateLOSLocation(this, &origin, kLOSEye);
+    virtualFunctions->CalculateLOSLocation(this, &origin, ACTOR_LOS_LOCATION_EYE);
 
     bhkCharacterController* controller = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
     // Q14: Bind directly to the selected filter temporary.
@@ -3443,7 +3443,7 @@ public:
 extern "C" const NiAVObject* AIProcess_GetHeadNode(const AIProcess*);
 extern "C" const NiAVObject* AIProcess_GetTorsoNode(const AIProcess*);
 
-enum ACTOR_LOS_LOCATION { kOrigin, kEyes, kHead, kTorso, kLowerBody };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE, ACTOR_LOS_LOCATION_EYE, ACTOR_LOS_LOCATION_HEAD, ACTOR_LOS_LOCATION_TORSO, ACTOR_LOS_LOCATION_FEET };
 
 class Actor {
 public:
@@ -3470,7 +3470,7 @@ NiPoint3 Actor::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const
     NiPoint3 result = location;
     const NiAVObject* node;
     switch (aeLocation) {
-    case kEyes: {
+    case ACTOR_LOS_LOCATION_EYE: {
         NiPoint3 eyeLocation;
         if (pCurrentProcess && pCurrentProcess->GetActorEyeLocation(this, eyeLocation)) {
             const float x = eyeLocation.x, y = eyeLocation.y;
@@ -3485,19 +3485,19 @@ NiPoint3 Actor::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const
         }
         break;
     }
-    case kHead:
+    case ACTOR_LOS_LOCATION_HEAD:
         if ((node = pCurrentProcess ? AIProcess_GetHeadNode(pCurrentProcess) : nullptr) != nullptr)
             node->GetWorldTranslation(result);
         else
             result.z += GetCurrentHeight() * 0.85f;
         break;
-    case kTorso:
+    case ACTOR_LOS_LOCATION_TORSO:
         if ((node = pCurrentProcess ? AIProcess_GetTorsoNode(pCurrentProcess) : nullptr) != nullptr)
             node->GetWorldTranslation(result);
         else
             result.z += GetCurrentHeight() * 0.5f;
         break;
-    case kLowerBody:
+    case ACTOR_LOS_LOCATION_FEET:
         result.z += GetCurrentHeight() * 0.15f;
         break;
     default:
@@ -3826,7 +3826,7 @@ private:
     __m128 value;
 };
 
-enum ACTOR_AGGRO_RADIUS { kFirstRadius = 0, kAllRadii = 3 };
+enum ACTOR_AGGRO_RADIUS { ACTOR_AGGRO_RADIUS_WARN = 0, kAllRadii = 3 };
 
 class Actor {
 public:
@@ -3860,7 +3860,7 @@ bool Actor::IsTargetInAggroRadius(Actor* apTarget, ACTOR_AGGRO_RADIUS aeRadius) 
         if (!package || package->UsesAggroRadius()) {
             unsigned int uiaggroRadius = 0;
             if (aeRadius == kAllRadii) {
-                for (unsigned int i = kFirstRadius; i < kAllRadii; ++i) {
+                for (unsigned int i = ACTOR_AGGRO_RADIUS_WARN; i < kAllRadii; ++i) {
                     const unsigned int limit = data_pObjectReference->aiData.GetAggroRadius(i);
                     uiaggroRadius = uiaggroRadius > limit ? uiaggroRadius : limit;
                 }
@@ -6502,7 +6502,7 @@ namespace ns_Actor_ComputePathLookAtPoint {
 extern "C" const BSFixedString IMovementQueryPathFollowing_TypeString;
 extern "C" float fLookAtPointZOffsetS_uValue_str;
 
-enum ACTOR_LOS_LOCATION { kEyes = 1 };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_EYE = 1 };
 
 
 class IMovementQueryPathFollowing : public IMovementInterface {
@@ -6588,7 +6588,7 @@ bool Actor::ComputePathLookAtPoint(float afMinDist, float afMaxDist, float afTim
         }
         if (bret) {
             const float heightOffset = fLookAtPointZOffsetS_uValue_str;
-            const NiPoint3* eyeLocation = vtable->calculateLOSLocation(this, &fignore.eyeLocation, kEyes);
+            const NiPoint3* eyeLocation = vtable->calculateLOSLocation(this, &fignore.eyeLocation, ACTOR_LOS_LOCATION_EYE);
             arOutLookAtPoint.z += eyeLocation->z - GetLocationOnActor().z - heightOffset;
         }
     }
@@ -7524,7 +7524,7 @@ void Actor_OnWarpActorMultiple(void* self, ElementContainer* container)
 // @f4 0x140db23d0  game/ai/Actor.cpp:32800
 namespace ns_Actor_OnPathCleared {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class MovementMessagePathCleared;
@@ -7571,7 +7571,7 @@ BSContainer::ForEachResult Actor::OnPathCleared(const MovementMessagePathCleared
         pCurrentProcess->GetFadeState() == AIProcess::kFadedOut && pCurrentProcess->ShouldRestoreFadeOnPathCleared()) {
         pCurrentProcess->ForceFadeToNormal(this);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_OnPathCleared
 
@@ -13420,13 +13420,13 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 enum DAYS_OF_THE_WEEK {
-  Sunday,
-  Monday,
-  Tuesday,
-  Wednesday,
-  Thursday,
-  Friday,
-  Saturday
+  DAY_SUNDAY,
+  DAY_MONDAY,
+  DAY_TUESDAY,
+  DAY_WEDNESDAY,
+  DAY_THURSDAY,
+  DAY_FRIDAY,
+  DAY_SATURDAY
 };
 struct PackageDating {
   int iHour, iDay, iMonth, iYear;
@@ -14001,8 +14001,8 @@ struct BGSInventoryListEvent {
 
 // src: PC_PDB_2019 (class name)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue,  // src: reasoned name
-    BSEventNotifyControl_Stop       // src: reasoned name
+    Continue,  // src: reasoned name
+    Stop       // src: reasoned name
 };
 
 
@@ -15638,7 +15638,7 @@ public:
   bool SetGraphVariable(const BSFixedString &arVariable, float afValue) throw();
 };
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
+enum BSEventNotifyControl { Continue = 0 };
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink() {}
@@ -15694,7 +15694,7 @@ Actor::ProcessEvent(const bhkCharacterStateChangeEvent &arEventC,
                              ActionInput::Data(0));
     actionData.DoIt();
   }
-  return BSEventNotifyControl_Continue;
+  return Continue;
 }
 }   // namespace ns_Actor_ProcessEvent_bhkCharacterStateChangeEvent
 
@@ -16380,15 +16380,15 @@ namespace ns_Actor_DoSetSitSleepState {
 // Actor::DoSetSitSleepState(SIT_SLEEP_STATE aeState)
 
 enum SIT_SLEEP_STATE {
-    SIT_SLEEP_STATE_0 = 0,
-    SIT_SLEEP_STATE_1 = 1,
-    SIT_SLEEP_STATE_2 = 2,
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_WANT_TO_SIT = 1,
+    SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
     SIT_SLEEP_STATE_3 = 3,
-    SIT_SLEEP_STATE_4 = 4,
-    SIT_SLEEP_STATE_5 = 5,
-    SIT_SLEEP_STATE_6 = 6,
-    SIT_SLEEP_STATE_7 = 7,
-    SIT_SLEEP_STATE_8 = 8,
+    SIT_SLEEP_WANT_TO_STAND = 4,
+    SIT_SLEEP_WANT_TO_SLEEP = 5,
+    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
+    SIT_SLEEP_IS_SLEEPING = 7,
+    SIT_SLEEP_WANT_TO_WAKE = 8,
 };
 
 class Actor;
@@ -16446,31 +16446,31 @@ bool Actor::DoSetSitSleepState(SIT_SLEEP_STATE aeState)
 {
     bool result = true;
     switch (aeState) {
-    case SIT_SLEEP_STATE_0:
+    case SIT_SLEEP_NORMAL:
         m_extraFlags |= 0x400000;
         m_sitSleepFlags &= ~0xc0000u;
         break;
-    case SIT_SLEEP_STATE_1:
-    case SIT_SLEEP_STATE_2:
+    case SIT_SLEEP_WANT_TO_SIT:
+    case SIT_SLEEP_WAITING_FOR_SIT_ANIM:
         {
             AIProcess* pProcess = m_pAIProcess;
-            if (pProcess && aeState == SIT_SLEEP_STATE_2)
+            if (pProcess && aeState == SIT_SLEEP_WAITING_FOR_SIT_ANIM)
                 pProcess->SetStartedFurnitureAnimation();
         }
         m_sitSleepFlags &= ~0x80000u;
         m_sitSleepFlags |= 0x40000u;
         break;
     case SIT_SLEEP_STATE_3:
-    case SIT_SLEEP_STATE_7:
+    case SIT_SLEEP_IS_SLEEPING:
         m_sitSleepFlags &= ~0x40000u;
         m_sitSleepFlags |= 0x80000u;
         break;
-    case SIT_SLEEP_STATE_4:
-    case SIT_SLEEP_STATE_8:
+    case SIT_SLEEP_WANT_TO_STAND:
+    case SIT_SLEEP_WANT_TO_WAKE:
         m_sitSleepFlags |= 0xc0000u;
         break;
-    case SIT_SLEEP_STATE_5:
-    case SIT_SLEEP_STATE_6:
+    case SIT_SLEEP_WANT_TO_SLEEP:
+    case SIT_SLEEP_WAITING_FOR_SLEEP_ANIM:
         m_sitSleepFlags &= ~0x80000u;
         m_sitSleepFlags |= 0x40000u;
         break;
@@ -16510,15 +16510,15 @@ namespace PerkValueEvents {
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_WANT_TO_SIT = 1,
-    SIT_SLEEP_STATE_WAITING_FOR_SIT_ANIM = 2,
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_WANT_TO_SIT = 1,
+    SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
     SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_WANT_TO_STAND = 4,
-    SIT_SLEEP_STATE_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_STATE_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7,
-    SIT_SLEEP_STATE_WANT_TO_WAKE = 8
+    SIT_SLEEP_WANT_TO_STAND = 4,
+    SIT_SLEEP_WANT_TO_SLEEP = 5,
+    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
+    SIT_SLEEP_IS_SLEEPING = 7,
+    SIT_SLEEP_WANT_TO_WAKE = 8
 };
 
 
@@ -16581,7 +16581,7 @@ public:
 // src: PC_PDB_2019 0x140dc2ac0
 SIT_SLEEP_STATE Actor::DoGetSitSleepState() const
 {
-    SIT_SLEEP_STATE eState = SIT_SLEEP_STATE_NORMAL;
+    SIT_SLEEP_STATE eState = SIT_SLEEP_NORMAL;
     bool bsleeping = false;
     bool bplayedAnim = false;
     if (nInteractingState != 0 && pCurrentProcess) {
@@ -16595,15 +16595,15 @@ SIT_SLEEP_STATE Actor::DoGetSitSleepState() const
     switch (static_cast<int>(nInteractingState)) {
     case 1:
         if (bsleeping)
-            eState = bplayedAnim ? SIT_SLEEP_STATE_WAITING_FOR_SLEEP_ANIM : SIT_SLEEP_STATE_WANT_TO_SLEEP;
+            eState = bplayedAnim ? SIT_SLEEP_WAITING_FOR_SLEEP_ANIM : SIT_SLEEP_WANT_TO_SLEEP;
         else
-            eState = bplayedAnim ? SIT_SLEEP_STATE_WAITING_FOR_SIT_ANIM : SIT_SLEEP_STATE_WANT_TO_SIT;
+            eState = bplayedAnim ? SIT_SLEEP_WAITING_FOR_SIT_ANIM : SIT_SLEEP_WANT_TO_SIT;
         break;
     case 2:
-        eState = bsleeping ? SIT_SLEEP_STATE_IS_SLEEPING : SIT_SLEEP_STATE_IS_SITTING;
+        eState = bsleeping ? SIT_SLEEP_IS_SLEEPING : SIT_SLEEP_STATE_IS_SITTING;
         break;
     case 3:
-        eState = bsleeping ? SIT_SLEEP_STATE_WANT_TO_WAKE : SIT_SLEEP_STATE_WANT_TO_STAND;
+        eState = bsleeping ? SIT_SLEEP_WANT_TO_WAKE : SIT_SLEEP_WANT_TO_STAND;
         break;
     }
     }
@@ -20087,8 +20087,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -20194,7 +20194,7 @@ struct MovementTypeCanStrafeFunctor
     {
         const BGSMovementType* pMovementType = BGSMovementType::GetMovementTypeFromID(arID);
         rbCanStrafe = pMovementType && MovementUtils::CanStrafe(pMovementType->MaxSpeeds);
-        return rbCanStrafe ? BSContainer::kStop : BSContainer::kContinue;
+        return rbCanStrafe ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool& rbCanStrafe;
@@ -20219,14 +20219,14 @@ BSContainer::ForEachResult CanStrafeGraphVisitor::Actor_lambda_45bbf941_operator
             MovementTypeCanStrafeFunctor kFunctor(bresult);
             for (const BSFixedString& rID : *pMovementTypeIDs)
             {
-                if (kFunctor(rID) != BSContainer::kContinue)
+                if (kFunctor(rID) != BSContainer::Continue)
                 {
                     break;
                 }
             }
         }
     }
-    return bresult ? BSContainer::kStop : BSContainer::kContinue;
+    return bresult ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_45bbf941_operator_call
 

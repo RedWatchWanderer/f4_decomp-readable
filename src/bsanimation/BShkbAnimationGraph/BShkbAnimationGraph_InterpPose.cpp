@@ -104,7 +104,7 @@ class hkbGeneratorOutput
 
     enum TrackFlags
     {
-        TRACK_FLAG_SPARSE = 0x10
+        TRACK_FLAG_DISABLED = 0x10
     };
 
     struct TrackHeader
@@ -142,7 +142,7 @@ class hkbGeneratorOutput
     {
         if (m_tracks->m_masterHeader.m_numTracks <= aTrack)
             return false;
-        if (m_tracks->m_trackHeaders[aTrack].m_flags & TRACK_FLAG_SPARSE)
+        if (m_tracks->m_trackHeaders[aTrack].m_flags & TRACK_FLAG_DISABLED)
             return false;
         return true;
     }
@@ -150,7 +150,7 @@ class hkbGeneratorOutput
     {
         if (m_tracks->m_masterHeader.m_numTracks <= TRACK_POSE)
             return false;
-        if (m_tracks->m_trackHeaders[TRACK_POSE].m_flags & TRACK_FLAG_SPARSE)
+        if (m_tracks->m_trackHeaders[TRACK_POSE].m_flags & TRACK_FLAG_DISABLED)
             return false;
         return 0.0f < m_tracks->m_trackHeaders[TRACK_POSE].m_onFraction;
     }

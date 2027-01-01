@@ -414,14 +414,14 @@ class hknpWorld : public hkReferencedObject
 public:
     enum AdditionMode
     {
-        ADD_BODY_DO_NOT_ADD = 0,
+        DO_NOT_ADD_BODY = 0,
         ADD_BODY_NOW = 1,
-        ADD_BODY_DELAYED = 2
+        ADD_BODY_IN_NEXT_STEP = 2
     };
 
     enum AdditionFlagsEnum
     {
-        ADD_INACTIVE = 1
+        START_INACTIVE = 1
     };
 
     hknpBodyManager m_bodyManager;                           // 0x010
@@ -501,19 +501,19 @@ void hknpWorld::addBodies(const hknpBodyId* ids, int numIds, AdditionMode additi
     getBodyManager();
     hknpMotionManager& mm = m_motionManager;
 
-    if (numIds <= 0 || additionMode == ADD_BODY_DO_NOT_ADD)
+    if (numIds <= 0 || additionMode == DO_NOT_ADD_BODY)
     {
         return;
     }
 
     if (!m_deactivationEnabled)
     {
-        additionFlags.andWith(static_cast<hkUint8>(~ADD_INACTIVE));
+        additionFlags.andWith(static_cast<hkUint8>(~START_INACTIVE));
     }
 
-    if (additionMode == ADD_BODY_DELAYED)
+    if (additionMode == ADD_BODY_IN_NEXT_STEP)
     {
-        if (additionFlags.anyIsSet(ADD_INACTIVE))
+        if (additionFlags.anyIsSet(START_INACTIVE))
         {
             m_bodyManager.appendToPendingAddList(ids, numIds, hknpBodyManager::SCHEDULED_ADD_INACTIVE);
         }
@@ -557,7 +557,7 @@ void hknpWorld::addBodies(const hknpBodyId* ids, int numIds, AdditionMode additi
 
             flags |= hknpBody::IS_ADDED_TO_WORLD;
             body.m_flags = flags;
-            if (!additionFlags.anyIsSet(ADD_INACTIVE))
+            if (!additionFlags.anyIsSet(START_INACTIVE))
             {
                 registerBodyAtActiveList(id, body.m_motionId);
             }
@@ -590,7 +590,7 @@ void hknpWorld::addBodies(const hknpBodyId* ids, int numIds, AdditionMode additi
             query.m_bodies = m_bodyManager.m_bodies.begin();
             m_broadPhase->queryAabb(query, bodyIds);
 
-            if (!additionFlags.anyIsSet(ADD_INACTIVE) || (body.m_flags & hknpBody::IS_TRIGGER))
+            if (!additionFlags.anyIsSet(START_INACTIVE) || (body.m_flags & hknpBody::IS_TRIGGER))
             {
                 hkUint8 layer = hknpBSBroadPhaseConfigUtil::getBroadphaseLayerAsActive(body);
                 activateBodies(bodyIds, layer);
@@ -611,7 +611,7 @@ void hknpWorld::addBodies(const hknpBodyId* ids, int numIds, AdditionMode additi
 
     monitorSplitList("StAddToBroadPhase");
 
-    if (!additionFlags.anyIsSet(ADD_INACTIVE))
+    if (!additionFlags.anyIsSet(START_INACTIVE))
     {
         m_broadPhase->addBodies(ids, numIds, m_bodyManager.m_bodies.begin());
     }

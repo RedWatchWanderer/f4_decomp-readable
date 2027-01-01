@@ -742,7 +742,7 @@ struct EntryBase {
     StreamPtr pStream;
 };
 struct EntryDBBaseUtil {
-    enum RequestAction { NoAction, Load };
+    enum RequestAction { RA_NONE, RA_LOAD };
     ErrorCode DemandEntryAction(const char*, EntryBase*, StreamPtr&, RequestAction&, bool) const;
     static ErrorCode GetOrCreateEntryStream(EntryBase*, const char*, Location*, StreamPtr&);
 
@@ -771,12 +771,12 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
                 if (existing) {
                     arspStream.reset(existing);
                     eresult = Success;
-                    arResult = Load;
+                    arResult = RA_LOAD;
                     finished = true;
                 } else if (abSearchIfNoStream && GetOrCreateEntryStream(apEntry, apNameText,
                         pRootLocation, arspStream) == ::BSResource::EC_NONE) {
                     eresult = Success;
-                    arResult = Load;
+                    arResult = RA_LOAD;
                     finished = true;
                 } else {
                     unsigned previous = newCtrl;
@@ -788,7 +788,7 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
                         sleeper.Wait();
                         previous = witness;
                     }
-                    arResult = NoAction;
+                    arResult = RA_NONE;
                     finished = true;
                 }
             } else {
@@ -796,7 +796,7 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
             }
         } else if (state == 0x30000000 || state == 0x40000000) {
             eresult = Success;
-            arResult = NoAction;
+            arResult = RA_NONE;
             finished = true;
         } else if (state == 0x70000000) {
             sleeper.Wait();
@@ -965,7 +965,7 @@ struct EntryBase {
     StreamPtr pStream;
 };
 struct EntryDBBaseUtil {
-    enum LoadFromQueueAction { NoAction, Release, Load };
+    enum LoadFromQueueAction { LFQA_NONE, LFQA_RELEASE, LFQA_LOAD };
     LoadFromQueueAction LoadEntryFromQueueAction(const char*, EntryBase*, StreamPtr&, bool);
     static ErrorCode GetOrCreateEntryStream(EntryBase*, const char*, Location*, StreamPtr&);
 
@@ -979,7 +979,7 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
     const char* apNameText, EntryBase* apEntry, StreamPtr& arspStream, bool abSkipIfBusy) {
     unsigned expected = apEntry->Ctrl.load();
     BSSafeSleep sleeper;
-    LoadFromQueueAction action = NoAction;
+    LoadFromQueueAction action = LFQA_NONE;
     bool bdone = false;
     unsigned current = expected;
     unsigned state = expected & EntryBase::stateMask;
@@ -990,7 +990,7 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
         } else if (expected == 0x30000001) {
             current = apEntry->Ctrl.compareExchange(expected, 0x40000000);
             if (current == expected) {
-                action = Release;
+                action = LFQA_RELEASE;
                 bdone = true;
             }
         } else if (state == 0x10000000 || state == 0x20000000) {
@@ -1001,10 +1001,10 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
             if (current == expected) {
                 if (apEntry->pStream.pPtr) {
                     arspStream = apEntry->pStream;
-                    action = Load;
+                    action = LFQA_LOAD;
                     bdone = true;
                 } else if (GetOrCreateEntryStream(apEntry, apNameText, pRootLocation, arspStream) == ::BSResource::EC_NONE) {
-                    action = Load;
+                    action = LFQA_LOAD;
                     bdone = true;
                 } else {
                     unsigned previous = reserved;
@@ -1065,8 +1065,8 @@ namespace BSResource
     {
         enum LoadFromQueueAction
         {
-            kKeep = 0,
-            kRemove = 1
+            LFQA_NONE = 0,
+            LFQA_RELEASE = 1
         };
 
         static LoadFromQueueAction PostLoadEntryFromQueueAction(EntryBase* apEntry);
@@ -1075,7 +1075,7 @@ namespace BSResource
     // src: PC_PDB_2019 0x141b6e080
     EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::PostLoadEntryFromQueueAction(EntryBase* apEntry)
     {
-        LoadFromQueueAction action = kKeep;
+        LoadFromQueueAction action = LFQA_NONE;
         bool done = false;
         unsigned int ctrl = apEntry->Ctrl.value;
         do
@@ -1087,7 +1087,7 @@ namespace BSResource
                 previous = apEntry->Ctrl.CompareExchange(0x40000000, ctrl);
                 if (previous == ctrl)
                 {
-                    action = kRemove;
+                    action = LFQA_RELEASE;
                     done = true;
                 }
             }
@@ -1291,7 +1291,7 @@ struct EntryBase
 
 enum RequestAction
 {
-    REQUEST_NONE = 0,
+    RA_NONE = 0,
     RA_LOAD = 1
 };
 
@@ -1303,7 +1303,7 @@ struct EntryDBBaseUtil
 // src: PC_PDB_2019 0x141b6e290
 RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
 {
-    RequestAction eresult = REQUEST_NONE;
+    RequestAction eresult = RA_NONE;
     unsigned int sleeper = 0;
     bool bdone = false;
     unsigned int uiOld = apEntry->Ctrl.value;
@@ -1327,7 +1327,7 @@ RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
             {
             case 0x30000000u:
             case 0x40000000u:
-                eresult = REQUEST_NONE;
+                eresult = RA_NONE;
                 bdone = true;
                 break;
             case 0x70000000u:
@@ -1493,7 +1493,7 @@ namespace BSResource
 
     struct EntryDBBaseUtil
     {
-        enum TryFailAction { kDefaultAction, kTransitionAction }; // names inferred
+        enum TryFailAction { TFA_NONE, TFA_RELEASE }; // names inferred
         static TryFailAction ForceWaitAction(EntryBase* apEntry, IEntryDB& arIEntryDB);
     };
 
@@ -1504,13 +1504,13 @@ namespace BSResource
         bool bdone = false;
         unsigned int oldCtrl = apEntry->Ctrl.value & 0x7FFFFFFF;
         unsigned int state = oldCtrl & 0x70000000;
-        TryFailAction action = kDefaultAction;
+        TryFailAction action = TFA_NONE;
         unsigned int observed = oldCtrl;
         do {
             if (oldCtrl == 0x30000000) {
                 observed = apEntry->Ctrl.CompareExchange(0x40000000, oldCtrl);
                 if (observed == oldCtrl) {
-                    action = kTransitionAction;
+                    action = TFA_RELEASE;
                     bdone = true;
                 }
             } else if (state == 0x10000000 || state == 0x20000000) {

@@ -62,8 +62,8 @@ struct TESWaitStartEvent
 // src: PC_PDB_2019
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -213,7 +213,7 @@ BSEventNotifyControl GameScript::WaitEventHandler::ProcessEvent(const TESWaitSta
     WaitStopArgumentsFunctor functor = { &arEvt, this };
     BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> argFunctor(functor);
     EventManager.Broadcast(*spVM, sOnPlayerWaitStartEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent
 
@@ -268,8 +268,8 @@ struct TESWaitStopEvent
 // src: PC_PDB_2019
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 // src: PC_PDB_2019 (BSTEventSink<Event>)
@@ -424,7 +424,7 @@ BSEventNotifyControl GameScript::WaitEventHandler::ProcessEvent(const TESWaitSto
     WaitStopArgumentsFunctor functor = { &arEvt, this };
     BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> argFunctor(functor);
     EventManager.Broadcast(*spVM, sOnPlayerWaitStopEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStopEvent
 

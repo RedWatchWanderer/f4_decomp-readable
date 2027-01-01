@@ -76,7 +76,7 @@ public:
   typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant>
       ImmediateId;
   ImmediateId m_immediateId;
-  enum FlagsEnum { WANT_RUNTIME = 1, IS_IMMEDIATE = 2, IS_BREAKABLE = 0x80 };
+  enum FlagsEnum { IS_EXPORTABLE = 1, IS_IMMEDIATE = 2, IS_BREAKABLE = 0x80 };
   typedef hkFlags<FlagsEnum, hkUint8> Flags;
   Flags m_flags;
   hkUint8 m_type;
@@ -111,9 +111,9 @@ public:
     m_flags = flags;
     m_flags.clear(IS_IMMEDIATE);
     if (data->getType() == hkpConstraintData::BREAKABLE)
-      m_flags.orWith(IS_BREAKABLE | WANT_RUNTIME);
+      m_flags.orWith(IS_BREAKABLE | IS_EXPORTABLE);
     hkpConstraintData::RuntimeInfo runtime;
-    data->getRuntimeInfo(m_flags.get(WANT_RUNTIME), runtime);
+    data->getRuntimeInfo(m_flags.get(IS_EXPORTABLE), runtime);
     m_numSolverResults = static_cast<hkUint8>(runtime.m_numSolverResults);
     m_runtime = 0;
     unsigned runtimeSize = runtime.m_sizeOfExternalRuntime;
@@ -416,16 +416,16 @@ class hkpConstraintData : public hkReferencedObject
 public:
     enum ConstraintType
     {
-        CONSTRAINT_TYPE_BALL_AND_SOCKET = 0,
-        CONSTRAINT_TYPE_WHEEL           = 1,
-        CONSTRAINT_TYPE_LIMITED_HINGE   = 2,
+        CONSTRAINT_TYPE_BALLANDSOCKET = 0,
+        CONSTRAINT_TYPE_HINGE           = 1,
+        CONSTRAINT_TYPE_LIMITEDHINGE   = 2,
         CONSTRAINT_TYPE_RAGDOLL         = 7,
-        CONSTRAINT_TYPE_FIXED           = 8,
-        CONSTRAINT_TYPE_STIFF_SPRING    = 9,
-        CONSTRAINT_TYPE_POINT_TO_PLANE  = 10,
-        CONSTRAINT_TYPE_HINGE           = 11,
-        CONSTRAINT_TYPE_PRISMATIC       = 12,
-        CONSTRAINT_TYPE_PULLEY          = 13
+        CONSTRAINT_TYPE_STIFFSPRING           = 8,
+        CONSTRAINT_TYPE_WHEEL    = 9,
+        CONSTRAINT_TYPE_GENERIC  = 10,
+        CONSTRAINT_TYPE_CONTACT           = 11,
+        CONSTRAINT_TYPE_BREAKABLE       = 12,
+        CONSTRAINT_TYPE_MALLEABLE          = 13
     };
 
     virtual int getType() const;                                // +0x20
@@ -495,8 +495,8 @@ void hknpConstraint::_initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpCons
 
     m_atoms = constraintInfo.m_atoms;
 
-    if (data->getType() == hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC ||
-        data->getType() == hkpConstraintData::CONSTRAINT_TYPE_PULLEY)
+    if (data->getType() == hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE ||
+        data->getType() == hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE)
     {
         m_type = (unsigned char)((const hkpWrappedConstraintData*)data)->getWrappedConstraint()->getType();
     }

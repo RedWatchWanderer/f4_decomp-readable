@@ -2352,8 +2352,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2379,7 +2379,7 @@ namespace BGSSaveLoadGameUtil
                 a.p->DecRefCount();
             }
 
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 }
@@ -3256,8 +3256,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3266,7 +3266,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3315,7 +3315,7 @@ struct GatherSaveFormsFunctor {
     BSContainer::ForEachResult operator()(uint32_t& formID, BGSFormChanges& changes)
     {
         forms.BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges(formID, changes);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     SaveFormArray forms;
@@ -3341,8 +3341,8 @@ void FormChangesTable::BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor<Ga
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -4576,8 +4576,8 @@ namespace BSContainer
 {
     enum ForEachResult : int
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4628,7 +4628,7 @@ BSContainer::ForEachResult GatherChangedFormsFunctor::GatherChangedFormsFunctor_
             slot->first = auiFormID; slot->second = uiFlags;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GatherChangedFormsFunctor_operator_call
 

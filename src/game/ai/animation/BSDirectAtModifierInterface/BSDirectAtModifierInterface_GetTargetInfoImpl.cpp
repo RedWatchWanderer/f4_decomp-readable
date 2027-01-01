@@ -207,11 +207,11 @@ public:
     // Enumerator names describe how this function treats each value.
     enum CONTEXT
     {
-        CONTEXT_NONE,
-        CONTEXT_HEADTRACK,
-        CONTEXT_LOOK_A,
-        CONTEXT_LOOK_B,
-        CONTEXT_LOOK_C
+        None,
+        BlockAnticipate,
+        BowAttack,
+        GunAttack,
+        MagicAttack
     };
 };
 
@@ -262,8 +262,8 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
         return;
     Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
     if (pactor) {
-        if (aContext != BSDirectAtModifier::CONTEXT_HEADTRACK) {
-            if (aContext >= BSDirectAtModifier::CONTEXT_LOOK_A && aContext <= BSDirectAtModifier::CONTEXT_LOOK_C) {
+        if (aContext != BSDirectAtModifier::BlockAnticipate) {
+            if (aContext >= BSDirectAtModifier::BowAttack && aContext <= BSDirectAtModifier::MagicAttack) {
                 NiPoint3 target(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
                 if (pactor == TESObjectREFR_pPlayerRefr) {
                     Actor* player = pPlayer_2;

@@ -2952,8 +2952,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3032,7 +3032,7 @@ struct lambda_7d2858143696d6319ecb06ce2ba626af
 {
     __forceinline BSContainer::ForEachResult operator()(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> spInteraction) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (spInteraction) {
             if (spInteraction->GetInteractMethod() == RefrInteraction::kPassenger)
                 result = Actor_Interaction_lambda_1947092a_operator_call(pCheck, spInteraction.pObject);
@@ -3067,10 +3067,10 @@ public:
     __forceinline BSContainer::ForEachResult ForEachIn(iterator aIt, const F& functor) const
     {
         T* aEnd = end().pItem;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (; aIt.pItem != aEnd; ++aIt) {
             result = functor(*aIt);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;

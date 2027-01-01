@@ -91,7 +91,7 @@ template <class T> class BSTSingletonSDM {
 public:
   ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_UI3DSceneManager = 0; }
 };
-enum INTERFACE_LIGHT_SCHEME { kNone, kSchemeCount = 8 };
+enum INTERFACE_LIGHT_SCHEME { ILS_NONE, kSchemeCount = 8 };
 class UI3DSceneManager : public BSTSingletonSDM<UI3DSceneManager> {
 public:
   unsigned char singletonStorage;
@@ -109,7 +109,7 @@ public:
 };
 // src: PC_PDB_2019 0x1412b6090
 UI3DSceneManager::~UI3DSceneManager() throw() {
-  if (eLightScheme != kNone && LightingSchemes[eLightScheme])
+  if (eLightScheme != ILS_NONE && LightingSchemes[eLightScheme])
     LightingSchemes[eLightScheme]->ClearLights();
   for (unsigned scheme = 0; scheme < kSchemeCount; ++scheme) {
     if (LightingSchemes[scheme])
@@ -280,7 +280,7 @@ void UI3DSceneManager::DetachChild(BSGeometry* apDetachChild, int aeLightScheme)
 // @f4 0x1412b6940  game/interface/UI3DSceneManager.cpp:342
 namespace ns_UI3DSceneManager_PopLightScheme {
 enum INTERFACE_LIGHT_SCHEME {
-    kLightScheme_None = 0
+    ILS_NONE = 0
 };
 
 struct BSShaderAccumulator;
@@ -335,7 +335,7 @@ public:
 
 // src: PC_PDB_2019 0x1412b6940
 void UI3DSceneManager::PopLightScheme(INTERFACE_LIGHT_SCHEME aeScheme) {
-    INTERFACE_LIGHT_SCHEME eNewScheme = kLightScheme_None;
+    INTERFACE_LIGHT_SCHEME eNewScheme = ILS_NONE;
 
     for (INTERFACE_LIGHT_SCHEME* it = LightSchemeStackA.rbegin(); it != LightSchemeStackA.rend(); --it) {
         if (*it == aeScheme) {
@@ -348,7 +348,7 @@ void UI3DSceneManager::PopLightScheme(INTERFACE_LIGHT_SCHEME aeScheme) {
         eNewScheme = LightSchemeStackA.back();
     }
 
-    if (eLightScheme != kLightScheme_None) {
+    if (eLightScheme != ILS_NONE) {
         MenuLight* pLight = LightingSchemes[eLightScheme];
         if (pLight) {
             pLight->ClearLights();

@@ -1016,8 +1016,8 @@ struct hknpMotionPropertiesId
 
 enum COL_LAYER
 {
-    COL_LAYER_UNIDENTIFIED = 0,
-    COL_LAYER_TRANSPARENT_WALL = 8,
+    L_UNIDENTIFIED = 0,
+    L_BIPED = 8,
     L_CHARCONTROLLER = 0x1e,
     L_BIPED_NO_CC = 0x21
 };
@@ -1323,7 +1323,7 @@ namespace BGSBodyPartDefs
     enum LIMB_ENUM
     {
         LIMB_NONE = -1,
-        LIMB_18 = 0x12
+        LIMB_ROOT = 0x12
     };
 }
 
@@ -1531,7 +1531,7 @@ void Actor::MoveHavok(bool abForceRec)
         bhkWorldWriteLock lock(pworld);
         pCurrentProcess->GetPoseBound()->VSlot045(pworld);
         const unsigned int uigroup = GetCharControllerFilter(this).GetSystemGroup();
-        const CFilter poseBoundFilter(COL_LAYER_TRANSPARENT_WALL, uigroup);
+        const CFilter poseBoundFilter(L_BIPED, uigroup);
         pCurrentProcess->GetPoseBound()->SetCollisionFilterInfo(poseBoundFilter);
         CollisionGroupVisitor groupVisitor = { pworld, uigroup };
         BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(pav, groupVisitor);
@@ -1564,7 +1564,7 @@ void Actor::MoveHavok(bool abForceRec)
 
         if (!bmoveBodies && (!bchangingWorlds || !bhasWorld))
         {
-            BGSBodyPartDefs::LIMB_ENUM elimb = BGSBodyPartDefs::LIMB_18;
+            BGSBodyPartDefs::LIMB_ENUM elimb = BGSBodyPartDefs::LIMB_ROOT;
             NiAVObject* pobject = ActorUtils::GetBodyPart3D(*this, elimb, false, false);
             if (!pobject)
                 pobject = TESObjectREFR::Get3D();

@@ -51,7 +51,7 @@ template<class T, bool Copyable = true> struct Optional {
 
 using _impl::FixedString;
 using _impl::FixedVector;
-enum Platform { Android, XboxOne, PlayStation4, Windows, IOS, Linux, BNet, NintendoNetwork };
+enum Platform { Android, XboxOne, PlayStation4, WINDOWS, IOS, LINUX, BNET, NINTENDONETWORK };
 class UgcEditInfo {
 public:
     FixedString<128> m_title;
@@ -176,11 +176,11 @@ inline const char *PlatformName(Platform platform) {
     case Android: return "ANDROID";
     case XboxOne: return "XB1";
     case PlayStation4: return "PS4";
-    case Windows: return "WINDOWS";
+    case WINDOWS: return "WINDOWS";
     case IOS: return "iOS";
-    case Linux: return "LINUX";
-    case BNet: return "BNET";
-    case NintendoNetwork: return "NINTENDONETWORK";
+    case LINUX: return "LINUX";
+    case BNET: return "BNET";
+    case NINTENDONETWORK: return "NINTENDONETWORK";
     default: return "";
     }
 }

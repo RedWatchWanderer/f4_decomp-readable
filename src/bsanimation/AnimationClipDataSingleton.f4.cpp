@@ -242,8 +242,8 @@ template <class T> class BSTEventSource;
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,   // names are guesses
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,   // names are guesses
+    Stop = 1
 };
 
 template <class T>
@@ -400,8 +400,8 @@ namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationDataSetupEvent {
 
 enum BSEventNotifyControl
 {
-    kEventContinue = 0,
-    kEventStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 struct AnimationDataSetupEvent;
@@ -602,7 +602,7 @@ BSEventNotifyControl AnimationClipDataSingleton::ProcessEvent(
         } while (cursor != end);
     }
 
-    return kEventContinue;
+    return Continue;
 }
 }   // namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationDataSetupEvent
 

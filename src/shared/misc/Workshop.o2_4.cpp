@@ -200,10 +200,10 @@ class Workshop
 public:
     enum StartWorkshopStatus : uint8_t
     {
-        kNone = 0,
-        kStarted = 1,
-        kAlreadyOwned = 2,
-        kBlocked = 3
+        OK = 0,
+        NO_NEARBY_WORKSHOP = 1,
+        ALREADY_IN_WORKSHOP_MODE = 2,
+        ACTIVATION_BLOCKED = 3
     };
 
     static TESObjectREFR* FindNearbyWorkshop(StartWorkshopStatus& arStatus);
@@ -219,15 +219,15 @@ extern "C" bool PlayerCharacter_IsGodMode();
 // src: PC_PDB_2019 0x1401ee670
 TESObjectREFR* Workshop::FindNearbyWorkshop(StartWorkshopStatus& arStatus)
 {
-    arStatus = kStarted;
+    arStatus = NO_NEARBY_WORKSHOP;
     TESObjectREFR* pworkshop = Workshop_FindNearestValidWorkshop(*pPlayer_2);
     if (pworkshop) {
         if (Workshop_bEnabled != 0) {
-            arStatus = kAlreadyOwned;
+            arStatus = ALREADY_IN_WORKSHOP_MODE;
         } else if (TESObjectREFR_IsActivationBlocked(pworkshop) && !PlayerCharacter_IsGodMode()) {
-            arStatus = kBlocked;
+            arStatus = ACTIVATION_BLOCKED;
         } else {
-            arStatus = kNone;
+            arStatus = OK;
         }
     }
     return pworkshop;
@@ -6616,8 +6616,8 @@ struct PowerUtils_PowerGrid
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // src: PC_PDB_2019 (the lambda's captures)
@@ -6640,7 +6640,7 @@ ForEachResult Workshop_lambda_1e2e2f32_operator_call(const RadiatorTargetCapture
         if (bInList)
             *apCaptures->presult = pRef;
     }
-    return *apCaptures->presult == 0 ? kContinue : kStop;
+    return *apCaptures->presult == 0 ? Continue : Stop;
 }
 }   // namespace ns_Workshop_lambda_1e2e2f32_operator_call
 
@@ -6918,7 +6918,7 @@ uint64_t Workshop_lambda_582241a6_operator_call(uint64_t self, uint64_t auiFormI
 // @f4 0x1402030e0  shared/misc/Workshop.cpp:3246
 namespace ns_Workshop_lambda_a3113fde_operator_call {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace PowerUtils {
@@ -7031,7 +7031,7 @@ BSContainer::ForEachResult GridAdjacencyVisitor::Workshop_lambda_a3113fde_operat
     if (storage.callback)
         storage.callback->operations->destroy(storage.callback, storage.callback != static_cast<void*>(&storage.buffer));
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_a3113fde_operator_call
 
@@ -7358,8 +7358,8 @@ struct GridConnection {
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -7460,7 +7460,7 @@ found:
             added->third = extra;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_0fbe6c20_operator_call
 
@@ -13044,8 +13044,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -13170,7 +13170,7 @@ BSContainer::ForEachResult WorkshopRequirementLineFunctor::Workshop_lambda_6ce5c
         FormatTextBuffer(cbuffer, 256, "\n%s (%u/%u)", TESFullName::GetFullName(apForm), uihasCount, uiRequired);
         strcat_s(pText, 1024, cbuffer);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_6ce5cb09_operator_call
 
@@ -14804,7 +14804,7 @@ namespace ns_Workshop_lambda_7a779191_operator_call {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace PowerUtils
@@ -14833,7 +14833,7 @@ BSContainer::ForEachResult Workshop_lambda_7a779191_operator_call_Lambda::Worksh
     abRemove = arGrid->QSize() == 0;
     if (abRemove)
         delete arGrid;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_7a779191_operator_call
 
@@ -15598,8 +15598,8 @@ struct GridConnection {
 };
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct SplineCollector {
@@ -15631,7 +15631,7 @@ ForEachResult SplineCollector::Workshop_lambda_9656ec23_operator_call(const Grid
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_Workshop_lambda_9656ec23_operator_call
 
@@ -16309,8 +16309,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -16346,11 +16346,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -16393,7 +16393,7 @@ struct AddComponentFunctor
     BSContainer::ForEachResult operator()(BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>& arComponent) const
     {
         Workshop::AggregateItemAndCount(rItems, arComponent.first, arComponent.second.i);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

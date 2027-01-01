@@ -60,7 +60,7 @@ public:
         VT_Int       = 3,
         VT_UInt      = 4,
         VT_Number    = 5,
-        VT_String    = 10,
+        VT_DisplayObject    = 10,
         VT_Object    = 13
     };
 

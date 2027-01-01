@@ -17,8 +17,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -85,7 +85,7 @@ struct FindFurnitureForParent
 
     __forceinline BSContainer::ForEachResult operator()(const ConnectPointParentPointer& spParent) const throw()
     {
-        BSContainer::ForEachResult result = BSContainer::FER_CONTINUE;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         TESForm* form = spParent.pPtr ? TESForm_GetFormByEditorID_BSFixedString(spParent.pPtr->Name) : 0;
         *ppFurniture = form ? (form->cFormType == 4 ? form : 0) : 0;
         if (*ppFurniture)
@@ -104,7 +104,7 @@ struct FindFurnitureForParent
                 BSTArray_ForEach_lambda_6b1d99af(&static_cast<ExtraRefrInteraction*>(extra)->interactions, findSeat);
             }
             if (*ppFurniture)
-                result = BSContainer::FER_STOP;
+                result = BSContainer::Stop;
         }
         return result;
     }
@@ -127,13 +127,13 @@ typedef ArrayConstIter<ConnectPointParentPointer> ParentIter;
 // src: PC_PDB_2019 0x1409c7540
 BSContainer::ForEachResult BSTArray_ForEach_lambda_e3bec4de(const ConnectPointParentArray* array, const FindFurnitureForParent& functor) throw()
 {
-    BSContainer::ForEachResult result = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     ParentIter it(array->size == 0 ? 0 : static_cast<const ConnectPointParentPointer*>(array->QBuffer()));
     ParentIter end(array->size == 0 ? 0 : static_cast<const ConnectPointParentPointer*>(array->QBuffer()) + array->size);
     for (; it != end; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::FER_CONTINUE)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

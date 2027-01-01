@@ -63,7 +63,7 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> LocalFn;
 } // namespace BSPlatform
@@ -97,7 +97,7 @@ public:
 BNetResult BSModsManager::GetCategoriesList(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arCategories, bool abUseCacheIfAvailable) {
     BNetResult eresult = static_cast<BNetResult>(4);
     arCategories.Clear();
-    BNetResult ret = kBNetResult_OK;
+    BNetResult ret = BNET_SUCCESS;
     if (IsReady()) {
         if (CachedCategories.iSize != 0 && abUseCacheIfAvailable) {
             BSTArray_CopyTo_BSStringT(&CachedCategories, &arCategories);

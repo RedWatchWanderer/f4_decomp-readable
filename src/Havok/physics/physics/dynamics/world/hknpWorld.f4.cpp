@@ -4455,8 +4455,8 @@ public:
 class hknpWorld : public hkReferencedObject
 {
 public:
-	enum AdditionMode { START_DEACTIVATED = 0, DEFAULT_ADDITION = 1 };
-	enum AdditionFlagsEnum { ACTIVATE_NEW_BODIES = 1 };
+	enum AdditionMode { DO_NOT_ADD_BODY = 0, ADD_BODY_NOW = 1 };
+	enum AdditionFlagsEnum { START_INACTIVE = 1 };
 	typedef hkFlags<AdditionFlagsEnum, unsigned char> AdditionFlags;
 
 	void addBodies(const hknpBodyId* ids, int numIds, AdditionMode mode, AdditionFlags flags);
@@ -4481,9 +4481,9 @@ void hknpWorld::commitAddBodies()
 	GetCheck().acquireReadAccess();
 	GetCheck().releaseReadAccess();
 	if (m_bodyManager.m_bodiesToAddAsActive.getSize())
-		addBodies(m_bodyManager.m_bodiesToAddAsActive.begin(), m_bodyManager.m_bodiesToAddAsActive.getSize(), DEFAULT_ADDITION, AdditionFlags(0));
+		addBodies(m_bodyManager.m_bodiesToAddAsActive.begin(), m_bodyManager.m_bodiesToAddAsActive.getSize(), ADD_BODY_NOW, AdditionFlags(0));
 	if (m_bodyManager.m_bodiesToAddAsInactive.getSize())
-		addBodies(m_bodyManager.m_bodiesToAddAsInactive.begin(), m_bodyManager.m_bodiesToAddAsInactive.getSize(), DEFAULT_ADDITION, AdditionFlags(1));
+		addBodies(m_bodyManager.m_bodiesToAddAsInactive.begin(), m_bodyManager.m_bodiesToAddAsInactive.getSize(), ADD_BODY_NOW, AdditionFlags(1));
 	m_bodyManager.clearPendingAddLists();
 }
 }   // namespace ns_hknpWorld_commitAddBodies
@@ -5010,7 +5010,7 @@ class hknpBodyManager
 				ADD_ACTIVE = 0x1,
 				ADD_INACTIVE = 0x4,
 				REBUILD_MASS_PROPERTIES = 0x8,
-				REMOVE = 0x10,          // src: reasoned
+				DESTROYED = 0x10,          // src: reasoned
 				MOVED_STATIC = 0x20
 			};
 
@@ -5161,7 +5161,7 @@ void hknpWorld::destroyBodies(const hknpBodyId* bodyIds, int numBodies, hknpActi
 			change->m_bodyId = bodyId;
 		}
 
-		change->m_scheduledBodyFlags.orWith(hknpBodyManager::ScheduledBodyChange::REMOVE);
+		change->m_scheduledBodyFlags.orWith(hknpBodyManager::ScheduledBodyChange::DESTROYED);
 		++m_bodyManager.m_numMarkedBodies;
 	}
 
@@ -6086,7 +6086,7 @@ struct hknpCollisionFlags : public hkFlags<void, int>
 class hknpBody
 {
 public:
-    enum Flags { IS_STATIC = 1, IS_KEYFRAMED = 8 };
+    enum Flags { IS_STATIC = 1, IS_ACTIVE = 8 };
 
     hkUint8 m_pad0[0x40];
     hknpCollisionFlags m_flags;
@@ -6160,7 +6160,7 @@ void hknpWorld::activateBodies(const hkArrayBase<hknpBodyId>& bodyIds, hkUint8 b
     {
         const hknpBodyId bodyId = bodyIds[i];
         const hknpBody& body = m_bodies[int(bodyId.value())];
-        if ((body.m_flags & hknpCollisionFlags(hknpBody::IS_STATIC | hknpBody::IS_KEYFRAMED)) == hknpCollisionFlags(0) && body.m_motionId != 0xffff &&
+        if ((body.m_flags & hknpCollisionFlags(hknpBody::IS_STATIC | hknpBody::IS_ACTIVE)) == hknpCollisionFlags(0) && body.m_motionId != 0xffff &&
             hknpBSBroadPhaseConfigUtil::isCollisionEnabled(broadphaseLayer, hknpBSBroadPhaseConfigUtil::getBroadphaseLayer(body)))
         {
             m_deactivationManager->markBodyForActivation(bodyId);
@@ -7028,7 +7028,7 @@ struct hknpBodyId
 
 struct hknpEventType
 {
-    enum Enum { DUMMY };
+    enum Enum { CONVEX };
 };
 
 struct hknpEventSignal;

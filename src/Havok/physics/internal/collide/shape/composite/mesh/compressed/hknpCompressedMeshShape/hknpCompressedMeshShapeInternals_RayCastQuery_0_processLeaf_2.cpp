@@ -247,7 +247,7 @@ struct hknpCollisionQueryType
 		UNDEFINED,
 		RAY_CAST,
 		SHAPE_CAST,
-		POINT,
+		POINT_QUERY,
 		GET_CLOSEST_POINTS,
 		QUERY_AABB
 	};
@@ -670,7 +670,7 @@ struct hkcdRayQueryFlags
 		DISABLE_BACK_FACING_TRIANGLE_HITS = 1 << 0,
 		DISABLE_FRONT_FACING_TRIANGLE_HITS = 1 << 1,
 		ENABLE_INSIDE_HITS = 1 << 2,
-		CHECK_DEGENERATE_TRIANGLES = 1 << 3
+		ENABLE_EXTRA_TRIANGLE_BEVELPLANES = 1 << 3
 	};
 
 	// src: Havok 2014.1 Geometry/Internal/Types/hkcdRay.inl:48-54
@@ -704,8 +704,8 @@ struct hkcdRayCastResult
 enum hkcdRayCastCapsuleHitType
 {
 	HK_CD_RAY_CAPSULE_NONE,
-	HK_CD_RAY_CAPSULE_SPHERE0,
-	HK_CD_RAY_CAPSULE_SPHERE1,
+	HK_CD_RAY_CAPSULE_CAP0,
+	HK_CD_RAY_CAPSULE_CAP1,
 	HK_CD_RAY_CAPSULE_BODY
 };
 
@@ -768,7 +768,7 @@ namespace hkcdRayCastTriangle
 		hit |= side >> volumes.greater(tolerances).getMask<hkVector4ComparisonMask::MASK_XYZ>();
 		hit = hit & (flags.get() ^ 3) & side;
 
-		if (!flags.anyIsSet(hkcdRayQueryFlags::CHECK_DEGENERATE_TRIANGLES))
+		if (!flags.anyIsSet(hkcdRayQueryFlags::ENABLE_EXTRA_TRIANGLE_BEVELPLANES))
 		{
 			return hit;
 		}
@@ -1062,7 +1062,7 @@ static __forceinline hkcdRayCastResult hkcdRayCastCapsule(
 			hkSimdFloat32 invFraction; invFraction.setSub(hkSimdFloat32::getConstant<HK_QUADREAL_1>(), fraction);
 			invFraction.setMul(invFraction, invScale);
 			fractionInOut->setSelect(isInverseRay, invFraction, fraction);
-			*hitTypeOut = mask.anyIsSet() ? HK_CD_RAY_CAPSULE_SPHERE0 : HK_CD_RAY_CAPSULE_SPHERE1;
+			*hitTypeOut = mask.anyIsSet() ? HK_CD_RAY_CAPSULE_CAP0 : HK_CD_RAY_CAPSULE_CAP1;
 			return success;
 		}
 		return hkcdRayCastResult::NO_HIT;

@@ -885,7 +885,7 @@ bool BSInputEnableManager_lambda_3abba1c1_operator_call::operator()(unsigned int
 namespace ns_BSTArray_ForEach_BSInputEnableLayer {
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; 1 keeps going)
+    enum ForEachResult { Stop = 0, Continue = 1 };   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; 1 keeps going)
 }
 
 class BSInputEnableLayer;
@@ -964,7 +964,7 @@ struct LocalLambda   // src: reasoned (stands for <lambda_0f518b3e0ef6b254e04ff3
     {
         if (arspLayer->uiRefCount <= 1)
             rspLayer = arspLayer;
-        return rspLayer.get() == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return rspLayer.get() == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -986,11 +986,11 @@ template <class T, class A>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, A>::ForEach(const F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;   // src: reasoned (local name)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;   // src: reasoned (local name)
     for (T& rElement : *this)   // src: reasoned (local name)
     {
         eResult = functor(rElement);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;

@@ -82,8 +82,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -113,7 +113,7 @@ struct lambda_a9339ce2bcea7d1e2378343965cdf82e
 {
     BSContainer::ForEachResult operator()(const StaticAvoidNode& arNode) const
     {
-        return (*arFunctor)(arNode) ? BSContainer::kStop : BSContainer::kContinue;
+        return (*arFunctor)(arNode) ? BSContainer::Stop : BSContainer::Continue;
     }
 
     const CheckLocationBlockedPredicate* arFunctor;   // 0x00
@@ -138,12 +138,12 @@ template <>
 template <>
 BSContainer::ForEachResult AvoidNodeArray::ForEach<Functor>(const Functor& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (StaticAvoidNode* pIt = begin(), *pEnd = end(); pIt != pEnd; ++pIt)
     {
-        if (functor(*pIt) == BSContainer::kStop)
+        if (functor(*pIt) == BSContainer::Stop)
         {
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
             break;
         }
     }

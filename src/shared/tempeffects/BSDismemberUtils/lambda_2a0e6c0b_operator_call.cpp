@@ -341,7 +341,7 @@ template <int Alignment>
 struct BSTObjectArenaScrapAlignAlloc : BSTObjectArenaScrapAllocBase
 {
 };
-namespace BSContainer { enum ForEachResult { Continue = 0 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0 }; }
 template <typename T, typename Allocator, int BufferCount>
 class BSTObjectArena : Allocator
 {

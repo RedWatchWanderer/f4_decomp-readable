@@ -24,8 +24,8 @@ class hkGeometryUtils
 public:
     enum GetGeometryInsideAabbMode
     {
-        RESERVE_OUTPUT,
-        WRITE_OUTPUT
+        MODE_PRESIZE_ARRAYS,
+        MODE_COPY_DATA
     };
 
     static hkResult getGeometryInsideAabb(const hkGeometry& input, hkGeometry& output, const hkAabb& aabb,
@@ -67,11 +67,11 @@ hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeome
             }
             vertexRemap[index] = numVertices;
             ++numVertices;
-            if (mode == WRITE_OUTPUT) {
+            if (mode == MODE_COPY_DATA) {
                 geometryOut.m_vertices.pushBack(verts[corner]);
             }
         }
-        if (mode == WRITE_OUTPUT) {
+        if (mode == MODE_COPY_DATA) {
             hkGeometry::Triangle& remapped = geometryOut.m_triangles.expandOne();
             remapped.m_indices[0] = vertexRemap[triangle.m_indices[0]];
             remapped.m_indices[1] = vertexRemap[triangle.m_indices[1]];
@@ -80,7 +80,7 @@ hkResult hkGeometryUtils::getGeometryInsideAabb(const hkGeometry& input, hkGeome
         }
     }
 
-    if (mode == RESERVE_OUTPUT) {
+    if (mode == MODE_PRESIZE_ARRAYS) {
         const hkResult reserveTriangles = geometryOut.m_triangles.reserve(numTriangles);
         if (reserveTriangles != HK_SUCCESS) {
             return HK_FAILURE;

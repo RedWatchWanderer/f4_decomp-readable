@@ -351,11 +351,11 @@ namespace MovementPathManagerAgentReturnData
 {
     enum AGENT_RESULT
     {
-        AGENT_CONTINUE = 0,
-        AGENT_FAILED = 1,
-        AGENT_WAIT = 2,
-        AGENT_REPATH = 3,
-        AGENT_FAILED_NO_PATH = 4
+        CONTINUE_PATHING = 0,
+        SHOULD_STOP = 1,
+        SHOULD_WAIT = 2,
+        SHOULD_REPATH = 3,
+        SHOULD_FAIL = 4
     };
 }
 
@@ -429,8 +429,8 @@ public:
     enum STATE
     {
         STATE_IDLE = 0,
-        STATE_WAITING_FOR_RESULT = 1,
-        STATE_WAITING_FOR_DOOR = 2
+        STATE_PLAYING = 1,
+        STATE_DONE = 2
     };
 
 private:
@@ -454,7 +454,7 @@ private:
 // src: PC_PDB_2019 0x14254b9a0
 MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBox::Update(const MovementPathManagerUpdateData&)
 {
-    MovementPathManagerAgentReturnData::AGENT_RESULT eResult = MovementPathManagerAgentReturnData::AGENT_CONTINUE;
+    MovementPathManagerAgentReturnData::AGENT_RESULT eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
     switch (eState)
     {
     case STATE_IDLE:
@@ -504,8 +504,8 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                     ppathFollowing->IterateOverNextNodes(isClosedDoorOnPath);
                     if (isClosedDoorOnPath.IsDoorOnPath && ProcessDoorOnPath(spdoor, ppathFollowing))
                     {
-                        eState = STATE_WAITING_FOR_DOOR;
-                        eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
+                        eState = STATE_DONE;
+                        eResult = MovementPathManagerAgentReturnData::SHOULD_WAIT;
                         break;
                     }
 
@@ -516,24 +516,24 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                         AvoidBoxQuery.fHeading = tangentOnPath.GetZAngleFromVector();
                 }
                 BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager->AddOperation(MyID, AvoidBoxQuery, AvoidBoxResult);
-                eState = STATE_WAITING_FOR_RESULT;
+                eState = STATE_PLAYING;
             }
         }
         else if (DoMinimalDoorUpdate())
         {
-            eState = STATE_WAITING_FOR_DOOR;
-            eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
+            eState = STATE_DONE;
+            eResult = MovementPathManagerAgentReturnData::SHOULD_WAIT;
         }
         break;
     }
-    case STATE_WAITING_FOR_RESULT:
+    case STATE_PLAYING:
     {
         Result res;
         if (AvoidBoxResult.GetResult(res))
         {
             bool bClear = res.eType == 1;
             if (!bClear)
-                eResult = bAvoidBoxTriggersFailure.uValue.b ? MovementPathManagerAgentReturnData::AGENT_FAILED_NO_PATH : MovementPathManagerAgentReturnData::AGENT_FAILED;
+                eResult = bAvoidBoxTriggersFailure.uValue.b ? MovementPathManagerAgentReturnData::SHOULD_FAIL : MovementPathManagerAgentReturnData::SHOULD_STOP;
             eState = STATE_IDLE;
             if (!bClear && res.spDoor && !res.spDoor->IsClosing() && !res.spDoor->IsOpening())
             {
@@ -551,8 +551,8 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                                 {
                                     BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount> spMessage(new MovementMessageActivateDoor(res.spDoor));
                                     pmessageInterface->PostMessageA(spMessage);
-                                    eState = STATE_WAITING_FOR_DOOR;
-                                    eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
+                                    eState = STATE_DONE;
+                                    eResult = MovementPathManagerAgentReturnData::SHOULD_WAIT;
                                     spLastDoor = res.spDoor;
                                 }
                             }
@@ -565,24 +565,24 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                                 IsTeleportDoorOnPath isDoorOnPath(spdoorHit);
                                 pPath->IterateOverNextNodes(isDoorOnPath);
                                 if (isDoorOnPath.bIsDoorOnPath)
-                                    eResult = MovementPathManagerAgentReturnData::AGENT_CONTINUE;
+                                    eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
                             }
                         }
                     }
                 }
                 else if (res.spDoor->IsOpen())
                 {
-                    eResult = MovementPathManagerAgentReturnData::AGENT_REPATH;
+                    eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
                 }
             }
         }
         break;
     }
-    case STATE_WAITING_FOR_DOOR:
+    case STATE_DONE:
         if (spLastDoor)
         {
             if (spLastDoor->IsOpening())
-                eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
+                eResult = MovementPathManagerAgentReturnData::SHOULD_WAIT;
             else
             {
                 eState = STATE_IDLE;
@@ -604,8 +604,8 @@ namespace ns_IsClosedDoorOnPath_operator_call {
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -723,12 +723,12 @@ public:
 
 // src: PC_PDB_2019 0x14254caa0
 BSContainer::ForEachResult IsClosedDoorOnPath::operator()(const BSPathingNode& arNode, float, float afDistance) {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (bFoundDoor) {
         bFoundDoor = ValidateDoorBetweenPoints(*pDoor, kPrevPoint, NiPoint3A(arNode.Location.Location));
     }
     if (bFoundDoor || afDistance > fMaxDistance || arNode.IsTeleportDoorNode()) {
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
     } else {
         BSTSmartPointer<BSNavmesh> spnavMesh;
         if (arNode.Location.GetNavMesh(spnavMesh)) {
@@ -742,7 +742,7 @@ BSContainer::ForEachResult IsClosedDoorOnPath::operator()(const BSPathingNode& a
                     if (prevNodeToDoorVec.Dot(currNodeToDoorVec) < 0.0f) {
                         bFoundDoor = ValidateDoorBetweenPoints(*pDoor, kPrevPoint, NiPoint3A(arNode.Location.Location));
                         if (bFoundDoor) {
-                            eResult = BSContainer::kStop;
+                            eResult = BSContainer::Stop;
                         }
                     }
                 }

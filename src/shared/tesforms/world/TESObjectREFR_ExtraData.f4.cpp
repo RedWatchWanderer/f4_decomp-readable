@@ -3492,7 +3492,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace {
@@ -3511,13 +3511,13 @@ private:
 // src: PC_PDB_2019 0x140482f90
 BSContainer::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(unsigned int aiIndex)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     NiPointer<Actor> spuser(pFurnitureRef->GetMarkerUser(aiIndex, true));
 
     if (spuser.get()) {
         if (spuser.get() == pActor) {
             uiFirstFreeMarker = aiIndex;
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
         }
         return result;
     }
@@ -3527,7 +3527,7 @@ BSContainer::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(unsigned 
         if (spreserver.get()) {
             if (spreserver.get() == pActor) {
                 uiFirstFreeMarker = aiIndex;
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
             }
             return result;
         }
@@ -3537,14 +3537,14 @@ BSContainer::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(unsigned 
         BGSKeyword* pkey = pFurnitureRef->GetFurniture()->GetMarkerActorMustHaveKeyword(aiIndex);
         if (pkey) {
             if (pActor->GetKeywordForm().HasKeyword(pkey, nullptr)) {
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
                 uiFirstFreeMarker = aiIndex;
             }
         } else if (uiFirstFreeMarker == static_cast<uint32_t>(-1)) {
             uiFirstFreeMarker = aiIndex;
         }
     } else {
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
         uiFirstFreeMarker = aiIndex;
     }
     return result;
@@ -3661,8 +3661,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3681,14 +3681,14 @@ struct lambda_0f9d7db6086c1673a2e2331a09f182b8
 // src: PC_PDB_2019 0x140483180
 BSContainer::ForEachResult lambda_0f9d7db6086c1673a2e2331a09f182b8::operator()(unsigned int aiIndex) const
 {
-    BSContainer::ForEachResult eretval = BSContainer::kContinue;
+    BSContainer::ForEachResult eretval = BSContainer::Continue;
     // Find the actor using this marker of the reference; another actor there ends the search.
     // Q14: both lookups go through an inline helper; an owning pointer handed straight to the lookup is cleared
     // before the marker's handle is read and keeps other registers.
     BSScopedHandleRef<Actor> spuser(LookupActorByHandle(__this->GetMarkerUser(aiIndex, true)));
     if (spuser && spuser != apOtherThanThis) {
         bresult = true;
-        eretval = BSContainer::kStop;
+        eretval = BSContainer::Stop;
     } else if (preserved) {
         // Otherwise find the actor that reserved this marker; another actor there ends the search too.
         // Q14: the reserver is held by a holder made only once the lookup found it, which releases without a
@@ -3698,7 +3698,7 @@ BSContainer::ForEachResult lambda_0f9d7db6086c1673a2e2331a09f182b8::operator()(u
             BSFoundHandleRef<Actor> spreserver(spres);
             if (spreserver != apOtherThanThis) {
                 bresult = true;
-                eretval = BSContainer::kStop;
+                eretval = BSContainer::Stop;
             }
         }
     }
@@ -3754,8 +3754,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3778,12 +3778,12 @@ struct MarkerTakenByOtherFunctor
 
     BSContainer::ForEachResult operator()(unsigned int auiIndex)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         NiPointer<Actor> spUser = GetActor(pRef->GetMarkerUser(auiIndex, true));
         if (spUser && spUser != rpActor)
         {
             rbTaken = true;
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         }
         else if (rpReserved)
         {
@@ -3791,7 +3791,7 @@ struct MarkerTakenByOtherFunctor
             if (spReserver && spReserver != rpActor)
             {
                 rbTaken = true;
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
         }
         return eResult;
@@ -3809,8 +3809,8 @@ public:
 
 void TESFurniture::ForEachEnabledMarkerIndex(MarkerTakenByOtherFunctor& arFunc) throw()
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < MAX_MARKERS; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; eResult == BSContainer::Continue && i < MAX_MARKERS; ++i)
     {
         if (GetMarkerEnabled(i))
             eResult = arFunc(i);
@@ -3949,8 +3949,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3975,7 +3975,7 @@ struct lambda_d6da41d18ea15e21aaa3a3bc7ee7b18a
             if (pCell && (pCell->cellState == 4 || pCell->cellState == 8))
                 TaskQueueInterface_pInstance->QueueStopInteractingQuick(hUser, true, false);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4004,11 +4004,11 @@ template <>
 void TESFurniture::ForEachEnabledMarkerIndex<lambda_d6da41d18ea15e21aaa3a3bc7ee7b18a>(
     lambda_d6da41d18ea15e21aaa3a3bc7ee7b18a& arFunc) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     unsigned int i = 0;
     // Q14: the answer is tested before the index; testing the index first lets the compiler move the test to the
     // end of the loop, 5 bytes shorter.
-    while (eResult == BSContainer::kContinue && i < MAX_MARKERS) {
+    while (eResult == BSContainer::Continue && i < MAX_MARKERS) {
         // Only enabled markers are handed on; the function's answer decides whether to go on.
         if (GetMarkerEnabled(i))
             eResult = arFunc(i);
@@ -4161,8 +4161,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4200,13 +4200,13 @@ namespace
 
         BSContainer::ForEachResult operator()(unsigned int auiMarkerIndex)
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             // Find the actor using this marker; when it is the given actor, its own marker is the answer.
             BSScopedHandleRef<Actor> spactor(LookupActorByHandle(pRef->GetMarkerUser(auiMarkerIndex, true)));
             if (spactor) {
                 if (spactor == pActor) {
                     iMarker = auiMarkerIndex;
-                    eResult = BSContainer::kStop;
+                    eResult = BSContainer::Stop;
                 }
                 return eResult;
             }
@@ -4217,7 +4217,7 @@ namespace
                 if (spreserver) {
                     if (spreserver == pActor) {
                         iMarker = auiMarkerIndex;
-                        eResult = BSContainer::kStop;
+                        eResult = BSContainer::Stop;
                     }
                     return eResult;
                 }
@@ -4232,14 +4232,14 @@ namespace
                 if (pKeyword) {
                     if (pActor->keywordFormBase.HasKeyword(pKeyword, 0)) {
                         iMarker = auiMarkerIndex;
-                        eResult = BSContainer::kStop;
+                        eResult = BSContainer::Stop;
                     }
                 } else if (iMarker == -1) {
                     iMarker = auiMarkerIndex;
                 }
             } else {
                 iMarker = auiMarkerIndex;
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
             return eResult;
         }
@@ -4252,11 +4252,11 @@ template <>
 void TESFurniture::ForEachEnabledMarkerIndex<CalculateFirstFreeMarkerFunctor>(
     CalculateFirstFreeMarkerFunctor& arFunc) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     unsigned int i = 0;
     // Q14: the answer is tested before the index; testing the index first lets the compiler move the test to the end
     // of the loop, 5 bytes shorter.
-    while (eResult == BSContainer::kContinue && i < MAX_MARKERS) {
+    while (eResult == BSContainer::Continue && i < MAX_MARKERS) {
         // Only enabled markers are handed on; the function's answer decides whether to go on.
         if (GetMarkerEnabled(i))
             eResult = arFunc(i);
@@ -4465,8 +4465,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4481,7 +4481,7 @@ namespace
 
         BSContainer::ForEachResult operator()(unsigned int auiMarkerIndex)
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             // Find the actor using this marker of the furniture reference.
             // Q14: the lookup fills a plain pointer and the holder that drops the reference is made only once it is
             // known to be set; one holder made right after the lookup tests the pointer again before the release.
@@ -4497,7 +4497,7 @@ namespace
             } else {
                 // A marker without a user: the furniture is not fully in use, stop looking.
                 bInteracting = false;
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
             return eResult;
         }
@@ -4529,11 +4529,11 @@ template <>
 void TESFurniture::ForEachEnabledMarkerIndex<CheckFurnitureInteractingStateFunctor>(
     CheckFurnitureInteractingStateFunctor& arFunc) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     unsigned int i = 0;
     // Q14: the answer is tested before the index; testing the index first moves the answer's test to the top of
     // the loop and the index test to its end.
-    while (eResult == BSContainer::kContinue && i < MAX_MARKERS) {
+    while (eResult == BSContainer::Continue && i < MAX_MARKERS) {
         // Only enabled markers are handed on; the function's answer decides whether to go on.
         if (GetMarkerEnabled(i))
             eResult = arFunc(i);

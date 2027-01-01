@@ -1221,8 +1221,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1231,7 +1231,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1282,7 +1282,7 @@ struct BestHealth81e8e7cb {
             health = 1.0f;
         }
         best = health > best ? health : best;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     float& best;
@@ -1292,9 +1292,9 @@ struct BestHealth81e8e7cb {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_81e8e7cb<BestHealth81e8e7cb>(BestHealth81e8e7cb& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = functor(*pstack);
         pstack = pstack->spNextStack;
     }

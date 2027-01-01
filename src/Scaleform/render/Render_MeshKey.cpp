@@ -1822,8 +1822,8 @@ namespace Scaleform
 		public:
 			enum KeySetListType
 			{
-				KeySetList_Active,
-				KeySetList_Killed,
+				KeySet_LiveList,
+				KeySet_KillList,
 			};
 
 			void destroyKeySetList_NTS(KeySetListType type);
@@ -1847,7 +1847,7 @@ namespace Scaleform
 			do
 			{
 				MeshKeySet* keySet = list.GetFirst();
-				if (type != KeySetList_Killed && keySet->pDelegate)
+				if (type != KeySet_KillList && keySet->pDelegate)
 				{
 					MeshKeySetOwner* owner = keySet->pDelegate;
 					owner->pKeySet = 0;

@@ -911,7 +911,7 @@ namespace Scaleform
             enum Style
             {
                 LineJoin_Miter = 0x0020,
-                StrokeFlag_ComplexFill = 0x0008
+                LineFlag_ComplexFill = 0x0008
             };
 
             Render::StrokeStyleType& StrokeStyle;
@@ -941,7 +941,7 @@ namespace Scaleform
 
             unsigned flags = ConvertSwfLineStyles(styleFlags);
 
-            if (flags & StrokeFlag_ComplexFill)
+            if (flags & LineFlag_ComplexFill)
             {
                 Render::FillStyleType fs;
                 FillStyleSwfReader fsr(fs);

@@ -252,12 +252,12 @@ static __forceinline int IndexOfMinComponent(const hkVector4f &v) {
 
 namespace BGSWaterCollisionManager {
 void PlaySplashEffects(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afWaterHeight);
-enum RB_RESULT { RB_NONE, RB_LEFT_WATER, RB_IN_WATER, RB_STAYED_IN_WATER };
+enum RB_RESULT { RESULT_NOT_IN_WATER, RESULT_LEFT_WATER, RESULT_ENTERED_WATER, RESULT_IN_WATER };
 
 // src: PC_PDB_2019 0x1407d6eb0
 RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afTime, float afWaterHeight) {
     MemoryContext context(0x22);
-    RB_RESULT result = RB_NONE;
+    RB_RESULT result = RESULT_NOT_IN_WATER;
     const hknpBody &body = apPhysicsWorld->getBody(aBodyId);
     TESObjectREFR *pRef = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions_GetAVObjectFromBodyID(*apPhysicsWorld, aBodyId));
     if (pRef)
@@ -345,11 +345,11 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
             }
 
             if (Contains(BGSWaterCollisionManager_UnderwaterBodySet_at_8, aBodyId)) {
-                result = RB_STAYED_IN_WATER;
+                result = RESULT_IN_WATER;
             } else {
                 if (!pRef || !TESObjectREFR_QUnderwater(pRef))
                     PlaySplashEffects(aBodyId, apPhysicsWorld, afWaterHeight * NAVMESH_TRIANGLE_PRECUT_MASK_BGSWaterCollisionManager.uValue.f);
-                result = RB_IN_WATER;
+                result = RESULT_ENTERED_WATER;
             }
             Insert(BGSWaterCollisionManager_UnderwaterBodySet_at_8, aBodyId);
         }
@@ -357,7 +357,7 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
         if (Contains(BGSWaterCollisionManager_UnderwaterBodySet_at_8, aBodyId)) {
             if (!pRef || TESObjectREFR_QUnderwater(pRef))
                 PlaySplashEffects(aBodyId, apPhysicsWorld, afWaterHeight * NAVMESH_TRIANGLE_PRECUT_MASK_BGSWaterCollisionManager.uValue.f);
-            result = RB_LEFT_WATER;
+            result = RESULT_LEFT_WATER;
             BGSWaterCollisionManager_SetWaterGravityFactor(apPhysicsWorld, aBodyId, 1.0f);
         }
         Remove(BGSWaterCollisionManager_UnderwaterBodySet_at_8, aBodyId);

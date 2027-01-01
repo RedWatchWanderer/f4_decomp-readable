@@ -5,7 +5,7 @@
 
 // @f4 0x140072d40  shared/magic/EffectSettingCollection.cpp:249
 class ActorValueInfo;
-namespace MagicSystem { enum CastingType { FireAndForget }; enum Delivery { Self }; }
+namespace MagicSystem { enum CastingType { CONSTANT_EFFECT }; enum Delivery { SELF }; }
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;

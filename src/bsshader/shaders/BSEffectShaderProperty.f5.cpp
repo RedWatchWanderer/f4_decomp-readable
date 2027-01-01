@@ -205,17 +205,17 @@ public:
     // src: modding community (the NIF shader flag names, by bit)
     enum EShaderPropertyFlag {
         BSSP_SKINNED = 1,
-        BSSP_TEMP_REFRACTION = 2,
-        BSSP_UI_MASK_RECTS = 11,
-        BSSP_NON_PROJECTIVE_SHADOWS = 13,
-        BSSP_REFRACTION = 15,
-        BSSP_FIRE_REFRACTION = 16,
-        BSSP_DECAL = 26,
-        BSSP_DYNAMIC_DECAL = 27,
-        BSSP_TINT = 41,
-        BSSP_GRASS_BILLBOARD = 45,
-        BSSP_PIPBOY_SCREEN = 60,
-        BSSP_EFFECT_LIGHTING = 62
+        BSSP_FLAG_TEMP_REFRACTION = 2,
+        BSSP_FLAG_UI_MASK_RECTS = 11,
+        BSSP_FLAG_REFRACTION_CLAMP = 13,
+        BSSP_FLAG_REFRACTION = 15,
+        BSSP_FLAG_REFRACTION_FALLOFF = 16,
+        BSSP_FLAG_DECAL = 26,
+        BSSP_FLAG_DYNAMIC_DECAL = 27,
+        BSSP_FLAG_TINT = 41,
+        TGSP_FLAG_BILLBOARD = 45,
+        BSSP_FLAG_PIPBOY_SCREEN = 60,
+        BSSP_FLAG_EFFECT_LIGHTING = 62
     };
 
     virtual const NiRTTI* GetRTTI() const;
@@ -338,21 +338,21 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
     }
 
     bool bEffectLighting = BSEffectShaderProperty_bLightingEnabled;
-    if ((GetFlag(BSSP_EFFECT_LIGHTING) && bEffectLighting && GetLightData() &&
+    if ((GetFlag(BSSP_FLAG_EFFECT_LIGHTING) && bEffectLighting && GetLightData() &&
          GetLightData()->uiLightListChanged >= uiLastAccumTime) ||
         iLastRenderPassState == 0x7fffffff || bLODChanged || iLastRenderPassState != (bEffectLighting ? 1 : 2)) {
         kRenderPassList.Clear();
-        if (GetFlag(BSSP_TEMP_REFRACTION) && !GetFlag(BSSP_PIPBOY_SCREEN))
+        if (GetFlag(BSSP_FLAG_TEMP_REFRACTION) && !GetFlag(BSSP_FLAG_PIPBOY_SCREEN))
             return &kRenderPassList;
         if (pMaterial->spBaseTexture && pMaterial->spBaseTexture->GetMinLOD() > 2)
             return &kRenderPassList;
 
-        if (GetFlag(BSSP_REFRACTION)) {
+        if (GetFlag(BSSP_FLAG_REFRACTION)) {
             unsigned int uiTechnique = GetFlag(BSSP_SKINNED) ? 0x1e : 0x1a;
             uiTechnique |= 0x200;
-            if (GetFlag(BSSP_FIRE_REFRACTION))
+            if (GetFlag(BSSP_FLAG_REFRACTION_FALLOFF))
                 uiTechnique |= 0x400;
-            if (GetFlag(BSSP_NON_PROJECTIVE_SHADOWS))
+            if (GetFlag(BSSP_FLAG_REFRACTION_CLAMP))
                 uiTechnique |= 0x800;
             if (mergeInstancedGeom)
                 uiTechnique |= 0xa00000;
@@ -368,21 +368,21 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
             uiTechnique |= 0x20000000;
         if (apAccumulator->b1stPerson)
             uiTechnique &= ~0x1000;
-        if (GetFlag(BSSP_UI_MASK_RECTS))
+        if (GetFlag(BSSP_FLAG_UI_MASK_RECTS))
             uiTechnique |= 0x8000000;
         if (BSShaderManager_St_ForceEffectShaderPremultAlpha)
             uiTechnique |= 0x40000000;
-        if (GetFlag(BSSP_DECAL) || GetFlag(BSSP_DYNAMIC_DECAL))
+        if (GetFlag(BSSP_FLAG_DECAL) || GetFlag(BSSP_FLAG_DYNAMIC_DECAL))
             uiTechnique |= 0x10000000;
 
         BSRenderPass* pPass = kRenderPassList.Add(BSEffectShader_pInstance, this, apGeom, uiTechnique, 0, 0, 0, 0, 0);
         pPass->ucLODMode = uclodmode;
-        if (GetFlag(BSSP_DECAL) || GetFlag(BSSP_DYNAMIC_DECAL)) {
+        if (GetFlag(BSSP_FLAG_DECAL) || GetFlag(BSSP_FLAG_DYNAMIC_DECAL)) {
             if (palphaProp && palphaProp->GetAlphaBlending())
                 pPass->eAccumulationHint = 3;
             else
                 pPass->eAccumulationHint = 2;
-        } else if (GetFlag(BSSP_GRASS_BILLBOARD)) {
+        } else if (GetFlag(TGSP_FLAG_BILLBOARD)) {
             pPass->eAccumulationHint = 0x14;
         } else if (fAlpha < 1.0f || (palphaProp && palphaProp->GetAlphaBlending()) || apGeom->IsParticlesGeom() || (uiTechnique & 0x10) ||
                    (uiTechnique & 0x200000)) {
@@ -417,7 +417,7 @@ BSShaderProperty::RenderPassArray* BSEffectShaderProperty::GetRenderPasses(BSGeo
                 pLast->SetNext(pnewStart);
         }
 
-        if (GetFlag(BSSP_TINT)) {
+        if (GetFlag(BSSP_FLAG_TINT)) {
             pPass = new BSRenderPass(BSUtilityShader_pInstance, this, pPass->pGeometry, 0x400000, 0, 0);
             pPass->eAccumulationHint = 1;
             pPass->ucLODMode = uclodmode;

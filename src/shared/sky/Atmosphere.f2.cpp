@@ -149,7 +149,7 @@ public:
     {
         SM_NONE = 0,
         SM_INTERIOR = 1,
-        SM_SKYDOME = 2,
+        SM_SKYDOME_ONLY = 2,
         SM_FULL = 3
     };
 
@@ -217,7 +217,7 @@ void Atmosphere::Update(Sky* apSky, float afSecondsPassed)
 
     SkyObject::Update(apSky, afSecondsPassed);
 
-    if (apSky->eMode == Sky::SM_SKYDOME || apSky->eMode == Sky::SM_FULL)
+    if (apSky->eMode == Sky::SM_SKYDOME_ONLY || apSky->eMode == Sky::SM_FULL)
     {
         if (!spAtmosphere)
         {

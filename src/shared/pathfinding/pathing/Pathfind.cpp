@@ -3934,8 +3934,8 @@ namespace BSContainer
     // src: PC_PDB_2019 return type, with the continue value inferred from the traversal
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -4044,7 +4044,7 @@ namespace
         BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh>& mesh)
         {
             arena.Create(mesh);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 }
@@ -4062,7 +4062,7 @@ public:
         {
             if (!mesh->IsDeleted())
                 return rFunctor(mesh);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 };
@@ -4105,11 +4105,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<NavMesh>, BSTArrayHeapAlloca
 {
     Iterator&& current = Iterator(FirstItem());
     const Iterator last(PastLastItem());
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     while (current != last)
     {
         result = functor(*current);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
         ++current;
     }

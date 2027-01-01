@@ -486,7 +486,7 @@ public:
         Mask_Unloaded = 0x10,
         Mask_InteractiveObject = 0x80,
         Mask_ScriptableObject = 0x100,
-        Mask_JustLoaded = 0x1000
+        Mask_Unloading = 0x1000
     };
 
     static bool IsInteractiveObjectFlag(unsigned short flags) { return (flags & Mask_InteractiveObject) != 0; }
@@ -695,7 +695,7 @@ void AvmDisplayObjContainer::AddChild(DisplayObjectBase* ch)
     unsigned flags = ch->Flags;
     ch->Depth = -1;
     // Q14: the mask is narrowed to 16 bits (and eax, 0xefef rather than 0xffffefef).
-    flags &= static_cast<unsigned short>(~(DisplayObjectBase::Mask_Unloaded | DisplayObjectBase::Mask_JustLoaded));
+    flags &= static_cast<unsigned short>(~(DisplayObjectBase::Mask_Unloaded | DisplayObjectBase::Mask_Unloading));
     ch->Flags = static_cast<unsigned short>(flags);
     if (DisplayObjectBase::IsInteractiveObjectFlag(flags))
     {
@@ -3636,7 +3636,7 @@ class CharacterDef
 public:
     enum CharacterDefType
     {
-        Shape = 0,
+        Unknown = 0,
         TextField = 4
     };
 };

@@ -4896,8 +4896,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4970,11 +4970,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -8884,7 +8884,7 @@ void BSTCommonStaticMessageQueue::ForEach(DumpEmptyWaitingCallsFunctor& akFuncto
 namespace ns_BSTArray_ForEach_FunctionMessage_PreSaveFunctor {
 namespace BSContainer
 {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+enum ForEachResult { Continue = 1, Stop = 0 };
 }
 
 namespace BSScript {
@@ -8910,7 +8910,7 @@ struct PreSaveFunctor
     {
         if (arMsg.pFuncQuery)
             arMsg.pFuncQuery->PreSave(*pSaveLoadInterface);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     IVMSaveLoadInterface* pSaveLoadInterface;
 };
@@ -8934,7 +8934,7 @@ BSContainer::ForEachResult ForEach(MessageArray* self, PreSaveFunctor& functor)
     FunctionMessage* last = self->end();
     for (; it != last; ++it)
         functor(*it);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 }
@@ -9214,8 +9214,8 @@ class BSContainer
 public:
     enum ForEachResult
     {
-        ForEachStop = 0,
-        ForEachContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 };
 
@@ -9262,7 +9262,7 @@ namespace BSScript
                 ++uiCount;
                 if (arScript)
                     arScript->PreSave(rSaveLoadInterface);
-                return BSContainer::ForEachContinue;
+                return BSContainer::Continue;
             }
         };
     }
@@ -9301,13 +9301,13 @@ BSContainer::ForEachResult BSTSmallSharedArray_ForEach_PreSaveFunctor(
     {
         do
         {
-            if (arFunctor(plist[uiindex]) == BSContainer::ForEachStop)
-                return BSContainer::ForEachStop;
+            if (arFunctor(plist[uiindex]) == BSContainer::Stop)
+                return BSContainer::Stop;
             ++uiindex;
         } while (uiindex < a_this->uiSize);
     }
 
-    return BSContainer::ForEachContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_PreSaveFunctor
 
@@ -9533,7 +9533,7 @@ uint32_t BSTSmallSharedArray_BSScript_Internal_AttachedScript::BSTSmallSharedArr
 
 // @f4 0x142751320  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_WriteSingleObjectFunctor {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 namespace BSScript {
 class Object;
@@ -9546,7 +9546,7 @@ public:
     BSContainer::ForEachResult operator()(Object* apObject)
     {
         BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(apObject);
-        return bOK ? BSContainer::kContinue : BSContainer::kStop;
+        return bOK ? BSContainer::Continue : BSContainer::Stop;
     }
 
     void BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(Object* apObject);
@@ -9582,13 +9582,13 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::Object>, BSTArrayHeapAllocator>::ForEach<BSScript::Internal::WriteSingleObjectFunctor>(BSScript::Internal::WriteSingleObjectFunctor& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     BSTSmartPointer<BSScript::Object>* it = begin();
     BSTSmartPointer<BSScript::Object>* last = end();
     for (; it != last; ++it)
     {
         result = functor(it->ptr);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -9640,8 +9640,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9672,7 +9672,7 @@ namespace BSScript
                 BSContainer::ForEachResult operator()(const SuspendedStack& arStack)
                 {
                     bSuccess = bSuccess && arStack.WriteStack(*rkStorage, *kSaveLoadInterface);
-                    return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+                    return bSuccess ? BSContainer::Continue : BSContainer::Stop;
                 }
 
                 BSStorage* rkStorage;
@@ -9720,10 +9720,10 @@ BSContainer::ForEachResult
 BSTArray<BSScript::Internal::SuspendedStack, BSTArrayHeapAllocator>::ForEach<BSScript::Internal::WriteSuspendedStackFunctor>(
     BSScript::Internal::WriteSuspendedStackFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -10228,8 +10228,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -10352,7 +10352,7 @@ struct DumpRunningStacksFunctor
     {
         if (!kSuspendedStacks.Find(auiStackID))
             akStack->DumpDebugInfo(kLogger);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     const BSScript::Internal::StackIDSet& kSuspendedStacks;
     BSScript::ErrorLogger& kLogger;
@@ -10395,8 +10395,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -10509,8 +10509,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -10612,7 +10612,7 @@ namespace BSScript
                 BSContainer::ForEachResult operator()(const unsigned int&, const BSTSmartPointer<Stack>& arspStack)
                 {
                     arspStack->eFreezeState = Stack::kFreezing;
-                    return BSContainer::kContinue;
+                    return BSContainer::Continue;
                 }
             };
         }
@@ -10656,8 +10656,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10666,7 +10666,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10730,7 +10730,7 @@ struct PreSaveFunctor {
         if (stack) {
             stack->PreSave(saveLoad, vm);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     IVMSaveLoadInterface& saveLoad;
@@ -10759,8 +10759,8 @@ void StackTable::BSTScatterTableBase_ForEachImpl_Stack_PreSaveFunctor<BSScript::
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -10878,8 +10878,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10888,7 +10888,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10951,7 +10951,7 @@ struct PreSaveFunctor {
         if (relay.get()) {
             relay->PreSave(saveLoad);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     IVMSaveLoadInterface& saveLoad;
@@ -10979,8 +10979,8 @@ void EventRelayTable::BSTScatterTableBase_ForEachImpl_EventRelay_PreSaveFunctor<
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -11001,8 +11001,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -11115,8 +11115,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -11218,7 +11218,7 @@ namespace BSScript
                 {
                     if (arspStack->eState != Stack::kRunning)
                         arspStack->eFreezeState = Stack::kUnfrozen;
-                    return BSContainer::kContinue;
+                    return BSContainer::Continue;
                 }
             };
         }
@@ -11341,8 +11341,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -11351,7 +11351,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -11424,8 +11424,8 @@ void ObjectTable::BSTScatterTableBase_ForEachImpl_WriteObjectTableFunctor<BSScri
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

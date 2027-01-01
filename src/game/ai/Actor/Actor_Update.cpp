@@ -447,8 +447,8 @@ public:
         HK_CHARACTER_IN_AIR = 2,
         HK_CHARACTER_CLIMBING = 3,
         HK_CHARACTER_FLYING = 4,
-        HK_CHARACTER_SWIMMING = 5,
-        HK_CHARACTER_USER_STATE_0 = 6,
+        HK_CHARACTER_USER_STATE_0 = 5,
+        HK_CHARACTER_USER_STATE_1 = 6,
     };
 };
 
@@ -651,7 +651,7 @@ enum DIALOGUE_SUBTYPE
 };
 enum IO_TASK_PRIORITY
 {
-    IO_TASK_PRIORITY_HIGH = 7,
+    IO_TASK_PRIORITY_INVALID = 7,
 };
 enum ACTOR_SOUND_HANDLE
 {
@@ -1175,8 +1175,8 @@ void Actor::Update(float afDelta)
         if ((!TESObjectREFR_HasInteraction(this) && !TestBit(this->uiFlags, FLAG_MOUNTED_BIT)) || (TESObjectREFR_HasInteraction(this) && !Actor_IsPassengerOnMount(this)) || bleftWater)
         {
             if (((bool (__fastcall*)(Actor*))GetVtable(this)[0x2d0 / 8])(this)
-                && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_USER_STATE_0)
-                pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_0;
+                && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_USER_STATE_1)
+                pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_1;
             SetBit(pcontroller->iFlags, 23, bshouldersInWater);
 
             bool bwasUnderWater = TestBit(this->uiFlags, FLAG_UNDER_WATER_BIT);
@@ -1336,7 +1336,7 @@ void Actor::Update(float afDelta)
             if (((bool (__fastcall*)(Actor*))GetVtable(this)[0x2d0 / 8])(this))
             {
                 pcontroller->fSwimFloatHeight = 0.1f;
-                if (GetState(&pcontroller->Context) == hknpCharacterState::HK_CHARACTER_SWIMMING
+                if (GetState(&pcontroller->Context) == hknpCharacterState::HK_CHARACTER_USER_STATE_0
                     && -FLT_MAX == this->pLoadedData->fRelevantWaterHeight)
                 {
                     if (this->pParentCell)
@@ -1357,7 +1357,7 @@ void Actor::Update(float afDelta)
             {
                 hknpCharacterContext* pcontext = &pcontroller->Context;
                 pcontroller->fSwimFloatHeight = 0.1f;
-                if (GetState(pcontext) == hknpCharacterState::HK_CHARACTER_SWIMMING && -FLT_MAX == this->pLoadedData->fRelevantWaterHeight)
+                if (GetState(pcontext) == hknpCharacterState::HK_CHARACTER_USER_STATE_0 && -FLT_MAX == this->pLoadedData->fRelevantWaterHeight)
                 {
                     if (this->pParentCell)
                         TESObjectCELL_GetWaterHeight(this->pParentCell, &this->data.Location, &this->pLoadedData->fRelevantWaterHeight, 0);
@@ -1366,12 +1366,12 @@ void Actor::Update(float afDelta)
                 }
                 if (Actor_SetSwimming(this, bshouldersInWater))
                 {
-                    if (GetState(pcontext) == hknpCharacterState::HK_CHARACTER_SWIMMING && !bfeetInWater)
+                    if (GetState(pcontext) == hknpCharacterState::HK_CHARACTER_USER_STATE_0 && !bfeetInWater)
                     {
                         pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_ON_GROUND;
                         this->pLoadedData->fRelevantWaterHeight = -FLT_MAX;
                     }
-                    else if (GetState(pcontext) != hknpCharacterState::HK_CHARACTER_SWIMMING && bfeetInWater
+                    else if (GetState(pcontext) != hknpCharacterState::HK_CHARACTER_USER_STATE_0 && bfeetInWater
                         && 1.0f > pcontroller->fVerticalVelocity)
                     {
                         if (TESObjectREFR_GetRelevantWaterHeight(this) == -FLT_MAX)
@@ -1382,9 +1382,9 @@ void Actor::Update(float afDelta)
                                 this->pLoadedData->fRelevantWaterHeight = TES_GetWaterHeight(tes_2, &this->data.Location);
                         }
                         if (!bunderWaterWalking)
-                            pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_SWIMMING;
+                            pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_0;
                     }
-                    if (GetState(pcontext) == hknpCharacterState::HK_CHARACTER_SWIMMING && 0.01f > pcontroller->fVelocityTime && bfeetInWater
+                    if (GetState(pcontext) == hknpCharacterState::HK_CHARACTER_USER_STATE_0 && 0.01f > pcontroller->fVelocityTime && bfeetInWater
                         && !bshouldersInWater)
                     {
                         // Wading: push the controller up or down towards the height it floats at.
@@ -1425,19 +1425,19 @@ void Actor::Update(float afDelta)
                     {
                         Actor_SetSwimming(this, true);
                         if (!bunderWaterWalking)
-                            pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_SWIMMING;
+                            pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_0;
                         EnterWaterItemLambda lambda = { this };
                         AIProcess_ForEachEquippedItem_lambda_5ce2c1dc(this->pCurrentProcess, BIPED_FORM_ARMOR, lambda);
                     }
                     else
                     {
                         if (!bunderWaterWalking && GetState(&pcontroller->Context) == hknpCharacterState::HK_CHARACTER_ON_GROUND)
-                            pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_SWIMMING;
+                            pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_0;
                     }
                     pcontroller->fFallStartHeight = 0.0f;
                 }
                 else if (!ActorState_DoGetMoveModeBits(this, MOVE_MODE_SWIMMING)
-                    && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_SWIMMING)
+                    && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_USER_STATE_0)
                 {
                     if (benteredWater && 0.5f < pcontroller->fFallTime && pcontroller->fVerticalVelocity < -1.0f)
                     {
@@ -1530,7 +1530,7 @@ void Actor::Update(float afDelta)
         EquippedWeaponLambda lambda = { &result };
         EquippedWeaponItemLambda itemLambda = { &lambda };
         AIProcess_ForEachEquippedItem_lambda_6c638dbb(pproc, BIPED_FORM_WEAPON, itemLambda);
-        if (AIProcess_GetQueuedModifyInitialAnimationPose(pproc) && AIProcess_AreInitialSubGraphsLoaded(pproc, this, IO_TASK_PRIORITY_HIGH))
+        if (AIProcess_GetQueuedModifyInitialAnimationPose(pproc) && AIProcess_AreInitialSubGraphsLoaded(pproc, this, IO_TASK_PRIORITY_INVALID))
             ((void (__fastcall*)(IAnimationGraphManagerHolder*, bool))GetVtable(static_cast<IAnimationGraphManagerHolder*>(this))[0x18 / 8])(
                 this, false);
     }

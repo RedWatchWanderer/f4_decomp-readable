@@ -718,7 +718,7 @@ enum MultinameKind
   MN_QName = 0,
   MN_RTQName = 1,
   MN_Multiname = 2,
-  MN_Attr = 8
+  MN_QNameA = 8
 };
 
 class Multiname
@@ -1264,7 +1264,7 @@ Multiname::Multiname(VMFile& file, const Abc::Multiname& mn) : Kind(mn.GetKind()
       const ASString str = Name.AsString();
       if (str.GetSize() > 0 && str[0] == '@')
       {
-        Kind |= Abc::MN_Attr;
+        Kind |= Abc::MN_QNameA;
         Name = str.Substring(1, str.GetSize());
       }
     }

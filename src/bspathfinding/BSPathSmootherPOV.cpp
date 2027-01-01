@@ -830,8 +830,8 @@ namespace ns_FindValidTangents {
 // src: PC_PDB_2019, direction argument to ComputeTangentPoints
 enum ANGLE_DIRECTION
 {
-    kLeft,
-    kRight
+    AD_CCW,
+    AD_CW
 };
 
 
@@ -941,7 +941,7 @@ namespace
             quadrant = 3;
         if (!(dot >= 0.0f))
             quadrant ^= 1;
-        if (direction == kRight)
+        if (direction == AD_CW)
             quadrant -= 2;
         return quadrant;
     }
@@ -1046,7 +1046,7 @@ struct BSPathSmootherPOV
 
 enum ANGLE_DIRECTION
 {
-    ANGLE_DIRECTION_NONE = 0
+    AD_CCW = 0
 };
 
 struct BSPathSmootherPOVNode
@@ -1712,9 +1712,9 @@ namespace ns_AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmooth
 // src: PC_PDB_2019 0x1424d2560
 
 enum CREATE_ASTARNODE_RESULT {
-    CREATE_ASTARNODE_RESULT_CREATED = 0,
-    CREATE_ASTARNODE_RESULT_UPDATED = 1,
-    CREATE_ASTARNODE_RESULT_OLD_BETTER = 2
+    ASTAR_CREATED_NEW_NODE = 0,
+    ASTAR_MUST_SET_LINKDATA = 1,
+    ASTAR_OLD_COST_IS_BETTER = 2
 };
 
 struct BSPathSmootherPOVNode {
@@ -1758,7 +1758,7 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_B
     if (BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode(&self->map, aiKey, arpRetNode)) {
         AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink* node = arpRetNode;
         if (afCost >= node->fCost) {
-            result = CREATE_ASTARNODE_RESULT_OLD_BETTER;
+            result = ASTAR_OLD_COST_IS_BETTER;
             goto done;
         }
         if (node->ppPrevNode)
@@ -1768,7 +1768,7 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_B
         node->ppPrevNode = 0;
         node->pNextNode = 0;
         arpRetNode->fCost = afCost;
-        result = CREATE_ASTARNODE_RESULT_UPDATED;
+        result = ASTAR_MUST_SET_LINKDATA;
         goto done;
     }
 
@@ -1792,7 +1792,7 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_B
     node->iKey = aiKey;
     arpRetNode->fCost = afCost;
     BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV_2(&self->map, aiKey, arpRetNode);
-    result = CREATE_ASTARNODE_RESULT_CREATED;
+    result = ASTAR_CREATED_NEW_NODE;
 done:
     return result;
 }
@@ -3871,7 +3871,7 @@ struct BSPathSmootherPOV
 
 enum ANGLE_DIRECTION
 {
-    ANGLE_DIRECTION_NONE = 0
+    AD_CCW = 0
 };
 
 struct BSPathSmootherPOVNode
@@ -4400,8 +4400,8 @@ namespace ns_CopyConstructNodeHelper_Create_BSPathSmootherPOVNode {
 
 enum ANGLE_DIRECTION
 {
-    kAngleDirection_Forward,
-    kAngleDirection_Backward
+    AD_CCW,
+    AD_CW
 };
 
 struct BSPathSmootherPOVNode

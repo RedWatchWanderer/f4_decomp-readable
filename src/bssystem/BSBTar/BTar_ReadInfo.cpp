@@ -98,7 +98,7 @@ public:
 };
 
 namespace BTar {
-enum Result { kSuccess = 0, kInvalidArchive = 1, kReadError = 3 };
+enum Result { SUCCESS = 0, BAD_HEADER = 1, CANT_READ = 3 };
 
 struct ArchiveInfo {
     struct FileInfo {
@@ -132,16 +132,16 @@ using namespace BTar;
 Result ReadHeader(const BSStorage& storage, unsigned short& version, unsigned short& count)
 {
     unsigned int signature = 0;
-    Result status = storage.Read(signature) ? kReadError : kSuccess;
-    if (status == kSuccess) {
+    Result status = storage.Read(signature) ? CANT_READ : SUCCESS;
+    if (status == SUCCESS) {
         if (signature != 'RATB')
-            status = kInvalidArchive;
+            status = BAD_HEADER;
         else if (storage.Read(version))
-            status = kReadError;
+            status = CANT_READ;
         else if (version != 1)
-            status = kInvalidArchive;
+            status = BAD_HEADER;
         else if (storage.Read(count))
-            status = kReadError;
+            status = CANT_READ;
     }
     return status;
 }
@@ -166,15 +166,15 @@ Result ReadInfo(const BSStorage& aSource, ArchiveInfo& arOutInfo)
 
     for (int i = 0; i < fileCount && !continueReading; ++i) {
         BSFixedString relativeFilename;
-        continueReading = aSource.ReadString(relativeFilename, true) ? kReadError : kSuccess;
+        continueReading = aSource.ReadString(relativeFilename, true) ? CANT_READ : SUCCESS;
         if (!continueReading) {
             uint64_t size;
             if (aSource.Read(size)) {
-                continueReading = kReadError;
+                continueReading = CANT_READ;
             } else {
                 arOutInfo.Add(ArchiveInfo::FileInfo(relativeFilename, size));
                 if (size)
-                    continueReading = aSource.Seek(size, BSStorageDefs::kCurrent) ? kReadError : kSuccess;
+                    continueReading = aSource.Seek(size, BSStorageDefs::kCurrent) ? CANT_READ : SUCCESS;
             }
         }
     }

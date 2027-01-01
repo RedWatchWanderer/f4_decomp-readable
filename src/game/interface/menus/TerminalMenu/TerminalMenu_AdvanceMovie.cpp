@@ -51,7 +51,7 @@ public:
 };
 class TerminalMenu : public GameMenuBase {
 public:
-  enum Mode { Hacking = 1, Login = 2, TMM_LIST = 3, PlayHolotape = 6 };
+  enum Mode { TMM_HACK = 1, TMM_LOGIN = 2, TMM_LIST = 3, TMM_HOLOTAPE = 6 };
   Scaleform::GFx::Value gfxMenuElements[6];
   struct ListItem;
   BSTArray<ListItem, BSTArrayHeapAllocator> MenuItemList;
@@ -137,9 +137,9 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
     UIUtils_PlayMenuSound_char("UITerminalHardDriveB");
     uiSoundMark = 0;
   }
-  if (eMode == Hacking)
+  if (eMode == TMM_HACK)
     HackingGame_Update(auiTime);
-  else if (eMode == Login) {
+  else if (eMode == TMM_LOGIN) {
     if (!uiResponseTextTimeout && !TerminalMenu_IsTextAnimating(this)) {
       if (uiLoginTextTimeout && appTimer_uiLastTime > uiLoginTextTimeout) {
         TerminalMenu_SetResponseText(this, sPleaseWaitLogin_uValue_str, 5000);
@@ -151,7 +151,7 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
   } else if (uiResponseTextTimeout && appTimer_uiLastTime >= uiResponseTextTimeout &&
              (AutoLoadHolotape || !TerminalMenu_IsTextAnimating(this))) {
     TerminalMenu_SetResponseText(this, 0, 5000);
-    if (eMode == PlayHolotape) {
+    if (eMode == TMM_HOLOTAPE) {
       BGSNote *note = currentHolotape();
       if (note)
         switch (note->cType) {

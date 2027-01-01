@@ -875,13 +875,13 @@ public:
 
 enum TransformFlags {
     TF_Matrix = 1,
-    TF_Cull = 0x20,
-    TF_3D = 0x80
+    TF_CullCxform = 0x20,
+    TF_Has3D = 0x80
 };
 
 enum EdgeAAMode {
     EdgeAA_On = 4,
-    EdgeAA_Mask = 0xc
+    EdgeAA_Disable = 0xc
 };
 
 struct TransformArgs {
@@ -991,7 +991,7 @@ private:
 // src: shared symbol map, 0x1421e1d60
 void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, const TransformArgs& t, TransformFlags flags) {
     __declspec(align(16)) Rect<float> cullRect(t.CullRect);
-    updateCulling(nodeData, t, &cullRect, static_cast<TransformFlags>(flags | TF_Cull));
+    updateCulling(nodeData, t, &cullRect, static_cast<TransformFlags>(flags | TF_CullCxform));
     const Rect<float>& bounds = nodeData->AproxParentBounds;
     SortParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= ~NF_BoundsValid;
@@ -1002,7 +1002,7 @@ void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, co
         unsigned meshKeyFlags = 0;
         bool meshChanged = false;
         Matrix2x4<float> mat;
-        if ((flags & TF_3D) && pRoot) {
+        if ((flags & TF_Has3D) && pRoot) {
             getShapeMatrixFrom3D(shapeData, &mat, t.GetViewProj());
         } else {
             mat = t.Mat;
@@ -1011,7 +1011,7 @@ void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, co
         unsigned meshFlags = 0;
         if (Flags & NF_PartOfMask) {
             meshFlags = MeshGen_Mask;
-        } else if ((Flags & EdgeAA_Mask) == EdgeAA_On) {
+        } else if ((Flags & EdgeAA_Disable) == EdgeAA_On) {
             meshFlags = MeshGen_EdgeAA;
         }
         if (Flags & NF_PartOfScale9) {

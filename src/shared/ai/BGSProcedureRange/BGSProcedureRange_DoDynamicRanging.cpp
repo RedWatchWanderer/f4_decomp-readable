@@ -751,8 +751,8 @@ public:
     enum RANGE_STATE
     {
         RANGE_STATE_RANGING = 0,
-        RM_WAIT_FOR_PATH = 1,
-        RM_WAIT_FOR_LEADER_PATH = 2,
+        RANGE_STATE_WAITING_FOR_PATH = 1,
+        RANGE_STATE_CHECKING_PATH_FROM_LEADER = 2,
         RANGE_STATE_FOLLOW = 3,
         RANGE_STATE_STAND = 5
     };
@@ -760,10 +760,10 @@ public:
     {
         DESTINATION_MODE_OUT_AHEAD = 0,
         DESTINATION_MODE_WANDER = 1,
-        IB_IDLE_AT_POINT = 2,
-        IB_FACE_LEADER = 3,
-        IB_APPROACH_LEADER = 4,
-        IB_IDLE_NEAR_LEADER = 5
+        DESTINATION_MODE_IDLE = 2,
+        DESTINATION_MODE_LEADER_STOPPED_TURN_TO_LEADER = 3,
+        DESTINATION_MODE_LEADER_STOPPED_GO_TO_LEADER = 4,
+        DESTINATION_MODE_LEADER_STOPPED_IDLE_AT_LEADER = 5
     };
 
     bool ShouldIdle() const;
@@ -1047,7 +1047,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 rState.spSolution = 0;
             }
             break;
-        case BGSProcedureRangeExecState::RM_WAIT_FOR_PATH:
+        case BGSProcedureRangeExecState::RANGE_STATE_WAITING_FOR_PATH:
         {
             BSActorPathingMessage pathMessage;
             while (rState.spMessageQueue->TryPop(pathMessage))
@@ -1129,35 +1129,35 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                             btransitionToWanderMode = true;
                         else
                         {
-                            rState.eDestination = BGSProcedureRangeExecState::IB_FACE_LEADER;
+                            rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_TURN_TO_LEADER;
                             SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
                             SetDelay(rState.GoToLeaderCooldown, fPauseDelay);
                         }
                     }
                     break;
-                case BGSProcedureRangeExecState::IB_FACE_LEADER:
+                case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_TURN_TO_LEADER:
                     if (GetTimeLeft(rState.MovementTimer) < 0.0f)
                     {
-                        rState.eDestination = BGSProcedureRangeExecState::IB_APPROACH_LEADER;
+                        rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_GO_TO_LEADER;
                         rState.RequiresDirectPathFromLeader = false;
                     }
                     break;
-                case BGSProcedureRangeExecState::IB_APPROACH_LEADER:
+                case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_GO_TO_LEADER:
                     if (ractor->IsPathingComplete() && GetTimeLeft(rState.MovementTimer) < 0.0f)
                     {
-                        rState.eDestination = BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER;
+                        rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_IDLE_AT_LEADER;
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
                     }
                     break;
-                case BGSProcedureRangeExecState::IB_IDLE_AT_POINT:
-                case BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER:
+                case BGSProcedureRangeExecState::DESTINATION_MODE_IDLE:
+                case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_IDLE_AT_LEADER:
                     btransitionToWanderMode = GetTimeLeft(rState.MovementTimer) < 0.0f;
                     break;
                 case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
                     if (rState.spSolution && ractor->IsPathingComplete())
                     {
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
-                        rState.eDestination = BGSProcedureRangeExecState::IB_IDLE_AT_POINT;
+                        rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_IDLE;
                         ractor->pCurrentProcess->SetIdleTimer(0.0f);
                         ractor->pCurrentProcess->SetPickNewIdle(true);
                     }
@@ -1232,17 +1232,17 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 idealLocation = kGoal;
                 break;
             }
-            case BGSProcedureRangeExecState::IB_FACE_LEADER:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_TURN_TO_LEADER:
                 idealLocation = ractor->GetLocation();
                 ractor->pCurrentProcess->SetProcedureHeadTrackTarget(ractor, pLeader);
                 break;
-            case BGSProcedureRangeExecState::IB_APPROACH_LEADER:
-            case BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_GO_TO_LEADER:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_IDLE_AT_LEADER:
                 idealLocation = pLeader->GetLocation();
                 ractor->pCurrentProcess->SetProcedureHeadTrackTarget(ractor, pLeader);
                 break;
             case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
-            case BGSProcedureRangeExecState::IB_IDLE_AT_POINT:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_IDLE:
                 idealLocation = rState.IdleWanderPoint;
                 break;
             }
@@ -1252,7 +1252,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
             {
             case BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD:
             case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
-            case BGSProcedureRangeExecState::IB_APPROACH_LEADER:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_GO_TO_LEADER:
             {
                 const float fSqrGoalRadius = fGoalRadius * fGoalRadius;
                 if (fSqrGoalDistance > fSqrGoalRadius)
@@ -1288,7 +1288,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                         rState.spRequestFromLeaderToLocation = new PathingRequest;
                         pLeader->BuildRequestForAnalysisOnly(rState.spRequestFromLeaderToLocation, rState.CurrentTargetLocation, fGoalRadius, 0);
                         if (BSPathManager::QInstance()->BuildPath(rState.spRequestFromLeaderToLocation, rState.spMessageQueue, true))
-                            rState.eState = BGSProcedureRangeExecState::RM_WAIT_FOR_LEADER_PATH;
+                            rState.eState = BGSProcedureRangeExecState::RANGE_STATE_CHECKING_PATH_FROM_LEADER;
                     }
                 }
                 else
@@ -1298,20 +1298,20 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                     if ((!rState.spRequest || spcurrRequest != rState.spRequest) && rState.eDestination == BGSProcedureRangeExecState::DESTINATION_MODE_WANDER)
                     {
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
-                        rState.eDestination = BGSProcedureRangeExecState::IB_IDLE_AT_POINT;
+                        rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_IDLE;
                     }
                 }
                 break;
             }
-            case BGSProcedureRangeExecState::IB_FACE_LEADER:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_TURN_TO_LEADER:
                 if (!ractor->IsPathing())
                 {
                     const float fTolerance = ractor->GetVisualsRace()->QAngularTolerance();
                     ractor->RequestRotate(leaderLoc.Location, fTolerance * DEG_TO_RAD_BGSProcedureRange);
                 }
                 break;
-            case BGSProcedureRangeExecState::IB_IDLE_AT_POINT:
-            case BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_IDLE:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_LEADER_STOPPED_IDLE_AT_LEADER:
                 if (ractor->GetMovementSpeed() > 0.0f && !ractor->IsStopping())
                     ractor->StopMoving(fStopDeceleration);
                 break;
@@ -1320,7 +1320,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
             UpdateSpeed(arContext, *pLeader, fSqrGoalDistance, actorWasVisible);
             break;
         }
-        case BGSProcedureRangeExecState::RM_WAIT_FOR_LEADER_PATH:
+        case BGSProcedureRangeExecState::RANGE_STATE_CHECKING_PATH_FROM_LEADER:
         {
             BSActorPathingMessage pathFromLeaderMessage;
             while (rState.spMessageQueue->TryPop(pathFromLeaderMessage))
@@ -1468,7 +1468,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
 
                             if (BSPathManager::QInstance()->BuildPath(rState.spRequest, rState.spMessageQueue, true))
                             {
-                                rState.eState = BGSProcedureRangeExecState::RM_WAIT_FOR_PATH;
+                                rState.eState = BGSProcedureRangeExecState::RANGE_STATE_WAITING_FOR_PATH;
                                 bFailed = false;
                             }
                         }

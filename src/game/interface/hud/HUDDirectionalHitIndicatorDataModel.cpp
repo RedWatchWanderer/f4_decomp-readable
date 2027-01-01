@@ -202,7 +202,7 @@ private:
     }
 };
 
-enum class BSEventNotifyControl { kContinue };
+enum class BSEventNotifyControl { Continue };
 
 template <class Event> class BSTEventSink {
 public:
@@ -256,7 +256,7 @@ BSEventNotifyControl HUDDirectionalHitIndicatorDataModel::ProcessEvent(const TES
             }
         }
     }
-    return BSEventNotifyControl::kContinue;
+    return BSEventNotifyControl::Continue;
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent
 
@@ -2932,8 +2932,8 @@ void BSTEventSource_DirectionalHitIndicatorResultEvent::BSTEventSource_Direction
 namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -2984,7 +2984,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDModeEvent >::ProcessEvent(Ki
         BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ProcessEvent
 
@@ -2992,8 +2992,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDModeEvent >::ProcessEvent(Ki
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3042,7 +3042,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Directiona
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
@@ -3050,8 +3050,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Directiona
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DirectionalHitIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3102,7 +3102,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEv
         BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DirectionalHitIndicatorResultEvent
 

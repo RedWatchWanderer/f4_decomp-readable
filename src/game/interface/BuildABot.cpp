@@ -2083,7 +2083,7 @@ extern unsigned int Find_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_BGSMod_Atta
                                   const BGSMod::Attachment::Mod *const &arValue);
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // the lambda's captures, by reference, in capture order
@@ -2145,7 +2145,7 @@ BSContainer::ForEachResult BuildABot_lambda_83eccdfc_operator_call(Closure *self
       }
     }
   }
-  return self->modAddedToTree ? BSContainer::kStop : BSContainer::kContinue;
+  return self->modAddedToTree ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_83eccdfc_operator_call
 
@@ -3056,8 +3056,8 @@ int BuildABot_lambda_7f379cf0_operator_call(Holder* self, Node* apExclusionMod)
 namespace ns_BuildABot_lambda_d2a1c1bd_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3103,7 +3103,7 @@ BSContainer::ForEachResult BuildABotVisitor::BuildABot_lambda_d2a1c1bd_operator_
         uint32_t removalID = apRemovalMod->iFormID;
         BuildABot_ModExclusionA.Add(ownerID, removalID);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_d2a1c1bd_operator_call
 
@@ -3345,8 +3345,8 @@ int BuildABot_lambda_c21c5f34_operator_call(void* context, TESForm* object)
 namespace ns_BuildABot_lambda_64928907_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3392,7 +3392,7 @@ BSContainer::ForEachResult BuildABotVisitor::BuildABot_lambda_64928907_operator_
         uint32_t removalID = apRemovalMod->iFormID;
         BuildABot_ModExclusionA.Add(ownerID, removalID);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_64928907_operator_call
 
@@ -3756,8 +3756,8 @@ namespace BGSMod {
 
 namespace BSContainer {
     enum ForEachResult {
-        kContinue = 1,
-        kStop = 0
+        Continue = 1,
+        Stop = 0
     };
 }
 
@@ -3803,11 +3803,11 @@ BSContainer::ForEachResult lambda_3981d10734893980a0e46d7b2f8411af::operator()(c
     closure.captured_1 = this->captured_1;
 
     for (const auto& item : *this->array) {
-        if (BuildABot_lambda_30e194a1_operator_call(&closure, &item) != BSContainer::kContinue) {
+        if (BuildABot_lambda_30e194a1_operator_call(&closure, &item) != BSContainer::Continue) {
             break;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_3981d107_operator_call
 
@@ -4259,8 +4259,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4287,7 +4287,7 @@ BSContainer::ForEachResult BuildABotAddLooseModFunctor::BuildABot_lambda_1ef4ff4
             pPlayer_2->AddInventoryItem((TESBoundObject*)pLooseMod, spExtra, 1, 0, 0, 0);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BuildABot_lambda_1ef4ff48_operator_call
 
@@ -6068,8 +6068,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -6102,7 +6102,7 @@ BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_l
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530
 
@@ -6770,8 +6770,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6892,8 +6892,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey);
     }
 
@@ -6980,7 +6980,7 @@ struct ResetAlphaFunctor
     BSContainer::ForEachResult operator()(const NiPointer<BSGeometry>& arspGeometry) const
     {
         BSShaderUtil::SetMaterialAlpha(arspGeometry, 1.0f, false);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7172,8 +7172,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -7192,11 +7192,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -7231,7 +7231,7 @@ struct lambda_f469b7090e0e7d30a1eda196568530e4
     {
         if (apChild)
             CollectNodes(apChild, rNodes);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7695,8 +7695,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7705,7 +7705,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7745,7 +7745,7 @@ struct FindKeyword {
     BSContainer::ForEachResult operator()(BGSKeyword* keyword) const
     {
         has = form->HasKeyword(keyword, 0);
-        return has ? BSContainer::kStop : BSContainer::kContinue;
+        return has ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool& has;
@@ -7782,8 +7782,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Item);
         do {
             ++entry;
@@ -8008,8 +8008,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -8018,7 +8018,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -8053,7 +8053,7 @@ struct Opaqued84a282d {
     BSContainer::ForEachResult operator()(const NiPointer<BSGeometry>& geometry)
     {
         BSShaderUtil::SetMaterialAlpha(geometry, 1.0f, false);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8076,8 +8076,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSGeometry<Opaqued84a2
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -8986,7 +8986,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(BGSObjectInstanc
 
 // @f4 0x1409f0d20  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 // src: PC_PDB_2019 0x1409f0d20 (BGSObjectInstanceExtra::ForEachModIndexData<lambda>, Game/Interface/BuildABot.cpp)
 // Walks the mod-index chunk of the instance data buffer and hands each entry to the functor until it says stop.
@@ -9077,7 +9077,7 @@ struct BuildABotModSearch
     {
         if (apMod == pMod && arData.ucAttachIndex == *pAttachIndex)
             *pFound = true;
-        return *pFound ? BSContainer::kStop : BSContainer::kContinue;
+        return *pFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -9090,7 +9090,7 @@ struct BuildABotModFilter
     {
         if (!arData.bDisabled && (!*pSkipFlagged || !apMod->IsFormFlag7Set()))
             return (*pSearch)(apMod, arData);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9118,7 +9118,7 @@ struct BuildABotModFunctor
         BGSMod::Attachment::Mod* pMod = BGSObjectInstanceExtra::GetModFromID(arData.uiModFormID);
         if (pMod)
             return (*pFilter)(pMod, arData);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9131,7 +9131,7 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const F& arFunctor) const
         BSTDataBuffer<1, BSDataBufferHeapAllocator>::ChunkView<ModIndexData> mods = pValues->GetChunk<ModIndexData>(0);
         for (uint32_t i = 0; i < mods.uiCount; ++i)
         {
-            if (arFunctor(mods.pData[i]) == BSContainer::kStop)
+            if (arFunctor(mods.pData[i]) == BSContainer::Stop)
                 break;
         }
     }

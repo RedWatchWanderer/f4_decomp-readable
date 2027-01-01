@@ -103,8 +103,8 @@ const char* GetFaceTintCategoryName(int aSlot)
 // @f4 0x1402a45b0  shared/tesforms/character/BGSCharacterTint.cpp:305
 namespace ns_BGSCharacterTint_Entries_Add {
 enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 extern bool BSTArrayBase_InsertUninitialized(
@@ -202,19 +202,19 @@ void BGSCharacterTint::Entries::Add(
         BSTArray<Template::Group*>::const_iterator itGroupEnd = apSortTemplate->GroupsA.end();
         for (; itGroup != itGroupEnd; ++itGroup) {
             Template::Group* pGroup = *itGroup;
-            ForEachResult eContinue = kContinue;
+            ForEachResult eContinue = Continue;
             BSTArray<Template::Entry*>::const_iterator itEntry = pGroup->EntriesA.begin();
             BSTArray<Template::Entry*>::const_iterator itEntryEnd = pGroup->EntriesA.end();
             for (; itEntry != itEntryEnd; ++itEntry) {
                 uint16_t usTemplateID = (*itEntry)->usID;
                 if (apEntry->usIDLink == usTemplateID) {
                     uiInsertIdx = uiEntryIdx;
-                    eContinue = kAbort;
+                    eContinue = Stop;
                 } else if (uiEntryIdx < uiCount && EntriesA[uiEntryIdx]->usIDLink == usTemplateID) {
                     ++uiEntryIdx;
                 }
             }
-            if (eContinue != kContinue) {
+            if (eContinue != Continue) {
                 break;
             }
         }
@@ -733,8 +733,8 @@ void BGSCharacterTint::Entries::SaveGame(const Template::Groups& arTemplate, BGS
 namespace ns_BGSCharacterTint_Entries_SaveToBuffer {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -756,10 +756,10 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -863,7 +863,7 @@ public:
         class Groups;
     };
     enum EntrySlot {
-        kSlotLast = 0x17
+        Slot_Brow = 0x17
     };
     class Entry {
     public:
@@ -966,7 +966,7 @@ void BGSCharacterTint::Entries::LoadFromBuffer(const Template::Groups* apTemplat
         arStreamer.cursor += 8;
     }
     if (aNumEntries && apTemplate) {
-        bool found = GetFirstEntryForSlot(apTemplate, kSlotLast) != 0;
+        bool found = GetFirstEntryForSlot(apTemplate, Slot_Brow) != 0;
         Unknown1402a50e0SlotLambda lambda = { this, &found };
         Unknown1402a50e0Visitor visitor = { &lambda };
         BSTArray_ForEach_lambda_c2be6e5a(apTemplate, &visitor);
@@ -2727,8 +2727,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2810,7 +2810,7 @@ BSContainer::ForEachResult AddMissingEntries::BGSCharacterTint_lambda_9143ac06_o
         pNew->pTemplate = apTemplate;
         __this->push_back(pNew);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_lambda_9143ac06_operator_call
 
@@ -2991,8 +2991,8 @@ namespace ns_BGSCharacterTint_lambda_859ff83c_operator_call {
 // src: PDB 1.10.155
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -3105,7 +3105,7 @@ BSContainer::ForEachResult SaveToBufferFunctor::operator()(Entry* apEntry)
         arStreamer->Write((uint32_t)0xFFFFFFFF);
         arStreamer->Write(3.402823466e38f);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSCharacterTint_lambda_859ff83c_operator_call
 
@@ -3924,8 +3924,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4064,13 +4064,13 @@ struct TintPositionFinder
 
     __forceinline BSContainer::ForEachResult operator()(BGSCharacterTint::Template::Group* apGroup) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (BGSCharacterTint::Template::Entry* pTemplateEntry : apGroup->Entries)
         {
             if (rpEntry->usIDLink == pTemplateEntry->usUniqueID)
             {
                 rPositionInTemplateMap.kTable.Insert(rpEntry, ruiCursor);
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
             ++ruiCursor;
         }
@@ -4087,11 +4087,11 @@ public:
 // BSTArray<BGSCharacterTint::Template::Group*>::ForEach over a BGSCharacterTint.cpp lambda
 BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_0fa61855(const TintPositionFinder& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (BGSCharacterTint::Template::Group* pGroup : *this)
     {
         eResult = functor(pGroup);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -4102,8 +4102,8 @@ BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_0fa61855(cons
 namespace ns_BSTArray_ForEach_lambda_14051744 {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4163,12 +4163,12 @@ public:
 
     template <class Functor>
     BSContainer::ForEachResult ForEach(const Functor& functor) const {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         const_iterator it = begin();
         const_iterator itEnd = end();
         while (it != itEnd) {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue) {
+            if (eResult != BSContainer::Continue) {
                 break;
             }
             ++it;
@@ -4192,7 +4192,7 @@ struct FindEntryContext {
         if (pEntry->eSlot == *aeSlot) {
             *pret = pEntry;
         }
-        return *pret == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return *pret == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -4208,12 +4208,12 @@ struct ForEachEntryLambda {
 template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSCharacterTint::Template::Group*, BSTArrayHeapAllocator>::ForEach<ForEachEntryLambda>(const ForEachEntryLambda& functor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const_iterator it = begin();
     const_iterator itEnd = end();
     while (it != itEnd) {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue) {
+        if (eResult != BSContainer::Continue) {
             break;
         }
         ++it;
@@ -4583,8 +4583,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4615,11 +4615,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (const_iterator it = begin(), endIt = end(); it != endIt; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -4659,7 +4659,7 @@ struct FindTintEntryInner
     {
         if (pEntry->usUniqueID == *pID)
             *ppResult = pEntry;
-        return *ppResult == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return *ppResult == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -4680,11 +4680,11 @@ struct TintGroupArray : BSTArray<BGSCharacterTint::Template::Group*, BSTArrayHea
 
 BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_e19177ee(const FindTintGroupFunctor& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const_iterator it = begin(), endIt = end(); it != endIt; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

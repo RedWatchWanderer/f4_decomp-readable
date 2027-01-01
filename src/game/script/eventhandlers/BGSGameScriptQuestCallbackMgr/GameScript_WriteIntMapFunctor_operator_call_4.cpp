@@ -7,7 +7,7 @@ class BSStorage
 public:
     template <class T> BSStorageDefs::ErrorCode Write(T aValue);
 };
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager> class BSTSmartPointer
@@ -45,7 +45,7 @@ public:
         else
             bSuccess = bSuccess && pStorage->Write(auiKey) == BSStorageDefs::kErrorNone;
         bSuccess = bSuccess && akItem && akItem->Save(*pStorage);
-        return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 }

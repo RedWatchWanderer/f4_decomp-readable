@@ -376,7 +376,7 @@ namespace ns_Scaleform_Render_ImageFileHandlerRegistry_GetWriter {
 // src: PC_PDB_2019 0x1422fc700
 
 enum ImageFileFormat : int {
-    IFF_UNKNOWN = 0
+    ImageFile_Unopened = 0
 };
 
 class ImageFileWriter;
@@ -384,7 +384,7 @@ class ImageFileWriter;
 class ImageFileHandler {
 public:
     virtual ~ImageFileHandler() {}
-    virtual ImageFileFormat GetFormat() const { return IFF_UNKNOWN; }
+    virtual ImageFileFormat GetFormat() const { return ImageFile_Unopened; }
     virtual ImageFileWriter* CreateWriter() const { return 0; }
     virtual bool IsWriter() const { return false; }
 };

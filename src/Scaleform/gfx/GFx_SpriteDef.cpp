@@ -3595,9 +3595,9 @@ class GFxPlaceObjectBase
 public:
     enum PlaceActionType
     {
-        PlaceActionType_Place = 0,
-        PlaceActionType_Move = 1,
-        PlaceActionType_Replace = 2
+        Place_Add = 0,
+        Place_Move = 1,
+        Place_Replace = 2
     };
 
     char m_base[8];
@@ -3624,10 +3624,10 @@ Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
     const bool flagMove = (po2Flags & 1) != 0;
 
     if (hasChar && flagMove)
-        return PlaceActionType_Replace;
+        return Place_Replace;
     else if (!hasChar && flagMove)
-        return PlaceActionType_Move;
-    return PlaceActionType_Place;
+        return Place_Move;
+    return Place_Add;
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_GetPlaceType
 
@@ -3646,9 +3646,9 @@ class GFxPlaceObjectBase
 public:
     enum PlaceActionType
     {
-        PlaceActionType_Place = 0,
-        PlaceActionType_Move = 1,
-        PlaceActionType_Replace = 2
+        Place_Add = 0,
+        Place_Move = 1,
+        Place_Replace = 2
     };
 
     char m_base[8];
@@ -3675,10 +3675,10 @@ Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
     const bool flagMove = (po2Flags & 1) != 0;
 
     if (hasChar && flagMove)
-        return PlaceActionType_Replace;
+        return Place_Replace;
     else if (!hasChar && flagMove)
-        return PlaceActionType_Move;
-    return PlaceActionType_Place;
+        return Place_Move;
+    return Place_Add;
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_GetPlaceType
 

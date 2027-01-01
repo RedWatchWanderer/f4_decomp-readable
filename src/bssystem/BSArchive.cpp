@@ -2823,9 +2823,9 @@ public:
 	// src: reasoned names (0 = file name and extension, 1 = directory, 2 = string as is)
 	enum HASHPROCESS
 	{
-		HASH_FILE = 0,
+		HASH_FILENAME = 0,
 		HASH_DIRECTORY = 1,
-		HASH_NONE = 2
+		HASH_NORMAL = 2
 	};
 
 	BSHash(const char* apString, HASHPROCESS aeProcess);
@@ -2846,14 +2846,14 @@ BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 	char pdir[260];
 	char pfile[260];
 	char pext[16];
-	if (aeProcess != HASH_NONE)
+	if (aeProcess != HASH_NORMAL)
 	{
 		pdrive[0] = 0;
 		pdir[0] = 0;
 		pfile[0] = 0;
 		pext[0] = 0;
 		_splitpath_s(apString, pdrive, 16, pdir, 260, pfile, 260, pext, 16);
-		if (aeProcess == HASH_FILE)
+		if (aeProcess == HASH_FILENAME)
 		{
 			pextension = pext;
 		}

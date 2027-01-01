@@ -48,7 +48,7 @@ class BGSDefaultObjectManager {public:unsigned char formState[32];TESForm* pObje
 extern int pCombatAnimationActionArray[];
 class CombatAnimation {
 public:
-    enum ANIM {UnknownAnimation=0};enum STATE {InitialState=0};
+    enum ANIM {MELEE_ATTACK=0};enum STATE {InitialState=0};
     TESActionData ActionData;BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;STATE eState;
     CombatAnimation(Actor* apActor,ANIM aeAnim,ActionInput::Data aActionData);
 };

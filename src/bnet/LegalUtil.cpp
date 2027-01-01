@@ -143,7 +143,7 @@ enum Platform {
 };
 
 enum Country {
-    CountryNone
+    AFGHANISTAN
 };
 
 enum Language {

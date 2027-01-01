@@ -118,7 +118,7 @@ public:
 class BSMultiBound;
 class BSMultiBoundShape : public NiRefObject {
 public:
-    enum BSMBIntersectResult { partial, outside, inside };
+    enum BSMBIntersectResult { BS_INTERSECT_NONE, BS_INTERSECT_PARTIAL, BS_INTERSECT_CONTAINSTARGET };
     virtual void GetRTTI();
     virtual void unk018();
     virtual void unk020();
@@ -200,13 +200,13 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
         for (int i = 0; i < 8; ++i) {
             const NiPoint3& p(kOBBPoint[i]);
             if (fabsf(kobbplane[0].Distance(p)) - HalfExtents.x > 0.0f)
-                return partial;
+                return BS_INTERSECT_NONE;
             if (fabsf(kobbplane[1].Distance(p)) - HalfExtents.y > 0.0f)
-                return partial;
+                return BS_INTERSECT_NONE;
             if (fabsf(kobbplane[2].Distance(p)) - HalfExtents.z > 0.0f)
-                return partial;
+                return BS_INTERSECT_NONE;
         }
-        return inside;
+        return BS_INTERSECT_CONTAINSTARGET;
     }
     if (type == 1) {
         NiPoint3 kAABBPoint[8];
@@ -218,18 +218,18 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
         for (int i = 0; i < 8; ++i) {
             const NiPoint3& p(kAABBPoint[i]);
             if (fabsf(kobbplane[0].Distance(p)) - HalfExtents.x > 0.0f)
-                return partial;
+                return BS_INTERSECT_NONE;
             if (fabsf(kobbplane[1].Distance(p)) - HalfExtents.y > 0.0f)
-                return partial;
+                return BS_INTERSECT_NONE;
             const NiPoint3& n = kobbplane[2].m_kNormal;
             NiPoint3 d = p;
             d.y *= n.y;
             d.x *= n.x;
             d.z *= n.z;
             if (fabsf(d.x + d.y + d.z - kobbplane[2].m_fConstant) - HalfExtents.z > 0.0f)
-                return partial;
+                return BS_INTERSECT_NONE;
         }
-        return inside;
+        return BS_INTERSECT_CONTAINSTARGET;
     }
     if (type == 3) {
         BSMultiBoundShape* shape = aTargetBound.spShape;
@@ -237,7 +237,7 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
         shape->GetBound(kbound);
         return CheckBound(kbound);
     }
-    return partial;
+    return BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundOBB_CheckBound_BSMultiBound
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

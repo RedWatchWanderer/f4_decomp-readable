@@ -9,7 +9,7 @@
 namespace ns_hkxVertexBuffer_setNumVertices {
 class hkxVertexDescription {
 public:
-  enum DataType { None, Uint8, Uint16, Uint32, Float };
+  enum DataType { HistoryLine, Uint8, Uint16, Uint32, Float };
   struct ElementDecl {
     unsigned m_byteOffset;
     unsigned short m_type, m_usage;
@@ -17,7 +17,7 @@ public:
     unsigned char m_numElements;
     hkStringPtr m_channelID;
     ElementDecl()
-        : m_byteOffset(0), m_type(None), m_usage(0), m_byteStride(0),
+        : m_byteOffset(0), m_type(HistoryLine), m_usage(0), m_byteStride(0),
           m_channelID("") {}
   };
   hkArray<ElementDecl> m_decls;

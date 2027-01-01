@@ -6366,7 +6366,7 @@ class Value
 public:
     enum KindType
     {
-        kNamespace = 9
+        kClassTraits = 9
     };
     enum { kKindMask = 0x1f };
 
@@ -6382,7 +6382,7 @@ public:
     }
 
     KindType GetKind() const { return (KindType)(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
 private:

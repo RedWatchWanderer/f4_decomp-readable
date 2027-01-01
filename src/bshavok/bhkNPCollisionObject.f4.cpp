@@ -775,7 +775,7 @@ public:
 
 
 struct hknpActivationBehavior {
-    enum Enum { KEEP_DEACTIVATED, ACTIVATE, KEEP_ACTIVATION };
+    enum Enum { KEEP_DEACTIVATED, ACTIVATE, ACTIVATE_NEW_OVERLAPS };
 };
 
 class __declspec(align(16)) hknpBody {

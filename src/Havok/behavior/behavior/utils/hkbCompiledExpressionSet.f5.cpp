@@ -45,19 +45,19 @@ public:
         {
             OP_NOP = 0,
             OP_RAND01 = 1,
-            OP_NOT = 2,
+            OP_LOGICAL_NOT = 2,
             OP_UNARY_MINUS = 3,
             OP_UNARY_PLUS = 4,
             OP_MUL = 14,
             OP_DIV = 15,
             OP_ADD = 16,
             OP_SUB = 17,
-            OP_OR = 18,
-            OP_AND = 19,
+            OP_LOGICAL_OR = 18,
+            OP_LOGICAL_AND = 19,
             OP_EQ = 20,
             OP_NEQ = 21,
-            OP_LESS = 22,
-            OP_GREATER = 23,
+            OP_LT = 22,
+            OP_GT = 23,
             OP_LEQ = 24,
             OP_GEQ = 25,
             OP_MOD = 32
@@ -155,7 +155,7 @@ bool hkbCompiledExpressionSet::getNextOperatorToken(const hkStringBuf& str, Toke
         }
         else
         {
-            token.m_operator = Token::OP_NOT;
+            token.m_operator = Token::OP_LOGICAL_NOT;
         }
         break;
     case '*':
@@ -196,7 +196,7 @@ bool hkbCompiledExpressionSet::getNextOperatorToken(const hkStringBuf& str, Toke
     case '|':
         if (operatorText[1] == '|')
         {
-            token.m_operator = Token::OP_OR;
+            token.m_operator = Token::OP_LOGICAL_OR;
             currIndex++;
         }
         else
@@ -207,7 +207,7 @@ bool hkbCompiledExpressionSet::getNextOperatorToken(const hkStringBuf& str, Toke
     case '&':
         if (operatorText[1] == '&')
         {
-            token.m_operator = Token::OP_AND;
+            token.m_operator = Token::OP_LOGICAL_AND;
             currIndex++;
         }
         else
@@ -234,7 +234,7 @@ bool hkbCompiledExpressionSet::getNextOperatorToken(const hkStringBuf& str, Toke
         }
         else
         {
-            token.m_operator = Token::OP_LESS;
+            token.m_operator = Token::OP_LT;
         }
         break;
     case '>':
@@ -245,7 +245,7 @@ bool hkbCompiledExpressionSet::getNextOperatorToken(const hkStringBuf& str, Toke
         }
         else
         {
-            token.m_operator = Token::OP_GREATER;
+            token.m_operator = Token::OP_GT;
         }
         break;
     }

@@ -1639,7 +1639,7 @@ namespace hkbInternal
 
         enum Metamethod
         {
-            HKS_TM_CONCAT = 9
+            M_CONCAT = 9
         };
 
         class StringTable
@@ -1718,7 +1718,7 @@ namespace hkbInternal
                 n -= concatenateStrings(L, n) - 1;
             else
             {
-                hks::callBinaryHandler(L, o1, o2, hks::HKS_TM_CONCAT, "..", 0);
+                hks::callBinaryHandler(L, o1, o2, hks::M_CONCAT, "..", 0);
                 // the result is pushed above the operands: move it below them and drop them
                 top = L->m_apistack_top;
                 HksObject c = *(top + (-1));
@@ -2404,7 +2404,7 @@ extern char hkbInternal_hks_StaticStringCache_s_strings_35_m_flags[];
 namespace hkbInternal {
 struct lua_State;
 namespace hks {
-    enum AllocTypes { ALLOC_TYPE_THREAD = 0xe };
+    enum AllocTypes { Alloc_State = 0xe };
     typedef struct { int type; void* value; } HksObject;
     typedef struct { HksObject* top; HksObject* base; } ApiStack;
     struct HksState {
@@ -2448,7 +2448,7 @@ void hkbInternal_init_state_common(hkbInternal::lua_State*, hkbInternal::lua_Sta
 
 lua_State* hksi_lua_newthread(lua_State* s) {
     lua_State* thread = (lua_State*)hks::getMemoryNoSweep(
-        s, sizeof(lua_State), hks::ALLOC_TYPE_THREAD);
+        s, sizeof(lua_State), hks::Alloc_State);
     memset((char*)thread + 0x10, 0, 0xd8);
     thread->m_name = hkbInternal_hks_StaticStringCache_s_strings_35_m_flags;
     memcpy(&thread->globals, &s->globals, sizeof(hks::HksObject));
@@ -3194,9 +3194,9 @@ hkbInternal::hks::BytecodeWriter* hkbInternal_hks_BytecodeWriter_getGcPrev(hkbIn
 namespace hkbInternal {
 
 enum HksBytecodeStrippingLevel {
-    HKS_STRIP_NONE = 0,
-    HKS_STRIP_DEBUG = 1,
-    HKS_STRIP_ALL = 2
+    HKS_BYTECODE_STRIPPING_NONE = 0,
+    HKS_BYTECODE_STRIPPING_PROFILING = 1,
+    HKS_BYTECODE_STRIPPING_ALL = 2
 };
 
 enum HksObjectType {
@@ -5712,19 +5712,19 @@ namespace hkbInternal
 
 	enum HksObjectType
 	{
-		TV_NIL = 0,
-		TV_BOOLEAN,
-		TV_NUMBER,
-		TV_STRING,
-		TV_STRUCT,
-		TV_FUNCTION,
-		TV_CFUNCTION,
-		TV_LIGHTUSERDATA,
-		TV_USERDATA,
-		TV_VECTOR,
-		TV_SLOT,
-		TV_TABLE,
-		TV_ENV
+		TNIL = 0,
+		TBOOLEAN,
+		TLIGHTUSERDATA,
+		TNUMBER,
+		TSTRING,
+		TTABLE,
+		TFUNCTION,
+		TUSERDATA,
+		TTHREAD,
+		TIFUNCTION,
+		TCFUNCTION,
+		TUI64,
+		TSTRUCT
 	};
 
 	enum LuaPseudoIndex
@@ -5775,7 +5775,7 @@ namespace hkbInternal
 			hks::HksClosure* cl = (hks::HksClosure*)(s->m_apistack.top - 1)->v;
 			s->m_cEnv.v = cl->m_env;
 			o = &s->m_cEnv;
-			s->m_cEnv.t = TV_FUNCTION;
+			s->m_cEnv.t = TTABLE;
 		}
 		else
 		{
@@ -5785,7 +5785,7 @@ namespace hkbInternal
 
 		int type = o->t & 0xF;
 
-		if (type == TV_STRUCT)
+		if (type == TSTRING)
 		{
 			const hks::StructProto* proto = hks::StructUtil::findProto(s, (hks::InternString*)o->v);
 			if (proto == 0)
@@ -5793,7 +5793,7 @@ namespace hkbInternal
 			return proto->m_protoIndex;
 		}
 
-		if (type == TV_ENV)
+		if (type == TSTRUCT)
 		{
 			const hks::InternString* env = (const hks::InternString*)o->v;
 			return env->m_proto->m_protoIndex;
@@ -6091,10 +6091,10 @@ struct HksClosure;
 class InternString;
 struct HashTable;
 enum AllocTypes {
-    MethodAllocation = 5,
-    InstructionAllocation = 10,
-    ChildAllocation = 11,
-    DebugAllocation = 37
+    Alloc_IFunction_Hdr = 5,
+    Alloc_IFunction_Instructions = 10,
+    Alloc_IFunction_Children = 11,
+    Alloc_IFunction_DebugInfo = 37
 };
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
 void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
@@ -6269,10 +6269,10 @@ void hksi_hks_combine(lua_State *s, int numFuncs, const char *source) {
     MethodData &method = methodOnStack.body;
     method.children.header.size = numFuncs;
     method.children.data = static_cast<Method **>(
-        getMemoryNoHeader(s, method.children.header.size * sizeof(Method *), ChildAllocation));
+        getMemoryNoHeader(s, method.children.header.size * sizeof(Method *), Alloc_IFunction_Children));
     method.instructions.header.size = numFuncs * 2 + 1;
     method.instructions.data = static_cast<unsigned *>(getMemoryNoHeader(
-        s, sizeof(unsigned) * method.instructions.header.size, InstructionAllocation));
+        s, sizeof(unsigned) * method.instructions.header.size, Alloc_IFunction_Instructions));
     method.signature.m_numRegisters = 2;
 
     HksObject *inputs = s->top - numFuncs;
@@ -6292,13 +6292,13 @@ void hksi_hks_combine(lua_State *s, int numFuncs, const char *source) {
     s->top = slot + 1;
 
     Method *stored =
-        static_cast<Method *>(getMemoryNoSweep(s, sizeof(Method), MethodAllocation));
+        static_cast<Method *>(getMemoryNoSweep(s, sizeof(Method), Alloc_IFunction_Hdr));
     stored->copyBody(method);
     closure->m_method = stored;
 
     if (source) {
         DebugInfo *info =
-            static_cast<DebugInfo *>(getMemoryNoHeader(s, sizeof(DebugInfo), DebugAllocation));
+            static_cast<DebugInfo *>(getMemoryNoHeader(s, sizeof(DebugInfo), Alloc_IFunction_DebugInfo));
         memset(info, 0, sizeof(*info));
         stored->body.m_debug = info;
 
@@ -6435,7 +6435,7 @@ namespace ns_hkbInternal_hks_MemoryManager_allocate {
 // src: PC_PDB_2019 0x141a060b0
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { AT_None };
+enum AllocTypes { Alloc_Table_Hdr };
 struct ChunkHeader { unsigned long long m_flags; ChunkHeader* m_next; };
 struct ChunkList { ChunkHeader* m_head_m_flags; ChunkHeader* m_head_m_next; };
 class MemoryManager {
@@ -6625,8 +6625,8 @@ public:
 
 enum AllocTypes
 {
-    Table, HashNodes, TableArray, MethodChunk = 5, Constants, DebugData,
-    Instructions = 10, ChildMethods, Thread = 14, StackValues, StackRecords
+    Alloc_Table_Hdr, Alloc_Table_Hash, Alloc_Table_Array, Alloc_IFunction_Hdr = 5, Alloc_IFunction_Constants, Alloc_IFunction_Debug_LineInfo,
+    Alloc_IFunction_Instructions = 10, Alloc_IFunction_Children, Alloc_State = 14, Alloc_State_APIStack, Alloc_State_CallStack
 };
 
 struct Metatable;
@@ -6744,42 +6744,42 @@ void MemoryManager::SweepChunk(ChunkHeader* objPtr)
     const size_t size = objPtr->flags >> 10;
     switch (type)
     {
-    case Table:
+    case Alloc_Table_Hdr:
     {
         HashTable* table = static_cast<HashTable*>(objPtr);
         if (table->nodes)
         {
             const unsigned count = table->hashMask + 1;
             release(HashTable::hashNodesToAllocation(table->nodes, count),
-                    HashTable::getHashPartBytes(count), HashNodes);
+                    HashTable::getHashPartBytes(count), Alloc_Table_Hash);
         }
         if (table->array)
-            release(table->array, table->arrayCount * sizeof(HksObject), TableArray);
+            release(table->array, table->arrayCount * sizeof(HksObject), Alloc_Table_Array);
         break;
     }
-    case MethodChunk:
+    case Alloc_IFunction_Hdr:
     {
         Method* method = static_cast<Method*>(objPtr);
         if (method->instructions.data && !(method->m_flags & 8))
             release(const_cast<hksInstruction*>(method->instructions.data),
-                    method->instructions.count * sizeof(hksInstruction), Instructions);
+                    method->instructions.count * sizeof(hksInstruction), Alloc_IFunction_Instructions);
         if (method->constants.data)
-            release(method->constants.data, method->constants.count * sizeof(HksObject), Constants);
+            release(method->constants.data, method->constants.count * sizeof(HksObject), Alloc_IFunction_Constants);
         if (method->children.data)
-            release(method->children.data, method->children.count * sizeof(Method*), ChildMethods);
+            release(method->children.data, method->children.count * sizeof(Method*), Alloc_IFunction_Children);
         if (method->m_debug)
-            release(method->m_debug, Method::sizeofDebugInfo(method->m_debug), DebugData);
+            release(method->m_debug, Method::sizeofDebugInfo(method->m_debug), Alloc_IFunction_Debug_LineInfo);
         break;
     }
-    case Thread:
+    case Alloc_State:
     {
         lua_State* state = static_cast<lua_State*>(objPtr);
         if (state->m_apistack.bottom)
         {
-            release(state->m_apistack.bottom, ApiStackBytes(state->m_apistack), StackValues);
+            release(state->m_apistack.bottom, ApiStackBytes(state->m_apistack), Alloc_State_APIStack);
         }
         if (state->m_callStack.m_records)
-            release(state->m_callStack.m_records, state->m_callStack.capacity() * sizeof(CallStack::ActivationRecord), StackRecords);
+            release(state->m_callStack.m_records, state->m_callStack.capacity() * sizeof(CallStack::ActivationRecord), Alloc_State_CallStack);
         break;
     }
     }
@@ -6830,7 +6830,7 @@ struct InternString {
     unsigned __int64 m_lengthbits;
 };
 
-enum AllocTypes { ALLOC_STRING = 0x1c };
+enum AllocTypes { Alloc_String = 0x1c };
 
 class MemoryManager {
 public:
@@ -6867,7 +6867,7 @@ unsigned int StringTable::removeItem(lua_State* s, unsigned int index)
 {
     m_count--;
     InternString* removed = m_data[index];
-    s->m_global->m_memoryManager.release(removed, (removed->m_lengthbits & 0x3fffffffffffffffULL) + 0x1b, ALLOC_STRING);
+    s->m_global->m_memoryManager.release(removed, (removed->m_lengthbits & 0x3fffffffffffffffULL) + 0x1b, Alloc_String);
     m_data[index] = 0;
 
     if (m_data[(index + 1) & m_mask] == 0)
@@ -7165,7 +7165,7 @@ namespace hks
 
 enum AllocTypes
 {
-    ALLOC_TYPE_29 = 0x1d
+    Alloc_String_Table = 0x1d
 };
 
 class MemoryManager
@@ -7198,7 +7198,7 @@ void hkbInternal_hks_StringTable_init(hkbInternal::hks::StringTable* object, hkb
     object->m_mask = initialSize - 1;
     hkbInternal::hks::MemoryManager* manager = s->m_global;
     uint64_t size = (uint64_t)initialSize * 8;
-    void* entries = manager->allocateNoHeader(size, hkbInternal::hks::ALLOC_TYPE_29);
+    void* entries = manager->allocateNoHeader(size, hkbInternal::hks::Alloc_String_Table);
     object->m_data = entries;
     memset(entries, 0, size);
     object->m_pinnedStrings = 0;
@@ -7617,7 +7617,7 @@ public:
     return true;
   }
 };
-enum AllocTypes { StringPinnerNode = 31 };
+enum AllocTypes { Alloc_String_Pinner_Node = 31 };
 class MemoryManager {
   void *(*m_allocator)(void *, void *, size_t, size_t);
   void *m_allocatorUd;
@@ -7861,7 +7861,7 @@ namespace hkbInternal
 
         enum Metamethod
         {
-            HKS_METAMETHOD_INDEX = 0
+            M_MODE = 0
         };
 
         HksObject HKS_METATABLE_GET(const lua_State* s, StructInst* mt, Metamethod m);
@@ -8779,7 +8779,7 @@ struct lua_State;
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_API_STACK = 0x0F
+    Alloc_State_APIStack = 0x0F
 };
 
 extern "C" void* hkbInternal_hks_getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
@@ -8838,10 +8838,10 @@ namespace hks {
 void CallStack::growApiStack(lua_State* s, int extra) {
     int newCount = static_cast<int>((s->m_apistack.alloc_top - s->m_apistack.bottom) * 2 + 5) + extra;
     size_t newBytes = static_cast<size_t>(static_cast<int64_t>(newCount)) * sizeof(HksObject);
-    HksObject* newStack = static_cast<HksObject*>(hkbInternal_hks_getMemoryNoHeader(s, newBytes, ALLOC_API_STACK));
+    HksObject* newStack = static_cast<HksObject*>(hkbInternal_hks_getMemoryNoHeader(s, newBytes, Alloc_State_APIStack));
 
     if (s->m_apistack.top + extra <= s->m_apistack.alloc_top) {
-        hkbInternal_hks_MemoryManager_release(s->m_global, newStack, newBytes, ALLOC_API_STACK);
+        hkbInternal_hks_MemoryManager_release(s->m_global, newStack, newBytes, Alloc_State_APIStack);
         return;
     }
 
@@ -8867,7 +8867,7 @@ void CallStack::growApiStack(lua_State* s, int extra) {
     s->m_apistack.alloc_top = newStack + (static_cast<int64_t>(newCount) - 5);
     s->m_apistack.base = newStack + baseOffset;
     s->m_apistack.top = newStack + topOffset;
-    hkbInternal_hks_MemoryManager_release(s->m_global, oldBottom, oldBytes, ALLOC_API_STACK);
+    hkbInternal_hks_MemoryManager_release(s->m_global, oldBottom, oldBytes, Alloc_State_APIStack);
 }
 
 }
@@ -9720,7 +9720,7 @@ struct lua_State;
 namespace hks {
 
 struct Metatable;
-enum Metamethod { MM_GC = 15 };
+enum Metamethod { M_GC = 15 };
 
 struct ChunkHeader { char pad[16]; };
 
@@ -9779,7 +9779,7 @@ int hks::GarbageCollector::finalize(lua_State* s, UserData* ud)
 {
     if (ud->m_meta)
     {
-        HksObject gc = HKS_METATABLE_GET(m_mainState, ud->m_meta, MM_GC);
+        HksObject gc = HKS_METATABLE_GET(m_mainState, ud->m_meta, M_GC);
         if (!isNil(gc))
         {
             HksObject* top = s->m_apistack.top;
@@ -10381,7 +10381,7 @@ enum
 // src: reasoned name (metamethod index; 0 = __mode)
 enum Metamethod
 {
-    HKS_METAMETHOD_MODE = 0
+    M_MODE = 0
 };
 
 struct Metatable;
@@ -10499,7 +10499,7 @@ void GarbageCollector::markTable_extend(HashTable* t, VisitData_Header* prev, un
     int weakMode = 0;
     if (t->m_meta)
     {
-        const HksObject mode = HKS_METATABLE_GET(m_mainState, t->m_meta, HKS_METAMETHOD_MODE);
+        const HksObject mode = HKS_METATABLE_GET(m_mainState, t->m_meta, M_MODE);
         if (getBasicType(mode) == TSTRING)
         {
             const InternString* str = getString(mode);
@@ -11151,7 +11151,7 @@ struct HksObject {
     unsigned __int64 v;
 };
 namespace hks {
-enum AllocTypes { ALLOC0 };
+enum AllocTypes { Alloc_Table_Hdr };
 class MemoryManager {
 public:
     void* allocateNoHeader(size_t size, AllocTypes type);
@@ -11213,7 +11213,7 @@ namespace hkbInternal
 
         enum AllocTypes
         {
-            kAllocGCStack = 0x1A
+            Alloc_GC_GreyStack_RemarkStack = 0x1A
         };
 
         class MemoryManager
@@ -11278,13 +11278,13 @@ namespace hkbInternal
 
                 HashTable** oldStack = m_remarkStack_m_storage;
                 size_t newSize = newCapacity * sizeof(HashTable*);
-                while ((m_remarkStack_m_storage = (HashTable**)m_memory->allocateNoHeader(newSize, kAllocGCStack)) == 0)
+                while ((m_remarkStack_m_storage = (HashTable**)m_memory->allocateNoHeader(newSize, Alloc_GC_GreyStack_RemarkStack)) == 0)
                     OutOfMemoryError(m_mainState, newSize);
 
                 if (oldStack)
                 {
                     memcpy(m_remarkStack_m_storage, oldStack, m_remarkStack_m_numEntries * sizeof(HashTable*));
-                    m_mainState->m_global->release(oldStack, m_remarkStack_m_numAllocated * sizeof(HashTable*), kAllocGCStack);
+                    m_mainState->m_global->release(oldStack, m_remarkStack_m_numAllocated * sizeof(HashTable*), Alloc_GC_GreyStack_RemarkStack);
                 }
                 m_remarkStack_m_numAllocated = newCapacity;
             }
@@ -11300,7 +11300,7 @@ namespace ns_hkbInternal_hks_GarbageCollector_pushWeakTable {
 namespace hkbInternal {
 
 namespace hks {
-enum AllocTypes { HKS_MEMCAT_WEAKSTACK = 24 };   // type name from the callee symbol; enumerator named here, value from the call
+enum AllocTypes { Alloc_GC_WeakStack = 24 };   // type name from the callee symbol; enumerator named here, value from the call
 
 struct HashTable;
 
@@ -11364,13 +11364,13 @@ void GarbageCollector::pushWeakTable(HashTable* t, int weakness)
     m_weakStack.m_numEntries = index + 1;
     if (index + 1 > capacity) {
         unsigned __int64 newBytes = (__int64)(capacity * 2) * sizeof(WeakEntry);
-        WeakEntry* entries = static_cast<WeakEntry*>(m_memory->allocateNoHeader(newBytes, HKS_MEMCAT_WEAKSTACK));
+        WeakEntry* entries = static_cast<WeakEntry*>(m_memory->allocateNoHeader(newBytes, Alloc_GC_WeakStack));
         while (entries == 0) {
             OutOfMemoryError(m_mainState, newBytes);
-            entries = static_cast<WeakEntry*>(m_memory->allocateNoHeader(newBytes, HKS_MEMCAT_WEAKSTACK));
+            entries = static_cast<WeakEntry*>(m_memory->allocateNoHeader(newBytes, Alloc_GC_WeakStack));
         }
         memcpy(entries, m_weakStack.m_storage, (__int64)index * sizeof(WeakEntry));
-        m_mainState->m_global->m_memory.release(m_weakStack.m_storage, (__int64)capacity * sizeof(WeakEntry), HKS_MEMCAT_WEAKSTACK);
+        m_mainState->m_global->m_memory.release(m_weakStack.m_storage, (__int64)capacity * sizeof(WeakEntry), Alloc_GC_WeakStack);
         m_weakStack.m_storage = entries;
         m_weakStack.m_numAllocated = capacity * 2;
     }
@@ -12009,7 +12009,7 @@ namespace hks {
 
 struct State;
 
-enum AllocTypes { ALLOC_USERDATA = 0x1b };
+enum AllocTypes { Alloc_UserData = 0x1b };
 
 class MemoryManager {
 public:
@@ -12077,7 +12077,7 @@ void GarbageCollector::finalizeUserdata(lua_State* callingState)
         UserData* next = m_activeUD->m_next;
         ClearToLimit(callingState);
         MemoryManager* memory = static_cast<MemoryManager*>(m_mainState->m_global);
-        memory->release(m_activeUD, m_activeUD->m_flags >> 10, ALLOC_USERDATA);
+        memory->release(m_activeUD, m_activeUD->m_flags >> 10, Alloc_UserData);
         m_activeUD = next;
         PushCopyOfTop(callingState);
         err = hksi_lua_pcall(callingState, 0, 1, 0);
@@ -12431,10 +12431,10 @@ namespace hks {
 // Allocation categories of the collector's work lists.
 enum AllocTypes
 {
-    ALLOC_RESUME_STACK = 23,
-    ALLOC_WEAK_STACK   = 24,
-    ALLOC_GREY_STACK   = 25,
-    ALLOC_REMARK_STACK = 26
+    Alloc_GC_VisitStack = 23,
+    Alloc_GC_WeakStack   = 24,
+    Alloc_GC_GreyStack   = 25,
+    Alloc_GC_GreyStack_RemarkStack = 26
 };
 
 struct HksGcWeights
@@ -12549,19 +12549,19 @@ void GarbageCollector::shutdown()
 
     if (m_greyStack.m_storage)
         hkbInternal_hks_MemoryManager_release(m_mainState->m_global, m_greyStack.m_storage,
-                      m_greyStack.m_numAllocated * sizeof(GreyEntry), ALLOC_GREY_STACK);
+                      m_greyStack.m_numAllocated * sizeof(GreyEntry), Alloc_GC_GreyStack);
 
     if (m_remarkStack.m_storage)
         hkbInternal_hks_MemoryManager_release(m_mainState->m_global, m_remarkStack.m_storage,
-                      m_remarkStack.m_numAllocated * sizeof(UserData*), ALLOC_REMARK_STACK);
+                      m_remarkStack.m_numAllocated * sizeof(UserData*), Alloc_GC_GreyStack_RemarkStack);
 
     if (m_resumeStack.m_storage)
         hkbInternal_hks_MemoryManager_release(m_mainState->m_global, m_resumeStack.m_storage,
-                      m_resumeStack.m_numAllocated * sizeof(ResumeEntry), ALLOC_RESUME_STACK);
+                      m_resumeStack.m_numAllocated * sizeof(ResumeEntry), Alloc_GC_VisitStack);
 
     if (m_weakStack.m_storage)
         hkbInternal_hks_MemoryManager_release(m_mainState->m_global, m_weakStack.m_storage,
-                      m_weakStack.m_numAllocated * sizeof(WeakEntry), ALLOC_WEAK_STACK);
+                      m_weakStack.m_numAllocated * sizeof(WeakEntry), Alloc_GC_WeakStack);
 }
 
 }}
@@ -12886,7 +12886,7 @@ namespace hks
 
 enum GC_Call_Type
 {
-    GC_CALL_NONE = 0
+    GC_CALL_AUTOMATED = 0
 };
 
 class MemoryManager;
@@ -13252,7 +13252,7 @@ class MemoryManager;
 
 enum AllocTypes
 {
-    ALLOC_RESUME_STACK = 23  // guessed name; only the value is known
+    Alloc_GC_VisitStack = 23  // guessed name; only the value is known
 };
 
 class MemoryManager
@@ -13440,14 +13440,14 @@ void GarbageCollector::yield(VisitData_Header* endOfVisitDataList)
         {
             const int newCapacity = newSize + 8;
             const size_t bytes = newCapacity * sizeof(ResumeEntry);
-            void* data = m_memory->allocateNoHeader(bytes, ALLOC_RESUME_STACK);
+            void* data = m_memory->allocateNoHeader(bytes, Alloc_GC_VisitStack);
             while (!data)
             {
                 OutOfMemoryError(m_mainState, bytes);
-                data = m_memory->allocateNoHeader(bytes, ALLOC_RESUME_STACK);
+                data = m_memory->allocateNoHeader(bytes, Alloc_GC_VisitStack);
             }
             memcpy(data, m_resumeStack.m_storage, oldSize * sizeof(ResumeEntry));
-            m_mainState->m_global->memory.release(m_resumeStack.m_storage, oldCapacity * sizeof(ResumeEntry), ALLOC_RESUME_STACK);
+            m_mainState->m_global->memory.release(m_resumeStack.m_storage, oldCapacity * sizeof(ResumeEntry), Alloc_GC_VisitStack);
             m_resumeStack.m_storage = static_cast<ResumeEntry*>(data);
             m_resumeStack.m_numAllocated = newCapacity;
         }
@@ -14312,9 +14312,9 @@ struct HksObject
 // src: PC_PDB_2019 hkbInternal::HksObjectType (values as the code tests them: the low nibble of HksObject::t)
 enum HksObjectType
 {
-    HKS_NIL = 0x0,
-    HKS_TABLE = 0x5,
-    HKS_STRUCT = 0xc
+    TNIL = 0x0,
+    TTABLE = 0x5,
+    TSTRUCT = 0xc
 };
 
 namespace hks
@@ -14370,11 +14370,11 @@ HksObject HashTable::getByString(HksObject key) const
             bool same;
             switch (type)
             {
-            case HKS_TABLE:
-            case HKS_STRUCT:
+            case TTABLE:
+            case TSTRUCT:
                 same = entryKey.v.ptr == pointer;
                 break;
-            case HKS_NIL:
+            case TNIL:
                 same = true;
                 break;
             default:
@@ -14412,12 +14412,12 @@ HksObject gettable_event_string_outofline_other(lua_State* s, HksObject table, H
 // src: reasoned (type tag tests on a copy of the object)
 __forceinline bool hksIsTable(HksObject o)
 {
-    return (o.t & 0xf) == HKS_TABLE;
+    return (o.t & 0xf) == TTABLE;
 }
 
 __forceinline bool hksIsStruct(HksObject o)
 {
-    return (o.t & 0xf) == HKS_STRUCT;
+    return (o.t & 0xf) == TSTRUCT;
 }
 
 // Q14: the container pointer is taken from a copy of the object (the game loads the whole object for it)
@@ -14439,7 +14439,7 @@ __forceinline HksObject gettable_event_string(lua_State* s, HksObject table, Hks
         // Q14: the found value's scope ends before the slow path
         {
             HksObject result = hksTableOf(table)->getByString(key);
-            if ((result.t & 0xf) != HKS_NIL)
+            if ((result.t & 0xf) != TNIL)
                 return result;
         }
         return gettable_event_string_outofline_table(s, table, key, pc, count);
@@ -14449,7 +14449,7 @@ __forceinline HksObject gettable_event_string(lua_State* s, HksObject table, Hks
         // Q14: the found value's scope ends before the slow path
         {
             HksObject result = hksStructOf(table)->getByString(key);
-            if ((result.t & 0xf) != HKS_NIL)
+            if ((result.t & 0xf) != TNIL)
                 return result;
         }
         return gettable_event_string_outofline_struct(s, table, key, pc, count);
@@ -15562,7 +15562,7 @@ namespace hks {
 struct HashTable;
 struct InternString;
 
-enum AllocTypes { ALLOC_CCLOSURE = 3 };
+enum AllocTypes { Alloc_CClosure = 3 };
 
 void* getMemoryNoSweep(lua_State* s, unsigned __int64 size, AllocTypes type);
 HashTable* GetCurrentCallingEvironment(lua_State* s);
@@ -15598,7 +15598,7 @@ struct cclosure : ChunkHeader
 // src: PC_PDB_2019 0x141a0bf30
 cclosure* cclosure::Create(lua_State* s, int (*function)(lua_State*), int num_upvalues, int internal, int profilerTreatClosureAsFunc)
 {
-    cclosure* c = (cclosure*)getMemoryNoSweep(s, ((__int64)num_upvalues + 3) * sizeof(HksObject), ALLOC_CCLOSURE);
+    cclosure* c = (cclosure*)getMemoryNoSweep(s, ((__int64)num_upvalues + 3) * sizeof(HksObject), Alloc_CClosure);
     c->m_function = function;
     c->m_env = GetCurrentCallingEvironment(s);
     c->m_numUpvalues = (short)num_upvalues;
@@ -15824,8 +15824,8 @@ namespace hkbInternal
 {
 enum HksObjectType
 {
-    TYPE_NONE = 0,
-    TYPE_STRUCT = 1
+    TNIL = 0,
+    TBOOLEAN = 1
 };
 
 namespace hks
@@ -16310,7 +16310,7 @@ void hkbInternal_hks_StructProto_dumpPrototype(lua_State* s, HashTable* dumpedSe
 namespace ns_hkbInternal_hks_StructProto_addSlotImpl {
 namespace hkbInternal {
 
-enum HksObjectType { HKS_TYPE_NIL };
+enum HksObjectType { TNIL };
 
 namespace hks {
 
@@ -17121,7 +17121,7 @@ namespace ns_hkbInternal_hks_StructUtil_throwTypeError_HksObjectType {
 namespace hkbInternal {
 
 struct lua_State;
-enum HksObjectType { HKS_TYPE_STRUCT = 12 };
+enum HksObjectType { TSTRUCT = 12 };
 
 struct HksObject
 {
@@ -17153,7 +17153,7 @@ void StructUtil::throwTypeError(lua_State* s, HksObjectType expectedType, const 
     va_start(args, fmt);
     HksObjectType actualType = (HksObjectType)(actual->t & 0xf);
     const StructProto* actualProto;
-    if (actualType == HKS_TYPE_STRUCT)
+    if (actualType == TSTRUCT)
         actualProto = *(const StructProto**)(*(unsigned char**)&actual->v + 0x18);
     else
         actualProto = 0;

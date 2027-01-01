@@ -253,7 +253,7 @@ extern void SendUIMessage_ShowFaderMenu(bool abFadeOut, bool abBlackFade,
                           bool abBlockPlayerInput,
                           unsigned int aeDataFlags) throw();
 extern void ImageSpaceModifierInstance_Stop(class ImageSpaceModifierInstance *apInstance) throw();
-enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
+enum UI_MESSAGE_RESULTS { UIMR_HANDLED, UIMR_IGNORE, UIMR_PASS_ON };
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
 struct ScopeMessageData {
   char messageData[0x28];
@@ -376,7 +376,7 @@ public:
 
 // src: PC_PDB_2019 0x140bb7290
 UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
-  UI_MESSAGE_RESULTS result = kPassOn;
+  UI_MESSAGE_RESULTS result = UIMR_PASS_ON;
   if (arMessage.Menu.pData == InterfaceStrings_QScopeMenu().pData) {
     ScopeMessageData *pmessageData = arMessage.QData() ? arMessage.QData() : 0;
     switch (arMessage.eType) {
@@ -451,7 +451,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       break;
     case kHide:
       if (pmessageData && pmessageData->action == 3)
-        result = kHandled;
+        result = UIMR_HANDLED;
       else if (spFadeCallback) {
         if (spFadeCallback->eState == 5) {
           FadeCallback *callback = spFadeCallback;
@@ -462,7 +462,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
               delete callback;
           }
         } else
-          result = kIgnore;
+          result = UIMR_IGNORE;
       }
       break;
     }
@@ -708,8 +708,8 @@ class ScopeMenu
 public:
     enum ScopeReason
     {
-        kReason_Enter = 0,
-        kReason_Exit = 1
+        IRON_SIGHTS_ENTER = 0,
+        IRON_SIGHTS_EXIT = 1
     };
 
     static void PlayIronSightsSound(const TESObjectWEAP& arWeapon, ScopeReason aeReason);
@@ -735,14 +735,14 @@ void ScopeMenu::PlayIronSightsSound(const TESObjectWEAP& arWeapon, ScopeReason a
         const BGSKeyword* pKeyword = (const BGSKeyword*)IronSightsSoundData[i].pKeyword->pForm;
         if (arWeapon.AsKeywordFormBase().HasKeyword(pKeyword, 0))
         {
-            if (aeReason == kReason_Enter)
+            if (aeReason == IRON_SIGHTS_ENTER)
                 pironSightsSound = IronSightsSoundData[i].pEnterSound;
             else
                 pironSightsSound = IronSightsSoundData[i].pExitSound;
         }
     }
     if (!pironSightsSound)
-        pironSightsSound = aeReason == kReason_Enter ? &IronSightsSoundDefaultIn : &IronSightsSoundDefaultOut;
+        pironSightsSound = aeReason == IRON_SIGHTS_ENTER ? &IronSightsSoundDefaultIn : &IronSightsSoundDefaultOut;
     const BGSSoundDescriptorForm* pDescriptor = (const BGSSoundDescriptorForm*)pironSightsSound->pForm;
     if (pDescriptor)
         UIUtils::PlayMenuSound(pDescriptor, true);

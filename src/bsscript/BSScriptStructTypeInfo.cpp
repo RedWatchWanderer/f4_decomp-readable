@@ -64,13 +64,13 @@ namespace BSScript {
 class StructTypeInfo;
 class TypeInfo {
 public:
-    enum class RawType : uint32_t { kObject = 1, kStruct = 7 };
+    enum class RawType : uint32_t { OBJECT = 1, STRUCT = 7 };
 };
 
 // src: RTTI and the modding community script type interface.
 TypeInfo::RawType GetRawType(const StructTypeInfo*)
 {
-    return TypeInfo::RawType::kStruct;
+    return TypeInfo::RawType::STRUCT;
 }
 }
 }   // namespace ns_BSScript_StructTypeInfo_GetRawType
@@ -299,20 +299,20 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNoneType,
-            kObjectType,
-            kStringType,
-            kIntType,
-            kFloatType,
-            kBoolType,
-            kVarType,
-            kStructType
+            NONE,
+            OBJECT,
+            STRING,
+            INT,
+            FLOAT,
+            BOOL,
+            VAR,
+            STRUCT
         };
 
         TypeInfo()
         {
             uData.pComplexTypeInfo = 0;
-            uData.eRawType = kNoneType;
+            uData.eRawType = NONE;
         }
 
         union
@@ -326,7 +326,7 @@ namespace BSScript
     class Variable
     {
     public:
-        TypeInfo kVarType;
+        TypeInfo VAR;
         union
         {
             int i;
@@ -351,7 +351,7 @@ namespace BSScript
         struct StructVar
         {
             Variable kInitialValue;
-            TypeInfo kVarType;
+            TypeInfo VAR;
             BSFixedString sDocString;
             unsigned int uiUserFlags;
             bool bConst;
@@ -381,7 +381,7 @@ BSScript::TypeInfo BSScript::StructTypeInfo::GetVariable(const BSFixedString& as
     {
         unsigned int uiIndex;
         if (VarNameIndexMap.GetValue(asName, uiIndex) && uiIndex < VariablesA.size)
-            kResult = VariablesA[uiIndex].kVarType;
+            kResult = VariablesA[uiIndex].VAR;
     }
     return kResult;
 }
@@ -964,20 +964,20 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNoneType,
-            kObjectType,
-            kStringType,
-            kIntType,
-            kFloatType,
-            kBoolType,
-            kVarType,
-            kStructType
+            NONE,
+            OBJECT,
+            STRING,
+            INT,
+            FLOAT,
+            BOOL,
+            VAR,
+            STRUCT
         };
 
         TypeInfo()
         {
             uData.pComplexTypeInfo = 0;
-            uData.eRawType = kNoneType;
+            uData.eRawType = NONE;
         }
 
         RawType GetRawType() const;
@@ -1020,7 +1020,7 @@ namespace BSScript
         struct StructVar
         {
             Variable kInitialValue;
-            TypeInfo kVarType;
+            TypeInfo VAR;
             BSFixedString sDocString;
             unsigned int uiUserFlags;
             bool bConst;
@@ -1049,7 +1049,7 @@ bool BSScript::StructTypeInfo::GetVariableInitialValue(const BSFixedString& asNa
     if (eLinkedValid == kLinkValidState_LinkedValid || (!abCheckValid && eLinkedValid == kLinkValidState_LinkedInvalid))
     {
         unsigned int uiIndex;
-        if (VarNameIndexMap.GetValue(asName, uiIndex) && uiIndex < VariablesA.size && VariablesA[uiIndex].kInitialValue.VarType.GetRawType() != TypeInfo::kNoneType)
+        if (VarNameIndexMap.GetValue(asName, uiIndex) && uiIndex < VariablesA.size && VariablesA[uiIndex].kInitialValue.VarType.GetRawType() != TypeInfo::NONE)
         {
             bResult = true;
             arInitialValue = VariablesA[uiIndex].kInitialValue;
@@ -1244,20 +1244,20 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNoneType,
-            kObjectType,
-            kStringType,
-            kIntType,
-            kFloatType,
-            kBoolType,
-            kVarType,
-            kStructType
+            NONE,
+            OBJECT,
+            STRING,
+            INT,
+            FLOAT,
+            BOOL,
+            VAR,
+            STRUCT
         };
 
         TypeInfo()
         {
             uData.pComplexTypeInfo = 0;
-            uData.eRawType = kNoneType;
+            uData.eRawType = NONE;
         }
 
         union
@@ -1271,7 +1271,7 @@ namespace BSScript
     class Variable
     {
     public:
-        TypeInfo kVarType;
+        TypeInfo VAR;
         union
         {
             int i;
@@ -1562,23 +1562,23 @@ namespace BSScript
 	public:
 		enum RawType : uint32_t
 		{
-			kNone = 0,
-			kObject = 1,
-			kString = 2,
-			kInt = 3,
-			kFloat = 4,
-			kBool = 5,
-			kArray = 6,
-			kStruct = 7,
+			NONE = 0,
+			OBJECT = 1,
+			STRING = 2,
+			INT = 3,
+			FLOAT = 4,
+			BOOL = 5,
+			VAR = 6,
+			STRUCT = 7,
 			kFunction = 8,
 			kVar = 9,
-			kObjectArray = 0x0B,
-			kStringArray = 0x0C,
-			kIntArray = 0x0Du,
-			kFloatArray = 0x0E,
-			kBoolArray = 0x0F,
-			kArrayArray = 0x10,
-			kStructArray = 0x11,
+			ARRAY_OBJECT = 0x0B,
+			ARRAY_STRING = 0x0C,
+			ARRAY_INT = 0x0Du,
+			ARRAY_FLOAT = 0x0E,
+			ARRAY_BOOL = 0x0F,
+			ARRAY_VAR = 0x10,
+			ARRAY_STRUCT = 0x11,
 			kVarArray = 0x12
 		};
 
@@ -1600,14 +1600,14 @@ int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* _
 	raw = aVar->GetRawType();
 
 	uint32_t type = aVar->VarType.m_parts.m_type;
-	if (raw == BSScript::TypeInfo::kNone ||
+	if (raw == BSScript::TypeInfo::NONE ||
 		(type = aVar->GetType(),
-		 ((type >= BSScript::TypeInfo::kObjectArray &&
-		   type <= BSScript::TypeInfo::kStructArray) ||
+		 ((type >= BSScript::TypeInfo::ARRAY_OBJECT &&
+		   type <= BSScript::TypeInfo::ARRAY_STRUCT) ||
 		  (type >= BSScript::TypeInfo::kVarArray &&
 		   (aVar->GetType() & 1) != 0) ||
-		  raw == BSScript::TypeInfo::kObject ||
-		  (raw <= BSScript::TypeInfo::kStruct && raw >= BSScript::TypeInfo::kArray)) &&
+		  raw == BSScript::TypeInfo::OBJECT ||
+		  (raw <= BSScript::TypeInfo::STRUCT && raw >= BSScript::TypeInfo::VAR)) &&
 		 aVar->uiValue == 0))
 	{
 		BSScript::Variable* dst;
@@ -1625,7 +1625,7 @@ int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* _
 		{
 			dst->VarType.uData = 0;
 			dst->uiValue = 0;
-			dst->VarType.m_parts.m_type = BSScript::TypeInfo::kNone;
+			dst->VarType.m_parts.m_type = BSScript::TypeInfo::NONE;
 			dst->Assign(*aVar);
 		}
 	}

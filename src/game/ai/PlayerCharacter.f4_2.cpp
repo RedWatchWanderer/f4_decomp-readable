@@ -1566,8 +1566,8 @@ struct MemoryContextScope {
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1606,7 +1606,7 @@ struct GetEventSourcePointersFunctor
             rEventSourceA.Add(apGraph);
             bSuccessful = true;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSScrapArray<BSTEventSource<Event>*>& rEventSourceA;   // 00
@@ -1645,8 +1645,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(Functor& arFunctor)
 {
     MemoryContextScope context(0x73);
     BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::kContinue; ++uigraph) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::Continue; ++uigraph) {
         BShkbAnimationGraph* const* graphs = (spGraphCapacity & 0x80000000) ? &spGraphData : (BShkbAnimationGraph* const*)spGraphData;
         result = arFunctor(graphs[uigraph]);
     }
@@ -1736,7 +1736,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
@@ -1830,7 +1830,7 @@ namespace AnimationSystemUtils
     {
         BSContainer::ForEachResult operator()(BSTSmartPointer<BShkbAnimationGraph>& aspGraph)
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             if (aspGraph && *BShkbAnimationGraph_GetGraphTypeImpl(aspGraph.pPtr) == BShkbAnimationGraph_GraphTypeName) {
                 eResult = rFunctor(*aspGraph.pPtr);
             }
@@ -1852,7 +1852,7 @@ namespace
             if (pDriver) {
                 pDriver->setDisabled(bIsFirstPersonActive);
             }
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
 
         bool bIsFirstPersonActive;
@@ -1890,8 +1890,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(Functor& arFunctor)
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x73), false, 0, 0);
     BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t uigraph = 0; uigraph < spGraphA.size && eResult == BSContainer::kContinue; ++uigraph) {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t uigraph = 0; uigraph < spGraphA.size && eResult == BSContainer::Continue; ++uigraph) {
         eResult = arFunctor(spGraphA[uigraph]);
     }
 }

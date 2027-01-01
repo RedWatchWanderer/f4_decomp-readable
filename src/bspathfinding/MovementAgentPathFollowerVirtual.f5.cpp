@@ -157,8 +157,8 @@ struct MovementPlannerUpdateDataLargeDelta {
 };
 
 class MovementAgentPathFollowerVirtual {
-  enum PATH_FOLLOWER_STATE { kFollowingPath = 1, PATH_FOLLOWER_STATE_PATH_COMPLETE = 2, PATH_FOLLOWER_STATE_PATH_INTERRUPTED = 3 };
-  enum PROCESS_STATE_RESULT { kContinue, kStateChanged };
+  enum PATH_FOLLOWER_STATE { PATH_FOLLOWER_STATE_FOLLOWING_VIRTUAL_PATH = 1, PATH_FOLLOWER_STATE_PATH_COMPLETE = 2, PATH_FOLLOWER_STATE_PATH_INTERRUPTED = 3 };
+  enum PROCESS_STATE_RESULT { PROCESS_STATE_RESULT_NORMAL, PROCESS_STATE_RESULT_REEVALUATE };
   char agentBase[0x10];
   IMovementState *pMovementState;
   char interfaces[0x20];
@@ -173,7 +173,7 @@ class MovementAgentPathFollowerVirtual {
 // src: PC_PDB_2019 0x142543110
 MovementAgentPathFollowerVirtual::PROCESS_STATE_RESULT
 MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlannerUpdateDataLargeDelta &arUpdateData) {
-  PROCESS_STATE_RESULT eResult = kContinue;
+  PROCESS_STATE_RESULT eResult = PROCESS_STATE_RESULT_NORMAL;
   if (arUpdateData.fTimeDelta > 0.0f &&
       !(spRequest->ActorAttributes.IsVirtualPathPaused() && BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS->IsVirtualPathingPaused())) {
     ScopedPathingLocation actorLoc;
@@ -181,7 +181,7 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
     if (((spRequest->Goal.Location.uiFlags & 2u) > 0) ||
         BSPathingLocation_IsCloseTo(&actorLoc, spRequest->Goal.Location, spRequest->Goal.fGoalRadius)) {
       eState = PATH_FOLLOWER_STATE_PATH_COMPLETE;
-      eResult = kStateChanged;
+      eResult = PROCESS_STATE_RESULT_REEVALUATE;
     } else {
       ScopedPathingLocation closestPointLoc;
       float fparameter = FLT_MAX;
@@ -285,7 +285,7 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
         }
       } else {
         eState = PATH_FOLLOWER_STATE_PATH_INTERRUPTED;
-        eResult = kContinue;
+        eResult = PROCESS_STATE_RESULT_NORMAL;
       }
     }
   }

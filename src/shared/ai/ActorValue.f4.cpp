@@ -195,7 +195,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
 
 // @f4 0x14069f210  shared/ai/ActorValue.cpp:946
 namespace ns_ActorValueInfo_ctor_int {
-namespace ActorValue { enum AVType { Attribute }; }
+namespace ActorValue { enum AVType { DERIVED_ATTRIBUTE }; }
 class TESForm {
 public:
     TESForm();
@@ -310,7 +310,7 @@ public:
 namespace ActorValue {
     // The kind of an actor value.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum AVType {
-        kAVType_8 = 8
+        VARIABLE = 8
     };
 }
 // An actor value: a statistic of an actor.  src: PC_PDB_2019 (class name, bases and layout)
@@ -340,7 +340,7 @@ public:
 // Builds an empty actor value.
 // src: PC_PDB_2019 0x14069f380
 ActorValueInfo::ActorValueInfo()
-    : iOldActorValue(-1), uFlags(0), eAVType(ActorValue::kAVType_8), uiNumDependentActorValues(0), uiEnumCount(0),
+    : iOldActorValue(-1), uFlags(0), eAVType(ActorValue::VARIABLE), uiNumDependentActorValues(0), uiEnumCount(0),
       iFullCacheIndex(-1), iPermanentCacheIndex(-1), fDefaultValue(0.0f), uiSortIndex(0x63)
 {
     formType = 0x62;

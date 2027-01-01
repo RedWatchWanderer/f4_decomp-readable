@@ -1285,7 +1285,7 @@ public:
     enum ValTarget
     {
         valGet = 0,
-        valSet = 1
+        valExecute = 1
     };
     CheckResult GetSlotValueUnsafe(VM& vm, Value& value, const Value& thisValue, const VTable* vt = 0, ValTarget vtt = valGet) const;
     unsigned char unknown000[0x28];

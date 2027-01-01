@@ -281,8 +281,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -359,8 +359,8 @@ public:
     {
         iterator it = begin();
         iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = arFunctor(it->kKey, it->kValue);
     }
 
@@ -751,8 +751,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -841,16 +841,16 @@ namespace BSScript
         bool bsuccess = true;
         TypeCheckPropertyFunctor kFunctor = { this, &aObjectType, &bsuccess };
 
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (aObjectType.eLinkedValid == 3)
         {
             const PropertyInfo* pIter = aObjectType.GetPropertyIter();
             const PropertyInfo* pEnd = pIter + aObjectType.uiPropertyCount;
-            for (; pIter != pEnd && eResult == BSContainer::kContinue; ++pIter)
+            for (; pIter != pEnd && eResult == BSContainer::Continue; ++pIter)
             {
                 eResult = kFunctor.BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(pIter->sName, pIter->kInfo);
             }
-            if (aObjectType.pParentTypeInfo && eResult == BSContainer::kContinue)
+            if (aObjectType.pParentTypeInfo && eResult == BSContainer::Continue)
             {
                 aObjectType.pParentTypeInfo->ForEachProperty(kFunctor, kParentsLast);
             }
@@ -1804,8 +1804,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1819,7 +1819,7 @@ BSContainer::ForEachResult BSScriptLinkerProcessor_lambda_ce12eb3e_operator_call
         UnknownPropertyMessage kMessage = { asCurProperty, apCaptures->apCurInfo, apCaptures->aUnlinkedClass };
         apCaptures->__this->pErrorLogger->PostError(kMessage, BSScript::ErrorLogger::kWarning);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_ce12eb3e_operator_call
 
@@ -3402,8 +3402,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3412,7 +3412,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3474,7 +3474,7 @@ struct ConvertStates {
         if (!processor->ConvertState(object, stateName, linked)) {
             linked.bValid = false;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSScript::LinkerProcessor* processor;
@@ -3501,8 +3501,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSTScrapHashMap<Conver
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -3841,7 +3841,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_ee10085e(BSTScatterTableBase* table,
 namespace ns_BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2 {
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 namespace BSScript
@@ -3865,7 +3865,7 @@ namespace BSScript
     class ObjectTypeInfo : public IComplexType
     {
     public:
-        enum ParentTraversalOrder { kParentFirst, kThisTypeOnly, kParentLast };
+        enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast };
         enum { kLinkedValid = 3 };
 
         struct PropertyInfo
@@ -3905,7 +3905,7 @@ BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7
     using namespace BSScript;
     using namespace BSContainer;
 
-    ForEachResult econtinue = kContinue;
+    ForEachResult econtinue = Continue;
     if (apType->eLinkedValid != ObjectTypeInfo::kLinkedValid)
         return econtinue;
 
@@ -3918,10 +3918,10 @@ BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7
     const ObjectTypeInfo::PropertyInfo* pprop = reinterpret_cast<const ObjectTypeInfo::PropertyInfo*>(
         static_cast<const uintptr_t*>(apType->pData) + propertyOffset);
     const ObjectTypeInfo::PropertyInfo* pend = pprop + apType->uiPropertyCount;
-    for (; pprop != pend && econtinue == kContinue; ++pprop)
+    for (; pprop != pend && econtinue == Continue; ++pprop)
         econtinue = BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(arFunctor, pprop->name, pprop->info);
 
-    if (aeTraverseParents == ObjectTypeInfo::kParentLast && apType->pParentTypeInfo && econtinue == kContinue)
+    if (aeTraverseParents == ObjectTypeInfo::kParentLast && apType->pParentTypeInfo && econtinue == Continue)
     {
         // Q14: Keep the recursive return in its own scope.
         const ForEachResult parentResult = BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2(apType->pParentTypeInfo, arFunctor, aeTraverseParents);
@@ -8786,10 +8786,10 @@ public:
 class PropertyTypeInfo {
 public:
     enum Permissions {
-        kNone = 0,
-        kReadOnly = 1,
-        kWriteOnly = 2,
-        kReadWrite = 3
+        NONE = 0,
+        READ_ONLY = 1,
+        WRITE_ONLY = 2,
+        READ_WRITE = 3
     };
 
     BSFixedString sParentObjName;
@@ -8835,10 +8835,10 @@ PropertyTypeInfo::PropertyTypeInfo(
     , uiUserFlags(auiUserFlags)
     , sDocString(asDocString)
 {
-    if ((ePermissions == kReadOnly || ePermissions == kReadWrite) && uiAutoVarIndex == 0xFFFFFFFFu) {
+    if ((ePermissions == READ_ONLY || ePermissions == READ_WRITE) && uiAutoVarIndex == 0xFFFFFFFFu) {
         kGetFunction = akGetFunc;
     }
-    if ((ePermissions == kWriteOnly || ePermissions == kReadWrite) && uiAutoVarIndex == 0xFFFFFFFFu) {
+    if ((ePermissions == WRITE_ONLY || ePermissions == READ_WRITE) && uiAutoVarIndex == 0xFFFFFFFFu) {
         kSetFunction = akSetFunc;
     }
 }

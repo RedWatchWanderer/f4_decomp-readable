@@ -762,9 +762,9 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2,
 };
 
 
@@ -1046,7 +1046,7 @@ private:
 UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
 {
     MemoryContextScope context(0x42);
-    UI_MESSAGE_RESULTS result = kMessageResult_Handled;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
     default:
         if (!bMenuSuppressed) {
@@ -2552,8 +2552,8 @@ public:
 namespace BSContainer {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2570,7 +2570,7 @@ BSContainer::ForEachResult AppendLambda::BarterMenu_lambda_e5130195_operator_cal
 {
     Scaleform::GFx::Value element(aTestStackID);
     stackArray->SetElement((*i)++, element);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BarterMenu_lambda_e5130195_operator_call
 
@@ -3891,7 +3891,7 @@ public:
     }
 };
 
-namespace BSContainer {enum ForEachResult{kStop,kContinue};}
+namespace BSContainer {enum ForEachResult{Stop,Continue};}
 class ExtraDataList {
 public:BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
 };
@@ -3922,8 +3922,8 @@ struct GoldPaymentVisitor {
 // src: reasoned name for the gold-payment stack visitor and captures
 template<>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<GoldPaymentVisitor>(const GoldPaymentVisitor& arFunctor)const {
- BSContainer::ForEachResult result=BSContainer::kContinue;
- for(const Stack* stack=spStackData.get();result==BSContainer::kContinue&&stack;stack=stack->spNextStack.get())
+ BSContainer::ForEachResult result=BSContainer::Continue;
+ for(const Stack* stack=spStackData.get();result==BSContainer::Continue&&stack;stack=stack->spNextStack.get())
   result=arFunctor(*stack);
  return result;
 }

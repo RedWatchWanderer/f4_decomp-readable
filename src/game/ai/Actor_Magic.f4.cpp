@@ -317,10 +317,10 @@ namespace MagicSystem
 {
     enum CastingSource
     {
-        CS_LEFT_HAND = 0,
-        CS_RIGHT_HAND = 1,
-        CS_OTHER = 2,
-        CS_INSTANT = 3,
+        LEFT_HAND = 0,
+        RIGHT_HAND = 1,
+        OTHER = 2,
+        INSTANT = 3,
         CS_COUNT = 4
     };
 }

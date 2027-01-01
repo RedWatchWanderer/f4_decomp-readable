@@ -710,7 +710,7 @@ namespace Scaleform
                 enum NodeType
                 {
                     Node_Resource,
-                    Node_Loading
+                    Node_Resolver
                 };
 
                 struct HashOp

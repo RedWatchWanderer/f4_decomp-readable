@@ -65,7 +65,7 @@ struct InitialValue { uint32_t uiVariableIndex; Variable kValue; };
 class ObjectTypeInfo : public IComplexType {
 public:
     enum LinkValidState { kNotLinked = 0, kCurrentlyLinking = 1, kLinkedInvalid = 2, kLinkedValid = 3 };
-    enum ParentTraversalOrder { kParentsFirst = 0, kParentsLast = 1 };
+    enum ParentTraversalOrder { kParentsFirst = 0, THIS_TYPE_ONLY = 1 };
 
     template <class F>
     BSContainer::ForEachResult ForEachVariable(F& arFunctor, ParentTraversalOrder aeOrder) const;
@@ -367,7 +367,7 @@ struct PropertyInfo { BSFixedString sName; char cRest[0x40]; };
 class ObjectTypeInfo : public IComplexType {
 public:
     enum LinkValidState { kNotLinked = 0, kCurrentlyLinking = 1, kLinkedInvalid = 2, kLinkedValid = 3 };
-    enum ParentTraversalOrder { kParentsFirst = 0, kNoParents = 1, kParentsLast = 2 };
+    enum ParentTraversalOrder { kParentsFirst = 0, THIS_TYPE_ONLY = 1, kParentsLast = 2 };
 
     struct MergePropertyGroupLambda {
         MergePropertyGroupLambda(BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& arMerged,
@@ -471,7 +471,7 @@ void ObjectTypeInfo::MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGr
     } else if (uiPropertyCount > 0) {
         BSTArray<BSFixedString, BSTArrayHeapAllocator> kmyProperties;
         lambda_97faa5deb677ac3050ba9713194352dc kFunctor = { kmyProperties };
-        ForEachProperty(kFunctor, kNoParents);
+        ForEachProperty(kFunctor, THIS_TYPE_ONLY);
         FindOrCreatePropertyGroupForMerge(arkMergedGroupInfos, sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo, BSFixedString::QEmptyString(), kungroupedGroup);
         kmyProperties.AppendTo(kungroupedGroup->kPropertyNames);
     }

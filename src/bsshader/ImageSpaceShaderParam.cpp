@@ -13,7 +13,7 @@ namespace ns_ImageSpaceShaderParam_ctor {
 class NiTexture;
 
 namespace BSGraphics {
-enum TextureFilterMode { UnknownTextureFilterMode };
+enum TextureFilterMode { TEXTURE_FILTER_MODE_NEAREST };
 }
 
 // src: RTTI
@@ -594,7 +594,7 @@ void NiFree(void* memory) throw();
 class NiTexture;
 
 namespace BSGraphics {
-enum TextureFilterMode { UnknownTextureFilterMode };
+enum TextureFilterMode { TEXTURE_FILTER_MODE_NEAREST };
 }
 
 void NiTNewInterface_NiPointer_NiTexture_Deallocate(NiPointer<NiTexture>* textures) throw();

@@ -46,7 +46,7 @@ namespace hkaAnimationBinding
 {
     enum BlendHint
     {
-        BLEND_HINT_NONE = 0
+        NORMAL = 0
     };
 }
 
@@ -308,9 +308,9 @@ namespace hkaAnimationBinding
 {
     enum BlendHint
     {
-        BLEND_HINT_NONE = 0,
-        BLEND_HINT_ADDITIVE = 1,
-        BLEND_HINT_ADDITIVE_SEQUENTIAL = 2
+        NORMAL = 0,
+        ADDITIVE_DEPRECATED = 1,
+        ADDITIVE = 2
     };
 }
 

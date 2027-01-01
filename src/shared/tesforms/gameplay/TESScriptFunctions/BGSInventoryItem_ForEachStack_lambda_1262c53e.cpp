@@ -35,8 +35,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -59,10 +59,10 @@ public:
     {
         for (Stack* stack = stackData; stack; stack = stack->nextStack)
         {
-            if (func(stack) == BSContainer::kStop)
-                return BSContainer::kStop;
+            if (func(stack) == BSContainer::Stop)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     TESForm* object;
@@ -83,11 +83,11 @@ public:
         {
             if (slots & (1 << i))
             {
-                if (func(i) == BSContainer::kStop)
-                    return BSContainer::kStop;
+                if (func(i) == BSContainer::Stop)
+                    return BSContainer::Stop;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     unsigned int slots;
@@ -115,16 +115,16 @@ struct WornText
             {
                 strcat_s(buffer, " - Worn");
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         });
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_1262c53e(const BGSInventoryItem& item, const WornText& arFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (BGSInventoryItem::Stack* stack = item.stackData; result == BSContainer::kContinue && stack; stack = stack->nextStack)
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (BGSInventoryItem::Stack* stack = item.stackData; result == BSContainer::Continue && stack; stack = stack->nextStack)
         result = arFunctor(*stack);
     return result;
 }

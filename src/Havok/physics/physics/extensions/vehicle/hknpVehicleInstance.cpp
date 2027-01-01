@@ -2931,7 +2931,7 @@ public:
 
 class hkpVelocityAccumulator {
 public:
-    enum Type { DYNAMIC, KEYFRAMED };
+    enum Type { KEYFRAMED, DYNAMIC };
     enum Context { BUILD, SOLVE };
     hkEnum<Type, hkUint8> m_type;
     hkEnum<Context, hkUint8> m_context;
@@ -2946,7 +2946,7 @@ public:
 
     __forceinline void setFixed() {
         m_context = BUILD;
-        m_type = KEYFRAMED;
+        m_type = DYNAMIC;
         m_gravityFactor = 0;
         m_invMasses.setZero();
         m_linearVel.setZero();

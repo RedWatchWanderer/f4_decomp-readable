@@ -2895,8 +2895,8 @@ uint32_t BSTValueEventSource_ShowingWideSubtitleEvent_ProcessEvent(BSTValueEvent
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDSubtitleDisplayEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2945,7 +2945,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitl
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDSubtitleDisplayEvent
 
@@ -2953,8 +2953,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitl
 namespace ns_BSTGlobalEvent_EventSource_HUDSubtitleDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3005,7 +3005,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent >::Proc
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDSubtitleDisplayEvent_ProcessEvent
 

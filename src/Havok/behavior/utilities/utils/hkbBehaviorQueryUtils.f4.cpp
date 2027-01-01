@@ -714,9 +714,9 @@ class hkbBehaviorQueryUtils
   public:
     enum CoordinateSpace
     {
-        LOCAL_SPACE,
-        MODEL_SPACE,
-        WORLD_SPACE
+        LOCAL,
+        MODEL,
+        WORLD
     };
     static int getHandIkTransforms(const hkbCharacter *character,
                                    hkArray<hkbHandIkTransforms> &handIndexToTransformsOut,
@@ -762,13 +762,13 @@ int hkbBehaviorQueryUtils::getHandIkTransforms(const hkbCharacter *character,
                     handIndexToTransformsOut.reserve(info->m_hands.getSize());
                     const hkQsTransformf *pose = 0;
                     hkArray<hkQsTransformf> convertedPose(
-                        coordinateSpace != LOCAL_SPACE ? output->getNumBoneTransforms() : 0);
+                        coordinateSpace != LOCAL ? output->getNumBoneTransforms() : 0);
                     switch (coordinateSpace)
                     {
-                    case LOCAL_SPACE:
+                    case LOCAL:
                         pose = output->getPoseLocal();
                         break;
-                    case MODEL_SPACE: {
+                    case MODEL: {
                         const hkQsTransformf *localPose = output->getPoseLocal();
                         hkaSkeletonUtils::transformLocalPoseToModelPose(output->getNumBoneTransforms(),
                                                                         skeleton->m_parentIndices.begin(), localPose,
@@ -776,7 +776,7 @@ int hkbBehaviorQueryUtils::getHandIkTransforms(const hkbCharacter *character,
                         pose = convertedPose.begin();
                         break;
                     }
-                    case WORLD_SPACE: {
+                    case WORLD: {
                         const hkQsTransformf *localPose = output->getPoseLocal();
                         const hkQsTransformf &worldFromModel = output->getWorldFromModel();
                         hkaSkeletonUtils::transformLocalPoseToWorldPose(
@@ -983,7 +983,7 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
 
 // @f4 0x141a80fd0  Havok/behavior/utilities/utils/hkbBehaviorQueryUtils.cpp:611
 namespace ns_hkbBehaviorQueryUtils_getNodesByName {
-enum hkbNodeType { NODE_TYPE_INVALID };
+enum hkbNodeType { HKB_NODE_TYPE_INVALID };
 class hkbNode {
 public:
   char m_bindings[48];

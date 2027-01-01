@@ -117,7 +117,7 @@ namespace Scaleform
             public:
                 enum ErrorID
                 {
-                    eNullArgumentError = 2007,
+                    eNullPointerError = 2007,
                     eArgumentError = 2015,
                     eEOFError = 2030
                 };

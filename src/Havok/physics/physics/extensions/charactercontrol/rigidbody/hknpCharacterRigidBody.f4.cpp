@@ -161,7 +161,7 @@ struct hknpEventSignal : public hkSignal2<const hknpEventHandlerInput&,const hkn
 struct hknpEventType { enum Enum { MANIFOLD_PROCESSED=2 }; };
 class hknpWorld : public hkReferencedObject {
 public:
- enum AdditionMode { ADD_BODY_NOW,ADD_BODY_LATER };
+ enum AdditionMode { DO_NOT_ADD_BODY,ADD_BODY_LATER };
  enum AdditionFlagsEnum { NO_ADDITION_FLAGS=0 };
  hknpMotionId createMotion(const hknpMotionCinfo&);
  hknpBodyId createBody(const hknpBodyCinfo&,AdditionMode,hkFlags<AdditionFlagsEnum,unsigned char>);

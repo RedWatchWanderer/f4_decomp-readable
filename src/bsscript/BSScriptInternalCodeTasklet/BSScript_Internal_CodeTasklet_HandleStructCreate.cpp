@@ -185,14 +185,14 @@ namespace ByteCode {
 class Argument {
 public:
     enum Type {
-        kTypeEmpty = 0,
-        kTypeString = 1,
-        kTypeInteger = 2,
-        kTypeFloat = 3,
+        None = 0,
+        Var = 1,
+        StringLit = 2,
+        IntLit = 3,
         kTypeBool = 4,
-        kTypeIdentifier = 5,
-        kTypeLocalVar = 6,
-        kTypeMemberVar = 7,
+        BoolLit = 5,
+        LocalVar = 6,
+        MemberVar = 7,
         TypeName = 8
     };
 
@@ -205,7 +205,7 @@ public:
         } pair;
     };
 
-    Argument() : kType(kTypeEmpty)
+    Argument() : kType(None)
     {
         cValBuffer.lo = 0;
         memset(&cValBuffer, 0, sizeof(cValBuffer));
@@ -213,7 +213,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
+        if ((unsigned int)(kType - Var) <= (unsigned int)(StringLit - Var) || kType == TypeName)
             reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 

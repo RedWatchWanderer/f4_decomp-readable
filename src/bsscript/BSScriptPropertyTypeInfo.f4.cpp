@@ -401,11 +401,11 @@ namespace BSScript
     public:
         enum CallResult
         {
-            kCompleted = 0,
-            kSetupForVM,
-            kInProgress,
-            kFailedRetry,
-            kFailedAbort
+            CR_COMPLETED = 0,
+            CR_SETUPFORVM,
+            CR_INPROGRESS,
+            CR_FAILED_RETRY,
+            CR_FAILED_ABORT
         };
 
         virtual ~IFunction();
@@ -466,7 +466,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropGetFunction::Call(co
         FormatError(apStack.get(), serrorText, ErrorLogger::kError, stemp, 0x400);
         arkErrorLogger.PostError(stemp, ErrorLogger::kError);
     }
-    return kCompleted;
+    return CR_COMPLETED;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_Call
 
@@ -679,11 +679,11 @@ namespace BSScript
     public:
         enum CallResult
         {
-            kCompleted = 0,
-            kSetupForVM,
-            kInProgress,
-            kFailedRetry,
-            kFailedAbort
+            CR_COMPLETED = 0,
+            CR_SETUPFORVM,
+            CR_INPROGRESS,
+            CR_FAILED_RETRY,
+            CR_FAILED_ABORT
         };
 
         virtual ~IFunction();
@@ -745,7 +745,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropSetFunction::Call(co
         FormatError(apStack.get(), serrorText, ErrorLogger::kError, stemp, 0x400);
         arkErrorLogger.PostError(stemp, ErrorLogger::kError);
     }
-    return kCompleted;
+    return CR_COMPLETED;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_Call
 

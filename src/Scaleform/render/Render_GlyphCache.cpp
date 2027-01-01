@@ -6998,9 +6998,9 @@ class ShapeDataPackedDecoder
 {
     enum DataTags
     {
-        Tag_EndShape = 0,
+        Tag_NewLayer = 0,
         Tag_NewPath  = 1,
-        Tag_NewLayer = 2
+        Tag_MoveTo = 2
     };
 
 public:
@@ -7019,7 +7019,7 @@ ShapePathType ShapeDataPackedDecoder<ContainerType>::ReadPathInfo(
 {
     unsigned tag;
     pos->Pos += Decoder.ReadUInt15(pos->Pos, &tag);
-    if (tag != Tag_EndShape)
+    if (tag != Tag_NewLayer)
     {
         pos->Pos += Decoder.ReadUInt30(pos->Pos, &styles[0]);
         pos->Pos += Decoder.ReadUInt30(pos->Pos, &styles[1]);
@@ -9240,10 +9240,10 @@ public:
     enum RasResult
     {
         Res_Success,
-        Res_NoTextures,
         Res_ShapeIsEmpty,
+        Res_ShapeNotFound,
         Res_ShapeIsTooBig,
-        Res_ShapeTooComplex,
+        Res_NoRasterCache,
         Res_CacheFull
     };
 

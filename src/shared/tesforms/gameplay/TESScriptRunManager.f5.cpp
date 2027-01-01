@@ -209,15 +209,15 @@ struct ScriptRunner {
 enum SCRIPT_OUTPUT {
     SCRIPT_OUTPUT_FLOW_BEGIN = 16,
     SCRIPT_OUTPUT_FLOW_END = 17,
-    SCRIPT_OUTPUT_FLOW_SET = 21,
-    SCRIPT_OUTPUT_FLOW_IF = 22,
-    SCRIPT_OUTPUT_FLOW_ELSE = 23,
-    SCRIPT_OUTPUT_FLOW_ELSEIF = 24,
-    SCRIPT_OUTPUT_FLOW_ENDIF = 25,
-    SCRIPT_OUTPUT_FLOW_REFERENCE_FUNCTION = 28,
-    SCRIPT_OUTPUT_FLOW_SCRIPTNAME = 29,
-    SCRIPT_OUTPUT_FLOW_RETURN = 30,
-    SCRIPT_OUTPUT_FUNCTION_MESSAGE = 0x1059
+    FLOW_SET = 21,
+    FLOW_IF = 22,
+    FLOW_ELSE = 23,
+    FLOW_ELSEIF = 24,
+    FLOW_ENDIF = 25,
+    FLOW_REFERENCE_FUNCTION = 28,
+    FLOW_SCRIPTNAME = 29,
+    FLOW_RETURN = 30,
+    FUNCTION_MESSAGE = 0x1059
 };
 
 enum {
@@ -277,7 +277,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
         case SCRIPT_OUTPUT_FLOW_BEGIN:
         case SCRIPT_OUTPUT_FLOW_END:
             break;
-        case SCRIPT_OUTPUT_FLOW_SET: {
+        case FLOW_SET: {
             char cType = pCompiledData[uiCurrentOffset];
             uiCurrentOffset++;
             short variableID = 0;
@@ -356,11 +356,11 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
             }
             break;
         }
-        case SCRIPT_OUTPUT_FLOW_IF:
+        case FLOW_IF:
             if (runner->m_ifFlags[runner->m_ifNested])
                 runner->m_ifNested++;
             runner->m_ifFlags[runner->m_ifNested] = kScriptIfActiveFlag;
-        case SCRIPT_OUTPUT_FLOW_ELSEIF: {
+        case FLOW_ELSEIF: {
             short skipCount = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
             uiCurrentOffset += 2;
             short uiSize = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
@@ -387,7 +387,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
             uiCurrentOffset += uiSize;
             break;
         }
-        case SCRIPT_OUTPUT_FLOW_ELSE: {
+        case FLOW_ELSE: {
             short iBlockLines = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
             uiCurrentOffset += 2;
             if (!(runner->m_ifFlags[runner->m_ifNested] & kScriptIfConditionPassedFlag))
@@ -396,15 +396,15 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 aiSkipLines += iBlockLines;
             break;
         }
-        case SCRIPT_OUTPUT_FLOW_ENDIF:
+        case FLOW_ENDIF:
             runner->m_ifFlags[runner->m_ifNested] = 0;
             if (runner->m_ifNested)
                 runner->m_ifNested--;
             break;
-        case SCRIPT_OUTPUT_FLOW_REFERENCE_FUNCTION:
-        case SCRIPT_OUTPUT_FLOW_SCRIPTNAME:
+        case FLOW_REFERENCE_FUNCTION:
+        case FLOW_SCRIPTNAME:
             break;
-        case SCRIPT_OUTPUT_FLOW_RETURN:
+        case FLOW_RETURN:
             if (abEndian)
                 break;
         default: {
@@ -426,7 +426,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
                 if (pParameterDef && aiLineSize) {
                     Script_ParseParameters(pParameterDef, pCompiledData, &uiCurrentOffset, apFunctionOwner, runner->m_currentContainer, apScript,
                                   runner->m_currentVars);
-                    if (aeExp == SCRIPT_OUTPUT_FUNCTION_MESSAGE) {
+                    if (aeExp == FUNCTION_MESSAGE) {
                         short valueCount = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
                         uiCurrentOffset += 2;
                         for (short valueIndex = 0; valueIndex < valueCount; valueIndex++) {

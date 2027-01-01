@@ -419,7 +419,7 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kContinue = 1  // src: reasoned from the collision visitor's return value
+    Continue = 1  // src: reasoned from the collision visitor's return value
 };
 }
 
@@ -532,7 +532,7 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
     } else if (HasAddress(pworld)) {
         arData.eColState = kContactRemoved;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkCharacterPointCollector_CollisionHandlerFunc_operator_call
 
@@ -689,8 +689,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        ForEachResult_Continue = 1,
-        ForEachResult_Stop = 2
+        Continue = 1,
+        SkipChildren = 2
     };
 }
 
@@ -720,13 +720,13 @@ public:
 
 BSContainer::ForEachResult BSTArray::ForEach(bhkCharacterPointCollector::CollisionHandlerFunc& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::ForEachResult_Continue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     bhkCharacterPointCollector::CollisionData* begin = iSize == 0 ? 0 : pBuffer;
     bhkCharacterPointCollector::CollisionData* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (bhkCharacterPointCollector::CollisionData* element = begin; element != end; ++element)
     {
         result = functor(*element);
-        if (result != BSContainer::ForEachResult_Continue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -738,8 +738,8 @@ namespace ns_BSTArray_ForEach_lambda_3bb9f513 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -807,7 +807,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const Unknown_CollisionData& data) const
     {
         rObjects.Add(data.spColObj);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -865,10 +865,10 @@ public:
 
 BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_3bb9f513(const Unknown_Lambda& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const Item& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            result = BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            result = BSContainer::Stop;
             break;
         }
     }

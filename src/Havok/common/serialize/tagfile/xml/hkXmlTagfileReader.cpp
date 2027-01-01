@@ -332,13 +332,13 @@ namespace ns_Reader_skipWhiteSpace {
 class hkXmlStreamParser {
 public:
     enum Token {
-        TOKEN_INVALID = 0,
-        TOKEN_OPEN = 1,
+        TOKEN_QBLOCK = 0,
+        TOKEN_BLOCK_START = 1,
         TOKEN_CLOSE = 2,
         TOKEN_NAME = 3,
-        TOKEN_VALUE = 4,
+        TOKEN_TEXT = 4,
         TOKEN_WHITESPACE = 5,
-        TOKEN_END = 6
+        TOKEN_ERROR = 6
     };
 
     Token advance();
@@ -596,7 +596,7 @@ struct hkResult
 class hkXmlStreamParser
 {
 public:
-    enum Token { TOKEN_NONE = 0, TOKEN_BLOCK_START = 1, TOKEN_TEXT = 4 };
+    enum Token { TOKEN_QBLOCK = 0, TOKEN_BLOCK_START = 1, TOKEN_TEXT = 4 };
     Token advance();
     hkSubString getBlockName() const;
     hkSubString getLexeme() const;
@@ -1443,7 +1443,7 @@ class hkXmlStreamParser
 public:
     enum Token
     {
-        TOKEN_ERROR,
+        TOKEN_QBLOCK,
         TOKEN_BLOCK_START,
         TOKEN_BLOCK_START_END,
         TOKEN_BLOCK_END,
@@ -1548,7 +1548,7 @@ class hkXmlStreamParser
 public:
     enum Token
     {
-        TOKEN_ERROR,
+        TOKEN_QBLOCK,
         TOKEN_BLOCK_START,
         TOKEN_BLOCK_START_END,
         TOKEN_BLOCK_END,

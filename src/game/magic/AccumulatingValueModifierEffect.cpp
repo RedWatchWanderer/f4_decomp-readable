@@ -712,8 +712,8 @@ namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -779,7 +779,7 @@ public:
                 && pEffect->fMagnitude > fMaxMagnitude)
                 fMaxMagnitude = pEffect->fMagnitude;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spIgnoreEffect;  // 00
@@ -813,10 +813,10 @@ public:
         T* it = begin();
         T* last = end();
         for (; it != last; ++it) {
-            if (functor(*it) != BSContainer::kContinue)
-                return BSContainer::kStop;
+            if (functor(*it) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

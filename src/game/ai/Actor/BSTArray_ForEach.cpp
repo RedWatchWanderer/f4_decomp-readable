@@ -7,8 +7,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -58,9 +58,9 @@ public:
         if (aspInteraction->uiType == ruiType)
         {
             rbFound = true;
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const uint32_t& ruiType;
@@ -97,14 +97,14 @@ template <>
 BSContainer::ForEachResult BSTArray<RefrInteractionPtr, BSTArrayHeapAllocator>::ForEach<lambda_8fcb0e5b4ffc00355b7da7cac10e1122>(
     const lambda_8fcb0e5b4ffc00355b7da7cac10e1122& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     iterator first = begin();
     iterator last = end();
     iterator& it = first;   // Q14: the loop runs through a reference, so the iterator stays on the stack
     for (; it != last; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;

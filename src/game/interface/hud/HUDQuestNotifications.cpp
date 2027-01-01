@@ -2694,7 +2694,7 @@ namespace ns_BSTValueEventSink_ShowingExperienceEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
 
-enum CopyEventDataAction { kCopyOnly = 0, kClearEventReceived = 1, kClearValue = 2 };
+enum CopyEventDataAction { DO_NOT_CLEAR = 0, CLEAR_EVENT_RECEIVED_FLAG = 1, CLEAR_EVENT_VALUE = 2 };
 
 // True when the masked action still carries the flag's bit.
 inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFlag)
@@ -2751,10 +2751,10 @@ BSTValueEventSink<ShowingExperienceEvent>::CopyEventData(CopyEventDataAction eAc
 {
     BSAutoLock<BSSpinLock> lock(DataLock);
     BSTEventValueData result(EventDataStruct);
-    if (IsActionSet(eActionFlag, kClearEventReceived)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_RECEIVED_FLAG)) {
         EventDataStruct.EventReceived = false;
     }
-    if (IsActionSet(eActionFlag, kClearValue)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_VALUE)) {
         EventDataStruct.OptionalValue.Reset();
     }
     return result;
@@ -3974,8 +3974,8 @@ uint32_t BSTValueEventSource_ObjectivesInWayOfXP_ProcessEvent(BSTValueEventSourc
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ObjectivesInWayOfXP {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -4024,7 +4024,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Objectives
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ObjectivesInWayOfXP
 
@@ -4032,8 +4032,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Objectives
 namespace ns_BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -4084,7 +4084,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ObjectivesInWayOfXP >::ProcessE
         BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ProcessEvent
 

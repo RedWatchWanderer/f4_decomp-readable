@@ -146,7 +146,7 @@ float MagicItem_GetRange()
 // @f4 0x140077870  shared/magic/MagicItem.cpp:127
 namespace ns_MagicItem_CanBeTrap {
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 namespace MagicSystem { enum Delivery { kSelf = 0, kTouch = 1, kAimed = 2, kTargetActor = 3, kTargetLocation = 4 }; }
 
 class __declspec(novtable) MagicItemTraversalFunctor {
@@ -176,10 +176,10 @@ public:
     iterator begin() const { return iterator(!size ? 0 : (T*)data); }
     iterator end() const { return iterator(!size ? 0 : (T*)data + size); }
     template <class F> BSContainer::ForEachResult ForEach(F& f) const {
-        BSContainer::ForEachResult r = BSContainer::kContinue;
+        BSContainer::ForEachResult r = BSContainer::Continue;
         for (iterator it = begin(), e = end(); it != e; ++it) {
             r = f(*it);
-            if (r != BSContainer::kContinue) break;
+            if (r != BSContainer::Continue) break;
         }
         return r;
     }
@@ -1633,8 +1633,8 @@ struct EffectItem
 // Return value of the traversal functors: stop or go on with the next effect.
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // src: RTTI (vtable)
@@ -1707,7 +1707,7 @@ bool MagicItem::HasEffectItem(EffectItem* apEffect)
     EffectItem** it = !effectCount.size ? 0 : (EffectItem**)effects.data;
     EffectItem** end = !effectCount.size ? 0 : (EffectItem**)effects.data + effectCount.size;
     for (; it != end; ++it) {
-        if (visitor(*it) != kContinue)
+        if (visitor(*it) != Continue)
             break;
     }
     return findEffect.Found();
@@ -2273,8 +2273,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2369,7 +2369,7 @@ bool MagicItem::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* 
         EffectItem* const* pIter = !listOfEffects.size ? 0 : (EffectItem* const*)listOfEffects.data;
         EffectItem* const* pEnd = !listOfEffects.size ? 0 : (EffectItem* const*)listOfEffects.data + listOfEffects.size;
         for (; pIter != pEnd; ++pIter) {
-            if (rVisitor(*pIter) != BSContainer::kContinue)
+            if (rVisitor(*pIter) != BSContainer::Continue)
                 break;
         }
         bresult = findKeyword.Found();
@@ -2669,7 +2669,7 @@ bool MagicItem_lambda_04c609c3_helper_func_cdecl(ManagedObject* const& aHandle)
 
 // @f4 0x1400798e0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_EffectItem {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 
 class MagicItemTraversalFunctor
@@ -2697,13 +2697,13 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<EffectItem*, BSTArrayHeapAllocator>::ForEach<MagicItemTraversalFunctor>(MagicItemTraversalFunctor& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     EffectItem* const* it = begin();
     EffectItem* const* last = end();
     for (; it != last; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

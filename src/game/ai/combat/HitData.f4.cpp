@@ -494,7 +494,7 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
 
 // @f4 0x140fbf8f0  game/ai/combat/HitData.cpp:773
 namespace ns_HitData_CalculateStagger {
-enum STAGGER_MAGNITUDE { kNone, kSmall };
+enum STAGGER_MAGNITUDE { kNone, STAGGER_SMALL };
 class TESForm {
 public:
   char formData[0x2a0];
@@ -611,7 +611,7 @@ STAGGER_MAGNITUDE HitData::CalculateStagger(Actor *apAggressor,
     }
     if (eresult == kNone && apAggressor == TESObjectREFR_pPlayerRefr &&
         apTarget->GetBlocking() && apTarget == BSTSingletonSDMBase_pinstanceS_VATS->target)
-      eresult = kSmall;
+      eresult = STAGGER_SMALL;
   }
   return eresult;
 }

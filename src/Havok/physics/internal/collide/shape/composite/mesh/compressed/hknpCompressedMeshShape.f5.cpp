@@ -2092,7 +2092,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -2242,8 +2242,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -2300,7 +2300,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -2329,7 +2329,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -3179,7 +3179,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -3329,8 +3329,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -3387,7 +3387,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -3416,7 +3416,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -4276,7 +4276,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -4462,8 +4462,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -4520,7 +4520,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -4549,7 +4549,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -5331,7 +5331,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -5481,8 +5481,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -5539,7 +5539,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -5568,7 +5568,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -6423,7 +6423,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -6573,8 +6573,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -6631,7 +6631,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -6660,7 +6660,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -7522,7 +7522,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -7672,8 +7672,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -7730,7 +7730,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -7759,7 +7759,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -8802,7 +8802,7 @@ struct hknpCompressedMeshShapeTree : hkcdStaticMeshTree<hkcdStaticMeshTreeCommon
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpShapeType
@@ -10472,7 +10472,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -10610,8 +10610,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -10668,7 +10668,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -10697,7 +10697,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -11495,7 +11495,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -11633,8 +11633,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -11691,7 +11691,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -11720,7 +11720,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -12538,7 +12538,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 
@@ -12686,8 +12686,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -12744,7 +12744,7 @@ class hknpSphereShape : public hknpConvexShape
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
 		:	hknpConvexShape(4, radius, sizeof(hknpSphereShape))
 		{
-			m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.setAll(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES);
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);
 			vertices[1] = static_cast<const hkcdVertex&>(center);
@@ -12773,7 +12773,7 @@ class hknpConvexPolytopeShape : public hknpConvexShape
 		__forceinline hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, hkReal radius, int sizeOfBaseClass)
 		:	hknpConvexShape(numVertices, radius, sizeOfBaseClass)
 		{
-			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+			m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 			const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 			const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 			const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));

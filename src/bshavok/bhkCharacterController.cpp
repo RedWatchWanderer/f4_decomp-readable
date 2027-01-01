@@ -2611,7 +2611,7 @@ struct MoveData {
     float fTime, fCurrMoveSpeed;
     bool bVisible, bDeferMove, ForceAllowZTranslation;
 };
-enum MOVE_RESULTS { NoMovement };
+enum MOVE_RESULTS { MOVE_OK };
 class hknpCharacterState {
 public:
     enum hknpCharacterStateType { InAir = 2 };
@@ -2709,7 +2709,7 @@ public:
 // src: PC_PDB_2019 0x141d9a530
 MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllowFalling)
 {
-    MOVE_RESULTS result = NoMovement;
+    MOVE_RESULTS result = MOVE_OK;
     if (abAllowFalling && Context.getState() == hknpCharacterState::InAir) {
         arData.Displacement.x = NiPoint3_ZERO;
         arData.Displacement.y = NiPoint3_ZERO_y;
@@ -7426,9 +7426,9 @@ namespace BSVisit
 {
 enum BSVisitControl
 {
-    BSVC_Continue = 0,
-    BSVC_Skip = 1,
-    BSVC_Abort = 2
+    Continue = 0,
+    Stop = 1,
+    SkipChildren = 2
 };
 }
 
@@ -7506,14 +7506,14 @@ public:
 BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionObject* apColObj)
 {
     if ((apColObj->GetCollisionFilterInfo().uiFilter & 0x7F) != 0x1E)
-        return BSVisit::BSVC_Continue;
+        return BSVisit::Continue;
 
     const hknpShape* ptestShape = apColObj->GetShape();
 
     if (!ptestShape || ptestShape->m_userData != (unsigned __int64)bhkCharacterController_uiBumperMaterialIDS)
     {
         CollisionObjects.Add(apColObj);
-        return BSVisit::BSVC_Continue;
+        return BSVisit::Continue;
     }
 
     if (ptestShape->GetShapeType() == 3 ||
@@ -7524,12 +7524,12 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
         else
             spBumper = apColObj;
 
-        return BSVisit::BSVC_Continue;
+        return BSVisit::Continue;
     }
 
     bNonCapsuleBumperFound = true;
 
-    return BSVisit::BSVC_Continue;
+    return BSVisit::Continue;
 }
 }   // namespace ns_FindCharacterWorldObjFunctor_operator_call
 

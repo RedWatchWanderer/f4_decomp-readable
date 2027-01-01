@@ -64,17 +64,17 @@ bool HolderStub::NavMeshObstacleTask_lambda_3763db3e_operator_call(layout::Handl
 namespace ns_ObstacleTaskNavMeshOperation_PrintDebugText {
 // src: PC_PDB_2019 (enum name)
 enum DEBUGTEXT_LOCATION {
-    DEBUGTEXT_LOCATION_0 = 0  // src: reasoned name
+    DTL_LEFT = 0  // src: reasoned name
 };
 
 // src: PC_PDB_2019 (enum name), values from the debug strings
 enum OBSTACLE_TASK_TYPE {
-    OBSTACLE_TASK_ADD_OBSTACLE = 0x10,
-    OBSTACLE_TASK_ADD_OBSTACLE_FOR_UPDATE = 0x11,
-    OBSTACLE_TASK_REMOVE_OBSTACLE = 0x20,
-    OBSTACLE_TASK_REMOVE_OBSTACLE_FOR_UPDATE = 0x21,
-    OBSTACLE_TASK_ADD_DOOR = 0x30,
-    OBSTACLE_TASK_REMOVE_DOOR = 0x40
+    OBSTACLE_TASK_TYPE_ADD_OBSTACLE = 0x10,
+    OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE = 0x11,
+    OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE = 0x20,
+    OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE = 0x21,
+    OBSTACLE_TASK_TYPE_ADD_DOOR = 0x30,
+    OBSTACLE_TASK_TYPE_REMOVE_DOOR = 0x40
 };
 
 // src: PC_PDB_2019 (class name)
@@ -146,22 +146,22 @@ void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION aLoc, IDebu
 {
     const char* format;
     switch (eType) {
-    case OBSTACLE_TASK_ADD_OBSTACLE:
+    case OBSTACLE_TASK_TYPE_ADD_OBSTACLE:
         format = "\tAdd Obstacle %08x";
         break;
-    case OBSTACLE_TASK_ADD_OBSTACLE_FOR_UPDATE:
+    case OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE:
         format = "\tAdd Obstacle for Update %08x";
         break;
-    case OBSTACLE_TASK_REMOVE_OBSTACLE:
+    case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE:
         format = "\tRemove Obstacle %08x";
         break;
-    case OBSTACLE_TASK_REMOVE_OBSTACLE_FOR_UPDATE:
+    case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE:
         format = "\tRemove Obstacle for Update %08x";
         break;
-    case OBSTACLE_TASK_ADD_DOOR:
+    case OBSTACLE_TASK_TYPE_ADD_DOOR:
         format = "\tAdd Door %08x";
         break;
-    case OBSTACLE_TASK_REMOVE_DOOR:
+    case OBSTACLE_TASK_TYPE_REMOVE_DOOR:
         format = "\tRemove Door %08x";
         break;
     default:

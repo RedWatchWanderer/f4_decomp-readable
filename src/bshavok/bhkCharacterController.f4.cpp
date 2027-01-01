@@ -1186,11 +1186,11 @@ struct hknpMotionPropertiesId
 {
     enum Preset
     {
-        STATIC = 0,
-        DYNAMIC,
-        KEYFRAMED,
-        FROZEN,
-        DEBRIS,
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC,
+        PRESET_KEYFRAMED,
+        PRESET_FROZEN,
+        PRESET_DEBRIS,
         NUM_PRESETS
     };
 
@@ -1207,7 +1207,7 @@ public:
     hknpMotionProperties()
     {
         m_isExclusive = 0;
-        setPreset(hknpMotionPropertiesId::DYNAMIC);
+        setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC);
     }
 
     void setPreset(hknpMotionPropertiesId::Preset preset, float gravity = 9.81f, float unitScale = 1.0f);
@@ -1353,11 +1353,11 @@ void bhkCharacterController::SetImmobile(bool abImmobile)
     if (bodyId.m_serialAndIndex != 0x7fffffff && pworld)
     {
         bhkWorldLock lock(pworld, bhkWorldLock::kWrite);
-        hknpMotionPropertiesId motionPropertiesId = hknpMotionPropertiesId::KEYFRAMED;
+        hknpMotionPropertiesId motionPropertiesId = hknpMotionPropertiesId::PRESET_KEYFRAMED;
         if (abImmobile)
         {
             hknpMotionProperties motionProperties;
-            motionProperties.setPreset(hknpMotionPropertiesId::STATIC);
+            motionProperties.setPreset(hknpMotionPropertiesId::PRESET_STATIC);
             motionProperties.m_isExclusive = 0;
             motionPropertiesId = pworld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
         }
@@ -2210,7 +2210,7 @@ class bhkCharacterControllerShapeManager {
 public:
     hknpCapsuleShape *GetCapsuleShape(const NiPoint3 &arVertA, const NiPoint3 &arVertB, float afRadius);
 };
-enum COL_LAYER { L_NONE = 0, L_CHARCONTROLLER = 30 };
+enum COL_LAYER { L_UNIDENTIFIED = 0, L_CHARCONTROLLER = 30 };
 class bhkCollisionFilter {
 public:
     bool FindLayerByName(const BSFixedString &arName, COL_LAYER &areLayerValue) const;
@@ -2246,7 +2246,7 @@ static __forceinline NiPoint3A transformVertex(const NiTransform &transf, const 
 }
 
 static __forceinline bool getBumperLayer(COL_LAYER &layer) {
-    if (echarBumperLayer == L_NONE) {
+    if (echarBumperLayer == L_UNIDENTIFIED) {
         bhkCollisionFilter *filter = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
         bool found = filter->FindLayerByName(BSFixedString("L_CHARBUMPER"), echarBumperLayer);
         if (!found)

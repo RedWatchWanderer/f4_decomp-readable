@@ -1042,11 +1042,11 @@ struct ScriptType
     enum Kind
     {
         kNone = 0,
-        kString = 2,
-        kInteger = 3,
-        kFloat = 4,
-        kBoolean = 5,
-        kVariable = 6
+        kText = 2,
+        kComment = 3,
+        kDecl = 4,
+        kCData = 5,
+        kDocType = 6
     };
 
     struct Primitive
@@ -1219,7 +1219,7 @@ inline NativeFunction* ConstructLatentFunction1(NativeFunction* function, const 
                                                 NativeCallback callback, const void* baseDispatch,
                                                 const void* dispatch, ScriptType::Kind result, ScriptType::Kind first)
 {
-    ConstructFunction1(function, name, scriptClass, callback, baseDispatch, ScriptType::kBoolean, first);
+    ConstructFunction1(function, name, scriptClass, callback, baseDispatch, ScriptType::kCData, first);
     function->dispatch = dispatch;
     function->returnType = ScriptType(result);
     function->isLatent = true;
@@ -1307,38 +1307,38 @@ void GameScript_BindUtilityToScript(IVirtualMachine*& apVM)
 {
     AllocationContext context;
     context.Enter(0x17);
-    apVM->BindNativeMethod(NewLatentObjectFunction(BSScript_NativeFunction3_ctor_StaticFunctionTag_bool_BSFixedString, "CallGlobalFunction", "Utility", GameScript_latentST_Utility_CallGlobalFunction, apVM, BSScript_NativeLatentFunction3_vftable_StaticFunctionTag, ScriptType::kVariable));
+    apVM->BindNativeMethod(NewLatentObjectFunction(BSScript_NativeFunction3_ctor_StaticFunctionTag_bool_BSFixedString, "CallGlobalFunction", "Utility", GameScript_latentST_Utility_CallGlobalFunction, apVM, BSScript_NativeLatentFunction3_vftable_StaticFunctionTag, ScriptType::kDocType));
     apVM->SetCallableFromTasklets("Utility", "CallGlobalFunction", true);
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_ArrayWrapper, "CallGlobalFunctionNoWait", "Utility", GameScript_st_Utility_CallGlobalFunctionNoWait, apVM));
     apVM->SetCallableFromTasklets("Utility", "CallGlobalFunctionNoWait", true);
-    apVM->BindNativeMethod(NewFunction1("GameTimeToString", "Utility", GameScript_st_Utility_GameTimeToString, BSScript_NativeFunction1_vftable_BSFixedString_float, ScriptType::kString, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewFunction0("GetCurrentGameTime", "Utility", GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewFunction0("GetCurrentRealTime", "Utility", GameScript_st_Utility_GetCurrentRealTime, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewFunction0("GetCurrentStackID", "Utility", GameScript_st_Utility_GetCurrentStackID, BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_vftable, ScriptType::kInteger));
-    apVM->BindNativeMethod(NewFunction0("IsInMenuMode", "Utility", GameScript_BindUtilityToScript_st_Utility_IsInMenuMode_Utility_IsInMenuMode, BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_vftable, ScriptType::kBoolean));
-    apVM->BindNativeMethod(NewFunction2("RandomInt", "Utility", GameScript_BindUtilityToScript_st_Utility_RandomInt_Utility_RandomInt, BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_vftable, ScriptType::kInteger, ScriptType::kInteger, ScriptType::kInteger));
-    apVM->BindNativeMethod(NewFunction2("RandomFloat", "Utility", GameScript_BindUtilityToScript_st_Utility_RandomFloat_Utility_RandomFloat, BSScript_NativeFunction2_vftable_StaticFunctionTag_float, ScriptType::kFloat, ScriptType::kFloat, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewFunction2("SetINIBool", "Utility", GameScript_st_Utility_SetINIBool, BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString_bool, ScriptType::kNone, ScriptType::kString, ScriptType::kBoolean));
-    apVM->BindNativeMethod(NewFunction2("SetINIFloat", "Utility", GameScript_st_Utility_SetINIFloat, BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString_float, ScriptType::kNone, ScriptType::kString, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewFunction2("SetINIInt", "Utility", GameScript_st_Utility_SetINIInt, BSScript_NativeFunction2_vftable_StaticFunctionTag_int, ScriptType::kNone, ScriptType::kString, ScriptType::kInteger));
-    apVM->BindNativeMethod(NewFunction2("SetINIString", "Utility", GameScript_st_Utility_SetINIString, BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString, ScriptType::kNone, ScriptType::kString, ScriptType::kString));
-    apVM->BindNativeMethod(NewLatentFunction1("Wait", "Utility", GameScript_latentST_Utility_Wait, BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_vftable, BSScript_NativeLatentFunction1_vftable_StaticFunctionTag, ScriptType::kNone, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewLatentFunction1("WaitGameTime", "Utility", GameScript_latentST_Utility_WaitGameTime, BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_vftable, BSScript_NativeLatentFunction1_vftable_StaticFunctionTag, ScriptType::kNone, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewLatentFunction1("WaitMenuMode", "Utility", GameScript_latentST_Utility_WaitMenuMode, BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_vftable, BSScript_NativeLatentFunction1_vftable_StaticFunctionTag, ScriptType::kNone, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewLatentFunction1("CaptureFrameRate", "Utility", GameScript_latentST_Utility_CaptureFrameRate, BSScript_NativeFunction1_vftable_bool_uint, BSScript_NativeLatentFunction1_vftable_uint, ScriptType::kString, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction1("GameTimeToString", "Utility", GameScript_st_Utility_GameTimeToString, BSScript_NativeFunction1_vftable_BSFixedString_float, ScriptType::kText, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewFunction0("GetCurrentGameTime", "Utility", GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewFunction0("GetCurrentRealTime", "Utility", GameScript_st_Utility_GetCurrentRealTime, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewFunction0("GetCurrentStackID", "Utility", GameScript_st_Utility_GetCurrentStackID, BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_vftable, ScriptType::kComment));
+    apVM->BindNativeMethod(NewFunction0("IsInMenuMode", "Utility", GameScript_BindUtilityToScript_st_Utility_IsInMenuMode_Utility_IsInMenuMode, BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_vftable, ScriptType::kCData));
+    apVM->BindNativeMethod(NewFunction2("RandomInt", "Utility", GameScript_BindUtilityToScript_st_Utility_RandomInt_Utility_RandomInt, BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_vftable, ScriptType::kComment, ScriptType::kComment, ScriptType::kComment));
+    apVM->BindNativeMethod(NewFunction2("RandomFloat", "Utility", GameScript_BindUtilityToScript_st_Utility_RandomFloat_Utility_RandomFloat, BSScript_NativeFunction2_vftable_StaticFunctionTag_float, ScriptType::kDecl, ScriptType::kDecl, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewFunction2("SetINIBool", "Utility", GameScript_st_Utility_SetINIBool, BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString_bool, ScriptType::kNone, ScriptType::kText, ScriptType::kCData));
+    apVM->BindNativeMethod(NewFunction2("SetINIFloat", "Utility", GameScript_st_Utility_SetINIFloat, BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString_float, ScriptType::kNone, ScriptType::kText, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewFunction2("SetINIInt", "Utility", GameScript_st_Utility_SetINIInt, BSScript_NativeFunction2_vftable_StaticFunctionTag_int, ScriptType::kNone, ScriptType::kText, ScriptType::kComment));
+    apVM->BindNativeMethod(NewFunction2("SetINIString", "Utility", GameScript_st_Utility_SetINIString, BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString, ScriptType::kNone, ScriptType::kText, ScriptType::kText));
+    apVM->BindNativeMethod(NewLatentFunction1("Wait", "Utility", GameScript_latentST_Utility_Wait, BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_vftable, BSScript_NativeLatentFunction1_vftable_StaticFunctionTag, ScriptType::kNone, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewLatentFunction1("WaitGameTime", "Utility", GameScript_latentST_Utility_WaitGameTime, BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_vftable, BSScript_NativeLatentFunction1_vftable_StaticFunctionTag, ScriptType::kNone, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewLatentFunction1("WaitMenuMode", "Utility", GameScript_latentST_Utility_WaitMenuMode, BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_vftable, BSScript_NativeLatentFunction1_vftable_StaticFunctionTag, ScriptType::kNone, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewLatentFunction1("CaptureFrameRate", "Utility", GameScript_latentST_Utility_CaptureFrameRate, BSScript_NativeFunction1_vftable_bool_uint, BSScript_NativeLatentFunction1_vftable_uint, ScriptType::kText, ScriptType::kComment));
     apVM->BindNativeMethod(NewFunction0("StartFrameRateCapture", "Utility", GameScript_st_Utility_StartFrameRateCapture, BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_vftable, ScriptType::kNone));
     apVM->BindNativeMethod(NewFunction0("EndFrameRateCapture", "Utility", GameScript_st_Utility_EndFrameRateCapture, BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_vftable, ScriptType::kNone));
-    apVM->BindNativeMethod(NewFunction0("GetAverageFrameRate", "Utility", GameScript_st_Utility_GetAverageFrameRate, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewFunction0("GetMinFrameRate", "Utility", GameScript_st_Utility_GetMinFrameRate, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kFloat));
-    apVM->BindNativeMethod(NewFunction0("GetMaxFrameRate", "Utility", GameScript_st_Utility_GetMaxFrameRate, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kFloat));
+    apVM->BindNativeMethod(NewFunction0("GetAverageFrameRate", "Utility", GameScript_st_Utility_GetAverageFrameRate, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewFunction0("GetMinFrameRate", "Utility", GameScript_st_Utility_GetMinFrameRate, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kDecl));
+    apVM->BindNativeMethod(NewFunction0("GetMaxFrameRate", "Utility", GameScript_st_Utility_GetMaxFrameRate, BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable, ScriptType::kDecl));
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction5_ctor_StaticFunctionTag_BSFixedString, "EnterTestData", "Utility", GameScript_st_Utility_EnterTestData, apVM));
     apVM->BindNativeMethod(NewFunction0("PostStartUpTimes", "Utility", GameScript_st_Utility_PostStartUpTimes, BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_vftable, ScriptType::kNone));
-    apVM->BindNativeMethod(NewFunction0("GetCurrentMemory", "Utility", GameScript_st_Utility_GetCurrentMemory, BSScript_NativeFunction0_vftable, ScriptType::kString));
-    apVM->BindNativeMethod(NewFunction0("GetBudgetCount", "Utility", GameScript_st_Utility_GetBudgetCount, BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_vftable, ScriptType::kInteger));
-    apVM->BindNativeMethod(NewFunction1("GetCurrentBudget", "Utility", GameScript_st_Utility_GetCurrentBudget, BSScript_NativeFunction1_vftable_BSFixedString_uint, ScriptType::kString, ScriptType::kInteger));
-    apVM->BindNativeMethod(NewFunction1("GetBudgetLimit", "Utility", GameScript_st_Utility_GetBudgetLimit, BSScript_NativeFunction1_vftable_BSFixedString_uint, ScriptType::kString, ScriptType::kInteger));
-    apVM->BindNativeMethod(NewFunction1("OverBudget", "Utility", GameScript_st_Utility_OverBudget, BSScript_NativeFunction1_vftable_bool_uint, ScriptType::kBoolean, ScriptType::kInteger));
-    apVM->BindNativeMethod(NewFunction1("GetBudgetName", "Utility", GameScript_st_Utility_GetBudgetName, BSScript_NativeFunction1_vftable_BSFixedString_uint, ScriptType::kString, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction0("GetCurrentMemory", "Utility", GameScript_st_Utility_GetCurrentMemory, BSScript_NativeFunction0_vftable, ScriptType::kText));
+    apVM->BindNativeMethod(NewFunction0("GetBudgetCount", "Utility", GameScript_st_Utility_GetBudgetCount, BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_vftable, ScriptType::kComment));
+    apVM->BindNativeMethod(NewFunction1("GetCurrentBudget", "Utility", GameScript_st_Utility_GetCurrentBudget, BSScript_NativeFunction1_vftable_BSFixedString_uint, ScriptType::kText, ScriptType::kComment));
+    apVM->BindNativeMethod(NewFunction1("GetBudgetLimit", "Utility", GameScript_st_Utility_GetBudgetLimit, BSScript_NativeFunction1_vftable_BSFixedString_uint, ScriptType::kText, ScriptType::kComment));
+    apVM->BindNativeMethod(NewFunction1("OverBudget", "Utility", GameScript_st_Utility_OverBudget, BSScript_NativeFunction1_vftable_bool_uint, ScriptType::kCData, ScriptType::kComment));
+    apVM->BindNativeMethod(NewFunction1("GetBudgetName", "Utility", GameScript_st_Utility_GetBudgetName, BSScript_NativeFunction1_vftable_BSFixedString_uint, ScriptType::kText, ScriptType::kComment));
     context.Leave();
 }
 }   // namespace ns_GameScript_BindUtilityToScript

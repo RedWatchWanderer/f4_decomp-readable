@@ -624,8 +624,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -650,11 +650,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -669,12 +669,12 @@ class SearchCommandedActorsFunctor
 public:
     BSContainer::ForEachResult operator()(CommandedActorData& arData)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (arData.hCommandedActor == pQuery->hCommandedActor && arData.pActiveEffect == pQuery->pActiveEffect)
         {
             bFound = true;
             pBest = 0;
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         }
         else if (!pBest || !arData.pActiveEffect || (pBest->pActiveEffect && arData.pActiveEffect->fElapsedSeconds > pBest->pActiveEffect->fElapsedSeconds))
         {

@@ -7294,7 +7294,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -7323,7 +7323,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -7380,7 +7380,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -7409,7 +7409,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -9106,9 +9106,9 @@ public:
         if (IsRefCounted())
             Release();
     }
-    enum KindType { kNamespace = 9 };
+    enum KindType { kClassTraits = 9 };
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {
@@ -10347,7 +10347,7 @@ protected:
     explicit GestureEvent(InstanceTraits::Traits& t);
 
 private:
-    enum PhaseType { kAll, Phase_All };
+    enum PhaseType { Phase_Null, Phase_All };
 
     bool AltKey;
     bool CtrlKey;
@@ -12287,7 +12287,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kNamespace = 10
+        kString = 10
     };
 
     unsigned int Flags;

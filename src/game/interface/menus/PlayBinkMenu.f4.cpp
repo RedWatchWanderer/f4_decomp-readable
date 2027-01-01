@@ -347,9 +347,9 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2,
 };
 
 
@@ -576,7 +576,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
         settings.bLoop = false;
         GetBinkMovieStoppedPlayingEventSource()->source.RegisterSink(this);
         pMoviePlayer->PlayBackground(settings);
-        result = kMessageResult_Handled;
+        result = UIMR_HANDLED;
         break;
     }
     case kMessage_Hide:
@@ -596,7 +596,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
         Main_bGameSystemsShouldUpdate = true;
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_Menu);
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_PlayBinkMenu);
-        result = kMessageResult_Handled;
+        result = UIMR_HANDLED;
         break;
     default:
         result = IMenu::ProcessMessage(arMessage);

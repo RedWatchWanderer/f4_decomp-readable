@@ -2159,7 +2159,7 @@ enum UI_MESSAGE_TYPE {
 
 // How a menu handled a message.  src: PC_PDB_2019 UI_MESSAGE_RESULTS
 enum UI_MESSAGE_RESULTS {
-    UI_MESSAGE_RESULT_HANDLED = 0
+    UIMR_HANDLED = 0
 };
 
 // A message to a menu.  src: PC_PDB_2019 UIMessage (layout)
@@ -2251,7 +2251,7 @@ static_assert(sizeof(FavoritesMenu) == 328, "FavoritesMenu");
 // src: PC_PDB_2019 0x141271a20
 UI_MESSAGE_RESULTS FavoritesMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = UI_MESSAGE_RESULT_HANDLED;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
     case UI_MESSAGE_SHOW: {
         Scaleform::GFx::Value favCross;

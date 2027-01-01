@@ -5933,7 +5933,7 @@ namespace CombatAreaHoldPosition
 {
     enum HOLD_AREA
     {
-        HOLD_AREA_NONE = 0
+        HOLD = 0
     };
 
     struct Area

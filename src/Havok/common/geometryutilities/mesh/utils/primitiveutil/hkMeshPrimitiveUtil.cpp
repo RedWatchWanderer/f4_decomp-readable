@@ -520,8 +520,8 @@ void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape(Object* apArg1, void*
 // @f4 0x141fff390  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:432
 namespace ns_hkMeshPrimitiveUtil_copyPrimitives {
 struct hkMeshSection {
-    enum PrimitiveType { INVALID, POINTS, LINES, TRIANGLES, STRIP };
-    enum MeshSectionIndexType { NONE, INDEX16, INDEX32 };
+    enum PrimitiveType { PRIMITIVE_TYPE_UNKNOWN, PRIMITIVE_TYPE_POINT_LIST, PRIMITIVE_TYPE_LINE_LIST, PRIMITIVE_TYPE_TRIANGLE_LIST, PRIMITIVE_TYPE_TRIANGLE_STRIP };
+    enum MeshSectionIndexType { INDEX_TYPE_NONE, INDEX_TYPE_UINT16, INDEX_TYPE_UINT32 };
 };
 
 struct Triangle {
@@ -538,7 +538,7 @@ struct IndexReader {
     int readPrimitives;
     int next() {
         if (!data) return cursor++;
-        if (format == hkMeshSection::INDEX16) return static_cast<const unsigned short*>(data)[cursor++];
+        if (format == hkMeshSection::INDEX_TYPE_UINT16) return static_cast<const unsigned short*>(data)[cursor++];
         return static_cast<const int*>(data)[cursor++];
     }
 };
@@ -552,7 +552,7 @@ struct IndexWriter {
     int writtenPrimitives;
     void append(int value) {
         if (data) {
-            if (format == hkMeshSection::INDEX16)
+            if (format == hkMeshSection::INDEX_TYPE_UINT16)
                 static_cast<unsigned short*>(data)[cursor++] = static_cast<unsigned short>(value);
             else
                 static_cast<int*>(data)[cursor++] = value;
@@ -573,12 +573,12 @@ void hkMeshPrimitiveUtil::copyPrimitives(const void* srcIndexPtr, hkMeshSection:
     IndexWriter writer = {dstIndexPtr, dstIndexType, dstPrimitiveType, {-1,-1,-1}, 0, 0};
     for (int i = 0; i < numPrimitives; ++i) {
         switch (reader.srcPrimitiveType) {
-        case hkMeshSection::TRIANGLES:
+        case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
             reader.src.a = reader.next();
             reader.src.b = reader.next();
             reader.src.c = reader.next();
             break;
-        case hkMeshSection::STRIP:
+        case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_STRIP:
             if (reader.src.a < 0) {
                 reader.src.a = reader.next();
                 reader.src.b = reader.next();
@@ -594,12 +594,12 @@ void hkMeshPrimitiveUtil::copyPrimitives(const void* srcIndexPtr, hkMeshSection:
                 }
             }
             break;
-        case hkMeshSection::LINES:
+        case hkMeshSection::PRIMITIVE_TYPE_LINE_LIST:
             reader.src.a = reader.next();
             reader.src.b = reader.next();
             reader.src.c = reader.src.b;
             break;
-        case hkMeshSection::POINTS:
+        case hkMeshSection::PRIMITIVE_TYPE_POINT_LIST:
             reader.src.a = reader.next();
             reader.src.b = reader.src.a;
             reader.src.c = reader.src.a;
@@ -610,7 +610,7 @@ void hkMeshPrimitiveUtil::copyPrimitives(const void* srcIndexPtr, hkMeshSection:
         const int second = reader.src.b + baseIndexOffset;
         const int first = reader.src.a + baseIndexOffset;
         switch (writer.dstPrimitiveType) {
-        case hkMeshSection::STRIP:
+        case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_STRIP:
             if (writer.previous.a < 0) {
                 writer.append(first);
                 writer.append(second);
@@ -621,16 +621,16 @@ void hkMeshPrimitiveUtil::copyPrimitives(const void* srcIndexPtr, hkMeshSection:
                 else writer.append(third);
             }
             break;
-        case hkMeshSection::TRIANGLES:
+        case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
             writer.append(first);
             writer.append(second);
             writer.append(third);
             break;
-        case hkMeshSection::LINES:
+        case hkMeshSection::PRIMITIVE_TYPE_LINE_LIST:
             writer.append(first);
             writer.append(second);
             break;
-        case hkMeshSection::POINTS:
+        case hkMeshSection::PRIMITIVE_TYPE_POINT_LIST:
             writer.append(first);
             break;
         }
@@ -646,13 +646,13 @@ void hkMeshPrimitiveUtil::copyPrimitives(const void* srcIndexPtr, hkMeshSection:
 namespace ns_hkMeshPrimitiveUtil_copyAndRemapPrimitives {
 struct hkMeshSection {
   enum PrimitiveType {
-    Unknown,
-    PointList,
-    LineList,
-    TriangleList,
-    TriangleStrip
+    PRIMITIVE_TYPE_UNKNOWN,
+    PRIMITIVE_TYPE_POINT_LIST,
+    PRIMITIVE_TYPE_LINE_LIST,
+    PRIMITIVE_TYPE_TRIANGLE_LIST,
+    PRIMITIVE_TYPE_TRIANGLE_STRIP
   };
-  enum MeshSectionIndexType { Unindexed, Index16, Index32 };
+  enum MeshSectionIndexType { INDEX_TYPE_NONE, INDEX_TYPE_UINT16, INDEX_TYPE_UINT32 };
 };
 class hkMeshPrimitiveUtil {
 public:
@@ -675,14 +675,14 @@ public:
     __forceinline int readIndex() {
       if (!m_ptr)
         return m_bufferIdx++;
-      if (m_indexType == hkMeshSection::Index16)
+      if (m_indexType == hkMeshSection::INDEX_TYPE_UINT16)
         return reinterpret_cast<unsigned short *>(m_ptr)[m_bufferIdx++];
       return reinterpret_cast<int *>(m_ptr)[m_bufferIdx++];
     }
     __forceinline void writeIndex(int value) {
       if (!m_ptr)
         return;
-      if (m_indexType == hkMeshSection::Index16)
+      if (m_indexType == hkMeshSection::INDEX_TYPE_UINT16)
         reinterpret_cast<unsigned short *>(m_ptr)[m_bufferIdx++] =
             static_cast<unsigned short>(value);
       else
@@ -690,17 +690,17 @@ public:
     }
     __forceinline void readPrimitive() {
       switch (m_primitiveType) {
-      case hkMeshSection::PointList:
+      case hkMeshSection::PRIMITIVE_TYPE_POINT_LIST:
         m_a = readIndex();
         m_b = m_a;
         m_c = m_a;
         break;
-      case hkMeshSection::LineList:
+      case hkMeshSection::PRIMITIVE_TYPE_LINE_LIST:
         m_a = readIndex();
         m_b = readIndex();
         m_c = m_b;
         break;
-      case hkMeshSection::TriangleStrip:
+      case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_STRIP:
         if (m_a < 0) {
           m_a = readIndex();
           m_b = readIndex();
@@ -716,7 +716,7 @@ public:
           }
         }
         break;
-      case hkMeshSection::TriangleList:
+      case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
         m_a = readIndex();
         m_b = readIndex();
         m_c = readIndex();
@@ -726,14 +726,14 @@ public:
     }
     __forceinline void writePrimitive(int x, int y, int z) {
       switch (m_primitiveType) {
-      case hkMeshSection::PointList:
+      case hkMeshSection::PRIMITIVE_TYPE_POINT_LIST:
         writeIndex(x);
         break;
-      case hkMeshSection::LineList:
+      case hkMeshSection::PRIMITIVE_TYPE_LINE_LIST:
         writeIndex(x);
         writeIndex(y);
         break;
-      case hkMeshSection::TriangleStrip:
+      case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_STRIP:
         if (m_a < 0) {
           writeIndex(x);
           writeIndex(y);
@@ -747,7 +747,7 @@ public:
             writeIndex(z);
         }
         break;
-      case hkMeshSection::TriangleList:
+      case hkMeshSection::PRIMITIVE_TYPE_TRIANGLE_LIST:
         writeIndex(x);
         writeIndex(y);
         writeIndex(z);

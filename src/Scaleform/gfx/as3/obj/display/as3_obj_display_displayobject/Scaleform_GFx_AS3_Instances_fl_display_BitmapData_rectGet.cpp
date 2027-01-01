@@ -38,7 +38,7 @@ public:
     {
         kUndefined = 0,
         kNumber = 4,
-        kThunk = 9
+        kClassTraits = 9
     };
 
     enum
@@ -79,7 +79,7 @@ public:
     }
 
     KindType GetKind() const { return (KindType)(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunk; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void Release()
     {

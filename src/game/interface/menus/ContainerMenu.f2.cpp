@@ -20,8 +20,8 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -65,11 +65,11 @@ public:
         T* last = end();
         for (; it != last; ++it) {
             BSContainer::ForEachResult result = functor(*it);
-            if (result != BSContainer::kContinue) {
+            if (result != BSContainer::Continue) {
                 return result;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -145,7 +145,7 @@ public:
         InventoryUserUIInterfaceEntry* it = entryCount == 0 ? 0 : entries;
         InventoryUserUIInterfaceEntry* last = entryCount == 0 ? 0 : entries + entryCount;
         for (; it != last && !listChanged; ++it) {
-            if (functor(*it) == BSContainer::kStop) {
+            if (functor(*it) == BSContainer::Stop) {
                 break;
             }
         }
@@ -228,7 +228,7 @@ struct _lambda_22f1914c3f3dfb16fe491be57ef60eec_ {
 BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::ContainerMenu_lambda_22f1914c_operator_call(
     const InventoryUserUIInterfaceEntry& arEntry) const
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.uiID);
     if (pitem && !__this->IsPlantedExplosiveWeapon(*pitem, arEntry.GetFirstStack())) {
         float fweight = GetStackWeight(*pitem, arEntry.GetFirstStack());
@@ -237,7 +237,7 @@ BSContainer::ForEachResult _lambda_22f1914c3f3dfb16fe491be57ef60eec_::ContainerM
         if (fPackratRatio.uValue.f == FLT_MAX || !(fweight > 0.0f) || float(uivalue) / fweight > fPackratRatio.uValue.f) {
             ContainerMenu::TRANSFER_RESULT transResult = __this->TransferItem(arEntry, unsigned int(-1), true);
             if (transResult == ContainerMenu::kTransferFailed || transResult == ContainerMenu::kTransferTooHeavy) {
-                eresult = BSContainer::kStop;
+                eresult = BSContainer::Stop;
             }
         }
     }

@@ -1260,7 +1260,7 @@ namespace Scaleform {
                 Up = 0,
                 Over = 1,
                 Down = 2,
-                HitTest = 3
+                Hit = 3
             };
 
             ButtonDef* pDef;
@@ -1673,9 +1673,9 @@ class Button
 public:
     enum ButtonState
     {
-        State_Up = 0,
-        State_Over = 1,
-        State_Down = 2
+        Up = 0,
+        Over = 1,
+        Down = 2
     };
 
     static ButtonState GetButtonState(ButtonRecord::MouseState mouseState);
@@ -1686,13 +1686,13 @@ Button::ButtonState Button::GetButtonState(ButtonRecord::MouseState mouseState)
     switch (mouseState)
     {
     case ButtonRecord::Mouse_Up:
-        return State_Up;
+        return Up;
     case ButtonRecord::Mouse_Down:
-        return State_Down;
+        return Down;
     case ButtonRecord::Mouse_Over:
-        return State_Over;
+        return Over;
     default:
-        return State_Up;
+        return Up;
     }
 }
 }
@@ -2301,7 +2301,7 @@ namespace Scaleform { namespace GFx {
 
 enum FocusMovedType
 {
-    FocusMovedType_Moved = 2
+    GFx_FocusMovedByKeyboard = 2
 };
 
 struct Args
@@ -2426,7 +2426,7 @@ public:
 
 void Scaleform_GFx_Button_OnGettingKeyboardFocus(Scaleform::GFx::Button* object, uint32_t controllerIdx, Scaleform::GFx::FocusMovedType fmt)
 {
-    if (fmt != Scaleform::GFx::FocusMovedType_Moved)
+    if (fmt != Scaleform::GFx::GFx_FocusMovedByKeyboard)
         return;
     Scaleform::GFx::Args args;
     args.unknown000 = 0x2000;
@@ -3985,10 +3985,10 @@ class Button
 public:
     enum ButtonState : int
     {
-        ButtonUp = 0,
-        ButtonOver = 1,
-        ButtonDown = 2,
-        ButtonDisabled = 3
+        Up = 0,
+        Over = 1,
+        Down = 2,
+        Hit = 3
     };
 
     void UnloadCharactersForState(ButtonState state);

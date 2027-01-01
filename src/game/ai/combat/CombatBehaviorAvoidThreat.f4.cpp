@@ -1556,8 +1556,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -1628,7 +1628,7 @@ BSContainer::ForEachResult lambda_627558ed2f36f2814ba651d21ffb7052::operator()(c
                  !(ToFloat(arspThreat->GetStartTime()) > fpathStartedTimeStamp.fTimeStamp))
                     ? NiPointer<CombatThreat>()
                     : arspThreat;
-    return __this ? BSContainer::kAbort : BSContainer::kContinue;
+    return __this ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_CombatBehaviorAvoidThreat_lambda_627558ed_operator_call
 

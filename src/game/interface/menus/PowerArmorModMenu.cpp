@@ -166,9 +166,9 @@ void PowerArmorModMenu_dtor(PowerArmorModMenu* apThis)
 
 // @f4 0x140ba2ef0  game/interface/menus/PowerArmorModMenu.cpp:153
 namespace ns_PowerArmorModMenu_GetInventoryEntryEquipState {
-enum EQUIP_TYPE { EQUIP_TYPE_NONE, EQUIP_TYPE_EQUIPPED };
+enum EQUIP_TYPE { ET_NONE, ET_EQUIPPED };
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 class TESBoundObject;
@@ -191,8 +191,8 @@ public:
     void ForEachStack(Visitor& visit) const {
         using namespace BSContainer;
         unsigned index = 0;
-        ForEachResult result = kContinue;
-        for (Stack* stack = spStackData; result == kContinue && stack; stack = stack->spNextStack)
+        ForEachResult result = Continue;
+        for (Stack* stack = spStackData; result == Continue && stack; stack = stack->spNextStack)
             result = visit(*stack, index++);
     }
 };
@@ -228,12 +228,12 @@ public:
         unsigned selectedIndex;
         BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& stack, unsigned index) {
             using namespace BSContainer;
-            ForEachResult result = kContinue;
+            ForEachResult result = Continue;
             if (entry.usStackIndexA[selectedIndex] == index) {
                 result = visit(stack);
                 ++selectedIndex;
-                if (result == kContinue && selectedIndex == entry.usStackIndexA.size)
-                    result = kStop;
+                if (result == Continue && selectedIndex == entry.usStackIndexA.size)
+                    result = Stop;
             }
             return result;
         }
@@ -258,7 +258,7 @@ struct CheckEquipped {
     bool& equipped;
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& stack) const {
         if (stack.IsFlagSet(BGSInventoryItem::Stack::kPowerArmorEquipped)) equipped = true;
-        return equipped ? BSContainer::kStop : BSContainer::kContinue;
+        return equipped ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -267,7 +267,7 @@ EQUIP_TYPE PowerArmorModMenu::GetInventoryEntryEquipState(const InventoryUserUII
     bool bequipped = false;
     CheckEquipped visitor = { bequipped };
     arEntry.ForEachEntryStack(visitor);
-    return bequipped ? EQUIP_TYPE_EQUIPPED : EQUIP_TYPE_NONE;
+    return bequipped ? ET_EQUIPPED : ET_NONE;
 }
 }   // namespace ns_PowerArmorModMenu_GetInventoryEntryEquipState
 
@@ -2279,8 +2279,8 @@ extern LocalBGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryIn
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // the outer lambda's captures, all by reference
@@ -2328,7 +2328,7 @@ ForEachResult PowerArmorModMenu_lambda_018e1382_operator_call(const ModEntryCapt
         }
     }
     ++*apCaptures->curindex;
-    return *apCaptures->newindex == -1 ? kContinue : kStop;
+    return *apCaptures->newindex == -1 ? Continue : Stop;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_018e1382_operator_call
 
@@ -3389,8 +3389,8 @@ uint32_t BSTArray_BGSMod_Template_Item_ptr::BSTArray_ForEach_lambda_f659dd12(voi
 namespace ns_BGSMod_Container_ForEachAttachment_lambda_9189089c {
 // BSContainer::ForEachResult  // src: PDB 1.10.155
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
 // src: PDB 1.10.155
@@ -3452,14 +3452,14 @@ ForEachResult Container::ForEachAttachment(const void* arFunctor) const
         pInstances = nullptr;
     }
 
-    ForEachResult eres = kContinue;
+    ForEachResult eres = Continue;
     do
     {
         if (i >= instanceCount)
             break;
         eres = PowerArmorModMenu_lambda_9189089c_operator_call(arFunctor, &pInstances[i]);
         ++i;
-    } while (eres == kContinue);
+    } while (eres == Continue);
     return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachAttachment_lambda_9189089c
@@ -3468,8 +3468,8 @@ ForEachResult Container::ForEachAttachment(const void* arFunctor) const
 namespace ns_TESContainer_ForEachContainerObject_lambda_6651f1b0 {
 // BSContainer::ForEachResult  // src: PDB 1.10.155
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
  // src: reasoned
@@ -3518,7 +3518,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
 
     ForEachResult operator()(ContainerObject* apContObj) const
     {
-        ForEachResult result = kContinue;
+        ForEachResult result = Continue;
         if (apContObj != nullptr)
         {
             unsigned int i_count = (unsigned int)apContObj->i_count;
@@ -3534,7 +3534,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
             const lambda_6fac978e7fbdd4a1c15f65c7c27d1521* arFunctor = this->arFunctor;
             if (this->ritem->pObject == (*arFunctor->pitem)->pObject)
                 *arFunctor->pequippedItem = this->ritem;
-            result = (*arFunctor->pequippedItem == nullptr) ? kContinue : kStop;
+            result = (*arFunctor->pequippedItem == nullptr) ? Continue : Stop;
         }
         return result;
     }
@@ -3543,11 +3543,11 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
 // src: PC_PDB_2019 0x140ba66a0
 ForEachResult TESContainer_ForEachContainerObject_lambda_6651f1b0(TESContainer* thisPtr, const lambda_6651f1b074625757a25a06ba8226ff6c* arFunc)
 {
-    ForEachResult eresult = kContinue;
+    ForEachResult eresult = Continue;
     for (unsigned int i = 0; i < thisPtr->uiNumContainerObjects; ++i)
     {
         eresult = (*arFunc)(thisPtr->pContainerObjectsA[i]);
-        if (eresult != kContinue)
+        if (eresult != Continue)
             i = thisPtr->uiNumContainerObjects;
     }
     return eresult;
@@ -3617,8 +3617,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_73d632c2(TESContainer* list,
 namespace ns_TESContainer_ForEachContainerObject_lambda_b549ae02 {
 // BSContainer::ForEachResult  // src: PDB 1.10.155
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
  // src: reasoned
@@ -3667,7 +3667,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
 
     ForEachResult operator()(ContainerObject* apContObj) const
     {
-        ForEachResult result = kContinue;
+        ForEachResult result = Continue;
         if (apContObj != nullptr)
         {
             unsigned int i_count = (unsigned int)apContObj->i_count;
@@ -3683,7 +3683,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
             const lambda_6fac978e7fbdd4a1c15f65c7c27d1521* arFunctor = this->arFunctor;
             if (this->ritem->pObject == (*arFunctor->pitem)->pObject)
                 *arFunctor->pequippedItem = this->ritem;
-            result = (*arFunctor->pequippedItem == nullptr) ? kContinue : kStop;
+            result = (*arFunctor->pequippedItem == nullptr) ? Continue : Stop;
         }
         return result;
     }
@@ -3692,11 +3692,11 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
 // src: PC_PDB_2019 0x140ba66a0
 ForEachResult TESContainer_ForEachContainerObject_lambda_b549ae02(TESContainer* thisPtr, const lambda_6651f1b074625757a25a06ba8226ff6c* arFunc)
 {
-    ForEachResult eresult = kContinue;
+    ForEachResult eresult = Continue;
     for (unsigned int i = 0; i < thisPtr->uiNumContainerObjects; ++i)
     {
         eresult = (*arFunc)(thisPtr->pContainerObjectsA[i]);
-        if (eresult != kContinue)
+        if (eresult != Continue)
             i = thisPtr->uiNumContainerObjects;
     }
     return eresult;
@@ -3904,7 +3904,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BGSInventoryItem {
@@ -3953,7 +3953,7 @@ struct lambda_bab3e3c5d5d41fa98a95d029c69cd6b9 {
         const bool bFlagBit5 = ((stack.usFlags >> 5) & 1) != 0; // meaning of usFlags bit 5 unknown
         if (bFlagBit5)
             found = true;
-        return found ? BSContainer::kStop : BSContainer::kContinue;
+        return found ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -3967,15 +3967,15 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack<lambda_bab3e3c5d5d41fa98a9
     if (item) {
         unsigned int index = 0;
         unsigned int stackID = 0;
-        ForEachResult result = kContinue;
+        ForEachResult result = Continue;
         const BGSInventoryItem::Stack* stack = item->spStackData.ptr;
-        while (result == kContinue && stack) {
-            ForEachResult stackResult = kContinue;
+        while (result == Continue && stack) {
+            ForEachResult stackResult = Continue;
             if (usStackIndexA[index] == stackID) {
                 stackResult = arFunctor(*stack);
                 ++index;
-                if (stackResult == kContinue && index == usStackIndexA.size)
-                    stackResult = kStop;
+                if (stackResult == Continue && index == usStackIndexA.size)
+                    stackResult = Stop;
             }
             result = stackResult;
             ++stackID;
@@ -4186,7 +4186,7 @@ int BGSInventoryItem_ForEachStack_lambda_02fae3ed(BGSInventoryItem* scan, ScanSt
 // @f4 0x140ba6f50  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_8a9ad0e5 {
 // BGSInventoryItem::ForEachStack<<lambda_8a9ad0e58934075848bbf27337d2ca79> > (src: PC_PDB_2019 0x140ba6f50)
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 
 struct IndexArray
@@ -4242,13 +4242,13 @@ struct Lambda
     const InnerLambda* pInner;
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (pIndices->GetData()[*puiIndex] == *puiCount)
         {
             eResult = (*pInner)(arStack);
             ++*puiIndex;
-            if (eResult == BSContainer::kContinue && *puiIndex == pIndices->uiSize)
-                eResult = BSContainer::kStop;
+            if (eResult == BSContainer::Continue && *puiIndex == pIndices->uiSize)
+                eResult = BSContainer::Stop;
         }
         ++*puiCount;
         return eResult;
@@ -4257,8 +4257,8 @@ struct Lambda
 
 template <class F> BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const F& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (Stack* pStack = spStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->spNextStack)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (Stack* pStack = spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->spNextStack)
         eResult = arFunctor(*pStack);
     return eResult;
 }

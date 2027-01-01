@@ -1029,8 +1029,8 @@ namespace BSContainer
     // src: PC_PDB_2019
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1125,7 +1125,7 @@ namespace GameScript
         {
             bSuccess = bSuccess && rkStorage.SaveData(auiSoundID);
             bSuccess = bSuccess && akWaiting && SaveSuspendedScriptArray(rkStorage, akWaiting->Scripts);
-            return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+            return bSuccess ? BSContainer::Continue : BSContainer::Stop;
         }
     }
 }

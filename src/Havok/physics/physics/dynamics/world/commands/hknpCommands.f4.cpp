@@ -117,7 +117,7 @@ class hknpWorld
 public:
     enum AdditionMode {};
     enum AdditionFlagsEnum {};
-    enum UpdateMassPropertiesMode { REBUILD_MASS_PROPERTIES = 1 };
+    enum UpdateMassPropertiesMode { UPDATE_MASS_PROPERTIES = 1 };
     enum RebuildCachesMode { REBUILD_COLLISION_CACHES };
     enum PivotLocation {};
     typedef hkFlags<AdditionFlagsEnum, hkUint8> AdditionFlags;

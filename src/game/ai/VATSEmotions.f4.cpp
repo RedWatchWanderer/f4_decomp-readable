@@ -35,8 +35,8 @@
 // @f4 0x1409dd880  game/ai/VATSEmotions.cpp:42
 namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 enum SEX {
@@ -241,7 +241,7 @@ BSEventNotifyControl VATSFaceEmotionManager::ProcessEvent(const VATSCommand& arE
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 
 }

@@ -25,7 +25,7 @@ namespace BSPlatform
 enum BNetResult
 {
     BNET_UNKNOWN_ERROR = 4,
-    BNETRESULT_FAILURE = 7
+    BNET_NOT_LOGGED_IN = 7
 };
 
 class BSBethesdaPlatform
@@ -67,5 +67,5 @@ BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::LinkXboxOne()
         pParent->FlushRequest(0xffffffffffffffffULL);
         return eresult;
     }
-    return BNETRESULT_FAILURE;
+    return BNET_NOT_LOGGED_IN;
 }

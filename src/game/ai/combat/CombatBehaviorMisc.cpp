@@ -4408,8 +4408,8 @@ namespace ns_BSTArray_ForEach_lambda_1f22696a {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4458,13 +4458,13 @@ struct ShapeTest1f22696ace2a61440123557621458541 {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (!shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit == shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -4489,12 +4489,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_1f22696a<ShapeTest1f22696ace2a61440123557621458541>(ShapeTest1f22696ace2a61440123557621458541& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -4507,8 +4507,8 @@ namespace ns_BSTArray_ForEach_lambda_40b3a849 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4557,13 +4557,13 @@ struct ShapeTest40b3a849a533f2a9d503c48649210b84 {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit != shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -4588,12 +4588,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_40b3a849<ShapeTest40b3a849a533f2a9d503c48649210b84>(ShapeTest40b3a849a533f2a9d503c48649210b84& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

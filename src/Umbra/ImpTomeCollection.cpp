@@ -306,7 +306,7 @@ struct AABB {
 
 class TomeCollection {
   public:
-    enum ErrorCode { Success = 0, OutOfMemory = 1, InvalidParam = 2, CorruptTome = 4 };
+    enum ErrorCode { Success = 0, ErrorAlreadyInitialized = 1, ErrorNoServersActivated = 2, CorruptTome = 4 };
 };
 
 struct ImpTome {
@@ -377,7 +377,7 @@ TomeCollection::ErrorCode ImpTomeCollection::build(const ImpTome **tomes, int nu
     UserAllocator userAllocator(allocator);
     if (!allocator) {
         if (!m_allocator)
-            return TomeCollection::InvalidParam;
+            return TomeCollection::ErrorNoServersActivated;
         allocator = this;
     } else {
         allocator = &userAllocator;
@@ -388,12 +388,12 @@ TomeCollection::ErrorCode ImpTomeCollection::build(const ImpTome **tomes, int nu
             return TomeCollection::Success;
         if (numTomes == 1) {
             if (!tomes[0])
-                return TomeCollection::InvalidParam;
+                return TomeCollection::ErrorNoServersActivated;
             int status = Umbra_Tome_getStatus(tomes[0]);
             if (status == 2)
                 return TomeCollection::CorruptTome;
             if (status != 0)
-                return TomeCollection::InvalidParam;
+                return TomeCollection::ErrorNoServersActivated;
             AABB tomeBounds = tomes[0]->aabb;
             if (!aabb.isOK() || tomeBounds.contains(aabb)) {
                 m_collection.data = tomes[0];
@@ -410,13 +410,13 @@ TomeCollection::ErrorCode ImpTomeCollection::build(const ImpTome **tomes, int nu
             if (previous) {
                 void *priorID = previous->m_context.id;
                 if (priorID == m_context.id)
-                    return TomeCollection::InvalidParam;
+                    return TomeCollection::ErrorNoServersActivated;
             }
         }
         void *mem = allocator->allocate(0x270, NULL);
         builder = mem ? new (mem) CollectionBuilder(allocator, ctx, NULL, tomes, numTomes, aabb) : NULL;
         if (!builder)
-            return TomeCollection::OutOfMemory;
+            return TomeCollection::ErrorAlreadyInitialized;
         TomeCollection::ErrorCode err =
             Umbra_RuntimeTomeGenerator_buildTome(builder, &m_collection, prevCollection, m_context.buffer);
         Umbra_RuntimeTomeGenerator_dtor(builder);
@@ -427,7 +427,7 @@ TomeCollection::ErrorCode ImpTomeCollection::build(const ImpTome **tomes, int nu
             Umbra_RuntimeTomeGenerator_dtor(builder);
             allocator->deallocate(builder);
         }
-        return TomeCollection::OutOfMemory;
+        return TomeCollection::ErrorAlreadyInitialized;
     }
 }
 

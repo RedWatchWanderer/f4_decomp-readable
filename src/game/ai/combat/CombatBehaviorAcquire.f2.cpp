@@ -166,7 +166,7 @@ public:
 
 enum ACTOR_CONFIDENCE
 {
-    ACTOR_CONFIDENCE_COWARD = 0,
+    ACTOR_CONFIDENCE_COWARDLY = 0,
     ACTOR_CONFIDENCE_CAUTIOUS = 1,
     ACTOR_CONFIDENCE_AVERAGE = 2,
     ACTOR_CONFIDENCE_BRAVE = 3,
@@ -649,7 +649,7 @@ void CombatBehaviorContextAcquireObject::Enter()
     {
         bool bAcquire = false;
         if (pAttacker->pRace->QCanUseWeapons() && pAttacker->pRace->QCanAcquireObjects() &&
-            pAttacker->GetActorConfidence() != ACTOR_CONFIDENCE_COWARD && pAttacker->CanMove())
+            pAttacker->GetActorConfidence() != ACTOR_CONFIDENCE_COWARDLY && pAttacker->CanMove())
         {
             if (AITimer_fTimer - pcombatController->pCombatBlackboard
                     ->GetValue<AITimeStamp>(CombatDisarmedTimeStampKey).fTimeStamp < fCombatAcquireObjectDisarmedTime_uValue_str)

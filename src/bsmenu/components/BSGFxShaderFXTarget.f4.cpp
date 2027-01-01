@@ -124,7 +124,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
+enum BackgroundColorTypes { NO_BACKGROUND_COLOR, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -145,7 +145,7 @@ private:
 
 // src: PC_PDB_2019 0x1420f1770
 BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObject)
-    : BSGFxDisplayObject(), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
+    : BSGFxDisplayObject(), eHUDColorType(kNoHUDColor), eBackgroundColorType(NO_BACKGROUND_COLOR) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
         EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
@@ -274,7 +274,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
+enum BackgroundColorTypes { NO_BACKGROUND_COLOR, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -295,7 +295,7 @@ private:
 
 // src: PC_PDB_2019 0x1420f1890
 BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObject, const char* pMemberName)
-    : BSGFxDisplayObject(arFlashObject, pMemberName), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
+    : BSGFxDisplayObject(arFlashObject, pMemberName), eHUDColorType(kNoHUDColor), eBackgroundColorType(NO_BACKGROUND_COLOR) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
         EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
@@ -424,7 +424,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
+enum BackgroundColorTypes { NO_BACKGROUND_COLOR, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -445,7 +445,7 @@ private:
 
 // src: PC_PDB_2019 0x1420f19b0
 BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Movie& arParentMovie, const char* apPathToObject)
-    : BSGFxDisplayObject(arParentMovie, apPathToObject), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
+    : BSGFxDisplayObject(arParentMovie, apPathToObject), eHUDColorType(kNoHUDColor), eBackgroundColorType(NO_BACKGROUND_COLOR) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
         EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
@@ -574,7 +574,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
+enum BackgroundColorTypes { NO_BACKGROUND_COLOR, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -595,7 +595,7 @@ private:
 
 // src: PC_PDB_2019 0x1420f1ad0
 BSGFxShaderFXTarget::BSGFxShaderFXTarget(BSGFxDisplayObject& arParentObject, const DisplayObjectInit& arObjectInit)
-    : BSGFxDisplayObject(arParentObject, arObjectInit), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
+    : BSGFxDisplayObject(arParentObject, arObjectInit), eHUDColorType(kNoHUDColor), eBackgroundColorType(NO_BACKGROUND_COLOR) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
         EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);

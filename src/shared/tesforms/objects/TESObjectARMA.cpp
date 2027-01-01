@@ -503,7 +503,7 @@ void TESObjectARMA::InitItemImpl() {
 
 // @f4 0x14032ee10  shared/tesforms/objects/TESObjectARMA.cpp:390
 namespace ns_TESObjectARMA_AddToBiped {
-enum SEX { MALE, FEMALE };
+enum SEX { SEX_MALE, SEX_FEMALE };
 
 class BSFixedString {
 public:
@@ -863,17 +863,17 @@ public:
 // src: PC_PDB_2019 0x14032ee10
 void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, const BSTSmartPointer<BipedAnim> &aspBiped, SEX aeSex) {
     bool b1stPerson = aspBiped == pPlayer_2->GetBiped(true);
-    if (aeSex == FEMALE) {
-        if (b1stPerson && !bipedModel1stPerson[FEMALE].cModel.QLength()) {
-            if (bipedModel1stPerson[MALE].cModel.QLength())
-                aeSex = MALE;
+    if (aeSex == SEX_FEMALE) {
+        if (b1stPerson && !bipedModel1stPerson[SEX_FEMALE].cModel.QLength()) {
+            if (bipedModel1stPerson[SEX_MALE].cModel.QLength())
+                aeSex = SEX_MALE;
             else
                 b1stPerson = false;
         }
-        if (!b1stPerson && !bipedModel[FEMALE].cModel.QLength())
-            aeSex = MALE;
+        if (!b1stPerson && !bipedModel[SEX_FEMALE].cModel.QLength())
+            aeSex = SEX_MALE;
     }
-    if (b1stPerson && aeSex == MALE && !bipedModel1stPerson[MALE].cModel.QLength())
+    if (b1stPerson && aeSex == SEX_MALE && !bipedModel1stPerson[SEX_MALE].cModel.QLength())
         b1stPerson = false;
 
     bool bFacebones = false;

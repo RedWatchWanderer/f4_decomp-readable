@@ -30,7 +30,7 @@ namespace hkcdGsk {
         hkVector4f m_normalInA;
         hkVector4f m_pointAinA;
     };
-    enum GetClosestPointStatus { CONTACT = 1, DEGENERATE = 7 };
+    enum GetClosestPointStatus { STATUS_OK_PENETRATING = 1, STATUS_PD_UNSOLVABLE = 7 };
 }
 class hkcdGskBase {
 public:
@@ -109,7 +109,7 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
     hkVector4f triangleNormal;
     switch (m_simplexSize.val()) {
     default:
-        gjkStatus = hkcdGsk::DEGENERATE;
+        gjkStatus = hkcdGsk::STATUS_PD_UNSOLVABLE;
         return HK_FAILURE;
     case 0:
     point:
@@ -129,7 +129,7 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 direction.normalize<3>();
                 output.m_distance = length;
                 output.m_normalInA = direction;
-                gjkStatus = hkcdGsk::CONTACT;
+                gjkStatus = hkcdGsk::STATUS_OK_PENETRATING;
                 goto noTetrahedron;
             }
             highestCaseExecutedIndex = 0;
@@ -205,7 +205,7 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 hkSimdFloat32 la = a.horizontalAdd<3>();
                 hkSimdFloat32 f = la / (la + la + hkSimdFloat32::getConstant<HK_QUADREAL_EPS>());
                 output.m_pointAinA.setInterpolate(m_pointsAinA[0], m_pointsAinA[1], f);
-                gjkStatus = hkcdGsk::CONTACT;
+                gjkStatus = hkcdGsk::STATUS_OK_PENETRATING;
                 return HK_FAILURE;
             }
             highestCaseExecutedIndex = 3;
@@ -222,7 +222,7 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 sum.addMul(lambda.getComponent<1>(), m_pointsAinA[1]);
                 sum.addMul(lambda.getComponent<2>(), m_pointsAinA[2]);
                 output.m_pointAinA = sum;
-                gjkStatus = hkcdGsk::CONTACT;
+                gjkStatus = hkcdGsk::STATUS_OK_PENETRATING;
                 return HK_FAILURE;
             }
             addPointToSimplex(3, p);
@@ -242,14 +242,14 @@ hkResult hkcdConvexPenetrationUtil::builtTetrahedron(hkcdGsk::GetClosestPointOut
                 }
                 goto failed;
             }
-            gjkStatus = hkcdGsk::CONTACT;
+            gjkStatus = hkcdGsk::STATUS_OK_PENETRATING;
             return HK_SUCCESS;
         }
     }
 noTetrahedron:
     return HK_FAILURE;
 failed:
-    gjkStatus = hkcdGsk::DEGENERATE;
+    gjkStatus = hkcdGsk::STATUS_PD_UNSOLVABLE;
     goto noTetrahedron;
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_builtTetrahedron

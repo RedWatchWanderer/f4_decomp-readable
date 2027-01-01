@@ -28,12 +28,12 @@ inline void* operator new(size_t auiSize) {
 namespace BSPlatform {
 
 enum BNetResult {
-    kBNetResult_Error = 4,
-    kBNetResult_NotLoggedIn = 7
+    BNET_UNKNOWN_ERROR = 4,
+    BNET_NOT_LOGGED_IN = 7
 };
 
 enum BNetPlatform {
-    kBNetPlatform_None = 0
+    BNET_WINDOWS = 0
 };
 
 class BSBethesdaPlatform {
@@ -54,7 +54,7 @@ public:
 };
 
 BNetResult BSBNetAccountManager::VerifyLink(BNetPlatform aePlatform) {
-    BNetResult eresult = kBNetResult_Error;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
     if (IsLoggedIn(false)) {
         uint64_t uirequestId = VerifyLinkAsync(
             aePlatform,
@@ -62,7 +62,7 @@ BNetResult BSBNetAccountManager::VerifyLink(BNetPlatform aePlatform) {
         pParent->FlushRequest(uirequestId);
         return eresult;
     }
-    return kBNetResult_NotLoggedIn;
+    return BNET_NOT_LOGGED_IN;
 }
 
 }

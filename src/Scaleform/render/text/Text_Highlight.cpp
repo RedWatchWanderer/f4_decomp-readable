@@ -1867,8 +1867,8 @@ struct HighlightInfo : public NewOverrideBase<74>
         Underline_Single = 1,
         Underline_Thick = 2,
         Underline_Dotted = 3,
-        Underline_DitheredSingle = 4,
-        Underline_DitheredThick = 5
+        Underline_DottedThick = 4,
+        Underline_DitheredSingle = 5
     };
 
     Color BackgroundColor;

@@ -6697,8 +6697,8 @@ int CombatGroup_lambda_204d168a_operator_call(Container* container, CombatCluste
 namespace ns_CombatGroup_lambda_4fa3c3eb_operator_call {
 namespace BSContainer {
 enum ForEachResult {
-    kForEachResult_Stop = 0,
-    kForEachResult_Continue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6748,10 +6748,10 @@ public:
 
     template <class Func>
     BSContainer::ForEachResult ForEach(const Func& arFunc) {
-        BSContainer::ForEachResult eResult = BSContainer::kForEachResult_Continue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
             eResult = arFunc(*it);
-            if (eResult != BSContainer::kForEachResult_Continue) {
+            if (eResult != BSContainer::Continue) {
                 break;
             }
         }
@@ -6775,7 +6775,7 @@ public:
             if (arMember.spCluster == &arCluster) {
                 return arFunc(arMember);
             }
-            return BSContainer::kForEachResult_Continue;
+            return BSContainer::Continue;
         });
     }
 };
@@ -6803,7 +6803,7 @@ BSContainer::ForEachResult CombatGroup_lambda_80bedc41_operator_call(const lambd
         apClosure->ruinewClusterIndex = apClosure->pnewGroup->kClusters.Add(apClosure->rCluster.Clone());
     }
     arMember.SetCluster(apClosure->pnewGroup->kClusters.QBuffer()[apClosure->ruinewClusterIndex], (arMember.cFlags & 1) != 0);
-    return BSContainer::kForEachResult_Continue;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x141031830
@@ -6817,7 +6817,7 @@ struct lambda_4fa3c3ebb54ded6793b2d8c893a22543 {
 BSContainer::ForEachResult lambda_4fa3c3ebb54ded6793b2d8c893a22543::operator()(const CombatCluster& arCluster) const {
     uint32_t uinewClusterIndex = static_cast<uint32_t>(-1);
     pnewGroup->ForEachCombatMemberInCluster(arCluster, lambda_80bedc4142502cd45a70591b3b570531(uinewClusterIndex, pnewGroup, arCluster));
-    return BSContainer::kForEachResult_Continue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_4fa3c3eb_operator_call
 
@@ -6838,8 +6838,8 @@ namespace ns_CombatGroup_lambda_80bedc41_operator_call {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6951,7 +6951,7 @@ BSContainer::ForEachResult Unknown_Lambda::CombatGroup_lambda_80bedc41_operator_
     uint32_t uiIndex = *uinewClusterIndex;
     *uinewClusterIndex = uiIndex == 0xffffffff ? (*pnewGroup)->ClusterArray.Add(arCluster->Clone()) : uiIndex;
     arMember.SetCluster((*pnewGroup)->ClusterArray[*uinewClusterIndex], ((arMember.Flags >> 16) & 1) != 0);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_80bedc41_operator_call
 
@@ -9657,8 +9657,8 @@ namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ForEach_lambda_1b847252
 // BSContainer::ForEachResult (BSVisit::BSVisitControl)  // src: PDB 1.10.155
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
 // src: PDB 1.10.155 (size 0xD0)
@@ -9706,7 +9706,7 @@ ForEachResult BSTArray_CombatTarget_BSTArrayHeapAllocator_ForEach_lambda_1b84725
     {
         CombatGroup_CopyTarget(*functor->pnewGroup, pBuffer);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ForEach_lambda_1b847252
 
@@ -9714,8 +9714,8 @@ ForEachResult BSTArray_CombatTarget_BSTArrayHeapAllocator_ForEach_lambda_1b84725
 namespace ns_BSTArray_ForEach_lambda_1c7708f3 {
 namespace BSContainer {
 enum ForEachResult {
-    kForEachResult_Stop = 0,
-    kForEachResult_Continue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -9783,10 +9783,10 @@ public:
 
     template <class Func>
     BSContainer::ForEachResult ForEach(const Func& functor) {
-        BSContainer::ForEachResult eResult = BSContainer::kForEachResult_Continue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
             eResult = functor(*it);
-            if (eResult != BSContainer::kForEachResult_Continue) {
+            if (eResult != BSContainer::Continue) {
                 break;
             }
         }
@@ -9795,10 +9795,10 @@ public:
 
     template <class Func>
     BSContainer::ForEachResult ForEach(const Func& functor) const {
-        BSContainer::ForEachResult eResult = BSContainer::kForEachResult_Continue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
             eResult = functor(*it);
-            if (eResult != BSContainer::kForEachResult_Continue) {
+            if (eResult != BSContainer::Continue) {
                 break;
             }
         }
@@ -9823,7 +9823,7 @@ public:
             if (arMember.spCluster == &arCluster) {
                 return arFunc(arMember);
             }
-            return BSContainer::kForEachResult_Continue;
+            return BSContainer::Continue;
         });
     }
 };
@@ -9853,7 +9853,7 @@ BSContainer::ForEachResult CombatGroup_lambda_80bedc41_operator_call(const lambd
         apClosure->uinewClusterIndex = apClosure->pnewGroup->kClusters.Add(apClosure->rCluster.Clone());
     }
     arMember.SetCluster(apClosure->pnewGroup->kClusters.QBuffer()[apClosure->uinewClusterIndex], (arMember.cFlags & 1) != 0);
-    return BSContainer::kForEachResult_Continue;
+    return BSContainer::Continue;
 }
 
 // Per-cluster lambda from CombatGroup.cpp (0x141031830): visits new-group members belonging to each cluster.
@@ -9864,7 +9864,7 @@ public:
     BSContainer::ForEachResult operator()(const CombatCluster& arCluster) const {
         uint32_t uiNewClusterIndex = static_cast<uint32_t>(-1);
         rpNewGroup->ForEachCombatMemberInCluster(arCluster, lambda_80bedc4142502cd45a70591b3b570531(uiNewClusterIndex, rpNewGroup, arCluster));
-        return BSContainer::kForEachResult_Continue;
+        return BSContainer::Continue;
     }
 };
 
@@ -10016,8 +10016,8 @@ int BSTArray_CombatTarget_BSTArrayHeapAllocator_ForEach_lambda_3ae5a63b(BSTArray
 namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ForEach_lambda_69579594 {
 namespace BSContainer {
 enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -10080,7 +10080,7 @@ struct lambda_69579594bf3799b4e66c0d67a996fcd8 {
         if (!(kLoc.GetModifiedDistanceSquared(*pLocation, *pOffset) >= fRange * fRange)) {
             arTarget.uiFlags |= 0x400000;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -10113,8 +10113,8 @@ template <class Functor>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const Functor& functor) {
     T* pIter = begin();
     T* pEnd = end();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (; pIter != pEnd && eResult == BSContainer::kContinue; ++pIter) {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (; pIter != pEnd && eResult == BSContainer::Continue; ++pIter) {
         eResult = functor(*pIter);
     }
     return eResult;
@@ -10179,8 +10179,8 @@ namespace ns_BSTArray_ForEach_lambda_b2520ec1 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -10288,7 +10288,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const NiPointer<CombatCluster>& spCluster) const
     {
         rpOwner->pGroup->ClusterArray.Add(spCluster);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -10296,10 +10296,10 @@ struct Unknown_Lambda {
 // src: PC_PDB_2019 0x141035840 (BSTArray<NiPointer<CombatCluster> >::ForEach<lambda>)
 BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_b2520ec1(const Unknown_Lambda& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const Item& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            result = BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            result = BSContainer::Stop;
             break;
         }
     }
@@ -11475,15 +11475,15 @@ struct CombatGroup {
 struct ForEachFunctor { Actor** apTarget; Actor** pmember; };
 
 enum ForEachResult {
-    kContinue = 1,
-    kStop = 0
+    Continue = 1,
+    Stop = 0
 };
 
 extern "C" ForEachResult CombatGroup_ForEachActiveMemberT_lambda_e6dfab52(const CombatGroup* group, const ForEachFunctor& arFunctor, Actor* apIgnoreMember)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (uint32_t i = 0; i < group->MemberArray_iSize; ++i) {
-        if (result != kContinue) break;
+        if (result != Continue) break;
         NiPointer<Actor> spmember;
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > handle;
         handle.iBits = group->MemberArray_pBuffer[i].handle;
@@ -11494,7 +11494,7 @@ extern "C" ForEachResult CombatGroup_ForEachActiveMemberT_lambda_e6dfab52(const 
             if (pMember->IsInActiveCombat() && !pMember->IsDead(0) && pMember != apIgnoreMember) {
                 if (CombatUtilities_IsActorFightingTarget(pMember, *arFunctor.apTarget))
                     *arFunctor.pmember = pMember;
-                result = (*arFunctor.pmember == 0) ? kContinue : kStop;
+                result = (*arFunctor.pmember == 0) ? Continue : Stop;
             }
             pMember->handleRef.DecRef();
         }
@@ -11563,7 +11563,7 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kContinue = 1
+    Continue = 1
 };
 }
 
@@ -11611,18 +11611,18 @@ public:
 // src: PC_PDB_2019 0x141036210
 BSContainer::ForEachResult CombatGroup::ForEachCombatMemberInCluster(const CombatCluster& arCluster, const lambda_80bedc4142502cd45a70591b3b570531& arFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (CombatMemberArray::Iterator it = MemberArray.begin(), end = MemberArray.end(); it != end; ++it)
     {
         if ((*it)->spCluster == &arCluster)
         {
             result = CombatGroup_lambda_80bedc41_operator_call(arFunctor, **it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         else
         {
-            result = BSContainer::kContinue;
+            result = BSContainer::Continue;
         }
     }
     return result;
@@ -12072,8 +12072,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 

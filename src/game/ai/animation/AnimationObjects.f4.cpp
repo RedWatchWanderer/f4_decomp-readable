@@ -448,7 +448,7 @@ public:
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_CRITICAL,
-    IO_TASK_PRIORITY_HIGH
+    IO_TASK_PRIORITY_VERY_HIGH
 };
 
 class QueuedFile
@@ -552,7 +552,7 @@ void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef
                     return;
                 }
             }
-            spQueued = new QueuedAnimationObject(apTESAnimObject, (ahRef == hPlayer_2) ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_HIGH);
+            spQueued = new QueuedAnimationObject(apTESAnimObject, (ahRef == hPlayer_2) ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_VERY_HIGH);
             AnimationObject* pObject = new AnimationObject(ahRef, apTESAnimObject, spQueued);
             Objects.Add(pObject);
         }

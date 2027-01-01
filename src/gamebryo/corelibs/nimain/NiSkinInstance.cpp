@@ -1518,7 +1518,7 @@ public:
 };
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1, kSkipChildren = 2 };
+enum BSVisitControl { Continue = 0, Stop = 1, SkipChildren = 2 };
 
 }
 
@@ -1535,9 +1535,9 @@ struct FindFlattenedBoneReferenceFromWorldPointer {
 
     __forceinline BSVisit::BSVisitControl operator()(NiAVObject* apObject) throw()
     {
-        BSVisit::BSVisitControl eResult = BSVisit::kContinue;
+        BSVisit::BSVisitControl eResult = BSVisit::Continue;
         if (apObject == pFromChild) {
-            eResult = BSVisit::kSkipChildren;
+            eResult = BSVisit::SkipChildren;
         } else if (pWorldTransform == &apObject->m_kWorld) {
             {
                 NiPointer<NiAVObject> spObject(apObject);
@@ -1545,7 +1545,7 @@ struct FindFlattenedBoneReferenceFromWorldPointer {
                 rResult.spBaseObj = apObject;
                 rResult.iBone = -1;
             }
-            eResult = BSVisit::kStop;
+            eResult = BSVisit::Stop;
         } else if (apObject && apObject->GetRTTI() == &BSFlattenedBoneTree_ms_RTTI) {
             BSFlattenedBoneTree* pTree = static_cast<BSFlattenedBoneTree*>(apObject);
             const NiTransform* pCheck = pWorldTransform;
@@ -1560,7 +1560,7 @@ struct FindFlattenedBoneReferenceFromWorldPointer {
                         rResult.spBaseObj = pTree;
                         rResult.iBone = iIndex;
                     }
-                    eResult = BSVisit::kStop;
+                    eResult = BSVisit::Stop;
                 }
             }
         }
@@ -1572,16 +1572,16 @@ struct FindFlattenedBoneReferenceFromWorldPointer {
 // BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::FindFlattenedBoneReferenceFromWorldPointer>
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(NiAVObject* apAVObject, FindFlattenedBoneReferenceFromWorldPointer& visitor) throw()
 {
-    BSVisit::BSVisitControl econtrol = BSVisit::kContinue;
+    BSVisit::BSVisitControl econtrol = BSVisit::Continue;
     if (apAVObject) {
         econtrol = visitor(apAVObject);
-        if (econtrol == BSVisit::kSkipChildren) {
-            econtrol = BSVisit::kContinue;
+        if (econtrol == BSVisit::SkipChildren) {
+            econtrol = BSVisit::Continue;
         } else {
             NiNode* pnode = apAVObject->IsNodeMutable();
             if (pnode) {
                 unsigned int icount = pnode->m_kChildren.GetSize();
-                for (unsigned int i = 0; i < icount && econtrol != BSVisit::kStop; ++i)
+                for (unsigned int i = 0; i < icount && econtrol != BSVisit::Stop; ++i)
                     econtrol = BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pnode->m_kChildren.GetAt(i).m_pObject, visitor);
             }
         }

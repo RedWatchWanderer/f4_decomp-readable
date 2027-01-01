@@ -182,7 +182,7 @@ public:
 
 class BGSStoryManagerTreeVisitor {
 public:
-    enum VisitControl { kStop = 0, kSkip = 1, kContinue = 2 };
+    enum VisitControl { Stop = 0, TimedOut = 1, Continue = 2 };
     virtual ~BGSStoryManagerTreeVisitor();
     virtual VisitControl VisitBranchNode(BGSStoryManagerBranchNode &aNode) = 0;
     virtual VisitControl VisitQuestNode(BGSStoryManagerQuestNode &aNode, bool abCanReset) = 0;
@@ -241,12 +241,12 @@ public:
 
 // src: PC_PDB_2019 0x1407f2440
 BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerBranchNode &aNode) {
-    VisitControl eret = kContinue;
+    VisitControl eret = Continue;
     if (currentCursorDepth >= 0) {
         BGSStoryManagerTreeForm *cursor = cursorAncestry[currentCursorDepth--];
         eret = cursor->AcceptVisitor(*this);
     }
-    if (eret == kContinue) {
+    if (eret == Continue) {
         ConditionCheckParams paramdata(pPlayer_2, pPlayer_2, 0);
         paramdata.pScopeEvent = pEvent;
         unsigned maxQuests;
@@ -262,7 +262,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitBranch
                         --remaining;
                 }
 
-                while (eret == kContinue && remaining) {
+                while (eret == Continue && remaining) {
                     int pick = BSRandom::Int(0, remaining);
                     for (unsigned i = 0; i < count; ++i) {
                         BGSStoryManagerNodeBase *child = aNode.Children[i];
@@ -285,13 +285,13 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitBranch
                     if (child->lastVisitorID != queryID && !child->IsDeleted())
                         eret = child->AcceptVisitor(*this);
                     ++i;
-                } while (eret == kContinue);
+                } while (eret == Continue);
             }
         } else {
             BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(BGSStoryManager::kEntry4, pEvent, &aNode, aNode.parent, false, 0.0f, 0.0f);
         }
     }
-    if (eret != kSkip)
+    if (eret != TimedOut)
         aNode.lastVisitorID = queryID;
     return eret;
 }
@@ -484,9 +484,9 @@ public:
 class BGSStoryManagerTreeVisitor {
 public:
     enum VisitControl {
-        VISIT_STOP = 0,
-        VISIT_SKIP_CHILDREN = 1,
-        VISIT_CONTINUE = 2
+        Stop = 0,
+        TimedOut = 1,
+        Continue = 2
     };
 
     virtual ~BGSStoryManagerTreeVisitor();
@@ -518,7 +518,7 @@ extern TESQuest* TESQuest_pCurrPartialQuest;
 // Tests a quest against the event and fills its aliases; records the quest when it can start.  src: PC_PDB_2019 0x1407f3270
 BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(TESQuest& aQuest)
 {
-    VisitControl result = VISIT_CONTINUE;
+    VisitControl result = Continue;
     ConditionCheckParams paramdata(pPlayer_2, pPlayer_2, nullptr);
     paramdata.pScopeEvent = pEvent;
     if (iCurrentCursorDepth < 0 && !aQuest.StoryManagerConditions.IsTrue(paramdata)) {
@@ -528,7 +528,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(
         if (aQuest.FillAliases(pEvent, pTimer, &btimedout)) {
             pFoundQuestA->Add(&aQuest);
             BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_STARTEDQUEST), pEvent, &aQuest, pLastQuestParent, (pLastQuestParent->iFlags & 0x20000) == 0, 0.0f, 0.0f);
-            result = VISIT_STOP;
+            result = Stop;
         } else if (btimedout) {
             BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_TIMEDOUTFILLINGALIASESONQUEST), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
             Unknown_TreeFormArray& ancestry = CursorAncestry;
@@ -552,7 +552,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(
                     }
                 }
             }
-            result = VISIT_SKIP_CHILDREN;
+            result = TimedOut;
         } else {
             BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_FAILEDTOFILLALIASESONQUEST), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
         }

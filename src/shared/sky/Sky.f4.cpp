@@ -152,7 +152,7 @@ public:
     enum WeatherStateOperation
     {
         WSO_SAVE = 0,
-        WSO_LOAD = 1,
+        WSO_RESTORE = 1,
         WSO_CLEAR = 2
     };
 
@@ -267,7 +267,7 @@ void Sky::PerformWeatherStateOp(WeatherStateOperation aeOperation)
         memcpy_s(holdBuffer.pBuffer, uiSize, saved.pBuffer, uiSize);
         break;
     }
-    case WSO_LOAD:
+    case WSO_RESTORE:
     {
         char* pHeld = holdBuffer.pBuffer;
         if (pHeld && uibufferSize)
@@ -1423,7 +1423,7 @@ public:
 class Moon
 {
 public:
-    enum UpdateStatus { US_NONE, US_UPDATE, US_INITIALIZE };
+    enum UpdateStatus { US_NOT_REQUIRED, US_WHEN_CULLED, US_INITIALIZE };
 
     unsigned char skyObject[0x28];
     BSGeometry* spMoonMesh;      // 0x28

@@ -6,7 +6,7 @@ enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
 struct NV_DISPLAY_PATH_INFO;
 struct NvDisplayHandle__;
-enum _NV_TARGET_VIEW_MODE { _NV_TARGET_VIEW_MODE_zero = 0 };
+enum _NV_TARGET_VIEW_MODE { NV_VIEW_MODE_STANDARD = 0 };
 
 extern int g_module_numApiInUse[];
 extern void* nvapi_vtbl_7;

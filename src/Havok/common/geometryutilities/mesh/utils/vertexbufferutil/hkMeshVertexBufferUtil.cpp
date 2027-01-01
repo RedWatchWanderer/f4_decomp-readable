@@ -1148,8 +1148,8 @@ struct hkVertexFormat
     enum ComponentUsage
     {
         USAGE_NONE = 0,
-        USAGE_TANGENT = 7,
-        USAGE_BINORMAL = 8
+        USAGE_BLEND_WEIGHTS = 7,
+        USAGE_BLEND_WEIGHTS_LAST_IMPLIED = 8
     };
 
     struct Element
@@ -1273,10 +1273,10 @@ void hkMeshVertexBufferUtil::convert(hkMeshVertexBuffer* src, hkMeshVertexBuffer
             int dstIndex = dstFormat.findElementIndex(srcElement.m_usage, srcElement.m_subUsage);
             if (dstIndex < 0)
             {
-                if (srcElement.m_usage == hkVertexFormat::USAGE_TANGENT || srcElement.m_usage == hkVertexFormat::USAGE_BINORMAL)
+                if (srcElement.m_usage == hkVertexFormat::USAGE_BLEND_WEIGHTS || srcElement.m_usage == hkVertexFormat::USAGE_BLEND_WEIGHTS_LAST_IMPLIED)
                 {
-                    const hkBool isTangent = srcElement.m_usage == hkVertexFormat::USAGE_TANGENT;
-                    dstIndex = dstFormat.findElementIndex(isTangent ? hkVertexFormat::USAGE_BINORMAL : hkVertexFormat::USAGE_TANGENT, srcElement.m_subUsage);
+                    const hkBool isTangent = srcElement.m_usage == hkVertexFormat::USAGE_BLEND_WEIGHTS;
+                    dstIndex = dstFormat.findElementIndex(isTangent ? hkVertexFormat::USAGE_BLEND_WEIGHTS_LAST_IMPLIED : hkVertexFormat::USAGE_BLEND_WEIGHTS, srcElement.m_subUsage);
                 }
             }
             if (dstIndex >= 0)

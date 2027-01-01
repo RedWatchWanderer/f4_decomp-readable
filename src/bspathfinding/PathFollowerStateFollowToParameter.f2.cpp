@@ -159,7 +159,7 @@ public:
 
 class IPathFollowerState {
 public:
-  enum PATH_FOLLOWER_STATE_RESULT { PFSR_CONTINUE = 0, PFSR_FINISHED = 1 };
+  enum PATH_FOLLOWER_STATE_RESULT { PATH_FOLLOWER_STATE_RESULT_CONTINUE = 0, PATH_FOLLOWER_STATE_RESULT_DONE = 1 };
   virtual ~IPathFollowerState();
 };
 
@@ -212,7 +212,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
                                                MovementTweenerAgentOutputData &arReturnTweenerData) {
   PATH_FOLLOWER_STATE_RESULT status;
   if (pEndReachedFunctor && pEndReachedFunctor->IsEndReached())
-    status = PFSR_FINISHED;
+    status = PATH_FOLLOWER_STATE_RESULT_DONE;
   else if (arData.spPath->CurrentPathingNodes.iSize > 0) {
     PathVector movementDirection;
     if (ComputeCurrentMovementDirection(arData, bActorVectorToPathContributing, movementDirection)) {
@@ -305,7 +305,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
           arReturnTweenerData.DeltaVector.y = vY;
         }
       }
-      status = PFSR_CONTINUE;
+      status = PATH_FOLLOWER_STATE_RESULT_CONTINUE;
       if (spAnimationAtEndParameter && arData.pRegisterInterface) {
         IMovementSelectIdle *query = arData.pRegisterInterface->GetInterface(IMovementSelectIdle_TypeString);
         if (query) {
@@ -330,9 +330,9 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
         }
       }
     } else
-      status = PFSR_FINISHED;
+      status = PATH_FOLLOWER_STATE_RESULT_DONE;
   } else
-    status = PFSR_CONTINUE;
+    status = PATH_FOLLOWER_STATE_RESULT_CONTINUE;
   return status;
 }
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

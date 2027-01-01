@@ -1120,7 +1120,7 @@ class TESBoundObject;
 class ActorValueInfo;
 enum LOCK_LEVEL : int { KeyRequired = 4 };
 enum PACKAGE_OBJECT_TYPE : int { POTYPE_NONE };
-enum COMMAND_REFUSAL_TYPE : int { CommandAccepted, RefuseTeleport, CannotUseDoor, RefuseCrime };
+enum COMMAND_REFUSAL_TYPE : int { COMMAND_REFUSAL_NONE, COMMAND_REFUSAL_ANY, COMMAND_REFUSAL_IMPOSSIBLE, COMMAND_REFUSAL_MORAL };
 struct REFR_LOCK;
 class TESObjectREFR {
 public:
@@ -1184,15 +1184,15 @@ public:
 // src: PC_PDB_2019 0x14033d010
 COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apItemActivated,
                                                        float afMoralityMult) const {
-    COMMAND_REFUSAL_TYPE eUseItem = CommandAccepted;
+    COMMAND_REFUSAL_TYPE eUseItem = COMMAND_REFUSAL_NONE;
     DoorTeleportData* pTel = apItemActivated->GetTeleport();
     REFR_LOCK* pLock = apItemActivated->GetLock();
     if (apActor->pRace->Data.GetFlag(20)) {
-        eUseItem = CannotUseDoor;
+        eUseItem = COMMAND_REFUSAL_IMPOSSIBLE;
     } else if (pLock && (pLock->cFlags & 1)) {
         if (abOwned && afMoralityMult > 2.0f) {
             apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseOwned, pPlayer_2, 0, false, false, true, false);
-            eUseItem = RefuseCrime;
+            eUseItem = COMMAND_REFUSAL_MORAL;
             goto done;
         }
         PACKAGE_OBJECT_TYPE matchId = POTYPE_NONE;
@@ -1207,11 +1207,11 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
                     goto done;
             }
         }
-        eUseItem = CannotUseDoor;
+        eUseItem = COMMAND_REFUSAL_IMPOSSIBLE;
         apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
     } else if (pTel) {
-        eUseItem = RefuseTeleport;
+        eUseItem = COMMAND_REFUSAL_ANY;
         apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
     }
@@ -6182,8 +6182,8 @@ void InvokeDoorFadeCallback(const void *callback) {
 namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -6234,7 +6234,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >::Pr
         BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent
 
@@ -6242,8 +6242,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >::Pr
 namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -6294,7 +6294,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ClearQuickContainerEvent >::Pro
         BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent
 

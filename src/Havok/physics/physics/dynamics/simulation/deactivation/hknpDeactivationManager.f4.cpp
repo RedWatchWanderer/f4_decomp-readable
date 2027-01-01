@@ -537,7 +537,7 @@ class hknpDeactivationManager {
   hknpDeactivatedIsland *getIsland(IslandId id) const { return m_deactivatedIslands[id.value()]; }
 
 public:
-  enum AddInactiveBodyResult { ACTIVATE, ADDED, ALREADY_ADDED };
+  enum AddInactiveBodyResult { AIB_RESULT_ADD_ACTIVE, AIB_RESULT_ADD_INACTIVE, AIB_RESULT_ALREADY_HANDLED };
   AddInactiveBodyResult addInactiveBody(hknpBodyId bodyId);
 };
 
@@ -550,7 +550,7 @@ hknpDeactivationManager::AddInactiveBodyResult
 hknpDeactivationManager::addInactiveBody(hknpBodyId bodyId) {
   hknpBody &body = m_world->accessBody(bodyId);
   if (body.m_indexIntoActiveListOrDeactivatedIslandId != 0x7fffffff)
-    return ALREADY_ADDED;
+    return AIB_RESULT_ALREADY_HANDLED;
 
   hkInplaceArray<hknpBodyId, 32> hits;
   bool activate = false;
@@ -622,7 +622,7 @@ hknpDeactivationManager::addInactiveBody(hknpBodyId bodyId) {
     island = getIsland(islandId);
   } else {
     if (activate)
-      return ACTIVATE;
+      return AIB_RESULT_ADD_ACTIVE;
     island = new hknpDeactivatedIsland();
     if (m_freeIslandIds.getSize()) {
       islandId = m_freeIslandIds.back();
@@ -658,7 +658,7 @@ hknpDeactivationManager::addInactiveBody(hknpBodyId bodyId) {
       id = linked->m_nextConnectedIslandId;
     } while (id.isValid());
   }
-  return ADDED;
+  return AIB_RESULT_ADD_INACTIVE;
 }
 }   // namespace ns_hknpDeactivationManager_addInactiveBody
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

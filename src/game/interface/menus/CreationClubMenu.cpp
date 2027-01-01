@@ -3357,7 +3357,7 @@ namespace BSPlatform
 // src: PDB 1.10.155
 enum BNetResult
 {
-    kBNetResult_None = 0
+    BNET_SUCCESS = 0
 };
 }
 
@@ -4485,7 +4485,7 @@ void CreationClub_QueueCreationDownload(Value* item);
 
 struct Value {
     ObjectInterface* pObjectInterface;
-    enum ValueType { Undefined, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
+    enum ValueType { Object, Boolean = 2, UInt32 = 4, Int64 = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
         bool boolean;
@@ -4497,9 +4497,9 @@ struct Value {
     } mValue;
     void* DataAux;
 
-    Value() : pObjectInterface(0), type(Undefined) {}
+    Value() : pObjectInterface(0), type(Object) {}
     explicit Value(bool value) : pObjectInterface(0), type(Boolean) { mValue.boolean = value; }
-    explicit Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
+    explicit Value(uint32_t value) : pObjectInterface(0), type(UInt32) { mValue.integer = value; }
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     const char* String() const { return IsManaged() ? *mValue.managedString : mValue.string; }
@@ -4517,7 +4517,7 @@ struct Value {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
             pObjectInterface = 0;
         }
-        type = Undefined;
+        type = Object;
     }
     uint32_t Size() const { return Scaleform_GFx_Value_ObjectInterface_GetArraySize(pObjectInterface, mValue.object); }
     void At(uint32_t index, Value& value) const { Scaleform_GFx_Value_ObjectInterface_GetElement(pObjectInterface, mValue.object, index, &value); }
@@ -4544,8 +4544,8 @@ void CreationClub_QueueBundleDownload(Value* arBundle) {
         arBundle->Get("contentId", bundleId);
         UIUtils_CreateManagedString(CreationClub_ManagerObj.pObjectInterface->movie, &newString, bundleId.String());
         bundleCreation.Set("bundleDownloadOwnerID", newString);
-        if (bundleCreation.Get("localVersion", localVersion) && localVersion.Type() == Value::Number &&
-            bundleCreation.Get("version", version) && version.Type() == Value::Number &&
+        if (bundleCreation.Get("localVersion", localVersion) && localVersion.Type() == Value::Int64 &&
+            bundleCreation.Get("version", version) && version.Type() == Value::Int64 &&
             static_cast<int32_t>(localVersion.mValue.number) == static_cast<int32_t>(version.mValue.number)) {
             arBundle->Get("bundleDownloadsFinished", numDownloads);
             Value count(numDownloads.mValue.integer + 1);

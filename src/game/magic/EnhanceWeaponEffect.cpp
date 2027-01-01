@@ -818,8 +818,8 @@ struct LocalEquippedItem
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // captures of the inner lambda: the actor and the enchantment to remove
@@ -835,7 +835,7 @@ struct ClearEnchantLambda
             (*ppActor)->Actor_SetCurrentWeaponEnchantment(0, arItem.equipIndex);
             (*ppActor)->Actor_SetSelectedSpell(Actor_GetMagicCastingSource_BGSEquipIndex(*ppActor, arItem.equipIndex), 0);
         }
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -849,7 +849,7 @@ struct FormTypeLambda
     {
         if (arItem.pObject->ucFormType == *peFormType)
             return (**ppFunctor)(arItem);
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -871,10 +871,10 @@ ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_For
     LocalEquippedItem* itEnd = end();
     for (; it != itEnd; ++it)
     {
-        if (functor(*it) == kStop)
-            return kStop;
+        if (functor(*it) == Stop)
+            return Stop;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91
 

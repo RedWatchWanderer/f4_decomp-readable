@@ -467,7 +467,7 @@ struct BSScrapNavmeshInfoPath {
 };
 class BSPathing {
 public:
-    enum DOOR_LOCK_DISPOSITION { kDefaultLockDisposition };
+    enum DOOR_LOCK_DISPOSITION { DOOR_LOCK_DISPOSITION_NORMAL };
     bool BuildNavmeshInfoPathUsingPrecomputedPaths(BSPathingLockData* apActorLockData, const NiPoint3& arStartLocation,
     const BSNavmeshInfo* apStartMesh, const NiPoint3& arGoalLocation, const BSNavmeshInfo* apGoalMesh,
     BSScrapNavmeshInfoPath& arOutNavmeshInfoPath, BSPathing::DOOR_LOCK_DISPOSITION aeDoorLockDisposition);

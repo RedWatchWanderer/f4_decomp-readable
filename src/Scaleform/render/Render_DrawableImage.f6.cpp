@@ -3235,7 +3235,7 @@ struct DICommandContext;
 struct DISourceImages;
 struct ImageData;
 
-enum DICommandType { DICommandType_FillRect = 0 };
+enum DICommandType { DICommandType_Map = 0 };
 
 struct DICommand
 {
@@ -3274,7 +3274,7 @@ struct DICommand_FillRect : public DICommandImpl<DICommand_FillRect>
         : DICommandImpl<DICommand_FillRect>(image), ApplyRect(rect), FillColor(color)
     { }
 
-    virtual DICommandType GetType() const { return DICommandType_FillRect; }
+    virtual DICommandType GetType() const { return DICommandType_Map; }
     virtual unsigned GetCPUCaps() const { return 1; }
     virtual void ExecuteSW(DICommandContext& context, ImageData& dest, ImageData** src = 0) const;
     virtual void ExecuteHW(DICommandContext& context) const;

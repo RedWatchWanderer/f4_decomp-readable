@@ -3595,8 +3595,8 @@ int BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverStateEvent(void* source, 
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_MultiActivateUseRolloverEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3645,7 +3645,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActiv
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_MultiActivateUseRolloverEvent
 
@@ -3653,8 +3653,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActiv
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3705,7 +3705,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDRolloverStateEvent >::Proces
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ProcessEvent
 
@@ -3713,8 +3713,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDRolloverStateEvent >::Proces
 namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3765,7 +3765,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent >
         BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ProcessEvent
 

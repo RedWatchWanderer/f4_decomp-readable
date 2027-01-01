@@ -123,8 +123,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -197,7 +197,7 @@ struct FindNodeLambda
     BSContainer::ForEachResult operator()(unsigned int aNode) const
     {
         *bconnected = (aNode == (*pterminal)->iFormID);
-        return (*bconnected == false) ? BSContainer::kContinue : BSContainer::kStop;
+        return (*bconnected == false) ? BSContainer::Continue : BSContainer::Stop;
     }
 
     bool* bconnected;
@@ -244,7 +244,7 @@ BSContainer::ForEachResult PowerUtils::PowerGrid::TraverseConnectionsRecursive(
     BSContainer::ForEachResult eResult = arFunc(aRoot);
     arProcessedNodes.Add(aRoot);
 
-    if (eResult == BSContainer::kContinue)
+    if (eResult == BSContainer::Continue)
     {
         BSScrapArray<GridConnection> adjacentAndConnectionA;
         GatherDirectlyConnected(aRoot, adjacentAndConnectionA);
@@ -259,7 +259,7 @@ BSContainer::ForEachResult PowerUtils::PowerGrid::TraverseConnectionsRecursive(
             {
                 eResult = TraverseConnectionsRecursive(pIter->uiConnection, arOptions, arProcessedNodes, arFunc);
             }
-            if (eResult == BSContainer::kStop)
+            if (eResult == BSContainer::Stop)
                 break;
         }
     }

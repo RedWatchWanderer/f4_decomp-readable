@@ -273,7 +273,7 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_COLLISION_CACHES = 1,
+        KEEP_COLLISION_CACHES = 1,
     };
 
     void setBodyCollisionFilterInfo(hknpBodyId bodyId, unsigned int collisionFilterInfo, RebuildCachesMode cacheBehavior);
@@ -299,7 +299,7 @@ void hknpRagdollUtils::setCollisionLayer(hknpRagdoll* ragdoll, hknpWorld* world,
     for (int b = 0; b < ragdoll->m_skeleton->m_bones.getSize(); b++) {
         hknpBodyId bodyId = ragdoll->getBodyOfBone(b);
         if (bodyId.isValid()) {
-            world->setBodyCollisionFilterInfo(bodyId, layer, hknpWorld::REBUILD_COLLISION_CACHES);
+            world->setBodyCollisionFilterInfo(bodyId, layer, hknpWorld::KEEP_COLLISION_CACHES);
         }
     }
     ragdoll->disableCollisionsBetweenConstraintBodies(collisionFilter->getNewSystemGroup());

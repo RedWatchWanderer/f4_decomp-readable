@@ -4791,7 +4791,7 @@ class ParagraphFormat;
 class StyledText {
 public:
     enum NewLinePolicy {
-        NewLinePolicy_None
+        NLP_CompressCRLF
     };
 
     uint8_t unknown000[0x30];
@@ -5430,8 +5430,8 @@ class StyledText
 public:
     enum NewLinePolicy
     {
-        NewLine_None,
-        NewLine_Default
+        NLP_CompressCRLF,
+        NLP_ReplaceCRLF
     };
 
     unsigned __int64 AppendString(wchar_t const* pstr, unsigned __int64 length, NewLinePolicy newLinePolicy,
@@ -9754,9 +9754,9 @@ namespace Scaleform
         public:
             enum NewLinePolicy
             {
+                NLP_CompressCRLF,
                 NLP_ReplaceCRLF,
-                NLP_IgnoreCRLF,
-                NLP_CompressCRLF
+                NLP_IgnoreCRLF
             };
 
             class ParagraphPtrWrapper;
@@ -9807,12 +9807,12 @@ enum GStatRenderer
     StatRender_MeshStaging_Mem,
     StatRender_RenderPipeline_Mem,
     StatRender_MeshCacheMgmt_Mem,
-    StatRender_RenderBuffer_Mem,
+    StatRender_Context_Mem,
+    StatRender_NodeData_Mem,
     StatRender_TreeCache_Mem,
     StatRender_TextureManager_Mem,
     StatRender_MatrixPool_Mem,
-    StatRender_Text_Mem,
-    StatRender_Font_Mem
+    StatRender_Text_Mem
 };
 
 namespace Alg {
@@ -10068,7 +10068,7 @@ private:
     unsigned short      ModCounter;
 };
 
-class StyledText : public RefCountBaseNTS<StyledText, StatRender_Text_Mem>
+class StyledText : public RefCountBaseNTS<StyledText, StatRender_MatrixPool_Mem>
 {
 public:
     class ParagraphPtrWrapper

@@ -2182,7 +2182,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDa
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct lambda_ea9bc667c51182e4de43315833dfad0c
@@ -2238,7 +2238,7 @@ BSContainer::ForEachResult lambda_8cecbd2a3fd2a78540b1ac5b6725bfef::operator()(T
             identifierA.Clear();
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectWEAP_lambda_8cecbd2a_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

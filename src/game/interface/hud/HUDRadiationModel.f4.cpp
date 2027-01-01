@@ -1747,8 +1747,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1817,8 +1817,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);
@@ -1866,7 +1866,7 @@ struct lambda_dccd904088c8ebc7c1a4bf7f55f5db88
             rfTotalDamage += fDamage;
         else
             arbShouldDelete = true;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     float& rfTotalDamage;
@@ -2188,8 +2188,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2230,7 +2230,7 @@ BSEventNotifyControl BSTValueEventSource<CurrentRadiationSourceCount>::ProcessEv
     } else {
         requester->ProcessEvent(BSTValueEvent<CurrentRadiationSourceCount>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ProcessEvent
 

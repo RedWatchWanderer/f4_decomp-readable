@@ -466,7 +466,7 @@ namespace ns_bhkThreadPool_processJobQueue {
 // bhkThreadPool::processJobQueue(hkJobQueue* apJobQueue, hkJobType)
 
 struct hkJobQueue;
-enum hkJobType { HK_JOBTYPE_DUMMY = 0 };
+enum hkJobType { HK_JOB_TYPE_DYNAMICS = 0 };
 
 namespace BSJobs {
 struct JobList { bool IsSubmitted() const; };

@@ -2406,7 +2406,7 @@ namespace ns_BSTArray_ForEach_LatentAnimationCallback {
 // BSTArray<BSTSmartPointer<GameScript::Internal::LatentAnimationCallback>,BSTArrayHeapAllocator>::ForEach<GameScript::`anonymous namespace'::SaveArrayFunctor<...> >
 // src: PC_PDB_2019 0x1412cd9e0
 class BSStorage;
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer
@@ -2434,7 +2434,7 @@ public:
     BSContainer::ForEachResult operator()(const T& akItem)
     {
         bSuccess = bSuccess && akItem && akItem->Save(*pStorage);
-        return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 }
@@ -2457,11 +2457,11 @@ struct CallbackArray
 
 BSContainer::ForEachResult CallbackArray::BSTArray_ForEach_LatentAnimationCallback(GameScript::LocalSaveArrayFunctor<CallbackPtr>& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const CallbackPtr* it = begin(), *last = end(); it != last; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -2494,8 +2494,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2504,7 +2504,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2571,8 +2571,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_AnimationEventCallback
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2956,8 +2956,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2966,7 +2966,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3031,7 +3031,7 @@ struct DumpCallbacks {
         if (callback) {
             callback->GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(buffer, bufferSize, name, logger);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     char* buffer;
@@ -3059,8 +3059,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce<DumpCa
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -3095,8 +3095,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3105,7 +3105,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3171,7 +3171,7 @@ struct SaveMapFunctor {
     BSContainer::ForEachResult operator()(K& key, V& value)
     {
         ok = ok && value && value->Save(saveLoad, storage);
-        return ok ? BSContainer::kContinue : BSContainer::kStop;
+        return ok ? BSContainer::Continue : BSContainer::Stop;
     }
 
     bool ok;
@@ -3200,8 +3200,8 @@ void CallbackTable::BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFu
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -3346,8 +3346,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3356,7 +3356,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3422,7 +3422,7 @@ struct SaveMapFunctor {
     BSContainer::ForEachResult operator()(K& key, V& value)
     {
         ok = ok && value && value->Save(saveLoad, storage);
-        return ok ? BSContainer::kContinue : BSContainer::kStop;
+        return ok ? BSContainer::Continue : BSContainer::Stop;
     }
 
     bool ok;
@@ -3451,8 +3451,8 @@ void CallbackTable::BSTScatterTableBase_ForEachImpl_CallbackList_SaveMapFunctor<
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -5926,8 +5926,8 @@ struct SaveFunctor
 
 enum ForEachResult
 {
-    kContinue = 0,
-    kStop = 1
+    Stop = 0,
+    Continue = 1
 };
 
 bool GameScript_Internal_LatentAnimationCallback_Save(GameScript::Internal::LatentAnimationCallback const* self, BSStorage* storage);
@@ -5936,7 +5936,7 @@ bool GameScript_Internal_LatentAnimationCallback_Save(GameScript::Internal::Late
 ForEachResult GameScript_SaveArrayFunctor_operator_call(SaveFunctor* functor, const BSTSmartPointer_GameScript_Internal_LatentAnimationCallback& akValue)
 {
     functor->bSuccess = functor->bSuccess && akValue.pPtr != nullptr && GameScript_Internal_LatentAnimationCallback_Save(akValue.pPtr, functor->rkStorage);
-    return functor->bSuccess ? kStop : kContinue;
+    return functor->bSuccess ? Continue : Stop;
 }
 }   // namespace ns_GameScript_SaveArrayFunctor_operator_call
 

@@ -720,7 +720,7 @@ public:
 };
 class NiTransform { public: NiMatrix3 rotate; NiPoint3 translate; float scale; };
 struct BSNavmeshVertex { NiPoint3 location; };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 template <class T, class Allocator> class BSTArray;
 
 
@@ -731,11 +731,11 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : (BSNavmeshVertex*)data + size); }
     template <class F> BSContainer::ForEachResult ForEach(F& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -749,7 +749,7 @@ struct Transformer {
     {
         NiPoint3 kScaled(arVertex.location.x, arVertex.location.y, arVertex.location.z); kScaled *= kTransform.scale;
         NiMatrix3::TransformVertices(kTransform.rotate, kTransform.translate, 1, &kScaled, &arVertex.location);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 }

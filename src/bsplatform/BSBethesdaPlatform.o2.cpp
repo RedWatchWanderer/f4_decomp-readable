@@ -534,7 +534,7 @@ int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_Login()
 namespace ns_BSPlatform_BSBethesdaPlatform_LoginAsync {
 namespace BSPlatform
 {
-    enum BNetResult { BNET_OK = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 
     typedef std::function<void (BNetResult, uint64_t)> LoginCallback;
 
@@ -619,7 +619,7 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    BNET_RESULT_OK = 0
+    BNET_SUCCESS = 0
 };
 
 class BSBNetAccountManager;
@@ -755,7 +755,7 @@ bool BSBethesdaPlatform::GetDefaultNewsOptIn()
 namespace ns_BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync {
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    enum BNetResult { BNET_SUCCESS };
 
     class BSBNetAccountInfo;
 
@@ -1018,7 +1018,7 @@ namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkPS4Async {
 namespace BSPlatform {
 
 enum BNetResult {
-    BNET_RESULT_OK = 0
+    BNET_SUCCESS = 0
 };
 
 class BSBNetAccountManager {
@@ -1054,7 +1054,7 @@ unsigned long long BSPlatform::BSBethesdaPlatform::UnlinkPS4Async(char const* ap
 namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkXboxOneAsync {
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    enum BNetResult { BNET_SUCCESS };
 
     class BSBNetAccountManager
     {
@@ -1144,7 +1144,7 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-	BNetResult_None
+	BNET_SUCCESS
 };
 
 class BSBNetAccountManager
@@ -1350,7 +1350,7 @@ template <class T, class A> class BSTArray;
 
 namespace BSPlatform
 {
-    enum BNetResult { BNET_OK = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
     class BSEntitlement;
 
     typedef std::function<void (BNetResult, uint64_t, const BSTArray<BSEntitlement, BSTArrayHeapAllocator>&)> EntitlementsCallback;
@@ -1436,8 +1436,8 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    BNETRESULT_OK = 0,
-    BNETRESULT_FAIL = 1
+    BNET_SUCCESS = 0,
+    BNET_IN_PROGRESS = 1
 };
 
 class BSUserContent;
@@ -1553,7 +1553,7 @@ uint64_t Platform::GetUGCAsync(const void* apContentId, Fn_t aCallback) {
 namespace ns_BSPlatform_BSBethesdaPlatform_DeleteUGCAsync {
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    enum BNetResult { BNET_SUCCESS };
 
     class BSModsManager
     {
@@ -1589,7 +1589,7 @@ namespace BSPlatform
 namespace ns_BSPlatform_BSBethesdaPlatform_SubscribeAsync {
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    enum BNetResult { BNET_SUCCESS };
 
     class BSModsManager
     {
@@ -1668,7 +1668,7 @@ uint64_t Platform::UnsubscribeAsync(const void* apContentId, Fn_t aCallback) {
 namespace ns_BSPlatform_BSBethesdaPlatform_FollowAsync {
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    enum BNetResult { BNET_SUCCESS };
 
     class BSModsManager
     {
@@ -1984,7 +1984,7 @@ namespace BSPlatform
     // src: PC_PDB_2019 (BSPlatform::BNetResult)
     enum BNetResult
     {
-        kSuccess = 0
+        BNET_SUCCESS = 0
     };
 
     class BSUserContent;
@@ -2624,14 +2624,14 @@ namespace BSPlatform
 {
 	enum BNetResult
 	{
-		BNET_RESULT_OK = 0,
-		BNET_RESULT_FAILED = 1,
-		BNET_RESULT_ABORTED = 2,
-		BNET_RESULT_TIMED_OUT = 3,
-		BNET_RESULT_PENDING = 4,
-		BNET_RESULT_INVALID_ARGUMENT = 5,
-		BNET_RESULT_SERVICE_UNAVAILABLE = 6,
-		BNET_RESULT_NOT_LOGGED_IN = 7,
+		BNET_SUCCESS = 0,
+		BNET_IN_PROGRESS = 1,
+		BNET_INVALID_REQUEST_ID = 2,
+		BNET_INVALID_ARGUMENT = 3,
+		BNET_UNKNOWN_ERROR = 4,
+		BNET_NOT_ENABLED = 5,
+		BNET_NOT_INITIALIZED = 6,
+		BNET_NOT_LOGGED_IN = 7,
 	};
 
 	enum BSBNetEnvironment
@@ -3236,7 +3236,7 @@ namespace BSPlatform
     // src: PC_PDB_2019 (BSPlatform::BNetResult)
     enum BNetResult
     {
-        kSuccess = 0
+        BNET_SUCCESS = 0
     };
 
     typedef std::function<void(BNetResult, unsigned __int64, const char*)> MOTDCallback;
@@ -3514,7 +3514,7 @@ namespace BSPlatform
 
     namespace Logger
     {
-        enum ClientModule { ClientModule_None };
+        enum ClientModule { MainMenu_AsyncRequestHandler };
     }
 
     class BSBethesdaPlatform

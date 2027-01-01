@@ -10,8 +10,8 @@ class PathArgument
 public:
     enum Kind
     {
-        kindIndex,
-        kindKey
+        kindNone,
+        kindIndex
     };
 
     std::string key_;

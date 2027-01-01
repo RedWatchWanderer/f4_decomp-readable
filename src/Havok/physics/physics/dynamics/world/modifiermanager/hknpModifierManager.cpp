@@ -305,7 +305,7 @@ public:
     enum Priority
     {
         PRIORITY_HIGHER = 0,
-        PRIORITY_NORMAL = 1
+        PRIORITY_LOWER = 1
     };
 
     struct ModifierEntry

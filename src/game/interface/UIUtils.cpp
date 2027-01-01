@@ -3005,7 +3005,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_30b8e011(TESContainer* list,
 
 // @f4 0x1412c3730  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_b99633af {
-namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
+namespace BSContainer { enum ForEachResult {Stop,Continue}; }
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
 class ExtraDataList {
 public:
@@ -3047,13 +3047,13 @@ struct NullModVisitor {
    if(parents&&parents->uiSize!=0)found=HasNullMods(workbench,pPlayer_2,item,parents);
    else found=false;
   }
-  return found?BSContainer::kStop:BSContainer::kContinue;
+  return found?BSContainer::Stop:BSContainer::Continue;
  }
 };
 struct ContainerNullModVisitor {
  BGSInventoryItem& item;NullModVisitor& functor;
  BSContainer::ForEachResult operator()(const ContainerObject* entry)const {
-  BSContainer::ForEachResult result=BSContainer::kContinue;
+  BSContainer::ForEachResult result=BSContainer::Continue;
   if(entry) {
    unsigned int count=entry->i_count;
    BGSInventoryItem& current=item;
@@ -3069,10 +3069,10 @@ struct ContainerNullModVisitor {
 template<>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerNullModVisitor>(const ContainerNullModVisitor& arFunc) {
  using namespace BSContainer;
- ForEachResult eresult=kContinue;
+ ForEachResult eresult=Continue;
  for(unsigned int i=0;i<uiNumContainerObjects;++i) {
   eresult=arFunc(pContainerObjectsA[i]);
-  if(eresult!=kContinue)i=uiNumContainerObjects;
+  if(eresult!=Continue)i=uiNumContainerObjects;
  }
  return eresult;
 }

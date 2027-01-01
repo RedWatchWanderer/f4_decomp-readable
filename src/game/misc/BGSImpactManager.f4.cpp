@@ -258,7 +258,7 @@ struct BGSCombatImpactEvent
 
 enum BSEventNotifyControl
 {
-    kContinue
+    Continue
 };
 // The event enters through the second base. Its virtual callback adjusts the receiver for sound playback.
 struct CombatImpactSink : BSTEventSink<BGSCombatImpactEvent>
@@ -385,7 +385,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& 
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BGSImpactManager_ProcessEvent_BGSCombatImpactEvent
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -400,7 +400,7 @@ namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent {
 // BSTList, BSTListNode, BSTListConstIterator, BSTListIterator, BSTSingletonSDM bases; shared headers Setting.h, NiPoint3.h
 
 // src: PC_PDB_2019 return type of the BSTEventSink<T>::ProcessEvent overrides (decorated W4BSEventNotifyControl)
-enum BSEventNotifyControl { kContinue, kStop };   // src: reasoned (0 = keep notifying)
+enum BSEventNotifyControl { Continue, Stop };   // src: reasoned (0 = keep notifying)
 
 
 // src: PC_PDB_2019 BSTEventSink<T> (flag-only copy of BSTEventSink.h, with the ProcessEvent slot the overrides name)
@@ -523,7 +523,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCollisionSoundEvent
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 
 // @f4-second-body 0x140d1b400

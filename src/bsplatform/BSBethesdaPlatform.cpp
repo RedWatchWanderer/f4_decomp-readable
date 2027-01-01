@@ -149,8 +149,8 @@ namespace BSPlatform
     enum BNetResult
     {
         BNET_SUCCESS = 0,
-        BNET_INVALID_REQUEST = 2,
-        BNET_REQUEST_NOT_FOUND = 4
+        BNET_INVALID_REQUEST_ID = 2,
+        BNET_UNKNOWN_ERROR = 4
     };
 
     // src: RTTI (BSPlatform::BSAsyncRequestBase has a vtable); the request state at +8 is reasoned: only its address is
@@ -208,10 +208,10 @@ namespace BSPlatform
             }
 
             AsyncRequestsCS.Leave();
-            return BNET_REQUEST_NOT_FOUND;
+            return BNET_UNKNOWN_ERROR;
         }
 
-        return BNET_INVALID_REQUEST;
+        return BNET_INVALID_REQUEST_ID;
     }
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_FlushRequest
@@ -1726,7 +1726,7 @@ namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_B
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -1780,7 +1780,7 @@ namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSExternalServerStat
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -1834,7 +1834,7 @@ namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_B
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -1920,7 +1920,7 @@ namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSEntitleme
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -1974,7 +1974,7 @@ namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesd
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -2028,7 +2028,7 @@ namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSUserContent_BSBeth
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -2082,7 +2082,7 @@ namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_ct
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -2136,7 +2136,7 @@ namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_c
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;

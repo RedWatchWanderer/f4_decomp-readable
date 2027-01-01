@@ -340,7 +340,7 @@ struct hknpActivationBehavior
     {
         KEEP_DEACTIVATED,
         ACTIVATE,
-        ACTIVATE_NEIGHBORS
+        ACTIVATE_NEW_OVERLAPS
     };
 };
 
@@ -849,8 +849,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_padding00_690[0x690];
@@ -4729,7 +4729,7 @@ struct hknpWorld
 {
     enum RebuildCachesMode
     {
-        kRebuildNone = 0
+        REBUILD_COLLISION_CACHES = 0
     };
 
     uint64_t unk00[4];

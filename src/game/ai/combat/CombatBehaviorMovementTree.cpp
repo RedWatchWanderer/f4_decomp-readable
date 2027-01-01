@@ -371,7 +371,7 @@ uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float(uint64_t s
 // @f4 0x141185ff0  game/ai/combat/CombatBehaviorExpression.h:68
 namespace ns_CombatBehaviorExpression_operator_ne {
 enum FLY_STATE {
-    kFlyStateNone = 0
+    FLY_STATE_NONE = 0
 };
 
 struct MemberFuncExpr {

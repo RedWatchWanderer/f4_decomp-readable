@@ -978,8 +978,8 @@ struct CombatSearchLocation {
     enum TYPE {
         ALERT_TARGET,
         LOST_TARGET,
-        kDetectionEvent,
-        kAttackLocation
+        DETECTION_EVENT,
+        ATTACK_LOCATION
     };
 };
 
@@ -1074,7 +1074,7 @@ void CombatGroup::StartSearch()
         CombatHandlePtr<Actor> sptarget(target.hTarget);
         if (Actor* actor = sptarget.get()) {
             if (GetElapsed(target.lastAttackTime) < fCombatSearchStartAttackLocationTimeLimit.uValue.f) {
-                AddSearchLocation(actor, target.lastAttackLocation, CombatSearchLocation::kAttackLocation,
+                AddSearchLocation(actor, target.lastAttackLocation, CombatSearchLocation::ATTACK_LOCATION,
                                   fCombatSearchLocationAttackInitialRadius.uValue.f, invalidTime);
             } else if (GetElapsed(target.lastKnownLocationTime) < fCombatSearchStartKnownLocationTimeLimit.uValue.f) {
                 int detected = (IsValidTimeStamp(target.lastDetectedTime, invalidTime) || IsValidTimeStamp(target.lastAttackTime, invalidTime)) ? 1 : 0;
@@ -1084,7 +1084,7 @@ void CombatGroup::StartSearch()
             }
 
             if (GetElapsed(target.lastDetectionEventTime) < fCombatSearchStartDetectionEventTimeLimit.uValue.f) {
-                AddSearchLocation(actor, target.lastDetectionEventLocation, CombatSearchLocation::kDetectionEvent,
+                AddSearchLocation(actor, target.lastDetectionEventLocation, CombatSearchLocation::DETECTION_EVENT,
                                   fCombatSearchLocationEventInitialRadius.uValue.f, invalidTime);
             }
         }

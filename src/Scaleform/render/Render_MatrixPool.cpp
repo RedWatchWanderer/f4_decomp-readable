@@ -2260,7 +2260,7 @@ struct DataPageList
 class MatrixPool
 {
 public:
-    enum SqueezeType { Squeeze_Dummy };
+    enum SqueezeType { Squeeze_Incremental };
 
     bool ensureAllocSpace(unsigned __int64 size);
 
@@ -2289,8 +2289,8 @@ bool MatrixPool::ensureAllocSpace(unsigned __int64 size)
             return true;
     }
     if (FreedSpace >= AllocatedSpace * 3 / 32) {
-        if (!pSqueezePage || !squeezeMemoryRange(pSqueezePage, DataPages.GetFirst()->pPrev, Squeeze_Dummy))
-            squeezeMemoryRange(DataPages.GetFirst(), DataPages.GetFirst()->pPrev, Squeeze_Dummy);
+        if (!pSqueezePage || !squeezeMemoryRange(pSqueezePage, DataPages.GetFirst()->pPrev, Squeeze_Incremental))
+            squeezeMemoryRange(DataPages.GetFirst(), DataPages.GetFirst()->pPrev, Squeeze_Incremental);
     }
     if (pAllocPage && pAllocPage->FreeSpace >= size)
         return true;

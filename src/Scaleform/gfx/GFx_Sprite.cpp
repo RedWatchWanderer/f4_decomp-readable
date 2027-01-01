@@ -4651,7 +4651,7 @@ namespace ns_Scaleform_GFx_Sprite_OnLosingKeyboardFocus {
 namespace Scaleform {
 namespace GFx {
 
-enum FocusMovedType { FMT_Unknown = 0, FMT_Keyboard = 1, FMT_Mouse = 2 };
+enum FocusMovedType { FMT_Unknown = 0, GFx_FocusMovedByMouse = 1, GFx_FocusMovedByKeyboard = 2 };
 class InteractiveObject;
 
 class Sprite {
@@ -4689,7 +4689,7 @@ struct FocusEvent140226d1a0 {
 bool Scaleform::GFx::Sprite::OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject* __formal,
     unsigned int controllerIdx, Scaleform::GFx::FocusMovedType fmt)
 {
-    if (fmt != Scaleform::GFx::FMT_Mouse)
+    if (fmt != Scaleform::GFx::GFx_FocusMovedByKeyboard)
         return true;
     if (!FocusFlag)
         return true;

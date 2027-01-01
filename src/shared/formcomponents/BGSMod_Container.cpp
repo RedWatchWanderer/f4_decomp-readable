@@ -648,8 +648,8 @@ namespace BGSMod
 
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 
     class SaveModDataFunctor
@@ -661,7 +661,7 @@ namespace BGSMod
         ForEachResult operator()(const Property::Mod& arMod) const
         {
             arMod.BGSMod_Property_Mod_Save(*pStreamer);
-            return kContinue;
+            return Continue;
         }
     };
 
@@ -723,8 +723,8 @@ namespace BGSMod
             uint32_t uiModCount;
             GetChunk(1, pData, uiModCount);
             const Property::Mod* pMods = static_cast<const Property::Mod*>(pData);
-            ForEachResult eResult = kContinue;
-            for (uint32_t i = 0; eResult == kContinue && i < uiModCount; ++i)
+            ForEachResult eResult = Continue;
+            for (uint32_t i = 0; eResult == Continue && i < uiModCount; ++i)
                 eResult = arFunctor(pMods[i]);
             return eResult;
         }
@@ -756,8 +756,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -798,13 +798,13 @@ namespace BGSMod
         BSContainer::ForEachResult operator()(Attachment::Instance& arInstance) const
         {
             arInstance.BGSMod_Attachment_Instance_Load(*pStream);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
 
         BSContainer::ForEachResult operator()(Property::Mod& arMod) const
         {
             arMod.BGSMod_Property_Mod_Load(*pStream);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -820,8 +820,8 @@ namespace BGSMod
             uint32_t uiCount;
             GetChunk(auiType, pData, uiCount);
             T* pItems = static_cast<T*>(pData);
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
-            for (uint32_t i = 0; eResult == BSContainer::kContinue && i < uiCount; ++i)
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            for (uint32_t i = 0; eResult == BSContainer::Continue && i < uiCount; ++i)
                 eResult = arFunctor(pItems[i]);
             return eResult;
         }
@@ -978,8 +978,8 @@ namespace ns_BGSMod_Container_Init {
 
 namespace BSContainer {
     enum ForEachResult {
-        kContinue = 0,
-        kStop = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1052,15 +1052,15 @@ namespace BGSMod {
         BSContainer::ForEachResult ForEachPropertyMod(Functor& arFunctor) {
             unsigned int uiCount;
             Property::Mod* pMods = PropertyMods(uiCount);
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
-            for (unsigned int i = 0; eResult == BSContainer::kContinue && i < uiCount; ++i)
+            BSContainer::ForEachResult eResult = BSContainer::Stop;
+            for (unsigned int i = 0; eResult == BSContainer::Stop && i < uiCount; ++i)
                 eResult = arFunctor(pMods[i]);
             return eResult;
         }
 
         struct InitModFunctor {
             TESForm*& rOwner;
-            BSContainer::ForEachResult operator()(Property::Mod& arMod) { arMod.Init(rOwner); return BSContainer::kContinue; }
+            BSContainer::ForEachResult operator()(Property::Mod& arMod) { arMod.Init(rOwner); return BSContainer::Stop; }
         };
 
     protected:
@@ -1589,8 +1589,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1640,7 +1640,7 @@ namespace BGSMod
                 *rStreamer.pCursor++ = arAttachment.bFlag0;
                 *rStreamer.pCursor++ = arAttachment.bFlag1;
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -1695,8 +1695,8 @@ BSContainer::ForEachResult BGSMod::LocalContainer::BGSMod_Container_ForEachAttac
     uint32_t uiCount;
     GetChunk(0, pData, uiCount);
     const Attachment* pAttachments = static_cast<const Attachment*>(pData);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < uiCount; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; eResult == BSContainer::Continue && i < uiCount; ++i)
         eResult = arFunctor(pAttachments[i]);
     return eResult;
 }
@@ -1706,8 +1706,8 @@ BSContainer::ForEachResult BGSMod::LocalContainer::BGSMod_Container_ForEachAttac
 namespace ns_BGSMod_Container_ForEachAttachment_lambda_4ee126a6 {
 namespace BSContainer {
 enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 } // namespace BSContainer
 
@@ -1761,7 +1761,7 @@ public:
                     arEntry.pMod = 0;
                 }
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -1809,7 +1809,7 @@ BSContainer::ForEachResult Container::ForEachAttachment<Container::InitFunctor>(
     uint32_t uicount;
     GetData(0, pData, uicount);
 
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     uint32_t i = 0;
     do {
         if (i >= uicount) {
@@ -1817,7 +1817,7 @@ BSContainer::ForEachResult Container::ForEachAttachment<Container::InitFunctor>(
         }
         eResult = arFunctor(pData[i]);
         ++i;
-    } while (eResult == BSContainer::kContinue);
+    } while (eResult == BSContainer::Continue);
     return eResult;
 }
 
@@ -1834,8 +1834,8 @@ namespace ns_BGSMod_Container_ForEachAttachment_lambda_505f0c71 {
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // One attachment slot in the container's packed data.
@@ -1900,15 +1900,15 @@ ForEachResult BGSMod_Container_ForEachAttachment_lambda_505f0c71(const Container
         count = 0;
     }
 
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     uint32_t i = 0;
-    while (result == kContinue && i < count)
+    while (result == Continue && i < count)
     {
         while ((*arFunctor.pmods)->pMod == 0)
             ++*arFunctor.pmods;
         instances[i] = **arFunctor.pmods;
         ++*arFunctor.pmods;
-        result = kContinue;
+        result = Continue;
         ++i;
     }
     return result;
@@ -1923,8 +1923,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1955,7 +1955,7 @@ namespace BGSMod
         BSContainer::ForEachResult operator()(const Property::Mod& arMod) const
         {
             BGSMod_Attachment_Instance_Load((void*)&arMod, pStreamer);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -2007,8 +2007,8 @@ BSContainer::ForEachResult BGSMod::Container::ForEachAttachment(const SaveModFun
     uint32_t uiModCount;
     GetChunk(1, pData, uiModCount);
     const Property::Mod* pMods = static_cast<const Property::Mod*>(pData);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < uiModCount; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; eResult == BSContainer::Continue && i < uiModCount; ++i)
         eResult = arFunctor(pMods[i]);
     return eResult;
 }
@@ -2089,8 +2089,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2127,7 +2127,7 @@ namespace BGSMod
             {
                 arAttachment = *(*ppFallback)++;
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -2182,8 +2182,8 @@ BSContainer::ForEachResult BGSMod::LocalContainer::BGSMod_Container_ForEachAttac
     uint32_t uiCount;
     GetChunk(0, pData, uiCount);
     Attachment* pAttachments = static_cast<Attachment*>(pData);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < uiCount; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; eResult == BSContainer::Continue && i < uiCount; ++i)
         eResult = arFunctor(pAttachments[i]);
     return eResult;
 }
@@ -2288,7 +2288,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d8d906d4(BGSTypedKeywordV
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_1586e769 {
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -2370,7 +2370,7 @@ struct lambda_1586e76944aaf17bbb2946cb4482d236
             arMod = **ppSource;
             ++*ppSource;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2382,8 +2382,8 @@ BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod(const T& arFunc
     unsigned int uiCount;
     GetEntry(1, pData, uiCount);
     Property::Mod* pMods = static_cast<Property::Mod*>(pData);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < uiCount; i++)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; eResult == BSContainer::Continue && i < uiCount; i++)
         eResult = arFunctor(pMods[i]);
     return eResult;
 }
@@ -2481,8 +2481,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2514,7 +2514,7 @@ namespace BGSMod
         BSContainer::ForEachResult operator()(const Property::Mod& arMod) const
         {
             arMod.BGSMod_Property_Mod_Load(*pStreamer);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -2565,8 +2565,8 @@ BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod(const SaveModFu
     uint32_t uiModCount;
     GetChunk(1, pData, uiModCount);
     const Property::Mod* pMods = static_cast<const Property::Mod*>(pData);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < uiModCount; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; eResult == BSContainer::Continue && i < uiModCount; ++i)
         eResult = arFunctor(pMods[i]);
     return eResult;
 }
@@ -2582,8 +2582,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2615,7 +2615,7 @@ namespace BGSMod
         BSContainer::ForEachResult operator()(const Property::Mod& arMod) const
         {
             arMod.BGSMod_Property_Mod_Save(*pStreamer);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -2666,8 +2666,8 @@ BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod(const SaveModFu
     uint32_t uiModCount;
     GetChunk(1, pData, uiModCount);
     const Property::Mod* pMods = static_cast<const Property::Mod*>(pData);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < uiModCount; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (uint32_t i = 0; eResult == BSContainer::Continue && i < uiModCount; ++i)
         eResult = arFunctor(pMods[i]);
     return eResult;
 }
@@ -2681,7 +2681,7 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kContinue = 1
+        Continue = 1
     };
 }
 
@@ -2817,7 +2817,7 @@ namespace BGSMod
             ++uiIndex;
         }
 
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     template BSContainer::ForEachResult Container::ForEachPropertyMod<BGSModPropertyModCopyFunctor>(const BGSModPropertyModCopyFunctor&) const;

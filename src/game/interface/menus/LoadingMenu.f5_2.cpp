@@ -244,7 +244,7 @@ public:
     enum ValueType
     {
         VT_Undefined = 0,
-        VT_Int = 4,
+        VT_UInt = 4,
         VT_Number = 5,
         VT_String = 6,
         VT_DisplayObject = 10
@@ -273,7 +273,7 @@ public:
 
     void SetInt(int aiValue)
     {
-        ChangeType(VT_Int);
+        ChangeType(VT_UInt);
         mValue.i = aiValue;
     }
 

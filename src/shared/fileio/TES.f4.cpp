@@ -403,7 +403,7 @@ public:
     uint32_t TESObjectCELL_GetQueuedRefCount();
     uint32_t GetQueuedRefCount() { return TESObjectCELL_GetQueuedRefCount(); }
 
-    enum CELL_STATE { CS_ATTACHED = 4, CS_DETACHING = 8 };
+    enum CELL_STATE { CS_LOADED = 4, CS_ATTACHED = 8 };
 
     char pad00[0x44];
     uint8_t cCellState;
@@ -691,7 +691,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
                 for (uint32_t x = 0; x < uGridsToLoad.uValue.u; ++x) {
                     for (uint32_t y = 0; y < uGridsToLoad.uValue.u; ++y) {
                         TESObjectCELL* pgridcell = pGridCellA->Get(x, y)->pCell;
-                        if (pgridcell && pgridcell->cCellState == TESObjectCELL::CS_DETACHING)
+                        if (pgridcell && pgridcell->cCellState == TESObjectCELL::CS_ATTACHED)
                             pgridcell->Detach(false, false);
                     }
                 }
@@ -707,7 +707,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         }
         if (pWorldSpace) {
             TESObjectCELL* pskycell = pWorldSpace->GetSkyCell();
-            if (pskycell && pskycell->cCellState == TESObjectCELL::CS_DETACHING)
+            if (pskycell && pskycell->cCellState == TESObjectCELL::CS_ATTACHED)
                 pskycell->Detach(true, false);
         }
         iCurrentGridX = FloorToInt(apPos->x) >> 12;
@@ -715,7 +715,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         apNewInterior->LoadAllTempData();
         if (bPreemptivelyUnloadCells.uValue.b && apNewInterior->ReferencesA_iSize > iLargeIntRefCount.uValue.i)
             PurgeBufferedCells();
-        if (apNewInterior->ReferencesA_iSize && apNewInterior->cCellState != TESObjectCELL::CS_ATTACHED)
+        if (apNewInterior->ReferencesA_iSize && apNewInterior->cCellState != TESObjectCELL::CS_LOADED)
             ShowLoadingMenu(apNewInterior->GetLocation(), true, false);
         apNewInterior->AttachToWorld(pObjRoot);
         if (spLoadedAreaBound)
@@ -803,7 +803,7 @@ public:
     BGSLocation* GetLocation();
     void AttachToWorld(NiNode* apRoot);
 
-    enum CELL_STATE { CS_ATTACHED = 4, CS_DETACHING = 8 };
+    enum CELL_STATE { CS_LOADED = 4, CS_ATTACHED = 8 };
 
     char pad00[0x44];
     uint8_t cCellState;
@@ -1091,7 +1091,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
                         for (uint32_t x = 0; x < uGridsToLoad.uValue.u; ++x) {
                             for (uint32_t y = 0; y < uGridsToLoad.uValue.u; ++y) {
                                 TESObjectCELL* pgridcell = pGridCellA->Get(x, y)->pCell;
-                                if (pgridcell && pgridcell->cCellState == TESObjectCELL::CS_ATTACHED) {
+                                if (pgridcell && pgridcell->cCellState == TESObjectCELL::CS_LOADED) {
                                     pGridCellA->AttachToWorld(pObjRoot, x, y);
                                     pgridcell->AttachModels(false);
                                     pgridcell->RegisterCombinedObjectVisibility();
@@ -1140,7 +1140,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
         ShowLoadingMenu(pcurrentCell->GetLocation(), false, false);
     if (pWorldSpace) {
         TESObjectCELL* pskycell = pWorldSpace->GetSkyCell();
-        if (pskycell && pskycell->cCellState != TESObjectCELL::CS_DETACHING) {
+        if (pskycell && pskycell->cCellState != TESObjectCELL::CS_ATTACHED) {
             pskycell->AttachToWorld(pObjRoot);
             pskycell->AttachModels(false);
         }
@@ -1224,8 +1224,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1298,11 +1298,11 @@ public:
 void TES::ClearDeadCount(TESActorBase* apObject)
 {
     DeadCountBSTArray<BSTTuple<TESActorBase*, uint16_t> >::iterator it = DeadCount.begin();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    while (it != DeadCount.end() && eResult == BSContainer::kContinue)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    while (it != DeadCount.end() && eResult == BSContainer::Continue)
     {
         bool bMatched = (it->first == apObject);
-        eResult = bMatched ? BSContainer::kAbort : BSContainer::kContinue;
+        eResult = bMatched ? BSContainer::Stop : BSContainer::Continue;
         if (bMatched)
         {
             it = DeadCount.Erase(it);
@@ -1399,8 +1399,8 @@ const BSFixedString& QPauseMenu();
 // src: PC_PDB_2019 (UI_MESSAGE_TYPE)
 enum UI_MESSAGE_TYPE
 {
-    UI_MESSAGE_SHOW = 1,
-    UI_MESSAGE_HIDE = 3,
+    UIMT_SHOW = 1,
+    UIMT_HIDE = 3,
     UIMT_RESUME_CACHING = 10
 };
 
@@ -1605,13 +1605,13 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
     BGSTerrainManager_bLoadScreen = false;
     MemoryContextTracker kTracker(0x42);
     JobListManager::SetLoading(false);
-    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QLoadingMenu(), UI_MESSAGE_HIDE);
+    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QLoadingMenu(), UIMT_HIDE);
 
     if (tes_2)
     {
         if (!tes_2->bRunningCellTests && !tes_2->bRunningCellTests2)
         {
-            if (!UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QMainMenu()) && !UIMessageQueue::GetSingleton()->HasMessage(InterfaceStrings::QMainMenu(), UI_MESSAGE_SHOW))
+            if (!UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QMainMenu()) && !UIMessageQueue::GetSingleton()->HasMessage(InterfaceStrings::QMainMenu(), UIMT_SHOW))
             {
                 bool bnewGame = MainMenu_bNewGameSelected;
                 if (!bnewGame)
@@ -1631,7 +1631,7 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
                     }
                     if (aForceCloseFader)
                     {
-                        UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QFaderMenu(), UI_MESSAGE_HIDE);
+                        UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QFaderMenu(), UIMT_HIDE);
                     }
                     else if (!aSkipAutoFadeUp)
                     {
@@ -1654,7 +1654,7 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
         }
         else if (tes_2->bRunningCellTests || tes_2->bRunningCellTests2)
         {
-            UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QFaderMenu(), UI_MESSAGE_HIDE);
+            UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QFaderMenu(), UIMT_HIDE);
         }
     }
 
@@ -2741,7 +2741,7 @@ public:
 // src: PC_PDB_2019 (IO_TASK_PRIORITY)
 enum IO_TASK_PRIORITY
 {
-    IO_TASK_PRIORITY_CRITICAL = 4
+    IO_TASK_PRIORITY_LOW = 4
 };
 
 // src: PC_PDB_2019 (IOManager)
@@ -2870,11 +2870,11 @@ void TES::ReloadGridCells(bool abFullreload)
                 BSTextureDB::PurgeUnusedTextures(false);
             InitModelsToLoad(MODEL_COUNT_FULL);
             GridArrayLoad();
-            pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_CRITICAL);
+            pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitAnimPositionQueue();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessSyncPositionQueue();
-            pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_CRITICAL);
+            pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
         }
         else
         {
@@ -3887,8 +3887,8 @@ struct Unknown_Functor {
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -3977,7 +3977,7 @@ struct Unknown_Collect {
     BSContainer::ForEachResult operator()(const Unknown_RefPtr& aspRef) const
     {
         rReferences.Add(aspRef);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     Unknown_RefArray& rReferences;
@@ -3995,7 +3995,7 @@ struct Unknown_Filter {
 
 BSContainer::ForEachResult Unknown_Filter::FilterReferencesOfBaseObject_CollectReferences_operator_call(TESObjectREFR* apRef) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Unknown_RefPtr spRef(apRef);
     if (spRef && spRef->pObjectReference == rBaseObject) {
         result = rFunc(spRef);

@@ -7,7 +7,7 @@ class BSTArray;
 
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_Dummy };
+    enum BNetResult { BNET_SUCCESS };
     class BSCreation;
 }
 

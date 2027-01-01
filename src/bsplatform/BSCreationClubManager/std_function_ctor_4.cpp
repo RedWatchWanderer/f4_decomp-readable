@@ -15,7 +15,7 @@ namespace BSPlatform
 {
     enum BNetResult
     {
-        kBNetResultUnknown
+        BNET_SUCCESS
     };
 
     class BSCreation;

@@ -2220,7 +2220,7 @@ struct GeometryGroup {
   GeometryGroup() : count(0), hash(0) { memset(objects, 0, sizeof(objects)); }
   void append(Geometry *object) { objects[count++] = object; }
 };
-enum VisitControl { Stop, Continue };
+enum VisitControl { Stop, TimedOut };
 
 template <class T> struct ScratchQueue : ScratchAllocator {
   struct Page {
@@ -2283,8 +2283,8 @@ template <class T> struct ScratchQueue : ScratchAllocator {
   template <class Visitor> void visit(Visitor &visitor) {
     Page *p = head;
     T *value = front, *end = p->end();
-    VisitControl control = Continue;
-    for (unsigned remaining = size; remaining-- && control == Continue;) {
+    VisitControl control = TimedOut;
+    for (unsigned remaining = size; remaining-- && control == TimedOut;) {
       control = visitor(*value);
       if (++value >= end) {
         p = p->next;
@@ -2306,7 +2306,7 @@ struct GroupCollector {
       found = true;
       return Stop;
     }
-    return Continue;
+    return TimedOut;
   }
 };
 struct GeometryBatcher;
@@ -2317,7 +2317,7 @@ struct GroupDispatcher {
   VisitControl operator()(GeometryGroup &group) {
     if (group.count)
       BSShaderUtil_CombineSortedObjects(batcher, group.objects, group.count, mode);
-    return Continue;
+    return TimedOut;
   }
 };
 extern void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(ScratchQueue<Geometry *> *);
@@ -3417,8 +3417,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kContinue = 1,
-    kStop = 0
+    Continue = 1,
+    Stop = 0
 };
 }
 
@@ -3444,9 +3444,9 @@ struct BucketMatchFunctor
         {
             aBucket.pShapes[aBucket.uCount++] = *ppShape;
             *pbFound = true;
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -3474,7 +3474,7 @@ public:
 template <class Functor>
 BSContainer::ForEachResult BSTObjectArena::ForEach(Functor const& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     Page* pcurr = pHead;
     unsigned int uinumObj = Size;
     BSTObjectArenaBucket* pobj = reinterpret_cast<BSTObjectArenaBucket*>(pCurrHeadPos);
@@ -3483,7 +3483,7 @@ BSContainer::ForEachResult BSTObjectArena::ForEach(Functor const& aFunctor) cons
     while (uinumObj != 0)
     {
         --uinumObj;
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
 
         eResult = aFunctor(*pobj);

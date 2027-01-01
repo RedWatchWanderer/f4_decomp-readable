@@ -103,11 +103,11 @@ struct hknpMotionPropertiesId
 {
     enum Preset
     {
-        STATIC = 0,
-        DYNAMIC,
-        KEYFRAMED,
-        FROZEN,
-        DEBRIS,
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC,
+        PRESET_KEYFRAMED,
+        PRESET_FROZEN,
+        PRESET_DEBRIS,
         NUM_PRESETS
     };
     hknpMotionPropertiesId() {}
@@ -377,7 +377,7 @@ void GrenadeProjectile::InitHavok()
     bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
     bhkUtilFunctions::MoveFirstCollisionObjectToRoot(*p3d, 0);
     unsigned int uiGroup = bCollisionGroupReset ? GetCollisionGroup() : Projectile::GetCollisionGroup();
-    bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::DYNAMIC, true, false, true);
+    bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::PRESET_DYNAMIC, true, false, true);
     pWorld->AddObjects(p3d, true, true, uiGroup, true, 0);
     bhkUtilFunctions::SetLayerAndGroup(p3d, GetCollisionLayer(), uiGroup);
     bhkWorld::EnableCollision(p3d, true, true, false);

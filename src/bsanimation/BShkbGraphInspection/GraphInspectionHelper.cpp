@@ -28,8 +28,8 @@ enum hkbNodeType
     HKB_NODE_TYPE_STATE_MACHINE = 8,
     HKB_NODE_TYPE_SCRIPT_GENERATOR = 9,
     HKB_NODE_TYPE_LAYER_GENERATOR = 10,
-    HKB_NODE_TYPE_BONE_SWITCH_GENERATOR = 17,
-    HKB_NODE_TYPE_SYNCHRONIZED_CLIP_GENERATOR = 18,
+    HKB_NODE_TYPE_BS_BONE_SWITCH_GENERATOR = 17,
+    HKB_NODE_TYPE_BS_OFFSET_ANIMATION_GENERATOR = 18,
     HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT = 48,
     HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT = 48,
     HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT = 49,
@@ -573,7 +573,7 @@ hkbNode* GraphInspectionInactiveHelper(const hkbContext& arContext, hkbNode& arN
             BShkbUtils::CopyVariablesToMembersToNode(*pchild, arContext);
         }
     }
-    else if (aeNodeType == 16 || aeNodeType == HKB_NODE_TYPE_SYNCHRONIZED_CLIP_GENERATOR || aeNodeType == 20 || aeNodeType == 22)
+    else if (aeNodeType == 16 || aeNodeType == HKB_NODE_TYPE_BS_OFFSET_ANIMATION_GENERATOR || aeNodeType == 20 || aeNodeType == 22)
     {
         pchild = static_cast<BSSingleChildGenerator&>(arNode).pChild;
     }
@@ -774,7 +774,7 @@ namespace
             }
             binspectGenerator = false;
         }
-        else if (enodeType == HKB_NODE_TYPE_BONE_SWITCH_GENERATOR)
+        else if (enodeType == HKB_NODE_TYPE_BS_BONE_SWITCH_GENERATOR)
         {
             BSBoneSwitchGenerator& boneSwitch = static_cast<BSBoneSwitchGenerator&>(arNode);
             hkbNode* pdefault = GetNodeClone(arContext, boneSwitch.pDefaultGenerator, arRecursionParams);
@@ -883,7 +883,7 @@ namespace
                 bresult = GraphInspectionHelper(arContext, arConfig, arInspect, *modifierGenerator.m_modifier, arRecursionParams, arNodeMap) || bresult;
             }
         }
-        else if (arConfig.bCheckClips && arConfig.bInitiallyInactive && enodeType == HKB_NODE_TYPE_SYNCHRONIZED_CLIP_GENERATOR)
+        else if (arConfig.bCheckClips && arConfig.bInitiallyInactive && enodeType == HKB_NODE_TYPE_BS_OFFSET_ANIMATION_GENERATOR)
         {
             BSSynchronizedClipGenerator& syncClip = static_cast<BSSynchronizedClipGenerator&>(arNode);
             if (syncClip.pClipGenerator)

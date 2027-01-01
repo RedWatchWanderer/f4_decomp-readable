@@ -6,7 +6,7 @@ enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
 struct NvGSyncDeviceHandle__;
 struct _NV_GSYNC_DELAY;
-enum _NVAPI_GSYNC_DELAY_TYPE { _NVAPI_GSYNC_DELAY_TYPE_zero = 0 };
+enum _NVAPI_GSYNC_DELAY_TYPE { NVAPI_GSYNC_DELAY_TYPE_UNKNOWN = 0 };
 
 extern int g_module_numApiInUse[];
 extern void* nvapi_vtbl_299;

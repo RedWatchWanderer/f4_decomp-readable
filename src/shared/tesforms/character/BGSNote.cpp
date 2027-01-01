@@ -171,10 +171,10 @@ namespace ns_BGSNote_SetNoteType {
 
 enum NOTE_TYPE
 {
-    kNoteTypeSound = 0,
-    kNoteTypeVoice = 1,
-    kNoteTypeProgram = 2,
-    kNoteTypeScene = 3
+    NT_SOUND = 0,
+    NT_VOICE = 1,
+    NT_PROGRAM = 2,
+    NT_TERMINAL = 3
 };
 
 class BSFixedString
@@ -243,7 +243,7 @@ void BGSNote::SetNoteType(NOTE_TYPE aeVal)
     if (aeVal != cType)
         cType = (char)aeVal;
 
-    if (cType != kNoteTypeProgram)
+    if (cType != NT_PROGRAM)
         ProgramFile = "";
 
     etMemContextS = kState.m_uiSaved;

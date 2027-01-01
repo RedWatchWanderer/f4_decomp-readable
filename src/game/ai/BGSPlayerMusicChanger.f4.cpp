@@ -14,8 +14,8 @@
 // @f4 0x140e8ff20  game/ai/BGSPlayerMusicChanger.cpp:47
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -224,5 +224,5 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(const BGSActorCellEvent
             }
         }
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }

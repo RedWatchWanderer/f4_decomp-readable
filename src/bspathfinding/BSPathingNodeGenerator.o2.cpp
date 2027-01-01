@@ -356,8 +356,8 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
 
 enum ANGLE_DIRECTION
 {
-    COUNTERCLOCKWISE,
-    CLOCKWISE
+    AD_CCW,
+    AD_CW
 };
 
 class BSPathingLocation
@@ -447,7 +447,7 @@ namespace
         tangent.z = NiPoint3_ZERO_z;
         tangent.x = arAngle.fSin;
         tangent.y = arAngle.fCos;
-        if (aeDir == COUNTERCLOCKWISE)
+        if (aeDir == AD_CCW)
             tangent.x = -tangent.x;
         else
             tangent.y = -tangent.y;

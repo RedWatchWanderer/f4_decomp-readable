@@ -22,7 +22,7 @@ void __cdecl operator delete(void* p) throw();
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSBNetAccountInfo;
 class BSUserContent {

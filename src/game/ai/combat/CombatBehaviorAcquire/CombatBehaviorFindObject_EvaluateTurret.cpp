@@ -47,7 +47,7 @@ class BSScrapArray;
 enum ACQUIRE_RESULT
 {
     ACQUIRE_RESULT_DESTROYED = 0,
-    ACQUIRE_RESULT_NO_AMMO = 10,
+    ACQUIRE_RESULT_REQUIRES_AMMO = 10,
     ACQUIRE_RESULT_VALID = 13
 };
 
@@ -561,7 +561,7 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
             ammoItem = CombatAcquireObject(spammoRef->GetHandle(), BGSObjectInstanceT<TESAmmo>(pturretAmmo, 0), TESObjectREFR_GetModelBoundXYSize(spammoRef), NiPoint3::ZERO, -FLT_MAX);
         }
 
-        eResult = ammoItem.hRef.iBits != 0 ? ACQUIRE_RESULT_VALID : ACQUIRE_RESULT_NO_AMMO;
+        eResult = ammoItem.hRef.iBits != 0 ? ACQUIRE_RESULT_VALID : ACQUIRE_RESULT_REQUIRES_AMMO;
     }
     if (eResult == ACQUIRE_RESULT_VALID) {
     float fScore = arSearchData.pCombatController->GetCombatInventory()->CalculateItemScore(turretWeapon, pturretAmmo);

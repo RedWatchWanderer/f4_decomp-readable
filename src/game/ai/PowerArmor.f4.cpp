@@ -138,8 +138,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -425,8 +425,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -844,7 +844,7 @@ public:
             InventoryItemIterator kEnd(pList->DataA_iSize == 0 ? 0 : pList->DataA_pBuffer + pList->DataA_iSize);
             for (; kIter != kEnd; ++kIter)
             {
-                if (arFunctor(*kIter) != BSContainer::CONTINUE)
+                if (arFunctor(*kIter) != BSContainer::Continue)
                     break;
             }
         }
@@ -1115,8 +1115,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1288,7 +1288,7 @@ public:
             BGSInventoryItemIterator itEnd(pList->DataA_iSize == 0 ? 0 : pList->DataA_pBuffer + pList->DataA_iSize);
             for (; it != itEnd; ++it)
             {
-                if (arFunctor(*it) != BSContainer::CONTINUE)
+                if (arFunctor(*it) != BSContainer::Continue)
                     break;
             }
         }
@@ -1463,7 +1463,7 @@ BSContainer::ForEachResult AttachItemFunctor::PowerArmor_lambda_14c69e20_operato
                             {
                                 for (unsigned int i = 0; i < mods.uiCount; ++i)
                                 {
-                                    if (PowerArmor_lambda_c8558838_operator_call(pRoot, mods.apMods[i]) != BSContainer::CONTINUE)
+                                    if (PowerArmor_lambda_c8558838_operator_call(pRoot, mods.apMods[i]) != BSContainer::Continue)
                                         break;
                                 }
                                 UpdateNode(pRoot);
@@ -1492,7 +1492,7 @@ BSContainer::ForEachResult AttachItemFunctor::PowerArmor_lambda_14c69e20_operato
                                     {
                                         for (unsigned int i = 0; i < mods.uiCount; ++i)
                                         {
-                                            if (PowerArmor_lambda_c8558838_operator_call(pRoot, mods.apMods[i]) != BSContainer::CONTINUE)
+                                            if (PowerArmor_lambda_c8558838_operator_call(pRoot, mods.apMods[i]) != BSContainer::Continue)
                                                 break;
                                         }
                                     }
@@ -1523,7 +1523,7 @@ BSContainer::ForEachResult AttachItemFunctor::PowerArmor_lambda_14c69e20_operato
             }
         }
     }
-    return bfound ? BSContainer::STOP : BSContainer::CONTINUE;
+    return bfound ? BSContainer::Stop : BSContainer::Continue;
 }
 
 struct FindArmorStackFunctor;
@@ -1570,7 +1570,7 @@ struct FindArmorStackFunctor
                 else
                 {
                     uiarmorStackID = 0;
-                    containerResult = BSContainer::STOP;
+                    containerResult = BSContainer::Stop;
                 }
             }
         }
@@ -1606,7 +1606,7 @@ void PowerArmor::HandleItemTransfer(TESObjectREFR& arArmorFurniture, TESBoundObj
     for (BSTArray<TESForm*>::iterator it = rForms.begin(), itEnd = rForms.end(); it != itEnd; ++it)
     {
         TESForm* pForm = *it;
-        if (pForm && attachItem.PowerArmor_lambda_14c69e20_operator_call(pForm) == BSContainer::STOP)
+        if (pForm && attachItem.PowerArmor_lambda_14c69e20_operator_call(pForm) == BSContainer::Stop)
             break;
     }
     if (!battachesToArmor && !abFromContainer)
@@ -1619,10 +1619,10 @@ void PowerArmor::HandleItemTransfer(TESObjectREFR& arArmorFurniture, TESBoundObj
             {
                 unsigned int uiarmorStackID = 0;
                 TESBoundObject* pobj = 0;
-                BSContainer::ForEachResult containerResult = BSContainer::CONTINUE;
+                BSContainer::ForEachResult containerResult = BSContainer::Continue;
                 FindArmorStackFunctor findArmorStack(pobj, pbipObj, arItem, uiarmorStackID, aspItemExtra, containerResult);
                 arArmorFurniture.ForEachInventoryItem(findArmorStack);
-                if (containerResult == BSContainer::STOP)
+                if (containerResult == BSContainer::Stop)
                 {
                     MoveItemToPlayerInventory(arArmorFurniture, *pobj, uiarmorStackID);
                 }
@@ -3723,7 +3723,7 @@ enum SEX
 // Only the values this function uses; names guessed.
 enum PROCESS_TYPE
 {
-    kProcessMiddleHigh = 1,  // the process levels below the highest start here
+    PROCESS_TYPE_MIDDLE_HIGH = 1,  // the process levels below the highest start here
     kProcessValue4 = 4       // meaning unknown
 };
 
@@ -4466,7 +4466,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
         {
             AIProcess* pproc = arWearer.pCurrentProcess;
             if (pproc && pproc->AreInitialSubGraphsLoaded(arWearer, kIOPriority7)
-                && (pproc->ucProcessLevel >= kProcessMiddleHigh || !pproc->GetAll3DUpdateFlags()))
+                && (pproc->ucProcessLevel >= PROCESS_TYPE_MIDDLE_HIGH || !pproc->GetAll3DUpdateFlags()))
             {
                 if (&arWearer == TESObjectREFR_pPlayerRefr || IsExitLocationClear(arWearer, 0))
                 {
@@ -4790,8 +4790,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4847,7 +4847,7 @@ BSContainer::ForEachResult PowerArmorUnequipLambda::PowerArmor_lambda_6da538b7_o
     data.pOtherContainer = *apArmorFurniture;
     arWearer->RemoveItem(data);
 
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmor_lambda_6da538b7_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -5106,7 +5106,7 @@ void DoActorToFurnitureSwap(Actor &arWearer, TESObjectREFR &arFurniture,
 namespace ns_PowerArmor_EventHandler_ProcessEvent_TESHitEvent {
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0
+    Continue = 0
 };
 
 class BGSBodyPartData;
@@ -5570,7 +5570,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
     bool bPreventsDamage = false;
     TESObjectREFR* phitref = arEvent.GetTarget();
     if (!phitref || !ExtraDataList_GetPowerArmorRace(phitref->spExtraList.pPtr) || !arEvent.bUsesHitData)
-        return BSEventNotifyControl_Continue;
+        return Continue;
 
     PowerArmorActor* phitActor = phitref->cFormType == ACHR_ID ? static_cast<PowerArmorActor*>(phitref) : nullptr;
     if (phitActor)
@@ -5668,9 +5668,9 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                 }
             }
         }
-        return BSEventNotifyControl_Continue;
+        return Continue;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_PowerArmor_EventHandler_ProcessEvent_TESHitEvent
 
@@ -5686,8 +5686,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5715,10 +5715,10 @@ public:
     {
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (aFunctor(*it) != BSContainer::CONTINUE)
-                return BSContainer::STOP;
+            if (aFunctor(*it) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::CONTINUE;
+        return BSContainer::Continue;
     }
 
     iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
@@ -5781,7 +5781,7 @@ struct DetachCollectedNode
         NiPointer<NiAVObject> spChild(apChild);
         BGSMod::DetachParentsAddedByNode(spChild, *pNode);
         TaskQueueInterface_pInstance->QueueNodeDetach(apChild);
-        return BSContainer::CONTINUE;
+        return BSContainer::Continue;
     }
 
     NiNode*& pNode;
@@ -5804,7 +5804,7 @@ BSContainer::ForEachResult RemoveModGeometryFunctor::operator()(const BGSMod::At
     NiNode& rNode = *apNode;
     rNode.ForEachChild(CollectNodesAddedByMod(pmod, nodesToRemove));
     nodesToRemove.ForEach(DetachCollectedNode(apNode));
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmor_lambda_c8558838_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -5897,7 +5897,7 @@ struct EquipStackVisitor {
 };
 
 namespace BSContainer {
-enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 BSContainer::ForEachResult PowerArmor_lambda_9e61a92d_operator_call(EquipStackVisitor& arSelf, Stack& arStack)
@@ -5919,7 +5919,7 @@ BSContainer::ForEachResult PowerArmor_lambda_9e61a92d_operator_call(EquipStackVi
             BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(pInstanceExtra, visitor);
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PowerArmor_lambda_9e61a92d_operator_call
 
@@ -6060,18 +6060,18 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 
 	template <class Container, class Functor>
 	ForEachResult ForEach(Container& arContainer, Functor& arFunctor)
 	{
-		ForEachResult eResult = kContinue;
+		ForEachResult eResult = Continue;
 		for (typename Container::iterator it = arContainer.begin(), itEnd = arContainer.end(); it != itEnd; ++it)
 		{
 			eResult = arFunctor(*it);
-			if (eResult != kContinue)
+			if (eResult != Continue)
 				break;
 		}
 		return eResult;
@@ -6102,19 +6102,19 @@ struct DetachFunctor
 		NiPointer<NiAVObject> spObject(apObject);
 		BGSMod::DetachParentsAddedByNode(spObject, *rpNode);
 		TaskQueueInterface_pInstance->QueueNodeDetach(apObject);
-		return BSContainer::kContinue;
+		return BSContainer::Continue;
 	}
 };
 
 BSContainer::ForEachResult BSTArray_NiAVObject_BSScrapArrayAllocator_ForEach_lambda_e17eb040(BSTArray<NiAVObject*, BSScrapArrayAllocator>& arArray, DetachFunctor& functor)
 {
-	BSContainer::ForEachResult eResult = BSContainer::kContinue;
+	BSContainer::ForEachResult eResult = BSContainer::Continue;
 	BSTArray<NiAVObject*, BSScrapArrayAllocator>::iterator itBegin = arArray.begin();
 	BSTArray<NiAVObject*, BSScrapArrayAllocator>::iterator& it = itBegin;
 	for (BSTArray<NiAVObject*, BSScrapArrayAllocator>::iterator itEnd = arArray.end(); it != itEnd; ++it)
 	{
 		eResult = functor(*it);
-		if (eResult != BSContainer::kContinue)
+		if (eResult != BSContainer::Continue)
 			break;
 	}
 	return eResult;

@@ -1104,8 +1104,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1155,9 +1155,9 @@ inline BSContainer::ForEachResult UpdateTargetRefFunctor::operator()(TESQuestTar
             apData,
             (static_cast<uint32_t>(pOwner->cFlags) & 1u) > 0u,
             (static_cast<uint32_t>(pOwner->cFlags) & 4u) > 0u);
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1183,11 +1183,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<TESQuestTarget::REF_DATA*, BSTArrayHeapAllocator>::ForEach<UpdateTargetRefFunctor>(const UpdateTargetRefFunctor& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (TESQuestTarget::REF_DATA** pIt = begin(), **pEnd = end(); pIt != pEnd; ++pIt)
     {
         eResult = arFunctor(*pIt);
-        if (eResult == BSContainer::kStop)
+        if (eResult == BSContainer::Stop)
             break;
     }
     return eResult;

@@ -6434,7 +6434,6 @@ enum BuiltinType
     AS3Builtin_complete,
     AS3Builtin_progress,
     AS3Builtin_socketData,
-    AS3Builtin_outputProgress,
     AS3Builtin_open,
     AS3Builtin_init,
     AS3Builtin_render,
@@ -6452,6 +6451,7 @@ enum BuiltinType
     AS3Builtin_rollOver,
     AS3Builtin_keyDown,
     AS3Builtin_keyUp,
+    AS3Builtin_gamePadAnalogChange,
     AS3Builtin_update,
     AS3Builtin_status,
     AS3Builtin_textInput,
@@ -7303,10 +7303,10 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
+    Traits_Vector_object,
     Traits_QName,
     Traits_XML,
     Traits_XMLList,
@@ -7328,10 +7328,10 @@ public:
 enum MultinameKind
 {
     MN_QName        = 0,
-    MN_NS_Runtime   = 1,
-    MN_NS_Multi     = 2,
+    MN_RTQName   = 1,
+    MN_Multiname     = 2,
     MN_NameLate     = 4,
-    MN_Attr         = 8
+    MN_QNameA         = 8
 };
 
 class Multiname
@@ -8026,7 +8026,7 @@ public:
     Abc::MultinameKind GetKind() const { return Kind; }
     void SetAttr(bool flag = true)
     {
-        Kind = static_cast<Abc::MultinameKind>((Kind & ~Abc::MN_Attr) | (-static_cast<int>(flag) & Abc::MN_Attr));
+        Kind = static_cast<Abc::MultinameKind>((Kind & ~Abc::MN_QNameA) | (-static_cast<int>(flag) & Abc::MN_QNameA));
     }
 protected:
     void SetRTNameUnsafe(const Value& nameVal);
@@ -8244,7 +8244,7 @@ void Multiname::SetFromQName(const Value& nameVal)
 
     Obj = qn->Ns;
 
-    setKind((Abc::MultinameKind)(GetKind() & ~Abc::MN_NameLate & ~Abc::MN_NS_Multi));
+    setKind((Abc::MultinameKind)(GetKind() & ~Abc::MN_NameLate & ~Abc::MN_Multiname));
 }
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.cpp:635

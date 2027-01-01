@@ -4497,8 +4497,8 @@ int BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent(void* apThi
 namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -4549,7 +4549,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ControlsRemappedEvent >::Proces
         BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ProcessEvent
 
@@ -4557,8 +4557,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ControlsRemappedEvent >::Proces
 namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -4609,7 +4609,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateEvent >::Pro
         BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ProcessEvent
 

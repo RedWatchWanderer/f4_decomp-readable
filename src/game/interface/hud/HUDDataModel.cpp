@@ -393,8 +393,8 @@ namespace ns_GameUIModel_ProcessEvent_SaveLoadMessageTypeEvent {
 // src: PC_PDB_2019 0x140a512d0
 
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 class SaveLoadMessageTypeEvent {
@@ -463,7 +463,7 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const SaveLoadMessageTypeEvent& a
             timerStart = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m220;
             timerEnd = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m220 + count;
             (&timerActive)[0] = 1;
-            return BSEventNotifyControl_Continue;
+            return Continue;
         }
         case 1: {
             BSFixedStringCS_ctor_char(&d1.m0, sQuickSaving_uValue_str);
@@ -475,7 +475,7 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const SaveLoadMessageTypeEvent& a
             timerStart = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m220;
             timerEnd = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m220 + count;
             timerActive = 1;
-            return BSEventNotifyControl_Continue;
+            return Continue;
         }
         case 2: msgType = msgType; break;
         case 3: msgType = msgType; break;
@@ -507,12 +507,12 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const SaveLoadMessageTypeEvent& a
         case 7: msgType = msgType; break;
         case 8: msgType = msgType; break;
         default:
-            return BSEventNotifyControl_Continue;
+            return Continue;
         }
         if (flag6c != 0)
             flag6c = 0;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_GameUIModel_ProcessEvent_SaveLoadMessageTypeEvent
 

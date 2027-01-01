@@ -729,7 +729,7 @@ public:
             OP_MAX2 = 27,
             OP_MIN2 = 28,
             OP_RANDRANGE = 29,
-            OP_ATAN2_APPROX = 30,
+            OP_ATAN2 = 30,
             OP_CLAMP = 31,
             OP_MOD = 32
         };
@@ -973,50 +973,50 @@ private:
     public:
         enum Operator
         {
-            OP_NONE,          // 0
-            OP_1,             // 1
-            OP_NOT,           // 2
-            OP_MINUS,         // 3
-            OP_PLUS,          // 4
-            OP_5,             // 5
-            OP_6,             // 6
-            OP_7,             // 7
-            OP_8,             // 8
-            OP_9,             // 9
-            OP_10,            // 10
-            OP_11,            // 11
-            OP_12,            // 12
-            OP_13,            // 13
-            OP_MULTIPLY,      // 14
-            OP_DIVIDE,        // 15
-            OP_POSITIVE,      // 16
-            OP_NEGATIVE,      // 17
-            OP_OR,            // 18
-            OP_AND,           // 19
-            OP_EQUAL,         // 20
-            OP_NOT_EQUAL,     // 21
-            OP_LESS,          // 22
-            OP_GREATER,       // 23
-            OP_LESS_EQUAL,    // 24
-            OP_GREATER_EQUAL, // 25
-            OP_26,            // 26
+            OP_NOP,          // 0
+            OP_RAND01,             // 1
+            OP_LOGICAL_NOT,           // 2
+            OP_UNARY_MINUS,         // 3
+            OP_UNARY_PLUS,          // 4
+            OP_SIN,             // 5
+            OP_COS,             // 6
+            OP_ASIN,             // 7
+            OP_ACOS,             // 8
+            OP_SQRT,             // 9
+            OP_FABS,            // 10
+            OP_CEIL,            // 11
+            OP_FLOOR,            // 12
+            OP_SQRTINV,            // 13
+            OP_MUL,      // 14
+            OP_DIV,        // 15
+            OP_ADD,      // 16
+            OP_SUB,      // 17
+            OP_LOGICAL_OR,            // 18
+            OP_LOGICAL_AND,           // 19
+            OP_EQ,         // 20
+            OP_NEQ,     // 21
+            OP_LT,          // 22
+            OP_GT,       // 23
+            OP_LEQ,    // 24
+            OP_GEQ, // 25
+            OP_POW,            // 26
             OP_27,            // 27
             OP_28,            // 28
-            OP_29,            // 29
-            OP_30,            // 30
-            OP_31,            // 31
-            OP_MODULO,        // 32
-            OP_33,            // 33
-            OP_34,            // 34
-            OP_35,            // 35
-            OP_36,            // 36
-            OP_37,            // 37
-            OP_38,            // 38
-            OP_39,            // 39
-            OP_40,            // 40
-            OP_41,            // 41
-            OP_42,            // 42
-            OP_43             // 43
+            OP_RANDRANGE,            // 29
+            OP_ATAN2,            // 30
+            OP_CLAMP,            // 31
+            OP_MOD,        // 32
+            OP_DEG2RAD,            // 33
+            OP_RAD2DEG,            // 34
+            OP_COSD,            // 35
+            OP_SIND,            // 36
+            OP_ACOSD,            // 37
+            OP_ASIND,            // 38
+            OP_ATAN2D,            // 39
+            OP_SIGN,            // 40
+            OP_LERP,            // 41
+            OP_CLERP,            // 42
+            OP_COND             // 43
         };
     };
 
@@ -1027,51 +1027,51 @@ bool hkbCompiledExpressionSet::isOperatorLeftAssociative(Token::Operator op)
 {
     switch (op)
     {
-    case Token::OP_1:
-    case Token::OP_NOT:
-    case Token::OP_MINUS:
-    case Token::OP_PLUS:
-    case Token::OP_5:
-    case Token::OP_6:
-    case Token::OP_7:
-    case Token::OP_8:
-    case Token::OP_9:
-    case Token::OP_10:
-    case Token::OP_11:
-    case Token::OP_12:
-    case Token::OP_13:
-    case Token::OP_26:
+    case Token::OP_RAND01:
+    case Token::OP_LOGICAL_NOT:
+    case Token::OP_UNARY_MINUS:
+    case Token::OP_UNARY_PLUS:
+    case Token::OP_SIN:
+    case Token::OP_COS:
+    case Token::OP_ASIN:
+    case Token::OP_ACOS:
+    case Token::OP_SQRT:
+    case Token::OP_FABS:
+    case Token::OP_CEIL:
+    case Token::OP_FLOOR:
+    case Token::OP_SQRTINV:
+    case Token::OP_POW:
     case Token::OP_27:
     case Token::OP_28:
-    case Token::OP_29:
-    case Token::OP_30:
-    case Token::OP_31:
-    case Token::OP_33:
-    case Token::OP_34:
-    case Token::OP_35:
-    case Token::OP_36:
-    case Token::OP_37:
-    case Token::OP_38:
-    case Token::OP_39:
-    case Token::OP_40:
-    case Token::OP_41:
-    case Token::OP_42:
-    case Token::OP_43:
+    case Token::OP_RANDRANGE:
+    case Token::OP_ATAN2:
+    case Token::OP_CLAMP:
+    case Token::OP_DEG2RAD:
+    case Token::OP_RAD2DEG:
+    case Token::OP_COSD:
+    case Token::OP_SIND:
+    case Token::OP_ACOSD:
+    case Token::OP_ASIND:
+    case Token::OP_ATAN2D:
+    case Token::OP_SIGN:
+    case Token::OP_LERP:
+    case Token::OP_CLERP:
+    case Token::OP_COND:
         return false;
 
-    case Token::OP_MULTIPLY:
-    case Token::OP_DIVIDE:
-    case Token::OP_POSITIVE:
-    case Token::OP_NEGATIVE:
-    case Token::OP_OR:
-    case Token::OP_AND:
-    case Token::OP_EQUAL:
-    case Token::OP_NOT_EQUAL:
-    case Token::OP_LESS:
-    case Token::OP_GREATER:
-    case Token::OP_LESS_EQUAL:
-    case Token::OP_GREATER_EQUAL:
-    case Token::OP_MODULO:
+    case Token::OP_MUL:
+    case Token::OP_DIV:
+    case Token::OP_ADD:
+    case Token::OP_SUB:
+    case Token::OP_LOGICAL_OR:
+    case Token::OP_LOGICAL_AND:
+    case Token::OP_EQ:
+    case Token::OP_NEQ:
+    case Token::OP_LT:
+    case Token::OP_GT:
+    case Token::OP_LEQ:
+    case Token::OP_GEQ:
+    case Token::OP_MOD:
         return true;
 
     }
@@ -1125,7 +1125,7 @@ public:
       OP_MAX2,
       OP_MIN2,
       OP_RANDRANGE,
-      OP_ATAN2APPROX,
+      OP_ATAN2,
       OP_CLAMP,
       OP_MOD,
       OP_DEG2RAD,
@@ -1134,7 +1134,7 @@ public:
       OP_SIND,
       OP_ACOSD,
       OP_ASIND,
-      OP_ATAN2APPROXD,
+      OP_ATAN2D,
       OP_SIGN,
       OP_LERP,
       OP_CLERP,
@@ -1162,7 +1162,7 @@ int hkbCompiledExpressionSet::getPrecedence(Token::Operator op) {
   case Token::OP_MAX2:
   case Token::OP_MIN2:
   case Token::OP_RANDRANGE:
-  case Token::OP_ATAN2APPROX:
+  case Token::OP_ATAN2:
   case Token::OP_CLAMP:
   case Token::OP_DEG2RAD:
   case Token::OP_RAD2DEG:
@@ -1170,7 +1170,7 @@ int hkbCompiledExpressionSet::getPrecedence(Token::Operator op) {
   case Token::OP_SIND:
   case Token::OP_ACOSD:
   case Token::OP_ASIND:
-  case Token::OP_ATAN2APPROXD:
+  case Token::OP_ATAN2D:
   case Token::OP_SIGN:
   case Token::OP_LERP:
   case Token::OP_CLERP:

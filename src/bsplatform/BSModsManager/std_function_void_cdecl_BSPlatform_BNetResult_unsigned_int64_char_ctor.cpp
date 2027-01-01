@@ -26,14 +26,14 @@ inline void* operator new(size_t size)
 }
 
 namespace BSPlatform {
-enum BNetResult { kNetOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSModsManager {
 public:
     void OnDownloadFinished(BNetResult result, unsigned __int64 id, char const* data, BNetResult* out);
     void SetDownloadCallback(std::function<void (BNetResult, unsigned __int64, char const*)>& callback)
     {
-        BNetResult result = kNetOk;
+        BNetResult result = BNET_SUCCESS;
         callback = std::function<void (BNetResult, unsigned __int64, char const*)>(
             std::bind(&BSModsManager::OnDownloadFinished, this, std::placeholders::_1, std::placeholders::_2,
                       std::placeholders::_3, &result));

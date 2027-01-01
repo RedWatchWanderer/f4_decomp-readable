@@ -283,7 +283,7 @@ public:
     enum UpdateStatus
     {
         US_NOT_REQUIRED = 0,
-        US_WHEN_HIDDEN = 1
+        US_WHEN_CULLED = 1
     };
 
     virtual void Update(Sky* apSky, float afSecondsPassed);
@@ -386,7 +386,7 @@ fadeDone:
         fShadowAlpha = apSky->pStars->fAlpha;
 
     bool bUpdateMoonTexture = eUpdateMoonTexture == Moon_UpdateStatus::US_INITIALIZE;
-    bUpdateMoonTexture |= eUpdateMoonTexture == US_WHEN_HIDDEN && !(fMoonAlpha > 0.0f) && !(fShadowAlpha > 0.0f);
+    bUpdateMoonTexture |= eUpdateMoonTexture == US_WHEN_CULLED && !(fMoonAlpha > 0.0f) && !(fShadowAlpha > 0.0f);
     if (bUpdateMoonTexture)
     {
         BSSkyShaderProperty* pShaderProperty = spMoonMesh->spShaderProperty;

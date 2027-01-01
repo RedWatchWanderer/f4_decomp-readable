@@ -132,8 +132,8 @@ namespace BSVisit
 {
     enum BSVisitControl
     {
-        kContinue = 0,
-        kStop = 2
+        Continue = 0,
+        SkipChildren = 2
     };
 }
 
@@ -149,7 +149,7 @@ public:
 // src: PDB 1.10.155 0x140535120
 BSVisit::BSVisitControl lambda_509520d738032af47490ea18c99b4db1::operator()(NiAVObject* ap3D) const
 {
-    BSVisit::BSVisitControl result = BSVisit::kContinue;
+    BSVisit::BSVisitControl result = BSVisit::Continue;
     bool bocclides = false;
     if (ap3D)
     {
@@ -181,7 +181,7 @@ BSVisit::BSVisitControl lambda_509520d738032af47490ea18c99b4db1::operator()(NiAV
                 {
                     if (pReference->IsMarker())
                     {
-                        result = BSVisit::kStop;
+                        result = BSVisit::SkipChildren;
                         goto done;
                     }
                     if (pReference->UsesStaticVisibility(0))
@@ -222,7 +222,7 @@ BSVisit::BSVisitControl lambda_509520d738032af47490ea18c99b4db1::operator()(NiAV
                     Functor functor;
                     functor.tintgeomfunc = &tintgeomfunc;
                     Traverse(reinterpret_cast<LocalNiAVObject*>(pFadeNode), functor);
-                    result = BSVisit::kStop;
+                    result = BSVisit::SkipChildren;
                 }
             }
         }

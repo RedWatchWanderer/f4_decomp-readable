@@ -3126,14 +3126,14 @@ class bhkAutoWorldMark
 public:
     enum MarkType
     {
-        kRead = 0,
-        kWrite = 1,
+        Read = 0,
+        Write = 1,
         Empty = 2
     };
 
     void Mark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->hknpBSWorld_markForRead();
         else
             pWorld->markForWrite();
@@ -3163,7 +3163,7 @@ public:
     {
         if (pWorld)
         {
-            if (eMark == kRead)
+            if (eMark == Read)
                 pWorld->unmarkForRead();
             else
                 pWorld->unmarkForWrite();
@@ -3342,7 +3342,7 @@ bool GetUpStartImpl(Actor& arActor)
         hknpCharacterState::hknpCharacterStateType eState = hknpCharacterState::HKNP_CHARACTER_IN_AIR;
         if (pw)
         {
-            bhkAutoWorldMark writeMark(pw, bhkAutoWorldMark::kWrite);
+            bhkAutoWorldMark writeMark(pw, bhkAutoWorldMark::Write);
             pcon->bhkNPCollisionObject_SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
             if (pcon->GetSupportBody())
                 arActor.kGraphHolder.SetGraphVariable(FixedStrings_strSyncJumpState, false);

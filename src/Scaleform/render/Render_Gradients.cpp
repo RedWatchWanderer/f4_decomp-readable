@@ -41,8 +41,8 @@ namespace Render {
 struct GradientRecord;
 
 enum GradientType {
-    GRADIENT_Linear,
-    GRADIENT_Radial
+    GradientLinear,
+    GradientRadial
 };
 
 struct RefCountImplCore {

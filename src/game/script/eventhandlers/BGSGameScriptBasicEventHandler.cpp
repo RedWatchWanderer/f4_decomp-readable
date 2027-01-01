@@ -238,7 +238,7 @@ namespace Workshop { struct PowerOnEvent; }
 struct WorkshopNPCTransferEvent;
 namespace Workshop { struct WorkshopModeEvent; }
 
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 
 namespace GameScript {
     class BasicEventHandler;
@@ -3254,8 +3254,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3390,7 +3390,7 @@ BSContainer::ForEachResult AliasInitLambda::BGSGameScriptBasicEventHandler_lambd
         BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> kArgs(&BSScript::ZeroFunctionArguments);
         __this->pGameVM->SendEventToObjectAndRelated(haliasHandle, sOnAliasResetEventC, kArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_2311f1ee_operator_call
 

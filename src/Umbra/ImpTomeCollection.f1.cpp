@@ -24,15 +24,15 @@ class ImpTome;
 class TomeCollection {
 public:
     enum ErrorCode {
-        Success = 0,
-        OutOfMemory = 1,
-        CorruptTome = 4,
-        StreamError = 6,
-        OlderVersion = 7,
-        NewerVersion = 8,
+        SUCCESS = 0,
+        ERROR_OUT_OF_MEMORY = 1,
+        ERROR_CORRUPT_TOME = 4,
+        ERROR_IO = 6,
+        ERROR_OLDER_VERSION = 7,
+        ERROR_NEWER_VERSION = 8,
         ERROR_CORRUPTED = 9,
-        BadEndian = 11,
-        InvalidTomes = 12
+        ERROR_BAD_ENDIAN = 11,
+        ERROR_INVALID_INPUT_TOMES = 12
     };
 };
 struct CollectionData;
@@ -124,34 +124,34 @@ Umbra::TomeCollection::ErrorCode Umbra::ImpTomeCollection::deserialize(InputStre
         CollectionHeader header;
 
         if (stream.read(&header, sizeof(CollectionHeader)) != sizeof(CollectionHeader))
-            return TomeCollection::StreamError;
+            return TomeCollection::ERROR_IO;
         const unsigned &magic = header.version;
         if ((magic >> 16) != 0xe700) {
             unsigned swap = (((magic << 16) | (magic & 0xff00)) << 8) | (((magic >> 16) | (magic & 0xff0000)) >> 8);
             if ((swap >> 16) == 0xe700)
-                return TomeCollection::BadEndian;
+                return TomeCollection::ERROR_BAD_ENDIAN;
             return TomeCollection::ERROR_CORRUPTED;
         }
         unsigned version = header.revision;
         if (version < 1)
-            return TomeCollection::OlderVersion;
+            return TomeCollection::ERROR_OLDER_VERSION;
         if (version > 1)
-            return TomeCollection::NewerVersion;
+            return TomeCollection::ERROR_NEWER_VERSION;
         if ((header.tomeCount != 0 || numTomes != 1) && header.tomeCount != numTomes)
-            return TomeCollection::InvalidTomes;
+            return TomeCollection::ERROR_INVALID_INPUT_TOMES;
         for (int i = 0; i < numTomes; ++i) {
             if (!tomes[i])
-                return TomeCollection::InvalidTomes;
+                return TomeCollection::ERROR_INVALID_INPUT_TOMES;
             int status = Umbra_Tome_getStatus(tomes[i]);
             if (status == 2)
-                return TomeCollection::CorruptTome;
+                return TomeCollection::ERROR_CORRUPT_TOME;
             if (status != 0)
-                return TomeCollection::InvalidTomes;
+                return TomeCollection::ERROR_INVALID_INPUT_TOMES;
         }
         if (!header.tomeCount) {
             collection.data = const_cast<ImpTome *>(tomes[0]);
             ownsData = false;
-            return TomeCollection::Success;
+            return TomeCollection::SUCCESS;
         }
         ownsData = true;
         collection.allocator = this;
@@ -161,7 +161,7 @@ Umbra::TomeCollection::ErrorCode Umbra::ImpTomeCollection::deserialize(InputStre
         collection.indexOffset = header.offsets[CollectionHeader::Index];
         if (!collection.data) {
             clear();
-            return TomeCollection::OutOfMemory;
+            return TomeCollection::ERROR_OUT_OF_MEMORY;
         }
         for (unsigned offset = sizeof(CollectionHeader); offset < header.offsets[CollectionHeader::Data];
              offset += 4) {
@@ -170,17 +170,17 @@ Umbra::TomeCollection::ErrorCode Umbra::ImpTomeCollection::deserialize(InputStre
         }
         if (!stream.read(collection.data, header.size)) {
             discard();
-            return TomeCollection::StreamError;
+            return TomeCollection::ERROR_IO;
         }
         StreamPatcher patcher;
         Umbra_PatchReader_ctor(&patcher);
         if (!Umbra_PatchReader_init_unsigned_char_void(&patcher, &stream, collection.data, tomes, numTomes)) {
             discard();
-            return TomeCollection::StreamError;
+            return TomeCollection::ERROR_IO;
         }
-        return TomeCollection::Success;
+        return TomeCollection::SUCCESS;
     } catch (OutOfMemoryException) {
-        return TomeCollection::OutOfMemory;
+        return TomeCollection::ERROR_OUT_OF_MEMORY;
     }
 }
 }   // namespace ns_Umbra_ImpTomeCollection_deserialize

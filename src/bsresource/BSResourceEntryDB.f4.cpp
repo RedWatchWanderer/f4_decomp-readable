@@ -17,7 +17,7 @@ namespace BSResource {
 
 enum ErrorCode {
     EC_NONE = 0,
-    EC_INVALID_PARAM = 2
+    EC_INVALID_PATH = 2
 };
 
 class Stream;
@@ -91,7 +91,7 @@ ErrorCode IEntryDB::GetOrCreateStream(const char* apNameText, Location& arLocati
             if (result == EC_NONE)
                 BSResource_SDirectory2_Register(BSResource_SDirectory2_GetWriter(), id, apNameText, plocation);
         } else {
-            result = EC_INVALID_PARAM;
+            result = EC_INVALID_PATH;
         }
     }
     return result;
@@ -226,7 +226,7 @@ struct EntryBase {
 };
 
 struct EntryDBBaseUtil {
-    enum RequestAction { NoAction, Load };
+    enum RequestAction { RA_NONE, RA_LOAD };
     ErrorCode RequestEntryAction(EntryBase*, RequestAction&, unsigned) const;
     Location* pRootLocation;
     unsigned ResourcePriorityBase;
@@ -237,7 +237,7 @@ ErrorCode EntryDBBaseUtil::RequestEntryAction(EntryBase* apEntry, RequestAction&
     unsigned aPriority) const {
     StreamPtr stream;
     bool done = false;
-    arResult = NoAction;
+    arResult = RA_NONE;
     unsigned expected = apEntry->Ctrl.load();
     BSSafeSleep wait;
     ErrorCode eresult = NotExist;
@@ -257,14 +257,14 @@ ErrorCode EntryDBBaseUtil::RequestEntryAction(EntryBase* apEntry, RequestAction&
                     } else {
                         done = true;
                     }
-                    arResult = Load;
+                    arResult = RA_LOAD;
                     eresult = Busy;
                 }
             } else if (pRootLocation) {
                 unsigned desired = ((expected & EntryBase::payloadMask) + 1) | 0x10000000;
                 current = apEntry->Ctrl.compareExchange(expected, desired);
                 if (current == expected) {
-                    arResult = Load;
+                    arResult = RA_LOAD;
                     eresult = Busy;
                     done = true;
                 }
@@ -287,7 +287,7 @@ ErrorCode EntryDBBaseUtil::RequestEntryAction(EntryBase* apEntry, RequestAction&
                     } else {
                         done = true;
                     }
-                    arResult = Load;
+                    arResult = RA_LOAD;
                     eresult = Busy;
                 }
             }

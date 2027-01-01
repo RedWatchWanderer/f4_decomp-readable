@@ -112,7 +112,7 @@ struct StageMap {
 };
 } // namespace GameScript
 
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
@@ -313,5 +313,5 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
       kWaitingOnQuestStart.BSTHashMapBase_Remove_WaitingOnQuestStartScripts(aEvt.uiQuestFormID);
     }
   }
-  return kContinue;
+  return Continue;
 }

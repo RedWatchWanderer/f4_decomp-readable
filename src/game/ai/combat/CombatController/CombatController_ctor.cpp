@@ -555,9 +555,9 @@ public:
 enum COMBAT_STANCE
 {
     COMBAT_STANCE_NONE,
-    COMBAT_STANCE_1,
-    COMBAT_STANCE_2,
-    COMBAT_STANCE_3
+    COMBAT_STANCE_NORMAL,
+    COMBAT_STANCE_CROUCH,
+    COMBAT_STANCE_COVER
 };
 
 class CombatController : public CombatEventSource
@@ -631,13 +631,13 @@ inline bool IsStanceInRangeA(unsigned int auiStance) { return auiStance >= 2 && 
 inline bool IsStanceInRangeB(unsigned int auiStance) { return auiStance >= 1 && auiStance <= 4; }
 inline COMBAT_STANCE GetCombatStanceForActorStance(unsigned int auiStance)
 {
-    return IsStanceInRangeA(auiStance) ? COMBAT_STANCE_3 : (IsStanceInRangeB(auiStance) ? COMBAT_STANCE_2 : COMBAT_STANCE_1);
+    return IsStanceInRangeA(auiStance) ? COMBAT_STANCE_COVER : (IsStanceInRangeB(auiStance) ? COMBAT_STANCE_CROUCH : COMBAT_STANCE_NORMAL);
 }
 
 // src: PC_PDB_2019 0x14089c630
 CombatController::CombatController(Actor* apAttacker, CombatGroup* apCombatGroup)
-    : eCurrentStance(COMBAT_STANCE_1),
-      eDesiredStance(COMBAT_STANCE_1),
+    : eCurrentStance(COMBAT_STANCE_NORMAL),
+      eDesiredStance(COMBAT_STANCE_NORMAL),
       pCurrentCombatStyle(0),
       fLowMovementDelta(0.0f),
       pActiveAimController(0),

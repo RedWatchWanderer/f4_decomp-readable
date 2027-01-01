@@ -48,9 +48,9 @@ enum UI_MESSAGE_TYPE {
 };
 
 enum UI_MESSAGE_RESULTS {
-    kHandled = 0,
-    kIgnore = 1,
-    kPassOn = 2
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2
 };
 
 class IUIMessageData {
@@ -396,7 +396,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                     ShowLoading(false);
                 }
             } else {
-                result = kPassOn;
+                result = UIMR_PASS_ON;
             }
         }
         break;
@@ -405,7 +405,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
             Scaleform::GFx::Value ignoreInput;
             uiMovie.GetMember("shouldIgnoreInput", &ignoreInput);
             if (ignoreInput.IsBool() && ignoreInput.GetBool())
-                result = kHandled;
+                result = UIMR_HANDLED;
             else
                 result = IMenu::ProcessMessage(arMessage);
         }
@@ -488,12 +488,12 @@ void Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uin
 void Scaleform_GFx_Value_ObjectInterface_SetElement(ObjectInterface*, void*, uint32_t, const Value*);
 struct Value {
     ObjectInterface* objectInterface;
-    enum Type { Undefined, Boolean = 2, Int = 3, UInt = 4, Number = 5, String = 6, Array = 9, Display = 10, Mask = 0x8f } type;
+    enum Type { Undefined, Boolean = 2, Int = 3, UInt = 4, Number = 5, Bool = 6, Array = 9, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; double floating; void* object; bool boolean; const char* text; const char** managedText; } data;
     void* movieState;
     Value() : objectInterface(0), type(Undefined) {}
     explicit Value(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit Value(const char* v) : objectInterface(0), type(String) { data.text = v; }
+    explicit Value(const char* v) : objectInterface(0), type(Bool) { data.text = v; }
     ~Value() { Clear(); }
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     void Clear() {
@@ -790,7 +790,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, true);
             uint32_t count = params->ArgCount;
             LoginRequest request;
-            if (count >= 1 && params->pArgs[0].GetType() == Value::String)
+            if (count >= 1 && params->pArgs[0].GetType() == Value::Bool)
                 request.text = params->pArgs[0].GetString();
             if (count >= 2 && params->pArgs[1].GetType() == Value::Boolean)
                 request.flag = params->pArgs[1].data.boolean;
@@ -2214,7 +2214,7 @@ public:
 namespace BSPlatform {
 
 enum BNetResult {
-    BNET_OK = 0
+    BNET_SUCCESS = 0
 };
 
 struct BSExternalServerStatusInfo {
@@ -2235,7 +2235,7 @@ namespace LoginFunctions {
 void BnetServerStatusCallback(BSPlatform::BNetResult aeResult, unsigned __int64 auiRequestId,
                               const BSPlatform::BSExternalServerStatusInfo& arStatusInfo)
 {
-    if (aeResult == BSPlatform::BNET_OK && LoginFunctions_ManagerObj.IsObject()) {
+    if (aeResult == BSPlatform::BNET_SUCCESS && LoginFunctions_ManagerObj.IsObject()) {
         Scaleform::GFx::Value args[2];
         args[0] = Scaleform::GFx::Value(arStatusInfo.eCreationClubStatus ==
                                         BSPlatform::BSExternalServerStatusInfo::STATUS_UP);
@@ -2251,7 +2251,7 @@ void BnetServerStatusCallback(BSPlatform::BNetResult aeResult, unsigned __int64 
 namespace ns_MainMenu_lambda_a83b60c3_operator_call {
 namespace BSPlatform {
     enum BNetResult {
-        kBNetSuccess = 0
+        BNET_SUCCESS = 0
     };
 
     class BSBethesdaPlatform {
@@ -2370,7 +2370,7 @@ struct LoginCallbackLambda {
 // src: PC_PDB_2019 0x1412a47a0
 void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFormal) const {
     (void)apFormal;
-    if (aeResult == BSPlatform::kBNetSuccess) {
+    if (aeResult == BSPlatform::BNET_SUCCESS) {
         bool allAccepted = true;
         for (uint32_t i = 0; i < LoginFunctions_LegalDocsA.size; ++i) {
             if (aiLegalDocIndex == LoginFunctions_LegalDocsA[i].id) {

@@ -4033,8 +4033,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4076,7 +4076,7 @@ struct Unknown_Lambda {
 BSContainer::ForEachResult Unknown_Lambda::CombatGroup_lambda_39929875_operator_call(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& data) const
 {
     CombatBlackboardUtilities::SaveObject(rpBuffer, data);
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatGroup_lambda_39929875_operator_call
 
@@ -4436,8 +4436,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4467,7 +4467,7 @@ struct LookupActorFunctor
         if (kLookup.pActor)
             eResult = (BSContainer::ForEachResult)lambda(pContext, kLookup.pActor);
         else
-            eResult = BSContainer::kContinue;
+            eResult = BSContainer::Continue;
         return eResult;
     }
 
@@ -4493,11 +4493,11 @@ public:
 template <class F>
 BSContainer::ForEachResult BSTArray<ActorHandle, BSTArrayHeapAllocator>::ForEach(const F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;

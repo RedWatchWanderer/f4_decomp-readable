@@ -5555,7 +5555,7 @@ private:
 enum INTERACTION_EXIT
 {
     INTERACTION_EXIT_NORMAL,
-    INTERACTION_EXIT_FAST,
+    INTERACTION_EXIT_QUICK,
     INTERACTION_EXIT_INSTANT
 };
 
@@ -5607,8 +5607,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -5635,7 +5635,7 @@ BSContainer::ForEachResult WarpRiderClosure::AIProcess_lambda_643ddb6f_operator_
                            apActor->GetWorldspace(), false, true, false);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_lambda_643ddb6f_operator_call
 

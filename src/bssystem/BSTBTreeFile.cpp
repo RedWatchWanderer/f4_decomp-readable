@@ -57,7 +57,7 @@ class BSSystemFile
 public:
 	enum ErrorCode
 	{
-		kErrorNone = 0,
+		EC_NONE = 0,
 		EC_FAILED = 6
 	};
 

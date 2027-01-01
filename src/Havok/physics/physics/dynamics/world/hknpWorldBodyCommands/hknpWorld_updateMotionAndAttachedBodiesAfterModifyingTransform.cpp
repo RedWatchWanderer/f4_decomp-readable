@@ -216,8 +216,8 @@ class hknpActivationBehavior
 public:
     enum Enum
     {
-        DO_NOT_ACTIVATE = 0,          // src: reasoned names
-        ACTIVATE_ALL_OVERLAPS = 1,
+        KEEP_DEACTIVATED = 0,          // src: reasoned names
+        ACTIVATE = 1,
         ACTIVATE_NEW_OVERLAPS = 2
     };
 };
@@ -463,7 +463,7 @@ void hknpWorld::updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId 
             if (body.isAddedToWorld())
             {
                 m_broadPhase->markBodiesDirty(&bodyId, 1);
-                if (activationBehavior != hknpActivationBehavior::DO_NOT_ACTIVATE)
+                if (activationBehavior != hknpActivationBehavior::KEEP_DEACTIVATED)
                 {
                     // wake up the bodies the body left
                     {
@@ -480,7 +480,7 @@ void hknpWorld::updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId 
                             const hknpBody& hitBody = getBody(hitId);
                             if (hitBody.isInactive())
                             {
-                                if (activationBehavior == hknpActivationBehavior::ACTIVATE_ALL_OVERLAPS || newAabb.disjoint(hitBody.m_aabb))
+                                if (activationBehavior == hknpActivationBehavior::ACTIVATE || newAabb.disjoint(hitBody.m_aabb))
                                 {
                                     m_deactivationManager->markBodyForActivation(hitId);
                                 }
@@ -501,7 +501,7 @@ void hknpWorld::updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId 
                             if (hitId != bodyId && hitBody.isInactive())
                             {
                                 const hkBool32 wereDisjoint = m_bodyManager.m_previousAabbs[hitId.value()].disjoint(m_bodyManager.m_previousAabbs[bodyId.value()]);
-                                if (activationBehavior == hknpActivationBehavior::ACTIVATE_ALL_OVERLAPS || wereDisjoint)
+                                if (activationBehavior == hknpActivationBehavior::ACTIVATE || wereDisjoint)
                                 {
                                     m_deactivationManager->markBodyForActivation(hitId);
                                 }

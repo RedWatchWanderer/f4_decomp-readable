@@ -220,7 +220,7 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
 // @f4 0x140b384e0  game/interface/menus/LevelUpMenu.cpp:284
 namespace ns_LevelUpMenu_ProcessMessage {
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kReshow, kHide };
-enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
+enum UI_MESSAGE_RESULTS { UIMR_HANDLED, UIMR_IGNORE, UIMR_PASS_ON };
 class UIMessage {
 public:
   virtual ~UIMessage();
@@ -311,7 +311,7 @@ public:
 // src: PC_PDB_2019 0x140b384e0
 UI_MESSAGE_RESULTS LevelUpMenu::ProcessMessage(UIMessage &arMessage) {
   using namespace UserEvents;
-  UI_MESSAGE_RESULTS result = kPassOn;
+  UI_MESSAGE_RESULTS result = UIMR_PASS_ON;
   switch (arMessage.eType) {
   case kUpdate:
     if (arMessage.Menu.pData == InterfaceStrings::QLevelUpMenu().pData &&
@@ -882,12 +882,12 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, cons
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 struct Value {
     ObjectInterface* pObjectInterface;
-    enum Type { Int = 3, Undefined = 0, Boolean = 2, String = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
+    enum Type { Int = 3, Undefined = 0, Boolean = 2, Bool = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } mValue;
     void* DataAux;
     Value() : pObjectInterface(0), type(Undefined) {}
     explicit Value(bool v) : pObjectInterface(0), type(Boolean) { mValue.boolean = v; }
-    explicit Value(const char* v) : pObjectInterface(0), type(String) { mValue.text = v; }
+    explicit Value(const char* v) : pObjectInterface(0), type(Bool) { mValue.text = v; }
     explicit Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
     explicit Value(int32_t v) : pObjectInterface(0), type(Int) { mValue.integer = v; }
     explicit Value(float value) : pObjectInterface(0), type(Number) { mValue.floating = value; }

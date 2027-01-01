@@ -3255,8 +3255,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3301,7 +3301,7 @@ namespace
             {
                 apEntry->ApplyPerkEntry(pOwner);
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
 
         Actor* pOwner;
@@ -3346,11 +3346,11 @@ template <>
 BSContainer::ForEachResult BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::BSTArray_ForEach_ApplyPerkEntryPointsVisitor<ApplyPerkEntryPointsVisitor>(
     ApplyPerkEntryPointsVisitor& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (BGSPerkEntry* const& rpEntry : *this)
     {
         eResult = arFunctor(rpEntry);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
         {
             break;
         }

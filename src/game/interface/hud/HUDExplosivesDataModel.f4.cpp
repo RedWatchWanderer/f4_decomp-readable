@@ -796,8 +796,8 @@ struct BSTValueEventValue<ExplosiveIndicatorResultEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -957,8 +957,8 @@ struct BSTValueEventValue<ExplosiveIndicatorResultEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1076,7 +1076,7 @@ public:
     bool bIsValueValid;                                      // sizeof(T)
 };
 
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 
 
@@ -1126,7 +1126,7 @@ BSEventNotifyControl BSTValueEventSource<ExplosiveIndicatorResultEvent>::Process
         rsink.ProcessEvent(value, 0);
     }
 
-    return kContinue;
+    return Continue;
 }
 
 // The one instantiation this unit needs.

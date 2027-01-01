@@ -208,8 +208,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -285,8 +285,8 @@ public:
     {
         iterator it = begin();
         const iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = arFunctor(it->kKey, it->kValue);
         return eResult;
     }
@@ -381,7 +381,7 @@ static BSContainer::ForEachResult BGSCharacterMorph_lambda_8bf1454f_operator_cal
         if (apMinMax->fMax[8] != 0.0f)
             *apClosure->puiAxes |= 0x100;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x1402a35e0
@@ -471,8 +471,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -548,8 +548,8 @@ public:
     {
         iterator it = begin();
         const iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = arFunctor(it->kKey, it->kValue);
         return eResult;
     }
@@ -644,7 +644,7 @@ static BSContainer::ForEachResult BGSCharacterMorph_lambda_8bf1454f_operator_cal
         if (apMinMax->fMax[8] != 0.0f)
             *apClosure->puiAxes |= 0x100;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // The bone map's ForEachImpl with the effective-axes lambda, compiled out of line (in the original a member

@@ -219,8 +219,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -311,7 +311,7 @@ BSContainer::ForEachResult HighActorCullerEditorDeadLambda::operator()(const uin
         if (pActor->GetEditorDead())
             rpCullerLocal->Operate(pActor);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HighActorCuller_lambda_264b3742_operator_call
 
@@ -324,8 +324,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -411,7 +411,7 @@ struct lambda_264b37429086d0a338e9691c1c4c186c
             if (pActor->GetEditorDead())
                 rpCullerLocal->Operate(pActor);
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 

@@ -370,7 +370,7 @@ void MagicItem::RemoveEffect(EffectItem* apEffect)
 // @f4 0x140079080  shared/magic/MagicItem.cpp:873
 namespace ns_MagicItem_GetCostliestEffect {
 class EffectItem;
-namespace MagicSystem { enum Delivery { DELIVERY_SELF = 0 }; }
+namespace MagicSystem { enum Delivery { SELF = 0 }; }
 
 namespace BSContainer
 {

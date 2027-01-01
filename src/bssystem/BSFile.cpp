@@ -813,7 +813,7 @@ public:
         READ_ONLY = 0,
         WRITE_ONLY = 1,
         APPEND_ONLY = 2,
-        READ_WRITE = 3
+        READWRITE = 3
     };
 
     OpenMode GetOpenMode() const { return static_cast<OpenMode>(uiMode & 0x3fffffff); }
@@ -835,7 +835,7 @@ public:
 // src: PC_PDB_2019 0x141b55500
 unsigned __int64 BSFile::ReadString(BSStringT<char, -1, DynamicMemoryManagementPol>& arString, unsigned __int64 auiMaxLength)
 {
-    if (GetOpenMode() != READ_ONLY && GetOpenMode() != READ_WRITE)
+    if (GetOpenMode() != READ_ONLY && GetOpenMode() != READWRITE)
         DoSeek(0, 0);
 
     char ptempBuf[260];

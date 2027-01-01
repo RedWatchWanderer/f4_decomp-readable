@@ -2552,7 +2552,7 @@ namespace Scaleform
                 enum ErrorID
                 {
                     eXMLPrefixNotBound = 0x43b,
-                    eXMLParserError = 0x43c
+                    eXMLBadQName = 0x43c
                 };
 
                 class Error
@@ -2849,7 +2849,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
 
         if (len > 0 && attr[0] == pThis->NsSep)
         {
-            vm.ThrowUninitializedError(VM::Error(VM::eXMLParserError, vm));
+            vm.ThrowUninitializedError(VM::Error(VM::eXMLBadQName, vm));
             XML_StopParser(pThis->Parser, 0);
             return;
         }
@@ -2883,7 +2883,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
     const char* dot = strchr(name, pThis->NsSep);
     if (dot == name)
     {
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLParserError, vm));
+        vm.ThrowUninitializedError(VM::Error(VM::eXMLBadQName, vm));
         XML_StopParser(pThis->Parser, 0);
         return;
     }

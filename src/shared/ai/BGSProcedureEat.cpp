@@ -946,8 +946,8 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_1f523da6(EntryVisitor* ar
 namespace ns_TESContainer_ForEachContainerObject_lambda_c57f90ee {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -998,7 +998,7 @@ struct EatObjectMatchFunc {
             (!pData->pForm && TESPackage::FormMatchesPackageObjectType(arItem.pObject, pData->eObjectType))) {
             *pbFound = true;
         }
-        return *pbFound ? BSContainer::kStop : BSContainer::kContinue;
+        return *pbFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -1007,7 +1007,7 @@ struct EatContainerObjectFunc {
     const EatObjectMatchFunc* pInnerFunc;
 
     BSContainer::ForEachResult operator()(ContainerObject* apObj) const {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apObj) {
             unsigned int uiCount = apObj->i_count;
             InventoryItemEntry* pEntry = pItem;
@@ -1024,10 +1024,10 @@ struct EatContainerObjectFunc {
 // src: PC_PDB_2019 0x1406cccc0
 template <class T>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const T& arFunc) {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
         eresult = arFunc(pContainerObjectsA[i]);
-        if (eresult != BSContainer::kContinue) {
+        if (eresult != BSContainer::Continue) {
             i = uiNumContainerObjects;
         }
     }

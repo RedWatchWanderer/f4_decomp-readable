@@ -248,8 +248,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kBreak = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -389,11 +389,11 @@ BSContainer::ForEachResult FindClosestReference::FindClosestReference_operator_c
     NiPoint3A delta = aspRef.m_pObject->data_Location - NiPoint3A(Center);
     float dist = delta.SqrLength();
     if (dist >= fClosestDistSqr)
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
 
     fClosestDistSqr = dist;
     *rspClosestRef = aspRef;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindClosestReference_operator_call
 

@@ -90,7 +90,7 @@ enum PACKAGE_OBJECT_TYPE
 
 enum PACK_TARG_TYPE
 {
-    PACK_TARG_TYPE_REF = 0,
+    PTT_REFERENCE = 0,
     PTT_LINKEDREF = 3
 };
 
@@ -367,7 +367,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
     }
 
     PackageTarget* ptarg = pPack->pPackTarg;
-    if (ptarg->GetTargType() == PACK_TARG_TYPE_REF || ptarg->GetTargType() == PTT_LINKEDREF)
+    if (ptarg->GetTargType() == PTT_REFERENCE || ptarg->GetTargType() == PTT_LINKEDREF)
         iNumberItemsActivate = 0;
     if (pPack->PackData.cPackType == PTYPE_AMBUSH && !pPack->IsActorAtLocation(apActor, false, 300.0f, false))
         AddToProcedureIndexRunning(apActor, -2);

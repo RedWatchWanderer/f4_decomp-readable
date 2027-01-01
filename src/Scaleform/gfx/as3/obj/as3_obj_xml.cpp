@@ -3066,9 +3066,9 @@ public:
         if (IsRefCounted())
             Release();
     }
-    enum KindType { kNamespace = 9 };
+    enum KindType { kClassTraits = 9 };
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {
@@ -5215,7 +5215,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kFunction = 9
+        kClassTraits = 9
     };
 
     Value(const Value& other)
@@ -5233,7 +5233,7 @@ private:
     void AddRefWeakRef() const;
 
     void AddRef() const {
-        if (static_cast<int>(Flags & 0x1F) > kFunction) {
+        if (static_cast<int>(Flags & 0x1F) > kClassTraits) {
             if ((static_cast<uint8_t>(Flags >> 9) & 1) != 0) {
                 AddRefWeakRef();
             } else {
@@ -5348,9 +5348,9 @@ class StringManager;
 class Value {
 public:
     enum KindType {
-        kUndefined, kBoolean, kInt, kUInt, kNumber, kString,
-        kFunction, kObject, kClass, kNamespace, kThunk, kVTableInd,
-        kMethodInd, kThunkClosure, kVTableIndClosure, kInstanceTraits, kClassTraits
+        kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk,
+        kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString, kNamespace,
+        kObject, kClass, kFunction, kThunkFunction, kThunkClosure
     };
     enum { kKindMask = 0x1f, kWeakRef = 0x200 };
 
@@ -5369,7 +5369,7 @@ public:
     static const Value& GetNull();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
 private:
@@ -6376,9 +6376,9 @@ public:
         }
     }
     static const Value& GetUndefined();
-    enum KindType { kUndefined = 0, kThunkFunction = 9 };
+    enum KindType { kUndefined = 0, kClassTraits = 9 };
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kThunkFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 private:
     void AddRefWeakRef() const;
@@ -8842,14 +8842,14 @@ public:
 };
 
 class Value {
-    enum KindType { kString = 10, kObject = 12, kLastObject = 15 };
+    enum KindType { kString = 10, kObject = 12, kThunkFunction = 15 };
     unsigned long Flags;
     unsigned __int64 Bonus;
     union VU { void* VObject; unsigned __int64 raw[2]; } value;
 public:
     bool IsNull() const {
         const unsigned long kind = Flags & 0x1f;
-        return ((kind >= kObject && kind <= kLastObject) || kind == kString) && !value.VObject;
+        return ((kind >= kObject && kind <= kThunkFunction) || kind == kString) && !value.VObject;
     }
     CheckResult Convert2String(ASString&) const;
 };
@@ -10866,7 +10866,7 @@ namespace Scaleform {
 namespace GFx { namespace AS3 {
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
     struct HashFunctor {};
     union VU { struct { void* _1; void* _2; } VS; };
     Value(const Value& v) : Flags(v.Flags), Bonus(v.Bonus), value(v.value) {
@@ -10874,7 +10874,7 @@ public:
             v.AddRef();
     }
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 private:
     void AddRef() const {
@@ -11346,9 +11346,9 @@ public:
         if (IsRefCounted())
             Release();
     }
-    enum KindType { kNamespace = 9 };
+    enum KindType { kClassTraits = 9 };
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {
@@ -12139,7 +12139,7 @@ struct ASString {
 };
 
 struct Value {
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -12157,7 +12157,7 @@ struct Value {
 };
 
 Value::~Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
         } else {
@@ -15460,7 +15460,7 @@ public:unsigned long Flags;unsigned __int64 Bonus;unsigned __int64 value[2];
     Value():Flags(0),Bonus(0){}
 };
 class NamespaceInstanceFactory;
-namespace Abc {enum NamespaceKind {UnknownNamespace=0};}
+namespace Abc {enum NamespaceKind {NS_Public=0};}
 namespace Instances {namespace fl {
 class Namespace:public GASRefCountBase {
 public:
@@ -19344,9 +19344,9 @@ public:
         if (IsRefCounted())
             Release();
     }
-    enum KindType { kNamespace = 9 };
+    enum KindType { kClassTraits = 9 };
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {

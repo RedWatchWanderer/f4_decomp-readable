@@ -2963,8 +2963,8 @@ namespace BSContainer
     // Tells a for-each walk whether to go on.  src: PC_PDB_2019 (enum name); values: reasoned name
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3056,7 +3056,7 @@ public:
 template <class Functor>
 BSContainer::ForEachResult CallFunctorForEachDragonMarkerInRefPtrArray<Functor>::operator()(unsigned int key, const BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>* refs)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (refs) {
         uint32_t uicount = refs->size;
         for (uint32_t i = 0; i < uicount; ++i) {
@@ -3065,7 +3065,7 @@ BSContainer::ForEachResult CallFunctorForEachDragonMarkerInRefPtrArray<Functor>:
                 NiPointer<TESObjectREFR> ref(refr);
                 if (!ref->IsDisabled() && !ref->IsDeleted() && (TESObjectREFR_IsDragonLandMarker(ref) || TESObjectREFR_IsDragonCrashMarker(ref))) {
                     if (!(*functor)(ref)) {
-                        result = BSContainer::kStop;
+                        result = BSContainer::Stop;
                         break;
                     }
                 }
@@ -3081,7 +3081,7 @@ template class CallFunctorForEachDragonMarkerInRefPtrArray<FindClosestLandingZon
 // @f4 0x14049bc10  shared/tesforms/world/TESWorldSpace.cpp:149
 namespace ns_FlightAvoidAreaCheckFunctor_operator_call {
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 template <int IndexBits, int AgeBits>
@@ -3333,7 +3333,7 @@ BSContainer::ForEachResult FlightAvoidAreaCheckFunctor::operator()(const BSPoint
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }
 }   // namespace ns_FlightAvoidAreaCheckFunctor_operator_call

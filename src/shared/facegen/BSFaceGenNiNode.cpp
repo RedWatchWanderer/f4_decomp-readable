@@ -318,7 +318,7 @@ public:
 
 namespace BSVisit {
 
-    enum BSVisitControl { BSVC_CONTINUE = 0, BSVC_SKIP = 1, BSVC_STOP = 2 };
+    enum BSVisitControl { Continue = 0, Stop = 1, SkipChildren = 2 };
 
     template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apObject, F& arFunctor);
 
@@ -1149,8 +1149,8 @@ struct BoneOutput {
 
 namespace BSContainer {
 enum ForEachResult {
-	FER_STOP = 0,
-	FER_CONTINUE = 1
+	Stop = 0,
+	Continue = 1
 };
 }
 
@@ -1184,7 +1184,7 @@ BSContainer::ForEachResult BoneLambda::BSFaceGenNiNode_lambda_2e2ed5c7_operator_
 		pOut->ppTransforms[uiBone] = (char*)pObject + 0x70;
 	}
 	++I;
-	return BSContainer::FER_CONTINUE;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenNiNode_lambda_2e2ed5c7_operator_call
 

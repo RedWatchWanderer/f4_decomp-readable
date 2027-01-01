@@ -566,7 +566,7 @@ const CombatCoverEdgeLocation& CombatCoverSearch::CombatCoverSearch_AddCoverEdge
 // @f4 0x14100bba0  game/ai/combat/CombatCoverUtilities.cpp:1186
 namespace ns_CombatCoverLocation_Initialize {
 
-enum ACTOR_STANCE { ACTOR_STANCE_COUNT = 5 };
+enum ACTOR_STANCE { STANCE_COVER_HIGH = 5 };
 
 template <class T> class CombatFlagsT {
 public:

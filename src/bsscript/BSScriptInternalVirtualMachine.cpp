@@ -3807,8 +3807,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -3911,7 +3911,7 @@ namespace BSScript
                 arbRemove = pStack && pWaiting->Contains(pStack->uiStackID) && pStack->eState != 0;
                 if (arbRemove)
                     Deadlocked.Add(akCurStack);
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             }
         }
     }
@@ -4004,8 +4004,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-	kStop = 0,
-	kContinue = 1
+	Stop = 0,
+	Continue = 1
 };
 }
 
@@ -4119,7 +4119,7 @@ BSContainer::ForEachResult DumpRunningStacksFunctor::operator()(
 	{
 		akStack.pPtr->DumpDebugInfo(*pLogger);
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }
 }
@@ -4252,7 +4252,7 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kContinue = 1  // src: reasoned name
+        Continue = 1  // src: reasoned name
     };
 }
 
@@ -4327,7 +4327,7 @@ namespace BSScript
                         script->PreSave(*saveLoad);
                 }
 
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             }
         }
     }
@@ -4426,8 +4426,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4694,7 +4694,7 @@ namespace BSScript
                     const IVirtualMachine* pLogger = pVM;
                     pLogger->PostCachedErrorToLogger(CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::kError);
                 }
-                return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+                return bSuccess ? BSContainer::Continue : BSContainer::Stop;
             }
         }
     }
@@ -4852,8 +4852,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -4869,8 +4869,8 @@ public:
     BSContainer::ForEachResult ForEach(Functor& arFunctor) const
     {
         const T* pElements = QData();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::kContinue; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::Continue; ++i)
             eResult = arFunctor(pElements[i]);
         return eResult;
     }
@@ -4917,7 +4917,7 @@ namespace BSScript
                 BSContainer::ForEachResult operator()(const AttachedScript& arScript)
                 {
                     WriteObjectToDisk(arScript.QObject());
-                    return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+                    return bSuccess ? BSContainer::Continue : BSContainer::Stop;
                 }
 
             private:
@@ -4952,7 +4952,7 @@ namespace BSScript
                 WriteSingleObjectFunctor kfunctor(pData0, pData8, pData18, pData10, akObjHandle);
                 akList.ForEach(kfunctor);
                 bSuccess = bSuccess && kfunctor.bSuccess;
-                return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+                return bSuccess ? BSContainer::Continue : BSContainer::Stop;
             }
         }
     }
@@ -4997,8 +4997,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5032,7 +5032,7 @@ namespace BSScript
             BSContainer::ForEachResult WriteSuspendedStackFunctor::operator()(const SuspendedStack& akStack)
             {
                 bSuccess = bSuccess && akStack.WriteStack(*rkStorage, *kSaveLoadInterface);
-                return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+                return bSuccess ? BSContainer::Continue : BSContainer::Stop;
             }
         }
     }

@@ -1193,8 +1193,8 @@ public:
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -1262,11 +1262,11 @@ public:
 // src: PC_PDB_2019 0x1408b1830
 BSContainer::ForEachResult Unknown::BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_5f967448(const Unknown_Lambda& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (const BSPathingNode *it = begin(), *last = end(); it != last && result == BSContainer::kContinue; ++it) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (const BSPathingNode *it = begin(), *last = end(); it != last && result == BSContainer::Continue; ++it) {
         uint32_t index = functor.pathLocationArray->Add(it->Location);
         (*functor.pathLocationArray)[index].ClearTriangleData();
-        result = BSContainer::kContinue;
+        result = BSContainer::Continue;
     }
     return result;
 }

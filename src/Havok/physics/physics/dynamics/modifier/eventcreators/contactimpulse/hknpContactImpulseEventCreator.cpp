@@ -210,7 +210,7 @@ struct hknpContactJacobianInfo
 
 struct hknpContactImpulseEvent : public hkCommand
 {
-    enum Status { STATUS_STARTED = 1, STATUS_FINISHED = 2, STATUS_CONTINUED = 3, STATUS_NONE = 4 };
+    enum Status { STATUS_STARTED = 1, STATUS_FINISHED = 2, STATUS_CONTINUED = 3, STATUS_IMMEDIATE = 4 };
 
     hknpContactImpulseEvent(hknpBodyId idA, hknpBodyId idB)
         : hkCommand(3, 3, sizeof(hknpContactImpulseEvent))
@@ -307,7 +307,7 @@ void hknpContactImpulseEventCreator::postContactSolve(const hknpSimulationThread
         else if (isImpulseApplied)
         {
             hknpContactImpulseEvent event(bodyIdA, bodyIdB);
-            event.m_status = hknpContactImpulseEvent::STATUS_NONE;
+            event.m_status = hknpContactImpulseEvent::STATUS_IMMEDIATE;
             event.m_contactImpulses = impulses;
             event.m_frictionFactor = frictionFactor;
             event.m_jacobianInfo.m_contactJacobian = input.m_contactJacobian;

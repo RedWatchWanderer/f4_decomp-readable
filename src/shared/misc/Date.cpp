@@ -208,8 +208,8 @@ uint16_t Date_GetDayOfTheWeek_Date::Date_GetDayOfTheWeek() const
 
 // @f4 0x1401ce4a0  shared/misc/Date.cpp:159
 namespace ns_Date_IsHoliday {
-enum CALENDAR_MONTH { MONTH_FIRST=0 };
-enum HOLIDAY { HOLIDAY_NONE=-1,HOLIDAY_FIRST=0,HOLIDAY_COUNT=15 };
+enum CALENDAR_MONTH { MONTH_NONE=0 };
+enum HOLIDAY { HOLIDAY_NONE=-1,HOLIDAY_NEW_LIFE_FESTIVAL=0,HOLIDAY_COUNT=15 };
 struct FullDate { CALENDAR_MONTH month;unsigned short sDay; };
 extern FullDate Date_Holidays[15];
 class Date {
@@ -218,7 +218,7 @@ public:
  static FullDate CalculateFullDate(unsigned short);
  static FullDate GetHolidayDate(HOLIDAY holiday) {
   FullDate date;
-  date.month=MONTH_FIRST;date.sDay=0;
+  date.month=MONTH_NONE;date.sDay=0;
   if(holiday<HOLIDAY_COUNT) { date.month=Date_Holidays[holiday].month;date.sDay=Date_Holidays[holiday].sDay; }
   return date;
  }

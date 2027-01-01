@@ -17,7 +17,7 @@
 #include "types/BSVirtualPathingNode.h"
 
 // @f4 0x142524870  bspathfinding/BSPathBuilder.cpp:1061
-enum RAYCASTPATH_RESULT { Pending, Success, Failure };
+enum RAYCASTPATH_RESULT { RCP_NONE, RCP_SUCCESS, RCP_FAILED };
 
 struct FindTriangleForLocationFilter {
   virtual ~FindTriangleForLocationFilter() {}
@@ -88,7 +88,7 @@ extern void IPathBuilderTracker_Warning(IPathBuilderTracker *, const char *, ...
 
 class BSPathing {
 public:
-  enum FIND_CLOSEST_EDGES_RESULT { NoEdges, FIND_CLOSEST_EDGES_ONTRI, EdgesFound };
+  enum FIND_CLOSEST_EDGES_RESULT { FIND_CLOSEST_EDGES_NONE, FIND_CLOSEST_EDGES_ONTRI, FIND_CLOSEST_EDGES_OK };
   FIND_CLOSEST_EDGES_RESULT
   FindClosestEdges(BSPathingLocation &, unsigned char, unsigned,
                    BSScrapArray<BSNavmeshEdgeLocation> &);
@@ -118,7 +118,7 @@ class BSPathBuilder : public IPathBuilder {
       BSPathingLocation goalCopy;
       BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&goalCopy, node.Location));
       break;
-    case BSPathing::EdgesFound: {
+    case BSPathing::FIND_CLOSEST_EDGES_OK: {
       float closest = FLT_MAX;
       unsigned best = ~0u;
       for (unsigned i = 0; i < aRetEdges.size; ++i) {
@@ -132,7 +132,7 @@ class BSPathBuilder : public IPathBuilder {
         }
       }
       if (best == ~0u)
-        return Failure;
+        return RCP_FAILED;
       BSNavmeshEdgeLocation &edge = aRetEdges[best];
       ScopedPathingLocation retPathLoc(edge.Location, edge.pNavMeshInfo,
                                        edge.usTriangle);
@@ -141,9 +141,9 @@ class BSPathBuilder : public IPathBuilder {
       break;
     }
     default:
-      return Failure;
+      return RCP_FAILED;
     }
-    return Success;
+    return RCP_SUCCESS;
   }
   RAYCASTPATH_RESULT
   BuildPathFromNavMeshSearchGoal(unsigned, BSScrapArray<BSPathingNode> &,
@@ -174,7 +174,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathFromNavMeshSearchGoal(
         BSPathingLocation_operator_assign(&node.Location, exitLoc);
         BSPathingLocation retPathLoc;
         BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&retPathLoc, exitLoc));
-        return Success;
+        return RCP_SUCCESS;
       }
     }
   }
@@ -183,7 +183,7 @@ resolveGoal:
     FindTriangleForLocationTraversableFilter filter(
         spRequest->ActorAttributes.ucTraversalFlags, 0, 64.0f);
     if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&node.Location, filter))
-      return Failure;
+      return RCP_FAILED;
     if (BSPathingLocation_HasNavMeshData(&node.Location)) {
       BSPathingLocation retPathLoc;
       BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&retPathLoc, node.Location));
@@ -193,7 +193,7 @@ resolveGoal:
     }
   } else {
     IPathBuilderTracker_Error(&tracker(), "Could not find a valid goal triangle for the search");
-    return Failure;
+    return RCP_FAILED;
   }
-  return Success;
+  return RCP_SUCCESS;
 }

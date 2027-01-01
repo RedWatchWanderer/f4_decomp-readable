@@ -2064,11 +2064,11 @@ struct ScriptType
     enum Kind
     {
         kNone = 0,
-        kString = 2,
-        kInteger = 3,
-        kFloat = 4,
-        kBoolean = 5,
-        kVariable = 6,
+        kText = 2,
+        kComment = 3,
+        kDecl = 4,
+        kCData = 5,
+        kDocType = 6,
         kVariableArray = 16
     };
 
@@ -2088,7 +2088,7 @@ struct ScriptType
     static ScriptType ForParameter(Kind kind)
     {
         if (kind == kVariableArray) {
-            ScriptType element(kVariable);
+            ScriptType element(kDocType);
             return element.AsArray();
         }
         return ScriptType(kind);
@@ -2291,7 +2291,7 @@ inline NativeFunction* ConstructLatentFunction1(NativeFunction* function, const 
                                                 NativeCallback callback, const void* baseDispatch,
                                                 const void* dispatch, ScriptType::Kind result, ScriptType::Kind first)
 {
-    ConstructFunction1(function, name, scriptClass, callback, baseDispatch, ScriptType::kBoolean, first);
+    ConstructFunction1(function, name, scriptClass, callback, baseDispatch, ScriptType::kCData, first);
     function->dispatch = dispatch;
     function->returnType = ScriptType(result);
     function->isLatent = true;
@@ -2361,7 +2361,7 @@ inline NativeFunction* ConstructLatentFunction2(NativeFunction* function, const 
                                                 NativeCallback callback, const void* baseDispatch,
                                                 const void* dispatch, ScriptType::Kind result, ScriptType::Kind first, ScriptType::Kind second)
 {
-    ConstructFunction2(function, name, scriptClass, callback, baseDispatch, ScriptType::kBoolean, first, second);
+    ConstructFunction2(function, name, scriptClass, callback, baseDispatch, ScriptType::kCData, first, second);
     function->dispatch = dispatch;
     function->returnType = ScriptType(result);
     function->isLatent = true;
@@ -2385,19 +2385,19 @@ void GameScript_BindScriptObjectToScript(IVirtualMachine*& apVM)
     context.Enter(0x17);
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_BSScript_Object_void_TESForm_ctor, "AddInventoryEventFilter", "ScriptObject", GameScript_mem_ScriptObject_AddInventoryEventFilter, apVM));
     apVM->SetCallableFromTasklets("ScriptObject", "AddInventoryEventFilter", true);
-    apVM->BindNativeMethod(NewLatentFunction2("CallFunction", "ScriptObject", GameScript_latentMem_ScriptObject_CallFunction, BSScript_NativeFunction2_vftable_Object_bool_ArrayWrapper_Variable, BSScript_NativeLatentFunction2_vftable_ArrayWrapper, ScriptType::kVariable, ScriptType::kString, ScriptType::kVariableArray));
+    apVM->BindNativeMethod(NewLatentFunction2("CallFunction", "ScriptObject", GameScript_latentMem_ScriptObject_CallFunction, BSScript_NativeFunction2_vftable_Object_bool_ArrayWrapper_Variable, BSScript_NativeLatentFunction2_vftable_ArrayWrapper, ScriptType::kDocType, ScriptType::kText, ScriptType::kVariableArray));
     apVM->SetCallableFromTasklets("ScriptObject", "CallFunction", true);
-    apVM->BindNativeMethod(NewFunction2("CallFunctionNoWait", "ScriptObject", GameScript_mem_ScriptObject_CallFunctionNoWait, BSScript_NativeFunction2_vftable_Object_BSFixedString_ArrayWrapper_Variable, ScriptType::kNone, ScriptType::kString, ScriptType::kVariableArray));
+    apVM->BindNativeMethod(NewFunction2("CallFunctionNoWait", "ScriptObject", GameScript_mem_ScriptObject_CallFunctionNoWait, BSScript_NativeFunction2_vftable_Object_BSFixedString_ArrayWrapper_Variable, ScriptType::kNone, ScriptType::kText, ScriptType::kVariableArray));
     apVM->SetCallableFromTasklets("ScriptObject", "CallFunctionNoWait", true);
-    apVM->BindNativeMethod(NewFunction1("CancelTimer", "ScriptObject", GameScript_mem_ScriptObject_CancelTimer, BSScript_NativeFunction1_BSScript_Object_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction1("CancelTimer", "ScriptObject", GameScript_mem_ScriptObject_CancelTimer, BSScript_NativeFunction1_BSScript_Object_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kComment));
     apVM->SetCallableFromTasklets("ScriptObject", "CancelTimer", true);
-    apVM->BindNativeMethod(NewFunction1("CancelTimerGameTime", "ScriptObject", GameScript_mem_ScriptObject_CancelTimerGameTime, BSScript_NativeFunction1_BSScript_Object_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction1("CancelTimerGameTime", "ScriptObject", GameScript_mem_ScriptObject_CancelTimerGameTime, BSScript_NativeFunction1_BSScript_Object_void_unsigned_int_vftable, ScriptType::kNone, ScriptType::kComment));
     apVM->SetCallableFromTasklets("ScriptObject", "CancelTimerGameTime", true);
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_Object_BSFixedString, "CastAs", "ScriptObject", GameScript_mem_ScriptObject_CastAs, apVM));
     apVM->SetCallableFromTasklets("ScriptObject", "CastAs", true);
-    apVM->BindNativeMethod(NewLatentFunction1("GetPropertyValue", "ScriptObject", GameScript_latentMem_ScriptObject_GetPropertyValue, BSScript_NativeFunction1_BSScript_Object_bool_BSFixedString_vftable, BSScript_NativeLatentFunction1_vftable_Object, ScriptType::kVariable, ScriptType::kString));
+    apVM->BindNativeMethod(NewLatentFunction1("GetPropertyValue", "ScriptObject", GameScript_latentMem_ScriptObject_GetPropertyValue, BSScript_NativeFunction1_BSScript_Object_bool_BSFixedString_vftable, BSScript_NativeLatentFunction1_vftable_Object, ScriptType::kDocType, ScriptType::kText));
     apVM->SetCallableFromTasklets("ScriptObject", "GetPropertyValue", true);
-    apVM->BindNativeMethod(NewFunction0("IsBoundGameObjectAvailable", "ScriptObject", GameScript_mem_ScriptObject_IsBoundGameObjectAvailable, BSScript_NativeFunction0_BSScript_Object_bool_vftable, ScriptType::kBoolean));
+    apVM->BindNativeMethod(NewFunction0("IsBoundGameObjectAvailable", "ScriptObject", GameScript_mem_ScriptObject_IsBoundGameObjectAvailable, BSScript_NativeFunction0_BSScript_Object_bool_vftable, ScriptType::kCData));
     apVM->SetCallableFromTasklets("ScriptObject", "IsBoundGameObjectAvailable", true);
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction2_ctor_Object_bool_TESObjectREFR_BSFixedString, "RegisterForAnimationEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForAnimationEvent, apVM));
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForAnimationEvent", true);
@@ -2421,7 +2421,7 @@ void GameScript_BindScriptObjectToScript(IVirtualMachine*& apVM)
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForLooksMenuEvent", true);
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction4_ctor_Object_TESForm, "RegisterForMagicEffectApplyEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent, apVM));
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForMagicEffectApplyEvent", true);
-    apVM->BindNativeMethod(NewFunction1("RegisterForMenuOpenCloseEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent, BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_vftable, ScriptType::kNone, ScriptType::kString));
+    apVM->BindNativeMethod(NewFunction1("RegisterForMenuOpenCloseEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent, BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_vftable, ScriptType::kNone, ScriptType::kText));
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForMenuOpenCloseEvent", true);
     apVM->BindNativeMethod(NewFunction0("RegisterForPlayerSleep", "ScriptObject", GameScript_mem_ScriptObject_RegisterForPlayerSleep, BSScript_NativeFunction0_BSScript_Object_void_vftable, ScriptType::kNone));
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForPlayerSleep", true);
@@ -2433,23 +2433,23 @@ void GameScript_BindScriptObjectToScript(IVirtualMachine*& apVM)
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForRadiationDamageEvent", true);
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction2_ctor_Object_bool, "RegisterForRemoteEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForRemoteEvent, apVM));
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForRemoteEvent", true);
-    apVM->BindNativeMethod(NewFunction2("RegisterForTrackedStatsEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent, BSScript_NativeFunction2_BSScript_Object_void_BSFixedString_int_vftable, ScriptType::kNone, ScriptType::kString, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction2("RegisterForTrackedStatsEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent, BSScript_NativeFunction2_BSScript_Object_void_BSFixedString_int_vftable, ScriptType::kNone, ScriptType::kText, ScriptType::kComment));
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForTrackedStatsEvent", true);
-    apVM->BindNativeMethod(NewFunction1("RegisterForTutorialEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForTutorialEvent, BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_vftable, ScriptType::kNone, ScriptType::kString));
+    apVM->BindNativeMethod(NewFunction1("RegisterForTutorialEvent", "ScriptObject", GameScript_mem_ScriptObject_RegisterForTutorialEvent, BSScript_NativeFunction1_BSScript_Object_void_BSFixedString_vftable, ScriptType::kNone, ScriptType::kText));
     apVM->SetCallableFromTasklets("ScriptObject", "RegisterForTutorialEvent", true);
     apVM->BindNativeMethod(NewFunction0("RemoveAllInventoryEventFilters", "ScriptObject", GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters, BSScript_NativeFunction0_BSScript_Object_void_vftable, ScriptType::kNone));
     apVM->SetCallableFromTasklets("ScriptObject", "RemoveAllInventoryEventFilters", true);
     apVM->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_BSScript_Object_void_TESForm_ctor, "RemoveInventoryEventFilter", "ScriptObject", GameScript_mem_ScriptObject_RemoveInventoryEventFilter, apVM));
     apVM->SetCallableFromTasklets("ScriptObject", "RemoveInventoryEventFilter", true);
-    apVM->BindNativeMethod(NewFunction2("SendCustomEvent", "ScriptObject", GameScript_mem_ScriptObject_SendCustomEvent, BSScript_NativeFunction2_vftable_Object_BSFixedString_ArrayWrapper_Variable, ScriptType::kNone, ScriptType::kString, ScriptType::kVariableArray));
+    apVM->BindNativeMethod(NewFunction2("SendCustomEvent", "ScriptObject", GameScript_mem_ScriptObject_SendCustomEvent, BSScript_NativeFunction2_vftable_Object_BSFixedString_ArrayWrapper_Variable, ScriptType::kNone, ScriptType::kText, ScriptType::kVariableArray));
     apVM->SetCallableFromTasklets("ScriptObject", "SendCustomEvent", true);
-    apVM->BindNativeMethod(NewLatentFunction2("SetPropertyValue", "ScriptObject", GameScript_latentMem_ScriptObject_SetPropertyValue, BSScript_NativeFunction2_vftable_Object_bool_Variable, BSScript_NativeLatentFunction2_vftable_Object_Variable, ScriptType::kNone, ScriptType::kString, ScriptType::kVariable));
+    apVM->BindNativeMethod(NewLatentFunction2("SetPropertyValue", "ScriptObject", GameScript_latentMem_ScriptObject_SetPropertyValue, BSScript_NativeFunction2_vftable_Object_bool_Variable, BSScript_NativeLatentFunction2_vftable_Object_Variable, ScriptType::kNone, ScriptType::kText, ScriptType::kDocType));
     apVM->SetCallableFromTasklets("ScriptObject", "SetPropertyValue", true);
-    apVM->BindNativeMethod(NewFunction2("SetPropertyValueNoWait", "ScriptObject", GameScript_mem_ScriptObject_SetPropertyValueNoWait, BSScript_NativeFunction2_vftable_Object_BSFixedString_Variable, ScriptType::kNone, ScriptType::kString, ScriptType::kVariable));
+    apVM->BindNativeMethod(NewFunction2("SetPropertyValueNoWait", "ScriptObject", GameScript_mem_ScriptObject_SetPropertyValueNoWait, BSScript_NativeFunction2_vftable_Object_BSFixedString_Variable, ScriptType::kNone, ScriptType::kText, ScriptType::kDocType));
     apVM->SetCallableFromTasklets("ScriptObject", "SetPropertyValueNoWait", true);
-    apVM->BindNativeMethod(NewFunction2("StartTimer", "ScriptObject", GameScript_mem_ScriptObject_StartTimer, BSScript_NativeFunction2_BSScript_Object_void_float_unsigned_int_vftable, ScriptType::kNone, ScriptType::kFloat, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction2("StartTimer", "ScriptObject", GameScript_mem_ScriptObject_StartTimer, BSScript_NativeFunction2_BSScript_Object_void_float_unsigned_int_vftable, ScriptType::kNone, ScriptType::kDecl, ScriptType::kComment));
     apVM->SetCallableFromTasklets("ScriptObject", "StartTimer", true);
-    apVM->BindNativeMethod(NewFunction2("StartTimerGameTime", "ScriptObject", GameScript_mem_ScriptObject_StartTimerGameTime, BSScript_NativeFunction2_BSScript_Object_void_float_unsigned_int_vftable, ScriptType::kNone, ScriptType::kFloat, ScriptType::kInteger));
+    apVM->BindNativeMethod(NewFunction2("StartTimerGameTime", "ScriptObject", GameScript_mem_ScriptObject_StartTimerGameTime, BSScript_NativeFunction2_BSScript_Object_void_float_unsigned_int_vftable, ScriptType::kNone, ScriptType::kDecl, ScriptType::kComment));
     apVM->SetCallableFromTasklets("ScriptObject", "StartTimerGameTime", true);
     apVM->BindNativeMethod(NewFunction0("UnregisterForAllEvents", "ScriptObject", GameScript_mem_ScriptObject_UnregisterForAllEvents, BSScript_NativeFunction0_BSScript_Object_void_vftable, ScriptType::kNone));
     apVM->SetCallableFromTasklets("ScriptObject", "UnregisterForAllEvents", true);

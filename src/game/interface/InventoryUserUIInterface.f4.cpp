@@ -43,8 +43,8 @@ class TESForm;
 // src: reasoned name (the enumerators: 0 is not equipped, 1 is equipped)
 enum EQUIP_TYPE
 {
-    EQUIP_TYPE_NONE = 0,
-    EQUIP_TYPE_EQUIPPED = 1
+    ET_NONE = 0,
+    ET_EQUIPPED = 1
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -287,7 +287,7 @@ public:
 EQUIP_TYPE InventoryUserUIInterfaceEntry::GetEquipState(const BSPointerHandle<TESObjectREFR>& ahInventoryRef,
     bool aCheckTempUnequippedItems) const
 {
-    EQUIP_TYPE equipResult = EQUIP_TYPE_NONE;
+    EQUIP_TYPE equipResult = ET_NONE;
     // Look the inventory owner up; the reference is dropped on the way out.
     // Q14: the lookup goes through an inline helper into a second holder; one owning holder handed straight to
     // the lookup is re-read from the stack at the end and keeps one saved register less (333 bytes).
@@ -304,10 +304,10 @@ EQUIP_TYPE InventoryUserUIInterfaceEntry::GetEquipState(const BSPointerHandle<TE
                     BGSInventoryInterface::EquippedItemData equippedItemData;
                     BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetEquippedItemData(hInvHandle.uiID, usStackIndexA[0], equippedItemData);
                     if (equippedItemData.bShouldEquip)
-                        equipResult = EQUIP_TYPE_EQUIPPED;
+                        equipResult = ET_EQUIPPED;
                 }
                 // Otherwise the stack itself tells.
-                if (equipResult == EQUIP_TYPE_NONE)
+                if (equipResult == ET_NONE)
                     equipResult = PipboyInventoryUtils::GetEquipState(pitem, pstack);
             }
         }
@@ -1511,7 +1511,7 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 template <class T>
 class BSTArrayIterator
@@ -1542,10 +1542,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         while (current != last) {
             result = visit(*current);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -1779,7 +1779,7 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 template <class T>
 class BSTArrayIterator
@@ -1810,10 +1810,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         while (current != last) {
             result = visit(*current);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -2707,8 +2707,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2892,7 +2892,7 @@ struct InventoryStackGrouper
         }
 
         ++rStackIndex;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2901,9 +2901,9 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<InventoryStackGrouper>(
     const InventoryStackGrouper& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const Stack* pStack = spStackData.pPtr;
-    while (eResult == BSContainer::kContinue)
+    while (eResult == BSContainer::Continue)
     {
         if (!pStack)
         {

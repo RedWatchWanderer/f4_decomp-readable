@@ -2006,7 +2006,7 @@ public:
 
 // src: modding community
 enum BSEventNotifyControl {
-    kContinue
+    Continue
 };
 
 // src: PC_PDB_2019 0x14127aca0
@@ -2151,7 +2151,7 @@ BSEventNotifyControl PowerArmorGeometry::ProcessEvent(const ExitPowerArmor::Even
     this->GetRenderer(HUDRainRendererName())->Release();
     spdbHUDRain = nullptr;
     spPipboyPAGlass = nullptr;
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor
 
@@ -6960,8 +6960,8 @@ namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6990,10 +6990,10 @@ public:
         Page* pcurr = pHead;
         const T* pobj = (const T*)pCurrHeadPos;
         const T* pend = pcurr->cBuffer + N;
-        BSContainer::ForEachResult eresult = BSContainer::kContinue;
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
         unsigned int uinumObj = Size;
         while (uinumObj--) {
-            if (eresult != BSContainer::kContinue)
+            if (eresult != BSContainer::Continue)
                 break;
             eresult = aFunctor(*pobj);
             ++pobj;
@@ -7023,7 +7023,7 @@ struct FindKeyLambda
     BSContainer::ForEachResult operator()(const ThrottleMessageData& data)
     {
         *found = data.pKey == *key;
-        return *found ? BSContainer::kStop : BSContainer::kContinue;
+        return *found ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool* found;           // 00
@@ -10654,7 +10654,7 @@ namespace ns_BSTValueEventSink_CurrentRadiationSourceCount_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
 
-enum CopyEventDataAction { kCopyOnly = 0, kClearEventReceived = 1, kClearValue = 2 };
+enum CopyEventDataAction { DO_NOT_CLEAR = 0, CLEAR_EVENT_RECEIVED_FLAG = 1, CLEAR_EVENT_VALUE = 2 };
 
 // True when the masked action still carries the flag's bit.
 inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFlag)
@@ -10711,10 +10711,10 @@ BSTValueEventSink<CurrentRadiationSourceCount>::CopyEventData(CopyEventDataActio
 {
     BSAutoLock<BSSpinLock> lock(DataLock);
     BSTEventValueData result(EventDataStruct);
-    if (IsActionSet(eActionFlag, kClearEventReceived)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_RECEIVED_FLAG)) {
         EventDataStruct.EventReceived = false;
     }
-    if (IsActionSet(eActionFlag, kClearValue)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_VALUE)) {
         EventDataStruct.OptionalValue.Reset();
     }
     return result;
@@ -12860,8 +12860,8 @@ int BSTGlobalEvent_EventSource_PowerArmorLightData_ProcessEvent(void* source, vo
 namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -12912,7 +12912,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RequestHUDModesEvent >::Process
         BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_ProcessEvent
 
@@ -12920,8 +12920,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RequestHUDModesEvent >::Process
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PipboyLightEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -12970,7 +12970,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLigh
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PipboyLightEvent
 

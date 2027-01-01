@@ -785,7 +785,7 @@ namespace Scaleform
         public:
             enum LoadConstants
             {
-                LoadWaitCompletion = 0x00010000,
+                LoadImageFiles = 0x00010000,
                 LoadQuietOpen = 0x00200000
             };
         };
@@ -827,7 +827,7 @@ namespace Scaleform
             : Task(Id_MovieDataLoad), pLoadStates((*reinterpret_cast<const void* const**>(this) = Scaleform_GFx_MoviePreloadTask_vftable, (LoadStates*)0)), Url(url), Done(0)
         {
             pLoadStates = *new LoadStates(pmovieRoot->pMainMovieDef->pLoaderImpl, pmovieRoot->mStateBag.GetStateBagImpl());
-            LoadFlags = (pmovieRoot->pMainMovieDef->GetLoadFlags() & ~3u) | Loader::LoadWaitCompletion;
+            LoadFlags = (pmovieRoot->pMainMovieDef->GetLoadFlags() & ~3u) | Loader::LoadImageFiles;
             if (quietOpen)
                 LoadFlags |= Loader::LoadQuietOpen;
 

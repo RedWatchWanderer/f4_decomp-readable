@@ -11,8 +11,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -79,10 +79,10 @@ public:
     {
         for (EffectItem* pItem : *this)
         {
-            if (aFunctor(pItem) == BSContainer::kStop)
-                return BSContainer::kStop;
+            if (aFunctor(pItem) == BSContainer::Stop)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -176,7 +176,7 @@ struct AddEffectMagnitude
                 fTotal += pEffect->GetMagnitude() * (float)(iDuration > 1 ? iDuration : 1);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -195,5 +195,5 @@ BSContainer::ForEachResult lambda_a2ad2d38d737966876fc69c69aeaa0d5::operator()(E
         AddEffectMagnitude AddEffect = { fTotal };
         apEnchantment->listOfEffects.ForEach(AddEffect);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

@@ -530,57 +530,57 @@ extern int bnet_impl_StringUtil_AsciiCaseCompare(const char* left, const char* r
 
 enum class Language
 {
-    ChineseSimplified,
-    ChineseTraditional,
-    English,
-    French,
-    German,
-    Italian,
-    Japanese,
-    Korean,
-    LatinAmericanSpanish,
-    Polish,
-    Portuguese,
-    BrazilianPortuguese,
-    Russian,
-    Spanish,
-    Turkish,
-    Unknown
+    CHINESE_SIMPLIFIED,
+    CHINESE_TRADITIONAL,
+    ENGLISH,
+    FRENCH,
+    GERMAN,
+    ITALIAN,
+    JAPANESE,
+    KOREAN,
+    LATIN_AMERICAN_SPANISH,
+    POLISH,
+    PORTUGUESE,
+    PORTUGUESE_BRAZIL,
+    RUSSIAN,
+    SPANISH,
+    TURKISH,
+    UNKNOWN_LANGUAGE
 };
 
 Language bnet_LanguageStringToEnum(const char* name)
 {
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "zh-CN") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Chinese, Simplified") == 0)
-        return Language::ChineseSimplified;
+        return Language::CHINESE_SIMPLIFIED;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "zh-TW") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Chinese, Traditional") == 0)
-        return Language::ChineseTraditional;
+        return Language::CHINESE_TRADITIONAL;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "en") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "English") == 0)
-        return Language::English;
+        return Language::ENGLISH;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "fr") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "French") == 0)
-        return Language::French;
+        return Language::FRENCH;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "de") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "German") == 0)
-        return Language::German;
+        return Language::GERMAN;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "it") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Italian") == 0)
-        return Language::Italian;
+        return Language::ITALIAN;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "ja") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Japanese") == 0)
-        return Language::Japanese;
+        return Language::JAPANESE;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "ko") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Korean") == 0)
-        return Language::Korean;
+        return Language::KOREAN;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "es-419") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Latin American Spanish") == 0)
-        return Language::LatinAmericanSpanish;
+        return Language::LATIN_AMERICAN_SPANISH;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "pl") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Polish") == 0)
-        return Language::Polish;
+        return Language::POLISH;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "pt") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Portuguese") == 0)
-        return Language::Portuguese;
+        return Language::PORTUGUESE;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "pt-BR") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Portuguese-Brazil") == 0)
-        return Language::BrazilianPortuguese;
+        return Language::PORTUGUESE_BRAZIL;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "ru") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Russian") == 0)
-        return Language::Russian;
+        return Language::RUSSIAN;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "es") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Spanish") == 0)
-        return Language::Spanish;
+        return Language::SPANISH;
     if (bnet_impl_StringUtil_AsciiCaseCompare(name, "tr") == 0 || bnet_impl_StringUtil_AsciiCaseCompare(name, "Turkish") == 0)
-        return Language::Turkish;
-    return Language::Unknown;
+        return Language::TURKISH;
+    return Language::UNKNOWN_LANGUAGE;
 }
 }   // namespace ns_bnet_LanguageStringToEnum
 
@@ -7753,10 +7753,10 @@ namespace bnet
 {
 enum AuthScheme
 {
-    AuthScheme_Xb1,
-    AuthScheme_Ps4,
-    AuthScheme_Steam,
-    AuthScheme_Google
+    DURANGO,
+    ORBIS,
+    STEAM,
+    GOOGLE
 };
 }
 
@@ -7772,10 +7772,10 @@ Url BuildUrl(AuthScheme scheme)
     const char* name;
     switch (scheme)
     {
-    case AuthScheme_Xb1: name = "xb1"; break;
-    case AuthScheme_Ps4: name = "ps4"; break;
-    case AuthScheme_Steam: name = "steam"; break;
-    case AuthScheme_Google: name = "google"; break;
+    case DURANGO: name = "xb1"; break;
+    case ORBIS: name = "ps4"; break;
+    case STEAM: name = "steam"; break;
+    case GOOGLE: name = "google"; break;
     default: name = ""; break;
     }
     bnet_Url_AppendPath(&url, name);

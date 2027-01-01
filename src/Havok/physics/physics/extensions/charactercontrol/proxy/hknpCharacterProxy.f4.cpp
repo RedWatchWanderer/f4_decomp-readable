@@ -324,9 +324,9 @@ class hknpWorld
 public:
     enum AdditionMode
     {
-        ADD_BODY_NOW = 0,
-        ADD_BODY_IN_NEXT_STEP = 1,
-        DO_NOT_ADD_BODY = 2,
+        DO_NOT_ADD_BODY = 0,
+        ADD_BODY_NOW = 1,
+        ADD_BODY_IN_NEXT_STEP = 2,
     };
 
     enum AdditionFlagsEnum
@@ -401,7 +401,7 @@ void hknpCharacterProxyInternals::addPhantom()
     hknpMotionCinfo minfo;
     minfo.initializeAsKeyFramed(&binfo, 1);
 
-    m_bodyId = m_world->createRigidBody(binfo, minfo, hknpWorld::DO_NOT_ADD_BODY, hknpWorld::AdditionFlags(0));
+    m_bodyId = m_world->createRigidBody(binfo, minfo, hknpWorld::ADD_BODY_IN_NEXT_STEP, hknpWorld::AdditionFlags(0));
     addCharacterProperty();
 }
 }   // namespace ns_hknpCharacterProxyInternals_addPhantom

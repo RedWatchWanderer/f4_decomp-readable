@@ -227,7 +227,7 @@ extern bool ScreenSplatter_bEnabled;
 extern unsigned iBloodSplatterMaxCount_uValue_str, ScreenSplatter_uiCount;
 extern float fBloodSplatterDuration_uValue_str;
 extern NiNode* ScreenSplatter_spRoot;
-enum ScreenSplatterType { Blood };
+enum ScreenSplatterType { SCREENSPLATTER_BLOOD };
 class ScreenSplatter {
 public:
     static void Activate(unsigned, float, ScreenSplatterType);

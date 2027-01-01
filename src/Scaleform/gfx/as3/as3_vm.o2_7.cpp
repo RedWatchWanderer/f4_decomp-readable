@@ -1306,10 +1306,10 @@ public:
         kUInt,
         kNumber,
         kThunk,
+        kMethodInd,
         kVTableInd,
         kInstanceTraits,
         kClassTraits,
-        kMethodInd,
         kString,
         kNamespace,
         kObject,
@@ -1343,7 +1343,7 @@ public:
     Value(const Value& other)
         : Flags(other.Flags), pWeakProxy(other.pWeakProxy), value(other.value)
     {
-        if (other.GetKind() > kMethodInd)
+        if (other.GetKind() > kClassTraits)
         {
             if (other.IsWeakRef())
             {
@@ -1438,7 +1438,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct WeakProxy { int RefCount; };
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
     enum { kKindMask = 0x1f, kWeakRefMask = 0x200 };
     union VU {
         VU() {}
@@ -1449,7 +1449,7 @@ public:
     void SetBool(bool v);
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
     void SetKind(KindType k) { Flags = (Flags & ~kKindMask) | k; }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void ReleaseWeakRef() {
         WeakProxy* p = Bonus.pWeakProxy;
@@ -4762,7 +4762,7 @@ namespace Scaleform
 					kUndefined = 0,
 					kBoolean = 1,
 					kInt = 2,
-					kNamespace = 9,
+					kClassTraits = 9,
 					kKindMask = 0x1f
 				};
 				enum { kWeakRef = 0x200 };
@@ -4779,7 +4779,7 @@ namespace Scaleform
 				};
 
 				KindType GetKind() const { return (KindType)(Flags & kKindMask); }
-				bool IsRefCounted() const { return GetKind() > kNamespace; }
+				bool IsRefCounted() const { return GetKind() > kClassTraits; }
 				bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 				void SetKind(KindType k) { Flags = (Flags & ~kKindMask) | k; }
 
@@ -5618,7 +5618,7 @@ public:
     enum KindType {
         kUndefined = 0,
         kUInt = 3,
-        kNamespace = 10
+        kString = 10
     };
 
     struct VU {
@@ -7309,10 +7309,10 @@ namespace Code
 // src: public AVM2 opcode values and reasoned names for the register specializations
 enum OpCode
 {
-    op_inclocal_i_optimized = 0x0a,
-    op_declocal_i_optimized = 0x0b,
-    op_inclocal_u_optimized = 0x37,
-    op_declocal_u_optimized = 0x38,
+    op_inclocal_ti = 0x0a,
+    op_declocal_ti = 0x0b,
+    op_inclocal_tu = 0x37,
+    op_declocal_tu = 0x38,
     op_setlocal = 0x63,
     op_convert_i = 0x73,
     op_convert_u = 0x74,
@@ -7596,11 +7596,11 @@ bool Tracer::SubstituteGetlocal(UPInt& bcp, UPInt ccp, TR::State& st, int src_re
                     switch (regType)
                     {
                     case Builtin_Int:
-                        PushNewOpCode(op_inclocal_i_optimized, src_reg_num);
+                        PushNewOpCode(op_inclocal_ti, src_reg_num);
                         st.exec_convert_reg_i(src_reg_num);
                         break;
                     case Builtin_UInt:
-                        PushNewOpCode(op_inclocal_u_optimized, src_reg_num);
+                        PushNewOpCode(op_inclocal_tu, src_reg_num);
                         st.exec_convert_reg_u(src_reg_num);
                         break;
                     case Builtin_Number:
@@ -7629,11 +7629,11 @@ bool Tracer::SubstituteGetlocal(UPInt& bcp, UPInt ccp, TR::State& st, int src_re
                     switch (regType)
                     {
                     case Builtin_Int:
-                        PushNewOpCode(op_declocal_i_optimized, src_reg_num);
+                        PushNewOpCode(op_declocal_ti, src_reg_num);
                         st.exec_convert_reg_i(src_reg_num);
                         break;
                     case Builtin_UInt:
-                        PushNewOpCode(op_declocal_u_optimized, src_reg_num);
+                        PushNewOpCode(op_declocal_tu, src_reg_num);
                         st.exec_convert_reg_u(src_reg_num);
                         break;
                     case Builtin_Number:
@@ -8414,7 +8414,7 @@ namespace Instances { namespace fl_display { class DisplayObject : public RefCou
 class AvmDisplayObj
 {
 public:
-    enum AS3ObjPtrType { ObjPtr_Raw = 0, ObjPtr_SPtr = 1 };
+    enum AS3ObjPtrType { Raw = 0, Collectible = 1 };
     void* vtbl;
     SPtr<Instances::fl_display::DisplayObject> pAS3CollectiblePtr;    // +0x08
     Instances::fl_display::DisplayObject* pAS3RawPtr;      // +0x10
@@ -8433,7 +8433,7 @@ public:
 
 void AvmDisplayObj::SwitchAS3ObjPtrType(AS3ObjPtrType t)
 {
-    if (t == ObjPtr_SPtr)
+    if (t == Collectible)
     {
         pAS3CollectiblePtr.SetPtr(GetAS3Obj());
         pAS3RawPtr = 0;
@@ -18014,8 +18014,8 @@ namespace Scaleform
                     enum OpCode
                     {
                         op_iftrue = 0x11,
-                        op_iftrue_tr = 0x33,
-                        op_iffalse_tr = 0x34
+                        op_iftrue_tb = 0x33,
+                        op_iffalse_tb = 0x34
                     };
                 }
 
@@ -18064,7 +18064,7 @@ namespace Scaleform
                 {
                     Tracer& tr = GetTracer();
                     if (tr.IsBooleanType(OpStack.Back()))
-                        tr.PushNewOpCode(opcode == Abc::Code::op_iftrue ? Abc::Code::op_iftrue_tr : Abc::Code::op_iffalse_tr);
+                        tr.PushNewOpCode(opcode == Abc::Code::op_iftrue ? Abc::Code::op_iftrue_tb : Abc::Code::op_iffalse_tb);
                     else
                         tr.PushNewOpCode(opcode);
                     const long offset = Abc::ReadS24(tr.pCode, bcp);
@@ -20996,7 +20996,7 @@ public:
 };
 
 namespace Abc { namespace Code {
-enum OpCode { OP_NewCatch = 90 };
+enum OpCode { op_newcatch = 90 };
 } }
 
 struct Level4;
@@ -21046,7 +21046,7 @@ void State::exec_newcatch(unsigned long v)
 {
     void* sourceValue;
     ArrayDH<Value, 2, ArrayDefaultPolicy>* self = (ArrayDH<Value, 2, ArrayDefaultPolicy>*)this;
-    ((State*)self)->pTracer->PushNewOpCode(Abc::Code::OP_NewCatch, v);
+    ((State*)self)->pTracer->PushNewOpCode(Abc::Code::op_newcatch, v);
 
     sourceValue = (void*)pTracer->CF->pFile->VMRef->TraitsObject->field;
     ArrayDataBase<Value, AllocatorDH<Value, 2>, ArrayDefaultPolicy>* data =
@@ -22292,7 +22292,7 @@ namespace AS3
 class Value
 {
 public:
-    enum KindType { kUndefined = 0, kNull = 1, kInt = 2, kUInt = 3, kNumber = 4 };
+    enum KindType { kUndefined = 0, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4 };
     enum { kindMask = 0x1B };
 
     void SetNumberUnsafe(Number v)
@@ -22514,7 +22514,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 class Value
 {
 public:
-    enum KindType { kUndefined = 0, kNull = 1, kInt = 2, kUInt = 3, kNumber = 4 };
+    enum KindType { kUndefined = 0, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4 };
     enum { kindMask = 0x1F };
 
     void SetSInt32Unsafe(SInt32 v)
@@ -22890,7 +22890,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 class Value
 {
 public:
-    enum KindType { kUndefined = 0, kNull = 1, kInt = 2, kUInt = 3, kNumber = 4 };
+    enum KindType { kUndefined = 0, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4 };
     enum { kindMask = 0x1F };
 
     void SetSInt32Unsafe(SInt32 v)
@@ -24789,7 +24789,7 @@ public:
 };
 
 namespace Abc { namespace Code {
-enum OpCode { OP_setlocal0 = 212 };
+enum OpCode { op_setlocal0 = 212 };
 } }
 
 namespace TR { class State; }
@@ -24824,7 +24824,7 @@ private:
 void State::exec_setlocal0()
 {
     Value* top = OpStack.Data.Data + OpStack.Data.Size;
-    pTracer->PushNewOpCode(Abc::Code::OP_setlocal0);
+    pTracer->PushNewOpCode(Abc::Code::op_setlocal0);
     Registers.Data.Data[0].Assign(top[-1]);
     RegistersAlive.pData[0] |= 1;
     OpStack.PopBack();

@@ -1697,8 +1697,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-	kStop = 0,
-	kContinue = 1
+	Stop = 0,
+	Continue = 1
 };
 }
 
@@ -1772,7 +1772,7 @@ struct TargetsUpdater
 // src: PC_PDB_2019 0x1405effc0
 BSContainer::ForEachResult TargetsUpdater::operator()(TESQuestTarget* apTarget)
 {
-	BSContainer::ForEachResult eResult = BSContainer::kStop;
+	BSContainer::ForEachResult eResult = BSContainer::Stop;
 	TESQuestTarget* pTarget = apTarget;
 	if (apTarget != nullptr && this->pObjective != nullptr)
 	{
@@ -1813,7 +1813,7 @@ BSContainer::ForEachResult TargetsUpdater::operator()(TESQuestTarget* apTarget)
 			}
 		}
 	}
-	eResult = this->pObjective != nullptr ? BSContainer::kContinue : BSContainer::kStop;
+	eResult = this->pObjective != nullptr ? BSContainer::Continue : BSContainer::Stop;
 	return eResult;
 }
 }   // namespace ns_TargetsUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call
@@ -2071,8 +2071,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2101,9 +2101,9 @@ public:
     template <class Visitor>
     BSContainer::ForEachResult ForEachUniqueNPC(Visitor& arVisitor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         const uint32_t uiCount = uiUniqueNPCCount;
-        for (uint32_t i = 0; i < uiCount && eResult == BSContainer::FOR_EACH_CONTINUE; ++i)
+        for (uint32_t i = 0; i < uiCount && eResult == BSContainer::Continue; ++i)
         {
             const UniqueNPCData* const pData = pUniqueNPCs;
             eResult = arVisitor(pData[i]);
@@ -2177,7 +2177,7 @@ namespace
     // src: PC_PDB_2019 0x1405f0450
     BSContainer::ForEachResult CheckUnloadedRefsFunctor::operator()(TESForm* apForm)
     {
-        BSContainer::ForEachResult fer = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult fer = BSContainer::Continue;
         if (pSearch->pResumeLocation)
         {
             if (pSearch->pResumeLocation == apForm)
@@ -2192,7 +2192,7 @@ namespace
             if (pTimeBudget && BSPrecisionTimer::GetTimer() - pTimeBudget->iStart > pTimeBudget->iLimit)
             {
                 pSearch->pResumeLocation = pLocation;
-                fer = BSContainer::FOR_EACH_STOP;
+                fer = BSContainer::Stop;
             }
         }
         return fer;

@@ -1590,7 +1590,7 @@ public:
 enum ACTOR_LOS_LOCATION : int;
 enum DETECTION_PRIORITY
 {
-    DETECTION_PRIORITY_HIGH = 3   // name is a guess
+    DETECTION_PRIORITY_NORMAL = 3   // name is a guess
 };
 
 class Actor : public TESObjectREFR
@@ -1684,7 +1684,7 @@ void Projectile::GetDesiredTargetWorldLoc(Actor* apCaster, NiPoint3& arLocation)
         Actor* pactor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : 0;
         if (pactor)
         {
-            ACTOR_LOS_LOCATION elosLoc = apCaster->RequestLOSLocation(pactor, DETECTION_PRIORITY_HIGH);
+            ACTOR_LOS_LOCATION elosLoc = apCaster->RequestLOSLocation(pactor, DETECTION_PRIORITY_NORMAL);
             arLocation = pactor->CalculateLOSLocation(elosLoc);
         }
     }

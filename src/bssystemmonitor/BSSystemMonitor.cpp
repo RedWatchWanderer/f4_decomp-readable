@@ -149,7 +149,7 @@ typedef bool* volatile SendPtr;
 
 enum MEM_CONTEXT
 {
-    MC_INVALID = 0
+    MC_CORE_SYSTEM = 0
 };
 
 namespace BSSystemMonitorMessageMemOps
@@ -1523,7 +1523,7 @@ struct StackTrace {
 
 // Execution context recorded with a memory operation.  src: PC_PDB_2019
 enum MEM_CONTEXT : int {
-    MEM_CONTEXT_None = 0
+    MC_CORE_SYSTEM = 0
 };
 
 extern "C" {

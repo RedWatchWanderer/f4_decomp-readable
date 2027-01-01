@@ -15,8 +15,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -144,5 +144,5 @@ BSContainer::ForEachResult lambda_98c64b435ef062dc6877ba5f1b28b06c::operator()(c
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

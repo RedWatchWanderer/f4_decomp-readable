@@ -652,7 +652,7 @@ public:
 class hknpShape : public hkReferencedObject
 {
 public:
-  enum FlagsEnum { IS_CONVEX_SHAPE = 0x1, IS_SPHERE_SHAPE = 0x10, IS_CONVEX_POLYTOPE_SHAPE = 0x100 };
+  enum FlagsEnum { IS_CONVEX_SHAPE = 0x1, USE_SINGLE_POINT_MANIFOLD = 0x10, USE_SMALL_FACE_INDICES = 0x100 };
   enum DispatchType { CONVEX = 1 };
   __forceinline void setProperties(void* apProps) { m_properties = apProps; }
   __forceinline void setFlags(unsigned short aFlags) { m_flags.setAll(aFlags); }

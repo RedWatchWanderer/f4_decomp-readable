@@ -146,7 +146,7 @@ public:
 	enum LockResult
 	{
 		RESULT_FAILURE = 0,
-		RESULT_OK = 1
+		RESULT_SUCCESS = 1
 	};
 
 	struct LockInput
@@ -233,7 +233,7 @@ hkMeshVertexBuffer::LockResult hkMemoryMeshVertexBuffer::partialLock(const LockI
 	}
 
 	m_locked = true;
-	return RESULT_OK;
+	return RESULT_SUCCESS;
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_partialLock
 

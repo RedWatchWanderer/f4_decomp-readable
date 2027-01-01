@@ -1346,8 +1346,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1539,7 +1539,7 @@ BSContainer::ForEachResult LoadRefColDataFunctor::operator()(TESBoundObject* apO
         static_cast<RefColDataList*>(apList)->BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor();
         MemoryManager::Instance().Deallocate(apList, false);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSStaticCollection_lambda_ecc785d9_operator_call
 
@@ -2218,8 +2218,8 @@ public:
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2260,7 +2260,7 @@ struct Unknown_Lambda {
                 objects->Add(pObject);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const uint32_t* layer;
@@ -2309,7 +2309,7 @@ BSContainer::ForEachResult BSTObjectArena::BSTObjectArena_ForEach_bhkNPCollision
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_bhkNPCollisionObject
 

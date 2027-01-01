@@ -533,8 +533,8 @@ namespace AppResourceCaching {
 namespace ns_AppResourceCaching_Manager_ProcessEvent_ArchiveRegisteredEvent {
 enum BSEventNotifyControl
 {
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -905,7 +905,7 @@ namespace AppResourceCaching
         {
             BSResource::ID id(BSResource::SkipPrefix(arEvent.pNameText, "data\\"));
             if (kFileSet.Contains(id))
-                return BSEVENT_CONTINUE;
+                return Continue;
             unsigned int uiValue;
             if (kFileMap.GetAt(id, uiValue))
             {
@@ -946,7 +946,7 @@ namespace AppResourceCaching
                 }
             }
             kFileSet.Insert(id);
-            return BSEVENT_CONTINUE;
+            return Continue;
         }
     }
 }

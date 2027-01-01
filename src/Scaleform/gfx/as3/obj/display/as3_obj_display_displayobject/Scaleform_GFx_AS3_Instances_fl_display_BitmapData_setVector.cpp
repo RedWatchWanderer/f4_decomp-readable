@@ -90,9 +90,9 @@ namespace Scaleform
             public:
                 enum ErrorID
                 {
-                    eNullArgumentError = 2007,
+                    eNullPointerError = 2007,
                     eArgumentError = 2015,
-                    eRangeError = 1506
+                    eInvalidRangeError = 1506
                 };
 
                 class Error
@@ -203,12 +203,12 @@ namespace Scaleform
                         if (!rect)
                         {
                             VM& vm = GetVM();
-                            return vm.ThrowArgumentError(VM::Error(VM::eNullArgumentError, vm));
+                            return vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
                         }
                         if (!inputVector)
                         {
                             VM& vm = GetVM();
-                            return vm.ThrowArgumentError(VM::Error(VM::eNullArgumentError, vm));
+                            return vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
                         }
                         VectorUIntPixelProvider pixelProvider(*inputVector);
                         Render::DrawableImage* image = getDrawableImageFromBitmapData(this);
@@ -217,7 +217,7 @@ namespace Scaleform
                         if (!image->SetPixels(RectangleToRect(*rect), pixelProvider))
                         {
                             if (inputVector->GetLength() < pixelProvider.GetVector().GetLength())
-                                return GetVM().ThrowRangeError(VM::Error(VM::eRangeError, GetVM()));
+                                return GetVM().ThrowRangeError(VM::Error(VM::eInvalidRangeError, GetVM()));
                         }
                     }
                 }

@@ -774,8 +774,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -934,8 +934,8 @@ void GameScript::CustomEventHandler::DumpInformationToLogImpl(bool aIncludePersi
         }
     }
     CustomEventRelayEntry* pEnd = CustomEventRelays.End();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    while (pEntry != pEnd && eResult == BSContainer::kContinue)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    while (pEntry != pEnd && eResult == BSContainer::Continue)
     {
         eResult = BGSGameScriptCustomEventHandler_lambda_f2366b67_operator_call(&kDumper, pEntry->Key, pEntry->Value);
         do
@@ -1145,7 +1145,7 @@ public:
 } // namespace BSScript
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 template <class Key, class Value> struct BSTScatterTableEntry {
   Key kKey;
@@ -1182,8 +1182,8 @@ public:
   template <class F> __forceinline void ForEach(F &arFunctor) const {
     const_iterator it = begin();
     const_iterator itEnd = end();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (; it != itEnd && eResult == BSContainer::Continue; ++it)
       eResult = arFunctor(it.pEntry->kKey, it.pEntry->kValue);
   }
   const_iterator begin() const { return const_iterator(pEntries, uiCapacity); }
@@ -1535,8 +1535,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kForEachStop = 0,
-    kForEachContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -1750,11 +1750,11 @@ BSContainer::ForEachResult SaveEventFunctor::operator()(const BSFixedString& asE
         saveTargetFunctor.pStorage = pStorage;
         saveTargetFunctor.aSaveLoadInterface = aSaveLoadInterface;
 
-        BSContainer::ForEachResult eResult = BSContainer::kForEachContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (TargetIterator it = apTargetList.pPtr->begin(), itEnd = apTargetList.pPtr->end();
             it != itEnd; ++it)
         {
-            if (eResult != BSContainer::kForEachContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             eResult = saveTargetFunctor(*it);
         }
@@ -1764,7 +1764,7 @@ BSContainer::ForEachResult SaveEventFunctor::operator()(const BSFixedString& asE
         *bretVal = *bretVal && (pStorage->Write(0) == BSStorageDefs::kSuccess);
     }
 
-    return *bretVal ? BSContainer::kForEachContinue : BSContainer::kForEachStop;
+    return *bretVal ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_1605deb1_operator_call
 
@@ -1988,8 +1988,8 @@ void BGSGameScriptCustomEventHandler_lambda_d238acb2_operator_call(EventLambda* 
 // @f4 0x141315770  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:437
 namespace ns_BGSGameScriptCustomEventHandler_lambda_c1605bc3_operator_call {
 enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct ScatterEntry {
@@ -2097,12 +2097,12 @@ ForEachResult lambda_c1605bc3cec6599c0d8359859eef75f5::operator()(void* aEventNa
         InnerEventFunctor functor(apLinePrefix, aspSender, aTargetObj, aScriptName, arLogger, aEventName);
         TargetScatterTable::iterator it = pTargets->begin();
         TargetScatterTable::iterator last = pTargets->end();
-        ForEachResult eResult = kContinue;
-        for (; it != last && eResult == kContinue; ++it) {
+        ForEachResult eResult = Continue;
+        for (; it != last && eResult == Continue; ++it) {
             eResult = functor(*it);
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_c1605bc3_operator_call
 
@@ -2266,8 +2266,8 @@ namespace BSContainer
     // src: PC_PDB_2019
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2375,7 +2375,7 @@ BSContainer::ForEachResult BGSGameScriptCustomEventHandler_lambda_a4d89a26_opera
         *apCaptures->bretVal = *apCaptures->bretVal && apRelay->Save(*apCaptures->arStorage, *apCaptures->aSaveLoadInterface);
     else
         *apCaptures->bretVal = *apCaptures->bretVal && GameScript::Internal::CustomEventRelay::SaveEmpty(*apCaptures->arStorage);
-    return *apCaptures->bretVal ? BSContainer::kContinue : BSContainer::kStop;
+    return *apCaptures->bretVal ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_a4d89a26_operator_call
 
@@ -3122,8 +3122,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3132,7 +3132,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3195,7 +3195,7 @@ struct PreSave72a093e9 {
                                           BSTSmartPointer<GameScript::Internal::CustomEventRelay>& relay)
     {
         relay->PreSave(saveLoad);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSScript::IVMSaveLoadInterface& saveLoad;
@@ -3220,8 +3220,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_72a093e9<PreSav
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

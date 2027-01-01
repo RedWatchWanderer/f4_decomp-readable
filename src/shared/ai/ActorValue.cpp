@@ -247,8 +247,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kForEachStop = 0,
-    kForEachContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -263,10 +263,10 @@ public:
     BSContainer::ForEachResult ForEach(Functor& functor)
     {
         for (T* item = begin(), * const last = end(); item != last; ++item) {
-            if (functor(*item) == BSContainer::kForEachStop)
-                return BSContainer::kForEachStop;
+            if (functor(*item) == BSContainer::Stop)
+                return BSContainer::Stop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::Continue;
     }
 
     T* data;
@@ -354,9 +354,9 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
         if (info && !info->IsUnused()) {
             if (info->GetIndex(kind) == index)
                 found = info;
-            return found == 0 ? BSContainer::kForEachContinue : BSContainer::kForEachStop;
+            return found == 0 ? BSContainer::Continue : BSContainer::Stop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::Continue;
     };
     auto visit = [&checkInfo](const ActorValueInfo* info) -> BSContainer::ForEachResult { return checkInfo(info); };
     BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValues.ForEach(visit);
@@ -377,8 +377,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kForEachStop = 0,
-    kForEachContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -393,10 +393,10 @@ public:
     BSContainer::ForEachResult ForEach(Functor& functor)
     {
         for (T* item = begin(), * const last = end(); item != last; ++item) {
-            if (functor(*item) == BSContainer::kForEachStop)
-                return BSContainer::kForEachStop;
+            if (functor(*item) == BSContainer::Stop)
+                return BSContainer::Stop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::Continue;
     }
 
     T* data;
@@ -484,9 +484,9 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
         if (info && !info->IsUnused()) {
             if (info->GetIndex(kind) == index)
                 found = info;
-            return found == 0 ? BSContainer::kForEachContinue : BSContainer::kForEachStop;
+            return found == 0 ? BSContainer::Continue : BSContainer::Stop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::Continue;
     };
     auto visit = [&checkInfo](const ActorValueInfo* info) -> BSContainer::ForEachResult { return checkInfo(info); };
     BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValues.ForEach(visit);
@@ -587,7 +587,7 @@ class ActorValue : public BSTSingletonImplicit<ActorValue>
 public:
     enum AVType
     {
-        AVT_SPECIAL = 5,
+        CONDITION = 5,
         AVT_ALL = 10,
     };
 
@@ -632,7 +632,7 @@ struct ActorValueTypeVisitor
 template <class F>
 void ActorValue::ForEachActorValue(const F& arFunctor, AVType aeType)
 {
-    if (aeType == AVT_SPECIAL)
+    if (aeType == CONDITION)
     {
         const ActorValueVisitor<F> kVisitor = { arFunctor };
         QInstance().kSpecialActorValues.ForEach(kVisitor);
@@ -2479,8 +2479,8 @@ namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_c07e07
 
 namespace BSContainer {
 enum ForEachResult {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2523,7 +2523,7 @@ BSContainer::ForEachResult BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach
             info->callback = cb;
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_c07e0742
 
@@ -2610,7 +2610,7 @@ class ActorValue : public BSTSingletonImplicit<ActorValue>
 public:
     enum AVType
     {
-        AVT_SPECIAL = 5,
+        CONDITION = 5,
         AVT_ALL = 10,
     };
 
@@ -2668,7 +2668,7 @@ struct ActorValueTypeVisitor
 // ActorValue::ForEachActorValue<lambda_65c0172ddb18be5e55824d96c346c9b4>
 void ActorValue_ForEachActorValue_lambda_65c0172d(const lambda_65c0172ddb18be5e55824d96c346c9b4& arFunctor, ActorValue::AVType aeType)
 {
-    if (aeType == ActorValue::AVT_SPECIAL)
+    if (aeType == ActorValue::CONDITION)
     {
         const ActorValueVisitor<lambda_65c0172ddb18be5e55824d96c346c9b4> kVisitor = { arFunctor };
         ActorValue::QInstance().kSpecialActorValues.ForEach(kVisitor);
@@ -2772,7 +2772,7 @@ class ActorValue : public BSTSingletonImplicit<ActorValue>
 public:
     enum AVType
     {
-        AVT_SPECIAL = 5,
+        CONDITION = 5,
         AVT_ALL = 10,
     };
 
@@ -2829,7 +2829,7 @@ public:
 // ActorValue::ForEachActorValue<lambda_d6fbed786a58c8691e84ae8a74d831b7>
 void ActorValue_ForEachActorValue_lambda_d6fbed78(const lambda_d6fbed786a58c8691e84ae8a74d831b7& arFunctor, ActorValue::AVType aeType)
 {
-    if (aeType == ActorValue::AVT_SPECIAL)
+    if (aeType == ActorValue::CONDITION)
     {
         const ActorValueVisitor<lambda_d6fbed786a58c8691e84ae8a74d831b7> kVisitor = { arFunctor };
         ActorValue::QInstance().kSpecialActorValues.ForEach(kVisitor);

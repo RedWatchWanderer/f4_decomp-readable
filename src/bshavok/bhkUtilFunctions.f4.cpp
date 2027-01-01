@@ -1645,8 +1645,8 @@ class bhkAutoWorldMark
 public:
     enum MarkType
     {
-        kRead = 0,
-        kWrite = 1,
+        Read = 0,
+        Write = 1,
         Empty = 2
     };
 
@@ -1690,7 +1690,7 @@ public:
 
     void Mark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->hknpBSWorld_markForRead();
         else
             pWorld->markForWrite();
@@ -1698,7 +1698,7 @@ public:
 
     void Unmark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->unmarkForRead();
         else
             pWorld->unmarkForWrite();
@@ -1735,7 +1735,7 @@ void TraverseScenegraphUpdateBodyVelocities(NiAVObject* apAVObject, const NiTran
             worldTransf.getColumn(2).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.m_pEntry[2]), DirectX::g_XMMask3.v);
             worldTransf.getTranslation().m_quad = DirectX::XMVectorOrInt(DirectX::XMVectorMultiply(_mm_load_ps(&xform.m_Translate.x), vBS2HkScaleSC_bhkUtilFunctions), DirectX::g_XMIdentityR3.v);
 
-            aWriteMark = bhkAutoWorldMark(pCollision->AccessWorld(), bhkAutoWorldMark::kWrite);
+            aWriteMark = bhkAutoWorldMark(pCollision->AccessWorld(), bhkAutoWorldMark::Write);
             pCollision->ApplyHardKeyframe(worldTransf, bhkWorld_fPhysicsUpdateTimeS);
         }
 

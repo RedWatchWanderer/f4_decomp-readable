@@ -19,7 +19,7 @@ struct TerminalMenuItemRunEvent {
   unsigned uiTerminalFormID;
   unsigned short usMenuItemID;
 };
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnMenuItemRunEventC;
@@ -211,6 +211,6 @@ BSEventNotifyControl FragmentEventHandler::ProcessEvent(
   }
   BSFixedString_dtor(&funcName);
   BSFixedString_dtor(&objName);
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript

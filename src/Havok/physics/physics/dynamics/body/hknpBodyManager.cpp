@@ -1870,8 +1870,8 @@ protected:
 
 private:
     enum ScheduledBodyFlagsEnum {
-        ADD_BODY = 1,
-        ADD_BODY_AND_ACTIVATE = 4
+        ADD_ACTIVE = 1,
+        ADD_INACTIVE = 4
     };
     enum { INVALID_PENDING_ADD_INDEX = 0x7fffffff };
 
@@ -1898,7 +1898,7 @@ void hknpBodyManager::clearPendingAddLists()
 
     const int count = m_scheduledBodyChanges.getSize();
     for (int i = 0; i < count; ++i) {
-        m_scheduledBodyChanges[i].m_flags.clear(ADD_BODY | ADD_BODY_AND_ACTIVATE);
+        m_scheduledBodyChanges[i].m_flags.clear(ADD_ACTIVE | ADD_INACTIVE);
         m_scheduledBodyChanges[i].m_pendingAddIndex = INVALID_PENDING_ADD_INDEX;
     }
 }

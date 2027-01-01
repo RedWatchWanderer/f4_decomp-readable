@@ -774,7 +774,7 @@ class Movie;
 }
 
 struct MapMarker {
-    enum MARKER_SCOPE { SCOPE_WORLD = 0, SCOPE_LOCAL = 1 };
+    enum MARKER_SCOPE { MS_WORLD = 0, MS_LOCAL = 1 };
 };
 
 struct MarkerEntry {
@@ -824,7 +824,7 @@ void PipboyMapMenu::UpdateQuestMarkers(Scaleform::GFx::Value& arMarkerArray, Sca
     QuestMarkerLambda fn = { &apMovie, &sfQuestMarker, &arMarkerArray };
     MarkerData* data = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
     switch (aeScope) {
-    case MapMarker::SCOPE_LOCAL: {
+    case MapMarker::MS_LOCAL: {
         MarkerEntry* it = 0;
         MarkerEntry* limit = 0;
         if (data->localEntries) {
@@ -845,7 +845,7 @@ void PipboyMapMenu::UpdateQuestMarkers(Scaleform::GFx::Value& arMarkerArray, Sca
         }
         break;
     }
-    case MapMarker::SCOPE_WORLD: {
+    case MapMarker::MS_WORLD: {
         MarkerEntry* it = 0;
         MarkerEntry* limit = 0;
         if (data->worldEntries) {
@@ -1670,8 +1670,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1820,8 +1820,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -1993,8 +1993,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2143,8 +2143,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -2268,11 +2268,11 @@ public:
 
 BSContainer::ForEachResult FindFormElementFunctor::PipboyMapMenu_lambda_90dd128d_operator_call(unsigned int auiIndex, PipboyObject* apTravelLocationMarker)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (apTravelLocationMarker->GetMember<unsigned int>(PipboyMapData_LocationMarkerFormIdKeySC)->Value == pForm->uiFormID)
     {
         SetFound(apTravelLocationMarker->GetId());
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
     }
     return eResult;
 }
@@ -2808,8 +2808,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2818,7 +2818,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2865,9 +2865,9 @@ struct FindMarker {
         uint32_t wanted = id;
         if (object->PipboyValue_GetId() == wanted || wanted == 0xFFFFFFFF) {
             found = true;
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     uint32_t& id;
@@ -2893,8 +2893,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_MapMarkerData<FindMark
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

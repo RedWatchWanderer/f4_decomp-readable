@@ -1051,8 +1051,8 @@ public:
 namespace BSContainer {
 // src: PC_PDB_2019 0x14254cc90
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -1069,9 +1069,9 @@ public:
 
 // src: PC_PDB_2019 0x14254cc90
 BSContainer::ForEachResult IsTeleportDoorOnPath::operator()(const BSPathingNode& arNode, float, float) {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (arNode.IsTeleportDoorNode()) {
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
         found = arNode.spActionAtNode->IsForDoor(door);
     }
     return result;

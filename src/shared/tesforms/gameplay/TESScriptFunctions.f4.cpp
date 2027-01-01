@@ -4366,7 +4366,7 @@ bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const c
 // @f4 0x140514700  shared/misc/BGSInventoryEquipSlots.h:80
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303 {
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 struct FORM;
@@ -4440,7 +4440,7 @@ struct lambda_37e8730314e8c53474384e35292a2573 {
         } else {
             strcat_s(description, " - Worn");
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4458,10 +4458,10 @@ BSContainer::ForEachResult BGSInventoryEquipSlots::ForEachEquipSlotIndex(
     const lambda_37e8730314e8c53474384e35292a2573& arFunctor) const
 {
     for (unsigned int index = 0; index < 3; ++index) {
-        if ((uiSlots & (1u << index)) && arFunctor(index) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if ((uiSlots & (1u << index)) && arFunctor(index) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303
 
@@ -4553,8 +4553,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4610,7 +4610,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFu
         }
         pstack = pstack->spNextStack;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_DisplayInventoryFunctor
 
@@ -4908,8 +4908,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5028,7 +5028,7 @@ BSContainer::ForEachResult ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_operat
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ModifyMapMarkerFunctor_operator_call
 
@@ -5049,7 +5049,7 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
+        Stop = 0,
         kContinue = 1
     };
 }

@@ -4796,9 +4796,9 @@ public:
     // src: reasoned name (the values: nothing changed, the destination is gone, the destination moved)
     enum UPDATE_RESULT
     {
-        UPDATE_NONE = 0,
-        UPDATE_INVALID = 1,
-        UPDATE_CHANGED = 2
+        NONE = 0,
+        FAILED = 1,
+        UPDATED = 2
     };
 };
 
@@ -4822,7 +4822,7 @@ public:
 // the destination invalid, and when the update timer has run out the destination is moved to the reference.
 CombatPathDestination::UPDATE_RESULT CombatPathDestinationRef::Update(CombatPath* apPath)
 {
-    CombatPathDestination::UPDATE_RESULT eResult = CombatPathDestination::UPDATE_NONE;
+    CombatPathDestination::UPDATE_RESULT eResult = CombatPathDestination::NONE;
     CombatPath::STATE eState = apPath->eState;
     // Only in states 2, 3 and 9 of the path.
     if (eState == CombatPath::STATE_2 || eState == CombatPath::STATE_3 || eState == CombatPath::STATE_9) {
@@ -4840,13 +4840,13 @@ CombatPathDestination::UPDATE_RESULT CombatPathDestinationRef::Update(CombatPath
                 // The reference is gone.
                 // Q14: the result is assigned and returned at the end; returning it here saves rbx on entry and
                 // swaps the registers of this and the result.
-                eResult = CombatPathDestination::UPDATE_INVALID;
+                eResult = CombatPathDestination::FAILED;
             } else {
                 BSScopedHandleRef<TESObjectREFR> spref(spfound);
                 // When the update timer has run out, move the destination to the reference.
                 if (AITimer_fTimer - UpdateRefTimer.fStartTime >= UpdateRefTimer.fTargetTime) {
                     if (UpdateDestination(apPath, spref))
-                        eResult = CombatPathDestination::UPDATE_CHANGED;
+                        eResult = CombatPathDestination::UPDATED;
                 }
             }
         }
@@ -5155,7 +5155,7 @@ public:
 };
 
 class CombatPath;
-namespace CombatPathDestination { enum UPDATE_RESULT { kResult0 = 0 }; }
+namespace CombatPathDestination { enum UPDATE_RESULT { NONE = 0 }; }
 
 struct BSTTuple
 {

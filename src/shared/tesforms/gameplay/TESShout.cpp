@@ -857,9 +857,9 @@ struct TESShout
 {
     enum VariationID
     {
-        VARIATION_IDLE = 0,
-        VARIATION_ETERNAL = 1,
-        VARIATION_BLOOD = 2
+        SHOUT_VARIATION_ONE = 0,
+        SHOUT_VARIATION_TWO = 1,
+        SHOUT_VARIATION_THREE = 2
     };
 
     // src: PC_PDB_2019 0x140558c80
@@ -890,19 +890,19 @@ void TESShout::Rumble(VariationID aeVariation)
 
     switch (aeVariation)
     {
-    case VARIATION_IDLE:
+    case SHOUT_VARIATION_ONE:
         fbigMotorFrequency = fShoutRumbleBigMotorFrequencyV1_uValue_str;
         fbigMotorDuration = fShoutRumbleBigMotorDurationV1_uValue_str;
         fsmallMotorFrequency = fShoutRumbleSmallMotorFrequencyV1_uValue_str;
         fsmallMotorDuration = fShoutRumbleSmallMotorDurationV1_uValue_str;
         break;
-    case VARIATION_ETERNAL:
+    case SHOUT_VARIATION_TWO:
         fbigMotorFrequency = fShoutRumbleBigMotorFrequencyV2_uValue_str;
         fbigMotorDuration = fShoutRumbleBigMotorDurationV2_uValue_str;
         fsmallMotorFrequency = fShoutRumbleSmallMotorFrequencyV2_uValue_str;
         fsmallMotorDuration = fShoutRumbleSmallMotorDurationV2_uValue_str;
         break;
-    case VARIATION_BLOOD:
+    case SHOUT_VARIATION_THREE:
         fbigMotorFrequency = fShoutRumbleBigMotorFrequencyV3_uValue_str;
         fbigMotorDuration = fShoutRumbleBigMotorDurationV3_uValue_str;
         fsmallMotorFrequency = fShoutRumbleSmallMotorFrequencyV3_uValue_str;
@@ -941,7 +941,7 @@ struct Variation {
 class TESShout {
 public:
     enum VariationID {
-        kVariation0 = 0
+        SHOUT_VARIATION_ONE = 0
     };
 
     const char* GetWordText(VariationID aeVariation, unsigned int* apStringLength) const;

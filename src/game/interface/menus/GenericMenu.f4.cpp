@@ -515,8 +515,8 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
 };
 
 
@@ -601,7 +601,7 @@ UI_MESSAGE_RESULTS GenericMenu::ProcessMessage(UIMessage& arMessage)
         break;
     case kMessage_Show:
         if (!uiMovie) {
-            return kMessageResult_Ignore;
+            return UIMR_IGNORE;
         }
         break;
     case kMessage_Hide:
@@ -612,7 +612,7 @@ UI_MESSAGE_RESULTS GenericMenu::ProcessMessage(UIMessage& arMessage)
     default:
         return IMenu::ProcessMessage(arMessage);
     }
-    return kMessageResult_Handled;
+    return UIMR_HANDLED;
 }
 }   // namespace ns_GenericMenu_ProcessMessage
 

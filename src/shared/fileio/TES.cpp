@@ -1492,7 +1492,7 @@ namespace ns_TES_GetCellPriority {
 // src: reasoned names for the priority results
 enum IO_TASK_PRIORITY
 {
-    kInteriorCellPriority = 1,
+    IO_TASK_PRIORITY_VERY_HIGH = 1,
     kDefaultCellPriority = 5
 };
 
@@ -1577,7 +1577,7 @@ IO_TASK_PRIORITY TES::GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apP
                                 (static_cast<unsigned char>(apCell->sCellFlags) & kInteriorCell)))
     {
         if (apCell->sCellFlags & kInteriorCell)
-            priority = kInteriorCellPriority;
+            priority = IO_TASK_PRIORITY_VERY_HIGH;
         else
         {
             int64_t gridX;
@@ -1740,13 +1740,13 @@ class TESObjectCELL {
 public:
     char cellData[0x44];
     unsigned char cCellState;
-    enum CELL_STATE { CS_NOT_LOADED, CS_UNLOADING, CS_LOADING_DATA, CS_LOADING, CS_LOADED, CS_DETACHING, CS_ATTACH_QUEUED, CS_ATTACHING, CS_ATTACHED };
+    enum CELL_STATE { CS_NOTLOADED, CS_UNLOADING, CS_LOADINGDATA, CS_LOADING, CS_LOADED, CS_DETACHING, CS_ATTACHQUEUED, CS_ATTACHING, CS_ATTACHED };
     CELL_STATE GetState() const { return static_cast<CELL_STATE>(cCellState); }
     void RunReferenceMovement(BSScrapArray<NiPointer<TESObjectREFR> >& arOutRefsToMoveToNewSpacesA) throw();
     static void QueueMovingRefOperation(TESObjectREFR* apRef, bool abAdd) throw();
     bool IsAttached() const {
         switch (GetState()) {
-        case CS_ATTACH_QUEUED:
+        case CS_ATTACHQUEUED:
         case CS_ATTACHING:
         case CS_ATTACHED:
             return true;
@@ -2770,8 +2770,8 @@ extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 // src: PC_PDB_2019 (MODEL_COUNT_TYPE)
 enum MODEL_COUNT_TYPE
 {
-    MODEL_COUNT_ATTACHED,
-    MODEL_COUNT_GRID
+    MODEL_COUNT_PRELOAD,
+    MODEL_COUNT_NO_GRID_CELL
 };
 
 // src: PC_PDB_2019 (TES)
@@ -2801,11 +2801,11 @@ void TES::InitModelsToLoad(MODEL_COUNT_TYPE aeType)
         {
             switch (aeType)
             {
-            case MODEL_COUNT_ATTACHED:
+            case MODEL_COUNT_PRELOAD:
                 if (pGridCellA->GetAttached(x, y))
                     continue;
                 break;
-            case MODEL_COUNT_GRID:
+            case MODEL_COUNT_NO_GRID_CELL:
                 if (pGridCellA->Get(x, y))
                     continue;
                 break;
@@ -7057,9 +7057,9 @@ class TESObjectCELL : public TESForm
 public:
     enum CELL_STATE
     {
-        CS_ATTACHED = 6,
-        CS_LOADED = 7,
-        CS_UNLOADING = 8
+        CS_ATTACHQUEUED = 6,
+        CS_ATTACHING = 7,
+        CS_ATTACHED = 8
     };
 
     bool IsTransitionCell() const { return (iFormFlags & 0x10) != 0; }
@@ -7137,7 +7137,7 @@ void TES::AddToInteriorBuffer(TESObjectCELL* apCell)
             if (pPrev)
             {
                 TESObjectCELL::CELL_STATE eState = pPrev->GetCellState();
-                if (eState == TESObjectCELL::CS_ATTACHED || eState == TESObjectCELL::CS_LOADED || eState == TESObjectCELL::CS_UNLOADING)
+                if (eState == TESObjectCELL::CS_ATTACHQUEUED || eState == TESObjectCELL::CS_ATTACHING || eState == TESObjectCELL::CS_ATTACHED)
                 {
                     pInteriorBuffer[i] = 0;
                     break;
@@ -8973,8 +8973,8 @@ public:
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8991,7 +8991,7 @@ struct DecalVisibilityUpdate {
             pDecal->pMultiBound->spShape->kCullResult = 0;
             pSceneNode->UpdateMultiboundVisibility(pDecal->pMultiBound->spShape, kPoint, *pCuller);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
 private:
@@ -9020,10 +9020,10 @@ template <>
 BSContainer::ForEachResult BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::ForEach<DecalVisibilityUpdate>(const DecalVisibilityUpdate& functor)
 {
     for (NiPointer<BSDeferredDecal::BSDFDecal>& element : *this) {
-        if (functor(element) != BSContainer::kContinue)
-            return BSContainer::kStop;
+        if (functor(element) != BSContainer::Continue)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_48b4e6ef
 
@@ -9086,8 +9086,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9119,7 +9119,7 @@ BSContainer::ForEachResult BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ForEach_
     TESObjectCELL** pEnd = pArray->end();
     for (; pIter != pEnd; ++pIter)
         functor(*pIter);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ForEach_lambda_9f930c2e
 
@@ -9583,7 +9583,7 @@ class TESWorldSpace {
 public:
     class TESObjectCELL* GetSkyCell();
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;
@@ -9656,7 +9656,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const ForEachReferenceFunc<Loade
     } else {
         ForEachResult grid = pGridCellA->GridCellArray_ForEachAttachedCell_GatherQueuedRefFunctor(arFunc);
         result = grid;
-        if (grid == BSContainer::kContinue) {
+        if (grid == BSContainer::Continue) {
             TESObjectCELL* pskyCell = pWorldSpace ? pWorldSpace->GetSkyCell() : 0;
             if (pskyCell && pskyCell->cCellState == 8) {
                 result = pskyCell->TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(arFunc.arFunc);
@@ -9673,8 +9673,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        ForEachResult_Continue = 0,
-        ForEachResult_Stop = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9723,7 +9723,7 @@ BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_lambda_1476e22c(
 inline BSContainer::ForEachResult TESFinishLoadGameLambda::operator()(TESObjectCELL* apCell) const
 {
     TESObjectCELL_SetAllRefsLoaded(apCell);
-    return BSContainer::ForEachResult_Stop;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x140102f00
@@ -9732,7 +9732,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(
     const TESFinishLoadGameLambda& arFunc,
     TESObjectCELL* apStartCell) const
 {
-    BSContainer::ForEachResult result = BSContainer::ForEachResult_Continue;
+    BSContainer::ForEachResult result = BSContainer::Stop;
     if (tes_2->pInteriorCell)
     {
         result = arFunc(tes_2->pInteriorCell);
@@ -9740,7 +9740,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(
     else
     {
         result = GridCellArray_ForEachAttachedCell_lambda_1476e22c(pGridCellA, arFunc, apStartCell);
-        if (result == BSContainer::ForEachResult_Stop)
+        if (result == BSContainer::Continue)
         {
             TESWorldSpace* worldSpace = this->pWorldSpace;
             TESObjectCELL* pskyCell = worldSpace ? worldSpace->GetSkyCell() : 0;
@@ -9767,7 +9767,7 @@ class TESWorldSpace {
 public:
     class TESObjectCELL* GetSkyCell();
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -9838,7 +9838,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
         GridCellArray* pGrid = pGridCellA;
         result = pGrid->ForEachAttachedCell(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = pWorldSpace ? pWorldSpace->GetSkyCell() : 0;
         if (sky && sky->cCellState == 8)
             result = sky->ForEachReference(arFunc);

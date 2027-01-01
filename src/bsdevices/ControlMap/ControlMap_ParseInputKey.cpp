@@ -33,7 +33,7 @@ struct KeyArray {
   BSTArrayBase base;
 };
 
-enum INPUT_DEVICE { kKeyboard };
+enum INPUT_DEVICE { ID_KEYBOARD };
 
 class ControlMap {
 public:

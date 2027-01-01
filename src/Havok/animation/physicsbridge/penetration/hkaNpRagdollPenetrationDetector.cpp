@@ -552,7 +552,7 @@ class hkaNpRagdollPenetrationDetector
 public:
     enum BonePenetrationStatus
     {
-        BONE_PENETRATION_STATUS_NONE
+        HK_NOP
     };
 };
 

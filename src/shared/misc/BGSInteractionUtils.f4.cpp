@@ -782,7 +782,7 @@ public:
 
 enum DEFAULT_OBJECT
 {
-    DEFAULT_OBJECT_NONE = 0
+    DO_UNUSED01 = 0
 };
 
 extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;

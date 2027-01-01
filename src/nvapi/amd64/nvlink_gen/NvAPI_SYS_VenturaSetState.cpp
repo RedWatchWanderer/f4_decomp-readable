@@ -4,7 +4,7 @@
 enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
-enum _NVAPI_VENTURA_STATE { _NVAPI_VENTURA_STATE_zero = 0 };
+enum _NVAPI_VENTURA_STATE { NVAPI_VENTURA_STATE_UNSUPPORTED = 0 };
 
 extern int g_module_numApiInUse[];
 extern void* nvapi_vtbl_571;

@@ -465,7 +465,7 @@ enum UI_MESSAGE_TYPE
 
 enum UI_MESSAGE_RESULTS
 {
-    kHandled = 0
+    UIMR_HANDLED = 0
 };
 
 
@@ -756,7 +756,7 @@ public:
 // src: RTTI SleepWaitMenu; ProcessMessage from the decorated symbol.
 UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
 {
-    UI_MESSAGE_RESULTS result = kHandled;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (message.eType) {
     case kUpdate:
         if (bResting && menuObject.IsObject() && !bPauseUpdate) {

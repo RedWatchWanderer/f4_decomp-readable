@@ -3374,8 +3374,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3429,7 +3429,7 @@ BSContainer::ForEachResult RestoreActorValuesFunctor::Actor_ActorValueOwner_lamb
         if (fRate > 0.0f)
             pOwner->kActorValueOwner.RestoreActorValue(arInfo, fRate * fTimeDelta);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_ActorValueOwner_lambda_8e475e2e_operator_call
 
@@ -4341,7 +4341,7 @@ class ActorValue : public BSTSingletonImplicit<ActorValue>
 public:
     enum AVType
     {
-        kCondition = 5,
+        CONDITION = 5,
         kAll = 10
     };
 
@@ -4611,7 +4611,7 @@ template <>
 void ActorValue::ForEachActorValue(const lambda_8e475e2eb9a25bc1d065771c1bee637f& arFunctor,
                                   ActorValue::AVType aeType)
 {
-    if (aeType == kCondition) {
+    if (aeType == CONDITION) {
         const auto& values = QInstance().conditionValues;
         for (const ActorValueInfo* info : values) {
             if (info) {

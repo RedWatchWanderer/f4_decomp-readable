@@ -1743,7 +1743,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESGrabReleaseEvent& arEvt, void*
 // @f4 0x14145bda0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:924
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLimbCrippleEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -1934,7 +1934,7 @@ BSEventNotifyControl BasicEventHandler::ProcessEvent(const TESLimbCrippleEvent &
     Arguments args(captures);
     GameVM_SendEventToObjectAndRelated(&rGameVM, handle, arEvt.bCrippled ? sOnPartialCrippleEventC : sOnCrippleEventC, args, filter, BSTSmartPointer_BSScript_IStackCallbackFunctor());
   }
-  return kContinue;
+  return Continue;
 }
 }  // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLimbCrippleEvent
@@ -2840,7 +2840,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEvt, void
 // @f4 0x14145d920  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1284
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemDestroyedEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -3027,7 +3027,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
     }
     GameScript_HandlePolicy_UpdatePersistence(&rHandlePolicy);
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemDestroyedEvent
@@ -3035,7 +3035,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
 // @f4 0x14145db70  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1305
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemMovedEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -3217,7 +3217,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
                     filter, Callback());
     }
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemMovedEvent
@@ -3225,7 +3225,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
 // @f4 0x14145ddb0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1324
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemPlacedEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -3407,7 +3407,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
                     filter, Callback());
     }
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemPlacedEvent
@@ -3415,7 +3415,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
 // @f4 0x14145dff0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1345
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemRepairedEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -3597,7 +3597,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
                     filter, Callback());
     }
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemRepairedEvent
@@ -3605,7 +3605,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
 // @f4 0x14145e230  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1366
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemGrabbedEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -3787,7 +3787,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemGrabbedEvent &arEvt,
                     filter, Callback());
     }
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemGrabbedEvent
@@ -3948,7 +3948,7 @@ uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& ev, void* source) {
 // @f4 0x14145e8a0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1439
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_WorkshopModeEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -4136,7 +4136,7 @@ BSEventNotifyControl BasicEventHandler::ProcessEvent(const Workshop::WorkshopMod
       GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sOnWorkshopModeEvent, args, filter, BSTSmartPointer_BSScript_IStackCallbackFunctor());
     }
   }
-  return kContinue;
+  return Continue;
 }
 }  // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_WorkshopModeEvent

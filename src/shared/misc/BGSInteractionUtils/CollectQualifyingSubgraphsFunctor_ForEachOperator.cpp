@@ -43,8 +43,8 @@ namespace BSContainer
     // always asks for the next item).
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -135,7 +135,7 @@ namespace
         {
             AddUnique(*pQualifyingSubgraphA, arSubGraphData.Identifier);
             bFoundSubgraph = true;
-            return BSContainer::FER_CONTINUE;
+            return BSContainer::Continue;
         }
         if (pTargetFormA->size
             && (!pActorForm || (SubGraphDataUtils::GetAllKeywordsMatch(ActorKeywordA, arSubGraphData.ActorKeywordA) && arSubGraphData.ActorKeywordA.size >= uiActorKeywordCount))
@@ -153,6 +153,6 @@ namespace
             uiActorKeywordCount = pActorForm ? arSubGraphData.ActorKeywordA.size : 0;
             bFoundSubgraph = true;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 }

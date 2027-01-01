@@ -1012,7 +1012,7 @@ class hknpShape
 public:
     enum ScaleMode
     {
-        SCALE_MODE_UNKNOWN = 0
+        SCALE_SURFACE = 0
     };
 };
 
@@ -1682,7 +1682,7 @@ struct hknpShape
 {
     enum ScaleMode : int
     {
-        SCALE_MODE_PLACEHOLDER
+        SCALE_SURFACE
     };
 
     virtual void reserved0() = 0;

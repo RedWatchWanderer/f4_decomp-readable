@@ -30,7 +30,7 @@ namespace Instances { namespace fl { class XMLList; } }
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* value);
 
 class Value {
-    enum KindType { kUndefined = 0, kNumber = 4, kLastPrimitive = 9, KindMask = 0x1f };
+    enum KindType { kUndefined = 0, kNumber = 4, kClassTraits = 9, KindMask = 0x1f };
     enum { WeakRefShift = 9 };
 
     unsigned Flags;
@@ -55,7 +55,7 @@ public:
     ~Value()
     {
         const unsigned flags = Flags;
-        if (static_cast<KindType>(flags & KindMask) > kLastPrimitive) {
+        if (static_cast<KindType>(flags & KindMask) > kClassTraits) {
             if (static_cast<unsigned char>(flags >> WeakRefShift) & 1)
                 ReleaseWeakRef();
             else

@@ -70,9 +70,9 @@ namespace BSVisit
 {
     enum BSVisitControl
     {
-        kContinue = 0,
-        kStop = 1,
-        kSkip = 2
+        Continue = 0,
+        Stop = 1,
+        SkipChildren = 2
     };
 }
 
@@ -306,5 +306,5 @@ BSVisit::BSVisitControl BSMultiIndexTriShapeUtils::DoProcessMultiIndexProjection
             pShape->spAdditionalShaderProperty.m_pObject->UnknownVirtual150(apGeom);
         }
     }
-    return BSVisit::kContinue;
+    return BSVisit::Continue;
 }

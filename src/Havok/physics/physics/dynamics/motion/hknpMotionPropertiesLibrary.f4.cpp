@@ -158,7 +158,7 @@ struct hknpMotionPropertiesId : hkHandle<hkUint16, 0xffff, hknpMotionPropertiesI
 {
     enum Preset
     {
-        DEFAULT = 1,
+        PRESET_DYNAMIC = 1,
         NUM_PRESETS = 5
     };
 
@@ -208,7 +208,7 @@ public:
     {
         int nextFree = m_firstFree;
         T* entry = &m_elements[id.value()];
-        ::new (entry) T(Id::DEFAULT);
+        ::new (entry) T(Id::PRESET_DYNAMIC);
         Operations::setEmpty(*entry, nextFree);
         m_firstFree = id.value();
     }

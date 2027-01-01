@@ -1091,7 +1091,7 @@ namespace BSPlatform
 {
 	enum BNetResult
 	{
-		BNET_RESULT_LOGIN_FAILED = 0x142
+		BNET_INTERNAL = 0x142
 	};
 
 	class BSBethesdaPlatform
@@ -1150,7 +1150,7 @@ bool ModManager::AttemptLogin(const char* astrUsername, const char* astrPassword
 		}
 		else
 		{
-			ReturnToLoginAfterFailure(BSPlatform::BNET_RESULT_LOGIN_FAILED, aIsDevLogin ? ART_DEV_LOGIN : ART_LOGIN);
+			ReturnToLoginAfterFailure(BSPlatform::BNET_INTERNAL, aIsDevLogin ? ART_DEV_LOGIN : ART_LOGIN);
 		}
 	}
 	return bResult;
@@ -1329,7 +1329,7 @@ public:
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultNone = 0,
+        BNET_SUCCESS = 0,
     };
     namespace Logger {
         // Which part of the game logs an error.  src: PC_PDB_2019 (enum name); values src: reasoned
@@ -1816,7 +1816,7 @@ void* AllocateDefaultAlignedBytes(size_t size);
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 
     // A mod's details from Bethesda.net.  src: PC_PDB_2019 (class name); layout src: reasoned (0x160 bytes)
@@ -1848,7 +1848,7 @@ namespace ModManager {
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
-            : handle(handle), type(type), result(BSPlatform::kResultPending), contentId(contentId)
+            : handle(handle), type(type), result(BSPlatform::BNET_NONE), contentId(contentId)
         {
         }
         virtual ~AsyncModRequest();
@@ -2792,7 +2792,7 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -2809,14 +2809,14 @@ extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     enum ASYNC_REQUEST_TYPE : unsigned int {
-        kRateContent = 9,
-        kDownloadMod = 11,
-        kRequest14 = 14,
-        kCategorySearch = 15,
-        kRequest16 = 16,
-        kRequest17 = 17,
-        kRequest22 = 22,
-        kRequest24 = 24,
+        ART_RATE = 9,
+        ART_DOWNLOAD = 11,
+        ART_CREATE_QUICK_ACCT = 14,
+        ART_CATEGORY_REFRESH = 15,
+        ART_GET_DOWNLOADED_MOD_INFO = 16,
+        ART_GET_DETAILS = 17,
+        ART_ACCEPT_LEGAL_DOC = 22,
+        ART_GET_EMAIL = 24,
     };
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
@@ -2824,7 +2824,7 @@ namespace ModManager {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
-            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
@@ -2911,26 +2911,26 @@ inline ModManager::AsyncModRequest* ModManager::AddAsyncRequest(ASYNC_REQUEST_TY
     }
     AsyncModRequest* request;
     switch (aType) {
-    case kDownloadMod:
+    case ART_DOWNLOAD:
         request = new DownloadModRequest(aType, aID, aAffectedContent);
         break;
-    case kCategorySearch:
+    case ART_CATEGORY_REFRESH:
         request = new CategorySearchRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest16:
-    case kRequest17:
+    case ART_GET_DOWNLOADED_MOD_INFO:
+    case ART_GET_DETAILS:
         {
             void* memory = GetDetailsRequest::operator new(sizeof(GetDetailsRequest));
             request = memory ? static_cast<GetDetailsRequest*>(memory)->ModManager_GetDetailsRequest_ctor(aType, aID, aAffectedContent) : 0;
         }
         break;
-    case kRequest14:
+    case ART_CREATE_QUICK_ACCT:
         request = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
         break;
-    case kRequest22:
+    case ART_ACCEPT_LEGAL_DOC:
         request = new GetIntRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest24:
+    case ART_GET_EMAIL:
         request = new StringStringRequest(aType, aID, aAffectedContent);
         break;
     default:
@@ -2954,7 +2954,7 @@ void ModManager::RateMod(Scaleform::GFx::Value& arModEntry, float aNewRating)
     if (contentIdVal.IsString() && (!authoredVal.IsBool() || !authoredVal.GetBool()) && downloadedVal.IsBool() &&
         downloadedVal.GetBool()) {
         arModEntry.SetMember("tempRating", Scaleform::GFx::Value((double)aNewRating));
-        AddAsyncRequest(kRateContent,
+        AddAsyncRequest(ART_RATE,
             BSTSingletonSDMBase_pinstanceS_BSPlatform->RateContentAsync(contentIdVal.GetString(),
                 (int)(float)((int)aNewRating + (aNewRating - (float)(int)aNewRating >= 0.5f ? 1 : 0)), StandardBnetCallbackFn),
             contentIdVal.GetString());
@@ -3185,7 +3185,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*,
 
 struct Value {
     ObjectInterface* pObjectInterface;
-    enum ValueType { Undefined, Int = 3, StringType = 6, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
+    enum ValueType { Object, Int = 3, UInt64 = 6, Boolean = 2, UInt32 = 4, Int64 = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
         bool boolean;
@@ -3198,7 +3198,7 @@ struct Value {
     } mValue;
     void* DataAux;
 
-    Value() : pObjectInterface(0), type(Undefined) {}
+    Value() : pObjectInterface(0), type(Object) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     const char* String() const { return IsManaged() ? *mValue.managedString : mValue.string; }
@@ -3210,7 +3210,7 @@ struct Value {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
             pObjectInterface = 0;
         }
-        type = Undefined;
+        type = Object;
     }
 };
 
@@ -3238,7 +3238,7 @@ void ModManager_StartModDownload(Value* arModEntry) {
     arModEntry->Get("subscribed", isSubscribedVal);
     arModEntry->Get("subscribeSyncing", isSubscribeSyncingVal);
     arModEntry->Get("downloadProgress", progressVal);
-    if (!(isSubscribeSyncingVal.Type() == Value::Boolean && isSubscribeSyncingVal.mValue.boolean) && progressVal.Type() != Value::UInt) {
+    if (!(isSubscribeSyncingVal.Type() == Value::Boolean && isSubscribeSyncingVal.mValue.boolean) && progressVal.Type() != Value::UInt32) {
         if (isSubscribedVal.Type() == Value::Boolean && isSubscribedVal.mValue.boolean) {
             Value contentIdVal, projectIdVal, branchIdVal, fileSizeUpperVal, fileSizeLowerVal;
             arModEntry->Get("contentId", contentIdVal);
@@ -3247,7 +3247,7 @@ void ModManager_StartModDownload(Value* arModEntry) {
             arModEntry->Get("fileSizeUpper", fileSizeUpperVal);
             arModEntry->Get("fileSizeLower", fileSizeLowerVal);
             uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.mValue.integer) << 32) | fileSizeLowerVal.mValue.integer;
-            if (contentIdVal.Type() == Value::StringType &&
+            if (contentIdVal.Type() == Value::UInt64 &&
                 projectIdVal.Type() == Value::Int && projectIdVal.mValue.signedInteger > -1 &&
                 branchIdVal.Type() == Value::Int && branchIdVal.mValue.signedInteger > -1 && size) {
                 BSStaticStringT_260 strPath;
@@ -4678,7 +4678,7 @@ extern uint64_t appTimer_uiLastTime;
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ASYNC_REQUEST_TYPE : unsigned int {
-        kGetLegalDocuments = 21,
+        ART_GET_LEGAL_DOCS = 21,
     };
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name and layout)
@@ -4722,7 +4722,7 @@ void ModManager::PopulateEULA(bool ignoreSizeZero)
         ShowSpinnerText("$Loading EULA...");
         uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetLegalDocumentsListAsync(true, GetLegalDocsCallbackFn);
         if (handle != (uint64_t)-1) {
-            AddAsyncRequest_NoCreate(new AsyncModRequest(kGetLegalDocuments, handle));
+            AddAsyncRequest_NoCreate(new AsyncModRequest(ART_GET_LEGAL_DOCS, handle));
         }
         ModManager_IsDownloadingEULA = true;
         ModManager_EULATimeStamp = appTimer_uiLastTime * 0.001f;
@@ -4769,7 +4769,7 @@ void* AllocateDefaultAlignedBytes(size_t size);
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -4788,13 +4788,13 @@ extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
     enum ASYNC_REQUEST_TYPE {
-        kAcceptLegalDocument = 0x16,
+        ART_ACCEPT_LEGAL_DOC = 0x16,
     };
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : handle(handle), type(type), result(BSPlatform::kResultPending), contentId(contentId)
+            : handle(handle), type(type), result(BSPlatform::BNET_NONE), contentId(contentId)
         {
         }
         virtual ~AsyncModRequest();
@@ -4828,7 +4828,7 @@ void ModManager::AcceptLegalDocument(int aiLegalDocIndex)
     if (handle == (uint64_t)-1) {
         request = 0;
     } else {
-        request = new GetIntRequest(kAcceptLegalDocument, handle);
+        request = new GetIntRequest(ART_ACCEPT_LEGAL_DOC, handle);
         AddAsyncRequest_NoCreate(request);
     }
     request->value = aiLegalDocIndex;
@@ -4878,7 +4878,7 @@ public:
   unsigned QSize() const { return size; }
 };
 namespace BSPlatform {
-enum BNetResult { Success = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 typedef BSTArray<BSUserContent, BSTArrayHeapAllocator> ContentList;
 typedef std::function<void(BNetResult, unsigned __int64, const ContentList &)>
@@ -5010,7 +5010,7 @@ void StartCategoryRefresh(unsigned auiCategoryIndex) {
     unsigned index = auiCategoryIndex - 19;
     searchParams.eSearchOrder = 14;
     searchParams.ClearCategories();
-    if (BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCategoriesList(modCategories, true) == Success &&
+    if (BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCategoriesList(modCategories, true) == BNET_SUCCESS &&
         index < modCategories.QSize())
       searchParams.AddCategory(modCategories[index].c_str());
   }
@@ -5640,7 +5640,7 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -5667,7 +5667,7 @@ namespace ModManager {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
-            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
@@ -7204,7 +7204,7 @@ namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
         BNET_INTERNAL = 0x142,
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -7231,7 +7231,7 @@ namespace ModManager {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
@@ -7446,7 +7446,7 @@ public:
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -7473,7 +7473,7 @@ namespace ModManager {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
@@ -8254,7 +8254,7 @@ public:
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 }
 
@@ -8266,7 +8266,7 @@ namespace ModManager {
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
-            : handle(handle), type(type), result(BSPlatform::kResultPending), contentId(contentId)
+            : handle(handle), type(type), result(BSPlatform::BNET_NONE), contentId(contentId)
         {
         }
         virtual ~AsyncModRequest();

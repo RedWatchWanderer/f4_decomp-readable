@@ -107,7 +107,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class TerminalMenu {
 public:
-  enum Mode { MODE_0, TMM_HACK, TMM_LOGIN, TMM_LIST, TMM_TEXT, TMM_IMAGE, MODE_6, TMM_WAITING_FOR_PAPYRUS };
+  enum Mode { TMM_INIT, TMM_HACK, TMM_LOGIN, TMM_LIST, TMM_TEXT, TMM_IMAGE, TMM_HOLOTAPE, TMM_WAITING_FOR_PAPYRUS };
   char base[0x20];
   Value MenuObj;
   char pad40[0x1d0 - 0x40];

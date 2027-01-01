@@ -828,8 +828,8 @@ public:
 
 namespace BSContainer {
     enum ForEachResult {
-        FOR_EACH_STOP = 0,       // src: reasoned (0x1401ab280 returns 0 once it found its item)
-        FOR_EACH_CONTINUE = 1    // src: reasoned (0x1401afab0 goes on while the functor returns 1)
+        Stop = 0,       // src: reasoned (0x1401ab280 returns 0 once it found its item)
+        Continue = 1    // src: reasoned (0x1401afab0 goes on while the functor returns 1)
     };
 }
 
@@ -867,10 +867,10 @@ public:
     template<class Functor> void ForEach(Functor& aFunctor) const
     {
         BSAutoReadLock kLock(&RWLock);
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
             eResult = aFunctor(*it);
-            if (eResult != BSContainer::FOR_EACH_CONTINUE) {
+            if (eResult != BSContainer::Continue) {
                 break;
             }
         }
@@ -945,10 +945,10 @@ public:
     HasAliasedObjectFunctor() : bFound(false) {}
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (arItem.HasExtra(EXTRA_ALIAS_INSTANCE_ARRAY)) {
             bFound = true;
-            eResult = BSContainer::FOR_EACH_STOP;
+            eResult = BSContainer::Stop;
         }
         return eResult;
     }
@@ -2873,7 +2873,7 @@ struct BSAutoReadLock {
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESForm {
@@ -2950,7 +2950,7 @@ struct FindOutfitFunctor {
         stack = stack->spNextStack;
       } while (!bFound);
     }
-    return bFound ? BSContainer::kStop : BSContainer::kContinue;
+    return bFound ? BSContainer::Stop : BSContainer::Continue;
   }
 };
 
@@ -3014,8 +3014,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4299,7 +4299,7 @@ public:
 
 enum BIPED_OBJECT
 {
-    BIPED_OBJECT_NONE = -1,
+    BO_NONE = -1,
 };
 
 // Finds the equipped instance of an object, or of a form type worn on a body part.  src: PC_PDB_2019 (FindEquippedObjectFunctor; layout from its use)
@@ -7308,7 +7308,7 @@ public:
 };
 
 namespace MagicSystem {
-enum CastingSource { kLeftHand = 0, kRightHand = 1, kOther = 2, kInstant = 3 };
+enum CastingSource { LEFT_HAND = 0, RIGHT_HAND = 1, OTHER = 2, INSTANT = 3 };
 }
 
 class TESObjectREFR {
@@ -7427,7 +7427,7 @@ public:
 };
 
 class TESFileArray;
-enum ENUM_FORM_ID { kLIGH = 0x22 };
+enum ENUM_FORM_ID { LIGH_ID = 0x22 };
 
 class TESForm : public BaseFormComponent {
 public:
@@ -7495,7 +7495,7 @@ void TESObjectREFR::FilteredAddObject(bhkNPCollisionObject* apCollision, bhkWorl
                 TESContainer::ContainerCanHoldType(reference->GetObjectReference()->GetFormType())) {
                 add = false;
                 TESObjectLIGH* plight = 0;
-                if (reference->GetObjectReference()->GetFormType() == kLIGH)
+                if (reference->GetObjectReference()->GetFormType() == LIGH_ID)
                     plight = static_cast<TESObjectLIGH*>(reference->GetObjectReference());
                 if (plight && !plight->CanCarry())
                     add = true;
@@ -10541,7 +10541,7 @@ class BGSLocation {
 };
 
 class NiAVObject;
-enum ENUM_FORM_ID { kFormCONT = 0x1f, kFormNPC = 0x2d, kFormACHR = 0x41 };
+enum ENUM_FORM_ID { CONT_ID = 0x1f, NPC__ID = 0x2d, ACHR_ID = 0x41 };
 inline bool TestFlagBit(unsigned int auiFlags, unsigned int auiBit) { return ((auiFlags >> auiBit) & 1) != 0; }
 class TESFileArray;
 class TESForm {
@@ -10646,10 +10646,10 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
         bool bRespawn = false;
         if (!IsCreated()) {
             switch (data.pObjectReference->GetFormType()) {
-            case kFormCONT:
+            case CONT_ID:
                 bRespawn = TestFlagBit(static_cast<TESObjectCONT *>(data.pObjectReference)->cFlags, 1);
                 break;
-            case kFormNPC:
+            case NPC__ID:
                 bRespawn = TestFlagBit(static_cast<TESNPC *>(data.pObjectReference)->iActorBaseFlags, 3);
                 break;
             default:
@@ -10766,7 +10766,7 @@ void TESObjectREFR::Enable(bool aResetInventory) {
         ObjectRefSmartPointer spashpileref(spExtraList->GetAshPileRef());
         if (spashpileref && IsAshPile(*spashpileref))
             spashpileref->Enable(true);
-        Actor *pactor = GetFormType() == kFormACHR ? static_cast<Actor *>(this) : 0;
+        Actor *pactor = GetFormType() == ACHR_ID ? static_cast<Actor *>(this) : 0;
         if (pactor) {
             if (pactor->pCurrentProcess) {
                 ProcessLists::GetSingleton()->RemoveReference(pactor->GetActorHandle(), Actor_GetProcessLevel(pactor));
@@ -10777,11 +10777,11 @@ void TESObjectREFR::Enable(bool aResetInventory) {
             ProcessLists::GetSingleton()->AddReference(pactor->GetActorHandle(), kProcessLow);
         }
         switch (data.pObjectReference->GetFormType()) {
-        case kFormCONT:
+        case CONT_ID:
             if (aResetInventory)
                 ResetInventory(!ShouldRespawn());
             break;
-        case kFormNPC:
+        case NPC__ID:
             if (pactor && aResetInventory) {
                 if (!pactor->HasNonStartsEnabledAlias())
                     pactor->RecalcLeveledActor(0xffffffff);
@@ -12061,8 +12061,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -12093,7 +12093,7 @@ struct Unknown_Lambda {
         if (spref.m_pObject) {
             StopLoopingSoundOnRefr(*spref.m_pObject, 0);
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::Continue;
     }
 
     // The lambda as a plain function.
@@ -12706,8 +12706,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -12741,7 +12741,7 @@ BSContainer::ForEachResult Unknown_ItemArray::BSTArray_BGSInventoryItem_BSTArray
     for (BGSInventoryItem* item = first; item != last; ++item) {
         functor(*item);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a
 
@@ -13102,8 +13102,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -13182,10 +13182,10 @@ public:
         iterator aIt(0);
         aIt = begin();
         const iterator aEnd = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (; aIt != aEnd; ++aIt) {
             result = functor(*aIt);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -13199,7 +13199,7 @@ template BSContainer::ForEachResult BSTArray<TBO_InstanceData*, BSTSmallArrayHea
 namespace ns_BGSInventoryList_ForEach_CollectUsedUniqueIDsVisitor {
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 
@@ -13288,8 +13288,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -13371,7 +13371,7 @@ struct GetEventSourcePointersFunctor
             rEventSourceA.push_back(aspGraph.get());
             bSuccessful = true;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 }
@@ -13466,7 +13466,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 namespace ns_TESContainer_ForEachContainerObject_lambda_a989d63b {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class BGSComponent : public TESForm {};
 
@@ -13570,7 +13570,7 @@ public:
     {
         SetCurrent(rCurrent, arObject);
         AddUniqueForm(rCurrent, rFilter);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 }
@@ -13582,11 +13582,11 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
         ContainerObject* object = pContainerObjectsA[i];
         if (object) {
-            if (arFunc(*object) == BSContainer::kStop)
-                return BSContainer::kStop;
+            if (arFunc(*object) == BSContainer::Stop)
+                return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<Collect>(const Collect&);
@@ -13663,8 +13663,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -13713,7 +13713,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
             Collect(arFunc.arFunctor, arFunc.ritem);
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_bc8a8526
 

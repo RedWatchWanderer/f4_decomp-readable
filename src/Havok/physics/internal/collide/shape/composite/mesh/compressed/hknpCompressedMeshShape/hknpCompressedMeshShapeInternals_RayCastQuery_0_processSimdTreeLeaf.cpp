@@ -609,7 +609,7 @@ struct hknpCompressedMeshShapeTree : hkcdStaticMeshTree<hkcdStaticMeshTreeCommon
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -863,8 +863,8 @@ public:
 	{
 		IS_CONVEX_SHAPE = 1 << 0,
 		IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-		IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-		IS_SPHERE_SHAPE = 1 << 8
+		USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+		USE_SMALL_FACE_INDICES = 1 << 8
 	};
 
 	enum ScaleMode
@@ -930,7 +930,7 @@ public:
 
 	__forceinline void init(int numVertices, int numFaces, int numIndices, int sizeOfBaseClass)
 	{
-		m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | IS_SPHERE_SHAPE);
+		m_flags.orWith(IS_CONVEX_POLYTOPE_SHAPE | USE_SMALL_FACE_INDICES);
 		const int numPlanes = HK_NEXT_MULTIPLE_OF(4, numFaces);
 		const int verticesEnd = sizeOfBaseClass + numVertices * int(sizeof(hkcdVertex));
 		const int planesEnd = verticesEnd + numPlanes * int(sizeof(hkVector4f));
@@ -1024,7 +1024,7 @@ struct hkcdRayQueryFlags
 		DISABLE_BACK_FACING_TRIANGLE_HITS = 1 << 0,
 		DISABLE_FRONT_FACING_TRIANGLE_HITS = 1 << 1,
 		ENABLE_INSIDE_HITS = 1 << 2,
-		CHECK_DEGENERATE_TRIANGLES = 1 << 3
+		ENABLE_EXTRA_TRIANGLE_BEVELPLANES = 1 << 3
 	};
 
 	static __forceinline void isFlagSet(hkFlags<Enum, hkUint32> flags, Enum flag, hkVector4fComparison& out)
@@ -1055,8 +1055,8 @@ struct hkcdRayCastResult
 enum hkcdRayCastCapsuleHitType
 {
 	HK_CD_RAY_CAPSULE_NONE,
-	HK_CD_RAY_CAPSULE_SPHERE0,
-	HK_CD_RAY_CAPSULE_SPHERE1,
+	HK_CD_RAY_CAPSULE_CAP0,
+	HK_CD_RAY_CAPSULE_CAP1,
 	HK_CD_RAY_CAPSULE_BODY
 };
 
@@ -1128,7 +1128,7 @@ namespace hkcdRayCastTriangle
 		hit |= side >> volumes.greater(tolerances).getMask<hkVector4ComparisonMask::MASK_XYZ>();
 		hit = hit & (flags.get() ^ 3) & side;
 
-		if (!flags.anyIsSet(hkcdRayQueryFlags::CHECK_DEGENERATE_TRIANGLES))
+		if (!flags.anyIsSet(hkcdRayQueryFlags::ENABLE_EXTRA_TRIANGLE_BEVELPLANES))
 		{
 			return hit;
 		}
@@ -1378,7 +1378,7 @@ static __forceinline hkcdRayCastResult hkcdRayCastCapsule(const hkcdRay& rayIn, 
 	hkVector4f sphere; sphere.setXYZ_W(center, radius);
 	if (hkcdRayCastSphere(ray, sphere, &fractionMax, normalOut, hkcdRayQueryFlags::NO_FLAGS).isHit())
 	{
-		*hitTypeOut = isFirst.anyIsSet() ? HK_CD_RAY_CAPSULE_SPHERE0 : HK_CD_RAY_CAPSULE_SPHERE1;
+		*hitTypeOut = isFirst.anyIsSet() ? HK_CD_RAY_CAPSULE_CAP0 : HK_CD_RAY_CAPSULE_CAP1;
 		fractionInOut->setSelect(isFlipped, (hkSimdFloat32::getConstant<HK_QUADREAL_1>() - fractionMax) * tailFraction, fractionMax);
 		return result;
 	}

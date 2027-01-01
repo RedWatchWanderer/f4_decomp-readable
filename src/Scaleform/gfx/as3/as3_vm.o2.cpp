@@ -2216,7 +2216,7 @@ struct GASObject {             // object/namespace, refcount at +0x20
     unsigned int RefCount;
 };
 
-enum StrongRefType { StrongRef };
+enum StrongRefType { StrongRefValue };
 
 class Value {
 public:

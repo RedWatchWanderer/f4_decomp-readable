@@ -310,17 +310,17 @@ class NiPSysMeshEmitter : public NiPSysEmitter
 public:
     enum MeshEmissionType
     {
-        EMIT_FROM_VERTICES,
-        EMIT_FROM_FACE_CENTER,
-        EMIT_FROM_EDGE_CENTER,
-        EMIT_FROM_FACE_SURFACE,
-        EMIT_FROM_EDGE_SURFACE
+        NI_EMIT_FROM_VERTICES,
+        NI_EMIT_FROM_FACE_CENTER,
+        NI_EMIT_FROM_EDGE_CENTER,
+        NI_EMIT_FROM_FACE_SURFACE,
+        NI_EMIT_FROM_EDGE_SURFACE
     };
     enum InitialVelocityType
     {
-        VELOCITY_USE_NORMALS,
-        VELOCITY_USE_RANDOM,
-        VELOCITY_USE_DIRECTION
+        NI_VELOCITY_USE_NORMALS,
+        NI_VELOCITY_USE_RANDOM,
+        NI_VELOCITY_USE_DIRECTION
     };
 
     NiPSysMeshEmitter(const char* name, BSTriShape* emitterMesh, MeshEmissionType emissionType,
@@ -620,8 +620,8 @@ protected:
     NiPSysMeshEmitter();
 
 private:
-    enum InitialVelocityType { VELOCITY_USE_NORMALS };
-    enum MeshEmissionType { EMIT_FROM_VERTICES };
+    enum InitialVelocityType { NI_VELOCITY_USE_NORMALS };
+    enum MeshEmissionType { NI_EMIT_FROM_VERTICES };
 
     BSTArray<float> GeomAreaCDF;
     BSTArray<BSTArray<float>> TriangleAreaCDF;
@@ -638,7 +638,7 @@ private:
 // src: PC_PDB_2019 0x141c592d0
 NiPSysMeshEmitter::NiPSysMeshEmitter()
     : bUseEmitterSizeAdjustments(false), m_kGeomEmitterArray(1, 2), m_kNiGeomEmitterArray(0, 1),
-      m_eInitVelocityType(VELOCITY_USE_NORMALS), m_eEmissionType(EMIT_FROM_VERTICES), m_kEmitAxis(NiPoint3_UNIT_X) {
+      m_eInitVelocityType(NI_VELOCITY_USE_NORMALS), m_eEmissionType(NI_EMIT_FROM_VERTICES), m_kEmitAxis(NiPoint3_UNIT_X) {
     static_assert(sizeof(NiPSysEmitter) == 0x70, "NiPSysEmitter layout");
     static_assert(sizeof(NiPSysMeshEmitter) == 0x100, "NiPSysMeshEmitter layout");
 }

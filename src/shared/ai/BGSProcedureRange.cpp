@@ -3655,8 +3655,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3704,7 +3704,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_8070c6ed(const BSTB
             if (*child)
             {
                 BSContainer::ForEachResult eresult = BSTBTreePolicy_IterateNode_lambda_8070c6ed(*child, arFunctor);
-                if (eresult != BSContainer::kContinue)
+                if (eresult != BSContainer::Continue)
                     return eresult;
             }
             if (entry->value)
@@ -3712,9 +3712,9 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_8070c6ed(const BSTB
             ++entry;
             ++child;
         } while (--uientry);
-        return *child ? BSTBTreePolicy_IterateNode_lambda_8070c6ed(*child, arFunctor) : BSContainer::kContinue;
+        return *child ? BSTBTreePolicy_IterateNode_lambda_8070c6ed(*child, arFunctor) : BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_8070c6ed
 

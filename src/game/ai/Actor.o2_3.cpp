@@ -4697,7 +4697,7 @@ DISMEMBERMENT_CREATION_DATA::DISMEMBERMENT_CREATION_DATA()
 
 // @f4 0x140de1f80  game/ai/Actor.cpp:32826
 namespace ns_DefaultMessageMap_ctor {
-namespace BSContainer { enum ForEachResult { Continue,Stop }; }
+namespace BSContainer { enum ForEachResult { Stop,Continue }; }
 class MovementMessageWarpToLocation;
 class MovementMessageBlocked;
 class MovementMessagePlayIdle;
@@ -7819,7 +7819,7 @@ inline AliasEntry* FindEntry(const BGSRefAlias* alias)
     return found;
 }
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 namespace {
 class AliasAddPackagesToListFunc
@@ -7837,7 +7837,7 @@ public:
 BSContainer::ForEachResult AliasAddPackagesToListFunc::operator()(const BGSRefAlias& arRefAlias)
 {
     const BGSRefAlias* alias = &arRefAlias;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     AliasEntry* entry = FindEntry(alias);
     PackageArray* array = entry ? entry->Value : 0;
     if (array) {
@@ -7856,7 +7856,7 @@ BSContainer::ForEachResult AliasAddPackagesToListFunc::operator()(const BGSRefAl
                 if (package)
                     AddUnique(output, package);
             }
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
         }
     }
     return result;
@@ -7870,8 +7870,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -7987,7 +7987,7 @@ BSContainer::ForEachResult CalcEquippedWeightFunctor::operator()(const BGSInvent
 		break;
 	}
 	fTotal += (float)count * fweight;
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_CalcEquippedWeightFunctor_operator_call
 
@@ -8861,8 +8861,8 @@ public:
 };
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct FindNPCActorInFactionFunctor {
@@ -8883,12 +8883,12 @@ ForEachResult FindNPCActorInFactionFunctor::operator()(TESNPC* apForm) {
         if (pActor) {
             if (pActor->IsInFaction(pFaction)) {
                 pNPC = pnpc;
-                return kStop;
+                return Stop;
             }
         }
         pActor = 0;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_FindNPCActorInFactionFunctor_operator_call
 
@@ -9128,7 +9128,7 @@ uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
 
 // @f4 0x140de64e0  game/ai/Actor.cpp:11232
 namespace ns_HasObjectsFunctor_operator_call {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_TYPE_NONE = 0 };
 
@@ -9179,7 +9179,7 @@ BSContainer::ForEachResult HasObjectsFunctor::operator()(const BGSInventoryItem&
             pProcess->SetItemBeingUsed(arItem.pObject);
         eMatchID = TESPackage::GetObjectTypeFromForm((TESForm*)arItem.pObject);
     }
-    return iAmount < iNumber ? BSContainer::kContinue : BSContainer::kStop;
+    return iAmount < iNumber ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_HasObjectsFunctor_operator_call
 

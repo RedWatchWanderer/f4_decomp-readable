@@ -353,8 +353,8 @@ void __fastcall LocalTarget(Obj_146e420* self) {
 namespace ns_GameScript_TimerEventHandler_ForEachTimer {
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -423,7 +423,7 @@ namespace GameScript {
         template <class F>
         void ForEach(F aFunctor) const {
             for (const BSTSmartPointer<Internal::ScriptTimer>& spTimer : *this) {
-                if (aFunctor(spTimer) != BSContainer::kContinue)
+                if (aFunctor(spTimer) != BSContainer::Continue)
                     break;
             }
         }
@@ -468,7 +468,7 @@ void GameScript::TimerEventHandler::ForEachTimer(
             float seconds = static_cast<float>(spTimer->uiExpireTime - BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMTime()) * 0.001f;
             return aFunctor(spTimer->uiTimerID, seconds);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     });
 }
 }   // namespace ns_GameScript_TimerEventHandler_ForEachTimer
@@ -477,8 +477,8 @@ void GameScript::TimerEventHandler::ForEachTimer(
 namespace ns_GameScript_TimerEventHandler_ForEachGameTimeTimer {
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -548,7 +548,7 @@ namespace GameScript {
         template <class F>
         void ForEach(F aFunctor) const {
             for (const BSTSmartPointer<Internal::ScriptTimer>& spTimer : *this) {
-                if (aFunctor(spTimer) != BSContainer::kContinue)
+                if (aFunctor(spTimer) != BSContainer::Continue)
                     break;
             }
         }
@@ -597,7 +597,7 @@ void GameScript::TimerEventHandler::ForEachGameTimeTimer(
             float hours = static_cast<float>(spTimer->uiExpireTime - BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMGameTime()) * 0.001f * 24.0f;
             return aFunctor(spTimer->uiTimerID, hours);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     });
 }
 }   // namespace ns_GameScript_TimerEventHandler_ForEachGameTimeTimer

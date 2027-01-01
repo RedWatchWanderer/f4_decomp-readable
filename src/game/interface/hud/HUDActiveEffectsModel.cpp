@@ -485,7 +485,7 @@ struct PlayerActiveEffectChanged {
     };
 };
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
+enum BSEventNotifyControl { Continue = 0 };
 struct EndLoadGameEvent;
 
 static inline float GetTotalDuration(const BSTSmartPointer<ActiveEffect>& arspEffect) {
@@ -528,7 +528,7 @@ BSEventNotifyControl HUDActiveEffectsModel::ProcessEvent(const PlayerActiveEffec
             break;
         }
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_HUDActiveEffectsModel_ProcessEvent_PlayerActiveEffectChanged
 
@@ -810,31 +810,31 @@ public:
 
 enum EffectIconColor
 {
-    kNone = 0,
-    kColor1 = 1,
-    kColor2 = 2,
-    kColor3 = 3
+    EIC_GREEN = 0,
+    EIC_YELLOW = 1,
+    EIC_ORANGE = 2,
+    EIC_RED = 3
 };
 
 namespace nsHUDActiveEffects
 {
 EffectIconColor CalculateIconColor(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const& arspEffect)
 {
-    EffectIconColor color = kNone;
+    EffectIconColor color = EIC_GREEN;
     TESForm* source = arspEffect.pPtr->source;
     if (source && source->cFormType == 0x30)
     {
         BGSKeywordForm& keywords = static_cast<MagicItemForm*>(source)->keywords;
         if (keywords.HasKeyword(HardcoreIconColorKeywordRed_DO_pForm, 0))
-            color = kColor3;
+            color = EIC_RED;
         else if (keywords.HasKeyword(HardcoreIconColorKeywordOrange_DO_pForm, 0))
-            color = kColor2;
+            color = EIC_ORANGE;
         else if (keywords.HasKeyword(HardcoreIconColorKeywordYellow_DO_pForm, 0))
-            color = kColor1;
+            color = EIC_YELLOW;
     }
     else if (arspEffect->source && arspEffect->source->GetSpellType() == 10)
     {
-        color = kColor3;
+        color = EIC_RED;
     }
     return color;
 }
@@ -2771,8 +2771,8 @@ void BSTEventSource_PlayerActiveEffectIconsEvent::BSTEventSource_PlayerActiveEff
 namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2814,7 +2814,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<EndLoadGameEvent >::ProcessEven
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ProcessEvent
 

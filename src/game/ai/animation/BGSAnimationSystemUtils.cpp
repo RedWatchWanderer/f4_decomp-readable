@@ -1765,8 +1765,8 @@ namespace BSContainer
     // Whether a container walk goes on.  src: RTTI
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -1837,7 +1837,7 @@ BSContainer::ForEachResult ResourceCollector::BGSAnimationSystemUtils_lambda_c2d
             arSubGraphIDA->PushBack(identifier);
     }
     *bfirstPersonGraph = true;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_c2df9635_operator_call
 
@@ -4510,7 +4510,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_lambda_c2df9635_operator_call(UnkO
 // @f4 0x140f97fb0  game/ai/animation/BGSAnimationSystemUtils.cpp:813
 namespace ns_SubBehaviorReleaseFunctor_operator_call_BGSAnimationSystemUtils {
 // `anonymous namespace'::SubBehaviorReleaseFunctor::operator() (src: PC_PDB_2019 0x140f97fb0), bound by address
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct SubgraphIdentifier
 {
@@ -4587,7 +4587,7 @@ BSContainer::ForEachResult LocalSubBehaviorReleaseFunctor::SubBehaviorReleaseFun
         else
             ++i;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SubBehaviorReleaseFunctor_operator_call_BGSAnimationSystemUtils
 

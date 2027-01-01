@@ -30,12 +30,12 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace BSScript {
 using BSContainer::ForEachResult;
-using BSContainer::kContinue;
+using BSContainer::Continue;
 
 class IComplexType : public BSIntrusiveRefCounted {
 public:
@@ -60,7 +60,7 @@ public:
     ForEachResult operator()(const BSFixedString&, const TypeInfo& type, unsigned int, bool) {
         new (current) Variable(type);
         ++current;
-        return kContinue;
+        return Continue;
     }
     Variable* current;
 };
@@ -69,7 +69,7 @@ public:
 class PropertyGroupInfo;
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentsFirst, kNoParents, kParentsLast };
+    enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
     struct VariableInfo {
         BSFixedString name;
         TypeInfo type;
@@ -112,14 +112,14 @@ template<class Functor>
 ForEachResult ObjectTypeInfo::ForEachVariable(
     Functor& arFunctor, ParentTraversalOrder aeTraverseParents) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentsFirst && pParentTypeInfo)
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
         BSBitReader flagReader = { static_cast<const uint64_t*>(QVariableUserFlags()), 0 };
         const VariableInfo* pvar = QVariables();
         const VariableInfo* pend = pvar + uiVariableCount;
-        for (; pvar != pend && result == kContinue; ++pvar) {
+        for (; pvar != pend && result == Continue; ++pvar) {
             unsigned userFlags = 0;
             if (uiVariableUserFlagCount > 0) {
                 if (uiVariableUserFlagCount < 32)
@@ -129,7 +129,7 @@ ForEachResult ObjectTypeInfo::ForEachVariable(
             }
             result = arFunctor(pvar->name, pvar->type, userFlags, pvar->isConst);
         }
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo && result == kContinue)
+        if (aeTraverseParents == kParentsLast && pParentTypeInfo && result == Continue)
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
     }
     return result;

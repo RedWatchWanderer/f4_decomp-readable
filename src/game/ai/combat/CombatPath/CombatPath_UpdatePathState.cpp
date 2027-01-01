@@ -151,7 +151,7 @@ class CombatPath : public CombatObject
 {
 public:
     // src: reasoned names (numbered stand-ins: the PDB names of the path states are not known)
-    enum STATE { STATE_0 = 0, BUILDING = 1, FOLLOWING = 2, COMPLETED = 5 };
+    enum STATE { NONE = 0, BUILDING = 1, FOLLOWING = 2, COMPLETED = 5 };
     enum SPEED {};
     virtual void UnknownVirtual10();
     virtual void UnknownVirtual18();

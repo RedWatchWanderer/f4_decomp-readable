@@ -75,12 +75,12 @@ namespace Scaleform
 
         enum RenderBufferType
         {
-            RBuffer_Default
+            RBuffer_None
         };
 
         enum RenderTargetStatus
         {
-            RTS_Available
+            RTS_InUse
         };
 
         template <class T>
@@ -155,7 +155,7 @@ namespace Scaleform
             // src: PC_PDB_2019 0x14233cd20
             RenderTarget::RenderTarget(RenderBufferManager* manager, RenderBufferType type, const Size<unsigned long>& bufferSize)
                 : Render::RenderTarget((Render::RenderBufferManager*)manager, type, bufferSize), CacheData(this),
-                  pTexture((*reinterpret_cast<const void* const**>(this) = Scaleform_Render_RBGenericImpl_RenderTarget_vftable, (Texture*)0)), RTStatus(RTS_Available)
+                  pTexture((*reinterpret_cast<const void* const**>(this) = Scaleform_Render_RBGenericImpl_RenderTarget_vftable, (Texture*)0)), RTStatus(RTS_InUse)
             {
             }
         }
@@ -194,7 +194,7 @@ public:
     Size(const Size& s) : Width(s.Width), Height(s.Height) {}
 };
 typedef Size<unsigned long> ImageSize;
-enum RenderBufferType { TemporaryDepth = 5, PermanentDepth = 6 };
+enum RenderBufferType { RBuffer_DepthStencil = 5, RBuffer_UserDepthStencil = 6 };
 enum ImageFormat { NoFormat };
 class DepthStencilSurface : public RefCountVImpl {};
 // The nonvirtual release call binds to this copy of the implementation.
@@ -306,7 +306,7 @@ Render::DepthStencilBuffer* RenderBufferManager::CreateDepthStencilBuffer(const 
     ImageSize roundedSize = DepthStencilSizeMode == Exact ? ImageSize(size) : RoundSize(size);
     size_t requestSize = roundedSize.Width * roundedSize.Height * 4;
     ReserveSpaceResult result = temporary ?
-        reserveSpace(&data, roundedSize, TemporaryDepth, NoFormat, requestSize) : Allocate;
+        reserveSpace(&data, roundedSize, RBuffer_DepthStencil, NoFormat, requestSize) : Allocate;
     switch (result) {
     case Reuse: {
         CacheData* entry = data;
@@ -323,7 +323,7 @@ Render::DepthStencilBuffer* RenderBufferManager::CreateDepthStencilBuffer(const 
         if (surface.pObject) {
             unsigned stat = 72;
             void* memory = Scaleform_Memory_pGlobalHeap->methods->AllocAutoHeap(Scaleform_Memory_pGlobalHeap, this, sizeof(DepthStencilBuffer), &stat);
-            buffer = new (memory) DepthStencilBuffer(this, temporary ? TemporaryDepth : PermanentDepth, roundedSize);
+            buffer = new (memory) DepthStencilBuffer(this, temporary ? RBuffer_DepthStencil : RBuffer_UserDepthStencil, roundedSize);
             if (buffer) {
                 Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface(buffer, surface.pObject);
                 if (temporary) {
@@ -775,12 +775,12 @@ namespace Scaleform
 
         enum RenderBufferType
         {
-            RBuffer_Default
+            RBuffer_None
         };
 
         enum RenderTargetStatus
         {
-            RTS_Available
+            RTS_InUse
         };
 
         template <class T>
@@ -873,7 +873,7 @@ namespace Scaleform
 
             inline RenderTarget::RenderTarget(RenderBufferManager* manager, RenderBufferType type, const Size<unsigned long>& bufferSize)
                 : Render::RenderTarget((Render::RenderBufferManager*)manager, type, bufferSize), CacheData(this),
-                  pTexture((*reinterpret_cast<const void* const**>(this) = Scaleform_Render_RBGenericImpl_RenderTarget_vftable, (Texture*)0)), RTStatus(RTS_Available)
+                  pTexture((*reinterpret_cast<const void* const**>(this) = Scaleform_Render_RBGenericImpl_RenderTarget_vftable, (Texture*)0)), RTStatus(RTS_InUse)
             {
             }
 

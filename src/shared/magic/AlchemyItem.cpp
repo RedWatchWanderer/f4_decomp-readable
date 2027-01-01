@@ -350,7 +350,7 @@ void AlchemyItem_InitFromChunk(AlchemyItem* a, TESFile* apFile)
 // @f4 0x140069e30  shared/magic/AlchemyItem.cpp:123
 namespace ns_AlchemyItem_LoadMagicItemChunk {
 enum CHUNK_ID {
-  DATA = 'ATAD',
+  NO_CHUNK = 'ATAD',
   MODC = 'CDOM',
   DAMC = 'CMAD',
   DESC = 'CSED',
@@ -482,7 +482,7 @@ protected:
 // src: PC_PDB_2019 0x140069e30
 void AlchemyItem::LoadMagicItemChunk(TESFile *apFile, CHUNK_ID apChunkID) {
   switch (apChunkID) {
-  case DATA:
+  case NO_CHUNK:
     LoadData(apFile, 0, 0);
     break;
   case MODC: {

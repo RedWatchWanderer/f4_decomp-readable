@@ -6896,7 +6896,7 @@ public:
 enum OBJECT_ACTION
 {
     OBJECT_ACTION_NONE = 0,
-    OBJECT_ACTION_ACTIVATE = 1
+    OBJECT_ACTION_USE_DEFAULT = 1
 };
 
 // src: PC_PDB_2019 (ExtraAction)
@@ -6944,7 +6944,7 @@ void ExtraDataList::SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR* apRefIn
     if (pExtra)
     {
         int newAction = pExtra->eAction | aeType;
-        if (newAction == OBJECT_ACTION_ACTIVATE && !apRefIn)
+        if (newAction == OBJECT_ACTION_USE_DEFAULT && !apRefIn)
         {
             BSAutoWriteLock locker(&ExtraRWLock);
             delete ExtraData.UnlinkExtra(pExtra->cEtype);
@@ -6955,9 +6955,9 @@ void ExtraDataList::SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR* apRefIn
             pExtra->pActionRef = apRefIn;
         }
     }
-    else if (aeType != OBJECT_ACTION_ACTIVATE || apRefIn)
+    else if (aeType != OBJECT_ACTION_USE_DEFAULT || apRefIn)
     {
-        AddExtra(new ExtraAction((unsigned char)(aeType | OBJECT_ACTION_ACTIVATE), apRefIn));
+        AddExtra(new ExtraAction((unsigned char)(aeType | OBJECT_ACTION_USE_DEFAULT), apRefIn));
     }
 }
 }   // namespace ns_ExtraDataList_SetActionAndRef
@@ -9949,8 +9949,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9988,7 +9988,7 @@ namespace
         {
             BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(arChild.hREFR));
             pVisitor->Visit(arChild.pKeyword, spref);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 }
@@ -10049,10 +10049,10 @@ BSTArray<ExtraLinkedRefChildren::LinkedRefChild, BSTSmallArrayHeapAllocator<16> 
         // Q14: the element is reached through a const reference to the iterator; dereferencing the iterator
         // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
         const iterator& itCurrent = it;
-        if (functor(*itCurrent) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*itCurrent) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_ForEachLinkedRefChildFunctor
 
@@ -10062,8 +10062,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -10169,7 +10169,7 @@ struct RevertInteractionFunctor
             if (targetHandle.iBits == (*ppActor)->Actor_GetActorHandle().handle.iBits)
                 spInteraction->RefrInteraction_Revert();
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -10181,10 +10181,10 @@ BSContainer::ForEachResult InteractionArray::BSTArray_ForEach_lambda_aa2ddf94(co
     iterator pEnd = end();
     for (; rBegin != pEnd; ++rBegin)
     {
-        if (functor(*rBegin) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*rBegin) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_aa2ddf94
 
@@ -10801,8 +10801,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -10841,7 +10841,7 @@ BSContainer::ForEachResult ForEachLinkedRefChildFunctor::operator()(const ExtraL
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arLink.hREFR, spref);
     rFunctor(arLink.pKeyword, spref);
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 
 }

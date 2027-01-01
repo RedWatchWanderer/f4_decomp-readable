@@ -374,8 +374,8 @@ namespace ns_ProcessLists_ProcessActorsAnimationPose {
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -386,8 +386,8 @@ public:
     BSContainer::ForEachResult ForEachReference(const Func& func)
     {
         BSAutoLock<BSSpinLock> guard(kSpinLock);
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (int32_t i = static_cast<int32_t>(referenceCount.size) - 1; i >= 0 && result == BSContainer::kContinue; --i) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (int32_t i = static_cast<int32_t>(referenceCount.size) - 1; i >= 0 && result == BSContainer::Continue; --i) {
             NiPointer<TESObjectREFR>* refs = static_cast<NiPointer<TESObjectREFR>*>(references.data);
             result = func(refs[static_cast<uint32_t>(i)]);
         }
@@ -519,8 +519,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -655,8 +655,8 @@ public:
     __forceinline void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
         iterator it = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (it != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*it, bshouldDelete);
@@ -6709,7 +6709,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-namespace PackageNS { enum CRIME_TYPE { CRIME_TYPE_FIRST = 0 }; }
+namespace PackageNS { enum CRIME_TYPE { CRIME_TYPE_STEAL = 0 }; }
 
 class Crime
 {
@@ -13057,8 +13057,8 @@ class bhkAutoWorldMark
 public:
     enum MarkType
     {
-        kRead = 0,
-        kWrite = 1,
+        Read = 0,
+        Write = 1,
         Empty = 2
     };
 
@@ -13109,7 +13109,7 @@ public:
     // src: reasoned name (the kept constructor and destructor select the read or write member by eMark inline)
     void Mark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->markForRead();
         else
             pWorld->hknpBSWorld_markForWrite();
@@ -13117,7 +13117,7 @@ public:
 
     void Unmark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->unmarkForRead();
         else
             pWorld->unmarkForWrite();
@@ -13309,7 +13309,7 @@ void UpdatePoseBounds(const BSScrapArray<BSTTuple<Actor*, bhkNPCollisionObject*>
         hknpBSWorld* pphysicsWorld = kEntry.second->AccessWorld();
         if (ragdollPoseAABB.isValid() && pphysicsWorld)
         {
-            kMark = bhkAutoWorldMark(pphysicsWorld, bhkAutoWorldMark::kRead);
+            kMark = bhkAutoWorldMark(pphysicsWorld, bhkAutoWorldMark::Read);
             const hknpBody* pBody = kEntry.second->GetBody();
             // Q14: the scaled shape is read before the box math (the game loads it there), and the centre before the half extents
             hknpScaledConvexShape* pposeBoundShape = const_cast<hknpScaledConvexShape*>(static_cast<const hknpScaledConvexShape*>(pBody->m_shape));
@@ -13546,7 +13546,7 @@ struct CleanupClosure {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // src: PC_PDB_2019 0x140f13180
@@ -13625,7 +13625,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ProcessLists_lambda_af77669a_operator_call
 #pragma pop_macro("VF1")
@@ -14090,8 +14090,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -14165,8 +14165,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);
@@ -14217,7 +14217,7 @@ struct lambda_d8d3e44b2bc95c132638f1d5ee33569c
         abShouldDelete = !arspEffect || rFunctor(arspEffect);
         if (abShouldDelete && arspEffect)
             DeferredDeleter_Add_BSTempEffect(arspEffect);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     RemoveMatchingCellFunctor& rFunctor;
@@ -14508,7 +14508,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 class lambda_918b3694d51d9d2e85cc022d2bb6f81d;
@@ -14521,7 +14521,7 @@ struct lambda_d8eb41814ac09ecf1d970651c001d6bd
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? ProcessLists_lambda_918b3694_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? ProcessLists_lambda_918b3694_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -14590,8 +14590,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 
@@ -14668,7 +14668,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // Name is a guess: the inner lambda's closure type; ProcessLists_lambda_8375d86d_operator_call is its operator().
@@ -14683,7 +14683,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? ProcessLists_lambda_8375d86d_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? ProcessLists_lambda_8375d86d_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -14751,8 +14751,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 

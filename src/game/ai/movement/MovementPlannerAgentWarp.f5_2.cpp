@@ -258,7 +258,7 @@ public:
     BSActorPathingMessageQueue* spBackwardPathQueue;
     BSActorPathingMessageQueue* spForwardPathQueue;
     IMovementControllerRegisterInterface* pRegisterInterface;
-    enum STATE { Idle, COUNTING_FAILURES, CheckPaths, WaitForWarp, PAUSED_WAITING_TO_WARP };
+    enum STATE { IDLE, COUNTING_FAILURES, WAITING_FOR_PATHS, WAITING_TO_WARP, PAUSED_WAITING_TO_WARP };
     STATE eState;
     unsigned uiPathFailureCount;
     BSSpinLock Lock;
@@ -274,21 +274,21 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
     BSAutoLock<BSSpinLock> locker(Lock);
     if (!pActor || !bWarpOnConsecutiveFailuresSC_uValue_str || DisableWarping)
         return;
-    if (eState != Idle && !ForceWarpBehavior && TestFlag(*pActor, 3))
+    if (eState != IDLE && !ForceWarpBehavior && TestFlag(*pActor, 3))
         ClearWarp();
     switch (eState) {
-    case Idle:
+    case IDLE:
         return;
     case COUNTING_FAILURES:
         return;
-    case CheckPaths: {
+    case WAITING_FOR_PATHS: {
         BSActorPathingMessage backwardMsg;
         BSActorPathingMessage forwardMsg;
         bool bhasBackwardPath = BSActorPathingMessageQueue_TryPop(spBackwardPathQueue, backwardMsg);
         bool bhasForwardPath = BSActorPathingMessageQueue_TryPop(spForwardPathQueue, forwardMsg);
         if (bhasBackwardPath) {
             if (bhasForwardPath) {
-                eState = Idle;
+                eState = IDLE;
                 PathLoc actorLoc;
                 StateQueries(*pActor).GetPathingLocation(&actorLoc);
                 FindTriangleForLocationTraversableFilter filter;
@@ -358,7 +358,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
                             warpLoc->Location = warpPoint;
                         }
                         fWarpTimer = fWarpMaxTimeSC_uValue_str;
-                        eState = WaitForWarp;
+                        eState = WAITING_TO_WARP;
                     }
                 }
             } else {
@@ -369,7 +369,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
         }
         break;
     }
-    case WaitForWarp: {
+    case WAITING_TO_WARP: {
         NiBound warpToBound;
         NiPoint3 warpPoint(WarpLocation.Location);
         float height = pOwner->GetHeight();
@@ -391,7 +391,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
                     pmessageInterface->Warp(WarpLocation, actorEuler);
                 }
             }
-            eState = Idle;
+            eState = IDLE;
         }
         break;
     }

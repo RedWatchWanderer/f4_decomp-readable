@@ -170,15 +170,15 @@ void BGSStoryTeller::BeginStartUpQuest(TESQuest* apQuest)
 namespace ns_BGSStoryTeller_GetRunningQuestTopicInfo {
 enum DIALOGUE_TYPE
 {
-    DIALOGUE_TYPE_MISC = 7,
+    DT_MISCELLANEOUS = 7,
     DIALOGUE_TYPE_NONE = 8
 };
 
 enum DIALOGUE_SUBTYPE
 {
-    DIALOGUE_SUBTYPE_HELLO = 0x58,
+    DST_MISC_HELLO = 0x58,
     DST_MISC_IDLE = 0x68,
-    DIALOGUE_SUBTYPE_GREETING = 0x76,
+    DST_MISC_GREETING = 0x76,
     DST_COUNT = 0x7d
 };
 
@@ -418,14 +418,14 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(
 
     if (phelloKeyword && apKeyword == phelloKeyword)
     {
-        dos.Matcher.eSubtype = DIALOGUE_SUBTYPE_HELLO;
-        dos.Matcher.eType = DIALOGUE_TYPE_MISC;
+        dos.Matcher.eSubtype = DST_MISC_HELLO;
+        dos.Matcher.eType = DT_MISCELLANEOUS;
         dos.Matcher.pKeyword = 0;
     }
     else if (pidleKeyword && apKeyword == pidleKeyword)
     {
         dos.Matcher.eSubtype = DST_MISC_IDLE;
-        dos.Matcher.eType = DIALOGUE_TYPE_MISC;
+        dos.Matcher.eType = DT_MISCELLANEOUS;
         dos.Matcher.pKeyword = 0;
     }
     else
@@ -442,11 +442,11 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(
     }
     else
     {
-        if (aeSubtype == DIALOGUE_SUBTYPE_HELLO)
+        if (aeSubtype == DST_MISC_HELLO)
         {
             BSTArray_ForEach_GetRunningQuestTopicInfoFunctor(HelloTopicQuestsA, &dos);
         }
-        else if (aeSubtype == DIALOGUE_SUBTYPE_GREETING)
+        else if (aeSubtype == DST_MISC_GREETING)
         {
             BSTArray_ForEach_GetRunningQuestTopicInfoFunctor(GreetingTopicQuestsA, &dos);
         }

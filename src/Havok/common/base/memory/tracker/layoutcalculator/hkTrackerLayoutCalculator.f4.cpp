@@ -131,11 +131,11 @@ public:
     enum Type {
         TYPE_POINTER = 1,
         TYPE_REFERENCE = 2,
-        TYPE_NAMED = 3,
+        TYPE_CLASS_TEMPLATE = 3,
         TYPE_VOID = 15,
-        TYPE_CLASS = 16,
+        TYPE_NAMED = 16,
         TYPE_ENUM = 17,
-        TYPE_CLASS_TEMPLATE = 18,
+        TYPE_CLASS = 18,
         TYPE_ARRAY = 19
     };
 
@@ -204,9 +204,9 @@ public:
 void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* block, const void* curData, const hkTrackerTypeTreeNode* curType, hkArray<const hkTrackerLayoutBlock*, hkContainerTempAllocator>& newBlocks)
 {
     switch (curType->m_type) {
+        case hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE:
         case hkTrackerTypeTreeNode::TYPE_NAMED:
-        case hkTrackerTypeTreeNode::TYPE_CLASS:
-        case hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE: {
+        case hkTrackerTypeTreeNode::TYPE_CLASS: {
             hkTrackerLayoutHandler* handler = getHandler(curType->m_name);
             if (handler) {
                 hkArray<const hkTrackerLayoutBlock*, hkContainerTempAllocator> ownedBlocks;
@@ -214,7 +214,7 @@ void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* blo
                 newBlocks.append(ownedBlocks.begin(), ownedBlocks.getSize());
                 return;
             }
-            if (curType->m_type == hkTrackerTypeTreeNode::TYPE_CLASS || curType->m_type == hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE) {
+            if (curType->m_type == hkTrackerTypeTreeNode::TYPE_NAMED || curType->m_type == hkTrackerTypeTreeNode::TYPE_CLASS) {
                 const hkTrackerTypeLayout* layout = getLayout(curType);
                 if (layout) {
                     for (int i = 0; i < layout->m_members.getSize(); i++) {

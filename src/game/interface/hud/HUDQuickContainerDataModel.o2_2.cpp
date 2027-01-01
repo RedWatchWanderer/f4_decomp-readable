@@ -129,8 +129,8 @@ bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* apEvent)
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -282,7 +282,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const MenuOpenClos
         }
         UpdateRolloverSuppressed();
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent
 
@@ -624,13 +624,13 @@ bool IsWorkshopActi(const TESObjectREFR&);
 
 enum QuickContainerMode {
     LOOT = 0,
-    kTeammate = 1,
+    TEAMMATE = 1,
     POWER_ARMOR = 2,
     TURRET = 3,
-    kWorkshop = 4,
+    WORKSHOP = 4,
     CRAFTING = 5,
-    kSteal = 6,
-    kStealFurniture = 7
+    STEALING = 6,
+    STEALING_POWER_ARMOR = 7
 };
 
 class HUDQuickContainerDataModel {
@@ -642,21 +642,21 @@ QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR
     QuickContainerMode outMode = LOOT;
     const Actor* pactor = GetAsActor_TESForm_2(&arContainer);
     if (Workshop::IsWorkshopActi(arContainer)) {
-        outMode = kWorkshop;
+        outMode = WORKSHOP;
     } else if (arContainer.IsFurniture()) {
         const TESFurniture* pfurn = static_cast<const TESFurniture*>(arContainer.data.pObjectReference);
         if (pfurn->HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)) {
             const bool owns = arContainer.IsAnOwner(pPlayer_2, true, false);
-            outMode = !owns ? kStealFurniture : POWER_ARMOR;
+            outMode = !owns ? STEALING_POWER_ARMOR : POWER_ARMOR;
         } else {
             outMode = (pfurn->IsWorkbench(nullptr) || pfurn->workbenchType == TESFurniture::kPowerArmor)
                 ? CRAFTING : TURRET;
         }
     } else if (pactor) {
         if (pactor->IsPlayerTeammate())
-            outMode = kTeammate;
+            outMode = TEAMMATE;
     } else if (!arContainer.IsAnOwner(pPlayer_2, true, false) && !arContainer.spExtraList->GetOwnedNoCrime()) {
-        outMode = kSteal;
+        outMode = STEALING;
     }
     return outMode;
 }

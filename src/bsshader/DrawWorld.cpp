@@ -3893,8 +3893,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3941,7 +3941,7 @@ struct AddChildToCullingGroup
     BSContainer::ForEachResult operator()(NiAVObject* apChild) const
     {
         pCullingGroup->Add(apChild, apChild->GetWorldBound(), 0);
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
@@ -3959,8 +3959,8 @@ public:
 // NiNode::ForEachChild<lambda> (BSShader/DrawWorld.cpp), instantiated for the culling-group lambda.
 BSContainer::ForEachResult NiNode::ForEachChild(const AddChildToCullingGroup& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int i = 0; eResult == BSContainer::FER_CONTINUE && i < m_kChildren.GetSize(); ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; eResult == BSContainer::Continue && i < m_kChildren.GetSize(); ++i)
     {
         NiAVObject* pChild = m_kChildren.GetAt(i);
         if (pChild)
@@ -3976,8 +3976,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kContinue = 1,
-    kStop = 0
+    Continue = 1,
+    Stop = 0
 };
 }
 
@@ -4029,7 +4029,7 @@ struct DrawWorldFilterFunctor
             else if (!*pSkipSecondGroup)
                 DrawWorld_kNonShadowCullingGroup.Add(apChild, apChild->m_kWorldBound, 0);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4047,8 +4047,8 @@ public:
 // src: PC_PDB_2019 0x142858050
 BSContainer::ForEachResult NiNode::ForEachChild(const DrawWorldFilterFunctor& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int uicurChild = 0; eResult == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int uicurChild = 0; eResult == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
     {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild)
@@ -4084,8 +4084,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -4094,7 +4094,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -4158,7 +4158,7 @@ struct AddToGroupE531183c {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
         group->Add(child, child->m_kWorldBound, 0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSCullingGroup* group;
@@ -4168,8 +4168,8 @@ struct AddToGroupE531183c {
 template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_e531183c<AddToGroupE531183c>(AddToGroupE531183c& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < m_kChildren.m_usSize; ++i) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i) {
         NiAVObject* child = m_kChildren.m_pBase[i].get();
         if (child) {
             result = functor(child);

@@ -5140,7 +5140,7 @@ class Actor;
 class ActorValueInfo;
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kNone = -1 };
+enum LIMB_ENUM { LIMB_NONE = -1 };
 }
 
 class BGSBodyPart {
@@ -5237,7 +5237,7 @@ inline BGSBodyPartData* Actor::GetBodyPartData() const
 BGSMaterialType* Actor::GetBloodImpactMaterial(BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb)
 {
     BGSMaterialType* material = 0;
-    if (aeDamagedLimb != BGSBodyPartDefs::kNone) {
+    if (aeDamagedLimb != BGSBodyPartDefs::LIMB_NONE) {
         BGSBodyPartData* data = GetBodyPartData();
         if (data) {
             BGSBodyPart* ppart = data->GetBodyPart(aeDamagedLimb);
@@ -11755,7 +11755,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
 namespace ns_Actor_PutActorInChairBedQuick {
 class Actor;
 enum SIT_SLEEP_STATE { SitSleepNormal };
-enum QUICK_FURN_INIT { PositionSucceeded = 1 };
+enum QUICK_FURN_INIT { QFI_SUCCESS = 1 };
 class AIProcess {
 public:
     char processData[0xdf];
@@ -11836,7 +11836,7 @@ bool Actor::PutActorInChairBedQuick(TESObjectREFR *apFurniture, unsigned auiInde
                 breturnVal = InitializeChairBedQuickAnim(*apFurniture, auiIndex, !bhas3D);
                 if (breturnVal) {
                     if (bhas3D || apFurniture->IsPerch())
-                        breturnVal = InitializeChairBedQuickPosition() == PositionSucceeded;
+                        breturnVal = InitializeChairBedQuickPosition() == QFI_SUCCESS;
                     if (breturnVal && apFurniture->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword()))
                         PowerArmor::InitiatePowerArmorEnter(*this, *apFurniture, true);
                 }
@@ -11991,7 +11991,7 @@ class AIProcess {
 };
 
 extern unsigned AIProcess_GetOccupiedFurnitureMarkerID(AIProcess const *) throw();
-enum QUICK_FURN_INIT { PositionFailed, PositionSucceeded, AwaitingFurniture };
+enum QUICK_FURN_INIT { QFI_FAILURE, QFI_SUCCESS, QFI_WAITING_FOR_3D };
 class ActorState {
   public:
     struct Methods {
@@ -12021,7 +12021,7 @@ extern TaskQueueInterface *TaskQueueInterface_pInstance;
 
 // src: PC_PDB_2019 0x140d79810
 QUICK_FURN_INIT Actor::InitializeChairBedQuickPosition() throw() {
-    QUICK_FURN_INIT result = PositionFailed;
+    QUICK_FURN_INIT result = QFI_FAILURE;
     if (GetProcessLevel() <= 1 && pCurrentProcess) {
         unsigned estate = actorState.methods->DoGetSitSleepState(&actorState);
         if ((estate >= 1 && estate <= 3) || (estate >= 5 && estate <= 7)) {
@@ -12047,13 +12047,13 @@ QUICK_FURN_INIT Actor::InitializeChairBedQuickPosition() throw() {
                                 NiPoint3 rotation(fangleX, fangleY, fangleZ);
                                 TaskQueueInterface_pInstance->QueueActorSetRotation(*this, rotation);
                             }
-                            result = PositionSucceeded;
+                            result = QFI_SUCCESS;
                         }
                     }
                 } else if (furniture->IsPerch())
-                    result = PositionSucceeded;
+                    result = QFI_SUCCESS;
                 else if (furniture->pParentCell && furniture->pParentCell->cCellState >= 2)
-                    result = AwaitingFurniture;
+                    result = QFI_WAITING_FOR_3D;
             }
         } else
             StopInteractingQuick(true, true, true);
@@ -13749,7 +13749,7 @@ public:
 	void AIProcess_FadeIn(Actor* apActor, bool abInstant);  // FadeIn
 	void AIProcess_SetElevatorFadeTimer(float afTime);  // SetElevatorFadeTimer
 	bool AIProcess_FadeUpdate(Actor* apActor, float afDelta);  // FadeUpdate
-	enum PROCESS_TYPE { PROCESS_HIGH = 0, PROCESS_NONE = 4 };
+	enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0, PROCESS_NONE = 4 };
 	uint8_t unk00[0xDF];
 	unsigned char ucProcessLevel;
 	PROCESS_TYPE GetProcessLevel() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
@@ -13793,7 +13793,7 @@ void Actor::Actor_UpdateNonRenderSafe(float)
 			else
 				currentProcess->AIProcess_SetElevatorFadeTimer(fTimer - appTimer_fDelta);
 		}
-		if ((currentProcess ? currentProcess->GetProcessLevel() : AIProcess::PROCESS_NONE) == AIProcess::PROCESS_HIGH)
+		if ((currentProcess ? currentProcess->GetProcessLevel() : AIProcess::PROCESS_NONE) == AIProcess::PROCESS_TYPE_HIGH)
 			currentProcess->AIProcess_FadeUpdate(this, 0.0f);
 	}
 	if (pObjectReference)
@@ -13989,7 +13989,7 @@ class TESFaction;
 class TESObjectREFR;
 
 namespace PackageNS {
-enum CRIME_TYPE { CRIME_NONE = -1 };
+enum CRIME_TYPE { CRIME_TYPE_NONE = -1 };
 }
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_NONE = -1 };
 enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_NONE = -1 };
@@ -15134,7 +15134,7 @@ bool Actor::GetAnimationMoveDelta(NiPoint3 &aMoveDelta) {
 // @f4 0x140d7f520  game/ai/Actor.cpp:7979
 enum BSEventNotifyControl
 {
-    kNotifyContinue,
+    Continue,
     kNotifyStop
 };
 struct AnimationNotification;
@@ -15160,7 +15160,7 @@ BSEventNotifyControl Actor_MediatorCallback(const AnimationNotification& notific
     NotifiedObject* pref = notification.uiHolderIDC;
     if (pref)
         return pref->receiver.Receive(notification, eventData);
-    return kNotifyContinue;
+    return Continue;
 }
 
 // @f4 0x140d7f570  game/ai/Actor.cpp:5657
@@ -19642,7 +19642,7 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess, kMiddleHighProcess, kMiddleLowProcess, kLowProcess };
+enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH, PROCESS_TYPE_MIDDLE_HIGH, PROCESS_TYPE_MIDDLE_LOW, PROCESS_TYPE_LOW };
 
 class AIProcess
 {
@@ -19659,7 +19659,7 @@ public:
     PROCESS_TYPE GetCurrentProcessType() const
     {
         const AIProcess* process = FieldAt<AIProcess*>(this, 0x300);
-        return process ? process->ProcessType() : kInvalidProcess;
+        return process ? process->ProcessType() : PROCESS_TYPE_NONE;
     }
     bool CanRotate();
 };
@@ -19671,7 +19671,7 @@ bool Actor::CanRotate()
         const unsigned fly = FlyState();
         if (fly == 0 || fly == 3) {
             const AIProcess* process = FieldAt<AIProcess*>(this, 0x300);
-            if (GetCurrentProcessType() != kHighProcess || process->GetPathLookAtTarget().value == 0)
+            if (GetCurrentProcessType() != PROCESS_TYPE_HIGH || process->GetPathLookAtTarget().value == 0)
                 return true;
         }
     }
@@ -23138,7 +23138,7 @@ public:
 };
 
 enum FIGHT_REACTION : int {
-    kLastHostileReaction = 1
+    FIGHT_REACTION_ENEMY = 1
 };
 
 class ActorReferenceState {
@@ -23179,7 +23179,7 @@ bool Actor::GetHostileToActor(Actor* apActor) {
         const ActorValueInfo& aggression = *BSTSingletonImplicit<ActorValue>::QInstance().aggression;
         if (static_cast<int>(GetActorValue(aggression)) != -1 &&
             (data_pObjectReference->aiForm.GetAggroRadius(1) || data_pObjectReference->aiForm.GetAggroRadius(2)) &&
-            static_cast<unsigned>(GetFactionFightReaction(apActor)) <= kLastHostileReaction &&
+            static_cast<unsigned>(GetFactionFightReaction(apActor)) <= FIGHT_REACTION_ENEMY &&
             (!pCurrentProcess || !pCurrentProcess->HasAggroRadiusOverride())) {
             ActorPackage* package = nullptr;
             if (pCurrentProcess) {
@@ -25916,9 +25916,9 @@ public:
 namespace BGSBodyPartDefs {
     // src: PC_PDB_2019 (BGSBodyPartDefs::LIMB_ENUM)
     enum LIMB_ENUM {
-        LIMB_TORSO = 1,
-        LIMB_HEAD1 = 2,
-        LIMB_EYE1 = 3
+        LIMB_HEAD_1 = 1,
+        LIMB_EYE_1 = 2,
+        LIMB_LOOKAT_1 = 3
     };
 }
 
@@ -26147,18 +26147,18 @@ NiPoint3 Actor::GetLookingAtLocation() const
     NiAVObject* p3d = Get3D();
     if (pBodyPartData && p3d) {
         NiAVObject* ptarget = 0;
-        BGSBodyPart* pPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_EYE1);
+        BGSBodyPart* pPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_LOOKAT_1);
         if (pPart && pPart->NodeName.QString())
             ptarget = BSUtilities::GetObjectByName(p3d, pPart->NodeName, true, true);
         if (!ptarget) {
-            pPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_HEAD1);
+            pPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_EYE_1);
             if (pPart && pPart->NodeName.QString())
                 ptarget = BSUtilities::GetObjectByName(p3d, pPart->NodeName, true, true);
         }
         if (!ptarget && pCurrentProcess)
             ptarget = pCurrentProcess->GetHeadNode();
         if (!ptarget) {
-            pPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO);
+            pPart = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_HEAD_1);
             if (pPart && pPart->NodeName.QString())
                 ptarget = BSUtilities::GetObjectByName(p3d, pPart->TargetName, true, true);
         }
@@ -27365,9 +27365,9 @@ NiNode* Actor::GetClosestBone(NiPoint3& arImpactLocation, NiPoint3 const& arMove
 namespace ns_Actor_GetDamageLocation {
 namespace BGSBodyPartDefs {
     enum LIMB_ENUM {
-        kNone = -1,
+        LIMB_NONE = -1,
         kTorso = 0,
-        kFirstLimb = 1,
+        LIMB_HEAD_1 = 1,
         kCount = 26
     };
 }
@@ -27443,13 +27443,13 @@ namespace ActorUtils {
 
 // src: PC_PDB_2019 0x140d9cab0
 LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
-    LIMB_ENUM eretVal = BGSBodyPartDefs::kNone;
+    LIMB_ENUM eretVal = BGSBodyPartDefs::LIMB_NONE;
     if (node && pCurrentProcess) {
         NiAVObject* proot = Get3D();
         if (pCurrentProcess->ucProcessLevel <= AIProcess::kMiddleHigh) {
-            while (node && node != proot && eretVal == BGSBodyPartDefs::kNone) {
+            while (node && node != proot && eretVal == BGSBodyPartDefs::LIMB_NONE) {
                 for (int elimbIndex = BGSBodyPartDefs::kTorso; elimbIndex < BGSBodyPartDefs::kCount; ++elimbIndex) {
-                    if (eretVal != BGSBodyPartDefs::kNone) {
+                    if (eretVal != BGSBodyPartDefs::LIMB_NONE) {
                         break;
                     }
                     if (pCurrentProcess->GetDamageNode(static_cast<LIMB_ENUM>(elimbIndex)) == node) {
@@ -27461,9 +27461,9 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
         } else if (GetEditorDead()) {
             BGSBodyPartData* pbodyPartData = GetBodyPartData();
             if (pbodyPartData) {
-                for (LIMB_ENUM elimbIndex = BGSBodyPartDefs::kFirstLimb; elimbIndex < BGSBodyPartDefs::kCount;
+                for (LIMB_ENUM elimbIndex = BGSBodyPartDefs::LIMB_HEAD_1; elimbIndex < BGSBodyPartDefs::kCount;
                      elimbIndex = static_cast<LIMB_ENUM>(elimbIndex + 1)) {
-                    if (eretVal != BGSBodyPartDefs::kNone) {
+                    if (eretVal != BGSBodyPartDefs::LIMB_NONE) {
                         break;
                     }
                     BGSBodyPart* pbodyPart = pbodyPartData->GetBodyPart(elimbIndex);
@@ -27471,7 +27471,7 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
                         NiAVObject* plimbRoot = ActorUtils::GetBodyPart3D(*this, *proot, elimbIndex, false);
                         if (plimbRoot) {
                             for (NiNode* ancestor = node;
-                                 ancestor && ancestor != proot && eretVal == BGSBodyPartDefs::kNone;
+                                 ancestor && ancestor != proot && eretVal == BGSBodyPartDefs::LIMB_NONE;
                                  ancestor = ancestor->m_pkParent) {
                                 if (plimbRoot == ancestor) {
                                     eretVal = elimbIndex;
@@ -30441,7 +30441,7 @@ namespace BGSBodyPartDefs
     enum LIMB_ENUM
     {
         LIMB_NONE = 0,
-        LIMB_HEAD = 1
+        LIMB_HEAD_1 = 1
     };
 }
 
@@ -30549,7 +30549,7 @@ bool Actor::IsRagdollAtRest()
         }
         if (pBodyPartData != nullptr)
         {
-            BGSBodyPart* pheadData = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_HEAD);
+            BGSBodyPart* pheadData = pBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_HEAD_1);
             if (pheadData != nullptr && pheadData->NodeName.QString() != nullptr)
             {
                 NiAVObject* pheadAV = BSUtilities::GetObjectByName(p3d, pheadData->NodeName, false, true);

@@ -29,8 +29,8 @@ namespace hkTypeManager
 {
     enum SubType
     {
-        SUB_TYPE_VOID = 0,
-        SUB_TYPE_INVALID = 1,
+        SUB_TYPE_INVALID = 0,
+        SUB_TYPE_VOID = 1,
         SUB_TYPE_BYTE = 2,
         SUB_TYPE_REAL = 3,
         SUB_TYPE_INT = 4,

@@ -4006,8 +4006,8 @@ struct Unknown_WritePolicy {
 
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -4167,7 +4167,7 @@ BSEventNotifyControl Index::ProcessEvent(const RegisteredEvent& arEvent, BSTEven
             pStringLoader->NextString(arEvent.Reader.spStream);
         }
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 
 }

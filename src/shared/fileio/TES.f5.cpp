@@ -60,7 +60,7 @@ public:
     OBJ_REFR data;
 };
 template<class T> class NiPointer { public: T* m_pObject; };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 template<class T> struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {};
 struct BaseObjectSet {
     void* pUnk;
@@ -83,14 +83,14 @@ struct CollectReferences {
                 pElem->m_pObject = pRef;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 template<class T> struct FilterReferencesOfAnyBaseObjectOfSet {
     const BaseObjectSet* pSet;
     T& rFunc;
     __forceinline BSContainer::ForEachResult operator()(const NiPointer<TESObjectREFR>& aspRef) const {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (aspRef.m_pObject) {
             const TESBoundObject* pBase = aspRef.m_pObject->data.pObjectReference;
             unsigned int uiIndex = (unsigned int)-1;
@@ -119,7 +119,7 @@ extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
 // src: PC_PDB_2019 0x140107b20
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     float fdistSqr = FLT_MAX;
     if (apRef)
         fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)

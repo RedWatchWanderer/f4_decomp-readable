@@ -185,8 +185,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -329,5 +329,5 @@ BSContainer::ForEachResult lambda_adca726c99bbb16ae76c37c241f2092b::operator()(c
         }
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

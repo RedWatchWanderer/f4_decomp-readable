@@ -415,8 +415,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -494,7 +494,7 @@ struct AnyActorVisibleFunctor
         NiPointer<Actor> spActor = GetActorFromHandle(handle);
         rbVisible = spActor && static_cast<PlayerCharacter*>(spActor.m_pObject)->Get3D() &&
                     !static_cast<bool>((reinterpret_cast<NiAVObject*>(static_cast<PlayerCharacter*>(spActor.m_pObject)->Get3D())->m_uFlags >> 39) & 1);
-        return rbVisible ? BSContainer::FER_STOP : BSContainer::FER_CONTINUE;
+        return rbVisible ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool& rbVisible;
@@ -839,7 +839,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
             pIter = static_cast<ActorHandle*>(BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArrayAlloc.data);
         ActorHandle* pEnd = !BSTSingletonSDMBase_pinstanceS_ProcessLists->uiHighActorHandleCount ? 0 : static_cast<ActorHandle*>(BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArrayAlloc.data) + BSTSingletonSDMBase_pinstanceS_ProcessLists->uiHighActorHandleCount;
         for (; pIter != pEnd; ++pIter) {
-            if (findVisible(*pIter) != BSContainer::FER_CONTINUE)
+            if (findVisible(*pIter) != BSContainer::Continue)
                 break;
         }
     }
@@ -1149,8 +1149,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1216,6 +1216,6 @@ BSContainer::ForEachResult lambda_774c312478e3f5808debc6c3e76528a0::operator()(B
         }
     }
     // The search goes on with the next actor.
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_774c3124_operator_call

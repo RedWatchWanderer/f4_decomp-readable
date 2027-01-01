@@ -1952,7 +1952,7 @@ extern float GamePlayFormulas_CalculateItemHealthArmorBonus(float afItemHealth, 
 extern bool BGSEntryPoint_HandleEntryPoint(int aeEntryPoint, Actor *apActor, ...) throw();
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace ActorUtils {
@@ -1999,7 +1999,7 @@ BSContainer::ForEachResult ArmorRatingVisitorBase::operator()(const BGSInventory
     fRating += fvalue;
     CallPostVisit(pArmor);
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_operator_call
@@ -2747,8 +2747,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2879,11 +2879,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::ForEach<FindOwnedKeyword>(const FindOwnedKeyword& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (BGSKeyword* const& rpKeyword : *this)
     {
         eResult = functor(rpKeyword);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -3078,8 +3078,8 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a2
 
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3143,7 +3143,7 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
             }
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16
 
@@ -4359,7 +4359,7 @@ namespace ns_ResistanceCollection_operator_call_TESForm {
 // src: PC_PDB_2019 return type, with enumerator names inferred from callback behavior.
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -4475,7 +4475,7 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
         table->SetAt(insertHash, pdamageType, value);
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ResistanceCollection_operator_call_TESForm
 

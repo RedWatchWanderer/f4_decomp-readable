@@ -2216,8 +2216,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2316,8 +2316,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator it = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (it != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*it, bshouldDelete);
@@ -2374,7 +2374,7 @@ struct RemoveRefFunctor
     {
         if (arData.uiRefID == rRef.iFormID)
             abShouldDelete = true;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     TESObjectREFR& rRef;
@@ -2406,7 +2406,7 @@ BSContainer::ForEachResult lambda_15106a3c1d8b865cc749c66cef9b00d1::operator()(B
                 BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference(&arRef, apLoc, false);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLocation_lambda_15106a3c_operator_call
 
@@ -3038,8 +3038,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    STOP,
-    CONTINUE
+    Stop,
+    Continue
 };
 }
 
@@ -3161,7 +3161,7 @@ BSContainer::ForEachResult RefTypeFlagCheckCounter::operator()(const SpecialRefD
                 ++uiFoundCount;
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RefTypeFlagCheckCounter_operator_call
 

@@ -313,10 +313,10 @@ namespace MagicSystem
 
     enum CastingSource
     {
-        CASTING_SOURCE_LEFT_HAND = 0,
-        CASTING_SOURCE_RIGHT_HAND = 1,
-        CASTING_SOURCE_OTHER = 2,
-        CASTING_SOURCE_INSTANT = 3
+        LEFT_HAND = 0,
+        RIGHT_HAND = 1,
+        OTHER = 2,
+        INSTANT = 3
     };
 }
 
@@ -367,10 +367,10 @@ bool MagicUtilities::UsesResourceWhileCasting(const MagicItem* apSpell, MagicSys
             return false;
         case MagicSystem::SPELL_TYPE_ENCHANTMENT:
         case MagicSystem::SPELL_TYPE_STAFF_ENCHANTMENT:
-            if (apSpell->GetCastingType() != MagicSystem::CASTING_TYPE_CONSTANT_EFFECT && aeSource != MagicSystem::CASTING_SOURCE_INSTANT)
+            if (apSpell->GetCastingType() != MagicSystem::CASTING_TYPE_CONSTANT_EFFECT && aeSource != MagicSystem::INSTANT)
             {
                 ActorValueInfo* pChargeAV;
-                if (aeSource == MagicSystem::CASTING_SOURCE_LEFT_HAND)
+                if (aeSource == MagicSystem::LEFT_HAND)
                     pChargeAV = BSTSingletonImplicit<ActorValue>::QInstance().LeftItemCharge;
                 else
                     pChargeAV = BSTSingletonImplicit<ActorValue>::QInstance().RightItemCharge;
@@ -1445,7 +1445,7 @@ bool MagicUtilities_lambda_fea62d0c_helper_func_cdecl(ManagedObject* const& aHan
 
 // @f4 0x140c743b0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CountActorValueEffects {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 class ActorValueInfo;
 
@@ -1544,7 +1544,7 @@ struct CountActorValueEffects {
             && (aspEffect->QEffectSetting()->data.pPrimaryActorValue == pActorValue
                 || aspEffect->QEffectSetting()->data.pSecondaryActorValue == pActorValue))
             bFound = true;
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 }
@@ -1556,10 +1556,10 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointe
 {
     iterator current = begin();
     iterator last = end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     while (current != last) {
         result = functor(*current);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
         ++current;
     }

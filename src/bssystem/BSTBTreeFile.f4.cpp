@@ -7,8 +7,8 @@
 class BSSystemFile {
 public:
     // src: PC_PDB_2019 (enum names); values src: reasoned
-    enum AccessMode { AM_READ = 0 };
-    enum OpenMode { OM_NONE = 0, OM_CREATE = 2, OM_CREATE_ALWAYS = 4 };
+    enum AccessMode { AM_RDONLY = 0 };
+    enum OpenMode { OM_NONE = 0, OM_CREAT = 2, OM_EXCL = 4 };
     enum SeekMode { SM_SET = 0, SM_CUR = 1, SM_END = 2 };
     enum ErrorCode { EC_NONE = 0 };
 
@@ -93,7 +93,7 @@ BSBTreeFile::PageFile::PageFile(const char* apPath, unsigned int auiPageSize, un
     unsigned __int64 ul = 0;
     bool bOpened = false;
     Header params;
-    if (aeOpenMode != BSSystemFile::OM_CREATE && aeOpenMode != BSSystemFile::OM_CREATE_ALWAYS &&
+    if (aeOpenMode != BSSystemFile::OM_CREAT && aeOpenMode != BSSystemFile::OM_EXCL &&
         File.GetErrorCode() == BSSystemFile::EC_NONE) {
         if (File.Seek(0, BSSystemFile::SM_SET, ul) == BSSystemFile::EC_NONE &&
             File.Read(&params, sizeof(params), ul) == BSSystemFile::EC_NONE && ul == sizeof(params)) {

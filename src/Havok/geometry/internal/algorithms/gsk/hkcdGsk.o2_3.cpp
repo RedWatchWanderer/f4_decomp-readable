@@ -244,7 +244,7 @@ class hkcdGskBase
 		enum ReduceDimensionResult
 		{
 			REDUCE_DIMENSION_OK,
-			REDUCE_DIMENSION_STOP
+			REDUCE_DIMENSION_PENETRATION
 		};
 
 		enum NextCase
@@ -926,7 +926,7 @@ hkcdGskBase::ReduceDimensionResult hkcdGskBase::reduceDimension( hkPadSpu<int>& 
 		return REDUCE_DIMENSION_OK;
 	}
 _penetration:
-	return REDUCE_DIMENSION_STOP;
+	return REDUCE_DIMENSION_PENETRATION;
 }
 }   // namespace ns_hkcdGskBase_reduceDimension
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")

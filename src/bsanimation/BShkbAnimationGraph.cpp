@@ -1785,8 +1785,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1948,8 +1948,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -5355,8 +5355,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5365,7 +5365,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5420,8 +5420,8 @@ void VariableTable::BSTScatterTableBase_ForEachImpl_SaveVariablesFunctor<SaveVar
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -10101,9 +10101,9 @@ namespace BSVisit
 {
     enum BSVisitControl
     {
-        kContinue = 0,
-        kStop = 1,
-        kSkipChildren = 2
+        Continue = 0,
+        Stop = 1,
+        SkipChildren = 2
     };
 
     // The BShkbAnimationGraph.cpp lambda: finds the body index of the collision object that belongs to the given
@@ -10113,10 +10113,10 @@ namespace BSVisit
         __forceinline BSVisitControl operator()(bhkNPCollisionObject* collision) const
         {
             if (!collision->IsbhkNPCollisionObject())
-                return kContinue;
+                return Continue;
             if (collision->spSystem == pragdollSystem && collision->m_pkSceneObject == pmapBoneAV)
                 uiBoneIdxAV = collision->uiSystemBodyIdx;
-            return uiBoneIdxAV != (uint32_t)-1 ? kStop : kContinue;
+            return uiBoneIdxAV != (uint32_t)-1 ? Stop : Continue;
         }
 
         bhkPhysicsSystem* pragdollSystem;
@@ -10127,19 +10127,19 @@ namespace BSVisit
     BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAVObject, const FindSystemBodyFunctor& visitor)
     {
         uint32_t i = 0;
-        BSVisitControl econtrol = kContinue;
+        BSVisitControl econtrol = Continue;
         if (apAVObject) {
             bhkNPCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
             if (pcolObj)
                 econtrol = visitor(pcolObj);
-            if (econtrol == kSkipChildren) {
-                econtrol = kContinue;
+            if (econtrol == SkipChildren) {
+                econtrol = Continue;
             } else {
                 NiNode* pnode = apAVObject->IsNode();
                 if (pnode) {
                     uint32_t icount = pnode->m_kChildren_m_usSize;
                     for (; i < icount; ++i) {
-                        if (econtrol == kStop)
+                        if (econtrol == Stop)
                             break;
                         NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                         econtrol = TraverseScenegraphNPCollision(child, visitor);

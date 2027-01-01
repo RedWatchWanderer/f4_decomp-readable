@@ -49,7 +49,7 @@ extern bool BShkbAnimationGraph_GetVariableImpl_NiPoint3(const BShkbAnimationGra
 extern bool BShkbAnimationGraph_GetVariableImpl_hkQuaternionf(const BShkbAnimationGraph *, const BSFixedString &,
                           hkQuaternionf &);
 namespace BSContainer {
-enum ForEachResult { Continue };
+enum ForEachResult { Stop };
 }
 namespace FootIKUtils {
 struct FootIKUtilFunctor {
@@ -113,6 +113,6 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
       bHitSomething = true;
     }
   }
-  return BSContainer::Continue;
+  return BSContainer::Stop;
 }
 } // namespace FootIKUtils

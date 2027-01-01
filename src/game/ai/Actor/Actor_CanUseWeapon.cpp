@@ -28,7 +28,7 @@ template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 class BGSAnimationSubGraphDataSingleton
 {
 public:
-    enum Role { SGR_NONE = 0, SGR_WEAPON = 1 };
+    enum Role { SGR_MT = 0, SGR_WEAPON = 1 };
     bool HasSubgraphData(unsigned int auiRaceFormID, const Role& arRole, const IKeywordFormBase& arActorKeywords, const BSScrapArray<const IKeywordFormBase*>& arExtraKeywords, bool abFirstPerson);
     bool HasSubgraphData(unsigned int auiRaceFormID, const Role& arRole, bool abFirstPerson);
 };

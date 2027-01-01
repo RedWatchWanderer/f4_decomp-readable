@@ -3409,7 +3409,7 @@ struct IHandleReaderWriter;
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0
+        NONE = 0
     };
 };
 
@@ -3658,13 +3658,13 @@ namespace BSScript {
     public:
         enum RawType {
             kNone = 0,
-            kObject = 1,
-            kString = 2,
-            kInt = 3,
-            kFloat = 4,
-            kBool = 5,
-            kVar = 6,
-            kStruct = 7
+            OBJECT = 1,
+            STRING = 2,
+            INT = 3,
+            FLOAT = 4,
+            BOOL = 5,
+            VAR = 6,
+            STRUCT = 7
         };
     };
 
@@ -3716,42 +3716,42 @@ namespace BSScript {
     // src: PC_PDB_2019 0x1426e5db0
     bool ObjectBindPolicy::ReadSingleValue(TypeInfo::RawType aeValueType, const IHandleReaderWriter& aHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& aStorage, BoundScript::SimpleValue& arValue) {
         bool bSuccess = true;
-        if (aeValueType >= TypeInfo::kNone && aeValueType <= TypeInfo::kStruct) {
+        if (aeValueType >= TypeInfo::kNone && aeValueType <= TypeInfo::STRUCT) {
             switch (aeValueType) {
                 case TypeInfo::kNone:
                     arValue.FromNone();
                     break;
-                case TypeInfo::kInt: {
+                case TypeInfo::INT: {
                     int ival = 0;
                     bSuccess = (aStorage.Read(ival) == BSStorageDefs::kNone);
                     arValue.FromInt(ival);
                     break;
                 }
-                case TypeInfo::kFloat: {
+                case TypeInfo::FLOAT: {
                     float fval = 0.0f;
                     bSuccess = (aStorage.Read(fval) == BSStorageDefs::kNone);
                     arValue.FromFloat(fval);
                     break;
                 }
-                case TypeInfo::kObject: {
+                case TypeInfo::OBJECT: {
                     uint64_t hval;
                     bSuccess = ReadObjectHandle(aStorage, aHandleReaderWriter, ausHandleVersion, hval);
                     arValue.FromObjectHandle(hval);
                     break;
                 }
-                case TypeInfo::kString: {
+                case TypeInfo::STRING: {
                     BSFixedString sval(BSFixedString::QEmptyString());
                     bSuccess = ReadString(aStorage, sval);
                     arValue.FromString(sval);
                     break;
                 }
-                case TypeInfo::kBool: {
+                case TypeInfo::BOOL: {
                     uint8_t bval = 0;
                     bSuccess = (aStorage.Read(bval) == BSStorageDefs::kNone);
                     arValue.FromBool(bval != 0);
                     break;
                 }
-                case TypeInfo::kStruct: {
+                case TypeInfo::STRUCT: {
                     uint32_t uiCount = 0;
                     bSuccess = (aStorage.Read(uiCount) == BSStorageDefs::kNone);
                     BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> elements(uiCount);
@@ -3865,14 +3865,14 @@ struct IHandleReaderWriter {
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5,
-        kVar = 6,
-        kStruct = 7
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5,
+        VAR = 6,
+        STRUCT = 7
     };
 };
 
@@ -3919,36 +3919,36 @@ bool ObjectBindPolicy::WriteSingleValue(TypeInfo::RawType aeValueType, BSStorage
 {
     bool bretVal = true;
     switch (aeValueType) {
-    case TypeInfo::kNone:
+    case TypeInfo::NONE:
         break;
-    case TypeInfo::kInt: {
+    case TypeInfo::INT: {
         int ival = 0;
         aValue.AsInt(ival);
         bretVal = arStorage.Write<int>(ival) == BSStorageDefs::kNoError;
     } break;
-    case TypeInfo::kFloat: {
+    case TypeInfo::FLOAT: {
         float fval = 0.0f;
         aValue.AsFloat(fval);
         bretVal = arStorage.Write<float>(fval) == BSStorageDefs::kNoError;
     } break;
-    case TypeInfo::kObject: {
+    case TypeInfo::OBJECT: {
         unsigned __int64 hval;
         aValue.AsObjectHandle(hval);
         bretVal = aHandleReaderWriter.WriteHandle(arStorage, hval);
     } break;
-    case TypeInfo::kString: {
+    case TypeInfo::STRING: {
         BSFixedString sval;
         aValue.AsString(sval);
         bretVal = WriteString(arStorage, sval);
     } break;
-    case TypeInfo::kBool: {
+    case TypeInfo::BOOL: {
         bool bval = false;
         aValue.AsBool(bval);
         bretVal = arStorage.Write<unsigned char>(bval ? 1 : 0) == BSStorageDefs::kNoError;
     } break;
-    case TypeInfo::kVar:
+    case TypeInfo::VAR:
         break;
-    case TypeInfo::kStruct: {
+    case TypeInfo::STRUCT: {
         BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> structElements;
         aValue.AsStruct(structElements);
         bretVal = arStorage.Write<unsigned int>(structElements.size()) == BSStorageDefs::kNoError;
@@ -4635,7 +4635,7 @@ __declspec(thread) char DAT_tls_pad[0x9c0];
 namespace BSScript {
 class BoundScript {
 public:
-    enum class DiffType { One = 1, Two = 2, DIFF_DELETE = 3 };
+    enum class DiffType { DIFF_EDIT = 1, DIFF_INHERITED = 2, DIFF_DELETE = 3 };
 };
 class MergedBoundScript : public BoundScript {
 public:

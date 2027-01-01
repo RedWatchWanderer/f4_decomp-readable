@@ -897,8 +897,8 @@ class hkLocalArray : public hkArray<T> {
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -930,7 +930,7 @@ BSContainer::ForEachResult LoadedAreaBound::WarpBodyFunctor::operator()(hknpBody
             pBound->WarpPhysicsBody(*pBound->pWorld, aBodyId, rWarpedBodies);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_LoadedAreaBound_lambda_74d2640f_operator_call
 

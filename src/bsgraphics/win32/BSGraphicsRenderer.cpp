@@ -521,7 +521,7 @@ extern __declspec(thread) float fscratchS_BSGraphicsRenderer_5;
 
 namespace BSGraphics
 {
-    enum ConstantGroupLevel { Technique, Material, Geometry };
+    enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_TECHNIQUE, CONSTANT_GROUP_LEVEL_MATERIAL, CONSTANT_GROUP_LEVEL_GEOMETRY };
     class ConstantGroup
     {
     public:
@@ -555,13 +555,13 @@ namespace BSGraphics
         {
             switch (aeLevel)
             {
-            case Technique:
+            case CONSTANT_GROUP_LEVEL_TECHNIQUE:
                 group.pBuffer = reinterpret_cast<void**>(data + 0x18e0)[bufferIndex];
                 break;
-            case Material:
+            case CONSTANT_GROUP_LEVEL_MATERIAL:
                 group.pBuffer = reinterpret_cast<void**>(data + 0x1980)[bufferIndex];
                 break;
-            case Geometry:
+            case CONSTANT_GROUP_LEVEL_GEOMETRY:
                 group.pBuffer = reinterpret_cast<void**>(data + 0x1a20)[bufferIndex];
                 break;
             }
@@ -7346,7 +7346,7 @@ namespace BSGraphics
 {
     enum ComputeContextId
     {
-        kDefaultComputeContext = 0
+        COMPUTE_CONTEXT_LOWP = 0
     };
 
     class Buffer
@@ -7422,7 +7422,7 @@ void BSGraphics::Renderer::CopyBuffer(
 namespace ns_BSGraphics_Renderer_CopyBuffer_IndexBuffer {
 namespace BSGraphics {
     enum ComputeContextId {
-        COMPUTE_CONTEXT_DEFAULT = 0,
+        COMPUTE_CONTEXT_LOWP = 0,
     };
 
     class Buffer {
@@ -8094,7 +8094,7 @@ namespace DirectX
 
 namespace BSGraphics
 {
-    enum class TextureFileFormat { Unknown = -1, Other = 0, PNG = 1, TGA = 2, WIC = 3, DDS = 4 };
+    enum class TextureFileFormat { Unknown = -1, TEXTURE_FILE_FORMAT_BMP = 0, TEXTURE_FILE_FORMAT_JPG = 1, TEXTURE_FILE_FORMAT_TGA = 2, TEXTURE_FILE_FORMAT_PNG = 3, TEXTURE_FILE_FORMAT_DDS = 4 };
 
     struct Texture
     {
@@ -8138,11 +8138,11 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
 
     switch (eFormat)
     {
-    case TextureFileFormat::DDS: DirectX::LoadFromDDSFile(pfilenameW, 0, &data, image); break;
-    case TextureFileFormat::TGA: DirectX::LoadFromTGAFile(pfilenameW, &data, image); break;
-    case TextureFileFormat::WIC:
-    case TextureFileFormat::PNG:
-    case TextureFileFormat::Other: DirectX::LoadFromWICFile(pfilenameW, 0, &data, image); break;
+    case TextureFileFormat::TEXTURE_FILE_FORMAT_DDS: DirectX::LoadFromDDSFile(pfilenameW, 0, &data, image); break;
+    case TextureFileFormat::TEXTURE_FILE_FORMAT_TGA: DirectX::LoadFromTGAFile(pfilenameW, &data, image); break;
+    case TextureFileFormat::TEXTURE_FILE_FORMAT_PNG:
+    case TextureFileFormat::TEXTURE_FILE_FORMAT_JPG:
+    case TextureFileFormat::TEXTURE_FILE_FORMAT_BMP: DirectX::LoadFromWICFile(pfilenameW, 0, &data, image); break;
     default: break;
     }
 
@@ -13530,7 +13530,7 @@ enum TextureAddressMode
 
 enum TextureFilterMode
 {
-    TFM_POINT = 0
+    TEXTURE_FILTER_MODE_NEAREST = 0
 };
 
 struct SamplerState
@@ -15541,7 +15541,7 @@ namespace BSGraphics
         ID3D11ShaderResourceView* srView;
     };
     enum Format : int;
-    enum Usage : int { Staging = 3 };
+    enum Usage : int { USAGE_STAGING = 3 };
     struct RendererData
     {
         RendererShadowState* pShadowState;
@@ -15591,7 +15591,7 @@ BSGraphics::Texture* BSGraphics::Renderer::SaveRenderTargetToTexture(unsigned in
     Data.pRenderTargetsA[auiTarget].pTexture->GetDesc(&desc);
     Texture* ptex = BSGraphics_gRenderer.CreateTextureFromBuffer(desc.Width, desc.Height, 0, abForceSRGB, false,
                                                             aeUsage, static_cast<Format>(desc.Format), abMipMaps);
-    if (aeUsage != Staging) {
+    if (aeUsage != USAGE_STAGING) {
         ID3D11Resource* presource;
         ptex->pSRView->GetResource(&presource);
         EnterCriticalSection(&Data.RendererLock);
@@ -16488,7 +16488,7 @@ namespace BSGraphics
         SRTM_CLEAR_STENCIL = 2,
         SRTM_RESTORE = 3,
         SRTM_NO_CLEAR = 4,
-        SRTM_FORCE_COPY_RESTORE = 5,
+        SRTM_INIT = 5,
     };
 
     // src: PC_PDB_2019 struct BSGraphics::RendererShadowState (2320 bytes; gaps for the members not used here)
@@ -16610,7 +16610,7 @@ void BSGraphics::SetDirtyRenderTargets()
             }
         }
 
-        if (rshadowState.eSetDepthStencilMode == SRTM_CLEAR || rshadowState.eSetDepthStencilMode == SRTM_FORCE_COPY_RESTORE)
+        if (rshadowState.eSetDepthStencilMode == SRTM_CLEAR || rshadowState.eSetDepthStencilMode == SRTM_INIT)
         {
             rshadowState.bReadOnlyDepth = false;
             rshadowState.bReadOnlyStencil = false;
@@ -16637,7 +16637,7 @@ void BSGraphics::SetDirtyRenderTargets()
         if (pds[iSlice])
         {
             unsigned int uiClearFlags = 0;
-            if (rshadowState.eSetDepthStencilMode == SRTM_CLEAR || rshadowState.eSetDepthStencilMode == SRTM_FORCE_COPY_RESTORE)
+            if (rshadowState.eSetDepthStencilMode == SRTM_CLEAR || rshadowState.eSetDepthStencilMode == SRTM_INIT)
                 uiClearFlags = D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL;
             else if (rshadowState.eSetDepthStencilMode == SRTM_CLEAR_STENCIL)
                 uiClearFlags = D3D11_CLEAR_STENCIL;
@@ -18195,7 +18195,7 @@ struct ID3D11DeviceContext;
 struct ID3D11Resource {};
 struct ID3D11Texture2D : ID3D11Resource {};
 struct _GUID;
-enum DXGI_FORMAT { RGBA8 = 28, DXGI_FORMAT_B8G8R8A8_UNORM = 87, DXGI_FORMAT_B8G8R8X8_UNORM = 88 };
+enum DXGI_FORMAT { DXGI_FORMAT_R8G8B8A8_UNORM = 28, DXGI_FORMAT_B8G8R8A8_UNORM = 87, DXGI_FORMAT_B8G8R8X8_UNORM = 88 };
 namespace DirectX {
 struct Image {
   size_t width, height;
@@ -18239,7 +18239,7 @@ struct RendererDevice {
 };
 extern RendererDevice *BSGraphics_pData;
 namespace BSGraphics {
-enum TextureFileFormat { Bitmap, Jpeg, Targa, Png, Dds };
+enum TextureFileFormat { TEXTURE_FILE_FORMAT_BMP, TEXTURE_FILE_FORMAT_JPG, TEXTURE_FILE_FORMAT_TGA, TEXTURE_FILE_FORMAT_PNG, TEXTURE_FILE_FORMAT_DDS };
 // src: PC_PDB_2019 0x141d19050
 void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
                             TextureFileFormat eFormat, bool abSaveAlphaChannel,
@@ -18251,7 +18251,7 @@ void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
   wchar_t pfilenameW[260];
   mbstowcs(pfilenameW, apFilename, 260);
   const Image *image = captured.GetImage(0, 0, 0);
-  if (abSaveAlphaChannel && image->format == RGBA8) {
+  if (abSaveAlphaChannel && image->format == DXGI_FORMAT_R8G8B8A8_UNORM) {
     abSaveAlphaChannel = false;
     const unsigned char *p = image->pixels;
     for (size_t y = 0; y < image->height && !abSaveAlphaChannel;
@@ -18264,24 +18264,24 @@ void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
     }
   }
   ScratchImage converted;
-  if (!abNoConversion || eFormat != Dds) {
+  if (!abNoConversion || eFormat != TEXTURE_FILE_FORMAT_DDS) {
     Convert(*image, abSaveAlphaChannel ? DXGI_FORMAT_B8G8R8A8_UNORM : DXGI_FORMAT_B8G8R8X8_UNORM, 0, 0.0f, converted);
     image = converted.GetImage(0, 0, 0);
   }
   switch (eFormat) {
-  case Bitmap:
+  case TEXTURE_FILE_FORMAT_BMP:
     SaveToWICFile(*image, 0, GetWICCodec(BMP), pfilenameW);
     break;
-  case Jpeg:
+  case TEXTURE_FILE_FORMAT_JPG:
     SaveToWICFile(*image, 0, GetWICCodec(JPEG), pfilenameW);
     break;
-  case Targa:
+  case TEXTURE_FILE_FORMAT_TGA:
     SaveToTGAFile(*image, pfilenameW);
     break;
-  case Png:
+  case TEXTURE_FILE_FORMAT_PNG:
     SaveToWICFile(*image, 0, GetWICCodec(PNG), pfilenameW);
     break;
-  case Dds: {
+  case TEXTURE_FILE_FORMAT_DDS: {
     TexMetadata meta;
     memset(&meta, 0, sizeof(meta));
     meta.width = image->width;
@@ -23057,7 +23057,7 @@ void BSGraphics_Renderer_AlphaBlendStateSetMode(void* unused, int aeMode) {
 // @f4 0x141d1ea10  bsgraphics/win32/BSGraphicsRenderer.inl:1719
 namespace ns_BSGraphics_Renderer_ApplyConstantGroupVS {
 namespace BSGraphics {
-enum ConstantGroupLevel { Technique, Material, Geometry, CachedGroupCount };
+enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_TECHNIQUE, CONSTANT_GROUP_LEVEL_MATERIAL, CONSTANT_GROUP_LEVEL_GEOMETRY, CachedGroupCount };
 
 class ConstantGroup {
 public:
@@ -25199,9 +25199,9 @@ namespace ns_BSGraphics_Renderer_RasterStateSetCullMode {
 namespace BSGraphics {
 
 enum class RasterStateCullMode : uint32_t {
-    None = 0,
+    RASTER_STATE_CULL_MODE_NONE = 0,
     Front = 1,
-    Back = 2,
+    RASTER_STATE_CULL_MODE_FRONT = 2,
 };
 
 struct RasterStateBlock {
@@ -25242,7 +25242,7 @@ namespace BSGraphics {
 
 enum class RasterStateFillMode : uint32_t {
     kSolid = 0,
-    kWireframe = 1,
+    RASTER_STATE_FILL_MODE_WIREFRAME = 1,
     kPoint = 2
 };
 
@@ -25285,7 +25285,7 @@ namespace BSGraphics {
 
 enum class RasterStateScissorMode : uint32_t {
     None = 0,
-    Front = 1,
+    RASTER_STATE_SCISSOR_MODE_ENABLED = 1,
     Back = 2,
 };
 

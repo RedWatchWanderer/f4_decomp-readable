@@ -1024,8 +1024,8 @@ public:
 };
 
 enum EXTRA_DATA_TYPE {
-    EXTRA_INSTANCE_DATA = 0x35,
-    EXTRA_MOD_RANK_DATA = 0xba
+    EXTRA_OBJECTINSTANCE = 0x35,
+    EXTRA_INSTANCE_DATA = 0xba
 };
 
 class BSExtraData {
@@ -1049,7 +1049,7 @@ class Mod;
 
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
-    BGSObjectInstanceExtra() : BSExtraData(EXTRA_INSTANCE_DATA), pValues(0) {}
+    BGSObjectInstanceExtra() : BSExtraData(EXTRA_OBJECTINSTANCE), pValues(0) {}
     virtual ~BGSObjectInstanceExtra();
 
     uint32_t GetNumMods(bool abIncludeInherited) const;
@@ -1157,7 +1157,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
     bool bLocked = arStack.IsEquipLocked();
     pFoundObj = &arBaseObj;
     bEquipLocked = bLocked;
-    BGSObjectInstanceExtra* pextra = static_cast<BGSObjectInstanceExtra*>(rextralist->GetByType(EXTRA_INSTANCE_DATA));
+    BGSObjectInstanceExtra* pextra = static_cast<BGSObjectInstanceExtra*>(rextralist->GetByType(EXTRA_OBJECTINSTANCE));
     if (!pextra) {
         if (!bAttach)
             return;
@@ -1181,7 +1181,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
                 *pSuccess &= uiOldNumMods > uimodsRemaining;
         }
     }
-    rextralist->RemoveByType(EXTRA_MOD_RANK_DATA);
+    rextralist->RemoveByType(EXTRA_INSTANCE_DATA);
     if (!pMod && !bAttach) {
         if (pSuccess)
             *pSuccess = true;
@@ -1189,7 +1189,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
         rextralist->CreateInstanceData(&arBaseObj, true);
         return;
     }
-    rextralist->RemoveByType(EXTRA_INSTANCE_DATA);
+    rextralist->RemoveByType(EXTRA_OBJECTINSTANCE);
 }
 }   // namespace ns_BGSInventoryItem_ModifyModDataFunctor_WriteDataImpl
 
@@ -1471,8 +1471,8 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<EquippedSlotGatherer>(
 namespace ns_BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor {
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1544,7 +1544,7 @@ public:
             } else {
                 ++usFoundStackID;
             }
-            return pFoundStack ? BSContainer::kAbort : BSContainer::kContinue;
+            return pFoundStack ? BSContainer::Stop : BSContainer::Continue;
         }
     };
 
@@ -1558,9 +1558,9 @@ public:
 // src: PC_PDB_2019 0x1401a96e0
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<BGSInventoryItem::GetEquippedStackFunctor>(BGSInventoryItem::GetEquippedStackFunctor& arFunctor) const {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     const Stack* pstack = spStackData;
-    while (eresult == BSContainer::kContinue && pstack) {
+    while (eresult == BSContainer::Continue && pstack) {
         eresult = arFunctor(*pstack);
         pstack = pstack->spNextStack;
     }
@@ -1628,8 +1628,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1732,6 +1732,6 @@ BSContainer::ForEachResult BGSInventoryItem::GetEquippedStackFunctor::operator()
         ++usFoundStackID;
     }
 
-    return pFoundStack ? BSContainer::kStop : BSContainer::kContinue;
+    return pFoundStack ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_GetEquippedStackFunctor_operator_call

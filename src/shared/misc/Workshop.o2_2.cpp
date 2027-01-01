@@ -2178,7 +2178,7 @@ namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_LocationLinked {
 
 enum BSEventNotifyControl
 {
-    kContinue = 0
+    Continue = 0
 };
 
 
@@ -2234,7 +2234,7 @@ BSEventNotifyControl Workshop::WorkshopReferenceEventSink::ProcessEvent(Location
             ref->handleRef.DecRefCount();
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_LocationLinked
 
@@ -8974,7 +8974,7 @@ void std_Func_impl_Do_call_lambda_9656ec23(Object* apArg1)
 // @f4 0x14024f630  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_99b9e662 {
 namespace BSContainer {
-enum ForEachResult { FOR_EACH_RESULT_CONTINUE = 1 };
+enum ForEachResult { Continue = 1 };
 }
 
 namespace PowerUtils {
@@ -9017,7 +9017,7 @@ BSContainer::ForEachResult FuncImplLambda_Do_call(FuncImplLambda* obj, const Pow
         PowerUtils_PowerGrid_AddEdgeToNode(grid, node, connection, connector);
         PowerUtils_PowerGrid_AddEdgeToNode(grid, connection, node, connector);
     }
-    return BSContainer::FOR_EACH_RESULT_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_99b9e662
 

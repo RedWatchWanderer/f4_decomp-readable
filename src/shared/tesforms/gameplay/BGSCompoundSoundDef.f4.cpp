@@ -140,8 +140,8 @@ public:
 };
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // Collects the descriptor forms named by the loaded form IDs of `form`'s file.  src: reasoned name
@@ -162,8 +162,8 @@ void BGSCompoundSoundDef::InitItem(TESForm* apOwner)
     DescriptorResolver kfunctor(apOwner);
     SoundDescriptorSet::Iterator it = descriptors.begin();
     SoundDescriptorSet::Entry* last = descriptors.end();
-    ForEachResult result = kContinue;
-    for (; it != last && result == kContinue; ++it) {
+    ForEachResult result = Continue;
+    for (; it != last && result == Continue; ++it) {
         result = ResolveDescriptorFormsFunctor_operator_call(&kfunctor, it->key);
     }
     descriptors.Swap(kfunctor.resolved);

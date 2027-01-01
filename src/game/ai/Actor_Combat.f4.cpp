@@ -858,7 +858,7 @@ namespace ns_Actor_NotifyCombatStateChanged {
 enum ACTOR_COMBAT_STATE : int32_t {
     ACTOR_COMBAT_STATE_NONE = 0,
     ACTOR_COMBAT_STATE_COMBAT = 1,
-    ACTOR_COMBAT_STATE_SEARCH = 2,
+    ACTOR_COMBAT_STATE_SEARCHING = 2,
 };
 
 class ActorValueInfo;
@@ -2931,7 +2931,7 @@ public:
   T *pObject;
 };
 
-enum ACTOR_STANCE { ACTOR_STANCE_NONE = 0 };
+enum ACTOR_STANCE { STANCE_NORMAL = 0 };
 
 class ActorState {
 public:
@@ -3085,7 +3085,7 @@ public:
     TESForm* objects[0x18a];
 };
 
-enum ACTOR_STANCE { kStanding = 0, kFirstCoverStance = 2, kLastCoverStance = 5 };
+enum ACTOR_STANCE { STANCE_NORMAL = 0, STANCE_COVER_VERY_LOW = 2, STANCE_COVER_HIGH = 5 };
 enum GUN_STATE { kGunRaised = 6, kGunRaisedAlternate = 8 };
 
 class Actor : public TESObjectREFR {
@@ -3103,7 +3103,7 @@ private:
 // src: PC_PDB_2019 0x140e04340
 bool Actor::ExitCover()
 {
-    if (stance < kFirstCoverStance || stance > kLastCoverStance)
+    if (stance < STANCE_COVER_VERY_LOW || stance > STANCE_COVER_HIGH)
         return true;
 
     if (gunState == kGunRaised || gunState == kGunRaisedAlternate) {
@@ -3115,7 +3115,7 @@ bool Actor::ExitCover()
     TESActionData exitCover(ActionInput::kTry, this,
         static_cast<BGSAction*>(BGSDefaultObjectManager::QInstance().objects[kActionExitCover]));
     const bool result = exitCover.DoIt();
-    SetStance(kStanding);
+    SetStance(STANCE_NORMAL);
     return result;
 }
 }   // namespace ns_Actor_ExitCover
@@ -3935,7 +3935,7 @@ void Actor::DoWeaponKillForce(const HitData& arData, bool abRanged)
 namespace ns_Actor_Combat_lambda_1460b8cc_operator_call {
 // <lambda_1460b8ccd97678ce942612c6fb71eeca>::operator()
 // src: PC_PDB_2019 0x140e081c0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 
 class BSAutoReadLock
@@ -4009,14 +4009,14 @@ BSContainer::ForEachResult Lambda::operator()(BGSInventoryItem::Stack* apStack) 
     if (apStack->usFlags & 7)
         *uiequippedStackID = *uicurrentStackID;
     ++*uicurrentStackID;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_1460b8cc_operator_call
 
 // @f4 0x140e0ab30  game/ai/Actor.h:3130
 namespace ns_Actor_ForEachAttackState_lambda_3ce878d4 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct TBO_InstanceData { virtual ~TBO_InstanceData(); mutable long uiRefCount; };
@@ -4060,10 +4060,10 @@ BSContainer::ForEachResult Actor::ForEachAttackState(const AttackStateFunctor& a
             EquippedItemVisitor kVisitor = { &cState, &pCheck };
             eResult = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a2b391e2(pArray, kVisitor);
         } else
-            eResult = BSContainer::kContinue;
+            eResult = BSContainer::Continue;
         if (pLock) pLock->Unlock();
     }
-    if (eResult == BSContainer::kContinue && !bfoundMeleeAttackState && (uiActorStateFlags & 0xE000000)) {
+    if (eResult == BSContainer::Continue && !bfoundMeleeAttackState && (uiActorStateFlags & 0xE000000)) {
         BGSObjectInstance kInstance;
         BGSObjectInstance_ctor_TESForm(&kInstance, 0, 0);
         unsigned int uiState = (uiActorStateFlags >> 25) & 7;
@@ -4072,7 +4072,7 @@ BSContainer::ForEachResult Actor::ForEachAttackState(const AttackStateFunctor& a
         else if (uiState == 6) bAttack = true;
         else if (uiState - 8 <= 3) bAttack = true;
         else if (uiState == 15) bAttack = true;
-        return bAttack ? BSContainer::kStop : BSContainer::kContinue;
+        return bAttack ? BSContainer::Stop : BSContainer::Continue;
     }
     return eResult;
 }
@@ -4582,8 +4582,8 @@ namespace BGSInventoryListEvent {
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4624,11 +4624,11 @@ public:
     template <class Func>
     BSContainer::ForEachResult ForEach(Func& aFunc) const {
         for (const auto& item : *this) {
-            if (aFunc(item) != BSContainer::kContinue) {
-                return BSContainer::kStop;
+            if (aFunc(item) != BSContainer::Continue) {
+                return BSContainer::Stop;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4690,7 +4690,7 @@ public:
             }
             return rFunctor.eResult;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4710,8 +4710,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4804,9 +4804,9 @@ struct FindBestStack
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_1460b8cc<FindBestStack>(const FindBestStack& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (const Stack* pstack = spStackData; eResult == BSContainer::FER_CONTINUE && pstack; pstack = pstack->spNextStack)
-        eResult = arFunctor(pstack) ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (const Stack* pstack = spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack)
+        eResult = arFunctor(pstack) ? BSContainer::Continue : BSContainer::Stop;
     return eResult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_1460b8cc
@@ -4841,7 +4841,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BGSInventoryItem {
@@ -4875,7 +4875,7 @@ struct lambda_f6564e63f8297b134410d9b3c3bc9223 {
             bestStackID = stackID;
         }
         ++stackID;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4883,9 +4883,9 @@ struct lambda_f6564e63f8297b134410d9b3c3bc9223 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_f6564e63f8297b134410d9b3c3bc9223>(const lambda_f6564e63f8297b134410d9b3c3bc9223& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const Stack* pstack = spStackData.ptr;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = arFunctor(*pstack);
         pstack = pstack->spNextStack.ptr;
     }
@@ -4896,7 +4896,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_f6564e63f8297b1
 // @f4 0x140e0c550  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 
@@ -4986,7 +4986,7 @@ public:
             if (stack.IsEquippedInSlot(slot)) {
                 healthPct = stack.GetExtraData()->HasExtra(kExtraHealth)
                     ? ClampHealth(stack.GetExtraData()->GetHealthPerc(), 0.0f, 1.0f) : 1.0f;
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
             }
         }
         return result;
@@ -5003,14 +5003,14 @@ private:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealthPctFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     const Stack* pstack = spStackData;
     do {
         if (!pstack)
             break;
         eresult = arFunctor(*pstack);
         pstack = pstack->GetNext();
-    } while (eresult == BSContainer::kContinue);
+    } while (eresult == BSContainer::Continue);
     return eresult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor

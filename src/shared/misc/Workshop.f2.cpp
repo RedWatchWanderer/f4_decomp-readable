@@ -1036,8 +1036,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1142,7 +1142,7 @@ BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
         if (!*bresult)
             ++*uiRejectedPoints;
     }
-    return *bresult ? BSContainer::kStop : BSContainer::kContinue;
+    return *bresult ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_251b328c_operator_call
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -2413,8 +2413,8 @@ int ResetDamageVisitor::Workshop_lambda_73807de3_operator_call(const ActorValueI
 namespace ns_Workshop_lambda_b030d93a_operator_call {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2497,7 +2497,7 @@ BSContainer::ForEachResult WorkshopValueVisitor::Workshop_lambda_b030d93a_operat
             __this->ModActorValue(kAVMod_Damage, arInfo, -fbase);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_b030d93a_operator_call
 
@@ -2726,27 +2726,27 @@ static inline ActorValueInfo* AsActorValueInfo(TESForm* apForm)
 namespace Workshop {
 
 enum PlacementRestrictions {
-    PR_NONE = 0,
-    PR_ONE = 1,
-    PR_TWO = 2,
-    PR_THREE = 3
+    NORMAL = 0,
+    WATER_ONLY = 1,
+    WATER_ALLOWED = 2,
+    TERRAIN_ONLY = 3
 };
 
 // src: PC_PDB_2019 0x140217150
 PlacementRestrictions GetPlacementRestrictions(TESObjectREFR const& arRef)
 {
-    PlacementRestrictions eResult = PR_NONE;
+    PlacementRestrictions eResult = NORMAL;
     if (!arRef.IsSpline()) {
         ActorValueInfo* pterrainOnlyAV = AsActorValueInfo(Workshop_WorkshopPlacementWaterOnlyTerrainAV_pForm);
         if (pterrainOnlyAV && arRef.actorValueOwner.GetActorValue(*pterrainOnlyAV) != 0.0f) {
-            eResult = PR_THREE;
+            eResult = TERRAIN_ONLY;
         } else {
             ActorValueInfo* pwaterOnlyAV = AsActorValueInfo(Workshop_WorkshopPlacementWaterOnlyAV_pForm);
             ActorValueInfo* pwaterAllowedAV = AsActorValueInfo(Workshop_WorkshopPlacementWaterAllowedAV_pForm);
             if (pwaterOnlyAV && arRef.actorValueOwner.GetActorValue(*pwaterOnlyAV) != 0.0f)
-                eResult = PR_ONE;
+                eResult = WATER_ONLY;
             else if (pwaterAllowedAV && arRef.actorValueOwner.GetActorValue(*pwaterAllowedAV) != 0.0f)
-                eResult = PR_TWO;
+                eResult = WATER_ALLOWED;
         }
     }
     return eResult;
@@ -2835,8 +2835,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kAbort = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -2936,7 +2936,7 @@ namespace PowerUtils
 						}
 					}
 				}
-				return *foundConnector ? BSContainer::kAbort : BSContainer::kContinue;
+				return *foundConnector ? BSContainer::Stop : BSContainer::Continue;
 			}
 		};
 	};
@@ -3009,8 +3009,8 @@ void BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, Power
 {
 	ConstIterator curr = begin();
 	ConstIterator last = end();
-	BSContainer::ForEachResult eresult = BSContainer::kContinue;
-	for (; curr != last && eresult == BSContainer::kContinue; ++curr) {
+	BSContainer::ForEachResult eresult = BSContainer::Continue;
+	for (; curr != last && eresult == BSContainer::Continue; ++curr) {
 		eresult = (*aFunctor.rFunctor)(*curr);
 	}
 }

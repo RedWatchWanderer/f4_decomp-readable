@@ -1912,7 +1912,7 @@ MovementUpdateDataLargeDelta::MovementUpdateDataLargeDelta(float afTimeDelta)
 // @f4 0x1424f1860  bspathfinding/MovementControllerAI.cpp:746
 namespace ns_MovementControllerAI_KillAgentFunctor_operator_call {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class A, class B> struct BSTTuple {
@@ -2021,7 +2021,7 @@ public:
       BSContainer::ForEachResult operator()(MovementArbiter *apArbiter) {
         if (spAgent->CanDetach(apArbiter->GetArbiterType()))
           apArbiter->DetachAgent(spAgent);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
       }
     };
     MovementControllerAI &rMovementController;
@@ -2037,7 +2037,7 @@ public:
       const BSScrapArray<MappingElemT> &arMappingArray) {
     for (unsigned int i = 0; i < arMappingArray.size; ++i) {
       unsigned int uiIndex = arMappingFunctor(arMappingArray.GetData()[i]);
-      if (arModifyFunctor(spArbitersA[uiIndex].Get()) == BSContainer::kStop)
+      if (arModifyFunctor(spArbitersA[uiIndex].Get()) == BSContainer::Stop)
         return false;
     }
     return true;
@@ -2056,6 +2056,6 @@ BSContainer::ForEachResult MovementControllerAI::KillAgentFunctor::operator()(Ac
   arAgent->Kill0();
   arAgent->Kill1();
   arAgent->Kill2();
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_KillAgentFunctor_operator_call

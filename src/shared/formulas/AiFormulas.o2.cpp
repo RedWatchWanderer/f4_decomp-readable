@@ -34,7 +34,7 @@ enum RACE_SIZE {
     RACE_SIZE_SMALL = 0,
     RACE_SIZE_MEDIUM = 1,
     RACE_SIZE_LARGE = 2,
-    RACE_SIZE_EXTRALARGE = 3,
+    RACE_SIZE_EXTRA_LARGE = 3,
 };
 
 extern SettingT<GameSettingCollection> fSneakMaxDistance;
@@ -72,7 +72,7 @@ float AiFormulas::GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, 
     case RACE_SIZE_LARGE:
         fSizeMult = fSneakDetectionSizeLarge.uValue.f;
         break;
-    case RACE_SIZE_EXTRALARGE:
+    case RACE_SIZE_EXTRA_LARGE:
         fSizeMult = fSneakDetectionSizeVeryLarge.uValue.f;
         break;
     default:
@@ -356,7 +356,7 @@ float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
 
 // @f4 0x14065cf60  shared/formulas/AiFormulas.cpp:1008
 namespace ns_AiFormulas_GetWaterKnockdownMult {
-enum RACE_SIZE { RACE_SIZE_SMALL, RACE_SIZE_MEDIUM, RACE_SIZE_LARGE, RACE_SIZE_EXTRALARGE };
+enum RACE_SIZE { RACE_SIZE_SMALL, RACE_SIZE_MEDIUM, RACE_SIZE_LARGE, RACE_SIZE_EXTRA_LARGE };
 
 extern float fWaterKnockdownSizeSmall_uValue_str;  // fWaterKnockdownSizeSmall
 extern float fWaterKnockdownSizeNormal_uValue_str;  // fWaterKnockdownSizeNormal
@@ -381,7 +381,7 @@ namespace AiFormulas
 		case RACE_SIZE_LARGE:
 			fMult = fWaterKnockdownSizeLarge_uValue_str;
 			break;
-		case RACE_SIZE_EXTRALARGE:
+		case RACE_SIZE_EXTRA_LARGE:
 			fMult = fWaterKnockdownSizeVeryLarge_uValue_str;
 			break;
 		}

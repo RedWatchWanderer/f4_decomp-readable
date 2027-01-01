@@ -181,8 +181,8 @@ class BGSTerrainManager;
 
 enum ErrorCode
 {
-    EC_SUCCESS = 0,
-    EC_NOTFOUND = 1,
+    EC_NONE = 0,
+    EC_NOT_EXIST = 1,
     EC_BUSY = 6
 };
 
@@ -253,7 +253,7 @@ ErrorCode BSResource_EntryDBBase_QueueToStreamer_BGSBttDB(TreeBlockEntryDBBase* 
 // The body of EntryDBBase::Request, inlined into BGSBttDB::Request below.
 __forceinline ErrorCode TreeBlockEntryDBBase::Request(TreeBlockHandle& arResult, BSResourceID* pID, const char* apPath, BGSBttDB_DBTraits_ArgsType& arArgs)
 {
-    ErrorCode e = EC_NOTFOUND;
+    ErrorCode e = EC_NOT_EXIST;
     BGSDistantTreeBlock* pEntry = BSResource_REntryCache_AcquireIfExist_BGSDistantTreeBlock(&Cache, pID);
     if (pEntry == nullptr)
     {
@@ -333,7 +333,7 @@ ErrorCode Request(TreeBlockHandle& arResult, BGSTerrainNode* apNode, int aiLevel
     BSResourceID* pID = BSResource_ID_ctor_char_BSResourceID(&kID, name + 5);
 
     ErrorCode ec = pDB->Base.Request(arResult, pID, name + 5, kArgs);
-    if (ec != EC_SUCCESS && ec != EC_BUSY)
+    if (ec != EC_NONE && ec != EC_BUSY)
         BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(&arResult, nullptr);
     return ec;
 }

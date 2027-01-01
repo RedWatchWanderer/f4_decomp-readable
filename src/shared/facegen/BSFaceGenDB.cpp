@@ -996,7 +996,7 @@ namespace BSResource
 enum ErrorCode
 {
     EC_NONE = 0,
-    EC_NOT_FOUND = 1,
+    EC_NOT_EXIST = 1,
     EC_BUSY = 6
 };
 
@@ -1096,7 +1096,7 @@ public:
     {
         bool bUserArgs = false;
         ID* pID = BSResource_ID_ctor_char_BSResourceID(&id, pName);
-        ErrorCode err = EC_NOT_FOUND;
+        ErrorCode err = EC_NOT_EXIST;
         FGEntry* pAcquired = reinterpret_cast<FGEntry*>(BSResource_REntryCache_Acquire_FG_CoordData(&Cache, pID, BSResource_REntryCache_NoOpFunctor_CoordData));
         if (pAcquired != NULL)
             err = DemandEntry(pName, pAcquired, handle, bUserArgs, true);
@@ -1274,9 +1274,9 @@ static inline void ReleaseData(BSFaceGenDB::FG::CoordData* data)
 static inline BSResource::ErrorCode WaitLocal(BSResource::FGHandle& handle)
 {
     FaceGenEntryDB* pDB = QInstance();
-    BSResource::ErrorCode err = BSResource::EC_NOT_FOUND;
+    BSResource::ErrorCode err = BSResource::EC_NOT_EXIST;
     if (handle.pEntry == NULL)
-        return BSResource::EC_NOT_FOUND;
+        return BSResource::EC_NOT_EXIST;
     if (!BSResource_EntryDBBaseUtil_WaitForEntry(handle.pEntry, false, 7, pDB))
         BSResource_EntryDBBase_ForceLoadEntry_CoordData(&pDB->EntryDBBase, handle.pEntry, pDB);
     unsigned int state = handle.pEntry->Ctrl & 0x70000000;
@@ -1290,7 +1290,7 @@ static inline BSResource::ErrorCode RequestLocal(FaceGenEntryDB* pDB, const char
 {
     bool bUserArgs = false;
     BSResource::ID* pID = BSResource_ID_ctor_char_BSResourceID(&id, pName);
-    BSResource::ErrorCode err = BSResource::EC_NOT_FOUND;
+    BSResource::ErrorCode err = BSResource::EC_NOT_EXIST;
     BSResource::FGEntry* pAcquired = reinterpret_cast<BSResource::FGEntry*>(BSResource_REntryCache_Acquire_FG_CoordData(&pDB->EntryDBBase.Cache, pID, BSResource_REntryCache_NoOpFunctor_CoordData));
     if (pAcquired != NULL)
     {
@@ -1310,7 +1310,7 @@ BSResource::ErrorCode BSFaceGenDB::FG::Demand(const char* apNameText,
                                              BSTSmartPointer<BSFaceGenDB::FG::CoordData, BSTSmartPointerIntrusiveRefCount>& arResult)
 {
     if (apNameText == NULL || *apNameText == 0)
-        return BSResource::EC_NOT_FOUND;
+        return BSResource::EC_NOT_EXIST;
 
     BSResourceNameContext ctx;
     ctx.pName = BSResource_PrepareName(ctx.cBuff, 260, apNameText, "meshes\\");

@@ -36,8 +36,8 @@ public:
 
 namespace BSContainer { // src: PDB 1.10.155
     enum ForEachResult {
-        kContinue = 1,
-        kStop = 0
+        Continue = 1,
+        Stop = 0
     };
 }
 
@@ -58,7 +58,7 @@ struct ForEachEquippedWeaponLambda { // src: reasoned name (the weapon callback 
             if (fMin >= fTime)
                 fMin = fTime;
             *minTime = fMin;
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
     Inner* arFunctor; // +0x00
@@ -78,7 +78,7 @@ struct lambda_0ace15a66bf5689397887321cb2b1a74 {
     {
         if (arItem.Item.object->cFormType == *aeFormType)
             return (*arFunctor)(arItem);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -93,11 +93,11 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEach(const Functor& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -128,8 +128,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -176,7 +176,7 @@ struct Unknown_Lambda {
         float fTime = CombatAIFormulas::CalcTimeUntilReload(*rOuter.ppActor, static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(arItem.kItem), arItem.kEquipIndex);
         float& rfMin = *rOuter.pfMinTime;
         rfMin = !(rfMin >= fTime) ? rfMin : fTime;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const Unknown_Outer* pOuter;
@@ -200,11 +200,11 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.kItem.pObject->ucFormType == aeFormType) {
-                if (arFunctor(rItem) != BSContainer::kContinue)
+                if (arFunctor(rItem) != BSContainer::Continue)
                     break;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_4a42bf54

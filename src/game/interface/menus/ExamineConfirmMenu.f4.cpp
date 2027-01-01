@@ -442,8 +442,8 @@ namespace BSContainer
 {
     enum ForEachResult   // src: reasoned
     {
-        FER_Stop = 0,
-        FER_Continue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -470,7 +470,7 @@ BSContainer::ForEachResult lambda_fb438109b76026087756d29d044119a2::operator()(c
         args[4] = uiCount;
         __this->ConfirmObj.Invoke("AddComponentSource", 0, args, 5);
     }
-    return BSContainer::FER_Continue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_fb438109_operator_call
 

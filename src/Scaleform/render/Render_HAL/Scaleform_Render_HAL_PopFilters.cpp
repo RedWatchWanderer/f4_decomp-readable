@@ -77,10 +77,10 @@ namespace Scaleform
             Event_Clear,
             Event_Mask,
             Event_PopMask,
-            Event_unknown8,
-            Event_unknown9,
-            Event_unknown10,
-            Event_unknown11,
+            Event_MaskClear,
+            Event_DrawPrimitive,
+            Event_DrawComplex,
+            Event_RenderTarget,
             Event_Filter
         };
 

@@ -1216,7 +1216,7 @@ namespace Scaleform
         public:
             enum ScaleModeType
             {
-                SM_NoScale = 2
+                SM_ExactFit = 2
             };
         };
     }
@@ -1404,7 +1404,7 @@ PowerArmorHUDMenu::PowerArmorHUDMenu(const UIMessage& __formal)
     BSFixedString_operator_assign(&menuName, &PowerArmorRendererStr);
     depthPriority = 5;
 
-    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*reinterpret_cast<IMenu*>(this), uiMovie, "PowerArmorHUDMenu", "root1", Scaleform::GFx::Movie::SM_NoScale, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*reinterpret_cast<IMenu*>(this), uiMovie, "PowerArmorHUDMenu", "root1", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
     BSGFxObject::make_unique_ptr(shaderTarget, gfxValue20);
 
     BSGFxShaderFXTarget* target = shaderTarget.get();
@@ -3735,8 +3735,8 @@ public:
 };
 
 enum CopyEventDataAction {
-    kCopyEventData_ClearChanged = 1,
-    kCopyEventData_ClearEvent = 2
+    CLEAR_EVENT_RECEIVED_FLAG = 1,
+    CLEAR_EVENT_VALUE = 2
 };
 
 
@@ -3763,9 +3763,9 @@ BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData BSTValu
 {
     BSAutoLock<BSSpinLock> kAutoLock(DataLock);
     BSTEventValueData kData(EventDataStruct);
-    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & CLEAR_EVENT_RECEIVED_FLAG))
         EventDataStruct.EventReceived = false;
-    if (0 != (eActionFlag & kCopyEventData_ClearEvent))
+    if (0 != (eActionFlag & CLEAR_EVENT_VALUE))
         EventDataStruct.OptionalValue.Reset();
     return kData;
 }
@@ -3823,8 +3823,8 @@ public:
 };
 
 enum CopyEventDataAction {
-    kCopyEventData_ClearChanged = 1,
-    kCopyEventData_ClearEvent = 2
+    CLEAR_EVENT_RECEIVED_FLAG = 1,
+    CLEAR_EVENT_VALUE = 2
 };
 
 
@@ -3851,9 +3851,9 @@ BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData BSTValueEven
 {
     BSAutoLock<BSSpinLock> kAutoLock(DataLock);
     BSTEventValueData kData(EventDataStruct);
-    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & CLEAR_EVENT_RECEIVED_FLAG))
         EventDataStruct.EventReceived = false;
-    if (0 != (eActionFlag & kCopyEventData_ClearEvent))
+    if (0 != (eActionFlag & CLEAR_EVENT_VALUE))
         EventDataStruct.OptionalValue.Reset();
     return kData;
 }

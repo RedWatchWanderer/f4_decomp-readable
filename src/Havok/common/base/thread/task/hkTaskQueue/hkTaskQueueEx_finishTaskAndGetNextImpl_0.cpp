@@ -41,8 +41,8 @@ public:
 };
 class hkTaskQueue : public hkReferencedObject {
 public:
-  enum WaitingMode { Wait, WaitForAll, WaitForGraph, NoWait };
-  enum GetNextTaskResult { TaskAvailable, NoTask, GraphFinished, QueueClosed };
+  enum WaitingMode { WAIT_UNTIL_ALL_TASKS_FINISHED, WAIT_UNTIL_NO_TASKS_REMAIN, WAIT_UNTIL_QUEUE_CLOSED, DONT_WAIT };
+  enum GetNextTaskResult { TASK_OBTAINED, NO_TASK_AVAILABLE, GRAPH_FINISHED, QUEUE_CLOSED };
   struct GraphIdDiscriminant;
   typedef hkHandle<unsigned char, 255, GraphIdDiscriminant> GraphId;
   struct PrioritizedTask {
@@ -89,7 +89,7 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
   monitor->record("TtFinishTaskAndGetNext");
   int releaseCount = 0;
   bool wakeSpu = false;
-  GetNextTaskResult result = TaskAvailable;
+  GetNextTaskResult result = TASK_OBTAINED;
   if (finishedTask) {
     GraphId graphId = finishedTask->m_graphId;
     hkTaskGraph::TaskId taskId(finishedTask->m_priorityAndTaskId & 0xffff);
@@ -112,10 +112,10 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
           total += prioritizedTask.m_reaminingMultiplicity;
           hkMinHeap_addEntry(&m_queue, prioritizedTask);
         }
-        if (graph.m_ownerWaitingMode != NoWait &&
+        if (graph.m_ownerWaitingMode != DONT_WAIT &&
             (total > 1 ||
              (total == 1 && m_queue.m_contents_m_data[0].m_graphId != graphId))) {
-          graph.m_ownerWaitingMode = NoWait;
+          graph.m_ownerWaitingMode = DONT_WAIT;
           m_graphSignals[graphId.value()].release(1);
           --total;
         }
@@ -127,16 +127,16 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
         }
       }
     } else {
-      if (graph.m_ownerWaitingMode != NoWait) {
-        graph.m_ownerWaitingMode = NoWait;
+      if (graph.m_ownerWaitingMode != DONT_WAIT) {
+        graph.m_ownerWaitingMode = DONT_WAIT;
         m_graphSignals[graphId.value()].release(1);
       }
     }
   } else
     EnterCriticalSection(m_queueLock);
   for (;;) {
-    if (waitingMode == WaitForAll && !m_numRemainingTasks) {
-      result = NoTask;
+    if (waitingMode == WAIT_UNTIL_NO_TASKS_REMAIN && !m_numRemainingTasks) {
+      result = NO_TASK_AVAILABLE;
       break;
     }
     if (m_queue.m_contents_m_size) {
@@ -151,8 +151,8 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
       GraphId id = nextTask->m_graphId;
       GraphInfo &graph = m_graphInfos[id.value()];
       if (!graph.m_numRemainingTasks &&
-          graph.m_ownerWaitingMode == WaitForAll) {
-        graph.m_ownerWaitingMode = NoWait;
+          graph.m_ownerWaitingMode == WAIT_UNTIL_NO_TASKS_REMAIN) {
+        graph.m_ownerWaitingMode = DONT_WAIT;
         m_graphSignals[id.value()].release(1);
       }
       if (!m_numRemainingTasks && m_signalWhenNoTasksRemaining) {
@@ -167,14 +167,14 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
       break;
     }
     if (!m_isQueueOpen) {
-      result = QueueClosed;
+      result = QUEUE_CLOSED;
       break;
     }
-    if (waitingMode == NoWait) {
-      result = NoTask;
+    if (waitingMode == DONT_WAIT) {
+      result = NO_TASK_AVAILABLE;
       break;
     }
-    if (waitingMode == WaitForAll)
+    if (waitingMode == WAIT_UNTIL_NO_TASKS_REMAIN)
       m_signalWhenNoTasksRemaining = true;
     ++m_numThreadsWaiting;
     LeaveCriticalSection(m_queueLock);

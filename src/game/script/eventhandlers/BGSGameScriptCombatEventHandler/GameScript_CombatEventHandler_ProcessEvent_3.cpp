@@ -203,8 +203,8 @@ struct TESMagicEffectApplyEvent;
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue,
-    BSEventNotifyControl_Stop
+    Continue,
+    Stop
 };
 
 template<>
@@ -447,5 +447,5 @@ BSEventNotifyControl GameScript::CombatEventHandler::ProcessEvent(
         DispatchAndClean<Internal::RadiationDamageRegistrationList> aliasFunctor(handlePolicy, RadiationDamageEvents, dispatchFunctor);
         TESObjectREFR_ForEachAlias(&target, &aliasFunctor);
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }

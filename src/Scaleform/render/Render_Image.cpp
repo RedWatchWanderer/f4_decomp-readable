@@ -2569,13 +2569,13 @@ enum ImageFormat {
     Image_None = 0,
     Image_DXT1 = 50,
     Image_First16ByteDXT = 51,
-    Image_LastDXT = 53,
-    Image_First16ByteBlock = 64,
+    Image_BC7 = 53,
+    Image_ATCICA = 64,
     Image_Last16ByteBlock = 65,
-    Image_YUV420 = 200,
-    Image_YUVA420 = 201,
-    Image_FormatMask = 0xfff,
-    Image_Convertible = 0x100000
+    Image_Y8_U2_V2 = 200,
+    Image_Y8_U2_V2_A8 = 201,
+    ImageFormat_Mask = 0xfff,
+    ImageFormat_Convertible = 0x100000
 };
 typedef void (*ScanlineCopy)(unsigned char *, const unsigned char *, size_t, Palette *, void *);
 
@@ -2610,12 +2610,12 @@ class ImageData {
     bool HasPackedMipLevels() const { return (Flags & 1) != 0; }
     unsigned GetPlaneCount() const { return RawPlaneCount * (HasPackedMipLevels() ? LevelCount : 1); }
     static unsigned GetFormatPlaneCount(ImageFormat format) {
-        switch (format & Image_FormatMask) {
+        switch (format & ImageFormat_Mask) {
         case Image_None:
             return 0;
-        case Image_YUV420:
+        case Image_Y8_U2_V2:
             return 3;
-        case Image_YUVA420:
+        case Image_Y8_U2_V2_A8:
             return 4;
         default:
             return 1;
@@ -2639,10 +2639,10 @@ static inline unsigned long blockCount(unsigned long extent) {
 }
 static inline size_t levelSize(ImageFormat format, unsigned long width, unsigned long height,
                                unsigned plane) {
-    int base = format & Image_FormatMask;
+    int base = format & ImageFormat_Mask;
     if (base == Image_DXT1)
         return blockCount(width) * blockCount(height) * 8;
-    if ((base >= Image_First16ByteDXT && base <= Image_LastDXT) || base == Image_First16ByteBlock ||
+    if ((base >= Image_First16ByteDXT && base <= Image_BC7) || base == Image_ATCICA ||
         base == Image_Last16ByteBlock)
         return blockCount(width) * blockCount(height) * 16;
     return ImageData::GetFormatPitch(format, width, plane) * height;
@@ -2695,11 +2695,11 @@ class RawImage : public Image {
 // src: PC_PDB_2019 0x142139880
 bool RawImage::Decode(ImageData *pdest, ScanlineCopy copyScanline, void *arg) const {
     ImagePlane splane, dplane;
-    unsigned format = Data.Format & Image_FormatMask;
+    unsigned format = Data.Format & ImageFormat_Mask;
     unsigned formatPlanes = ImageData::GetFormatPlaneCount(Data.Format);
     unsigned srcCount = Data.GetPlaneCount();
     unsigned dstCount = pdest->GetPlaneCount();
-    if ((Data.Format & ~Image_Convertible) >= 0x1000) {
+    if ((Data.Format & ~ImageFormat_Convertible) >= 0x1000) {
         for (unsigned i = 0; i < srcCount; ++i) {
             Data.GetPlane(i, &splane);
             pdest->GetPlane(i, &dplane);
@@ -2732,7 +2732,7 @@ bool RawImage::Decode(ImageData *pdest, ScanlineCopy copyScanline, void *arg) co
                     dst = dplane.pData;
                 }
                 size_t dstPitch = dplane.Pitch;
-                size_t rows = format >= Image_DXT1 && format <= Image_LastDXT
+                size_t rows = format >= Image_DXT1 && format <= Image_BC7
                                   ? (size_t(height + 3) >> 2)
                                   : height;
                 unsigned bytes = (splane.Width * ImageData::GetFormatBitsPerPixel(Data.Format)) >> 3;
@@ -2746,7 +2746,7 @@ bool RawImage::Decode(ImageData *pdest, ScanlineCopy copyScanline, void *arg) co
             Data.GetPlane(i, &splane);
             pdest->GetPlane(i, &dplane);
             unsigned char *src = splane.pData, *dst = dplane.pData;
-            size_t rows = format >= Image_DXT1 && format <= Image_LastDXT
+            size_t rows = format >= Image_DXT1 && format <= Image_BC7
                               ? (size_t(splane.Height + 3) >> 2)
                               : splane.Height;
             unsigned bytes = (splane.Width * ImageData::GetFormatBitsPerPixel(Data.Format)) >> 3;
@@ -3407,7 +3407,7 @@ namespace Render
 
 enum ImageFormat
 {
-    ImageFormat_None = 0,
+    Image_None = 0,
     ImageFormat_Invalid = 0x31,
     ImageFormat_A8R8G8B8 = 0x32,
     ImageFormat_Count
@@ -3535,10 +3535,10 @@ namespace Render {
 class ImageBase {
 public:
     enum ImageType {
-        ImageType_None = 0,
-        ImageType_Image = 1,
-        ImageType_Texture = 2,
-        ImageType_Depth = 3
+        Type_ImageBase = 0,
+        Type_Image = 1,
+        Type_RawImage = 2,
+        Type_GradientImage = 3
     };
 };
 
@@ -3554,7 +3554,7 @@ public:
 
 // src: PC_PDB_2019 0x14213a590
 Scaleform::Render::ImageBase::ImageType Scaleform::Render::TextureImage::GetImageType() const {
-    return ImageType_Texture;
+    return Type_RawImage;
 }
 
 } // namespace Render
@@ -3573,12 +3573,12 @@ class ImageBase
 public:
     enum ImageType
     {
-        ImageType_None = 0,
-        ImageType_Image,
-        ImageType_SubImage,
-        ImageType_Texture,
-        ImageType_Aliased,
-        ImageType_External
+        Type_ImageBase = 0,
+        Type_Image,
+        Type_RawImage,
+        Type_GradientImage,
+        Type_TextureImage,
+        Type_SubImage
     };
 };
 
@@ -3595,7 +3595,7 @@ public:
 // src: PC_PDB_2019 0x14213a5a0
 ImageBase::ImageType SubImage::GetImageType() const
 {
-    return ImageBase::ImageType_External;
+    return ImageBase::Type_SubImage;
 }
 
 } // namespace Render
@@ -3846,8 +3846,8 @@ namespace Scaleform
             Image_None = 0,
             Image_DXT1 = 50,
             Image_DXT3 = 51,
-            Image_DXT5 = 53,  // 51..53: 16-byte blocks
-            Image_BC_First16 = 64,  // 64..65: 16-byte blocks too
+            Image_BC7 = 53,  // 51..53: 16-byte blocks
+            Image_ATCICA = 64,  // 64..65: 16-byte blocks too
             Image_BC_Last16 = 65,
             Image_Y8_U2_V2 = 200,
             Image_Y8_U2_V2_A8 = 201,
@@ -3912,7 +3912,7 @@ namespace Scaleform
                 unsigned fmt = format & ImageFormat_Mask;
                 if (fmt == Image_DXT1)
                     return Alg::Max(1u, (sz.Width + 3) / 4) * Alg::Max(1u, (sz.Height + 3) / 4) * 8;
-                if ((fmt >= Image_DXT3 && fmt <= Image_DXT5) || (fmt >= Image_BC_First16 && fmt <= Image_BC_Last16))
+                if ((fmt >= Image_DXT3 && fmt <= Image_BC7) || (fmt >= Image_ATCICA && fmt <= Image_BC_Last16))
                     return Alg::Max(1u, (sz.Width + 3) / 4) * Alg::Max(1u, (sz.Height + 3) / 4) * 16;
                 return GetFormatPitch(format, sz.Width, plane) * sz.Height;
             }
@@ -4085,7 +4085,7 @@ namespace Scaleform
             Image_DXT3 = 51,
             Image_DXT5 = 52,
             Image_BC4 = 53,
-            Image_BC6 = 64,
+            Image_ATCICA = 64,
             Image_BC7 = 65,
             ImageFormat_Mask = 0xFFF
         };
@@ -4104,7 +4104,7 @@ namespace Scaleform
             const unsigned fmt = format & ImageFormat_Mask;
             if (fmt == Image_DXT1)
                 return Alg::Max<UInt32>((sz.Width + 3) / 4, 1) * Alg::Max<UInt32>((sz.Height + 3) / 4, 1) * 8;
-            else if (fmt == Image_DXT3 || fmt == Image_DXT5 || fmt == Image_BC4 || fmt == Image_BC6 || fmt == Image_BC7)
+            else if (fmt == Image_DXT3 || fmt == Image_DXT5 || fmt == Image_BC4 || fmt == Image_ATCICA || fmt == Image_BC7)
                 return Alg::Max<UInt32>((sz.Width + 3) / 4, 1) * Alg::Max<UInt32>((sz.Height + 3) / 4, 1) * 16;
             return GetFormatPitch(format, sz.Width, plane) * sz.Height;
         }
@@ -5422,8 +5422,8 @@ namespace Render {
 
 enum ImageFormat {
     Image_None = 0,
-    Image_Y8_U8_V8 = 0xc8,
-    Image_Y8_U8_V8_A8 = 0xc9
+    Image_Y8_U2_V2 = 0xc8,
+    Image_Y8_U2_V2_A8 = 0xc9
 };
 
 class Palette;
@@ -5637,8 +5637,8 @@ namespace Render
 
 enum ImageFormat
 {
-    ImgFormat_None = 0,
-    ImgFormat_R8   = 1
+    Image_None = 0,
+    Image_R8G8B8A8   = 1
 };
 
 class TextureManager
@@ -5649,7 +5649,7 @@ public:
 
 bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
 {
-    return format == ImgFormat_R8;
+    return format == Image_R8G8B8A8;
 }
 
 }   // namespace Render

@@ -58,7 +58,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
   return spSmartPointerOut.ptr != nullptr;
 }
 
-enum BIPED_OBJECT { BIPED_NONE = -1 };
+enum BIPED_OBJECT { BO_NONE = -1 };
 
 
 class BSTriShape {
@@ -136,12 +136,12 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hActorRef, spactorRef);
   TESObjectREFR *ref = spactorRef.ptr;
   TESRace *prace = 0;
-  BIPED_OBJECT epipboyObj = BIPED_NONE;
+  BIPED_OBJECT epipboyObj = BO_NONE;
   bool hasPipboy = false;
   if (ref) {
     prace = static_cast<TESNPC *>(ref->data.pObjectReference)->pRace;
     epipboyObj = TESObjectREFR_GetPipboyObject(ref);
-    if (epipboyObj != BIPED_NONE &&
+    if (epipboyObj != BO_NONE &&
         object[epipboyObj].pArmorAddon != object[epipboyObj].Parent_pObject)
       hasPipboy = true;
   }
@@ -154,7 +154,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
         unsigned slot = uiuserIndex - 30;
         if (slot <= 31) {
           bool bfound = false;
-          if (epipboyObj != BIPED_NONE && uiuserIndex == unsigned(epipboyObj + 30))
+          if (epipboyObj != BO_NONE && uiuserIndex == unsigned(epipboyObj + 30))
             bfound = !hasPipboy;
           else if (abFirstPerson && prace &&
                    !prace->firstPersonSlots.FillsBipedSlot(
@@ -190,7 +190,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
         }
       }
 
-      if (epipboyObj != BIPED_NONE) {
+      if (epipboyObj != BO_NONE) {
         unsigned uipipboyWornSubSegmentIndex = pseg->GetSubSegmentIndex(uisegmentIndex, epipboyObj + 130);
         if (uipipboyWornSubSegmentIndex != 255) {
           pseg->SetSegmentDisableCount(uisegmentIndex, uipipboyWornSubSegmentIndex, 0);

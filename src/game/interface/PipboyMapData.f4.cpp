@@ -218,7 +218,7 @@ namespace LocalMapCameraUpdate
 // What an event sink answers the event source with
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0   // src: reasoned (the answer this handler gives)
+    Continue = 0   // src: reasoned (the answer this handler gives)
 };
 
 // A reference handle.  The engine's handle copies itself, so one returned by value travels through a hidden pointer.
@@ -331,8 +331,8 @@ class MapMarker
 public:
     enum MARKER_SCOPE
     {
-        MARKER_SCOPE_LOCAL,
-        MARKER_SCOPE_WORLD
+        MS_WORLD,
+        MS_LOCAL
     };
 };
 
@@ -980,9 +980,9 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TravelMarkerStateChange::
                 }
             }
         }
-        UpdateMarkerPositionFromRef(*pMarker, evt.hMarkerRef, MapMarker::MARKER_SCOPE_LOCAL, FLT_MAX);
+        UpdateMarkerPositionFromRef(*pMarker, evt.hMarkerRef, MapMarker::MS_WORLD, FLT_MAX);
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_TravelMarkerStateChange
 
@@ -1005,8 +1005,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1300,7 +1300,7 @@ BSContainer::ForEachResult PipboyMapData::AddTravelLocationFunctor::operator()(O
             pTravelLocationRefrHandles->table.SetAt(rlocationObj.GetId(), arMarker);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapData_AddTravelLocationFunctor_operator_call
 
@@ -1690,8 +1690,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1815,7 +1815,7 @@ void PipboyMapData::PopulateTravelLocations(PipboyArray& arTravelLocationMarkers
         AddTravelLocationFunctor visitor(arTravelLocationMarkers, TravelLocationsMarkers, TravelLocationRefrHandles);
         HandleArray& rRefs = pPlayer_2->kTravelRefs;
         for (HandleArray::iterator it = rRefs.begin(), itEnd = rRefs.end(); it != itEnd; ++it) {
-            if (visitor(*it) != BSContainer::kContinue)
+            if (visitor(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -2132,7 +2132,7 @@ template <class T> class MarkerArray : public BSTArrayHeapAllocator, public BSTA
     T *slot(unsigned i) { return static_cast<T *>(data) + i; }
 };
 namespace MapMarker {
-enum MARKER_SCOPE { World, Local };
+enum MARKER_SCOPE { MS_WORLD, MS_LOCAL };
 }
 extern BSFixedString PipboyMapData_MarkerNameKeySC, PipboyMapData_MarkerPositionXKeySC, PipboyMapData_MarkerPositionYKeySC, PipboyMapData_MarkerVisibleKeySC;
 class PipboyMapData {
@@ -2159,7 +2159,7 @@ void PipboyMapData::AddDoorMarker(RefHandle aDoor, PipboyArray &arDoorMarkers) {
     marker.SetMember(PipboyMapData_MarkerPositionXKeySC, 0.0f);
     marker.SetMember(PipboyMapData_MarkerPositionYKeySC, 0.0f);
     marker.SetMember(PipboyMapData_MarkerVisibleKeySC, false);
-    UpdateMarkerPositionFromRef(marker, aDoor, MapMarker::Local, FLT_MAX);
+    UpdateMarkerPositionFromRef(marker, aDoor, MapMarker::MS_LOCAL, FLT_MAX);
     PipboyObject **slot = DoorMarkers.slot(DoorMarkers.appendSlot());
     if (slot)
         *slot = &marker;
@@ -2440,8 +2440,8 @@ class MapMarker
 public:
     enum MARKER_SCOPE
     {
-        MARKER_SCOPE_LOCAL,
-        MARKER_SCOPE_WORLD
+        MS_WORLD,
+        MS_LOCAL
     };
 };
 
@@ -4233,7 +4233,7 @@ namespace MapMarker
 {
     enum MARKER_SCOPE
     {
-        MARKER_SCOPE_WORLD = 0
+        MS_WORLD = 0
     };
 }
 
@@ -4250,7 +4250,7 @@ NiPoint3 PipboyMapData::GetPositionFromRef(BSPointerHandle<TESObjectREFR> aObjec
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aObjectRefr, spObjectRefr);
     NiPoint3 kPosition = spObjectRefr->QLocation();
     TESWorldSpace* pmarkerWorldSpace = spObjectRefr->GetWorldspace();
-    if (pmarkerWorldSpace && (aeScope == MapMarker::MARKER_SCOPE_WORLD || !(pmarkerWorldSpace->QFlags() & 0x40)))
+    if (pmarkerWorldSpace && (aeScope == MapMarker::MS_WORLD || !(pmarkerWorldSpace->QFlags() & 0x40)))
         pmarkerWorldSpace->AdjustMapMarkerCoord(kPosition, false);
     return kPosition;
 }
@@ -4546,8 +4546,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4599,7 +4599,7 @@ BSContainer::ForEachResult lambda_9253dbdd273c40cc75df53d1acd9241a::operator()(u
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapData_lambda_9253dbdd_operator_call
 

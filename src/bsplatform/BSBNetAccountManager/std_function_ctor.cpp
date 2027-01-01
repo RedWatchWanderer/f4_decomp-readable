@@ -9,7 +9,7 @@ namespace BSPlatform
 {
 	enum BNetResult
 	{
-		BNetResult_None = 0
+		BNET_SUCCESS = 0
 	};
 	class BSEntitlement { public: int x; };
 	class BSBNetAccountManager

@@ -128,7 +128,7 @@ public:
     enum IntersectType
     {
         BOUND_INTERSECT = 0,
-        TRI_INTERSECT = 1,
+        TRIANGLE_INTERSECT = 1,
         ALT_TRI_INTERSECT = 2,
     };
     enum CoordinateType

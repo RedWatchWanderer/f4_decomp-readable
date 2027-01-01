@@ -124,7 +124,7 @@ AsyncProxy_bnet_AsyncOperationProxy_ctor bnet_Ugc_UploadContentByChunks(void* ap
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:

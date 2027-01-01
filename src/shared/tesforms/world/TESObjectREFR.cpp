@@ -2017,7 +2017,7 @@ enum DIALOGUE_TYPE
 enum DIALOGUE_SUBTYPE
 {
     DST_MISC_HELLO = 0x58,   // names assumed
-    DIALOGUE_SUBTYPE_GREETING = 0x76,
+    DST_MISC_GREETING = 0x76,
 };
 
 
@@ -2179,8 +2179,8 @@ TESTopicInfo* TESObjectREFR::GetTopicInfoForPlayerGreeting()
     GreetingOverride* pbranch = GetGreetingOverride();
     if (!pbranch)
     {
-        TESTopicInfo* pgreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_GREETING, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
-        TESTopicInfo* pplayergreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_GREETING, reinterpret_cast<TESObjectREFR*>(pPlayer_2), this, 0, 0, 0);
+        TESTopicInfo* pgreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_GREETING, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
+        TESTopicInfo* pplayergreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_GREETING, reinterpret_cast<TESObjectREFR*>(pPlayer_2), this, 0, 0, 0);
         if (pgreetinfo && (!pplayergreetinfo || pplayergreetinfo->pParentTopic->pOwnerQuest->ucPriority <= pgreetinfo->pParentTopic->pOwnerQuest->ucPriority))
             aptopicinfo = pgreetinfo;
         else
@@ -15788,8 +15788,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kContinue = 0,
-    kAbort = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -15842,10 +15842,10 @@ BSContainer::ForEachResult TESObjectREFR::FindRefFunctor::operator()(const Extra
     if (handle->iBits == bits)
     {
         this->bFound = 1;
-        return BSContainer::kContinue;
+        return BSContainer::Stop;
     }
     ++this->uiStackID;
-    return BSContainer::kAbort;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_FindRefFunctor_operator_call_ExtraDataList
 
@@ -15910,7 +15910,7 @@ public:
 class TESBoundObject;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct OutfitArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -15943,13 +15943,13 @@ public:
 // src: PC_PDB_2019 0x140400fe0
 BSContainer::ForEachResult TESObjectREFR::HandleOutfitItemsFunctor::operator()(const ExtraDataList& arExtra)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     ExtraOutfitItem* poutfitExtra = arExtra.GetOutfitItem();
     if (poutfitExtra && poutfitExtra->iID == uiOutfitID) {
         SecondData second;
         SetSecondDataFn(const_cast<ExtraDataList&>(arExtra), uiStackIndex, second);
         BSTArray_Add_HandleOutfitItemsFunctor(&items, pCurrentObject, second);
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
     } else {
         ++uiStackIndex;
     }
@@ -21369,7 +21369,7 @@ class BGSBodyPartDefs
 {
 public:
     enum LIMB_ENUM { LIMB_NONE = -1 };
-    enum CAUSE_OF_DEATH { COD_NONE = 0 };
+    enum CAUSE_OF_DEATH { CAUSE_OF_DEATH_EXPLOSION = 0 };
 };
 
 class TESObjectREFR;

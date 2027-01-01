@@ -446,7 +446,7 @@ bool ArchiveManager_FindFile(void* apFileName, void* aeArchiveType)
 namespace ns_ArchiveManager_GetFileByFileEntry {
 enum ARCHIVE_TYPE_INDEX
 {
-    ARCHIVE_TYPE_INDEX_0 = 0
+    ARCHIVE_TYPE_INDEX_MESHES = 0
 };
 
 class BSHash
@@ -616,7 +616,7 @@ public:
     BSCriticalSection ArchiveCriticalSection;
 };
 
-enum ARCHIVE_TYPE_INDEX { ARCHIVE_TYPE_INDEX_0 = 0 };
+enum ARCHIVE_TYPE_INDEX { ARCHIVE_TYPE_INDEX_MESHES = 0 };
 
 class ArchiveManager
 {

@@ -31,13 +31,13 @@ enum hkbNodeType {
     HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT = 48,
     HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT = 49,
     HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER = 75,
-    HKB_NODE_TYPE_BS_DIRECT_AT_MODIFIER = 106,
-    HKB_NODE_TYPE_BS_LIMB_IK_MODIFIER = 115,
-    HKB_NODE_TYPE_BS_LOOK_AT_MODIFIER = 116,
-    HKB_NODE_TYPE_BS_PASS_BY_TARGET_TRIGGER_MODIFIER = 118,
-    HKB_NODE_TYPE_BS_TIMER_MODIFIER = 123,
-    HKB_NODE_TYPE_BS_TWEENER_MODIFIER = 124,
-    HKB_NODE_TYPE_BS_LIMB_CYCLE_MODIFIER = 127
+    HKB_NODE_TYPE_BS_DIRECT_AT = 106,
+    HKB_NODE_TYPE_BS_LIMB_IK = 115,
+    HKB_NODE_TYPE_BS_LOOK_AT = 116,
+    HKB_NODE_TYPE_BS_PASS_BY_TARGET_TRIGGER = 118,
+    HKB_NODE_TYPE_BS_TIMER = 123,
+    HKB_NODE_TYPE_BS_TWEENER = 124,
+    HKB_NODE_TYPE_BS_LIMB_CYCLE = 127
 };
 
 class hkbNode;
@@ -277,7 +277,7 @@ public:
 
     class TransitionInfo {
     public:
-        enum TransitionFlags { FLAG_IS_GLOBAL_WILDCARD = 0x2000 };
+        enum TransitionFlags { FLAG_TO_NESTED_STATE_ID_IS_VALID = 0x2000 };
 
         TimeInterval m_triggerInterval;      // 0x0
         TimeInterval m_initiateInterval;     // 0x10
@@ -1284,7 +1284,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                 savedActiveTransitionInfo.iToStateID = activeTransition.m_toStateId;
 
                 const hkbStateMachine* pToStateMachine;
-                if (ptransInfo && (ptransInfo->m_flags & hkbStateMachine::TransitionInfo::FLAG_IS_GLOBAL_WILDCARD) &&
+                if (ptransInfo && (ptransInfo->m_flags & hkbStateMachine::TransitionInfo::FLAG_TO_NESTED_STATE_ID_IS_VALID) &&
                     reference.m_stateMachineId != -1)
                     pToStateMachine =
                         pRootBehavior->m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(
@@ -1453,7 +1453,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, bool> edmDataToAdd(BSFixedString(eventDrivenModifierBehaviorString.QString()),
                                                        pModifier->m_isActive);
             arData.EventDrivenModifierData.Push(edmDataToAdd);
-        } else if (enodeType == HKB_NODE_TYPE_BS_DIRECT_AT_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_DIRECT_AT) {
             BSDirectAtModifier* pModifier = static_cast<BSDirectAtModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
@@ -1480,7 +1480,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                     BSFixedString(gamebryoSequenceGeneratorBehaviorString.QString()), pGenerator->GetTime());
                 arData.GamebryoSequenceData.Push(clipDataToAdd);
             }
-        } else if (enodeType == HKB_NODE_TYPE_BS_LIMB_IK_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_LIMB_IK) {
             BSLimbIKModifier* pModifier = static_cast<BSLimbIKModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
@@ -1489,7 +1489,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, float> limbIKDataToAdd(BSFixedString(limbIKModifierBehaviorString.QString()),
                                                            pModifier->m_currentAngle);
             arData.LimbIKModifierData.Push(limbIKDataToAdd);
-        } else if (enodeType == HKB_NODE_TYPE_BS_LOOK_AT_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_LOOK_AT) {
             BSLookAtModifier* pModifier = static_cast<BSLookAtModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
@@ -1522,7 +1522,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, SavedLookAtModifierData> lookAtDataToAdd(
                 BSFixedString(lookAtModifierBehaviorString.QString()), lookAtModifierData);
             arData.LookAtModifierData.Push(lookAtDataToAdd);
-        } else if (enodeType == HKB_NODE_TYPE_BS_PASS_BY_TARGET_TRIGGER_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_PASS_BY_TARGET_TRIGGER) {
             BSPassByTargetTriggerModifier* pModifier = static_cast<BSPassByTargetTriggerModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
@@ -1532,14 +1532,14 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             BSTTuple<BSFixedString, bool> passByTargetTriggerDataToAdd(
                 BSFixedString(passByTargetTriggerModifierName.QString()), pModifier->m_targetPassed);
             arData.PassByTargetTriggerModifierData.Push(passByTargetTriggerDataToAdd);
-        } else if (enodeType == HKB_NODE_TYPE_BS_TIMER_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_TIMER) {
             BSTimerModifier* pModifier = static_cast<BSTimerModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
             BSTTuple<BSFixedString, float> timerDataToAdd(BSFixedString(pModifier->m_name.cString()),
                                                           pModifier->m_secondsElapsed);
             arData.TimerModifierData.Push(timerDataToAdd);
-        } else if (enodeType == HKB_NODE_TYPE_BS_TWEENER_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_TWEENER) {
             BSTweenerModifier* pModifier = static_cast<BSTweenerModifier*>(pNodeClone);
             if (!pModifier)
                 continue;
@@ -1598,7 +1598,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                 layerInfo.NumberOfLayers = uiNumLayers;
                 arData.LayerGeneratorData.Push(BSFixedString(layerGenName.QString()), layerInfo);
             }
-        } else if (enodeType == HKB_NODE_TYPE_BS_LIMB_CYCLE_MODIFIER) {
+        } else if (enodeType == HKB_NODE_TYPE_BS_LIMB_CYCLE) {
             BSLimbCycleModifier* pModifier = static_cast<BSLimbCycleModifier*>(pNodeClone);
             if (!pModifier)
                 continue;

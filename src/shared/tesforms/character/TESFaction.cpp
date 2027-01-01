@@ -1044,7 +1044,7 @@ void TESFaction::SetPCAnEnemy(bool abVal, bool abClearCrime)
 namespace ns_TESFaction_GetIgnoringCrimeType {
 namespace PackageNS
 {
-enum CRIME_TYPE { kSteal, kPickpocket, kTrespass, kAttack, kMurder };
+enum CRIME_TYPE { CRIME_TYPE_STEAL, CRIME_TYPE_PICKPOCKET, CRIME_TYPE_TRESPASS, CRIME_TYPE_ATTACK, CRIME_TYPE_MURDER };
 }
 
 class TESFaction
@@ -1064,11 +1064,11 @@ bool TESFaction::GetIgnoringCrimeType(PackageNS::CRIME_TYPE aeType) const
     using namespace PackageNS;
     bool ignored = false;
     switch (aeType) {
-    case kSteal: ignored = (GetFactionFlags() & (1u << 9)) != 0; break;
-    case kPickpocket: ignored = (GetFactionFlags() & (1u << 13)) != 0; break;
-    case kTrespass: ignored = (GetFactionFlags() & (1u << 10)) != 0; break;
-    case kAttack: ignored = (GetFactionFlags() & (1u << 8)) != 0; break;
-    case kMurder: ignored = (GetFactionFlags() & (1u << 7)) != 0; break;
+    case CRIME_TYPE_STEAL: ignored = (GetFactionFlags() & (1u << 9)) != 0; break;
+    case CRIME_TYPE_PICKPOCKET: ignored = (GetFactionFlags() & (1u << 13)) != 0; break;
+    case CRIME_TYPE_TRESPASS: ignored = (GetFactionFlags() & (1u << 10)) != 0; break;
+    case CRIME_TYPE_ATTACK: ignored = (GetFactionFlags() & (1u << 8)) != 0; break;
+    case CRIME_TYPE_MURDER: ignored = (GetFactionFlags() & (1u << 7)) != 0; break;
     }
     return ignored;
 }
@@ -2382,8 +2382,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2453,7 +2453,7 @@ namespace
                 }
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_FactionReactionsFunctor

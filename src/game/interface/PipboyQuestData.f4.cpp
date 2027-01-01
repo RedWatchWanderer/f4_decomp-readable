@@ -2189,8 +2189,8 @@ extern BSFixedString PipboyQuestData_DescriptionKeySC;
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2264,7 +2264,7 @@ BSContainer::ForEachResult BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAl
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_PipboyObject
 
@@ -2455,7 +2455,7 @@ public:
 extern TESObjectREFR *pPlayer_2;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 template <class T> struct BSTArray {
@@ -2479,7 +2479,7 @@ public:
   bool bFound;
   unsigned iFormId;
   BSContainer::ForEachResult operator()(TESQuestTarget *apTarget) {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (rActiveTargets->GetItemIndex(apTarget) != -1 && apTarget->TargetA_iSize > 0) {
       TESQuestTarget::REF_DATA *pRefData = apTarget->TargetA_pBuffer[0];
       if (pRefData) {
@@ -2496,7 +2496,7 @@ public:
         if (spMarker) {
           bFound = true;
           iFormId = spMarker->formID;
-          eResult = BSContainer::kStop;
+          eResult = BSContainer::Stop;
         }
       }
     }
@@ -2516,7 +2516,7 @@ public:
 // src: PC_PDB_2019 0x140c392c0
 template <class T> void BGSQuestObjective::VisitTargets(T &arFunc) {
   for (unsigned i = 0; i < uiNumTargets; ++i) {
-    if (arFunc(pTargetsA[i]) != BSContainer::kContinue)
+    if (arFunc(pTargetsA[i]) != BSContainer::Continue)
       i = uiNumTargets;
   }
 }
@@ -2629,7 +2629,7 @@ public:
 extern TESObjectREFR *pPlayer_2;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 template <class T> struct BSTArray {
@@ -2660,7 +2660,7 @@ public:
 
 // src: PC_PDB_2019 0x140c39a60
 BSContainer::ForEachResult nsQuestMenuUtils::GetQuestTargetInfoFunctor::operator()(TESQuestTarget *apTarget) {
-  BSContainer::ForEachResult eResult = BSContainer::kContinue;
+  BSContainer::ForEachResult eResult = BSContainer::Continue;
   if (rActiveTargets.GetItemIndex(apTarget) != -1 && apTarget->TargetA_iSize > 0) {
     TESQuestTarget::REF_DATA *pdata = apTarget->TargetA_pBuffer[0];
     if (pdata) {
@@ -2677,7 +2677,7 @@ BSContainer::ForEachResult nsQuestMenuUtils::GetQuestTargetInfoFunctor::operator
       if (sptrackingRef) {
         bFound = true;
         iFormId = sptrackingRef->formID;
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
       }
     }
   }

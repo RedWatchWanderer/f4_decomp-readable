@@ -17,7 +17,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -47,7 +47,7 @@ public:
     static const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -1020,7 +1020,7 @@ namespace Scaleform
             enum BuiltinType
             {
                 AS3Builtin_empty_ = 0,
-                AS3Builtin_Count = 65
+                AS3BuiltinConst_Count_ = 65
             };
 
             // src: PDB 1.10.155 (class, base)

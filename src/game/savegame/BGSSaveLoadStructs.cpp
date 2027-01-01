@@ -426,7 +426,7 @@ public:
 
 // src: modding community (form type values)
 enum ENUM_FORM_ID {
-    kFormType_INFO = 0x4F  // src: modding community
+    INFO_ID = 0x4F  // src: modding community
 };
 
 // src: RTTI (class key)
@@ -487,7 +487,7 @@ void SavedFormData::GetFormName(char* apName, uint32_t aiNameSize)
     if (!strlen(apName)) {
         strcpy_s(apName, aiNameSize, pForm->GetFormEditorID());
     }
-    if (!strlen(apName) && pForm->cFormType == kFormType_INFO) {
+    if (!strlen(apName) && pForm->cFormType == INFO_ID) {
         strcpy_s(apName, aiNameSize, static_cast<TESTopicInfo*>(pForm)->parentTopic->ownerQuest->GetFormEditorID());
     }
     if (bUnloaded) {
@@ -1313,8 +1313,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1323,7 +1323,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1379,8 +1379,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BuildStatsFunctor<BGSS
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -1415,8 +1415,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1425,7 +1425,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1481,8 +1481,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFun
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2569,8 +2569,8 @@ struct BSTDefaultScrapScatterTable_unsigned_int_BGSFormChanges
 
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 
 class LocalGatherUnloadedFormsFunctor
@@ -2586,7 +2586,7 @@ ForEachResult LocalGatherUnloadedFormsFunctor::BGSSaveLoadGameUtil_GatherUnloade
 {
     if (arChanges.UnloadedFormBuffer)
         kUnloadedForms.Insert(aiFormID, arChanges);
-    return FER_CONTINUE;
+    return Continue;
 }
 }   // namespace ns_BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_operator_call
 
@@ -4833,7 +4833,7 @@ extern uint32_t iSaveGameFormTypeCount;
 extern uint32_t cSaveGameFormTypes[];
 
 namespace BSContainer {
-	enum ForEachResult { kStop = 0, kContinue = 1 };
+	enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BGSSaveLoadGameUtil {
@@ -4869,6 +4869,6 @@ BSContainer::ForEachResult BGSSaveLoadGameUtil::BuildStatsFunctor::operator()(ui
 			pMap->AddForm(aiFormID, pForm, eFormType, arChanges.iChangeFlags, uiUncompressed, uiCompressed, uiOverhead, 0, ucVersion, false);
 		}
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BGSSaveLoadGameUtil_BuildStatsFunctor_operator_call

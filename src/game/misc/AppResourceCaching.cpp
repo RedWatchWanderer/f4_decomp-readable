@@ -2312,8 +2312,8 @@ void BSResource_CacheDrive_Op_OnValid()
 namespace ns_AppResourceCaching_Manager_ProcessEvent_NameFoundEvent {
 enum BSEventNotifyControl
 {
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2493,7 +2493,7 @@ namespace AppResourceCaching
                 } while (bMore);
                 AppResourceCaching_Manager_AddOp(this, path, arEvent.rLocation, uiLastValue);
             }
-            return BSEVENT_CONTINUE;
+            return Continue;
         }
     }
 }
@@ -2733,8 +2733,8 @@ extern "C" void AppResourceCaching_Manager_RegisterForEvents(void* self)
 namespace ns_AppResourceCaching_Manager_RegisterName {
 enum BSEventNotifyControl
 {
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 

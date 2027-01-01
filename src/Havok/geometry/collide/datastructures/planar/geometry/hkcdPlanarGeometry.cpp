@@ -3141,8 +3141,8 @@ namespace hkcdPlanarGeometryPrimitives {
 
 typedef struct {
     enum Orientation {
-        ORIENTATION_ON_PLANE = 0,
-        ORIENTATION_FRONT = 1,
+        ON_PLANE = 0,
+        IN_FRONT_OF = 1,
         BEHIND = 2
     };
 
@@ -3162,8 +3162,8 @@ hkcdPlanarGeometryPredicates::Orientation hkcdPlanarGeometryPredicates::approxim
     hkSimdDouble64 d = _mm_add_pd(_mm_shuffle_pd(sum, sum, 1), sum);
     __m128d zero = _mm_setzero_pd();
     if (_mm_ucomilt_sd(d.m_real, zero)) return BEHIND;
-    if (_mm_ucomineq_sd(d.m_real, zero)) return ORIENTATION_FRONT;
-    return ORIENTATION_ON_PLANE;
+    if (_mm_ucomineq_sd(d.m_real, zero)) return IN_FRONT_OF;
+    return ON_PLANE;
 }
 }   // namespace ns_hkcdPlanarGeometryPredicates_approximateOrientation
 

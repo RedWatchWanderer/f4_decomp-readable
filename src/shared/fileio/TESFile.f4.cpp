@@ -782,7 +782,7 @@ class NiFile {
 public:
   enum OpenMode { READ_ONLY };
 };
-enum TES_RETURN_CODE { TES_SUCCESS = 0, TES_OPEN_FAILED = 2, TES_NOT_TES = 11 };
+enum TES_RETURN_CODE { TES_ERROR_NONE = 0, TES_ERROR_NO_FILE = 2, TES_ERROR_INVALID_FILE = 11 };
 class TESFile {
 public:
   TES_RETURN_CODE m_lastError;
@@ -876,13 +876,13 @@ TES_RETURN_CODE TESFile::LoadTESInfo(TESFile *apParentFile) {
   ClearMasterLists();
   if (!m_pFile) {
     if (!OpenTES(m_Path, m_Filename, NiFile::READ_ONLY, false))
-      return TES_OPEN_FAILED;
+      return TES_ERROR_NO_FILE;
   } else {
     SetOffsetToStart();
   }
   m_filesize = m_pFile->GetSize();
   if (m_currentform.form != formEnumString_1_iFormString)
-    return TES_NOT_TES;
+    return TES_ERROR_INVALID_FILE;
   if (apParentFile)
     pInteriorCellOffsetData = apParentFile->pInteriorCellOffsetData;
   else
@@ -948,7 +948,7 @@ TES_RETURN_CODE TESFile::LoadTESInfo(TESFile *apParentFile) {
     NextForm(true);
   bHasGroups = IsGroupOrNone(static_cast<unsigned char>(GetFormType()));
   SetOffsetToStart();
-  return TES_SUCCESS;
+  return TES_ERROR_NONE;
 }
 }   // namespace ns_TESFile_LoadTESInfo
 

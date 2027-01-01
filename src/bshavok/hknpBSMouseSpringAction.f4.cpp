@@ -90,7 +90,7 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_DELAYED,
+        REBUILD_COLLISION_CACHES,
         KEEP_COLLISION_CACHES
     };
 

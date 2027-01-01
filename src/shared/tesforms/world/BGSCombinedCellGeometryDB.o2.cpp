@@ -603,7 +603,7 @@ namespace BSResource
     {
         enum RequestAction
         {
-            REQUEST_ACTION_0 = 0,
+            RA_NONE = 0,
             RA_LOAD = 1
         };
 

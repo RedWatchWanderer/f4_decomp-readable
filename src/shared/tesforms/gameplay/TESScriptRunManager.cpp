@@ -91,7 +91,7 @@ private:
 enum SCRIPT_OUTPUT
 {
     kBeginBlock = 0x10,
-    kReference = 0x1c
+    FLOW_REFERENCE_FUNCTION = 0x1c
 };
 
 // src: Reasoned names for the command descriptor and its block execution callback.
@@ -179,7 +179,7 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
         SCRIPT_OUTPUT opcode = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(data + uiDataOffset));
         uiDataOffset += sizeof(short);
 
-        if (opcode == kReference)
+        if (opcode == FLOW_REFERENCE_FUNCTION)
         {
             const int referenceIndex = *reinterpret_cast<const short*>(data + uiDataOffset);
             bool localReference = false;
@@ -273,7 +273,7 @@ namespace ns_ScriptRunner_GetNextLine {
 
 enum SCRIPT_OUTPUT
 {
-	SCRIPT_OUTPUT_FLOW_REFERENCE_FUNCTION = 28
+	FLOW_REFERENCE_FUNCTION = 28
 };
 
 enum SCRIPT_ERROR
@@ -371,7 +371,7 @@ bool ScriptRunner::GetNextLine(
 		*reinterpret_cast<short*>(apScript->m_data + auiDataOffset));
 	auiDataOffset += 2;
 
-	if (aeNextExp == SCRIPT_OUTPUT_FLOW_REFERENCE_FUNCTION)
+	if (aeNextExp == FLOW_REFERENCE_FUNCTION)
 	{
 		bool bIsRefVar = false;
 		int uiRefIndex = *reinterpret_cast<short*>(apScript->m_data + auiDataOffset);
@@ -430,7 +430,7 @@ namespace ns_ScriptRunner_EndianNextLine {
 // src: PC_PDB_2019 0x140557340
 
 enum SCRIPT_OUTPUT {
-    SCRIPT_OUTPUT_REF = 0x1c
+    FLOW_REFERENCE_FUNCTION = 0x1c
 };
 
 class TESForm {
@@ -532,7 +532,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     aeNextExp = (SCRIPT_OUTPUT)*(const int16_t*)(apScript->m_data + auiDataOffset);
     auiDataOffset += 2;
 
-    if (aeNextExp == SCRIPT_OUTPUT_REF) {
+    if (aeNextExp == FLOW_REFERENCE_FUNCTION) {
         int32_t uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
         SCRIPT_REFERENCED_OBJECT* pScriptRefObj;

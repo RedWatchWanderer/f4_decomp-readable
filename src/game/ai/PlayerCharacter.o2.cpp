@@ -5499,7 +5499,7 @@ extern void BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_Register
 extern void BSTValueEventSource_PlayerAutoAimActorEvent_BroadcastEvent(void* self);
 
 enum COMMAND_TYPE {
-    COMMAND_TYPE_NONE = 0
+    COMMAND_NONE = 0
 };
 
 template <class T>
@@ -5555,7 +5555,7 @@ extern void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_RegisterS
 extern void BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent(void* self);
 
 enum COMMAND_TYPE {
-    COMMAND_TYPE_NONE = 0
+    COMMAND_NONE = 0
 };
 
 template <class T>
@@ -10388,7 +10388,7 @@ struct BShkbAnimationGraph {
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct FootIkDisableFunctor {
@@ -10400,11 +10400,11 @@ const BSFixedString& BShkbAnimationGraph_GetGraphTypeImpl(BShkbAnimationGraph* g
 
 BSContainer::ForEachResult AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetIsFirstPersonActiveVarFunctor(FootIkDisableFunctor* functor, BShkbAnimationGraph** aspGraph)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (*aspGraph && BShkbAnimationGraph_GetGraphTypeImpl(*aspGraph) == BShkbAnimationGraph_GraphTypeName) {
         if ((*aspGraph)->CharacterInstance_m_footIkDriver)
             (*aspGraph)->CharacterInstance_m_footIkDriver->setDisabled(*functor->rFunctor);
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
     }
     return result;
 }
@@ -10666,8 +10666,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -10718,7 +10718,7 @@ namespace
     BSContainer::ForEachResult CombatingAGuardFunctor::operator()(CombatGroup* apGroup)
     {
         // Go on with the next group unless a guard is found in this one.
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         // Look at every member of the group; stop at the first one that is a guard.
         for (uint32_t i = 0; i < apGroup->MemberArray.GetSize(); ++i) {
             // Q14: the member is bound to a reference first; looking the handle up straight from the indexed
@@ -10730,11 +10730,11 @@ namespace
             BSScopedHandleRef<Actor> spactor(LookupActorByHandle(member.GetActorHandle()));
             if (spactor && spactor->IsGuard()) {
                 // Note the guard, end the loop and stop the walk over the groups.
-                // Q14: the loop is ended by moving the index to the end; a break, or returning kStop here,
+                // Q14: the loop is ended by moving the index to the end; a break, or returning Stop here,
                 // compiles to different code (longer, with its own exit).
                 bCombatingAGuard = true;
                 i = apGroup->MemberArray.GetSize();
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
         }
         return eResult;

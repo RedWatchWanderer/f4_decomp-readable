@@ -145,9 +145,9 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2,
 };
 
 
@@ -286,16 +286,16 @@ public:
 // src: PC_PDB_2019 0x14126d580
 UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = kMessageResult_PassOn;
+    UI_MESSAGE_RESULTS result = UIMR_PASS_ON;
     switch (arMessage.eType) {
     case kMessage_Show:
         if (!menuObj.IsDisplayObject()) {
-            result = kMessageResult_Ignore;
+            result = UIMR_IGNORE;
         } else if (arMessage.QData()) {
             const FaderData* data = static_cast<const FaderData*>(arMessage.QData());
             if (!bFadeIsActive) {
                 InitFade(*data, true);
-                result = kMessageResult_Handled;
+                result = UIMR_HANDLED;
             }
             bBlockPlayerInput = data->bBlockPlayerInput;
             if (bBlockPlayerInput) {
@@ -306,20 +306,20 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
     case kMessage_Reshow:
         if (bCloseMenu.uValue.b && arMessage.QData()) {
             InitFade(*static_cast<const FaderData*>(arMessage.QData()), false);
-            result = kMessageResult_Handled;
+            result = UIMR_HANDLED;
         }
         break;
     case kMessage_Hide:
         if (!bCloseMenu.uValue.b
             || arMessage.QData() && static_cast<BSUIMessageData*>(arMessage.QData())->fixedData == InterfaceStrings::QClosingAllMenus()) {
-            result = kMessageResult_Ignore;
+            result = UIMR_IGNORE;
             break;
         }
         FaderDisplayState.ClearValueIfHasValue();
         bFadeIsVisible = false;
         bFadeIsActive = false;
         m_FadeCallback.reset();
-        result = kMessageResult_Handled;
+        result = UIMR_HANDLED;
         if (bBlockPlayerInput) {
             BSTSingletonSDMBase_pinstanceS_PlayerControls->bBlockPlayerInput = false;
         }

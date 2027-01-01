@@ -723,10 +723,10 @@ public:
         BSTT_NORMAL = 1,
         BSTT_SMOOTHSPEC = 2,
         BSTT_GREYSCALE = 3,
-        BSTT_GLOW = 4,
-        BSTT_WRINKLES = 5,
-        BSTT_SPECULAR = 6,
-        BSTT_LIGHTING = 7
+        TEXTYPE_ENV = 4,
+        TEXTYPE_WRINKLES = 5,
+        TEXTYPE_MULTILAYER = 6,
+        TEXTYPE_SMOOTHSPEC = 7
     };
 };
 
@@ -788,16 +788,16 @@ void BGSTextureSet::SetTextureFilename(BSShaderProperty::TextureTypeEnum aiType,
     case BSShaderProperty::BSTT_GREYSCALE:
         TexturesA[3].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_GLOW:
+    case BSShaderProperty::TEXTYPE_ENV:
         TexturesA[4].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_SPECULAR:
+    case BSShaderProperty::TEXTYPE_MULTILAYER:
         TexturesA[6].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_LIGHTING:
+    case BSShaderProperty::TEXTYPE_SMOOTHSPEC:
         TexturesA[7].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_WRINKLES:
+    case BSShaderProperty::TEXTYPE_WRINKLES:
         TexturesA[5].SetTextureName(const_cast<char*>(aFilename));
         break;
     }

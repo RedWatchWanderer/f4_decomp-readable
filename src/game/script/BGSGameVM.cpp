@@ -1304,7 +1304,7 @@ namespace ns_GameVM_ProcessEvent_TESInitScriptEvent {
 
 enum BSEventNotifyControl
 {
-    kContinue = 0
+    Continue = 0
 };
 
 struct TESInitScriptEvent
@@ -1367,7 +1367,7 @@ BSEventNotifyControl GameVM::ProcessEvent(TESInitScriptEvent const& arEvt, BSTEv
     unsigned __int64 hobjHandle = handlePolicy->vtbl->GetHandleForObject(handlePolicy,
         arEvt.hObjectInitialized->cFormType, arEvt.hObjectInitialized);
     kObjectBindPolicy.InitScripts(hobjHandle);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_GameVM_ProcessEvent_TESInitScriptEvent
 
@@ -4243,8 +4243,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4285,7 +4285,7 @@ template <class T>
 class BSTCommonLLMessageQueue : public BSTCommonMessageQueue<T>
 {
 public:
-    // Walks all queued elements under the queue lock until the functor returns kAbort.
+    // Walks all queued elements under the queue lock until the functor returns Stop.
     template <class Functor>
     void ForEach(Functor& arFunctor) const
     {
@@ -4294,7 +4294,7 @@ public:
         }
         for (const BSTFreeListElem<T>* pElem = pHead; pElem; pElem = pElem->pNext)
         {
-            if (arFunctor(pElem->RawElem) == BSContainer::kAbort)
+            if (arFunctor(pElem->RawElem) == BSContainer::Stop)
                 break;
         }
         this->UnlockQueue();
@@ -4319,7 +4319,7 @@ namespace
         BSContainer::ForEachResult operator()(const BSTSmartPointer<GameScript::DelayFunctor>& arFunctor)
         {
             bSuccess = bSuccess && arFunctor->Save(rkStorage);
-            return bSuccess ? BSContainer::kContinue : BSContainer::kAbort;
+            return bSuccess ? BSContainer::Continue : BSContainer::Stop;
         }
 
         bool bSuccess;
@@ -4334,7 +4334,7 @@ namespace
         BSContainer::ForEachResult operator()(const BSTSmartPointer<GameScript::DelayFunctor>&)
         {
             ++uiCount;
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
 
         unsigned int uiCount;
@@ -6622,7 +6622,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class lambda_d9281a0a2b23aa21a9e0a0f8519828da;
 typedef lambda_d9281a0a2b23aa21a9e0a0f8519828da LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -6676,7 +6676,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(func, apStartCell);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_d9281a0a(arFunc);
@@ -11735,8 +11735,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -11753,7 +11753,7 @@ struct LocalSaveDelayedFunctorsFunctor
 BSContainer::ForEachResult LocalSaveDelayedFunctorsFunctor::SaveDelayedFunctorsFunctor_operator_call(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>& arkFunctor)
 {
     bSuccess = bSuccess && arkFunctor->Save(*rkStorage);
-    return bSuccess ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
+    return bSuccess ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_SaveDelayedFunctorsFunctor_operator_call
 

@@ -1789,7 +1789,7 @@ struct hknpCollisionQueryType
     enum Enum
     {
         // src: reasoned name
-        QUERY_AABB = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 
@@ -1862,7 +1862,7 @@ bool hknpClosestPointsQuery::isCollisionEnabled_4_hknpClosestPointsQuery_hknpCol
         shapeFilterInputB.m_shapeKey = targetShapeInfo.m_shapeKeyPath_m_key;
         shapeFilterInputB.m_shape = targetShape;
 
-        if (!m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_AABB, !queryAndTargetSwapped, shapeFilterInputA, shapeFilterInputB)) {
+        if (!m_filter->isCollisionEnabled(hknpCollisionQueryType::GET_CLOSEST_POINTS, !queryAndTargetSwapped, shapeFilterInputA, shapeFilterInputB)) {
             return false;
         }
     }

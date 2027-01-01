@@ -400,8 +400,8 @@ public:
 enum GUN_STATE
 {
     GUN_STATE_NONE = 0,
-    GUN_STATE_FIRE = 1,
-    GUN_STATE_RELOAD = 6
+    GUN_STATE_RELAXED = 1,
+    GUN_STATE_SIGHTED = 6
 };
 
 // src: PC_PDB_2019 ACTOR_INTELLIGENCE_LEVEL — the enumerator value is the one at the call site
@@ -514,8 +514,8 @@ public:
     // the enumerator values are the ones at the call sites
     enum PRIORITY
     {
-        PRIORITY_DEFAULT = 0,
-        PRIORITY_SUPPRESS = 3,
+        NONE = 0,
+        MEDIUM = 3,
         HIGH = 4
     };
 
@@ -862,7 +862,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
 
         spSuppressionAimController = spAimController.m_pObject->Clone();
 
-        spSuppressionAimController.m_pObject->SetPriority(CombatAimController::PRIORITY_SUPPRESS);
+        spSuppressionAimController.m_pObject->SetPriority(CombatAimController::MEDIUM);
         spSuppressionAimController.m_pObject->Flags.SetMask(0x2000);
         CombatProjectileAimController* const pRangeOwner = spSuppressionAimController.m_pObject;
         pRangeOwner->SetMaxRange(
@@ -875,8 +875,8 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
     }
 
     GunStateUpdateTimer.Reset(
-        spattacker.pObject->CanUseGunState(GUN_STATE_FIRE)
-            || spattacker.pObject->CanUseGunState(GUN_STATE_RELOAD) ? 0.0f : -FLT_MAX);
+        spattacker.pObject->CanUseGunState(GUN_STATE_RELAXED)
+            || spattacker.pObject->CanUseGunState(GUN_STATE_SIGHTED) ? 0.0f : -FLT_MAX);
     TargetUpdateTimer.Reset(
         spAimController.m_pObject != 0
             && spattacker.pObject->GetIntelligenceLevel() >= ACTOR_INTELLIGENCE_LEVEL_AVERAGE

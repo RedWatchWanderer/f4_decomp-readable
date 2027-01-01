@@ -8,14 +8,14 @@ namespace BSPlatform
 {
 	enum BNetResult
 	{
-		BNET_RESULT_OK = 0,
-		BNET_RESULT_FAILED = 1,
-		BNET_RESULT_ABORTED = 2,
-		BNET_RESULT_TIMED_OUT = 3,
-		BNET_RESULT_PENDING = 4,
-		BNET_RESULT_INVALID_ARGUMENT = 5,
-		BNET_RESULT_SERVICE_UNAVAILABLE = 6,
-		BNET_RESULT_NOT_LOGGED_IN = 7,
+		BNET_SUCCESS = 0,
+		BNET_IN_PROGRESS = 1,
+		BNET_INVALID_REQUEST_ID = 2,
+		BNET_INVALID_ARGUMENT = 3,
+		BNET_UNKNOWN_ERROR = 4,
+		BNET_NOT_ENABLED = 5,
+		BNET_NOT_INITIALIZED = 6,
+		BNET_NOT_LOGGED_IN = 7,
 	};
 
 	class BSBethesdaPlatform;
@@ -56,7 +56,7 @@ inline void* operator new(size_t auiSize)
 
 BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkSteam(char const* apPassword)
 {
-	BNetResult eresult = BNET_RESULT_PENDING;
+	BNetResult eresult = BNET_UNKNOWN_ERROR;
 
 	if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, false))
 	{
@@ -66,5 +66,5 @@ BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkSteam(char const*
 		BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
 		return eresult;
 	}
-	return BNET_RESULT_NOT_LOGGED_IN;
+	return BNET_NOT_LOGGED_IN;
 }

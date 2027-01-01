@@ -618,7 +618,7 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult : int { kStop, kContinue };
+    enum ForEachResult : int { Stop, Continue };
 }
 
 template<class K, class V> struct BSTDefaultScatterTable;
@@ -647,8 +647,8 @@ public:
                 ++cur;
         }
         Entry* end = pTable ? pTable + uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        while (cur != end && result == BSContainer::kContinue) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        while (cur != end && result == BSContainer::Continue) {
             result = visit(cur->Key, cur->Value);
             do {
                 ++cur;
@@ -3490,7 +3490,7 @@ extern BSFixedString StateNamePrefixSC;
 extern "C" int (__cdecl* const __imp__strnicmp)(const char*, const char*, size_t);
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 template <class First, class Second>
@@ -3543,6 +3543,6 @@ BSContainer::ForEachResult BShkbUtils::CreateStateArrayFunctor::operator()(const
             Add(state);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_operator_call

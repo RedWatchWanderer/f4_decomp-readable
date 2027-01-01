@@ -673,7 +673,7 @@ class TESObjectREFR : public TESForm,
                       public ActorValueOwner
 {};
 
-enum ACTOR_VALUE_MODIFIER { kDamage = 2 };  // enumerator name is a guess
+enum ACTOR_VALUE_MODIFIER { AVM_DAMAGE = 2 };  // enumerator name is a guess
 class Actor : public TESObjectREFR
 {
 public:
@@ -702,7 +702,7 @@ void Actor::FatigueModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo
         if (ffatigueToAPMult != 0.0f)
         {
             const ActorValueInfo& actionPoints = *ActorValue::QInstance().pACTION_POINTS;
-            apActor->ModActorValue(kDamage, actionPoints, ffatigueToAPMult * afDelta, apActor);
+            apActor->ModActorValue(AVM_DAMAGE, actionPoints, ffatigueToAPMult * afDelta, apActor);
         }
     }
 
@@ -713,7 +713,7 @@ void Actor::FatigueModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo
     if (fAP > fAPMax)
     {
         const ActorValueInfo& value = *ActorValue::QInstance().pACTION_POINTS;
-        apActor->ModActorValue(kDamage, value, fAPMax - fAP, apActorSource);
+        apActor->ModActorValue(AVM_DAMAGE, value, fAPMax - fAP, apActorSource);
     }
 }
 }   // namespace ns_Actor_FatigueModifiedCallback
@@ -749,7 +749,7 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* actor, ...);
 };
 
-enum ACTOR_VALUE_MODIFIER { kDamage = 2 };
+enum ACTOR_VALUE_MODIFIER { AVM_DAMAGE = 2 };
 
 class Actor {
 public:
@@ -791,7 +791,7 @@ void Actor::RadsModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, f
         float fradsToHealthMult = 0.0f;
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kSetRadsToHealthMult, apActor, &fradsToHealthMult);
         if (fradsToHealthMult != 0.0f) {
-            apActor->ModActorValue(kDamage, ActorValue::GetHealth(), fradsToHealthMult * delta, apActor);
+            apActor->ModActorValue(AVM_DAMAGE, ActorValue::GetHealth(), fradsToHealthMult * delta, apActor);
         }
     }
 
@@ -800,7 +800,7 @@ void Actor::RadsModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, f
     if (fhealth > fhealthMax) {
         const ActorValueInfo& healthValue = ActorValue::GetHealth();
         const float adjustment = fhealthMax - fhealth;
-        apActor->ModActorValue(kDamage, healthValue, adjustment, apActorSource);
+        apActor->ModActorValue(AVM_DAMAGE, healthValue, adjustment, apActorSource);
     } else if (fhealth < 0.0f) {
         apActor->virtualFunctions->killIfHealthDepleted(apActor, apActorSource, -fhealth);
     }
@@ -1076,7 +1076,7 @@ private:
     unsigned int uFlags;
 };
 
-enum ACTOR_VALUE_MODIFIER { kPermanentModifier, kTemporaryModifier };
+enum ACTOR_VALUE_MODIFIER { AVM_PERMANENT, AVM_TEMPORARY };
 
 class ActorValueOwner {
 public:
@@ -1127,7 +1127,7 @@ void Actor::CheckActorValueDamaged(Actor* apActor, const ActorValueInfo& arInfo,
     if (apActor) {
         if (apActor->pCurrentProcess) {
             const float fnewValue = afOriginalValue + afDelta;
-            float undamagedValue = apActor->GetActorValueModifier(kTemporaryModifier, arInfo);
+            float undamagedValue = apActor->GetActorValueModifier(AVM_TEMPORARY, arInfo);
             undamagedValue += apActor->GetUncachedPermanentActorValue(arInfo);
             bool damaged = !(afDelta >= 0.0f) && !(fnewValue >= undamagedValue);
             bool restored = afDelta > 0.0f && !(fnewValue < undamagedValue);

@@ -168,9 +168,9 @@ public:
     // The game passes it in a byte and switches on it signed.  src: PC_PDB_2019 (enumerator names reasoned)
     enum TARGET_PERSISTENCY : char
     {
-        TARGET_PERSISTENCY_POOLED = 0,
+        TARGET_PERSISTENCY_SHARED = 0,
         TARGET_PERSISTENCY_ALWAYS = 1,
-        TARGET_PERSISTENCY_NONE = 2
+        TARGET_PERSISTENCY_NEVER = 2
     };
 
     // src: PC_PDB_2019 (struct name; field names reasoned from SetRenderTargetPersistency 0x141d31540)
@@ -236,7 +236,7 @@ void BSGraphics::RenderTargetManager::CreateRenderTarget(int aIndex, const Rende
     RenderTargetPersistencyA[aIndex].eType = aPersistent;
     switch (aPersistent)
     {
-    case TARGET_PERSISTENCY_POOLED:
+    case TARGET_PERSISTENCY_SHARED:
         {
             RenderTargetIdA[aIndex] = 0xFFFFFFFF;
             RenderTargetReservationA[aIndex] = 0;
@@ -259,7 +259,7 @@ void BSGraphics::RenderTargetManager::CreateRenderTarget(int aIndex, const Rende
         RenderTargetIdA[aIndex] = BSGraphics_gRenderer.CreateRenderTarget(aIndex, L"Render target", pRenderTargetDataA[aIndex]);
         RenderTargetReservationA[aIndex] = reinterpret_cast<TargetHandle*>(-1);
         break;
-    case TARGET_PERSISTENCY_NONE:
+    case TARGET_PERSISTENCY_NEVER:
         RenderTargetReservationA[aIndex] = 0;
         RenderTargetA[aIndex] = 0;
         break;
@@ -355,9 +355,9 @@ namespace BSGraphics
     public:
         enum TARGET_PERSISTENCY : signed char
         {
-            TARGET_PERSISTENCY_DYNAMIC = 0,
-            TARGET_PERSISTENCY_PERSISTENT = 1,
-            TARGET_PERSISTENCY_NONE = 2
+            TARGET_PERSISTENCY_SHARED = 0,
+            TARGET_PERSISTENCY_ALWAYS = 1,
+            TARGET_PERSISTENCY_NEVER = 2
         };
 
         void CreateDepthStencilTarget(int aiTarget, const DepthStencilTargetProperties& arProperties, TARGET_PERSISTENCY aePersistency);
@@ -376,14 +376,14 @@ void BSGraphics::RenderTargetManager::CreateDepthStencilTarget(
     TARGET_PERSISTENCY aPersistent)
 {
     if (bForceAllRenderTarget_uValue_str) {
-        aPersistent = TARGET_PERSISTENCY_PERSISTENT;
+        aPersistent = TARGET_PERSISTENCY_ALWAYS;
     }
 
     kDepthStencilTargetProperties[aIndex] = arProperties;
     DepthStencilTargetPersistencyA[aIndex].ePersistency = aPersistent;
 
     switch (aPersistent) {
-    case TARGET_PERSISTENCY_DYNAMIC:
+    case TARGET_PERSISTENCY_SHARED:
     {
         uiDepthStencilTargetIDs[aIndex] = static_cast<unsigned int>(-1);
         DepthStencilTargetReservationA[aIndex] = 0;
@@ -404,12 +404,12 @@ void BSGraphics::RenderTargetManager::CreateDepthStencilTarget(
         DepthStencilTargetA[aIndex] = phandles;
         break;
     }
-    case TARGET_PERSISTENCY_PERSISTENT:
+    case TARGET_PERSISTENCY_ALWAYS:
         uiDepthStencilTargetIDs[aIndex] = BSGraphics_gRenderer.CreateDepthStencilTarget(
             aIndex, L"Depth/stencil target", kDepthStencilTargetProperties[aIndex]);
         DepthStencilTargetReservationA[aIndex] = static_cast<unsigned long long>(-1);
         break;
-    case TARGET_PERSISTENCY_NONE:
+    case TARGET_PERSISTENCY_NEVER:
         DepthStencilTargetReservationA[aIndex] = 0;
         DepthStencilTargetA[aIndex] = 0;
         break;
@@ -461,7 +461,7 @@ public:
     void *TargetHandleL;
     TTargetHandles() : TargetHandleL(0) {}
   };
-  enum TARGET_PERSISTENCY : signed char { Temporary, Persistent, External };
+  enum TARGET_PERSISTENCY : signed char { TARGET_PERSISTENCY_SHARED, TARGET_PERSISTENCY_ALWAYS, TARGET_PERSISTENCY_NEVER };
   void CreateCubeMapRenderTarget(int, const CubeMapRenderTargetProperties &,
                                  TARGET_PERSISTENCY);
 };
@@ -516,19 +516,19 @@ void RenderTargetManager::CreateCubeMapRenderTarget(
     int aIndex, const CubeMapRenderTargetProperties &arProperties,
     TARGET_PERSISTENCY aPersistent) {
   if (bForceAllRenderTarget_uValue_str)
-    aPersistent = Persistent;
+    aPersistent = TARGET_PERSISTENCY_ALWAYS;
   pCubeMapRenderTargetDataA[aIndex] = arProperties;
   CubeMapRenderTargetPersistencyA[aIndex].mode = aPersistent;
   switch (aPersistent) {
-  case Persistent:
+  case TARGET_PERSISTENCY_ALWAYS:
     CubeMapRenderTargetIdA[aIndex] = BSGraphics_gRenderer.CreateCubeMapRenderTarget(
         aIndex, L"Cubemap target", pCubeMapRenderTargetDataA[aIndex]);
     break;
-  case External:
+  case TARGET_PERSISTENCY_NEVER:
     CubeMapRenderTargetReservationA[aIndex] = 0;
     CubeMapRenderTargetA[aIndex] = 0;
     break;
-  case Temporary: {
+  case TARGET_PERSISTENCY_SHARED: {
     CubeMapRenderTargetIdA[aIndex] = ~0u;
     CubeMapRenderTargetReservationA[aIndex] = 0;
     CubeHandles *handles = 0;
@@ -844,8 +844,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -1144,8 +1144,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -1578,8 +1578,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -1885,8 +1885,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -2278,8 +2278,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -2663,8 +2663,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -3100,8 +3100,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -3496,8 +3496,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -4104,8 +4104,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -4519,8 +4519,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -4915,8 +4915,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -6919,8 +6919,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -7373,8 +7373,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -9661,8 +9661,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -9704,9 +9704,9 @@ struct FindCubeMapHandles
         if (handles->Properties == arProps)
         {
             aprHandles = handles;
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9742,12 +9742,12 @@ BSContainer::ForEachResult CubeMapTargetArray::BSTArray_ForEach_CubeMapRenderTar
     iterator last = range.end();
     for (iterator it = first; it != last; ++it)
     {
-        if (functor(*it) == BSContainer::kStop)
+        if (functor(*it) == BSContainer::Stop)
         {
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_CubeMapRenderTargetProperties
 
@@ -12647,8 +12647,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -12963,8 +12963,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -15533,8 +15533,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -15902,8 +15902,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 
@@ -16336,8 +16336,8 @@ namespace BSGraphics
     enum TextureAddressMode
     {
         TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
+        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
         TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
     };
 

@@ -477,7 +477,7 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct SoundHandleEntry {
   unsigned key;
@@ -634,8 +634,8 @@ struct SoundHandleMap {
   template <class Functor> __forceinline void ForEach(Functor &f) {
     iterator it = begin();
     iterator last = end();
-    ForEachResult result = kContinue;
-    for (; it != last && result == kContinue; ++it)
+    ForEachResult result = Continue;
+    for (; it != last && result == Continue; ++it)
       result = f(it->key, it->value);
   }
   __forceinline void ReleaseAll() {
@@ -2527,7 +2527,7 @@ namespace
 // @f4 0x140c93c50  bscore/BSTArray.h:700
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_ea1aad2f {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BSFixedString {
@@ -2584,7 +2584,7 @@ struct NotifyOpenMenu {
             MenuModeCounterChangedEvent message(menu);
             MenuModeHandler_MenuModeCounterListener_ProcessEvent(&MenuModeHandler_MenuListener, message, false);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2595,10 +2595,10 @@ BSContainer::ForEachResult BSTArray<BSFixedString, BSScrapArrayAllocator>::ForEa
     const BSFixedString* current = begin();
     const BSFixedString* last = end();
     for (; current != last; ++current) {
-        if (functor(*current) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*current) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_ea1aad2f
 
@@ -2711,8 +2711,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2732,7 +2732,7 @@ struct Unknown_Lambda {
         if (spref.m_pObject) {
             RefrAudioUtils::ControlParentedMarkers(*spref.m_pObject, false, true);
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
@@ -2917,8 +2917,8 @@ void TESObjectREFR_Events_RegisterForLoadGame(TESAudio::ScriptedMusicState* apLi
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1,
+    Continue = 0,
+    Stop = 1,
 };
 
 template <class Event>
@@ -3030,7 +3030,7 @@ namespace
             TESObjectREFR_Events_RegisterForLoadGame(BSTSingletonSDMBase_pinstanceS_TESAudio);
             pNoActivationSound = 0;
         }
-        return BSEventNotifyControl_Continue;
+        return Continue;
     }
 }
 }   // namespace ns_TESAudioInitialLoadListener_ProcessEvent

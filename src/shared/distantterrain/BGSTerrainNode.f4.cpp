@@ -219,7 +219,7 @@ class BGSTerrainNode {
 public:
     enum CONTENT_TYPE {
         LAND = 1,
-        CONTENT_OBJECTS = 2
+        OBJECTS = 2
     };
 
     enum NodeState {
@@ -400,7 +400,7 @@ bool BGSTerrainNode::UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisi
         if (bSplitState || bShouldSplit) {
             bSplit = true;
         } else if (GetLevel() <= 32 && !BlockHandle.pEntry) {
-            BGSTerrainManager_pUpdateManager->RequestExistence(this, CONTENT_OBJECTS);
+            BGSTerrainManager_pUpdateManager->RequestExistence(this, OBJECTS);
         }
 
         if (GetStateBit(7)) {
@@ -657,7 +657,7 @@ class BGSTerrainNode {
 public:
     enum CONTENT_TYPE {
         LAND = 1,
-        CONTENT_OBJECTS = 2
+        OBJECTS = 2
     };
 
     enum NodeState {
@@ -736,7 +736,7 @@ bool BGSTerrainNode::UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisi
         if (bforceSplit || bshouldSplit) {
             bSplit = true;
         } else if (GetLevel() <= 32 && !BlockHandle.pEntry) {
-            BGSTerrainManager_pUpdateManager->RequestExistence(this, CONTENT_OBJECTS);
+            BGSTerrainManager_pUpdateManager->RequestExistence(this, OBJECTS);
         }
 
         if (GetStateBit(7)) {

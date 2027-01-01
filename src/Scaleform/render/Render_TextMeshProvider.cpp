@@ -1818,7 +1818,7 @@ namespace Scaleform
             TextLayer_ShadowText,
             TextLayer_RasterText,
             TextLayer_PackedText,
-            TextLayer_PackedDFText,
+            TextLayer_PackedDFAText,
             TextLayer_Images,
             TextLayer_Shapes,
             TextLayer_Underline,
@@ -1894,7 +1894,7 @@ namespace Scaleform
                 return generateRasterMesh(verOut, layer);
 
             case TextLayer_PackedText:
-            case TextLayer_PackedDFText:
+            case TextLayer_PackedDFAText:
                 return generatePackedMesh(verOut, layer);
 
             case TextLayer_Images:

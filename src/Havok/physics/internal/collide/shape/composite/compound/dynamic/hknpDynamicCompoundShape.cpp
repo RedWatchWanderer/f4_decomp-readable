@@ -3746,7 +3746,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -4820,7 +4820,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -5389,7 +5389,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -5945,16 +5945,16 @@ class hkcdVertex;
 
 struct hknpShapeType {
     enum Enum {
-        CONVEX_POLYTOPE = 0
+        CONVEX = 0
     };
 };
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -6559,7 +6559,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -7006,7 +7006,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -7559,7 +7559,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -8096,7 +8096,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -8671,10 +8671,10 @@ struct hknpShapeType {
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 
@@ -8722,8 +8722,8 @@ struct hknpShapeKeyMask {
 class hknpShape : public hkReferencedObject {
 public:
     enum ScaleMode {
-        SCALE_MODE_0 = 0,
-        SCALE_MODE_1 = 1
+        SCALE_SURFACE = 0,
+        SCALE_VERTICES = 1
     };
 
     virtual hknpShapeType::Enum getType() const = 0;                         // 0x20
@@ -9096,7 +9096,7 @@ __forceinline bool closestFilterAllows(
     inputB.m_shapeKey = shapeKey;
     inputB.m_shape = childShape;
 
-    return filter->isCollisionEnabled(hknpCollisionQueryType::CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
+    return filter->isCollisionEnabled(hknpCollisionQueryType::GET_CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
 }
 
 template <bool USE_MASK, typename QUERY, typename NODE_CONTEXT>
@@ -9124,7 +9124,7 @@ __forceinline void processClosestLeaf(
     if (q->m_queryContext->m_shapeTagCodec != nullptr) {
         q->m_targetShapeTagCodec->decode(
             instance.m_shapeTag,
-            hknpCollisionQueryType::CLOSEST_POINTS,
+            hknpCollisionQueryType::GET_CLOSEST_POINTS,
             q->m_targetShapeInfo->m_body,
             q->m_targetShapeInfo->m_rootShape,
             q->m_shape,
@@ -9223,10 +9223,10 @@ struct hknpShapeType {
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 
@@ -9274,8 +9274,8 @@ struct hknpShapeKeyMask {
 class hknpShape : public hkReferencedObject {
 public:
     enum ScaleMode {
-        SCALE_MODE_0 = 0,
-        SCALE_MODE_1 = 1
+        SCALE_SURFACE = 0,
+        SCALE_VERTICES = 1
     };
 
     virtual hknpShapeType::Enum getType() const = 0;                         // 0x20
@@ -9689,7 +9689,7 @@ __forceinline bool closestFilterAllows(
     inputB.m_shapeKey = shapeKey;
     inputB.m_shape = childShape;
 
-    return filter->isCollisionEnabled(hknpCollisionQueryType::CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
+    return filter->isCollisionEnabled(hknpCollisionQueryType::GET_CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
 }
 
 template <bool USE_MASK, typename QUERY, typename NODE_CONTEXT>
@@ -9718,7 +9718,7 @@ __forceinline void processClosestLeaf(
     if (q->m_queryContext->m_shapeTagCodec != nullptr) {
         q->m_targetShapeTagCodec->decode(
             instance.m_shapeTag,
-            hknpCollisionQueryType::CLOSEST_POINTS,
+            hknpCollisionQueryType::GET_CLOSEST_POINTS,
             q->m_targetShapeInfo->m_body,
             q->m_targetShapeInfo->m_rootShape,
             q->m_shape,
@@ -9834,10 +9834,10 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -10389,16 +10389,16 @@ class hkcdVertex;
 
 struct hknpShapeType {
     enum Enum {
-        CONVEX_POLYTOPE = 0
+        CONVEX = 0
     };
 };
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -11021,10 +11021,10 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -11580,16 +11580,16 @@ class hkcdVertex;
 
 struct hknpShapeType {
     enum Enum {
-        CONVEX_POLYTOPE = 0
+        CONVEX = 0
     };
 };
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -12211,7 +12211,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -12769,7 +12769,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -13363,7 +13363,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -13909,7 +13909,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -14489,10 +14489,10 @@ struct hknpShapeType {
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 
@@ -14540,8 +14540,8 @@ struct hknpShapeKeyMask {
 class hknpShape : public hkReferencedObject {
 public:
     enum ScaleMode {
-        SCALE_MODE_0 = 0,
-        SCALE_MODE_1 = 1
+        SCALE_SURFACE = 0,
+        SCALE_VERTICES = 1
     };
 
     virtual hknpShapeType::Enum getType() const = 0;                         // 0x20
@@ -14914,7 +14914,7 @@ __forceinline bool closestFilterAllows(
     inputB.m_shapeKey = shapeKey;
     inputB.m_shape = childShape;
 
-    return filter->isCollisionEnabled(hknpCollisionQueryType::CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
+    return filter->isCollisionEnabled(hknpCollisionQueryType::GET_CLOSEST_POINTS, !q->m_queryAndTargetSwapped, inputA, inputB);
 }
 
 template <bool USE_MASK, typename QUERY, typename NODE_CONTEXT>
@@ -14942,7 +14942,7 @@ __forceinline void processClosestLeaf(
     if (q->m_queryContext->m_shapeTagCodec != nullptr) {
         q->m_targetShapeTagCodec->decode(
             instance.m_shapeTag,
-            hknpCollisionQueryType::CLOSEST_POINTS,
+            hknpCollisionQueryType::GET_CLOSEST_POINTS,
             q->m_targetShapeInfo->m_body,
             q->m_targetShapeInfo->m_rootShape,
             q->m_shape,
@@ -15062,10 +15062,10 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -15644,10 +15644,10 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -16216,7 +16216,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -16731,7 +16731,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -17722,7 +17722,7 @@ struct hknpCollisionQueryType
     {
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 
@@ -18446,7 +18446,7 @@ public:
 };
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
-  enum ScaleMode { Surface, Vertices };
+  enum ScaleMode { SCALE_SURFACE, SCALE_VERTICES };
   unsigned short m_flags;
   unsigned char m_numShapeKeyBits, m_dispatchType;
   float m_convexRadius;
@@ -18979,7 +18979,7 @@ public:
 };
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
-  enum ScaleMode { Surface, Vertices };
+  enum ScaleMode { SCALE_SURFACE, SCALE_VERTICES };
   unsigned short m_flags;
   unsigned char m_numShapeKeyBits, m_dispatchType;
   float m_convexRadius;
@@ -19452,7 +19452,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -20227,7 +20227,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -21070,10 +21070,10 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
         SHAPE_CAST,
-        AABB,
-        GET_CLOSEST_POINTS_LEGACY,
+        POINT_QUERY,
         GET_CLOSEST_POINTS
     };
 };
@@ -21131,7 +21131,7 @@ class hknpShape : public hkReferencedObject
 public:
     enum FlagsEnum
     {
-        IS_CONVEX_POLYTOPE_SHAPE = 1 << 0
+        IS_CONVEX_SHAPE = 1 << 0
     };
 
     enum ScaleMode
@@ -21384,7 +21384,7 @@ struct hknpCompoundShapeInternals
                 const hknpShape::ScaleMode scaleMode = instance.getScaleMode();
                 targetInfo.m_shapeScaleMode = scaleMode;
                 targetInfo.m_shapeScaleOffset.setZero();
-                if (shape->m_flags & hknpShape::IS_CONVEX_POLYTOPE_SHAPE)
+                if (shape->m_flags & hknpShape::IS_CONVEX_SHAPE)
                 {
                     const hknpConvexShape* convex = static_cast<const hknpConvexShape*>(shape);
                     hknpShapeUtil::calcScalingParameters(shape->getType(), convex->m_vertices.begin(),
@@ -21869,7 +21869,7 @@ public:
 };
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
-  enum ScaleMode { Surface, Vertices };
+  enum ScaleMode { Surface, SCALE_VERTICES };
   unsigned short m_flags;
   unsigned char m_numShapeKeyBits, m_dispatchType;
   float m_convexRadius;
@@ -26848,7 +26848,7 @@ typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInst
 
 struct hknpCollisionQueryType
 {
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType

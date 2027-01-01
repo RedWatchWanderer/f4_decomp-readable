@@ -1791,12 +1791,12 @@ private:
 };
 
 enum ENUM_FORM_ID : uint8_t {
-    kLight = 0x22,
-    kNPC = 0x2d,
-    kProjectile = 0x33,
+    LIGH_ID = 0x22,
+    NPC__ID = 0x2d,
+    PROJ_ID = 0x33,
     kHazard = 0x34,
     kActorReference = 0x41,
-    kExplosion = 0x5a,
+    EXPL_ID = 0x5a,
 };
 
 // These stand in for unrelated virtual functions preceding the operations used here.
@@ -2156,7 +2156,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                 persistent = true;
         } else {
             switch (arData.pObject->GetFormType()) {
-            case kNPC: {
+            case NPC__ID: {
                 AutoMemContext actorMemoryContext(kActorMemoryContext);
                 if (!arData.spExtra) {
                     pretref = new Actor(true);
@@ -2167,11 +2167,11 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                 arData.kDirection.x = arData.kDirection.y = 0.0f;
                 break;
             }
-            case kProjectile:
+            case PROJ_ID:
                 return CreateProjectileAtLocation(arData.pObject, arData.kLocation, arData.kDirection, arData.pInterior, arData.pWorld);
             case HAZD_ID:
                 return CreateHazardAtLocation(arData.pObject, arData.kLocation, arData.pInterior, arData.pWorld, arData.bForcePersist);
-            case kExplosion:
+            case EXPL_ID:
                 return CreateExplosionAtLocation(arData.pObject, arData.kLocation, arData.kDirection, arData.pInterior, arData.pWorld);
             default:
                 if (!arData.spExtra) {
@@ -2194,7 +2194,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             if (pretref->MustBeVisibleDistant())
                 pretref->SetVisibleDistant(true);
             persistent = arData.bForcePersist || pretref->MustRefPersist(true);
-            if (arData.pObject->GetFormType() == kLight) {
+            if (arData.pObject->GetFormType() == LIGH_ID) {
                 pretref->SetFireOff(static_cast<TESObjectLIGH*>(arData.pObject)->IsInitiallyOff());
                 pretref->SetFormFlags(0x100);
             }
@@ -4385,8 +4385,8 @@ extern TESObjectREFR* TESDataHandler_spBarterContainer;   // the reference whose
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6335,7 +6335,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 struct lambda_f1eb1234b07534c9552c01c45f134189
@@ -6346,7 +6346,7 @@ struct lambda_f1eb1234b07534c9552c01c45f134189
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spactor);
         if (spactor)
             spactor->ForceUpdateCachedMovementType();
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -6381,11 +6381,11 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_f1eb1234(const BSTArray<BSPoi
     BSTArray<BSPointerHandle<Actor> >::iterator last = apArray->end();
     while (current != last)
     {
-        if (functor(*current) != BSContainer::kContinue)
-            return BSContainer::kStop;
+        if (functor(*current) != BSContainer::Continue)
+            return BSContainer::Stop;
         ++current;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_f1eb1234
 

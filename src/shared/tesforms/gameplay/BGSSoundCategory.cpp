@@ -590,7 +590,7 @@ namespace ns_BGSSoundCategory_GetCategoryAttenuation {
 
 
 struct BSISoundCategoryUtils {
-	enum FadeType { kFadeIn, kFadeOut };
+	enum FadeType { ExclusiveAtten, ExclusivePauseUnpause };
 };
 
 

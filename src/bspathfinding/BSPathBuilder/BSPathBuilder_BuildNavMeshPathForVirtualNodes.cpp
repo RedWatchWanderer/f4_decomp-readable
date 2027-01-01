@@ -223,7 +223,7 @@ public:
 extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 
-enum RAYCASTPATH_RESULT { RCP_NONE, RAYCAST_SUCCESS, RAYCAST_FAILURE };
+enum RAYCASTPATH_RESULT { RCP_NONE, RCP_SUCCESS, RCP_FAILED };
 
 
 class BSPathBuilder : public IPathBuilder {
@@ -289,7 +289,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
       spSolution->GetVirtualNode(first)->Location.Location - spSolution->GetVirtualNode(last)->Location.Location;
   float fDistance = delta.XYLength();
 
-  if ((efoundPathToStart == RAYCAST_FAILURE || efoundPathToGoal == RAYCAST_FAILURE) && fDistance < 512.0f) {
+  if ((efoundPathToStart == RCP_FAILED || efoundPathToGoal == RCP_FAILED) && fDistance < 512.0f) {
     GetTracker().Message("Trying Raycast search to build path");
     PathNodes rayCastPath;
     switch (BSPathBuilder_BuildStraightPathUsingRayCasts(this, spSolution->GetVirtualNode(first)->Location,
@@ -297,7 +297,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
     case RCP_NONE:
       spSolution->bIncompletePath = false;
       return false;
-    case RAYCAST_SUCCESS: {
+    case RCP_SUCCESS: {
       GetTracker().Message("Raycast search succeeded");
       for (unsigned int i = 0; i < rayCastPath.size; ++i)
         BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add(&spSolution->CurrentPathingNodes, rayCastPath[i]);
@@ -318,12 +318,12 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
       break;
     }
   }
-  if (efoundPathToStart == RAYCAST_FAILURE) {
+  if (efoundPathToStart == RCP_FAILED) {
     spSolution->bIncompletePath = false;
     return false;
   }
   bool bIncompletePath = spSolution->bIncompletePath;
-  if (efoundPathToGoal == RAYCAST_FAILURE) {
+  if (efoundPathToGoal == RCP_FAILED) {
     if (endEdges.size == 0) {
       spSolution->bIncompletePath = false;
       return false;
@@ -377,7 +377,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
       BSScrapArray<BSPathingNode> rayCastPath;
       if (BSPathBuilder_BuildStraightPathUsingRayCasts(this, spSolution->VirtualPathingNodes.QBuffer()[first].Location,
                         spSolution->VirtualPathingNodes.QBuffer()[last].Location,
-                        rayCastPath) != RAYCAST_SUCCESS) {
+                        rayCastPath) != RCP_SUCCESS) {
         GetTracker().Message("Raycast search failed");
         spSolution->bIncompletePath = false;
         return false;

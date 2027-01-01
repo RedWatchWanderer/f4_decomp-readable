@@ -774,7 +774,7 @@ class BGSTerrainNode
 public:
     enum NodeState
     {
-        NODE_STATE_8000  = 0x8000,
+        FADE_IN  = 0x8000,
         FADE_OUT_SPLIT = 0x20000
     };
 
@@ -820,7 +820,7 @@ void BGSQueuedObjectUpgrade::Perform()
             NewBlocks[i].MoveTo(pchild->BlockHandle);
             pchild->uiNodeState &= ~0x160;
             pchild->uiNodeState |= 0x80;
-            pchild->StartFade(BGSTerrainNode::NODE_STATE_8000);
+            pchild->StartFade(BGSTerrainNode::FADE_IN);
         }
     }
     pNode->StartFade(BGSTerrainNode::FADE_OUT_SPLIT);

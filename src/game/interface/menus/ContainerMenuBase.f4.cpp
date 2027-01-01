@@ -509,9 +509,9 @@ public:
 namespace UserEvents {
 enum INPUT_CONTEXT_ID {
     ICI_MAIN_GAMEPLAY,
-    ICI_CONSOLE,
-    ICI_ITEM_MENU,
-    ICI_MENU_MODE
+    ICI_BASIC_MENU_NAV,
+    ICI_THUMB_NAV,
+    ICI_VIRT_CONTROLLER
 };
 }
 
@@ -522,7 +522,7 @@ enum HUDColorTypes {
 };
 
 enum BackgroundColorTypes {
-    BCT_NONE,
+    NO_BACKGROUND_COLOR,
     GAMEPLAY_HUD_COLOR
 };
 
@@ -694,19 +694,19 @@ enum BackgroundMode {
 };
 
 enum OffscreenMenuSize {
-    OMS_FULLSCREEN,
+    OM_PIPBOY,
     OM_FULL_FRAME
 };
 
 enum ScreenMode {
     SM_NONE,
-    SM_WORLD,
-    SM_SCREEN
+    SM_WORLD_ATTACHED,
+    SM_SCREEN_ATTACHED
 };
 
 enum PostEffect {
     PE_NONE,
-    PE_PIPBOY = 5
+    PE_MOD_MENU_HIGHLIGHT_ALL = 5
 };
 
 class Renderer {
@@ -763,8 +763,8 @@ struct InvInterfaceStateChangeEvent;
 class MenuOpenCloseEvent;
 
 enum BSEventNotifyControl {
-    BSEVENT_CONTINUE,
-    BSEVENT_STOP
+    Continue,
+    Stop
 };
 
 template <class TSourceEvent>
@@ -968,7 +968,7 @@ ContainerMenuBase::ContainerMenuBase(const char* apMovieName) : eMode(CMM_LOOT),
 {
     uiMenuFlags |= 0x801a509;
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, apMovieName, "root1.FilterHolder_mc.Menu_mc", Scaleform::GFx::Movie::SM_NoBorder, 0.0f);
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICI_MENU_MODE);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICI_VIRT_CONTROLLER);
     ucDepthPriority = 6;
 
     BSGFxObject::make_unique_ptr(spFilterHolder, *pUIMovie, "root1.FilterHolder_mc");
@@ -1016,9 +1016,9 @@ ContainerMenuBase::ContainerMenuBase(const char* apMovieName) : eMode(CMM_LOOT),
         prenderer->MainScreen_SetScreenAttached3D(spglass);
         prenderer->MainScreen_RegisterGeometryRequiringFullViewport(spglass);
         prenderer->Offscreen_SetRenderTargetSize(Interface3D::OM_FULL_FRAME);
-        prenderer->Offscreen_SetDisplayMode(Interface3D::SM_SCREEN, 0, sFlatModelMaterial_uValue_str);
+        prenderer->Offscreen_SetDisplayMode(Interface3D::SM_SCREEN_ATTACHED, 0, sFlatModelMaterial_uValue_str);
         prenderer->MainScreen_EnableScreenAttached3DMasking(sHUDGlassMesh_Shadow_uValue_str, 0);
-        prenderer->Offscreen_SetPostEffect(Interface3D::PE_PIPBOY);
+        prenderer->Offscreen_SetPostEffect(Interface3D::PE_MOD_MENU_HIGHLIGHT_ALL);
         prenderer->Enable(true);
 
         NiPoint3 loc(fUIHUDGlass_TranslateX_uValue_str, fUIHUDGlass_TranslateY_uValue_str, fUIHUDGlass_TranslateZ_uValue_str); // Q14: the glass position, kept for the bytes (the PDB lists no such local); 2083 B with it, still 2083 B but 38 bytes differ with the point built inline (the three globals are read in another order)
@@ -1049,7 +1049,7 @@ ContainerMenuBase::ContainerMenuBase(const char* apMovieName) : eMode(CMM_LOOT),
 
 ContainerMenuBase::~ContainerMenuBase()
 {
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::ICI_MENU_MODE);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::ICI_VIRT_CONTROLLER);
     PlayerInv.UnregisterSink(this);
     ContainerInv.UnregisterSink(this);
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->MenuOpenCloseEventSource.UnregisterSink(this);
@@ -1500,7 +1500,7 @@ struct InvInterfaceStateChangeEvent {
 
 // Whether a sink wants more events.  src: PC_PDB_2019 (enum name)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,   // src: reasoned
+    Continue = 0,   // src: reasoned
 };
 
 // A receiver of one kind of event.  src: PC_PDB_2019 (class name)
@@ -1623,7 +1623,7 @@ BSEventNotifyControl ContainerMenuBase::ProcessEvent(const InvInterfaceStateChan
         }
         }
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_ContainerMenuBase_ProcessEvent_InvInterfaceStateChangeEvent
 
@@ -3626,7 +3626,7 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 template <class T>
 class BSTArrayIterator
@@ -3657,10 +3657,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         while (current != last) {
             result = visit(*current);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -3898,7 +3898,7 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 template <class T>
 class BSTArrayIterator
@@ -3929,10 +3929,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         while (current != last) {
             result = visit(*current);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -4572,8 +4572,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4757,7 +4757,7 @@ struct lambda_626af7a893d60168d168f63050b8f707
         }
 
         ++rStackIndex;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4766,9 +4766,9 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_626af7a893d60168d168f63050b8f707>(
     const lambda_626af7a893d60168d168f63050b8f707& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const Stack* pStack = spStackData.pPtr;
-    while (eResult == BSContainer::kContinue)
+    while (eResult == BSContainer::Continue)
     {
         if (!pStack)
         {

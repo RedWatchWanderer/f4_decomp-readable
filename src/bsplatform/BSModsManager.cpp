@@ -303,7 +303,7 @@ struct UgcPagedFilter : public _detail::UgcFilterInfo {
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 
 struct BSSearchParams {
@@ -600,7 +600,7 @@ struct UgcPagedFilter : public _detail::UgcFilterInfo {
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 
 struct BSSearchParams {
@@ -897,7 +897,7 @@ struct UgcPagedFilter : public _detail::UgcFilterInfo {
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 
 struct BSSearchParams {
@@ -1743,7 +1743,7 @@ namespace bnet {
 
 namespace BSPlatform {
     enum BNetResult {
-        BNetResult_Success = 0
+        BNET_SUCCESS = 0
     };
 
     class BSUserContent {
@@ -1839,7 +1839,7 @@ void BSPlatform::BSModsManager::OnGetFeaturedContentList(
         BNetResult eresult = GetBNetResult(aeErrorCode);
         BSTArray<BSUserContent, BSTArrayHeapAllocator> contentList;
 
-        if (aspResult && eresult == BNetResult_Success) {
+        if (aspResult && eresult == BNET_SUCCESS) {
             const char* pusername = pAccountManager->IsLoggedIn(true) ? pAccountManager->GetSession()->bnet_User_GetUsername() : "";
             for (const bnet::UgcContent* it = aspResult->begin(); it != aspResult->end(); ++it) {
                 if (!pParent->bEditor && !IsValidForCurrentPlatform(*it)) {
@@ -2205,7 +2205,7 @@ public:
 namespace BSPlatform {
 
 enum BNetResult : int32_t {
-    BNET_RESULT_OK = 0
+    BNET_SUCCESS = 0
 };
 
 BNetResult GetBNetResult(bnet::BNetError error);
@@ -2309,7 +2309,7 @@ void BSPlatform::BSModsManager::OnGetCategories(
     if (prequest) {
         BNetResult bnetResult = GetBNetResult(aeErrorCode);
         const bnet::UgcListCategoriesResult* rcategories = aspResult.ptr;
-        if (rcategories && bnetResult == BNET_RESULT_OK) {
+        if (rcategories && bnetResult == BNET_SUCCESS) {
             CachedCategories.Clear(true);
             CachedCategories.SetAllocSize(rcategories->count);
 
@@ -2362,7 +2362,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSModsManager
@@ -2492,7 +2492,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSUserContent;
@@ -2512,7 +2512,7 @@ void BSModsManager::GetAuthoredContentListSyncCallback(BNetResult aeResult, uint
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apContentListOut && aeResult == kBNetResult_Success)
+    if (apContentListOut && aeResult == BNET_SUCCESS)
         arContentList.CopyTo(*apContentListOut);
 }
 
@@ -2533,7 +2533,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSUserContent;
@@ -2553,7 +2553,7 @@ void BSModsManager::GetSubscribedContentListSyncCallback(BNetResult aeResult, ui
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apContentListOut && aeResult == kBNetResult_Success)
+    if (apContentListOut && aeResult == BNET_SUCCESS)
         arContentList.CopyTo(*apContentListOut);
 }
 
@@ -2574,7 +2574,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSUserContent;
@@ -2594,7 +2594,7 @@ void BSModsManager::GetFollowedContentListSyncCallback(BNetResult aeResult, uint
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apContentListOut && aeResult == kBNetResult_Success)
+    if (apContentListOut && aeResult == BNET_SUCCESS)
         arContentList.CopyTo(*apContentListOut);
 }
 
@@ -2615,7 +2615,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSUserContent;
@@ -2635,7 +2635,7 @@ void BSModsManager::GetFeaturedContentListSyncCallback(BNetResult aeResult, uint
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apContentListOut && aeResult == kBNetResult_Success)
+    if (apContentListOut && aeResult == BNET_SUCCESS)
         arContentList.CopyTo(*apContentListOut);
 }
 
@@ -2656,7 +2656,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSUserContent;
@@ -2676,7 +2676,7 @@ void BSModsManager::SearchContentSyncCallback(BNetResult aeResult, uint64_t, con
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apContentListOut && aeResult == kBNetResult_Success)
+    if (apContentListOut && aeResult == BNET_SUCCESS)
         arContentList.CopyTo(*apContentListOut);
 }
 
@@ -2699,7 +2699,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 typedef BSTArray<BSString, BSTArrayHeapAllocator> NameArray;
@@ -2718,7 +2718,7 @@ void BSModsManager::GetCategoriesListSyncCallback(BNetResult aeResult, uint64_t,
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apCategoriesOut && aeResult == kBNetResult_Success)
+    if (apCategoriesOut && aeResult == BNET_SUCCESS)
         arCategories.CopyTo(*apCategoriesOut);
 }
 
@@ -2741,7 +2741,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 typedef BSTArray<BSString, BSTArrayHeapAllocator> NameArray;
@@ -2760,7 +2760,7 @@ void BSModsManager::GetBlacklistSyncCallback(BNetResult aeResult, uint64_t, cons
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apBlacklistOut && aeResult == kBNetResult_Success)
+    if (apBlacklistOut && aeResult == BNET_SUCCESS)
         arBlacklist.CopyTo(*apBlacklistOut);
 }
 
@@ -10339,7 +10339,7 @@ struct Member08 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -10421,7 +10421,7 @@ struct Member08 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -10498,7 +10498,7 @@ struct Member08 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSAsyncRequestBase {
 public:
@@ -10574,7 +10574,7 @@ struct Member08 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSAsyncRequestBase {
 public:
@@ -10655,7 +10655,7 @@ struct Member08 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -13544,7 +13544,7 @@ namespace bnet { enum BNetError { kNoError = 0 }; }
 
 namespace BSPlatform {
 
-enum BNetResult { kResultOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase
 {

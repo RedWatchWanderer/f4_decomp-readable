@@ -76,7 +76,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace {
@@ -104,5 +104,5 @@ BSContainer::ForEachResult NavMeshArray::NonDeletedWrapper<FetchNavmeshInfo<BSTA
         BSNavmeshInfo* pInfo = BSNavmesh_QNavmeshInfo(spNavmesh.pPtr);
         rInfo.rInfos.Add(pInfo);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

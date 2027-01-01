@@ -35,8 +35,8 @@ namespace BSPlatform
     // src: PC_PDB_2019 (BSPlatform::BNetResult, reduced)
     enum BNetResult
     {
-        BNET_RESULT_PENDING = 4,
-        BNET_RESULT_NOT_LOGGED_IN = 7
+        BNET_UNKNOWN_ERROR = 4,
+        BNET_NOT_LOGGED_IN = 7
     };
 
     // src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform, reduced)
@@ -65,7 +65,7 @@ namespace BSPlatform
 
 BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkPS4(const char* apPassword)
 {
-    BNetResult eresult = BNET_RESULT_PENDING;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
     if (IsLoggedIn(false))
     {
         unsigned __int64 uirequestId = UnlinkPS4Async(apPassword,
@@ -73,5 +73,5 @@ BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkPS4(const char* a
         pParent->FlushRequest(uirequestId);
         return eresult;
     }
-    return BNET_RESULT_NOT_LOGGED_IN;
+    return BNET_NOT_LOGGED_IN;
 }

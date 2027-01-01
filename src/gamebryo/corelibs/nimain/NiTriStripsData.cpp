@@ -221,7 +221,7 @@ namespace NiGeometryData
 
     enum DataFlags : unsigned int
     {
-        DATA_FLAG_NONE = 0
+        NBT_METHOD_NONE = 0
     };
 }
 
@@ -373,7 +373,7 @@ namespace NiGeometryData
 {
     enum DataFlags : uint32_t
     {
-        DATA_FLAGS_NONE = 0
+        NBT_METHOD_NONE = 0
     };
 
     template <class T>
@@ -447,7 +447,7 @@ class NiPoint3;
 class NiColorA;
 class NiGeometryData {
 public:
-    enum DataFlags { NONE = 0 };
+    enum DataFlags { NBT_METHOD_NONE = 0 };
     template <class T> class TPtrAllocation { public: T* m_pkData; TPtrAllocation() : m_pkData(0) {} };
     virtual ~NiGeometryData();
     char pad[0x78];
@@ -464,7 +464,7 @@ public:
     unsigned short* m_pusStripLists;
 };
 NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists)
-    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), NiGeometryData::TPtrAllocation<NiColorA>(), pkTexture, (unsigned short)(pkTexture.m_pkData != 0), NiGeometryData::NONE, usTriangles)
+    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), NiGeometryData::TPtrAllocation<NiColorA>(), pkTexture, (unsigned short)(pkTexture.m_pkData != 0), NiGeometryData::NBT_METHOD_NONE, usTriangles)
 {
     m_usStrips = usStrips;
     m_pusStripLengths = pusStripLengths;
@@ -480,7 +480,7 @@ class NiPoint3;
 class NiColorA;
 class NiGeometryData {
 public:
-    enum DataFlags { NONE = 0 };
+    enum DataFlags { NBT_METHOD_NONE = 0 };
     template <class T> class TPtrAllocation { public: T* m_pkData; TPtrAllocation() : m_pkData(0) {} };
     virtual ~NiGeometryData();
     char pad[0x78];
@@ -513,7 +513,7 @@ class NiPoint3;
 class NiColorA;
 class NiGeometryData {
 public:
-    enum DataFlags { NONE = 0 };
+    enum DataFlags { NBT_METHOD_NONE = 0 };
     template <class T> class TPtrAllocation { public: T* m_pkData; TPtrAllocation() : m_pkData(0) {} };
     virtual ~NiGeometryData();
     char pad[0x78];
@@ -539,7 +539,7 @@ public:
     NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
 };
 NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists)
-    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), pkColor, NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NONE, usTriangles)
+    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), pkColor, NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NBT_METHOD_NONE, usTriangles)
 { m_usStrips = usStrips; m_pusStripLengths = pusStripLengths; m_pusStripLists = pusStripLists; }
 }   // namespace ns_NiTriStripsData_ctor_ushort_NiColorA
 

@@ -66,7 +66,7 @@ public:
 class hknpWorld : public hkReferencedObject
 {
 public:
-    enum AdditionMode { ADD_BODY_NOW = 0, ADD_BODY_IN_NEXT_STEP = 1 };
+    enum AdditionMode { DO_NOT_ADD_BODY = 0, ADD_BODY_NOW = 1 };
     enum AdditionFlagsEnum { NO_FLAGS = 0 };
     typedef hkFlags<AdditionFlagsEnum, hkUint8> AdditionFlags;
 
@@ -182,10 +182,10 @@ void hkbnpRagdollInterface::scaleBy(float scale)
 
     m_ragdoll.setAndDontIncrementRefCount(new hknpRagdoll(
         reinterpret_cast<const hknpRagdollData*>(physicsData.val()), m_physicsInterface->getWorld(),
-        hkTransformf::getIdentity(), hknpWorld::ADD_BODY_NOW, hknpWorld::NO_FLAGS,
+        hkTransformf::getIdentity(), hknpWorld::DO_NOT_ADD_BODY, hknpWorld::NO_FLAGS,
         static_cast<hknpPhysicsSystem::Flags>(5)));
     cacheRigidBodyHandles();
     if (m_addedToWorld) {
-        m_ragdoll->addToWorld(hknpWorld::ADD_BODY_IN_NEXT_STEP, hknpWorld::NO_FLAGS, hknpActivationMode::ACTIVATE);
+        m_ragdoll->addToWorld(hknpWorld::ADD_BODY_NOW, hknpWorld::NO_FLAGS, hknpActivationMode::ACTIVATE);
     }
 }

@@ -6716,7 +6716,7 @@ bool TESFile_OpenTES(TESFile* file, FileOpenMode mode, bool temporary);
 extern uint32_t iTotalForms;
 
 namespace BSContainer {
-enum ForEachResult { kContinue = 1 };
+enum ForEachResult { Continue = 1 };
 }
 
 struct PluginFileArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -6749,7 +6749,7 @@ BSContainer::ForEachResult BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda
         if (TESFile_OpenTES(file, FileOpenMode::Read, false))
             iTotalForms += file->fileHeaderInfo_iFormCount;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526
 
@@ -6907,8 +6907,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -6932,7 +6932,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
         m_bFound = arItem.pObject == m_pRef->pBaseObject && FindOriginal(arItem) == m_pRef->GetHandle();
-        return m_bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return m_bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     TESObjectREFR* m_pRef;
@@ -6950,12 +6950,12 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEach(Functor& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         const T* pIter = begin();
         const T* pEnd = end();
         while (pIter != pEnd) {
             eResult = functor(*pIter);
-            if (eResult != BSContainer::kContinue) {
+            if (eResult != BSContainer::Continue) {
                 break;
             }
             ++pIter;
@@ -7665,8 +7665,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7675,7 +7675,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7710,7 +7710,7 @@ public:
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
-    kRACE = 0x11
+    RACE_ID = 0x11
 };
 
 // The game's form tables.  src: RTTI; layout src: reasoned (one array of forms per form type at +0x68)
@@ -7730,10 +7730,10 @@ public:
 struct InitRacesB0b98d44 {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
-        if (form && form->formType == kRACE) {
+        if (form && form->formType == RACE_ID) {
             static_cast<TESRace*>(form)->InitializeRootBehaviorGraphNames();
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7742,7 +7742,7 @@ template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_b0b98d44<InitRacesB0b98d44>(ENUM_FORM_ID type, InitRacesB0b98d44& functor)
 {
     for (TESForm*& form : pFormArrayA[type]) {
-        if (functor(form) != BSContainer::kContinue) {
+        if (functor(form) != BSContainer::Continue) {
             break;
         }
     }
@@ -8099,7 +8099,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleRemover>(const Obstacl
 namespace ns_TES_ForEachLoadedCell_lambda_48af346b {
 struct GridDistantArray;
 struct NiDirectionalLight;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class Lambda48af346b { public: BSContainer::ForEachResult TESDataHandler_lambda_48af346b_operator_call(TESObjectCELL* apCell) const; };
 typedef Lambda48af346b LoadedRefFunc;
 using BSContainer::ForEachResult;
@@ -8136,7 +8136,7 @@ static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell)
 {
     apCell->AttachToWorld(tes_2->pObjRoot);
     apCell->AttachModels(true);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x140121380
@@ -8148,7 +8148,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
     } else {
         ForEachResult r = pGridCellA->ForEachAttachedCell(arFunc);
         result = r;
-        if (r == BSContainer::kContinue) {
+        if (r == BSContainer::Continue) {
             TESObjectCELL* pskyCell = GetSkyCell();
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 result = arFunc.TESDataHandler_lambda_48af346b_operator_call(pskyCell);
@@ -8165,7 +8165,7 @@ namespace ns_TES_ForEachLoadedCell_lambda_75764778 {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESObjectCELL
@@ -8189,7 +8189,7 @@ struct LoadedCellLambda
         apCell->TESObjectCELL_ClearWaterObjects();   // ClearWaterObjects
         apCell->TESObjectCELL_ClearReference3D();   // ClearReference3D
         apCell->TESObjectCELL_Clear3D();   // Clear3D
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8221,7 +8221,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_75764778(const Load
     else
     {
         result = GridCellArray_ForEachAttachedCell_lambda_75764778(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             cell = TES_GetSkyCell();
             if (cell && cell->IsAttached())
@@ -8238,7 +8238,7 @@ namespace ns_TES_ForEachLoadedCell_lambda_dbd4a933 {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESObjectCELL
@@ -8262,7 +8262,7 @@ struct LoadedCellLambda
         apCell->TESObjectCELL_ClearWaterObjects();   // ClearWaterObjects
         apCell->TESObjectCELL_ClearReference3D();   // ClearReference3D
         apCell->TESObjectCELL_Clear3D();   // Clear3D
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8294,7 +8294,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_dbd4a933(const Load
     else
     {
         result = GridCellArray_ForEachAttachedCell_lambda_dbd4a933(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             cell = TES_GetSkyCell();
             if (cell && cell->IsAttached())
@@ -8478,8 +8478,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8512,15 +8512,15 @@ struct DoorLambda
                 rbFound = pTeleport->DoorTeleportData_GetTeleportCell() && pTeleport->DoorTeleportData_GetTeleportCell()->IsAttached();
             }
         }
-        return rbFound == false ? BSContainer::kContinue : BSContainer::kStop;
+        return rbFound == false ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
 BSContainer::ForEachResult TESObjectCELL::TESObjectCELL_ForEachReference_lambda_4760523d(const DoorLambda& aFunc)
 {
     BSAutoLock<BSSpinLock> lock(kSpinLock);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (int i = (int)ReferencesA.uiSize - 1; i >= 0 && eResult == BSContainer::kContinue; --i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (int i = (int)ReferencesA.uiSize - 1; i >= 0 && eResult == BSContainer::Continue; --i)
         eResult = aFunc(ReferencesA.pData[i]);
     return eResult;
 }
@@ -12572,8 +12572,8 @@ struct LocalTESObjectREFR {
 };
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct Stack {
@@ -12609,7 +12609,7 @@ struct BarterFindFunctor {
 ForEachResult BarterFindFunctor::BarterFindFunctor_operator_call(const BGSInventoryItem& arItem)
 {
     bFound = arItem.pObject == rRef.objectReference && Matches(arItem.spStackData);
-    return bFound ? kStop : kContinue;
+    return bFound ? Stop : Continue;
 }
 }   // namespace ns_BarterFindFunctor_operator_call_BGSInventoryItem
 

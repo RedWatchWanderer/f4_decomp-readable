@@ -3557,8 +3557,8 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetSyncInfoFunctor(V
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GraphInTransitionFunctor {
 enum ForEachResult
 {
-    FOREACH_STOP = 0,
-    FOREACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 
 
@@ -3608,7 +3608,7 @@ ForEachResult LocalVisithkbGraphFunctor::AnimationSystemUtils_VisithkbGraphFunct
 {
     if (aspGraph.pPtr && BShkbAnimationGraph_GetGraphTypeImpl(aspGraph.pPtr)->pData == BShkbAnimationGraph_GraphTypeName)
         rFunctor(*aspGraph.pPtr);
-    return FOREACH_CONTINUE;
+    return Continue;
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GraphInTransitionFunctor
 
@@ -3853,8 +3853,8 @@ namespace ns_SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils {
 
 namespace BSContainer {
 enum ForEachResult {
-    kContinue = 1,
-    kStop = 0
+    Continue = 1,
+    Stop = 0
 };
 }
 
@@ -3904,7 +3904,7 @@ BSContainer::ForEachResult SubBehaviorReleaseFunctor::operator()(BShkbAnimationG
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
 
     uint32_t index = 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (index < pArray->base.size) {
         do {
             if (identifier.pData != 0)

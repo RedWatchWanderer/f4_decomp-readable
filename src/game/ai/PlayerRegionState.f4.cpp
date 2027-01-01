@@ -153,8 +153,8 @@ struct Unknown_WritePolicy {
 
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -414,7 +414,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSActorCellEvent& aE
         MyData.bLastTestInBorderRegion = false;
         MyData.BorderRegions.clear();
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PlayerRegionState_ProcessEvent_BGSActorCellEvent
 
@@ -426,8 +426,8 @@ class TESRegion;
 // src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1,
+    Continue = 0,
+    Stop = 1,
 };
 
 
@@ -528,7 +528,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSHotloadCompletedEv
     TESObjectCELL* pcell = pPlayer ? pPlayer->GetParentCell() : 0;
     if (pcell)
         DetermineRegionStateFromLocation(*pcell, pPlayer->GetPosition(), MyData);
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_PlayerRegionState_ProcessEvent_BGSHotloadCompletedEvent
 

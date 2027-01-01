@@ -2590,11 +2590,11 @@ struct hknpMotionPropertiesId
 {
     enum Preset
     {
-        STATIC = 0,
-        DYNAMIC,
-        KEYFRAMED,
-        FROZEN,
-        DEBRIS,
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC,
+        PRESET_KEYFRAMED,
+        PRESET_FROZEN,
+        PRESET_DEBRIS,
         NUM_PRESETS
     };
 };
@@ -2729,7 +2729,7 @@ NiAVObject* Projectile::Load3D(bool abBackgroundLoading)
         if (parentCell)
         {
             bhkWorldLock lock(parentCell->TESObjectCELL_GetbhkWorld(), bhkWorldLock::kWrite);
-            bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::KEYFRAMED, true, false, true);
+            bhkWorld::SetMotion(p3d, hknpMotionPropertiesId::PRESET_KEYFRAMED, true, false, true);
         }
         NiUpdateData data;
         p3d->Update(data);

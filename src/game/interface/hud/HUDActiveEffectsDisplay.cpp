@@ -228,10 +228,10 @@ void HUDActiveEffectsDisplay_SetColor()
 namespace ns_HUDActiveEffectsDisplay_SetIconColor {
 enum EffectIconColor
 {
-    EFFECT_ICON_COLOR_DEFAULT = 0,
-    EFFECT_ICON_COLOR_POSITIVE = 1,
-    EFFECT_ICON_COLOR_NEGATIVE = 2,
-    EFFECT_ICON_COLOR_WARNING = 3
+    EIC_GREEN = 0,
+    EIC_YELLOW = 1,
+    EIC_ORANGE = 2,
+    EIC_RED = 3
 };
 
 enum HUDColorTypes
@@ -265,16 +265,16 @@ void HUDActiveEffectsDisplay::SetIconColor(BSGFxShaderFXTarget& arClip, EffectIc
 {
     switch (eColor)
     {
-    case EFFECT_ICON_COLOR_DEFAULT:
+    case EIC_GREEN:
         arClip.CreateAndSetFiltersToHUD(HUD_COLOR_TYPE_STANDARD, 1.0f);
         break;
-    case EFFECT_ICON_COLOR_POSITIVE:
+    case EIC_YELLOW:
         arClip.CreateAndSetFiltersToColor(iDialogueSC_Easy_TintR_uValue_str, iDialogueSC_Easy_TintG_uValue_str, iDialogueSC_Easy_TintB_uValue_str, 1.0f);
         break;
-    case EFFECT_ICON_COLOR_NEGATIVE:
+    case EIC_ORANGE:
         arClip.CreateAndSetFiltersToColor(iDialogueSC_Med_TintR_uValue_str, iDialogueSC_Med_TintG_uValue_str, iDialogueSC_Med_TintB_uValue_str, 1.0f);
         break;
-    case EFFECT_ICON_COLOR_WARNING:
+    case EIC_RED:
         arClip.CreateAndSetFiltersToHUD(HUD_COLOR_TYPE_WARNING, 1.0f);
         break;
     default:
@@ -2508,8 +2508,8 @@ int BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ProcessEvent(void* s
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActiveEffectIconsEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2551,7 +2551,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActiveEffectIconsEvent
 

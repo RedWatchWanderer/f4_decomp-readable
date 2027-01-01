@@ -1120,8 +1120,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1148,17 +1148,17 @@ BSContainer::ForEachResult RunOnReferenceLambda::Console_lambda_059ee313_operato
         if (kCondition.m_text && (unsigned int)strlen(kCondition.m_text))
         {
             if (!kCondition.RunPartialScript(kDefaultCompiler, apRef, pLocals))
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             ScriptVariable* pVariable = pLocals->pFirstVariable;
             if (!pVariable || !pVariable->pData || pVariable->pData->fValue <= 0.0f)
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
         }
         unsigned int uiFormID = apRef->iFormID;
         ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         pLog->PrintLine("%s (%08X): %s", apRef->GetFormEditorID(), uiFormID, pCommandText);
         kScripts.kRunScript.CompileAndRun(Console_pCompiler, kSystemWindowCompiler, apRef);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Console_lambda_059ee313_operator_call
 
@@ -2200,8 +2200,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2231,7 +2231,7 @@ struct ConsoleFormListAppender
             sResult += buffer;
             bFirst = false;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
 private:
@@ -2266,10 +2266,10 @@ public:
         T* last = end();
         for (; it != last; ++it)
         {
-            if (functor(*it) != BSContainer::kContinue)
-                return BSContainer::kStop;
+            if (functor(*it) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2359,7 +2359,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class lambda_059ee31355b11eccdb860613ab8860e8;
 typedef lambda_059ee31355b11eccdb860613ab8860e8 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -2412,7 +2412,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_059ee313(arFunc);

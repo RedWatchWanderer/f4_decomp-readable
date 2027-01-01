@@ -7,8 +7,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -138,7 +138,7 @@ public:
 template <>
 BSContainer::ForEachResult ActorMovementMessageMap<16>::ProcessMessage(Actor& arActor, const MovementMessage& arMessage) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     BSTFreeListElem<RawMessageHandlerWrapperType>* pprevElem;
     const uint32_t uiMessageType = arMessage.GetMessageType();
     if (MessageTypeToMessageHandlerWrapperMap.GetAt(uiMessageType, pprevElem))

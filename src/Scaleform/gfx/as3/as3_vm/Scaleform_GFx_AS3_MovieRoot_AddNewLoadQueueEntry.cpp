@@ -118,7 +118,7 @@ namespace Scaleform
             enum LoadMethod
             {
                 LM_None,
-                LM_Url
+                LM_Get
             };
 
             virtual ~LoadQueueEntry();

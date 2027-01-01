@@ -440,8 +440,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -518,11 +518,11 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& arFunctor)
     T* itEnd = 0;
     if (size)
         itEnd = static_cast<T*>(this->data) + size;
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (T*& iter = it; iter != itEnd; ++iter)
     {
         eResult = arFunctor(*iter);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -541,7 +541,7 @@ public:
     {
         if (arspEffect.pPtr && arspEffect.pPtr->usUniqueID == usEffectID)
             spEffect = arspEffect;
-        return spEffect.pPtr == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return spEffect.pPtr == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 
     unsigned short usEffectID;              // 0x00
@@ -1646,7 +1646,7 @@ public:
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 extern char BSTScatterTableKernel_deadbeef_uint64_bool;   // the end-of-chain marker of an empty scatter table
@@ -2050,8 +2050,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2165,8 +2165,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -2859,8 +2859,8 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2971,7 +2971,7 @@ struct FindUniqueIDVisitor {
         if (spRef && spRef->iFormID == pRefr->iFormID) {
             uint32_t uiOwnerFormID = 0;
             apExtra->GetUniqueID(usUniqueID, uiOwnerFormID);
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         }
         return eResult;
     }
@@ -2999,9 +2999,9 @@ public:
 // src: PC_PDB_2019 0x1412e6140
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindUniqueIDVisitor>(GameScript::FindUniqueIDVisitor& arFunctor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (eResult == BSContainer::kContinue && pstack) {
+    while (eResult == BSContainer::Continue && pstack) {
         eResult = arFunctor(pstack->spExtra);
         pstack = pstack->spNextStack;
     }
@@ -3131,8 +3131,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -3205,7 +3205,7 @@ namespace GameScript
 			if (usinventoryID == usTargetInventoryID)
 			{
 				RefLookup spref(arExtra.GetOriginalReferenceHandle());
-				eResult = BSContainer::kStop;
+				eResult = BSContainer::Stop;
 				pFoundRef = spref.spRef;
 			}
 			return eResult;

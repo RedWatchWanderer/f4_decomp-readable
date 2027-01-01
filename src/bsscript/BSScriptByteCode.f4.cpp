@@ -39,19 +39,19 @@ class Argument {
 public:
   enum Type {
     None,
-    Identifier,
-    String,
-    Integer,
+    Var,
+    StringLit,
+    IntLit,
     Float,
-    Boolean,
-    Local,
-    Member,
-    Property
+    BoolLit,
+    LocalVar,
+    MemberVar,
+    TypeName
   };
   Type kType;
   char cValBuffer[8];
   static bool IsString(Type type) {
-    return type == Identifier || type == String || type == Property;
+    return type == Var || type == StringLit || type == TypeName;
   }
   static bool ReadBitStream(Argument &, BSBitReader &, unsigned, unsigned);
 };
@@ -84,7 +84,7 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument &arOutArgument,
     switch (type) {
     case None:
       break;
-    case Integer: {
+    case IntLit: {
       unsigned uival = static_cast<unsigned>(arSource.BSBitReader_Read(6));
       if (!(uival & 32)) {
         uival += static_cast<unsigned>(arSource.BSBitReader_Read(9) << 5);
@@ -105,13 +105,13 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument &arOutArgument,
     case Float:
       value = arSource.BSBitReader_Read32();
       break;
-    case Boolean:
+    case BoolLit:
       value = static_cast<unsigned>(arSource.BSBitReader_Read(1));
       break;
-    case Local:
+    case LocalVar:
       value = static_cast<unsigned>(arSource.BSBitReader_Read(auiLocalVarBits));
       break;
-    case Member:
+    case MemberVar:
       value = static_cast<unsigned>(arSource.BSBitReader_Read(auiMemberVarBits));
       break;
     default:

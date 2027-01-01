@@ -12,7 +12,7 @@ class MagicItem;
 class TESBoundObject;
 class Projectile;
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 float EffectItem_GetMagnitude(const EffectItem* apEffect);                       // EffectItem::GetMagnitude
 int EffectItem_GetArea(const EffectItem* apEffect);                         // EffectItem::GetArea
@@ -314,5 +314,5 @@ BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TES
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

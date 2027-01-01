@@ -1350,7 +1350,7 @@ namespace ns_hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor {
 
 namespace hkMemorySnapshot {
     enum StatusBits : signed char {
-        STATUS_NONE = 0
+        STATUS_OVERHEAD = 0
     };
 }
 

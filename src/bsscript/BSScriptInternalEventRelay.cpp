@@ -203,7 +203,7 @@ public:
 } // namespace BSScript
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 template <class Key, class Value> struct BSTScatterTableEntry {
   Key kKey;
@@ -240,8 +240,8 @@ public:
   template <class F> __forceinline void ForEach(F &arFunctor) const {
     const_iterator it = begin();
     const_iterator itEnd = end();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (; it != itEnd && eResult == BSContainer::Continue; ++it)
       eResult = arFunctor(it.pEntry->kKey, it.pEntry->kValue);
   }
   const_iterator begin() const { return const_iterator(pEntries, uiCapacity); }
@@ -1017,8 +1017,8 @@ LocalL:;
 // @f4 0x142796910  bsscript/BSScriptInternalEventRelay.cpp:458
 namespace ns_BSScriptInternalEventRelay_lambda_035a5b9a_operator_call {
 enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct ScatterEntry {
@@ -1126,12 +1126,12 @@ ForEachResult BSScriptInternalEventRelay_lambda_035a5b9a_operator_call::operator
         InnerEventFunctor functor(aLinePrefix, aSourceObject, aTargetObject, aScriptName, arVM, aEventName);
         TargetScatterTable::iterator it = pTargets->begin();
         TargetScatterTable::iterator last = pTargets->end();
-        ForEachResult eResult = kContinue;
-        for (; it != last && eResult == kContinue; ++it) {
+        ForEachResult eResult = Continue;
+        for (; it != last && eResult == Continue; ++it) {
             eResult = functor(*it);
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSScriptInternalEventRelay_lambda_035a5b9a_operator_call
 

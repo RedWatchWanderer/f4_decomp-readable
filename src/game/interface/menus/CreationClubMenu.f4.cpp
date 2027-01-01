@@ -942,7 +942,7 @@ namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
         BNET_INTERNAL = 0x142,
-        kResultPending = 0x145,
+        BNET_NONE = 0x145,
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -969,7 +969,7 @@ namespace CreationClub {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
@@ -1735,21 +1735,21 @@ namespace CreationClub {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned (the request type each
     // one makes)
     enum ASYNC_REQUEST_TYPE : unsigned int {
-        kRequest6 = 6,
+        ART_CREATE_QUICK_ACCT = 6,
         ART_GET_CREATION_CATEGORIES = 7,
         ART_UPDATE_WALLET = 8,
-        kCategorySearch = 9,
-        kRequest10 = 10,
-        kRequest11 = 11,
-        kRequest12 = 12,
-        kBundleChildren = 13,
-        kRequest14 = 14,
-        kRequest15 = 15,
-        kRequest16 = 16,
-        kRequest17 = 17,
-        kDownloadCreation = 18,
-        kRequest19 = 19,
-        kRequest20 = 20,
+        ART_CATEGORY_REFRESH = 9,
+        ART_PURCHASE_MOD = 10,
+        ART_UPDATE_MOD_AFTER_PURCHASE = 11,
+        ART_GET_CREATION = 12,
+        ART_GET_BUNDLE_CHILDREN = 13,
+        ART_DOWNLOAD_THUMBNAIL = 14,
+        ART_DOWNLOAD_DETAILED_IMAGE = 15,
+        ART_ACCEPT_LEGAL_DOC = 16,
+        ART_GET_EMAIL = 17,
+        ART_DOWNLOAD_CREATION = 18,
+        ART_GET_DOWNLOADED_CREATION_INFO = 19,
+        ART_CLOSE_CREDIT_SCREEN = 20,
     };
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
@@ -1857,30 +1857,30 @@ inline CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUES
     }
     AsyncModRequest* request;
     switch (aType) {
-    case kCategorySearch:
+    case ART_CATEGORY_REFRESH:
         request = new CategorySearchRequest(aType, aID, aAffectedContent);
         break;
-    case kBundleChildren:
+    case ART_GET_BUNDLE_CHILDREN:
         request = new BundleChildrenRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest10:
-    case kRequest11:
-    case kRequest12:
-    case kRequest19:
+    case ART_PURCHASE_MOD:
+    case ART_UPDATE_MOD_AFTER_PURCHASE:
+    case ART_GET_CREATION:
+    case ART_GET_DOWNLOADED_CREATION_INFO:
         request = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
     case ART_UPDATE_WALLET:
-    case kRequest16:
-    case kRequest20:
+    case ART_ACCEPT_LEGAL_DOC:
+    case ART_CLOSE_CREDIT_SCREEN:
         request = new GetIntRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest6:
+    case ART_CREATE_QUICK_ACCT:
         request = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
         break;
-    case kRequest17:
+    case ART_GET_EMAIL:
         request = new StringStringRequest(aType, aID, aAffectedContent);
         break;
-    case kDownloadCreation:
+    case ART_DOWNLOAD_CREATION:
         request = new DownloadCreationRequest(aType, aID, aAffectedContent);
         break;
     default:
@@ -4471,21 +4471,21 @@ namespace CreationClub {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned (the request type each
     // one makes)
     enum ASYNC_REQUEST_TYPE : unsigned int {
-        kRequest6 = 6,
+        ART_CREATE_QUICK_ACCT = 6,
         ART_GET_CREATION_CATEGORIES = 7,
         ART_UPDATE_WALLET = 8,
-        kCategorySearch = 9,
-        kRequest10 = 10,
-        kRequest11 = 11,
-        kRequest12 = 12,
-        kBundleChildren = 13,
-        kRequest14 = 14,
-        kRequest15 = 15,
-        kRequest16 = 16,
-        kRequest17 = 17,
-        kDownloadCreation = 18,
-        kRequest19 = 19,
-        kRequest20 = 20,
+        ART_CATEGORY_REFRESH = 9,
+        ART_PURCHASE_MOD = 10,
+        ART_UPDATE_MOD_AFTER_PURCHASE = 11,
+        ART_GET_CREATION = 12,
+        ART_GET_BUNDLE_CHILDREN = 13,
+        ART_DOWNLOAD_THUMBNAIL = 14,
+        ART_DOWNLOAD_DETAILED_IMAGE = 15,
+        ART_ACCEPT_LEGAL_DOC = 16,
+        ART_GET_EMAIL = 17,
+        ART_DOWNLOAD_CREATION = 18,
+        ART_GET_DOWNLOADED_CREATION_INFO = 19,
+        ART_CLOSE_CREDIT_SCREEN = 20,
     };
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
@@ -4597,30 +4597,30 @@ inline CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUES
     }
     AsyncModRequest* request;
     switch (aType) {
-    case kCategorySearch:
+    case ART_CATEGORY_REFRESH:
         request = new CategorySearchRequest(aType, aID, aAffectedContent);
         break;
-    case kBundleChildren:
+    case ART_GET_BUNDLE_CHILDREN:
         request = new BundleChildrenRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest10:
-    case kRequest11:
-    case kRequest12:
-    case kRequest19:
+    case ART_PURCHASE_MOD:
+    case ART_UPDATE_MOD_AFTER_PURCHASE:
+    case ART_GET_CREATION:
+    case ART_GET_DOWNLOADED_CREATION_INFO:
         request = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
     case ART_UPDATE_WALLET:
-    case kRequest16:
-    case kRequest20:
+    case ART_ACCEPT_LEGAL_DOC:
+    case ART_CLOSE_CREDIT_SCREEN:
         request = new GetIntRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest6:
+    case ART_CREATE_QUICK_ACCT:
         request = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
         break;
-    case kRequest17:
+    case ART_GET_EMAIL:
         request = new StringStringRequest(aType, aID, aAffectedContent);
         break;
-    case kDownloadCreation:
+    case ART_DOWNLOAD_CREATION:
         request = new DownloadCreationRequest(aType, aID, aAffectedContent);
         break;
     default:
@@ -4881,7 +4881,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*,
 
 struct Value {
     ObjectInterface* pObjectInterface;
-    enum ValueType { Undefined, Int = 3, StringType = 6, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
+    enum ValueType { Object, Int = 3, UInt64 = 6, Boolean = 2, UInt32 = 4, Int64 = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
         bool boolean;
@@ -4894,7 +4894,7 @@ struct Value {
     } mValue;
     void* DataAux;
 
-    Value() : pObjectInterface(0), type(Undefined) {}
+    Value() : pObjectInterface(0), type(Object) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     const char* String() const { return IsManaged() ? *mValue.managedString : mValue.string; }
@@ -4912,7 +4912,7 @@ struct Value {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
             pObjectInterface = 0;
         }
-        type = Undefined;
+        type = Object;
     }
 };
 
@@ -4971,7 +4971,7 @@ void CreationClub_DownloadCreation(Value* mod) {
         mod->Get("fileSizeUpper", fileSizeUpperVal);
         mod->Get("fileSizeLower", fileSizeLowerVal);
         uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.mValue.integer) << 32) | fileSizeLowerVal.mValue.integer;
-        if (contentIdVal.Type() == Value::StringType &&
+        if (contentIdVal.Type() == Value::UInt64 &&
             projectIdVal.Type() == Value::Int && projectIdVal.mValue.signedInteger > -1 &&
             branchIdVal.Type() == Value::Int && branchIdVal.mValue.signedInteger > -1 && size) {
             FixedString path;
@@ -5834,21 +5834,21 @@ namespace CreationClub {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned (the request type each
     // one makes)
     enum ASYNC_REQUEST_TYPE : unsigned int {
-        kRequest6 = 6,
+        ART_CREATE_QUICK_ACCT = 6,
         ART_GET_CREATION_CATEGORIES = 7,
         ART_UPDATE_WALLET = 8,
-        kCategorySearch = 9,
-        kRequest10 = 10,
-        kRequest11 = 11,
-        kRequest12 = 12,
-        kBundleChildren = 13,
-        kRequest14 = 14,
-        kRequest15 = 15,
-        kRequest16 = 16,
-        kRequest17 = 17,
-        kDownloadCreation = 18,
-        kRequest19 = 19,
-        kRequest20 = 20,
+        ART_CATEGORY_REFRESH = 9,
+        ART_PURCHASE_MOD = 10,
+        ART_UPDATE_MOD_AFTER_PURCHASE = 11,
+        ART_GET_CREATION = 12,
+        ART_GET_BUNDLE_CHILDREN = 13,
+        ART_DOWNLOAD_THUMBNAIL = 14,
+        ART_DOWNLOAD_DETAILED_IMAGE = 15,
+        ART_ACCEPT_LEGAL_DOC = 16,
+        ART_GET_EMAIL = 17,
+        ART_DOWNLOAD_CREATION = 18,
+        ART_GET_DOWNLOADED_CREATION_INFO = 19,
+        ART_CLOSE_CREDIT_SCREEN = 20,
     };
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
@@ -5946,30 +5946,30 @@ CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUEST_TYPE 
     }
     AsyncModRequest* request;
     switch (aType) {
-    case kCategorySearch:
+    case ART_CATEGORY_REFRESH:
         request = new CategorySearchRequest(aType, aID, aAffectedContent);
         break;
-    case kBundleChildren:
+    case ART_GET_BUNDLE_CHILDREN:
         request = new BundleChildrenRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest10:
-    case kRequest11:
-    case kRequest12:
-    case kRequest19:
+    case ART_PURCHASE_MOD:
+    case ART_UPDATE_MOD_AFTER_PURCHASE:
+    case ART_GET_CREATION:
+    case ART_GET_DOWNLOADED_CREATION_INFO:
         request = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
     case ART_UPDATE_WALLET:
-    case kRequest16:
-    case kRequest20:
+    case ART_ACCEPT_LEGAL_DOC:
+    case ART_CLOSE_CREDIT_SCREEN:
         request = new GetIntRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest6:
+    case ART_CREATE_QUICK_ACCT:
         request = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
         break;
-    case kRequest17:
+    case ART_GET_EMAIL:
         request = new StringStringRequest(aType, aID, aAffectedContent);
         break;
-    case kDownloadCreation:
+    case ART_DOWNLOAD_CREATION:
         request = new DownloadCreationRequest(aType, aID, aAffectedContent);
         break;
     default:
@@ -7779,7 +7779,7 @@ BSContainer::ForEachResult lambda_b1f9f1be5bfa667e5816c3fc5490d7a8::operator()(c
 // @f4 0x140b58700  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_056534fd {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -7806,7 +7806,7 @@ struct DeleteCreationFile {
     const char *pExtension = strrchr(apPath, '.');
     if (pExtension && _stricmp(pExtension, ".ckm") == 0)
       BSSystemFile::DeleteFile(apPath);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
   }
 };
 
@@ -7832,11 +7832,11 @@ public:
 BSContainer::ForEachResult BSSystemDir::ForEachFile(const char *apPath,
                                                       DeleteCreationFile arFunctor,
                                                       bool abRecurse) {
-  BSContainer::ForEachResult result = BSContainer::kContinue;
+  BSContainer::ForEachResult result = BSContainer::Continue;
   BSSystemDir systemDir(apPath);
   if (systemDir.eLastError == BSSystemFile::kErrorNone) {
     bool bcompleted = false;
-    while (result == BSContainer::kContinue && !bcompleted &&
+    while (result == BSContainer::Continue && !bcompleted &&
            systemDir.eLastError == BSSystemFile::kErrorNone) {
       if (systemDir.NextEntry(bcompleted) == BSSystemFile::kErrorNone && !bcompleted) {
         const bool bIsDirectory = (systemDir.FindData_.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;

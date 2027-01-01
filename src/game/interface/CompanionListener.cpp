@@ -1295,8 +1295,8 @@ void BSTEventSource_CompanionMenuEnabled::BSTEventSource_CompanionMenuEnabled_No
 namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1338,7 +1338,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::Process
         BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent
 

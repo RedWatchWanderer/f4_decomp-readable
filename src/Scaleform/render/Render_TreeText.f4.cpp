@@ -161,8 +161,8 @@ public:
     enum Alignment
     {
         Align_Left = 0,
-        Align_Center = 1,
-        Align_Right = 2,
+        Align_Right = 1,
+        Align_Center = 2,
         Align_Justify = 3
     };
 
@@ -182,7 +182,7 @@ TreeText::Alignment TreeText::GetAlignment() const
         Text::ParagraphFormat parafmt;
         pslot->pTextObject->pStyledText->GetTextAndParagraphFormat(0, &parafmt, 0, static_cast<uint64_t>(-1));
 
-        Alignment alignment = Align_Center;
+        Alignment alignment = Align_Right;
         if (parafmt.Flags & 1)
         {
             switch ((parafmt.Flags >> 9) & 3)
@@ -193,7 +193,7 @@ TreeText::Alignment TreeText::GetAlignment() const
                 alignment = Align_Justify;
                 break;
             case 3:
-                alignment = Align_Right;
+                alignment = Align_Center;
                 break;
             default:
                 alignment = Align_Left;

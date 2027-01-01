@@ -1193,8 +1193,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1267,13 +1267,13 @@ BSContainer::ForEachResult InventoryItemArray::BSTArray_BGSInventoryItem_BSTArra
         do
         {
             result = functor(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++it;
         } while (it != last);
         return result;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415
 
@@ -1310,7 +1310,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_ea6bc415(void* arFunctor)
 // @f4 0x140b83f50  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_34c92a66 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESBoundObject {};
@@ -1480,7 +1480,7 @@ struct HolotapeVisitor {
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                 current.spStackData->spExtra->GetOriginalReference(), originalReference);
         }
-        return uniqueID == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return uniqueID == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -1489,7 +1489,7 @@ struct lambda_34c92a667274eb1602739241884cb969 {
     const HolotapeVisitor& visitor;
 
     BSContainer::ForEachResult operator()(const ContainerObject* entry) const {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (entry) {
             unsigned int count = entry->i_count;
             BGSInventoryItem& current = item;
@@ -1507,10 +1507,10 @@ template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
     using namespace BSContainer;
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
         result = arFunc(pContainerObjectsA[i]);
-        if (result != kContinue)
+        if (result != Continue)
             i = uiNumContainerObjects;
     }
     return result;

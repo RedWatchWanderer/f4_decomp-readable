@@ -208,7 +208,7 @@ struct hknpCompressedMeshShapeTree
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 struct hknpCollisionDispatchType
@@ -355,8 +355,8 @@ class hknpShape : public hkReferencedObject
 		{
 			IS_CONVEX_SHAPE = 1 << 0,
 			IS_CONVEX_POLYTOPE_SHAPE = 1 << 1,
-			IS_TRIANGLE_OR_QUAD_SHAPE = 1 << 4,
-			IS_SPHERE_SHAPE = 1 << 8
+			USE_SINGLE_POINT_MANIFOLD = 1 << 4,
+			USE_SMALL_FACE_INDICES = 1 << 8
 		};
 
 		enum ScaleMode
@@ -409,7 +409,7 @@ class hknpSphereShape : public hknpConvexShape
 	public:
 
 		__forceinline hknpSphereShape(hkVector4fParameter center, hkReal radius)
-		:	hknpConvexShape(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE, 4, radius, sizeof(hknpSphereShape))
+		:	hknpConvexShape(IS_CONVEX_SHAPE | USE_SINGLE_POINT_MANIFOLD | USE_SMALL_FACE_INDICES, 4, radius, sizeof(hknpSphereShape))
 		{
 			hkcdVertex* vertices = getVertices();
 			vertices[0] = static_cast<const hkcdVertex&>(center);

@@ -105,7 +105,7 @@ class ExtraDataList
   public:
     enum CLEAR_FOR
     {
-        CLEAR_FOR_NONE,
+        CF_CONTAINER,
         CF_REFERENCE
     };
     void CopyList(const ExtraDataList* apSource);

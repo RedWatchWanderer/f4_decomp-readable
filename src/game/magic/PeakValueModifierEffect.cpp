@@ -616,8 +616,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -718,7 +718,7 @@ struct PeakLambda {
     void* __this;
     ActiveEffect** prelative;
 };
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 struct BSTSmartPointer_ActiveEffect {
     ActiveEffect* pPtr;
     ActiveEffect* get() const // inlined accessor

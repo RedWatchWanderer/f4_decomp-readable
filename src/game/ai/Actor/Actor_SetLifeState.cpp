@@ -129,15 +129,15 @@ struct RadioReceiverData {
 }
 
 enum ACTOR_LIFE_STATE {
-    ACTOR_LIFE_ALIVE = 0,
-    ACTOR_LIFE_DYING = 1,
-    ACTOR_LIFE_DEAD = 2,
-    ACTOR_LIFE_UNCONSCIOUS = 3,
-    ACTOR_LIFE_REANIMATE = 4,
-    ACTOR_LIFE_RECYCLE = 5,
-    ACTOR_LIFE_RESTRAINED = 6,
-    ACTOR_LIFE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_BLEEDOUT = 8
+    ACTOR_LIFE_STATE_ALIVE = 0,
+    ACTOR_LIFE_STATE_DYING = 1,
+    ACTOR_LIFE_STATE_DEAD = 2,
+    ACTOR_LIFE_STATE_UNCONSCIOUS = 3,
+    ACTOR_LIFE_STATE_REANIMATE = 4,
+    ACTOR_LIFE_STATE_RECYCLE = 5,
+    ACTOR_LIFE_STATE_RESTRAINED = 6,
+    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7,
+    ACTOR_LIFE_STATE_BLEEDOUT = 8
 };
 
 struct MemoryContextTracker {
@@ -273,14 +273,14 @@ void TESObjectREFR_ReenableInputForPlayer(TESObjectREFR* apRef);
 // src: PC_PDB_2019 0x140d98580
 void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
     if (CanGoDown()) {
-        if (aeLifeState == ACTOR_LIFE_DYING || aeLifeState == ACTOR_LIFE_DEAD)
-            aeLifeState = ACTOR_LIFE_ESSENTIAL_DOWN;
+        if (aeLifeState == ACTOR_LIFE_STATE_DYING || aeLifeState == ACTOR_LIFE_STATE_DEAD)
+            aeLifeState = ACTOR_LIFE_STATE_ESSENTIAL_DOWN;
     }
-    if (nLifeState == ACTOR_LIFE_ALIVE && (aeLifeState == ACTOR_LIFE_DYING || aeLifeState == ACTOR_LIFE_DEAD || aeLifeState == ACTOR_LIFE_ESSENTIAL_DOWN)) {
+    if (nLifeState == ACTOR_LIFE_STATE_ALIVE && (aeLifeState == ACTOR_LIFE_STATE_DYING || aeLifeState == ACTOR_LIFE_STATE_DEAD || aeLifeState == ACTOR_LIFE_STATE_ESSENTIAL_DOWN)) {
         MemoryContextTracker kTracker(0x4a);
         ActorMover_ClearPath(GetCurrentActorMover());
     }
-    if (aeLifeState == ACTOR_LIFE_DEAD) {
+    if (aeLifeState == ACTOR_LIFE_STATE_DEAD) {
         if (pCurrentProcess)
             AIProcess_CloseEyesInstantly(pCurrentProcess, *this);
         ExtraDataList_EndCreatureAwakeSound(spExtraList.pPtr);
@@ -289,7 +289,7 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
             RadioManager::UnregisterRadioReceiver(*this);
         BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
     }
-    if (aeLifeState != ACTOR_LIFE_ALIVE && pCurrentProcess && pCurrentProcess->ucProcessLevel == 0) {
+    if (aeLifeState != ACTOR_LIFE_STATE_ALIVE && pCurrentProcess && pCurrentProcess->ucProcessLevel == 0) {
         int estate = AIProcess_GetFadeState(pCurrentProcess);
         if (estate == 3 || estate == 4)
             AIProcess_FadeIn(pCurrentProcess, this, false);
@@ -299,10 +299,10 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
     ACTOR_LIFE_STATE eoldstate = static_cast<ACTOR_LIFE_STATE>(nLifeState);
     static_cast<ActorState*>(this)->nLifeState = aeLifeState;
     ACTOR_LIFE_STATE enewState = static_cast<ACTOR_LIFE_STATE>(this->nLifeState);
-    if (eoldstate != enewState && (eoldstate != ACTOR_LIFE_DEAD || enewState == ACTOR_LIFE_DYING) && enewState != ACTOR_LIFE_DEAD) {
-        bool bWasBleedout = eoldstate == ACTOR_LIFE_ESSENTIAL_DOWN || eoldstate == ACTOR_LIFE_BLEEDOUT;
-        bool bshouldBleedout = enewState == ACTOR_LIFE_ESSENTIAL_DOWN || enewState == ACTOR_LIFE_BLEEDOUT;
-        if (enewState == ACTOR_LIFE_DYING && bWasBleedout && pCurrentProcess)
+    if (eoldstate != enewState && (eoldstate != ACTOR_LIFE_STATE_DEAD || enewState == ACTOR_LIFE_STATE_DYING) && enewState != ACTOR_LIFE_STATE_DEAD) {
+        bool bWasBleedout = eoldstate == ACTOR_LIFE_STATE_ESSENTIAL_DOWN || eoldstate == ACTOR_LIFE_STATE_BLEEDOUT;
+        bool bshouldBleedout = enewState == ACTOR_LIFE_STATE_ESSENTIAL_DOWN || enewState == ACTOR_LIFE_STATE_BLEEDOUT;
+        if (enewState == ACTOR_LIFE_STATE_DYING && bWasBleedout && pCurrentProcess)
             AIProcess_SetDyingFromBleedout(pCurrentProcess, true);
         if (bWasBleedout != bshouldBleedout) {
             if (bWasBleedout && pCurrentProcess)
@@ -315,7 +315,7 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
                 if (bshouldBleedout) {
                     NiPointer<TESObjectREFR> spthis = GetSmartPointerFromHandle(TESObjectREFR_GetHandle());
                     TESObjectREFR_Events::SendEnterBleedout(spthis);
-                    if (enewState == ACTOR_LIFE_ESSENTIAL_DOWN) {
+                    if (enewState == ACTOR_LIFE_STATE_ESSENTIAL_DOWN) {
                         TESActorBase* pBase = reinterpret_cast<TESActorBase*>(data.pObjectReference);
                         float fDivisor = fBleedoutRate_uValue_str;
                         Actor_SetBleedoutRate(this, AiFormulas::CalcBleedoutHealth(this, pBase, pBase->pClass) / fDivisor);

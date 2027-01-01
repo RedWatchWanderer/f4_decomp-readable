@@ -77,9 +77,9 @@ enum CHUNK_ID {
   PTRN_ID = 0x4e525450,
   STCP_ID = 0x50435453,
   IMSP_ID = 0x50534d49,
-  WGDR_ID = 0x52444757,
+  GDRD_ID = 0x52444757,
   OBLT_ID = 0x544c424f,
-  TX00_ID = 0x58543030
+  _0TX_ID = 0x58543030
 };
 
 enum ENUM_FORM_ID { WEATHER_ID = 0x39 };
@@ -583,7 +583,7 @@ bool TESWeather::Load(TESFile *apFile) {
         pImageSpace[i] = reinterpret_cast<TESImageSpace *>(static_cast<uintptr_t>(uiimageSpaceIDsA[i]));
       break;
     }
-    case WGDR_ID: {
+    case GDRD_ID: {
       unsigned int godRaysIDsA[8];
       apFile->GetChunkData(godRaysIDsA, sizeof(godRaysIDsA));
       for (unsigned int i = 0; i < 8; ++i)
@@ -591,7 +591,7 @@ bool TESWeather::Load(TESFile *apFile) {
       break;
     }
     default: {
-      unsigned int uiLayer = uiChunk - TX00_ID;
+      unsigned int uiLayer = uiChunk - _0TX_ID;
       if (uiLayer <= 31) {
         TESTexture::LoadTextureChunk(&cloudTexture[uiLayer], apFile);
         uienables |= 1 << uiLayer;

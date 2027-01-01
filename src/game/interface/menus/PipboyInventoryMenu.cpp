@@ -1268,7 +1268,7 @@ struct Value
     enum Type
     {
         UnsignedInteger = 4,
-        String = 6,
+        Bool = 6,
         DisplayObject = 10,
         Managed = 0x40,
         TypeMask = 0x8f
@@ -1521,7 +1521,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Pipbo
             const char* text = BSFixedStringCS_QString(nameSource);
             nameValue.pObjectInterface = 0;
             nameValue.mValue.string = text;
-            nameValue.type = Value::String;
+            nameValue.type = Value::Bool;
             SetMember(newItemObj, PipboyInventoryMenu_ScaleformTextKeySC, nameValue);
             if (static_cast<uint8_t>(nameValue.type >> 6) & 1)
             {
@@ -1569,7 +1569,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Pipbo
                     const char* text = BSFixedStringCS_QString(nameSource);
                     value.pObjectInterface = 0;
                     value.mValue.string = text;
-                    value.type = Value::String;
+                    value.type = Value::Bool;
                     SetMember(result, PipboyInventoryMenu_ScaleformTextKeySC, value);
                     if (static_cast<uint8_t>(value.type >> 6) & 1)
                     {

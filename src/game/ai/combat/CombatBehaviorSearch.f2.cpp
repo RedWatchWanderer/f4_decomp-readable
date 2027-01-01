@@ -7080,12 +7080,12 @@ class CombatPathingGoalPolicy
 public:
     enum RESULT
     {
-        RESULT_NONE,
+        NONE,
         RESULT_GOAL,
-        RESULT_PARTIAL_GOAL,
-        RESULT_UPDATE_HEURISTIC,
-        RESULT_CONTINUE,
-        RESULT_WAYPOINT
+        ALTERNATE_GOAL,
+        POTENTIAL_GOAL,
+        SPLIT,
+        WAYPOINT
     };
 };
 
@@ -7123,16 +7123,16 @@ template <>
 bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode)
 {
     CombatPathingGoalPolicy::RESULT eResult = IsGoal(apNode->NodeData);
-    if (eResult == CombatPathingGoalPolicy::RESULT_WAYPOINT)
+    if (eResult == CombatPathingGoalPolicy::WAYPOINT)
     {
         AddWaypoint(apNode);
         BuildPathStart();
     }
-    else if (eResult == CombatPathingGoalPolicy::RESULT_PARTIAL_GOAL)
+    else if (eResult == CombatPathingGoalPolicy::ALTERNATE_GOAL)
     {
         pGoalNode = apNode;
     }
-    else if (eResult == CombatPathingGoalPolicy::RESULT_UPDATE_HEURISTIC)
+    else if (eResult == CombatPathingGoalPolicy::POTENTIAL_GOAL)
     {
         AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* goalNode = pCurrentNode;
         CombatNavmeshSearchNode& rData = goalNode->NodeData;
@@ -7343,12 +7343,12 @@ public:
 class CombatPathingGoalPolicy {
 public:
     enum RESULT {
-        RESULT_NONE = 0,
-        RESULT_GOAL = 1,
-        RESULT_ALTERNATE = 2,
-        RESULT_RETRY = 3,
-        RESULT_SKIP = 4,
-        RESULT_WAYPOINT = 5
+        NONE = 0,
+        GOAL = 1,
+        ALTERNATE_GOAL = 2,
+        POTENTIAL_GOAL = 3,
+        SPLIT = 4,
+        WAYPOINT = 5
     };
     CombatNavmeshSearch* pSearch;
     __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
@@ -7392,7 +7392,7 @@ public:
     bool CheckAngle(const NiPoint3& arLocation) const;
     __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const {
         if (arNode.ucGoalIndex != 1 && !CheckAngle(arNode.Location)) {
-            return RESULT_NONE;
+            return NONE;
         }
         return CombatPathingGoalPolicyFindCover::IsGoal(arNode);
     }
@@ -7471,16 +7471,16 @@ class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLo
 public:
     NiPointer<CombatChargingSearchData> spSearchData;
     __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = RESULT_NONE;
+        RESULT res = NONE;
         if (spTargetLocationSearch.m_pObject) {
             if (spTargetLocationSearch.m_pObject->eState != 3) {
-                return RESULT_NONE;
+                return NONE;
             }
-            res = RESULT_GOAL;
+            res = GOAL;
         } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? RESULT_GOAL : RESULT_NONE;
+            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
         }
-        if (res == RESULT_GOAL) {
+        if (res == GOAL) {
             spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
         }
         return res;
@@ -7491,16 +7491,16 @@ class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLoc
 public:
     NiPointer<CombatFlankingSearchData> spSearchData;
     __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = RESULT_NONE;
+        RESULT res = NONE;
         if (spTargetLocationSearch.m_pObject) {
             if (spTargetLocationSearch.m_pObject->eState != 3) {
-                return RESULT_NONE;
+                return NONE;
             }
-            res = RESULT_GOAL;
+            res = GOAL;
         } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? RESULT_GOAL : RESULT_NONE;
+            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
         }
-        if (res == RESULT_GOAL) {
+        if (res == GOAL) {
             spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
         }
         return res;
@@ -7518,18 +7518,18 @@ template <>
 bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>::IsGoalNode(
     const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode) {
     CombatPathingGoalPolicy::RESULT res = CombatPathingGoalPolicyInvestigateLocation::IsGoal(apNode->NodeData);
-    if (res == CombatPathingGoalPolicy::RESULT_WAYPOINT) {
+    if (res == CombatPathingGoalPolicy::WAYPOINT) {
         AddWaypoint(apNode);
         BuildPathStart();
-    } else if (res == CombatPathingGoalPolicy::RESULT_ALTERNATE) {
+    } else if (res == CombatPathingGoalPolicy::ALTERNATE_GOAL) {
         pAlternateGoalNode = apNode;
-    } else if (res == CombatPathingGoalPolicy::RESULT_RETRY) {
+    } else if (res == CombatPathingGoalPolicy::POTENTIAL_GOAL) {
         StarNode* goalNode = pLastSearchedNode;
         if (CombatPathingGoalPolicyInvestigateLocation::RetryGoal(goalNode->NodeData, goalNode->fHeuristic)) {
             SearchQueue.AddNode(goalNode);
         }
     }
-    return res == CombatPathingGoalPolicy::RESULT_GOAL;
+    return res == CombatPathingGoalPolicy::GOAL;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyStandard
 

@@ -148,7 +148,7 @@ public:
   virtual IMovementMotionDrivenControl *GetInterface(const BSFixedString &arName);
 };
 
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 extern float VATS_GetUpdateMult(VATS const *self, class TESObjectREFR const *apUpdatingRef);
 extern bhkCharacterController *AIProcess_GetCharController(AIProcess *self);
 extern void NiQuaternion_ToRotation(NiQuaternion const *self, NiMatrix3 &rot);
@@ -386,5 +386,5 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
       AIProcess_SetAnimationSpeed(AsActor()->pCurrentProcess, fanimationSpeed);
     }
   }
-  return kContinue;
+  return Continue;
 }

@@ -138,7 +138,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -327,7 +327,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;

@@ -3197,8 +3197,8 @@ namespace ns_BSNavmesh_FindNextSphereIntersectingEdge {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 enum ANGLE_DIRECTION {
-    ANGLE_DIRECTION_CW = 0,
-    ANGLE_DIRECTION_CCW = 1
+    AD_CCW = 0,
+    AD_CW = 1
 };
 
 static inline float AbsFloat(float afVal) {
@@ -3219,7 +3219,7 @@ struct Segment {
 namespace BSNavMeshInternal {
     enum FIND_SPHERE_INTERSECTING_EDGE {
         FSIE_NONE = 0,
-        FSIE_FOUND = 1
+        FSIE_EDGE = 1
     };
 
     struct FSIEResult {
@@ -3295,7 +3295,7 @@ void BSNavmesh::FindNextSphereIntersectingEdge(
         edgeVerts[v].z = pVertices[static_cast<const BSNavmeshTriangle*>(Triangles.data)[ausTri].ausVertices[v]].Location.z;
     }
 
-    int iStep = (aDirection != ANGLE_DIRECTION_CW) ? 2 : 1;
+    int iStep = (aDirection != AD_CCW) ? 2 : 1;
     int iEdge = aiIgnoreEdge;
 
     for (int i = 0; i < 4; ++i) {
@@ -3311,7 +3311,7 @@ void BSNavmesh::FindNextSphereIntersectingEdge(
                 arResult.Angle.fCos = results.Results[0].CircleParam.fCos;
                 arResult.Angle.fSin = results.Results[0].CircleParam.fSin;
                 arResult.iEdge = iEdge;
-                arResult.eType = BSNavMeshInternal::FSIE_FOUND;
+                arResult.eType = BSNavMeshInternal::FSIE_EDGE;
             }
             break;
 
@@ -3324,7 +3324,7 @@ void BSNavmesh::FindNextSphereIntersectingEdge(
         case 4: {
             int iIndex = 0;
             if (i == 0) {
-                if (aDirection == ANGLE_DIRECTION_CW) {
+                if (aDirection == AD_CCW) {
                     iIndex = (results.Results[0].fSegmentParam > results.Results[1].fSegmentParam) ? 0 : 1;
                 } else {
                     iIndex = (results.Results[1].fSegmentParam > results.Results[0].fSegmentParam) ? 0 : 1;
@@ -3335,10 +3335,10 @@ void BSNavmesh::FindNextSphereIntersectingEdge(
                     arResult.Angle.fCos = results.Results[iIndex].CircleParam.fCos;
                     arResult.Angle.fSin = results.Results[iIndex].CircleParam.fSin;
                     arResult.iEdge = iEdge;
-                    arResult.eType = BSNavMeshInternal::FSIE_FOUND;
+                    arResult.eType = BSNavMeshInternal::FSIE_EDGE;
                 }
             } else {
-                if (aDirection == ANGLE_DIRECTION_CW) {
+                if (aDirection == AD_CCW) {
                     iIndex = (results.Results[1].fSegmentParam > results.Results[0].fSegmentParam) ? 0 : 1;
                 } else {
                     iIndex = (results.Results[0].fSegmentParam > results.Results[1].fSegmentParam) ? 0 : 1;
@@ -3346,7 +3346,7 @@ void BSNavmesh::FindNextSphereIntersectingEdge(
                 arResult.Angle.fCos = results.Results[iIndex].CircleParam.fCos;
                 arResult.Angle.fSin = results.Results[iIndex].CircleParam.fSin;
                 arResult.iEdge = iEdge;
-                arResult.eType = BSNavMeshInternal::FSIE_FOUND;
+                arResult.eType = BSNavMeshInternal::FSIE_EDGE;
             }
             break;
         }
@@ -4560,8 +4560,8 @@ struct BSTScatterTableEntry {
 };
 
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct RemovePrecutsFunctor {
@@ -4643,8 +4643,8 @@ void BSNavmesh::RemovePrecutsForTriangleRange(unsigned short aStartingTriIndex, 
 
     PrecutIterator it = Precuts.begin();
     BSTScatterTableEntry* end = Precuts.end();
-    ForEachResult result = FOR_EACH_CONTINUE;
-    while (it.pCurrent != end && result == FOR_EACH_CONTINUE) {
+    ForEachResult result = Continue;
+    while (it.pCurrent != end && result == Continue) {
         result = BSNavmesh_lambda_ea94318d_operator_call(&functor, it.pCurrent->Key, it.pCurrent->Value);
         ++it;
     }
@@ -7091,8 +7091,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -7141,9 +7141,9 @@ struct lambda
             Record* pRecord = &pOwner->pRecords[usIndex];
             bFound = true;
             if (pRecord && !(bool)((pRecord->uiFlags >> 5) & 1))
-                return BSContainer::kStop;
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -7154,8 +7154,8 @@ void ShortTable::ForEachImpl<lambda>(const lambda& aFunctor) const
 {
     ShortTable::iterator it = begin();
     const ShortTable::iterator itEnd = end();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (; it != itEnd && eResult == BSContainer::Continue; ++it)
         eResult = aFunctor(*it);
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_b8e29b9d
@@ -7246,8 +7246,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7256,7 +7256,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7293,7 +7293,7 @@ struct SetWork91034c73 {
     BSContainer::ForEachResult operator()(const uint32_t& key)
     {
         data->BSNavmesh_UpdatePrecutState(key, true);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSNavmesh*& data;
@@ -7318,8 +7318,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_91034c73<SetWor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -9987,8 +9987,8 @@ struct AngleSinCos
 
 enum ANGLE_DIRECTION
 {
-    ANGLE_DIRECTION_CW = 0,
-    ANGLE_DIRECTION_CCW = 1
+    AD_CCW = 0,
+    AD_CW = 1
 };
 
 struct SphereEdgeIntersection
@@ -10005,9 +10005,9 @@ struct SphereEdgeIntersection
 bool SphereEdgeIntersection::operator>(const SphereEdgeIntersection& aIntersection) const
 {
     if (!Angle.IsNotEqual(StartAngle))
-        return Dir == ANGLE_DIRECTION_CCW;
+        return Dir == AD_CW;
     if (!aIntersection.Angle.IsNotEqual(StartAngle))
-        return Dir == ANGLE_DIRECTION_CW;
+        return Dir == AD_CCW;
 
     return (Angle - StartAngle) > (aIntersection.Angle - StartAngle);
 }
@@ -10087,7 +10087,7 @@ int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_91034c73_operator_call(Forw
 
 // @f4 0x1424bec50  bspathfinding/BSNavmesh.cpp:4028
 namespace ns_OrphanVertexArray_operator_call {
-namespace BSContainer { enum ForEachResult : uint32_t { kContinue = 1, kStop = 0, kOther = 1 }; }
+namespace BSContainer { enum ForEachResult : uint32_t { kContinue = 1, Stop = 0, Continue = 1 }; }
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -13437,8 +13437,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -13550,8 +13550,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 

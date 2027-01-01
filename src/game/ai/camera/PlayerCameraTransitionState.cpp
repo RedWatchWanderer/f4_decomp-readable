@@ -51,7 +51,7 @@ public:
 
 class PlayerCameraTransitionState {
 public:
-    enum InterpolationType { INTERP_LINEAR = 0 };
+    enum InterpolationType { LINEAR = 0 };
 
     char pad00[0x28];                          // +0x00
     unsigned __int64 uiStartTime;              // +0x28

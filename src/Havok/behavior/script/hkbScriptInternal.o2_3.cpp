@@ -30,7 +30,7 @@ struct lua_State;
 namespace hks {
 struct InternString { char unk00[0x38]; };
 extern InternString hkbInternal_hks_StaticStringCache_s_strings[];
-enum Metamethod { MM0 };
+enum Metamethod { M_MODE };
 struct StructSlot
 {
     InternString* m_name;
@@ -2595,7 +2595,7 @@ namespace hks {
 struct Metatable {};
 
 enum Metamethod : int {
-    METAMETHOD_MODE = 0
+    M_MODE = 0
 };
 
 struct HashTable {
@@ -2627,7 +2627,7 @@ int hkbInternal_hks_getTableWeakness(hkbInternal::lua_State* s, hkbInternal::hks
     hkbInternal::hks::Metatable* meta = table->m_meta;
     if (meta) {
         const hkbInternal::HksObject value =
-            hkbInternal::hks::HKS_METATABLE_GET(s, meta, hkbInternal::hks::METAMETHOD_MODE);
+            hkbInternal::hks::HKS_METATABLE_GET(s, meta, hkbInternal::hks::M_MODE);
         if ((hkbInternal::hks::objectType(value) & 0xf) == 4) {
             const __m128i valueWord = hkbInternal::hks::objectBits(value);
             const uint64_t bits = static_cast<uint64_t>(
@@ -3193,7 +3193,7 @@ struct HksObject {
 namespace hks {
 
 enum Metamethod {
-    MM_INDEX = 1
+    M_INDEX = 1
 };
 
 struct HashTable {
@@ -3399,7 +3399,7 @@ struct HksObject {
 namespace hks {
 
 enum Metamethod {
-    MM_INDEX = 1
+    M_INDEX = 1
 };
 
 struct HashTable {

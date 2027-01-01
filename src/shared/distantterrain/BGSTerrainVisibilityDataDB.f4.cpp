@@ -320,7 +320,7 @@ namespace BSResource {
 
   class EntryDBBaseUtil {
   public:
-    enum TryFailAction { TFA_NONE, TFA_REQUEUE };
+    enum TryFailAction { TFA_NONE, TFA_RELEASE };
     static TryFailAction TryFailEntryAction(EntryBase* apEntry);
   };
 
@@ -408,7 +408,7 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
   ThisTraits::CArgs cargs;
   ThisEntry* pentry;
   while ((pentry = EStreamer.PopBestRequest(cargs)) != 0) {
-    if (TryFailEntryAction((EntryBase*)pentry) == TFA_REQUEUE)
+    if (TryFailEntryAction((EntryBase*)pentry) == TFA_RELEASE)
       ReleaseQueue.Push(pentry);
   }
 }

@@ -809,7 +809,7 @@ struct RenderTargetProperties {
 };
 namespace BSGraphics {
 class Texture;
-enum SetRenderTargetMode { SRTM_CLEAR, Mode1, Mode2, Mode3 };
+enum SetRenderTargetMode { SRTM_CLEAR, SRTM_CLEAR_DEPTH, SRTM_CLEAR_STENCIL, Mode3 };
 enum Usage { DefaultUsage };
 class RenderTargetManager {
 public:

@@ -63,7 +63,7 @@ inline void Lowercase(char* text, unsigned int capacity) {
 }
 
 enum UI_MESSAGE_TYPE { kUpdate = 0 };
-enum UI_MESSAGE_RESULTS { kHandled = 0, kPassOn = 2 };
+enum UI_MESSAGE_RESULTS { UIMR_HANDLED = 0, UIMR_PASS_ON = 2 };
 
 class UIMessage {
 public:
@@ -97,9 +97,9 @@ public:
 
 // src: PC_PDB_2019 0x1412b4ce0
 UI_MESSAGE_RESULTS TitleSequenceMenu::ProcessMessage(UIMessage& arMessage) {
-    UI_MESSAGE_RESULTS result = kPassOn;
+    UI_MESSAGE_RESULTS result = UIMR_PASS_ON;
     if (arMessage.eType == kUpdate && arMessage.GetData()) {
-        result = kHandled;
+        result = UIMR_HANDLED;
         Scaleform::GFx::Value anim;
         const BSUIMessageData& data = *static_cast<const BSUIMessageData*>(arMessage.GetData());
         char pseq[260];

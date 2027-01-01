@@ -4756,7 +4756,7 @@ uint32_t SubgraphIdentifierArrayScrap::AddUninitialized()
 // @f4 0x1401a17c0  shared/misc/BGSInteractionUtils.cpp:580
 namespace ns_InteractionCombatDataCollectFunctor_AnimationEventDataOperator {
 namespace BSContainer {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+enum ForEachResult { Continue = 1, Stop = 0 };
 }
 
 
@@ -4846,7 +4846,7 @@ BSContainer::ForEachResult InteractionCombatDataCollectFunctor::AnimationEventDa
             bSuccess = true;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InteractionCombatDataCollectFunctor_AnimationEventDataOperator
 

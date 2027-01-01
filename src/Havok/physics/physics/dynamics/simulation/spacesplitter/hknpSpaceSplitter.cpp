@@ -307,7 +307,7 @@ class hknpSpaceSplitter : public hkBaseObject
 public:
     enum SpaceSplitterType
     {
-        SST_DYNAMIC = 1
+        TYPE_DYNAMIC = 1
     };
 
     hknpSpaceSplitter(SpaceSplitterType type);
@@ -343,7 +343,7 @@ private:
 
 // src: PC_PDB_2019 0x141777900
 hknpDynamicSpaceSplitter::hknpDynamicSpaceSplitter(int numCells)
-    : hknpSpaceSplitter(SST_DYNAMIC)
+    : hknpSpaceSplitter(TYPE_DYNAMIC)
 {
     m_totalPopulation = 0;
     for (int cell = 0; cell < numCells; ++cell)
@@ -437,7 +437,7 @@ public:
 protected:
     struct Link { hkUint8 m_cellA; hkUint8 m_cellB; };
     hkArray<Link> m_linksSortedForMultithreadedSolving;
-    enum SpaceSplitterType { SINGLE, DYNAMIC, GRID };
+    enum SpaceSplitterType { TYPE_SINGLE, TYPE_DYNAMIC, TYPE_GRID };
     SpaceSplitterType m_type;
     int m_numGridCells;
 };

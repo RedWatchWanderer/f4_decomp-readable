@@ -1530,8 +1530,8 @@ void BipedAnim::AttachToSkeleton(NiNode *apSkeleton, NiAVObject *apSkin,
 namespace ns_BipedAnim_AddMissingBones {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1591,8 +1591,8 @@ public:
 
     template <class TFunctor>
     BSContainer::ForEachResult ForEachChild(const TFunctor& arFunctor) const {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (uint32_t i = 0; eResult == BSContainer::kContinue && i < m_kChildren.GetSize(); ++i) {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (uint32_t i = 0; eResult == BSContainer::Continue && i < m_kChildren.GetSize(); ++i) {
             NiAVObject* pChild = m_kChildren.GetAt(i);
             if (pChild) {
                 eResult = arFunctor(pChild);
@@ -1627,10 +1627,10 @@ inline BSContainer::ForEachResult ForEachBoneArray(
     const BSTArray<T, BSTArrayHeapAllocator>& arArray,
     const TFunctor& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (BSTArrayBoneConstIterator<T> it = BoneArrayBegin(arArray), itEnd = BoneArrayEnd(arArray); it != itEnd; ++it) {
         eResult = arFunctor(*it);
-        if (eResult != BSContainer::kContinue) {
+        if (eResult != BSContainer::Continue) {
             break;
         }
     }
@@ -1694,7 +1694,7 @@ void BipedAnim::AddMissingBones(NiNode* apSkeleton, NiAVObject* apSkin, NiNode* 
         if (pnode) {
             pnode->ForEachChild([&](NiAVObject* apChild) -> BSContainer::ForEachResult {
                 AddMissingBones(apSkeleton, apChild, apParentNode);
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             });
         }
     }
@@ -1709,7 +1709,7 @@ class NiLight;
 class TESObjectREFR;
 class BipedAnim;
 
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
+enum BIPED_OBJECT { BO_NONE = -1 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1936,7 +1936,7 @@ void BipedAnim::AddAddonNodes(NiNode* apClonedFrom, NiNode* apNode, BIPED_OBJECT
     BSXFlags* pbsx = BSXFlags::Find((NiObjectNET*)apClonedFrom);
     if (pbsx)
     {
-        if (apRequester && aeAttachmentType != BIPED_OBJECT_NONE)
+        if (apRequester && aeAttachmentType != BO_NONE)
         {
             if (!apBiped)
                 apBiped = apRequester->GetBiped();
@@ -3699,8 +3699,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3709,7 +3709,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3772,7 +3772,7 @@ struct AddBones61e0ec46 {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
         BipedAnim::AddMissingBones(skeleton, child, root);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     NiNode*& skeleton;
@@ -3783,8 +3783,8 @@ struct AddBones61e0ec46 {
 template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_61e0ec46<AddBones61e0ec46>(AddBones61e0ec46& aFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
         if (pchild) {
             result = aFunctor(pchild);
@@ -3877,8 +3877,8 @@ namespace BSContainer
     // src: PC_PDB_2019 enum type. The enumerator describes completing the traversal.
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3960,14 +3960,14 @@ struct QueueBipedDetach
     BSContainer::ForEachResult operator()(NiAVObject* child) const
     {
         if (!child)
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
 
         const BipedAttachmentExtraData* attachment =
             static_cast<const BipedAttachmentExtraData*>(child->GetExtraData(BSConnectPoint_ChildOrigin_TagS));
         if (attachment && attachment->partID == part.partID && attachment->firstPerson == firstPerson)
             TaskQueueInterface_pInstance->QueueBiped3DDetach(biped->actorRef, child, deferRemoval);
 
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -3986,8 +3986,8 @@ public:
 template <>
 BSContainer::ForEachResult NiNode::ForEachChild<QueueBipedDetach>(const QueueBipedDetach& aFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
     {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
         result = aFunctor(pchild);
@@ -4444,9 +4444,9 @@ struct NiNode : NiAVObject
 
 enum BSVisitControl
 {
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
+    Continue = 0,
+    Stop = 1,
+    SkipChildren = 2
 };
 
 struct Visitor
@@ -4458,23 +4458,23 @@ struct Visitor
         Geometry* geom = obj->IsGeometry();
         if (geom)
             *bretVal = geom->skinInstance != 0;
-        return *bretVal ? kStop : kContinue;
+        return *bretVal ? Stop : Continue;
     }
 };
 
 // src: PC_PDB_2019 0x1401c6c50
 BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(NiAVObject* apAVObject, const Visitor& visitor)
 {
-    BSVisitControl econtrol = kContinue;
+    BSVisitControl econtrol = Continue;
     if (apAVObject) {
         econtrol = visitor(apAVObject);
-        if (econtrol == kSkipChildren) {
-            econtrol = kContinue;
+        if (econtrol == SkipChildren) {
+            econtrol = Continue;
         } else {
             NiNode* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->m_kChildren_m_usSize;
-                for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+                for (unsigned int i = 0; i < icount && econtrol != Stop; ++i)
                     econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(pnode->GetAt(i), visitor);
             }
         }

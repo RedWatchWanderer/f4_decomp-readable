@@ -1042,7 +1042,7 @@ template <class T> struct TopicTable {
     return entries + (hash & (capacity - 1));
   }
 };
-enum CHARISMA_CHALLENGE_DIFFICULTY { ChallengeNone };
+enum CHARISMA_CHALLENGE_DIFFICULTY { CC_CHALLENGE_NONE };
 extern TopicTable<unsigned> AllForcedREFAliasMap_at_8;
 extern TopicTable<CHARISMA_CHALLENGE_DIFFICULTY> AllSpeechChallengeMap_at_8;
 extern TopicTable<TESTopicInfo *> AllParentInfoGroupMap_at_8;
@@ -4947,7 +4947,7 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
 enum CHARISMA_CHALLENGE_SUCCESS {
-    CHARISMA_CHALLENGE_SUCCESS_NONE = -1
+    CC_SUCCESS_NONE = -1
 };
 
 class TESForm {
@@ -6341,7 +6341,7 @@ struct ArrayElementDeleter {
 
 // The result of a speech challenge.  src: modding community (Buffout 4 PDB, name)
 enum CHARISMA_CHALLENGE_SUCCESS {
-    kCHARISMA_CHALLENGE_SUCCESS_NONE
+    CC_SUCCESS_FAIL
 };
 
 // A hash table: topic infos to charisma challenge results.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,

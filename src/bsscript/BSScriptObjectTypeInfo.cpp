@@ -108,13 +108,13 @@ namespace BSScript {
 class ObjectTypeInfo;
 class TypeInfo {
 public:
-    enum class RawType : uint32_t { kObject = 1, kStruct = 7 };
+    enum class RawType : uint32_t { OBJECT = 1, STRUCT = 7 };
 };
 
 // src: RTTI and the modding community script type interface.
 TypeInfo::RawType GetRawType(const ObjectTypeInfo*)
 {
-    return TypeInfo::RawType::kObject;
+    return TypeInfo::RawType::OBJECT;
 }
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetRawType
@@ -1664,7 +1664,7 @@ public:
     T* elems() const { return static_cast<T*>(pBuffer); }
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 extern "C" {
     void BSTArrayBase_ctor(void*);
@@ -1695,7 +1695,7 @@ private:
         ForEachResult operator()(const VariableInfo& variable, size_t) const
         {
             BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(names, variable.name);
-            return kContinue;
+            return Continue;
         }
     };
 
@@ -1768,7 +1768,7 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOutVari
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&builder);
     BSTArrayBase_InitialReserve(&builder, &functor, total, 8);
 
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     if (eLinkedValid == 3) {
         if (pParentTypeInfo)
             result = static_cast<ForEachResult>(BSScript_ObjectTypeInfo_ForEachVariable_MemberArrayBuilderFunctor(pParentTypeInfo, &builder, ::BSScript::ObjectTypeInfo::PARENTS_FIRST));
@@ -1777,7 +1777,7 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOutVari
         VariableInfo* end = variable + uiVariableCount;
         BitReader reader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
         MemberArrayBuilderFunctor collector = {&builder};
-        for (; variable != end && result == kContinue; ++variable) {
+        for (; variable != end && result == Continue; ++variable) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0)
@@ -2019,9 +2019,9 @@ class IComplexType;
 // src: modding community, encoded script type
 class TypeInfo {
 public:
-    enum class RawType : uint32_t { None };
+    enum class RawType : uint32_t { NONE };
 
-    TypeInfo() : bits(0) { rawType = RawType::None; }
+    TypeInfo() : bits(0) { rawType = RawType::NONE; }
 
     union {
         uintptr_t bits;
@@ -2635,8 +2635,8 @@ const char* BSFixedString_QString(const BSFixedString* apString);
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2768,7 +2768,7 @@ struct lambda_35d1acc042f17d463c383fc1615b6c90 {
         bFound = arGroup->sGroupName.pData == asGroupName.pData;
         if (bFound && arGroup->uiUserFlags)
             bHasFlag = (arGroup->uiUserFlags & pThis->GetUserFlagMask(asFlagName, abAllowInvalid)) != 0;
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -2778,10 +2778,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo>, BSTArrayHeapAllocator>::ForEach<lambda_35d1acc042f17d463c383fc1615b6c90>(lambda_35d1acc042f17d463c383fc1615b6c90& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (auto& rElement : *this) {
         eResult = functor(rElement);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -2794,8 +2794,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2910,13 +2910,13 @@ public:
 template <> template <>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<FindPropertyGroupFunctor>(const FindPropertyGroupFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (iterator& cur = it; cur != last; ++cur)
     {
         result = functor(*cur);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
         {
             break;
         }
@@ -2950,7 +2950,7 @@ int BSTArray_ForEach_lambda_dfe4d123(ElementList* list, void* context)
 
 // @f4 0x1426f8a50  bsscript/BSScriptObjectTypeInfo.h:633
 namespace ns_BSScript_ObjectTypeInfo_ForEachProperty_lambda_97faa5de {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 namespace BSScript
 {
@@ -2972,7 +2972,7 @@ namespace BSScript
         const VariableInfo* GetVariableIter() const { return reinterpret_cast<const VariableInfo*>(GetUserFlagIter() + uiUserFlagCount); }
         const InitialValueInfo* GetInitialValueIter() const { return reinterpret_cast<const InitialValueInfo*>(GetVariableIter() + uiVariableCount); }
         const PropertyInfo* GetPropertyIter() const { return reinterpret_cast<const PropertyInfo*>(GetInitialValueIter() + uiInitialValueCount); }
-        enum ParentTraversalOrder { kParentsFirst, kSkipParents, kParentsLast };
+        enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
         template<class F> BSContainer::ForEachResult ForEachProperty(F& visitor, ParentTraversalOrder order) const;
 
         BSFixedString sName;
@@ -3004,18 +3004,18 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(void* names
 template<>
 BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97faa5deb677ac3050ba9713194352dc>(lambda_97faa5deb677ac3050ba9713194352dc& visitor, ParentTraversalOrder order) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
         if (order == kParentsFirst && pParentTypeInfo)
             econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
         const PropertyInfo* pprop = GetPropertyIter();
         const PropertyInfo* pend = pprop + uiPropertyCount;
-        while (pprop != pend && econtinue == BSContainer::kContinue) {
+        while (pprop != pend && econtinue == BSContainer::Continue) {
             BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(visitor.kmyProperties, pprop->sName);
             ++pprop;
-            econtinue = BSContainer::kContinue;
+            econtinue = BSContainer::Continue;
         }
-        if (order == kParentsLast && pParentTypeInfo && econtinue == BSContainer::kContinue)
+        if (order == kParentsLast && pParentTypeInfo && econtinue == BSContainer::Continue)
             econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
     }
     return econtinue;
@@ -3026,8 +3026,8 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97fa
 namespace ns_BSScript_ObjectTypeInfo_ForEachPropertyGroup_lambda_35d1acc0 {
 namespace BSContainer {
     enum ForEachResult {
-        FER_STOP = 0,
-        FER_CONTINUE = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -3056,7 +3056,7 @@ namespace BSScript {
 
         enum ParentTraversalOrder {
             PTO_PARENTS_FIRST = 0,
-            PTO_NO_PARENTS = 1,
+            THIS_TYPE_ONLY = 1,
             PTO_PARENTS_LAST = 2,
         };
 
@@ -3076,13 +3076,13 @@ namespace BSScript {
 // src: PC_PDB_2019 0x1426f8b60 (ObjectTypeInfo::ForEachPropertyGroup<lambda>)
 BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachPropertyGroup(PropertyGroupFunctor& arFunctor, ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == LVS_LINKED_VALID) {
         if (aeTraverseParents == PTO_PARENTS_FIRST && pParentTypeInfo)
             econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
-        if (econtinue == BSContainer::FER_CONTINUE) {
+        if (econtinue == BSContainer::Continue) {
             econtinue = BSTArray_ForEach_lambda_35d1acc0(&kPropertyGroups, arFunctor);
-            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::FER_CONTINUE)
+            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue)
                 econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
         }
     }
@@ -3109,7 +3109,7 @@ enum LinkValidState
 enum ParentTraversalOrder
 {
     kParentsFirst = 0,
-    kThisTypeOnly = 1,
+    THIS_TYPE_ONLY = 1,
     kParentsLast = 2
 };
 
@@ -3228,7 +3228,7 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* arFunctor, Pa
 // @f4 0x1426f8e30  bsscript/BSScriptObjectTypeInfo.h:546
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_MemberHashBuilderFunctor {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace BSStringPool { class Entry; }
@@ -3282,7 +3282,7 @@ struct MemberHashBuilderFunctor;
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentsFirst, kNoParents, kParentsLast };
+    enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
 
     template <class F>
     BSContainer::ForEachResult ForEachVariable(F& arFunctor, ParentTraversalOrder aeTraverseParents) const;
@@ -3329,7 +3329,7 @@ template <class F>
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
     F& arFunctor, ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentsFirst && pParentTypeInfo.pPtr)
             econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsFirst);
@@ -3342,7 +3342,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
         const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(
             static_cast<const char*>(pData) + sizeof(void*) * uiUserFlagCount);
         const VariableInfo* pend = pvar + uiVariableCount;
-        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
+        for (; pvar != pend && econtinue == BSContainer::Continue; ++pvar) {
             uint32_t uiuserFlag = 0;
             if (uiVariableUserFlagCount > 0) {
                 if (uiVariableUserFlagCount < 32) {
@@ -3355,7 +3355,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
             econtinue = BSScript_MemberHashBuilderFunctor_operator_call(arFunctor, pvar->sName, pvar->kType, uiuserFlag, pvar->bConst);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo.pPtr && econtinue == BSContainer::kContinue)
+        if (aeTraverseParents == kParentsLast && pParentTypeInfo.pPtr && econtinue == BSContainer::Continue)
             econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsLast);
     }
     return econtinue;

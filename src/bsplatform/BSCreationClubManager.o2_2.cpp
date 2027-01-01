@@ -58,7 +58,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSCreation;
 
 typedef std::function<void(BNetResult, uint64_t, const BSCreation&)> LocalFn;
@@ -376,7 +376,7 @@ const char* BSPlatform_GetProductName();
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -602,7 +602,7 @@ const char* BSPlatform_GetVirtualCurrencyId();
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -699,7 +699,7 @@ namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlements {
 // src: PC_PDB_2019 0x1425c4a80
 
 namespace BSPlatform {
-enum BNetResult { BNetResult_Success = 0, BNetResult_Error = 1, BNetResult_Cancelled = 2, BNetResult_Failed = 7 };
+enum BNetResult { BNET_SUCCESS = 0, BNET_IN_PROGRESS = 1, BNET_INVALID_REQUEST_ID = 2, BNET_NOT_LOGGED_IN = 7 };
 struct BSBethesdaPlatform;
 struct BSBNetAccountManager;
 struct BSCreationClubManager;
@@ -746,13 +746,13 @@ BNetResult BSCreationClubManager::RefreshBNetEntitlements() throw(...)
                 BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
                 return eresult;
             }
-            return BNetResult_Cancelled;
+            return BNET_INVALID_REQUEST_ID;
         }
     }
     catch (...)
     {
     }
-    return BNetResult_Failed;
+    return BNET_NOT_LOGGED_IN;
 }
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlements
@@ -895,7 +895,7 @@ const char* BSPlatform_GetProductName();
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -992,7 +992,7 @@ namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements {
 // src: PC_PDB_2019 0x1425c4d70
 
 namespace BSPlatform {
-enum BNetResult { BNetResult_Success = 0, BNetResult_Error = 1, BNetResult_Cancelled = 2, BNetResult_Failed = 7 };
+enum BNetResult { BNET_SUCCESS = 0, BNET_IN_PROGRESS = 1, BNET_INVALID_REQUEST_ID = 2, BNET_NOT_LOGGED_IN = 7 };
 struct BSBethesdaPlatform;
 struct BSBNetAccountManager;
 struct BSCreationClubManager;
@@ -1039,13 +1039,13 @@ BNetResult BSCreationClubManager::RefreshSteamEntitlements() throw(...)
                 BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
                 return eresult;
             }
-            return BNetResult_Cancelled;
+            return BNET_INVALID_REQUEST_ID;
         }
     }
     catch (...)
     {
     }
-    return BNetResult_Failed;
+    return BNET_NOT_LOGGED_IN;
 }
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements
@@ -1138,10 +1138,10 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    kSuccess = 0,
-    kError = 2,
-    kDefault = 4,
-    kNotLoggedIn = 7
+    BNET_SUCCESS = 0,
+    BNET_INVALID_REQUEST_ID = 2,
+    BNET_UNKNOWN_ERROR = 4,
+    BNET_NOT_LOGGED_IN = 7
 };
 
 class BSBethesdaPlatform
@@ -1219,10 +1219,10 @@ uint64_t BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_uchar(
 // src: PC_PDB_2019 0x1425c4f40
 BSPlatform::BNetResult BSPlatform::BSCreationClubManager::RefreshSteamEntitlements(unsigned char* apAppTicket, unsigned __int64 auiTicketSize)
 {
-    BNetResult eresult = kDefault;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
     if (!pParent || !pParent->bInitialized || !pAccountManager || !pAccountManager->IsLoggedIn(true))
     {
-        return kNotLoggedIn;
+        return BNET_NOT_LOGGED_IN;
     }
 
     EntitlementCapture capture = { &eresult };
@@ -1232,7 +1232,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::RefreshSteamEntitlemen
         pParent->FlushRequest(uirequestId);
         return eresult;
     }
-    return kError;
+    return BNET_INVALID_REQUEST_ID;
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements_uchar
 
@@ -1417,7 +1417,7 @@ void bnet_impl_Observer_Release(void*);
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSCreation;
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> LocalFn;
 
@@ -1610,10 +1610,10 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    kSuccess = 0,
-    kError = 2,
-    kDefault = 4,
-    kNotInitialized = 6
+    BNET_SUCCESS = 0,
+    BNET_INVALID_REQUEST_ID = 2,
+    BNET_UNKNOWN_ERROR = 4,
+    BNET_NOT_INITIALIZED = 6
 };
 
 class BSBethesdaPlatform
@@ -1713,10 +1713,10 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetCategoriesList(
     BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arCategoriesOut,
     bool abUseCacheIfAvailable)
 {
-    BNetResult eresult = kDefault;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
     BSStringT<char, -1, DynamicMemoryManagementPol>* pData =
         static_cast<BSStringT<char, -1, DynamicMemoryManagementPol>*>(arCategoriesOut.data);
-    BNetResult eReturn = kSuccess;
+    BNetResult eReturn = BNET_SUCCESS;
     if (pData)
     {
         uint32_t uiCount = arCategoriesOut.size;
@@ -1742,13 +1742,13 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetCategoriesList(
             }
             else
             {
-                eReturn = kError;
+                eReturn = BNET_INVALID_REQUEST_ID;
             }
         }
     }
     else
     {
-        eReturn = kNotInitialized;
+        eReturn = BNET_NOT_INITIALIZED;
     }
     return eReturn;
 }
@@ -1782,7 +1782,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -1986,8 +1986,8 @@ namespace BSPlatform
 
 enum BNetResult
 {
-    BNET_RESULT_OK = 0,
-    BNET_RESULT_FAILED = 6
+    BNET_SUCCESS = 0,
+    BNET_NOT_INITIALIZED = 6
 };
 
 class BSBNetAccountManager;
@@ -2015,10 +2015,10 @@ BNetResult BSCreationClubManager::GetCategoriesListCached(BSTArray<BSStringT<cha
 {
     arCategoriesOut.Clear();
 
-    BNetResult eResult = BNET_RESULT_OK;
+    BNetResult eResult = BNET_SUCCESS;
     if (!pParent || pParent->bInitialized == 0)
     {
-        eResult = BNET_RESULT_FAILED;
+        eResult = BNET_NOT_INITIALIZED;
     }
     else
     {
@@ -2159,7 +2159,7 @@ extern uint8_t bnet_VCCS_Catalog_IncludeFulfillments;
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -2255,7 +2255,7 @@ uint64_t BSCreationClubManager::GetVccsCatalogItemEntitlementListAsync(const cha
 // @f4 0x1425c7290  bsplatform/BSCreationClubManager.cpp:1578
 namespace ns_BSPlatform_BSCreationClubManager_GetBundleChildCreations {
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_SUCCESS = 0, BNET_RESULT_INVALID_PARAMETER = 4 };
+enum BNetResult { BNET_SUCCESS = 0, BNET_UNKNOWN_ERROR = 4 };
 
 class BSCreation {
 public:
@@ -2357,13 +2357,13 @@ BSPlatform::BNetResult BSCreationClubManager::GetBundleChildCreations(const char
 {
     arCreationsOut.Clear();
     if (!pParent || !pParent->bInitialized || !apCatalogItemId || !*apCatalogItemId)
-        return BSPlatform::BNET_RESULT_INVALID_PARAMETER;
+        return BSPlatform::BNET_UNKNOWN_ERROR;
     UIntArray entitlementIdList;
     BSPlatform::BNetResult eresult = GetVccsCatalogItemEntitlementList(apCatalogItemId, &entitlementIdList);
-    if (eresult == BSPlatform::BNET_RESULT_SUCCESS && entitlementIdList.size > 0) {
+    if (eresult == BSPlatform::BNET_SUCCESS && entitlementIdList.size > 0) {
         CreationArray creations;
         eresult = GetCreationsListFromVccsEntitlements(&entitlementIdList, &creations);
-        if (eresult == BSPlatform::BNET_RESULT_SUCCESS) {
+        if (eresult == BSPlatform::BNET_SUCCESS) {
             BSTArrayIterator_BSPlatform_BSCreation it;
             BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu(&creations, &it);
             BSTArrayIterator_BSPlatform_BSCreation kEnd;
@@ -2546,7 +2546,7 @@ private:
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> DeleteCreationCompletion;
 
 class BSCreationClubManager;
@@ -2739,10 +2739,10 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    kSuccess = 0,
-    kError = 2,
-    kDefault = 4,
-    kNotLoggedIn = 7
+    BNET_SUCCESS = 0,
+    BNET_INVALID_REQUEST_ID = 2,
+    BNET_UNKNOWN_ERROR = 4,
+    BNET_NOT_LOGGED_IN = 7
 };
 
 class BSCreation
@@ -2877,11 +2877,11 @@ uint64_t BSPlatform_BSCreationClubManager_GetAuthoredCreationsListAsync(
 BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetAuthoredCreationsList(
     BSTArray<BSCreation, BSTArrayHeapAllocator>& arCreationsOut)
 {
-    BNetResult eresult = kDefault;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
     arCreationsOut.Release();
     if (!pParent || !pParent->bInitialized || !pAccountManager || !pAccountManager->IsLoggedIn(true))
     {
-        return kNotLoggedIn;
+        return BNET_NOT_LOGGED_IN;
     }
 
     uint64_t uirequestId = BSPlatform_BSCreationClubManager_GetAuthoredCreationsListAsync(this, CreationsCapture(eresult, arCreationsOut));
@@ -2890,7 +2890,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetAuthoredCreationsLi
         pParent->FlushRequest(uirequestId);
         return eresult;
     }
-    return kError;
+    return BNET_INVALID_REQUEST_ID;
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetAuthoredCreationsList
 
@@ -2940,8 +2940,8 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    BNET_RESULT_OK = 0,
-    BNET_RESULT_WRONG_CURRENCY = 0x10d
+    BNET_SUCCESS = 0,
+    BNET_DATA_NOT_FOUND = 0x10d
 };
 
 BNetResult GetBNetResult(bnet::BNetError aeErrorCode);
@@ -3024,12 +3024,12 @@ void BSCreationClubManager::OnGetCreation(unsigned __int64 aOperationId, bnet::U
         {
             BNetResult eresult = GetBNetResult(aeErrorCode);
             BSCreation creation;
-            if (eresult == BNET_RESULT_OK && aupResult.get())
+            if (eresult == BNET_SUCCESS && aupResult.get())
             {
                 if (_stricmp(aupResult.get()->GetCurrencyId(), BSPlatform_GetProductName()) == 0)
                     creation.SetCreation(*aupResult.get());
                 else
-                    eresult = BNET_RESULT_WRONG_CURRENCY;
+                    eresult = BNET_DATA_NOT_FOUND;
             }
             if (prequest->callback)
                 prequest->callback(eresult, aOperationId, creation);
@@ -3044,7 +3044,7 @@ void BSCreationClubManager::OnGetCreation(unsigned __int64 aOperationId, bnet::U
 namespace ns_BSPlatform_BSCreationClubManager_OnPurchaseCreation {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -3181,7 +3181,7 @@ void BSCreationClubManager::OnGetWalletBalance(uint64_t aOperationId, Pending** 
 namespace ns_BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -3243,7 +3243,7 @@ void BSCreationClubManager::OnRefreshBNetEntitlements(unsigned long long aOperat
 namespace ns_BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.

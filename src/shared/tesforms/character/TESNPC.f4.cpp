@@ -2420,7 +2420,7 @@ namespace ns_TESNPC_RemoveHeadType {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class T, class Allocator>
@@ -2464,7 +2464,7 @@ public:
 
 class BGSHeadPart {
 public:
-    enum HeadPartType { kMisc = 0 };
+    enum HeadPartType { HeadPartMisc = 0 };
 
     uint8_t unk00[0x74];
     HeadPartType eType;
@@ -2559,7 +2559,7 @@ void TESNPC::RemoveHeadType(BGSHeadPart::HeadPartType aeType)
         if (uiCount)
             itEnd = pBuffer + uiCount;
         for (; it != itEnd; ++it) {
-            if (doMergeHeadParts(*it) != BSContainer::kContinue)
+            if (doMergeHeadParts(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -3038,8 +3038,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3195,7 +3195,7 @@ struct lambda_eff6b177c3625158bbdc37e2ee7911d3
                     pMorphData->ResetAllBaseVertices(pShape);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     NiNode*& rpRoot;
@@ -3206,9 +3206,9 @@ struct lambda_eff6b177c3625158bbdc37e2ee7911d3
 template <class F>
 BSContainer::ForEachResult NiNode::ForEachChild(const F& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     unsigned int i = 0;
-    while (eResult == BSContainer::kContinue && i < m_kChildren.GetSize())
+    while (eResult == BSContainer::Continue && i < m_kChildren.GetSize())
     {
         NiAVObject* pChild = m_kChildren.GetAt(i);
         if (pChild)

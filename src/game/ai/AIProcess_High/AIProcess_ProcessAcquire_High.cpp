@@ -173,21 +173,21 @@ public:
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ObjectRefHandleManager;
 
 enum PACKAGE_OBJECT_TYPE {
-    kActivatorObject = 1,
-    kBookObject = 4,
-    kContainerObject = 5,
-    kLightObject = 7,
-    kFloraObject = 9,
-    kFurnitureObject = 10,
-    kWeaponObject = 11,
-    kFirstEquipmentObject = 16,
+    POTYPE_ACTI = 1,
+    POTYPE_CONT = 4,
+    POTYPE_DOOR = 5,
+    POTYPE_LIGH = 7,
+    POTYPE_FLOR = 9,
+    POTYPE_FURN = 10,
+    POTYPE_WEAP = 11,
+    POTYPE_CLOT = 16,
     POTYPE_WEAR = 17,
-    kEquipmentObject18 = 18,
-    kLastEquipmentObject = 20,
-    kSpellObject = 21,
-    kMiscObject = 25,
-    kObjectCategory26 = 26,
-    kObjectCategory27 = 27
+    POTYPE_WEAP_NONE = 18,
+    POTYPE_WEAP_RANGED = 20,
+    POTYPE_SPELL = 21,
+    POTYPE_ACTOR = 25,
+    POTYPE_FURN_BED = 26,
+    POTYPE_FURN_CHAIR = 27
 };
 
 enum PACK_TARG_TYPE { kReferenceTarget = 0, kLinkedReferenceTarget = 3 };
@@ -304,8 +304,8 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
             }
 
             if (pPack->PackData_cPackType == TESPackage::kPackageMode0 &&
-                (target->GetTargObjectType() == kWeaponObject ||
-                 (target->GetTargObjectType() >= kFirstEquipmentObject && target->GetTargObjectType() <= kLastEquipmentObject))) {
+                (target->GetTargObjectType() == POTYPE_WEAP ||
+                 (target->GetTargObjectType() >= POTYPE_CLOT && target->GetTargObjectType() <= POTYPE_WEAP_RANGED))) {
                 ProcessActivate_High(apActor, true);
                 if (GetProcedureIndexRunning() > 1) {
                     if (IsListEmpty(this->ObjectList)) {
@@ -352,20 +352,20 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                     PACKAGE_OBJECT_TYPE objectType =
                         sptarget ? TESPackage::GetObjectTypeFromForm(sptarget->data.pObjectReference) : pPack->pPackTarg->GetTargObjectType();
                     switch (objectType) {
-                    case kActivatorObject:
-                    case kBookObject:
-                    case kContainerObject:
-                    case kFloraObject:
-                    case kFurnitureObject:
-                    case kEquipmentObject18:
-                    case kSpellObject:
-                    case kMiscObject:
-                    case kObjectCategory26:
-                    case kObjectCategory27:
+                    case POTYPE_ACTI:
+                    case POTYPE_CONT:
+                    case POTYPE_DOOR:
+                    case POTYPE_FLOR:
+                    case POTYPE_FURN:
+                    case POTYPE_WEAP_NONE:
+                    case POTYPE_SPELL:
+                    case POTYPE_ACTOR:
+                    case POTYPE_FURN_BED:
+                    case POTYPE_FURN_CHAIR:
                         this->pMiddleHigh->eUseItem = objectType;
                         AddToProcedureIndexRunning(apActor, 1);
                         goto finished;
-                    case kLightObject: {
+                    case POTYPE_LIGH: {
                         TESBoundObject* object = sptarget->data.pObjectReference;
                         TESObjectLIGH* plight = object->cFormType == kLight ?
                             static_cast<TESObjectLIGH*>(sptarget->data.pObjectReference) : 0;

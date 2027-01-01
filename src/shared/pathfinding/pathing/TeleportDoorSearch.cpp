@@ -118,12 +118,12 @@ public:
 
 
 enum TELEPORT_DOOR_PATH_RESTRICTION {
-    kRestrictionNone = 0,
-    kRestrictionInteriorOnly = 2
+    TELEPORT_DOOR_PATH_NONE = 0,
+    TELEPORT_DOOR_PATH_INTERIORS_ONLY = 2
 };
 
 enum DOOR_LOCK_DISPOSITION {
-    kDispositionDefault = 0
+    DOOR_LOCK_DISPOSITION_NORMAL = 0
 };
 
 class TeleportDoorSearch {
@@ -171,7 +171,7 @@ bool TeleportDoorSearch::BuildNodePath(const BSPathingLocation& arStartLocation,
     }
 
     Restrictions = aRestrictions;
-    if (!StartNode.pInteriorCell && aRestrictions == kRestrictionInteriorOnly) {
+    if (!StartNode.pInteriorCell && aRestrictions == TELEPORT_DOOR_PATH_INTERIORS_ONLY) {
         return false;
     }
     fMaxDist = afMaxDist;

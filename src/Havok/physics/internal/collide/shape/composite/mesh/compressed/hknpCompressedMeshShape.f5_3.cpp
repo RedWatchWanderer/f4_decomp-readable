@@ -519,7 +519,7 @@ struct hknpCompressedMeshShapeTree : hkcdStaticMeshTree<hkcdStaticMeshTreeCommon
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 typedef hkUint32 hknpShapeKey;
@@ -755,7 +755,7 @@ struct hkcdRayQueryFlags
 		DISABLE_BACK_FACING_TRIANGLE_HITS = 1 << 0,
 		DISABLE_FRONT_FACING_TRIANGLE_HITS = 1 << 1,
 		ENABLE_INSIDE_HITS = 1 << 2,
-		CHECK_DEGENERATE_TRIANGLES = 1 << 3
+		ENABLE_EXTRA_TRIANGLE_BEVELPLANES = 1 << 3
 	};
 
 	static __forceinline void isFlagSet(hkFlags<Enum, hkUint32> flags, Enum flag, hkVector4fComparison& out)
@@ -785,8 +785,8 @@ struct hkcdRayCastResult
 enum hkcdRayCastCapsuleHitType
 {
 	HK_CD_RAY_CAPSULE_NONE,
-	HK_CD_RAY_CAPSULE_SPHERE0,
-	HK_CD_RAY_CAPSULE_SPHERE1,
+	HK_CD_RAY_CAPSULE_CAP0,
+	HK_CD_RAY_CAPSULE_CAP1,
 	HK_CD_RAY_CAPSULE_BODY
 };
 
@@ -841,7 +841,7 @@ static __forceinline hkcdRayCastResult _rayTriangleImpl(const hkcdRay& ray, cons
 		hit |= side >> volumes.greater(tolerances).getMask<hkVector4ComparisonMask::MASK_XYZ>();
 		hit = hit & (flags.get() ^ 3) & side;
 
-		if (!flags.anyIsSet(hkcdRayQueryFlags::CHECK_DEGENERATE_TRIANGLES))
+		if (!flags.anyIsSet(hkcdRayQueryFlags::ENABLE_EXTRA_TRIANGLE_BEVELPLANES))
 		{
 			return hit;
 		}
@@ -1094,7 +1094,7 @@ static __forceinline hkcdRayCastResult hkcdRayCastCapsule(const hkcdRay& rayIn, 
 	sphere.setW(radius);
 	if (hkcdRayCastSphere(ray, sphere, &fractionMax, normalOut, hkcdRayQueryFlags::NO_FLAGS).isHit())
 	{
-		*hitTypeOut = isFirst.anyIsSet() ? HK_CD_RAY_CAPSULE_SPHERE0 : HK_CD_RAY_CAPSULE_SPHERE1;
+		*hitTypeOut = isFirst.anyIsSet() ? HK_CD_RAY_CAPSULE_CAP0 : HK_CD_RAY_CAPSULE_CAP1;
 		// Q14: the fraction seen from the other end of the ray has a name of its own; the name is our choice
 		hkSimdFloat32 flippedFraction; flippedFraction.setSub(hkSimdFloat32::getConstant<HK_QUADREAL_1>(), fractionMax);
 		flippedFraction.mul(tailFraction);

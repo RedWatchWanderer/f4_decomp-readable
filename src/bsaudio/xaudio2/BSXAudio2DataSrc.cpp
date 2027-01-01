@@ -2001,7 +2001,7 @@ ErrorCode GetStream(const ID& id, StreamPtr& stream);
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BSXAudio2DataSrc;
@@ -2011,11 +2011,11 @@ public:
     public:
         BSContainer::ForEachResult operator()(const BSResource::ID& alternative)
         {
-            BSContainer::ForEachResult result = BSContainer::kContinue;
+            BSContainer::ForEachResult result = BSContainer::Continue;
             BSResource::ID id(source.file, alternative.extension, source.uiDir);
             error = BSResource::GetStream(id, stream);
             if (error == BSResource::kSuccess && stream) {
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
                 extension = alternative.extension;
             }
             return result;
@@ -2066,10 +2066,10 @@ template <>
 BSContainer::ForEachResult BSTArray<BSResource::ID, BSTSmallArrayHeapAllocator<36>>::ForEach<SyncStreamFinder>(
     SyncStreamFinder& visitor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const BSResource::ID* entry = begin(), *last = end(); entry != last; ++entry) {
         result = visitor(*entry);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

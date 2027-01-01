@@ -399,7 +399,7 @@ public:
 
 class SyncQueueObj {
 public:
-    enum SYNC_STATUS { SYNC_DONE = 0, SYNC_WAITING = 1, SYNC_FAILED = 2 };
+    enum SYNC_STATUS { SYNC_OK = 0, SYNC_WAIT = 1, SYNC_FAIL = 2 };
     virtual ~SyncQueueObj();
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     long DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -443,7 +443,7 @@ private:
 // src: PC_PDB_2019 0x1409c5b30
 SyncQueueObj::SYNC_STATUS PassengerInteraction::BeginInteractionImpl(TESActionData& arActionData, bool abInstant)
 {
-    SYNC_STATUS eStatus = SYNC_FAILED;
+    SYNC_STATUS eStatus = SYNC_FAIL;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
     NiPointer<Actor> spmount;
@@ -460,9 +460,9 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::BeginInteractionImpl(TESActionDa
                 BeginMountState();
                 if (!GetTargetHas3D()) {
                     BSTSingletonSDMBase_pinstanceS_ProcessLists->AddToSyncQueue(BSTSmartPointer<SyncQueueObj>(this));
-                    eStatus = SYNC_WAITING;
+                    eStatus = SYNC_WAIT;
                 } else {
-                    eStatus = SYNC_DONE;
+                    eStatus = SYNC_OK;
                 }
                 if (abInstant) {
                     spactor->SetMountDismount(false);
@@ -796,9 +796,9 @@ class SyncQueueObj
 public:
     enum SYNC_STATUS
     {
-        SYNC_DONE = 0,
+        SYNC_OK = 0,
         SYNC_WAIT = 1,
-        SYNC_FAILED = 2
+        SYNC_FAIL = 2
     };
 
     virtual void DeleteThis(unsigned int auiFlags);
@@ -853,7 +853,7 @@ NiAVObject* PassengerInteraction_SyncWithMount_g3df(Actor*, bool);
 SyncQueueObj::SYNC_STATUS PassengerInteraction_SyncWithMount(PassengerInteraction* self, const NiPointer<Actor>& arspActor, const NiPointer<Actor>& arspMount)
 {
     if (!arspActor.m_pObject || !arspMount.m_pObject)
-        return SyncQueueObj::SYNC_FAILED;
+        return SyncQueueObj::SYNC_FAIL;
     NiAVObject* pMount3D = PassengerInteraction_SyncWithMount_g3d(arspMount.m_pObject);
     NiAVObject* pActor3D = PassengerInteraction_SyncWithMount_g3df(arspActor.m_pObject, false);
     if (!pMount3D || !pActor3D)
@@ -879,15 +879,15 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction_SyncWithMount(PassengerInteractio
     if (PassengerInteraction_SyncWithMount_add(arspActor.m_pObject, arspMount.m_pObject, pAttach, NiTransform_IDENTITY, false))
     {
         self->bSynced = true;
-        return SyncQueueObj::SYNC_DONE;
+        return SyncQueueObj::SYNC_OK;
     }
-    return SyncQueueObj::SYNC_FAILED;
+    return SyncQueueObj::SYNC_FAIL;
 }
 
 // src: PC_PDB_2019 0x1409c60c0
 SyncQueueObj::SYNC_STATUS PassengerInteraction::QueuedSync()
 {
-    SYNC_STATUS eresult = SYNC_FAILED;
+    SYNC_STATUS eresult = SYNC_FAIL;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(GetActorHandle(), spactor);
     NiPointer<Actor> spmount;

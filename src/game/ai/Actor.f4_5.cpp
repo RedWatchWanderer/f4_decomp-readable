@@ -1317,7 +1317,7 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class T>
@@ -1374,7 +1374,7 @@ public:
 
 BSContainer::ForEachResult PutItemInReferenceFunctor::operator()(const BGSInventoryItem& arItem)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (arItem.pObject == pObj) {
         ExtraDataList* pExtra = arItem.spStackData->pExtra;
         NiPointer<TESObjectREFR> spref = GetSmartPointer(pExtra->GetOriginalReferenceHandle());
@@ -1389,7 +1389,7 @@ BSContainer::ForEachResult PutItemInReferenceFunctor::operator()(const BGSInvent
             rSourceRef.RemoveItem(data);
             iNumber += rSourceRef.GetInventoryObjectCount(pObj) - istartCount;
         }
-        eResult = BSContainer::FER_STOP;
+        eResult = BSContainer::Stop;
     }
     return eResult;
 }

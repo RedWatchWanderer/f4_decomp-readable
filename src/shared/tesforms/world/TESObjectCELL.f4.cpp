@@ -9662,7 +9662,7 @@ public:
     void AttachObjectToMultibounds(TESObjectREFR* apRef, bool abA, bool abB);
 };
 
-namespace BSContainer { enum ForEachResult { FER_CONTINUE, FER_STOP }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 struct MemoryContextScope
 {
@@ -11159,8 +11159,8 @@ namespace BSContainer
     // src: PC_PDB_2019
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -11211,8 +11211,8 @@ public:
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
         iterator it = begin();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        while (it != end() && result == BSContainer::kContinue) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        while (it != end() && result == BSContainer::Continue) {
             bool bshouldDelete = false;
             result = aFunctor(*it, bshouldDelete);
             if (bshouldDelete) {
@@ -12134,7 +12134,7 @@ extern const float real_45000000;
 extern unsigned uGridsToLoad_uValue_str;
 
 namespace BSContainer {
-enum ForEachResult : int { kStop, kContinue };
+enum ForEachResult : int { Stop, Continue };
 }
 struct CreateFadeNode {
     TESObjectCELL **ppCell;
@@ -12197,12 +12197,12 @@ __forceinline BSContainer::ForEachResult CreateFadeNode::operator()(NiAVObject *
     pFade->IncRefCount();
     TESObjectCELL *cell = *ppCell;
     BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiPointer_BSFadeNode(&cell->pLoadedData->PreCombinedA, pFade);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 // NiNode::ForEachChild returns the visitor result. The capture type represents the inlined child operation.
 BSContainer::ForEachResult NiNode_ForEachChild_lambda_0693e0c7(const NiNode *self, const CreateFadeNode &aFunctor) {
     unsigned i = 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     while (result && i < self->m_kChildren.m_usSize) {
         NiAVObject *child = self->m_kChildren.m_pBase[i];
         if (child) {
@@ -12464,8 +12464,8 @@ void TESObjectCELL::ForEachCombinedRef(const ForEachCombinedRefFunctor& arFuncto
 namespace ns_TESObjectCELL_ForEachReference_BSContainer {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -12519,8 +12519,8 @@ BSContainer::ForEachResult TESObjectCELL::ForEachReference<BSContainer::ForEachR
     BSContainer::ForEachResult (&aFunc)(NiPointer<TESObjectREFR>&))
 {
     BSAutoLock<BSSpinLock> lock(kSpinLock);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (int32_t i = static_cast<int32_t>(ReferencesA.QSize()) - 1; i >= 0 && result == BSContainer::kContinue; --i) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (int32_t i = static_cast<int32_t>(ReferencesA.QSize()) - 1; i >= 0 && result == BSContainer::Continue; --i) {
         result = aFunc(ReferencesA[static_cast<uint32_t>(i)]);
     }
     return result;

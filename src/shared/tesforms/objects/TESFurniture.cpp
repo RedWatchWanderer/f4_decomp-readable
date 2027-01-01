@@ -2276,8 +2276,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kAbort = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -2341,7 +2341,7 @@ BSContainer::ForEachResult BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::F
 		}
 		pIt->pKeyword = pKeyword;
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ForEach_lambda_cfdfa0f9
 

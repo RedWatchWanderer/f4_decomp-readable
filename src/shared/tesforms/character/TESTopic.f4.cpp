@@ -80,7 +80,7 @@ class BGSTerminal;
 
 // The kinds of dialogue topic.  src: PC_PDB_2019 (enum name); values src: reasoned
 enum DIALOGUE_TYPE {
-    DIALOGUE_TYPE_0 = 0
+    DT_PLAYERDIALOGUE = 0
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
 class BSFixedString {

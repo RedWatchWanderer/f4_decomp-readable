@@ -322,7 +322,7 @@ bool CheckCanAccess(TESObjectREFR* apRef, TESObjectREFR* apActivator);
 
 
 namespace BSContainer {
-enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct SearchList {
@@ -387,7 +387,7 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
             }
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call
 
@@ -501,8 +501,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -538,7 +538,7 @@ inline float GetSquaredDistance(const NiPoint3& arA, const NiPoint3& arB)
 // Runs the callback on a loaded reference that lies inside both spheres; a callback that answers yes stops the walk.
 BSContainer::ForEachResult RunEnumRefsFunc::operator()(unsigned int, BSPointerHandle<TESObjectREFR> ahRef)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     NiPointer<TESObjectREFR> spfound;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spfound);
     if (spfound) {
@@ -548,7 +548,7 @@ BSContainer::ForEachResult RunEnumRefsFunc::operator()(unsigned int, BSPointerHa
                 || (fRadius == fSecondRadius && *pCenter == *pSecondCenter)
                 || GetSquaredDistance(spref->location, *pSecondCenter) < fSecondRadius * fSecondRadius) {
                 if (!pCallback || pCallback(spref, pCallbackData))
-                    eResult = BSContainer::kStop;
+                    eResult = BSContainer::Stop;
             }
         }
     }
@@ -670,7 +670,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 namespace
@@ -689,7 +689,7 @@ public:
 // src: PC_PDB_2019 0x14037c720
 BSContainer::ForEachResult RunEnumRefsSimplifiedFunc::operator()(unsigned int, BSPointerHandle<TESObjectREFR> ahRef)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (spref)
@@ -699,7 +699,7 @@ BSContainer::ForEachResult RunEnumRefsSimplifiedFunc::operator()(unsigned int, B
             (location - *pCenter).SqrLength() < fRadius * fRadius)
         {
             if (!pCallback || pCallback(spref, pCallbackData))
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
         }
     }
     return result;

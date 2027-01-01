@@ -12,11 +12,11 @@ public:
 
     enum KindType
     {
-        kNamespace = 9
+        kClassTraits = 9
     };
 
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
 
     void Release()

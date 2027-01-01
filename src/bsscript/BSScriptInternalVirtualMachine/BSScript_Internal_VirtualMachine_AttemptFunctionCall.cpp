@@ -329,7 +329,7 @@ class VirtualMachine : public IVirtualMachine,
     bool AttemptFunctionReturn(Stack *, bool, bool);
     bool GetProperty(const TypePtr &, const char *, TypePtr &, PropertyTypeInfo &) const;
     bool GetMethod(const TypePtr &, const BSFixedString &, const BSFixedString &, TypePtr &, FunctionPtr &) const;
-    enum FunctionCallStatus { Running, Returned, Waiting };
+    enum FunctionCallStatus { Running, FCS_RETURNED, FCS_QUEUED };
     FunctionCallStatus AttemptFunctionCall(Stack *, const QueryPtr &, bool);
 };
 
@@ -340,7 +340,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
     bool proceed = true;
     bool fail = false;
     bool unlockOnError = false;
-    FunctionCallStatus ecallStatus = Waiting;
+    FunctionCallStatus ecallStatus = FCS_QUEUED;
     IFuncCallQuery::CallType ecallType = IFuncCallQuery::Method;
     TypePtr pobjType;
     BSFixedString sfuncName;
@@ -559,9 +559,9 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                                 fail = true;
                             } else if (eresult == IFunction::Completed) {
                                 if (AttemptFunctionReturn(apStack, true, abInScriptTasklet))
-                                    ecallStatus = Returned;
+                                    ecallStatus = FCS_RETURNED;
                             } else {
-                                ecallStatus = eresult == IFunction::InProgress ? Running : Waiting;
+                                ecallStatus = eresult == IFunction::InProgress ? Running : FCS_QUEUED;
                             }
                         }
                     } else {
@@ -583,7 +583,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
         if (unlockOnError && pself.pPtr)
             pself.pPtr->UnlockForRunning(apStack);
         apStack->kReturnValue.Assign(EmptyVariable());
-        ecallStatus = AttemptFunctionReturn(apStack, false, abInScriptTasklet) ? Returned : Waiting;
+        ecallStatus = AttemptFunctionReturn(apStack, false, abInScriptTasklet) ? FCS_RETURNED : FCS_QUEUED;
     }
     return ecallStatus;
 }

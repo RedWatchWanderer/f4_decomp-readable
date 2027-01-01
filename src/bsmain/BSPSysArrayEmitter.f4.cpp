@@ -63,7 +63,7 @@ private:
 
 class BSPSysArrayEmitter : public NiPSysVolumeEmitter {
 public:
-    enum PARTICLEARRAYTYPE { kGeometry, kTagged };
+    enum PARTICLEARRAYTYPE { PAT_VERTICES, PAT_SPECIFICOBJS };
 
     BSPSysArrayEmitter(const char* name, NiAVObject* emitterObject, PARTICLEARRAYTYPE type, float speed,
                        float speedVariation, float declination, float declinationVariation,

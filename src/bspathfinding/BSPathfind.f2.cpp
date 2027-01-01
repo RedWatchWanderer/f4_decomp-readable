@@ -1147,7 +1147,7 @@ struct AngleSinCos
 enum ANGLE_DIRECTION
 {
     AD_CCW = 0,
-    ANGLE_DIRECTION_DECREASING = 1
+    AD_CW = 1
 };
 
 // src: PC_PDB_2019 (layout)

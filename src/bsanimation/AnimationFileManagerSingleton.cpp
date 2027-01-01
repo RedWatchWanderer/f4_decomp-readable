@@ -865,8 +865,8 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1073,7 +1073,7 @@ BSContainer::ForEachResult LoadedIdleCollector::AnimationFileManagerSingleton_la
         InsertHeapArrayValueOfSize28(arCopyTo, &it);
         arRemove = true;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AnimationFileManagerSingleton_lambda_1cc7119b_operator_call
 

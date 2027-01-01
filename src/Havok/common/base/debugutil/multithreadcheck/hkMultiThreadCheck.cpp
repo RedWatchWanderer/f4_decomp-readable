@@ -57,8 +57,8 @@ void hkMultiThreadCheck_reenableChecks(UnkObject* obj)
 class hkMultiThreadCheck {
 public:
     enum AccessType {
-        ACCESS_TYPE_READ,
-        ACCESS_TYPE_WRITE
+        HK_ACCESS_IGNORE,
+        HK_ACCESS_RO
     };
 
     static void accessCheckWithParent(hkMultiThreadCheck const* parentLock, AccessType parentType,

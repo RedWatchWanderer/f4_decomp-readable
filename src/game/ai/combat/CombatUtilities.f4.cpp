@@ -1226,7 +1226,7 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilte
 namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_5d91e673 {
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1410bd660
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct Lambda { void* pCapture; };
 
@@ -1258,7 +1258,7 @@ public:
 
 template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& arFunctor)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     if (kAvoidNodes.size())
     {
         BSAutoLock<BSSpinLock> theLock(Lock);
@@ -1473,8 +1473,8 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_584bb344(Owner* owner, Visitor& ar
 namespace ns_AIProcess_ForEachEquippedItem_lambda_7b4684cb {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1494,10 +1494,10 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (T& rElement : *this) {
             eResult = arFunctor(rElement);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -1532,7 +1532,7 @@ struct Unknown_Lambda {
         if (iValue >= -1 && iValue <= 6)
             bFound = true;
         *rpbFound = bFound;
-        return *rpbFound ? BSContainer::kStop : BSContainer::kContinue;
+        return *rpbFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool** ppbFound;
@@ -1555,10 +1555,10 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = AIProcess_GetEquippedItemArray();
     if (pArray) {
         return pArray->ForEach([&](EquippedItem& arItem) -> BSContainer::ForEachResult {
-            return arItem.pObject->ucFormType == aeFormType ? arFunctor(arItem) : BSContainer::kContinue;
+            return arItem.pObject->ucFormType == aeFormType ? arFunctor(arItem) : BSContainer::Continue;
         });
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_7b4684cb
 
@@ -1632,8 +1632,8 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_a25b16e5(Owner* owner, Visitor& ar
 namespace ns_AIProcess_ForEachEquippedItem_lambda_a35ff238 {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1653,10 +1653,10 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (T& rElement : *this) {
             eResult = arFunctor(rElement);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -1688,7 +1688,7 @@ struct Unknown_Lambda {
         bool*& rpbFound = *ppbFound;
         uint8_t ucValue = static_cast<const Unknown_Form*>(arItem.pObject)->cData2CF;
         *rpbFound = ucValue >= 7 && ucValue <= 9;
-        return *rpbFound ? BSContainer::kStop : BSContainer::kContinue;
+        return *rpbFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool** ppbFound;
@@ -1711,10 +1711,10 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = AIProcess_GetEquippedItemArray();
     if (pArray) {
         return pArray->ForEach([&](EquippedItem& arItem) -> BSContainer::ForEachResult {
-            return arItem.pObject->ucFormType == aeFormType ? arFunctor(arItem) : BSContainer::kContinue;
+            return arItem.pObject->ucFormType == aeFormType ? arFunctor(arItem) : BSContainer::Continue;
         });
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_a35ff238
 

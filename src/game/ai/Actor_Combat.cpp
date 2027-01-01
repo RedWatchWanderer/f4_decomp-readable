@@ -3135,8 +3135,8 @@ public:
 namespace BSContainer {
     // src: PC_PDB_2019 0x140e0ba90
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3182,7 +3182,7 @@ public:
             return aFunc(aItem, aState);
         };
         BSContainer::ForEachResult result = ForEachEquippedWeapon(pCurrentProcess, check);
-        if (result == BSContainer::kContinue && !bHasMeleeAttack && nMeleeAttackState != 0) {
+        if (result == BSContainer::Continue && !bHasMeleeAttack && nMeleeAttackState != 0) {
             BGSObjectInstance unarmed(nullptr, nullptr);
             result = aFunc(unarmed, static_cast<ATTACK_STATE_ENUM>(nMeleeAttackState));
         }
@@ -3206,8 +3206,8 @@ bool Actor::IsAttacking(BGSEquipIndex aEquipIndex) const
         bResult = GetAttackState(aEquipIndex) != ATTACK_STATE_NONE;
     } else {
         bResult = ForEachActiveAttack([](const BGSObjectInstance&, ATTACK_STATE_ENUM) -> BSContainer::ForEachResult {
-            return BSContainer::kStop;
-        }) == BSContainer::kStop;
+            return BSContainer::Stop;
+        }) == BSContainer::Stop;
     }
     return bResult;
 }
@@ -3219,17 +3219,17 @@ namespace ns_Actor_IsMidAttack {
 enum ATTACK_STATE_ENUM : uint32_t
 {
     kDraw = 1,
-    kHit = 3,
+    ATTACK_STATE_HIT = 3,
     kBash = 6,
     kFirstGunAttack = 8,
-    kLastGunAttack = 12,
+    ATTACK_STATE_BOW_RELEASED = 12,
     kRangedAttackEnter = 15,
-    kRangedAttackLoop = 16
+    ATTACK_STATE_FIRING = 16
 };
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 struct MidAttackPredicate
@@ -3237,13 +3237,13 @@ struct MidAttackPredicate
     bool operator()(ATTACK_STATE_ENUM state) const
     {
         bool midAttack = false;
-        if (state >= kDraw && state <= kHit)
+        if (state >= kDraw && state <= ATTACK_STATE_HIT)
             midAttack = true;
         else if (state == kBash)
             midAttack = true;
-        else if (state >= kFirstGunAttack && state <= kLastGunAttack)
+        else if (state >= kFirstGunAttack && state <= ATTACK_STATE_BOW_RELEASED)
             midAttack = true;
-        else if (state >= kRangedAttackEnter && state <= kRangedAttackLoop)
+        else if (state >= kRangedAttackEnter && state <= ATTACK_STATE_FIRING)
             midAttack = true;
         return midAttack;
     }
@@ -3264,7 +3264,7 @@ bool Actor::IsMidAttack(BGSEquipIndex aEquipIndex) const
 {
     if (aEquipIndex.uiIndex != 0xffffffffu)
         return MidAttackPredicate()(GetAttackState(aEquipIndex));
-    return Actor_ForEachAttackState_lambda_cc6d2370(this, MidAttackPredicate()) == BSContainer::kStop;
+    return Actor_ForEachAttackState_lambda_cc6d2370(this, MidAttackPredicate()) == BSContainer::Stop;
 }
 }   // namespace ns_Actor_IsMidAttack
 
@@ -3273,7 +3273,7 @@ namespace ns_Actor_IsStartingAttack {
 enum ATTACK_STATE_ENUM : uint32_t { kBash = 6, kRangedAttackEnter = 15 };
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 struct StartingAttackPredicate
@@ -3308,7 +3308,7 @@ bool Actor::IsStartingAttack(BGSEquipIndex aEquipIndex) const
 {
     if (aEquipIndex.uiIndex != 0xffffffffu)
         return StartingAttackPredicate()(GetAttackState(aEquipIndex));
-    return Actor_ForEachAttackState_lambda_3ce878d4(this, StartingAttackPredicate()) == BSContainer::kStop;
+    return Actor_ForEachAttackState_lambda_3ce878d4(this, StartingAttackPredicate()) == BSContainer::Stop;
 }
 }   // namespace ns_Actor_IsStartingAttack
 
@@ -3421,7 +3421,7 @@ enum ATTACK_STATE_ENUM : uint32_t
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 struct RangedAttackPredicate
@@ -3447,7 +3447,7 @@ bool Actor::IsRangedAttacking(BGSEquipIndex aEquipIndex) const
 {
     if (aEquipIndex.uiIndex != 0xffffffffu)
         return RangedAttackPredicate()(GetAttackState(aEquipIndex));
-    return Actor_ForEachAttackState_lambda_96379718(this, RangedAttackPredicate()) == BSContainer::kStop;
+    return Actor_ForEachAttackState_lambda_96379718(this, RangedAttackPredicate()) == BSContainer::Stop;
 }
 }   // namespace ns_Actor_IsRangedAttacking
 
@@ -3457,14 +3457,14 @@ namespace ns_Actor_IsMidRangedAttack {
 
 enum ATTACK_STATE_ENUM
 {
-    kAttackStateNone = 0,
+    ATTACK_STATE_NONE = 0,
     kAttackState8 = 8,
-    kAttackState9 = 9,
-    kAttackState10 = 10,
-    kAttackState11 = 11,
-    kAttackState12 = 12,
+    ATTACK_STATE_BOW_ATTACHED = 9,
+    ATTACK_STATE_BOW_DRAWN = 10,
+    ATTACK_STATE_BOW_RELEASING = 11,
+    ATTACK_STATE_BOW_RELEASED = 12,
     kAttackState15 = 15,
-    kAttackState16 = 16
+    ATTACK_STATE_FIRING = 16
 };
 
 class BGSEquipIndex
@@ -3492,9 +3492,9 @@ bool Actor::IsMidRangedAttack(BGSEquipIndex aEquipIndex) const
     if (aEquipIndex.uiIndex != 0xFFFFFFFF) {
         ATTACK_STATE_ENUM state = GetAttackState(aEquipIndex);
         bool midRanged = false;
-        if (state >= kAttackState8 && state <= kAttackState12) {
+        if (state >= kAttackState8 && state <= ATTACK_STATE_BOW_RELEASED) {
             midRanged = true;
-        } else if (state == kAttackState15 || state == kAttackState16) {
+        } else if (state == kAttackState15 || state == ATTACK_STATE_FIRING) {
             midRanged = true;
         }
         return midRanged;
@@ -3553,18 +3553,18 @@ namespace ns_Actor_IsStartingAction {
 // src: PC_PDB_2019 0x140e00d90
 
 enum ATTACK_STATE_ENUM {
-    kAttackState_None = 0,
+    ATTACK_STATE_NONE = 0,
     kAttackState_Draw = 1,
-    kAttackState_Swing = 2,
-    kAttackState_Hit = 3,
-    kAttackState_NextAttack = 4,
-    kAttackState_FollowThrough = 5,
+    ATTACK_STATE_SWING = 2,
+    ATTACK_STATE_HIT = 3,
+    ATTACK_STATE_NEXT_ATTACK = 4,
+    ATTACK_STATE_FOLLOW_THROUGH = 5,
     kAttackState_Bash = 6,
     kAttackState_BowDraw = 8,
-    kAttackState_BowAttached = 9,
-    kAttackState_BowDrawn = 10,
-    kAttackState_BowReleasing = 11,
-    kAttackState_BowReleased = 12,
+    ATTACK_STATE_BOW_ATTACHED = 9,
+    ATTACK_STATE_BOW_DRAWN = 10,
+    ATTACK_STATE_BOW_RELEASING = 11,
+    ATTACK_STATE_BOW_RELEASED = 12,
     kAttackState_Fire = 15
 };
 
@@ -3639,11 +3639,11 @@ public:
 
     static bool CheckState(ATTACK_STATE_ENUM state) {
         bool b = false;
-        if (state >= kAttackState_Draw && state <= kAttackState_Swing)
+        if (state >= kAttackState_Draw && state <= ATTACK_STATE_SWING)
             b = true;
         else if (state == kAttackState_Bash)
             b = true;
-        else if (state >= kAttackState_BowDraw && state <= kAttackState_BowReleasing)
+        else if (state >= kAttackState_BowDraw && state <= ATTACK_STATE_BOW_RELEASING)
             b = true;
         else if (state == kAttackState_Fire)
             b = true;
@@ -3779,7 +3779,7 @@ inline const T& FieldAt(const void* object, size_t offset)
 }
 
 
-enum ATTACK_STATE_ENUM { kNoAttack = 0, kAttackState13 = 13, kAttackState17 = 17 };
+enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0, ATTACK_STATE_BOW_NEXT_ATTACK = 13, kAttackState17 = 17 };
 
 class Actor
 {
@@ -3797,8 +3797,8 @@ bool Actor::CanRangedAttack(BGSEquipIndex aEquipIndex) const
         return false;
 
     switch (GetAttackState(aEquipIndex)) {
-    case kNoAttack:
-    case kAttackState13:
+    case ATTACK_STATE_NONE:
+    case ATTACK_STATE_BOW_NEXT_ATTACK:
     case kAttackState17:
         return IsAttackReady();
     default:
@@ -7607,8 +7607,8 @@ TwoPointers* Actor_Combat_lambda_02a0ea38_ctor(TwoPointers* ptr, void* first, vo
 namespace ns_Actor_Combat_lambda_02a0ea38_operator_call {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -7656,7 +7656,7 @@ BSContainer::ForEachResult EquippedWeaponCheck::Actor_Combat_lambda_02a0ea38_ope
 {
     int eattackState = arEquippedWeapon.spData->iType;
     bfoundMeleeAttackState = bfoundMeleeAttackState || IsGunType(eattackState);
-    return eattackState ? (BSContainer::ForEachResult)!IsMeleeOrThrown(eattackState) : BSContainer::kContinue;
+    return eattackState ? (BSContainer::ForEachResult)!IsMeleeOrThrown(eattackState) : BSContainer::Continue;
 }
 }   // namespace ns_Actor_Combat_lambda_02a0ea38_operator_call
 
@@ -7828,9 +7828,9 @@ void* Actor_Combat_lambda_747b3f9c_ctor(void** self, void* value) { *self = valu
 
 // @f4 0x140e09880  game/ai/AIProcess.h:1453
 namespace ns_Actor_Combat_lambda_747b3f9c_operator_call {
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESBoundObject;class TESAmmo;template<class T>class NiPointer {public:T* m_pObject;};
-enum ATTACK_STATE_ENUM {AttackStateNone=0};
+enum ATTACK_STATE_ENUM {ATTACK_STATE_NONE=0};
 class EquippedWeaponData:public EquippedItemData {
 public:TESAmmo* pAmmo;unsigned int uiAmmoCount;AimModel* pAimModel;MuzzleFlash* pMuzzleFlash;NiAVObject* pFireNode;ATTACK_STATE_ENUM eAttackState;
     static bool StopsTraversal(unsigned int state){return state>=8 && state<=17;}
@@ -7844,7 +7844,7 @@ struct AttackStateAccumulator {
         unsigned int state=static_cast<unsigned int>(static_cast<const EquippedWeaponData*>(data)->eAttackState);
         hasPrimaryAttackState=hasPrimaryAttackState || (state>=1 && state<=6);
         if(state!=0)return static_cast<BSContainer::ForEachResult>(!EquippedWeaponData::StopsTraversal(state));
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 struct EquippedAttackStateVisitor {
@@ -8124,7 +8124,7 @@ struct EquippedItem
     char pad[0x18];
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 // lambda captures: [&fTotalDPS, pActor, &pTarget]
 struct Lambda
@@ -8135,7 +8135,7 @@ struct Lambda
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
         *pTotalDPS += LocalCombatUtilities::CalculateItemDPS(pActor, arItem.kItem, 0, *ppTarget);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8177,10 +8177,10 @@ BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeap
 {
     for (iterator iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
     {
-        if (functor(*iter) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*iter) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077
 #pragma pop_macro("LocalBGSObjectInstance")
@@ -8278,8 +8278,8 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(Equipped
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6eaaeefb {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -8330,7 +8330,7 @@ struct EquippedItem {
 struct EquipIndexSearch {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const {
         *pResult = (!pInstance->pObject || *pInstance == arItem.kItem) ? arItem.kEquipIndex : BGSEquipIndex(BGSEquipIndex_INVALID);
-        return pResult->uiIndex == 0xffffffff ? BSContainer::kContinue : BSContainer::kStop;
+        return pResult->uiIndex == 0xffffffff ? BSContainer::Continue : BSContainer::Stop;
     }
 
     BGSEquipIndex* pResult;
@@ -8343,7 +8343,7 @@ struct EquipIndexFinder {
         if (arItem.kItem.pObject->GetFormType() == *pFormType) {
             return (**ppSearch)(arItem);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const uint8_t* pFormType;
@@ -8353,10 +8353,10 @@ struct EquipIndexFinder {
 // Calls the functor on every equipped item until it stops the walk.
 // src: PC_PDB_2019 0x140e09fd0
 BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6eaaeefb(const BSTArray<EquippedItem>* apItems, const EquipIndexFinder& functor) {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const EquippedItem& rItem : *apItems) {
         result = functor(rItem);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -8369,8 +8369,8 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a
 // Visits the entries of an array until the visitor stops, for a visitor that looks for a matching entry kind.
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct Owner {
@@ -8458,10 +8458,10 @@ struct Visitor {
             int32_t kind = entry.info->kind;
             *anyInRange = *anyInRange || IsInRange(kind);
             if (kind != 0) {
-                return IsBlocking(kind) ? kStop : kContinue;
+                return IsBlocking(kind) ? Stop : Continue;
             }
         }
-        return kContinue;
+        return Continue;
     }
 
     const uint8_t* group;
@@ -8470,12 +8470,12 @@ struct Visitor {
 
 ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a(EntryArray* entries, Visitor& functor)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     EntryIterator it = entries->begin();
     EntryIterator last = entries->end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue) {
+        if (result != Continue) {
             break;
         }
     }
@@ -8721,8 +8721,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8773,7 +8773,7 @@ struct EquippedItemLambda
             if (uiCategory != 0)
                 return Actor_Combat_lambda_7ef71a16_operator_call(pOuter->pCallback, uiCategory, &arItem, arItem.uiEquipIndex);
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
@@ -8801,11 +8801,11 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach(const EquippedItemLambda& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::FER_CONTINUE)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -9578,8 +9578,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -9641,11 +9641,11 @@ BSContainer::ForEachResult Actor_ForEachAttackState_lambda_cc6d2370(const Actor*
         EquippedItemFilter filter = { &uiFormType, &pLambda };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a(pArray, &filter);
     } else {
-        result = BSContainer::kContinue;
+        result = BSContainer::Continue;
     }
     if (pLock)
         pLock->Unlock();
-    if (result == BSContainer::kContinue && !bfoundMeleeAttackState && (self->uiActorStateFlags & 0xe000000)) {
+    if (result == BSContainer::Continue && !bfoundMeleeAttackState && (self->uiActorStateFlags & 0xe000000)) {
         BGSObjectInstance instance(0, 0);
         unsigned int uiState = (self->uiActorStateFlags >> 25) & 7;
         bool bMatch = false;
@@ -9657,7 +9657,7 @@ BSContainer::ForEachResult Actor_ForEachAttackState_lambda_cc6d2370(const Actor*
             bMatch = true;
         else if (uiState - 0xf <= 1)
             bMatch = true;
-        return bMatch ? BSContainer::kStop : BSContainer::kContinue;
+        return bMatch ? BSContainer::Stop : BSContainer::Continue;
     }
     return result;
 }
@@ -9688,8 +9688,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -9750,11 +9750,11 @@ BSContainer::ForEachResult Actor_ForEachAttackState_lambda_ef2f45a6(const Actor*
         EquippedItemFilter filter = { &uiFormType, &pLambda };
         result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d(pArray, &filter);
     } else {
-        result = BSContainer::kContinue;
+        result = BSContainer::Continue;
     }
     if (pLock)
         pLock->Unlock();
-    if (result == BSContainer::kContinue && !bfoundMeleeAttackState && (self->uiActorStateFlags & 0xe000000)) {
+    if (result == BSContainer::Continue && !bfoundMeleeAttackState && (self->uiActorStateFlags & 0xe000000)) {
         BGSObjectInstance instance(0, 0);
         unsigned int uiState = (self->uiActorStateFlags >> 25) & 7;
         bool bMatch = false;
@@ -9762,7 +9762,7 @@ BSContainer::ForEachResult Actor_ForEachAttackState_lambda_ef2f45a6(const Actor*
             bMatch = true;
         else if (uiState - 0xf <= 1)
             bMatch = true;
-        return bMatch ? BSContainer::kStop : BSContainer::kContinue;
+        return bMatch ? BSContainer::Stop : BSContainer::Continue;
     }
     return result;
 }

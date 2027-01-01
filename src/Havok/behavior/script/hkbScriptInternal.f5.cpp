@@ -3005,8 +3005,8 @@ namespace hkbInternal
         public:
             enum ExpressionKind
             {
-                EXP_VOID = 0,
-                EXP_LOCAL = 6
+                VVOID = 0,
+                VLOCAL = 6
             };
 
             class ExpDescription
@@ -3073,7 +3073,7 @@ namespace hkbInternal
             if (i >= 0)
             {
                 const TypeInfo& type = m_localVarsTyping[i];
-                new (&exp) ExpDescription(EXP_LOCAL, i, type.m_type, type.m_proto);
+                new (&exp) ExpDescription(VLOCAL, i, type.m_type, type.m_proto);
                 if (!isLocal)
                 {
                     HksDynamicVector<BlockState, 16, 2>::iterator it = m_localBlocks.getEndIterator();
@@ -3083,9 +3083,9 @@ namespace hkbInternal
                     if (bl)
                         bl->m_hasUpvals = 1;
                 }
-                return EXP_LOCAL;
+                return VLOCAL;
             }
-            return EXP_VOID;
+            return VVOID;
         }
     }
 }

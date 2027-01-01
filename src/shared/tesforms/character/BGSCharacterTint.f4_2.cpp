@@ -211,8 +211,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 
     template <class T>
@@ -252,6 +252,6 @@ template <>
 BSContainer::ForEachResult BSContainer::ArrayElementDeleter<BGSCharacterTint::Template::Group>::operator()(BGSCharacterTint::Template::Group* apThing)
 {
     delete apThing;
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_Group

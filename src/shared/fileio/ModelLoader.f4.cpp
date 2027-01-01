@@ -2634,7 +2634,7 @@ inline Actor *TESObjectREFR::AsActor() {
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
 class TESNPC;
 
 class QueuedFile {

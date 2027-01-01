@@ -217,8 +217,8 @@ struct hknpTriggerVolumeEvent : public hknpBinaryBodyEvent
 {
     enum Status
     {
-        STATUS_EXITED = 0,
-        STATUS_ENTERED = 1
+        STATUS_ENTERED = 0,
+        STATUS_EXITED = 1
     };
 
     hknpTriggerVolumeEvent(hknpBodyId idA, hknpBodyId idB)
@@ -278,7 +278,7 @@ void hknpTriggerCollisionDetector::destructCollisionCache(const hknpSimulationTh
     cacheToDestruct->m_triggerStatus = 2;
 
     hknpTriggerVolumeEvent event(cdBodyA->m_body->m_id, cdBodyB->m_body->m_id);
-    event.m_status = hknpTriggerVolumeEvent::STATUS_EXITED;
+    event.m_status = hknpTriggerVolumeEvent::STATUS_ENTERED;
     event.m_isTriggerBodyA = 1;
     event.m_shapeKeys[0] = hknpShapeKey(-1);
     event.m_shapeKeys[1] = hknpShapeKey(-1);

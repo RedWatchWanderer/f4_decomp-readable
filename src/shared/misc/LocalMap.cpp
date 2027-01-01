@@ -692,7 +692,7 @@ namespace BSGraphics
     enum SetRenderTargetMode
     {
         SRTM_CLEAR = 0,
-        SRTM_RESTORE = 5
+        SRTM_INIT = 5
     };
 
     class RenderTargetManager
@@ -788,7 +788,7 @@ public:
 void RenderLocalMapScene(NiCamera* apCamera, BSShaderAccumulator* apAccumulator, int aAlbedoSpecRenderTarget,
                          int aNormalRenderTarget, int aDepthStencil)
 {
-    BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(aDepthStencil, BSGraphics::SRTM_RESTORE, 0, false);
+    BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(aDepthStencil, BSGraphics::SRTM_INIT, 0, false);
     BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, aAlbedoSpecRenderTarget, BSGraphics::SRTM_CLEAR);
     BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(1, aNormalRenderTarget, BSGraphics::SRTM_CLEAR);
     BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(2, -1, BSGraphics::SRTM_CLEAR);
@@ -1096,8 +1096,8 @@ namespace ns_BSTObjectArena_ForEach_lambda_74ce9d00 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1133,7 +1133,7 @@ struct Unknown_Lambda {
     {
         TESObjectCELL* pCell = apCell;
         cells->Add(pCell);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     Unknown_Array* cells;
@@ -1192,7 +1192,7 @@ BSContainer::ForEachResult BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapA
         aFunctor(*iter.pPos);
         ++iter;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_74ce9d00
 
@@ -1298,7 +1298,7 @@ namespace ns_TES_ForEachLoadedCell_AccumulateSceneFunctor {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct AccumulateSceneFunctor
@@ -1342,7 +1342,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_AccumulateSceneFunctor(con
     else
     {
         result = GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->IsAttached())
@@ -1359,7 +1359,7 @@ namespace ns_TES_ForEachLoadedCell_BuildOverlayFunctor {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct BuildOverlayFunctor
@@ -1403,7 +1403,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_BuildOverlayFunctor(const 
     else
     {
         result = GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->IsAttached())
@@ -1870,8 +1870,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1969,7 +1969,7 @@ BSContainer::ForEachResult AccumulateSceneFunctor::operator()(TESObjectCELL& arC
         BSShaderUtil::AccumulateScene(pCuller->pCamera, pcellNode, *pCuller, false);
         pcellNode->SetAppCulled(bprevCulled);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }
 }   // namespace ns_AccumulateSceneFunctor_operator_call

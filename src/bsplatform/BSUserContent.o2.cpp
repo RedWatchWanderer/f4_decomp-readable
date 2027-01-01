@@ -188,7 +188,7 @@ namespace BSPlatform
 {
 namespace BSUserContent
 {
-enum DLC { DLC_AutumnLeaves = 0 };
+enum DLC { UGC_DLC_NONE = 0 };
 } // namespace BSUserContent
 } // namespace BSPlatform
 
@@ -226,7 +226,7 @@ namespace BSPlatform
 {
 namespace BSUserContent
 {
-enum DLC { DLC_AutumnLeaves = 0 };
+enum DLC { UGC_DLC_NONE = 0 };
 } // namespace BSUserContent
 } // namespace BSPlatform
 

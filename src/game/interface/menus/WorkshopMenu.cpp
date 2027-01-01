@@ -538,7 +538,7 @@ struct PickRefUpdateEvent {
     bool ConnectionTypeChange;
 };
 
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 template <class T> class BSTEventSink {
 public:
     virtual ~BSTEventSink();
@@ -598,7 +598,7 @@ BSEventNotifyControl WorkshopMenu::ProcessEvent(const PickRefUpdateEvent& event,
     }
     if (reference)
         reference->DecRefCount();
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_WorkshopMenu_ProcessEvent_PickRefUpdateEvent
 
@@ -2908,8 +2908,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2948,10 +2948,10 @@ struct WorkshopWireArtVisitor
 // src: PC_PDB_2019 0x140bfa110
 BSContainer::ForEachResult WorkshopWireArtVisitor::operator()(TESForm* apForm) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (Workshop_GetIsWireArt(apForm))
     {
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
         arForEachFunc.WorkshopMenu_lambda_f900566a_operator_call(
             apForm,
             pnode->usField44,
@@ -3047,8 +3047,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3090,10 +3090,10 @@ struct WorkshopWireArtVisitor
 // src: PC_PDB_2019 0x140bfa5e0
 BSContainer::ForEachResult WorkshopWireArtVisitor::operator()(TESForm* apForm) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (Workshop::GetIsWireArt(static_cast<BGSArtObject*>(apForm)))
     {
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
         arForEachFunc.WorkshopMenu_lambda_433b68d9_operator_call(
             apForm,
             pnode->usField44,

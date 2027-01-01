@@ -186,7 +186,7 @@ public:
 extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcWin32LayoutRules;
 class hkRemoteObjectProcess {
 public:
-  enum SendObjectType { SEND_OBJECT_NEW };
+  enum SendObjectType { SEND_OBJECT_PACKFILE };
   static void sendObject(hkDisplaySerializeOStream* stream, hkReferencedObject* object, SendObjectType objType);
 };
 void hkRemoteObjectProcess::sendObject(hkDisplaySerializeOStream* stream, hkReferencedObject* object, SendObjectType objType)

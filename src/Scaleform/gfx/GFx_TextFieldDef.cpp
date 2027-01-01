@@ -1194,12 +1194,12 @@ class TextKeyMap
 public:
 	enum KeyAction
 	{
-		kKeyAction_None = 0
+		KeyAct_None = 0
 	};
 
 	enum KeyState
 	{
-		kKeyState_None = 0
+		State_Down = 0
 	};
 
 	struct KeyMapEntry

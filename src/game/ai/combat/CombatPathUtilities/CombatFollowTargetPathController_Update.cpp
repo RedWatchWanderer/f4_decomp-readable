@@ -125,7 +125,7 @@ class CombatPath : public CombatObject
 {
 public:
     enum STATE { STATE_NONE = 0 };
-    enum SPEED { SPEED_WALK = 0, SPEED_RUN = 1 };
+    enum SPEED { SPEED_NONE = 0, SPEED_WALK = 1 };
 
     float GetPathDistance() const;
     static float CalculateSpeed(Actor* apActor, SPEED aeSpeed);
@@ -299,7 +299,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
 
             float denom = fCombatFollowTargetMatchSpeedTime_uValue_str;
             float speedA = CombatPath::CalculateSpeed(pactor, apPath->eSpeed);
-            float speedB = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_RUN);
+            float speedB = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_WALK);
             float speed = fdistanceDelta / denom + extra;
             if (speed <= speedA)
                 speedA = (speed < speedB) ? speedB : speed;
@@ -362,7 +362,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
 
             CombatPath::SPEED eSpeed = apPath->eSpeed;
             float denom2 = fCombatFollowTargetLeaderMatchSpeedTime_uValue_str;
-            float minSpeed = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_RUN);
+            float minSpeed = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_WALK);
             float targetSpeed = CombatPath::CalculateSpeed(pactor, eSpeed);
             float adjusted = targetSpeed - fdistanceDelta / denom2;
             adjusted = (adjusted > minSpeed) ? adjusted : minSpeed;

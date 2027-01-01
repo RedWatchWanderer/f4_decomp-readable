@@ -174,7 +174,7 @@ namespace Abc {
 
 enum MultinameKind {
     MN_QName = 0,
-    MN_QNameA = 1
+    MN_RTQName = 1
 };
 
 template <class T>
@@ -230,7 +230,7 @@ public:
 
     bool IsQName() const {
         int k = Kind & 3;
-        return k == MN_QName || k == MN_QNameA;
+        return k == MN_QName || k == MN_RTQName;
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
@@ -298,8 +298,8 @@ template <class T> StringDataPtr ReadStringPtr(const T*& data, unsigned __int64 
 
 enum NamespaceKind : unsigned int {
     NS_Undefined = 0xffffffffu,
-    NS_Explicit = 0,
-    NS_Public = 4,
+    NS_Public = 0,
+    NS_Explicit = 4,
 };
 
 enum MultinameKindBits : unsigned int {
@@ -322,7 +322,7 @@ public:
     char pad[4];
     StringDataPtr NameURI;
     bool IsPublic() const { return IsUserDefined(); }
-    bool IsUserDefined() const { return GetKind() == NS_Public || GetKind() == NS_Explicit; }
+    bool IsUserDefined() const { return GetKind() == NS_Explicit || GetKind() == NS_Public; }
     NamespaceKind GetKind() const { return Kind; }
     const StringDataPtr& GetNameURI() const { return NameURI; }
 };
@@ -438,7 +438,7 @@ namespace Abc {
 
 enum MultinameKind {
     MN_QName = 0,
-    MN_QNameA = 1
+    MN_RTQName = 1
 };
 
 template <class T>
@@ -494,7 +494,7 @@ public:
 
     bool IsQName() const {
         int k = Kind & 3;
-        return k == MN_QName || k == MN_QNameA;
+        return k == MN_QName || k == MN_RTQName;
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
@@ -557,7 +557,7 @@ namespace Abc {
 
 enum MultinameKind {
     MN_QName = 0,
-    MN_QNameA = 1
+    MN_RTQName = 1
 };
 
 template <class T>
@@ -613,7 +613,7 @@ public:
 
     bool IsQName() const {
         int k = Kind & 3;
-        return k == MN_QName || k == MN_QNameA;
+        return k == MN_QName || k == MN_RTQName;
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
@@ -685,8 +685,8 @@ enum MultinameKindBits : unsigned int {
 };
 
 enum NamespaceKind : unsigned int {
-    NS_Explicit = 0,
-    NS_Public = 4,
+    NS_Public = 0,
+    NS_Explicit = 4,
 };
 
 class StringView {
@@ -702,7 +702,7 @@ public:
     NamespaceKind Kind;
     char pad[4];
     StringDataPtr NameURI;
-    bool IsPublic() const { return Kind == NS_Public || Kind == NS_Explicit; }
+    bool IsPublic() const { return Kind == NS_Explicit || Kind == NS_Public; }
     const StringDataPtr& GetNameURI() const { return NameURI; }
 };
 
@@ -807,7 +807,7 @@ namespace Abc {
 
 enum MultinameKind {
     MN_QName = 0,
-    MN_QNameA = 1
+    MN_RTQName = 1
 };
 
 template <class T>
@@ -863,7 +863,7 @@ public:
 
     bool IsQName() const {
         int k = Kind & 3;
-        return k == MN_QName || k == MN_QNameA;
+        return k == MN_QName || k == MN_RTQName;
     }
 
     Scaleform::StringDataPtr GetName(const ConstPool& cp) const {
@@ -935,8 +935,8 @@ enum MultinameKindBits : unsigned int {
 };
 
 enum NamespaceKind : unsigned int {
-    NS_Explicit = 0,
-    NS_Public = 4,
+    NS_Public = 0,
+    NS_Explicit = 4,
 };
 
 class StringView {
@@ -952,7 +952,7 @@ public:
     NamespaceKind Kind;
     char pad[4];
     StringDataPtr NameURI;
-    bool IsPublic() const { return Kind == NS_Public || Kind == NS_Explicit; }
+    bool IsPublic() const { return Kind == NS_Explicit || Kind == NS_Public; }
     const StringDataPtr& GetNameURI() const { return NameURI; }
 };
 

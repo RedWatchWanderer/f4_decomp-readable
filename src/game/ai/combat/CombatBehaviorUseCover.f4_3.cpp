@@ -6435,9 +6435,9 @@ class CombatPath
 public:
     enum SPEED
     {
-        SPEED_WALK = 2,
+        SPEED_FAST_WALK = 2,
         SPEED_RUN = 5,
-        SPEED_NONE = 7,
+        SPEED_SPRINT = 7,
     };
 
     virtual ~CombatPath();
@@ -6502,8 +6502,8 @@ void CombatFindCoverPathSpeedController::Update(CombatPath* apPath)
     CombatHandlePtr_Actor spactor(apPath->hActor);
     if (spactor)
     {
-        if (apPath->eSpeed != CombatPath::SPEED_NONE)
-            apPath->SetSpeed(DEG_1_CombatBehaviorUseCover * fCombatCoverFindCoverWalkAngle_uValue_str > NiAbs(spactor->GetDirection()) ? CombatPath::SPEED_RUN : CombatPath::SPEED_WALK);
+        if (apPath->eSpeed != CombatPath::SPEED_SPRINT)
+            apPath->SetSpeed(DEG_1_CombatBehaviorUseCover * fCombatCoverFindCoverWalkAngle_uValue_str > NiAbs(spactor->GetDirection()) ? CombatPath::SPEED_RUN : CombatPath::SPEED_FAST_WALK);
     }
 }
 }   // namespace ns_CombatFindCoverPathSpeedController_Update

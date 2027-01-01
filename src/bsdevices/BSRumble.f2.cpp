@@ -36,7 +36,7 @@ public:
 };
 
 namespace Rumble {
-enum RUMBLE_TYPE { RUMBLE_TYPE_SMALL = 1 };
+enum RUMBLE_TYPE { SMALL_MOTOR = 1 };
 enum RUMBLE_PATTERN {};
 void AddPatternRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime, RUMBLE_PATTERN aeRumblePattern, unsigned int auiPeriod);
 }
@@ -65,7 +65,7 @@ void Rumble::AddPatternRumble(RUMBLE_TYPE aeType, float afIntensity, float afTim
     ptemp.uiElapsed = 0;
     ptemp.ePattern = aeRumblePattern;
     ptemp.uiPeriod = auiPeriod ? auiPeriod : (unsigned int)floorf(ptemp.fTime);
-    if (aeType == RUMBLE_TYPE_SMALL)
+    if (aeType == SMALL_MOTOR)
         SmallMotorPatternA.Add(ptemp);
     else
         BigMotorPatternA.Add(ptemp);

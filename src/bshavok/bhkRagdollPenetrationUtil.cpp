@@ -466,8 +466,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        Continue = 0,
-        Stop = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -568,7 +568,7 @@ BSContainer::ForEachResult lambda_831599da86f72e53b4a865b0c3cf2806::operator()(b
             rootA.Add(apColObj->m_pkSceneObject);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::Stop;
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_831599da_operator_call
 

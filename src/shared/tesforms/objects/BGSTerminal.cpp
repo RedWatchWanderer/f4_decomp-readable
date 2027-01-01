@@ -700,16 +700,16 @@ namespace ns_BGSTerminal_GetHackDifficultyLockLevel {
 // src: PDB 1.10.155
 enum LOCK_LEVEL
 {
-    kLockLevel_Unlocked = -1,
-    kLockLevel_Easy = 0,
-    kLockLevel_Average = 1,
-    kLockLevel_Hard = 2,
-    kLockLevel_VeryHard = 3,
-    kLockLevel_RequiresKey = 4,
-    kLockLevel_Inaccessible = 5,
-    kLockLevel_Terminal = 6,
-    kLockLevel_Barred = 7,
-    kLockLevel_Chained = 8
+    LL_UNLOCKED = -1,
+    LL_EASY = 0,
+    LL_AVERAGE = 1,
+    LL_HARD = 2,
+    LL_VERYHARD = 3,
+    LL_REQUIRES_KEY = 4,
+    LL_INACCESSIBLE = 5,
+    LL_TERMINAL = 6,
+    LL_BARRED = 7,
+    LL_CHAINED = 8
 };
 
 class TESObjectREFR;
@@ -759,14 +759,14 @@ public:
 LOCK_LEVEL BGSTerminal::GetHackDifficultyLockLevel(TESObjectREFR* apRef)
 {
     REFR_LOCK* plock = apRef->GetLock();
-    int difficulty = kLockLevel_Unlocked;
+    int difficulty = LL_UNLOCKED;
     if (plock != nullptr)
     {
         difficulty = plock->GetLockLevel(apRef);
         if (plock->IsLeveled())
         {
             const unsigned short level = apRef ? apRef->GetCalcLevel(false) : pPlayer_2->GetLevel();
-            const int maxDifficulty = kLockLevel_VeryHard;
+            const int maxDifficulty = LL_VERYHARD;
             const int adjustment = static_cast<int>(static_cast<unsigned int>(
                 fHackLevelMult.uValue.f * level));
             difficulty += adjustment;

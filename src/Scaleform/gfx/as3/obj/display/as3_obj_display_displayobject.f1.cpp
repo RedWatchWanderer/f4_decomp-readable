@@ -104,9 +104,9 @@ public:
   } *pUI;
   enum ErrorID {
     eIllegalOperationError = 2077,
-    NullArgument = 2007,
+    eNullPointerError = 2007,
     eArgumentError = 2015,
-    InvalidArgument = 1508
+    eInvalidArgumentError = 1508
   };
   class Error {
     int ID;
@@ -168,22 +168,22 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
                              fl_filters::BitmapFilter *filter) {
   if (!sourceBitmapData) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
     return;
   }
   if (!sourceRect) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
     return;
   }
   if (!destPoint) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
     return;
   }
   if (!filter) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
     return;
   }
   Render::DrawableImage *dst = getDrawableImageFromBitmapData(this);
@@ -558,7 +558,7 @@ public:
 class VM {
 public:
     enum ErrorID {
-        eNullArgumentError = 2007,
+        eNullPointerError = 2007,
         eInvalidBitmapData = 2015
     };
 
@@ -639,16 +639,16 @@ void BitmapData::copyChannel(const Value&, BitmapData* sourceBitmapData,
 {
     if (!sourceBitmapData) {
         VM& vm = GetVM();
-        vm.ThrowArgumentError(VM::Error(VM::eNullArgumentError, vm));
+        vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
         return;
     }
     if (!sourceRect) {
         VM& vm = GetVM();
-        vm.ThrowArgumentError(VM::Error(VM::eNullArgumentError, vm));
+        vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
         return;
     }
     if (!destPoint) {
-        return GetVM().ThrowError(VM::eNullArgumentError);
+        return GetVM().ThrowError(VM::eNullPointerError);
     }
 
     const fl_geom::Point& destination = *destPoint;
@@ -2325,9 +2325,9 @@ public:
 class VM {
 public:
   enum ErrorID {
-    NullArgument = 2007,
+    eNullPointerError = 2007,
     eArgumentError = 2015,
-    InvalidArgument = 1508
+    eInvalidArgumentError = 1508
   };
   class Error {
     int ID;
@@ -2396,17 +2396,17 @@ void BitmapData::paletteMap(Value &result, unsigned argc,
   fl_geom::Point *point = static_cast<fl_geom::Point *>(argv[2].object);
   if (!bitmap) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
     return;
   }
   if (!rect) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
     return;
   }
   if (!point) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::NullArgument, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
     return;
   }
   unsigned long channelStorage[4][256];

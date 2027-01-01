@@ -1553,7 +1553,7 @@ void TESForm_AddCompileIndex(unsigned int* auiID, TESFile* aFile);  // TESForm::
 namespace BSStorageDefs {
 enum ErrorCode : int  // src: PDB 1.10.155
 {
-    ERROR_NONE = 0,
+    NONE = 0,
     NOTSUPPORTED = 2,
 };
 }
@@ -1591,9 +1591,9 @@ bool GameScript::DataFileHandleReaderWriter::ReadFormID(BSStorage* arkStorage, u
 {
     unsigned int formID;
     BSStorageDefs::ErrorCode status = arkStorage->vft->Read(arkStorage, 4, (unsigned __int8*)&formID);
-    if (status == BSStorageDefs::ERROR_NONE)
+    if (status == BSStorageDefs::NONE)
         *aruiFormID = formID;
-    bool bretVal = (status == BSStorageDefs::ERROR_NONE);
+    bool bretVal = (status == BSStorageDefs::NONE);
     if (bretVal)
         TESForm_AddCompileIndex(aruiFormID, rkDestFile);
     else
@@ -2559,8 +2559,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2569,7 +2569,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2629,10 +2629,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<GameScript::FindRefrObjVisitor>(GameScript::FindRefrObjVisitor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -2921,8 +2921,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2931,7 +2931,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2984,7 +2984,7 @@ struct FindBaseObjVisitor {
         if (id == uniqueID) {
             found = candidate;
         }
-        return found == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return found == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 
     TESForm* found;
@@ -2998,9 +2998,9 @@ struct FindBaseObjVisitor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& functor)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (eresult == BSContainer::kContinue && pstack) {
+    while (eresult == BSContainer::Continue && pstack) {
         eresult = functor(pstack->spExtra);
         pstack = pstack->spNextStack;
     }
@@ -3013,7 +3013,7 @@ namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor {
 // src: PC_PDB_2019 0x1412e6080
 // BGSInventoryItem::ForEachExtraList<GameScript::`anonymous namespace'::FindRefrObjVisitor>
 
-namespace BSContainer { enum ForEachResult { kContinue = 1, kBreak = 0 }; }
+namespace BSContainer { enum ForEachResult { Continue = 1, Stop = 0 }; }
 
 template <unsigned B, unsigned S> class BSUntypedPointerHandle { public: unsigned int bits; };
 template <class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle { public: H h; };
@@ -3054,7 +3054,7 @@ public:
 BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem const* this_, FindRefrObjVisitor& arFunctor)
 {
     Stack* pstack = this_->spStackData;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     int zero = 0;
 
     while (pstack)
@@ -3082,7 +3082,7 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefr
         }
         eresult = (BSContainer::ForEachResult)arFunctor.eResult;
         pstack = pstack->spNextStack;
-        if (eresult == BSContainer::kContinue)
+        if (eresult == BSContainer::Continue)
             continue;
         break;
     }
@@ -4010,8 +4010,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4042,7 +4042,7 @@ BSContainer::ForEachResult GameScript::MergeHandlePromoteFunctor::operator()(uns
     {
         pPromotedHandles->Insert(akHandle, abOldWantedPersist);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GameScript_MergeHandlePromoteFunctor_operator_call
 

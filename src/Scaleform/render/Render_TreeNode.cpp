@@ -2556,10 +2556,10 @@ public:
 
 enum StateType {
     State_None,
-    State_1,
-    State_2,
-    State_3,
-    State_4,
+    State_BlendMode,
+    State_Scale9,
+    State_Filter,
+    State_MaskNode,
     State_ViewMatrix3D
 };
 

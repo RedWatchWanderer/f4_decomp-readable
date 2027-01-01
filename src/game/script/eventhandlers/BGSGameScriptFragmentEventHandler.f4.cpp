@@ -35,7 +35,7 @@ struct TESPerkEntryRunEvent {
   unsigned uiPerkFormID;
   unsigned short usPerkEntryID;
 };
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnEntryRunEventC;
@@ -242,7 +242,7 @@ FragmentEventHandler::ProcessEvent(const TESPerkEntryRunEvent &aEvt,
                   OnEntryRunEventC, eventArgs, 0, TESQuestStage_usInvalidStageIndexC, BSTSmartPointer_REFREventCallbacks_IEventCallback(),
                   setter);
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent
@@ -263,7 +263,7 @@ struct TESQuestStageEvent {
   unsigned short usStageID;
   unsigned char ucItemID;
 };
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnStageSetEventC;
@@ -450,7 +450,7 @@ FragmentEventHandler::ProcessEvent(const TESQuestStageEvent &aEvt,
   GameVM_DispatchFragment(&rGameVM, aEvt.uiQuestFormID, objName, funcName,
                 EventFunction(zero), OnStageSetEventC, EventFunction(arguments),
                 0, TESQuestStage_usInvalidStageIndexC, aEvt.pCallback, SetterFunction());
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent
@@ -469,7 +469,7 @@ struct TESSceneActionEvent {
   unsigned short usQuestStageID;
   void *pCallback;
 };
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 class TESQuest;
 class TESForm {
   char identity[26];
@@ -683,7 +683,7 @@ FragmentEventHandler::ProcessEvent(const TESSceneActionEvent &aEvt,
                 EventFunction(fragmentArgs), OnActionEventC,
                 EventFunction(EventArguments(infoArgs, fragmentArgs)), quest,
                 aEvt.usQuestStageID, aEvt.pCallback, SetterFunction(setter));
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent
@@ -704,7 +704,7 @@ struct TESSceneEvent {
   unsigned short usQuestStageID;
   void *pCallback;
 };
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 class TESQuest;
 class TESForm {
   char identity[26];
@@ -911,7 +911,7 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
   GameVM_DispatchFragment(&rGameVM, aEvt.uiSceneFormID, objName, funcName,
                 EventFunction(zero), eventName, EventFunction(zero), pquest,
                 aEvt.usQuestStageID, aEvt.pCallback, SetterFunction(setter));
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent

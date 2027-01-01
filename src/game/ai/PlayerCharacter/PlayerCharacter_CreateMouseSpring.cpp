@@ -450,7 +450,7 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_DELAYED = 0,
+        REBUILD_COLLISION_CACHES = 0,
         KEEP_COLLISION_CACHES = 1
     };
     void enableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags flags, RebuildCachesMode rebuildCachesMode);
@@ -723,8 +723,8 @@ public:
     enum GrabbingType
     {
         GRAB_NONE = 0,
-        GRAB_TELEKINESIS = 1,
-        GRAB_ZKEY = 2
+        GRAB_NORMAL = 1,
+        GRAB_TELEKINESIS = 2
     };
 
     bool CreateMouseSpring(TESObjectREFR* apObject, GrabbingType aeGrabType, float afHoldDistance, NiAVObject* apFuzzyAVObject, const NiPoint3& arPickContactPoint);
@@ -1342,13 +1342,13 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
 
             NiPoint3 point;
             NiPoint3 dir;
-            unknown738(point, dir, eGrabType == GRAB_TELEKINESIS);
+            unknown738(point, dir, eGrabType == GRAB_NORMAL);
             hknpBSMouseSpringAction::Cinfo springCinfo;
             bool bpicked = false;
             bhkWorld* pworld = apObject->pParentCell->GetHavokWorld();
             hknpBSWorld* pworldNP = pworld->spWorldNP;
             bhkNPCollisionObject* pcollisionObject = 0;
-            if (eGrabType == GRAB_TELEKINESIS && !pSaveLoadGame->QFlag(1))
+            if (eGrabType == GRAB_NORMAL && !pSaveLoadGame->QFlag(1))
             {
                 if (!apFuzzyAVObject)
                 {
@@ -1410,7 +1410,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
                 springCinfo.m_bodyId = pcollisionObject->GetBodyId();
             }
 
-            if (eGrabType == GRAB_TELEKINESIS)
+            if (eGrabType == GRAB_NORMAL)
                 AddPlayerAction(PLAYER_ACTION_GRAB, apObject);
             if (!bhkNPCollisionObject_GetWorld(pcollisionObject) || (pcollisionObject->GetBody()->m_flags & 5))
             {
@@ -1427,7 +1427,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
             }
 
             // Q14: the four spring settings of each grab-key branch stored in the game's store order
-            if (eGrabType == GRAB_ZKEY)
+            if (eGrabType == GRAB_TELEKINESIS)
             {
                 if (bragdoll)
                 {

@@ -618,8 +618,8 @@ struct BSTValueEventValue<HUDPerkVaultBoySwfDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -838,8 +838,8 @@ void* BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor(BS
 namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -945,6 +945,6 @@ BSEventNotifyControl BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent::BSTValu
     } else {
         rSink.ProcessEvent(HUDPerkVaultBoySwfDisplayEvent(), nullptr);
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent

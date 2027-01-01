@@ -58,8 +58,8 @@ unsigned ShortestPathVisitor::GuideEffect_lambda_536608b6_operator_call(Teleport
 namespace ns_BSTArray_ForEach_lambda_536608b6 {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -110,7 +110,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_536608b6(const RefDataArray* 
             functor.__this->fClosestDistance = fLength;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_536608b6
 
@@ -118,7 +118,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_536608b6(const RefDataArray* 
 namespace ns_FindNearestObjectiveFunctor_operator_call {
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1 };
+    enum ForEachResult { Continue = 1 };
 }
 
 template <class T>
@@ -213,7 +213,7 @@ BSContainer::ForEachResult FindNearestObjectiveFunctor::operator()(TESQuest* con
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_FindNearestObjectiveFunctor_operator_call
 

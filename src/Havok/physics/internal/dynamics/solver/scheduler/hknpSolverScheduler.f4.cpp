@@ -369,7 +369,7 @@ class hknpSolverScheduler
 public:
 	enum ScheduleType
 	{
-		ScheduleDefault = 0
+		SCHEDULE_STATIC = 0
 	};
 
 	static void addSolverTasks(hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>& lastTaskInCell, hkTaskGraph* taskGraph, hkArray<hknpSolverSchedulerTask, hkContainerHeapAllocator>& tasks, int numSteps, int numMicroSteps, hknpSpaceSplitter* splitter, const hknpCsJacGridSchedulerInfo* jacGridInfos, hknpCsAbstractJacGrid* jacGrids, unsigned char numJacGrids, hknpGrid<hknpIdxRange>* motionGrid, ScheduleType scheduleType, hknpSolverStepInfo* solverStepInfo);

@@ -1089,11 +1089,11 @@ enum SpellType
 
 enum Delivery
 {
-    DELIVERY_SELF     = 0,
-    DELIVERY_TOUCH    = 1,
-    DELIVERY_AIMED    = 2,
-    DELIVERY_TARGET_ACTOR    = 3,
-    DELIVERY_TARGET_LOCATION = 4,
+    SELF     = 0,
+    TOUCH    = 1,
+    AIMED    = 2,
+    TARGET_ACTOR    = 3,
+    TARGET_LOCATION = 4,
     DELIVERY_COUNT    = 5
 };
 } // namespace MagicSystem
@@ -1118,7 +1118,7 @@ namespace EffectArchetypes
 {
 enum ArchetypeID
 {
-    ARCHETYPE_NONE = 0
+    VALUE_MODIFIER = 0
 };
 
 bool IsFlagSet(ArchetypeID aeArchetype, unsigned int auiFlags);
@@ -1505,9 +1505,9 @@ namespace ns_SpellItem_LoadMagicItemChunk {
 // file reader gets.
 enum CHUNK_ID
 {
-    CHUNK_ID_ETYP = 0x50595445,
-    CHUNK_ID_DESC = 0x43534544,
-    CHUNK_ID_MDOB = 0x424f444d
+    ETYP_ID = 0x50595445,
+    DESC_ID = 0x43534544,
+    MDOB_ID = 0x424f444d
 };
 
 class TESFile
@@ -1590,20 +1590,20 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
 {
     switch (apChunkID)
     {
-    case CHUNK_ID_ETYP:
+    case ETYP_ID:
         {
             unsigned int uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             equipType.SetEquipTypeID(uitempint);
         }
         break;
-    case CHUNK_ID_DESC:
+    case DESC_ID:
         {
             TESDescription* pDescription = this ? &this->description : 0;
             TESDescription::LoadDescriptionData(pDescription, apFile);
         }
         break;
-    case CHUNK_ID_MDOB:
+    case MDOB_ID:
         {
             unsigned int uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));

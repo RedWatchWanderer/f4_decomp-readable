@@ -1865,8 +1865,8 @@ void GetTextureFromHandle(NiPointer<NiTexture>& arTexture, Handle& arHandle);
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1888,10 +1888,10 @@ BSContainer::ForEachResult ShaderReferenceEffect_lambda_37f25bcc_operator_call_L
         if (!arPair.Second->m_pObject)
             BSTextureDB::GetTextureFromHandle(*arPair.Second, arPair.First);
         ++uicount;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     arbRemove = arPair.First.IsInvalid();
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ShaderReferenceEffect_lambda_37f25bcc_operator_call
 

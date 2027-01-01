@@ -96,7 +96,7 @@ extern float HK_INTERVAL_UNINITALIZED;
 class hkbDockingGenerator : public hkbGenerator {
 public:
     enum BlendType { BLEND_TYPE_BLEND_IN = 0, BLEND_TYPE_FULL_ON = 1 };
-    enum DockingFlagBits { FLAG_NONE = 0, FLAG_DOCK_TO_ANIMATION = 1, FLAG_USE_INTERVAL = 2, FLAG_USE_GLOBAL = 4 };
+    enum DockingFlagBits { FLAG_NONE = 0, FLAG_DOCK_TO_FUTURE_POSITION = 1, FLAG_OVERRIDE_MOTION = 2, FLAG_USE_GLOBAL = 4 };
 
     // src: PC_PDB_2019 0x141ecf840
     hkbDockingGenerator();
@@ -119,7 +119,7 @@ public:
 // src: PC_PDB_2019 0x141ecf840
 hkbDockingGenerator::hkbDockingGenerator() :
     hkbGenerator(HKB_NODE_TYPE_DOCKING_GENERATOR), m_dockingBone(-1), m_blendType(BLEND_TYPE_FULL_ON),
-    m_flags(FLAG_DOCK_TO_ANIMATION), m_child(), m_intervalStart(-1), m_intervalEnd(-1), m_localTime(0.0f),
+    m_flags(FLAG_DOCK_TO_FUTURE_POSITION), m_child(), m_intervalStart(-1), m_intervalEnd(-1), m_localTime(0.0f),
     m_previousLocalTime(0.0f), m_intervalStartLocalTime(HK_INTERVAL_UNINITALIZED), m_intervalEndLocalTime(HK_INTERVAL_UNINITALIZED)
 {
     m_translationOffset.m_quad = _mm_setzero_ps();
@@ -203,7 +203,7 @@ extern float HK_INTERVAL_UNINITALIZED;
 class hkbDockingGenerator : public hkbGenerator {
 public:
     enum BlendType { BLEND_TYPE_BLEND_IN = 0, BLEND_TYPE_FULL_ON = 1 };
-    enum DockingFlagBits { FLAG_NONE = 0, FLAG_DOCK_TO_ANIMATION = 1, FLAG_USE_INTERVAL = 2, FLAG_USE_GLOBAL = 4 };
+    enum DockingFlagBits { FLAG_NONE = 0, FLAG_DOCK_TO_FUTURE_POSITION = 1, FLAG_OVERRIDE_MOTION = 2, FLAG_USE_GLOBAL = 4 };
 
     // src: PC_PDB_2019 0x141ecf900
     hkbDockingGenerator(const hkbDockingGenerator& dockingGen);

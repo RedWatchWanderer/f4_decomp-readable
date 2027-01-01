@@ -2496,8 +2496,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2571,8 +2571,8 @@ public:
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
         iterator it = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (it != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*it, bshouldDelete);
@@ -2612,7 +2612,7 @@ struct lambda_4026017d7ffcfc1e1c1a43afef87772c
     BSContainer::ForEachResult operator()(FadeStatus& arStatus, bool& abShouldDelete) const
     {
         abShouldDelete = arStatus.uiFormID == auiFormID;
-        return abShouldDelete ? BSContainer::kStop : BSContainer::kContinue;
+        return abShouldDelete ? BSContainer::Stop : BSContainer::Continue;
     }
 
     const uint32_t& auiFormID;   // captured by reference
@@ -35998,7 +35998,7 @@ bool IsResourceObject(TESObjectREFR &arRefr);
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct ActorValueInfoIterator {
@@ -36067,7 +36067,7 @@ static __forceinline void ForEachResourceValue(ActorValueInfoIterator aIter, con
     for (; aIter != last; ++aIter) {
         ActorValueInfo *pInfo = *aIter;
         if (pInfo && pInfo->eAVType == ActorValue_AVType::RESOURCE && !IsHidden(*pInfo)) {
-            if (BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(&arClosure, pInfo) == BSContainer::kStop)
+            if (BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(&arClosure, pInfo) == BSContainer::Stop)
                 break;
         }
     }
@@ -36108,7 +36108,7 @@ BSContainer::ForEachResult GetWorkshopResourceObjectsLinkedRefChildVisitor::oper
                 BSTArray_Add_TESObjectREFR(pResultsA, spitem);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 } }
@@ -36239,11 +36239,11 @@ struct hknpMotionPropertiesId
 {
     enum Preset
     {
-        STATIC = 0,
-        DYNAMIC,
-        KEYFRAMED,
-        FROZEN,
-        DEBRIS,
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC,
+        PRESET_KEYFRAMED,
+        PRESET_FROZEN,
+        PRESET_DEBRIS,
         NUM_PRESETS
     };
 };

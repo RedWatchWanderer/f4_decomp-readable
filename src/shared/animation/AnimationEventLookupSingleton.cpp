@@ -488,8 +488,8 @@ namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationData
 // src: PC_PDB_2019 0x14002b2f0
 
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 struct AnimationDataCleanupEvent {};
@@ -587,7 +587,7 @@ BSEventNotifyControl BehaviorGraphSpecificDataLookupSingleton::ProcessEvent(
     uint32_t cap = uiSize;
     uiFreeCount = cap;
     uiFreeOffset = cap;
-    return kContinue;
+    return Continue;
 }
 
 } // namespace
@@ -4150,8 +4150,8 @@ int BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ProcessEvent(void* dest
 namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -4193,7 +4193,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AnimationDataSetupEvent >::Proc
         BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent
 

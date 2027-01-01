@@ -208,7 +208,7 @@ public:
 
 enum PROCESS_TYPE
 {
-    PROCESS_TYPE_NONE = 0   // src: reasoned
+    PROCESS_TYPE_HIGH = 0   // src: reasoned
 };
 
 class Actor : public TESObjectREFR

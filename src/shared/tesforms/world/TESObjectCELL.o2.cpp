@@ -250,8 +250,8 @@ namespace BSContainer
 {
 enum ForEachResult : int
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -340,7 +340,7 @@ struct lambda_dd194855c58ab7dd252817ac9369bf16
 
 inline BSContainer::ForEachResult lambda_dd194855c58ab7dd252817ac9369bf16::operator()(NiNode* apNode, TESObjectREFR* apRef) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     unsigned int uiFormID = apRef->GetFormID();
     ObjectDataOut out = { &pobjdata };
     if (collectedgeommap.GetAt(uiFormID, out)) {
@@ -402,9 +402,9 @@ void BSTScatterTableBase::ForEachImpl(const lambda_dd194855c58ab7dd252817ac9369b
     else
         pStop = nullptr;
 
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     while (pIter != pStop) {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         eResult = aFunctor(pIter->Key, pIter->Value);
         do {
@@ -502,8 +502,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -512,7 +512,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -560,7 +560,7 @@ struct Visibility27a055d1 {
     {
         TESObjectREFR* object = ref;
         BSTSingletonImplicit<BGSObjectVisibilityManager>::QInstance()->RemoveReference(*object);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -583,8 +583,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_27a055d1<Visibi
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -619,8 +619,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -629,7 +629,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -678,7 +678,7 @@ struct AddToCells2f03e60b {
         if (ref && ref->pParentCell) {
             ref->pParentCell->AddReference(ref, false);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -701,8 +701,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_2f03e60b<AddToC
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -852,8 +852,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -862,7 +862,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -910,7 +910,7 @@ struct Visibilitybb39035f {
     {
         TESObjectREFR* object = ref;
         BSTSingletonImplicit<BGSObjectVisibilityManager>::QInstance()->AddReference(*object);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -933,8 +933,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_bb39035f<Visibi
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -969,8 +969,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -979,7 +979,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1038,7 +1038,7 @@ struct SetForEachConstShimFunctor {
     BSContainer::ForEachResult operator()(TESObjectREFR* const& key)
     {
         functor(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     F& functor;
@@ -1063,8 +1063,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e6907606<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -1079,7 +1079,7 @@ namespace ns_TES_ForEachLoadedCell_lambda_9d229b4f {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct LoadedCellLambda
@@ -1123,7 +1123,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_9d229b4f(const Load
     else
     {
         result = GridCellArray_ForEachAttachedCell_lambda_9d229b4f(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->IsAttached())
@@ -1944,8 +1944,8 @@ namespace ns_BSTBTreePolicy_IterateNode_lambda_cf5dae61 {
 namespace BSContainer {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2033,7 +2033,7 @@ struct ForEachCollectedObjectFunctor
             else
                 processarrayfunc->TESObjectCELL_lambda_d9f67374_operator_call(uiFormID, pData, 0);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2062,7 +2062,7 @@ BSContainer::ForEachResult CollectedObjectMapPolicy::BSTBTreePolicy_IterateNode_
             if (*ppChild)
             {
                 BSContainer::ForEachResult eResult = BSTBTreePolicy_IterateNode_lambda_cf5dae61(*ppChild, arFunctor);
-                if (eResult != BSContainer::kContinue)
+                if (eResult != BSContainer::Continue)
                     return eResult;
             }
             arFunctor(*pEntry);
@@ -2070,9 +2070,9 @@ BSContainer::ForEachResult CollectedObjectMapPolicy::BSTBTreePolicy_IterateNode_
             ++ppChild;
         } while (--uiCount);
 
-        return *ppChild ? BSTBTreePolicy_IterateNode_lambda_cf5dae61(*ppChild, arFunctor) : BSContainer::kContinue;
+        return *ppChild ? BSTBTreePolicy_IterateNode_lambda_cf5dae61(*ppChild, arFunctor) : BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_cf5dae61
 
@@ -2081,7 +2081,7 @@ namespace ns_BSTBTreePolicy_IterateNode_lambda_e4265967 {
 
 // src: reasoned names for the traversal outcome and callback state.
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace {
@@ -2169,12 +2169,12 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_e4265967(const Coll
         do {
             if (*cursor.child) {
                 result = BSTBTreePolicy_IterateNode_lambda_e4265967(*cursor.child, arFunctor);
-                if (result != BSContainer::kContinue)
+                if (result != BSContainer::Continue)
                     return result;
             }
 
             result = arFunctor(cursor.entry->data, cursor.entry->formID);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 return result;
 
             ++cursor.entry;
@@ -2185,7 +2185,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_e4265967(const Coll
             result = BSTBTreePolicy_IterateNode_lambda_e4265967(*cursor.child, arFunctor);
         return result;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_e4265967
 

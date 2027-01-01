@@ -5444,7 +5444,7 @@ namespace ns_hkbInternal_hks_MemoryBuffer_grow {
 namespace hkbInternal {
 
 namespace hks {
-enum AllocTypes { HKS_MEMCAT_BUFFER = 21 };   // type name from the callee symbol; enumerator named here, value from the call
+enum AllocTypes { Alloc_Serialize_MemBuffer = 21 };   // type name from the callee symbol; enumerator named here, value from the call
 
 // The memory manager of a Lua runtime.
 class MemoryManager {
@@ -5483,9 +5483,9 @@ public:
 void MemoryBuffer::grow()
 {
     unsigned __int64 newSize = m_size * 2;
-    char* newData = static_cast<char*>(getMemoryNoHeader(m_state, newSize, HKS_MEMCAT_BUFFER));
+    char* newData = static_cast<char*>(getMemoryNoHeader(m_state, newSize, Alloc_Serialize_MemBuffer));
     memcpy(newData, m_data, m_size);
-    m_state->m_global->m_memory.release(m_data, m_size, HKS_MEMCAT_BUFFER);
+    m_state->m_global->m_memory.release(m_data, m_size, Alloc_Serialize_MemBuffer);
     m_data = newData;
     m_size = newSize;
 }
@@ -9294,7 +9294,7 @@ namespace hkbInternal
 
         enum AllocTypes
         {
-            HKS_ALLOC_STRING = 0x1c
+            Alloc_String = 0x1c
         };
 
         class MemoryManager
@@ -9382,7 +9382,7 @@ namespace hkbInternal
         hks::InternString* interned = s->m_global->m_stringTable.intern_inplace(s, result, totalLength);
         if (result != interned)
         {
-            s->m_global->m_memoryManager.release(result, result->getLength() + 0x1b, hks::HKS_ALLOC_STRING);
+            s->m_global->m_memoryManager.release(result, result->getLength() + 0x1b, hks::Alloc_String);
             result = interned;
         }
         s->m_apistack.top = first + 1;
@@ -20474,7 +20474,7 @@ const char* luaL_checklstring(lua_State* L, int narg, unsigned __int64* len);
 
 namespace hks {
 
-enum AllocTypes { HKS_MEMCAT_STRING_READER = 22 };   // type name from the callee symbol; enumerator named here, value from the call
+enum AllocTypes { Alloc_Serialize_StringReader = 22 };   // type name from the callee symbol; enumerator named here, value from the call
 
 void* getMemoryNoHeader(lua_State* L, unsigned __int64 size, AllocTypes type);
 
@@ -20495,7 +20495,7 @@ StringReader::StringReader(lua_State* L)
     m_state = L;
     const char* str = luaL_checklstring(L, -1, &m_dataSize);
     m_size = m_dataSize;
-    m_data = static_cast<char*>(getMemoryNoHeader(m_state, m_size, HKS_MEMCAT_STRING_READER));
+    m_data = static_cast<char*>(getMemoryNoHeader(m_state, m_size, Alloc_Serialize_StringReader));
     memcpy(m_data, str, m_size);
 }
 
@@ -20775,7 +20775,7 @@ namespace hks
 
 enum AllocTypes // src: PC_PDB_2019 0x141a064d0
 {
-    AllocType_VectorBlock = 0x21 // src: reasoned from the allocation released here
+    Alloc_Dynamic_Buffer = 0x21 // src: reasoned from the allocation released here
 };
 
 class MemoryManager
@@ -20871,7 +20871,7 @@ HksDynamicDestructVector<CodeGenerator::ExpDescription, 4, 2>::~HksDynamicDestru
     while (block)
     {
         Block* next = block->m_nextNode;
-        state->m_global->release(block, sizeof(Block), AllocType_VectorBlock);
+        state->m_global->release(block, sizeof(Block), Alloc_Dynamic_Buffer);
         block = next;
     }
 }
@@ -21112,7 +21112,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(hkb
 namespace ns_hkbInternal_hks_HksDynamicDestructVector_dtor_LoopState {
 
 namespace hkbInternal { namespace hks {
-enum AllocTypes { AllocType_21 = 0x21 };
+enum AllocTypes { Alloc_Dynamic_Buffer = 0x21 };
 class MemoryManager { public: void release(void*, unsigned __int64, AllocTypes); };
 struct LoopState { unsigned char pad0[0x18]; };
 struct Block { unsigned char pad0[0x60]; LoopState* m_buffer; Block* m_nextNode; unsigned char pad70[8]; };
@@ -21146,7 +21146,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_LoopState(hkbInternal::hks::V
     if (blockToFree != 0) {
         do {
             hkbInternal::hks::Block* next = blockToFree->m_nextNode;
-            self->m_state->m_global->release(blockToFree, sizeof(hkbInternal::hks::Block), hkbInternal::hks::AllocType_21);
+            self->m_state->m_global->release(blockToFree, sizeof(hkbInternal::hks::Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             blockToFree = next;
         } while (blockToFree != 0);
     }
@@ -21239,7 +21239,7 @@ namespace hks
 // The allocator type the script vectors are handed back with.
 enum AllocTypes
 {
-    ALLOC_TYPE_VECTOR_NODE = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 class MemoryManager
@@ -21301,7 +21301,7 @@ HksDynamicVector<T, STACK_SIZE, GROWTH>::~HksDynamicVector()
     while (pNode)
     {
         Node* pNext = pNode->m_nextNode;
-        m_state->m_global->release(pNode, sizeof(Node), ALLOC_TYPE_VECTOR_NODE);
+        m_state->m_global->release(pNode, sizeof(Node), Alloc_Dynamic_Buffer);
         pNode = pNext;
     }
 }
@@ -21589,7 +21589,7 @@ void hkbInternal_hks_HksDynamicVector_dtor_ExpListEntry(int64_t *self)
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_FunctionGenerationState_4 {
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { kAllocCodeGen = 0x21 };
+enum AllocTypes { Alloc_Dynamic_Buffer = 0x21 };
 class MemoryManager {
 public:
     void release(void* p, size_t size, AllocTypes type);
@@ -21627,7 +21627,7 @@ FGSVector::~HksDynamicVector() {
     Block* pBlock = m_firstNode->m_nextNode;
     while (pBlock) {
         Block* pNext = pBlock->m_nextNode;
-        m_state->m_global->release(pBlock, sizeof(Block), kAllocCodeGen);
+        m_state->m_global->release(pBlock, sizeof(Block), Alloc_Dynamic_Buffer);
         pBlock = pNext;
     }
 }
@@ -21637,7 +21637,7 @@ FGSVector::~HksDynamicVector() {
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_LoopState {
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { kAllocCodeGen = 0x21 };
+enum AllocTypes { Alloc_Dynamic_Buffer = 0x21 };
 class MemoryManager {
 public:
     void release(void* p, size_t size, AllocTypes type);
@@ -21675,7 +21675,7 @@ FGSVector::~HksDynamicVector() {
     Block* pBlock = m_firstNode->m_nextNode;
     while (pBlock) {
         Block* pNext = pBlock->m_nextNode;
-        m_state->m_global->release(pBlock, sizeof(Block), kAllocCodeGen);
+        m_state->m_global->release(pBlock, sizeof(Block), Alloc_Dynamic_Buffer);
         pBlock = pNext;
     }
 }
@@ -21686,7 +21686,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_dtor_FunctionGenerationState_TypeI
 // src: PC_PDB_2019 0x141a4a760
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { AT_Dummy };
+enum AllocTypes { Alloc_Table_Hdr };
 struct MemoryManager { void release(void* p, unsigned long long size, AllocTypes t); };
 }
 struct lua_State { char pad[0x10]; hks::MemoryManager* m_global; };
@@ -21949,7 +21949,7 @@ struct InternString : GenericChunkHeader {
   unsigned m_hash;
   char m_data[30];
 };
-enum AllocTypes { StringPinnerNode = 31 };
+enum AllocTypes { Alloc_String_Pinner_Node = 31 };
 class MemoryManager {
   void *(*m_allocator)(void *, void *, size_t, size_t);
   void *m_allocatorUd;
@@ -21998,7 +21998,7 @@ class StringPinner {
   Node *releaseNode(Node *node) {
     Node *previous = node->m_prev;
     if (previous)
-      m_state->m_global->m_memory.release(node, sizeof(Node), StringPinnerNode);
+      m_state->m_global->m_memory.release(node, sizeof(Node), Alloc_String_Pinner_Node);
     return previous;
   }
 
@@ -24457,7 +24457,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -24534,7 +24534,7 @@ void hkbInternal_hks_HksDynamicVector_unsigned_int_256_2::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 256;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -24549,7 +24549,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -24626,7 +24626,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 4;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -24641,7 +24641,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -24718,7 +24718,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 256;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -24733,7 +24733,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -24810,7 +24810,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 16;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -24825,7 +24825,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -24902,7 +24902,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 4;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -24917,7 +24917,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -24994,7 +24994,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 4;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -25009,7 +25009,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -25086,7 +25086,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 8;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -25101,7 +25101,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -25178,7 +25178,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 4;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -25193,7 +25193,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -25270,7 +25270,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 4;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -25285,7 +25285,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -25362,7 +25362,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 4;
         }
         m_currentNode = m_currentNode->m_prevNode;
@@ -25377,7 +25377,7 @@ namespace hkbInternal {
 namespace hks {
 
 enum AllocTypes {
-    ALLOC_33 = 0x21
+    Alloc_Dynamic_Buffer = 0x21
 };
 
 struct MemoryManager {
@@ -25454,7 +25454,7 @@ void hkbInternal_hks_HksDynamicVector::decrement() {
         }
         if (tail) {
             tail->m_prevNode->m_nextNode = 0;
-            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::ALLOC_33);
+            m_state->m_global->release(tail, sizeof(Block), hkbInternal::hks::Alloc_Dynamic_Buffer);
             m_storageSize -= 4;
         }
         m_currentNode = m_currentNode->m_prevNode;

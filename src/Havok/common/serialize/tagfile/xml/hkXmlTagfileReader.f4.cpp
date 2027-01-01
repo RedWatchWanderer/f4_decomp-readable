@@ -1443,7 +1443,7 @@ class hkXmlStreamParser : public hkReferencedObject
 public:
     enum Token
     {
-        TOKEN_EOF = 0,
+        TOKEN_QBLOCK = 0,
         TOKEN_BLOCK_START = 1,
         TOKEN_BLOCK_START_END = 2,
         TOKEN_BLOCK_END = 3,

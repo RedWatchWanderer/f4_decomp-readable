@@ -1170,7 +1170,7 @@ namespace Scaleform
             public:
                 enum CaptureMode
                 {
-                    Capture_Regular,
+                    Capture_Immediate,
                     Capture_OnceAFrame
                 };
 

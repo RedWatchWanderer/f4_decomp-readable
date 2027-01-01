@@ -44,8 +44,8 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     unsigned Add(const T &);
 };
-enum INPUT_DEVICE { kKeyboard };
-namespace UserEvents { enum INPUT_CONTEXT_ID { kGameplay }; }
+enum INPUT_DEVICE { ID_KEYBOARD };
+namespace UserEvents { enum INPUT_CONTEXT_ID { ICI_MAIN_GAMEPLAY }; }
 
 class ControlMap {
 public:
@@ -88,7 +88,7 @@ void ControlMap::AddToLinkedMappings(BSTArray<int> &arInputKeyArray, const BSFix
         newLink.strLinkedMappingName = arLinkedMappingName;
         newLink.eLinkedMappingContext = aeLinkedMappingContext;
         newLink.eDevice = aeDevice;
-        newLink.eLinkFromContext = UserEvents::kGameplay;
+        newLink.eLinkFromContext = UserEvents::ICI_MAIN_GAMEPLAY;
         newLink.strLinkFromName = BSFixedString(linkFromName.c_str());
         LinkedMappingsA.Add(newLink);
         KeyFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &arInputKeyArray};

@@ -83,7 +83,7 @@ namespace NVFlex
 
     enum DebrisType : unsigned int
     {
-        DebrisType_Count = 25
+        DT_UNKNOWN = 25
     };
 
     struct DebrisTypeInfo
@@ -102,7 +102,7 @@ namespace NVFlex
 // src: PC_PDB_2019 0x14025eb80
 DebrisTemplate* GetDebrisFromType(DebrisType type)
 {
-    if (type == DebrisType_Count)
+    if (type == DT_UNKNOWN)
         return 0;
 
     unsigned int numTemplates = NVFlex_debrisTemplates[type].count;

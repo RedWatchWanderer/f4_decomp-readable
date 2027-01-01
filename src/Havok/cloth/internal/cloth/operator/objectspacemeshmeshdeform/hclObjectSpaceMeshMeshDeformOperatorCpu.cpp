@@ -285,7 +285,7 @@ class hclObjectSpaceDeformer {
 struct MethodAPPLY {};
 
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
-    enum ScaleNormalBehaviour { IGNORE, APPLY, INVERT };
+    enum ScaleNormalBehaviour { SCALE_NORMAL_IGNORE, SCALE_NORMAL_APPLY, SCALE_NORMAL_INVERT };
     unsigned m_inputBufferIdx, m_outputBufferIdx;
     hkEnum<ScaleNormalBehaviour, unsigned> m_scaleNormalBehaviour;
     hkArray<unsigned short> m_inputTrianglesSubset;
@@ -301,10 +301,10 @@ void hclObjectSpaceMeshMeshDeformOperator::buildTriangleTransforms(
     const hclBuffer &inputMesh, const hkMatrix4f &ouputMeshFromWorld,
     hkArray<hkMatrix4f> &triangleTransforms) const {
     switch (m_scaleNormalBehaviour) {
-    case IGNORE:
+    case SCALE_NORMAL_IGNORE:
         _buildTriangleTransforms<MethodIGNORE>(inputMesh, triangleTransforms);
         break;
-    case INVERT:
+    case SCALE_NORMAL_INVERT:
         _buildTriangleTransforms<MethodINVERT>(inputMesh, triangleTransforms);
         break;
     default:

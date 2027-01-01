@@ -15723,7 +15723,7 @@ namespace BSResource {
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0
+    Continue = 0
 };
 
 namespace BGSCombinedCellGeometryDB {
@@ -15748,7 +15748,7 @@ BSEventNotifyControl BGSCombinedCellGeometryDB::CDX::ProcessEvent(const BSResour
         NOOPFunctor functor;
         BSBTreeFile_BPTree_CursorClearEach_BGSCombinedCellGeometryDB(&Tr, &cursor, &functor);
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_ProcessEvent
 

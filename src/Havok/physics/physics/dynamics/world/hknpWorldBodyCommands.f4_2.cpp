@@ -258,7 +258,7 @@ public:
     enum RebuildCachesMode
     {
         REBUILD_NOW = 0,
-        REBUILD_DELAYED = 1
+        KEEP_COLLISION_CACHES = 1
     };
 
     void setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildCachesMode cacheBehavior);

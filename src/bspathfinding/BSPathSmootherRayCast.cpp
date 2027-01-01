@@ -514,7 +514,7 @@ struct BSFastNavmeshEdgeHandle;
 
 // The kind of extra information an edge carries; -1 when it has none.  src: modding community (Buffout 4 PDB)
 enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1
+    EIT_INVALID = -1
 };
 
 // A navmesh of one cell.  src: RTTI
@@ -624,7 +624,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (!bres) {
                 break;
             }
-            if (edgeType != EDGE_EXTRA_INFO_NONE) {
+            if (edgeType != EIT_INVALID) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
                 bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);
@@ -1260,7 +1260,7 @@ void BSTScatterTableBase_dtor_BSNavmeshTriangle(Collection* object)
 namespace ns_EdgeFilterFunctor_operator_call {
 enum EDGE_EXTRA_INFO_TYPE : int
 {
-    kUnknown1 = 1  // meaning unknown
+    EIT_LEDGE_UP = 1  // meaning unknown
 };
 
 template<> class BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>
@@ -1327,7 +1327,7 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
         const bool bcanTraverseFloat = (traversalFlags >> 3) & 1;
 
         float fcost;
-        allowed = aEdgeType != kUnknown1
+        allowed = aEdgeType != EIT_LEDGE_UP
             && (traversalBit4Clear || !triangleBit0)
             && (traversalBit1Or3 || !triangleBit2)
             && (traversalBit0 || !bdstTriIsLand)

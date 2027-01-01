@@ -238,8 +238,8 @@ namespace BSContainer
     // src: PC_PDB_2019
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -443,10 +443,10 @@ public:
     __forceinline BSContainer::ForEachResult ForEachIn(iterator aIt, F& functor) const
     {
         T* aEnd = end().pItem;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (; aIt.pItem != aEnd; ++aIt) {
             result = functor(*aIt);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -3468,8 +3468,8 @@ public:
 
 enum BSEventNotifyControl
 {
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3885,8 +3885,8 @@ struct BGSActorCellEvent
 
 enum BSEventNotifyControl
 {
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3931,7 +3931,7 @@ BSEventNotifyControl LatentPlayerMover::ProcessEvent(const BGSActorCellEvent& ar
         uiStackID = 0;
         bMoving = false;
     }
-    return BSEVENT_CONTINUE;
+    return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_LatentPlayerMover_ProcessEvent

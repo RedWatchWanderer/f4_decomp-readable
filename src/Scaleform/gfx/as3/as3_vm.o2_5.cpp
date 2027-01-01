@@ -1546,15 +1546,15 @@ namespace AS3 {
 class Value {
 public:
     enum KindType {
-        K_Undefined = 0,
-        K_Null,
-        K_Boolean,
-        K_Integer,
-        K_Number,
-        K_String,
-        K_Object,
-        K_MovieClip,
-        K_Function = 14
+        kUndefined = 0,
+        kBoolean,
+        kInt,
+        kUInt,
+        kNumber,
+        kThunk,
+        kMethodInd,
+        kVTableInd,
+        kFunction = 14
     };
 
     static bool IsFunction(KindType k);
@@ -1563,7 +1563,7 @@ public:
 // src: PC_PDB_2019 0x1420b3c30
 bool Value::IsFunction(KindType k)
 {
-    return k == K_Function;
+    return k == kFunction;
 }
 
 } // namespace AS3
@@ -2365,11 +2365,11 @@ class Value {
 public:
     enum KindType {
         kUndefined,
-        kNull,
         kBoolean,
+        kInt,
+        kUInt,
         kNumber,
-        kString,
-        kObject,
+        kThunk,
         kMethodInd
     };
 
@@ -3142,12 +3142,12 @@ enum BuiltinTraitsType
     Traits_MorphShape,
     Traits_AVM1Movie,
     Traits_Bitmap,
+    Traits_SimpleButton,
     Traits_DisplayObjectContainer,
     Traits_Sprite,
     Traits_MovieClip,
     Traits_Stage,
     Traits_Loader,
-    Traits_SimpleButton,
     Traits_DisplayObject_End
 };
 
@@ -3437,13 +3437,13 @@ class Value
 public:
     enum KindType
     {
-        kInvalid,
         kUndefined,
-        kNull,
         kBoolean,
+        kInt,
+        kUInt,
         kNumber,
-        kString,
-        kObject
+        kThunk,
+        kMethodInd
     };
 
     static bool IsNumber(KindType k);
@@ -3984,9 +3984,9 @@ namespace Scaleform
             public:
                 enum KindType
                 {
-                    kKindFirst = 0,
-                    kObjectFirst = 12,
-                    kObjectLast = 15
+                    kUndefined = 0,
+                    kObject = 12,
+                    kThunkFunction = 15
                 };
 
                 static bool IsObject(KindType k);
@@ -3995,8 +3995,8 @@ namespace Scaleform
             // src: PC_PDB_2019 0x1420b48c0
             bool Value::IsObject(Value::KindType k)
             {
-                return static_cast<unsigned int>(k - Value::kObjectFirst)
-                       <= Value::kObjectLast - Value::kObjectFirst;
+                return static_cast<unsigned int>(k - Value::kObject)
+                       <= Value::kThunkFunction - Value::kObject;
             }
         }
     }
@@ -4060,7 +4060,7 @@ class Slots {
     ArrayLH<Pair, 332, ArrayDefaultPolicy> entries;
     NameIndexTable* nameIndex;
 };
-enum BuiltinTraitsType { traitsFunction = 9 };
+enum BuiltinTraitsType { Traits_Function = 9 };
 class Traits : public GASRefCountBase, public Slots {
     AbsoluteIndex firstOwnSlot;
     AbsoluteIndex nextValueSlot;
@@ -4639,7 +4639,7 @@ class Value
 public:
     enum KindType
     {
-        Undefined = 0
+        kUndefined = 0
     };
 };
 
@@ -4796,7 +4796,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
 
 enum MultinameKind
 {
-    MN_Invalid = 0
+    MN_QName = 0
 };
 
 class Multiname
@@ -5546,7 +5546,7 @@ namespace AS3 {
 
 struct Value {
     enum KindType {
-        KindType_String = 10
+        kString = 10
     };
 
     static bool IsString(KindType k);
@@ -5554,7 +5554,7 @@ struct Value {
 
 // src: PC_PDB_2019 0x1420b5590
 bool Value::IsString(KindType k) {
-    return k == KindType_String;
+    return k == kString;
 }
 
 } // namespace AS3
@@ -6369,7 +6369,7 @@ namespace AS3 {
 class Value {
 public:
     enum KindType {
-        kThunk = 15
+        kThunkFunction = 15
     };
 
     static bool IsThunkFunction(KindType k);
@@ -6378,7 +6378,7 @@ public:
 // src: PC_PDB_2019 0x1420b58d0
 bool Value::IsThunkFunction(KindType k)
 {
-    return k == kThunk;
+    return k == kThunkFunction;
 }
 
 } // namespace AS3
@@ -7245,10 +7245,10 @@ class SlotInfo
 public:
     enum BindingType
     {
-        BT_None      = 0,
-        BT_FirstData = 1,
-        BT_LastData  = 10,
-        BT_FirstCode = 11
+        BT_Unknown      = 0,
+        BT_ValueArray = 1,
+        BT_ConstChar  = 10,
+        BT_Code = 11
     };
 
     // src: PC_PDB_2019 0x1420b5eb0
@@ -7257,7 +7257,7 @@ public:
 
 bool SlotInfo::IsValidCodeBT(BindingType bt)
 {
-    return bt == BT_None || bt >= BT_FirstCode;
+    return bt == BT_Unknown || bt >= BT_Code;
 }
 
 } } }
@@ -8251,17 +8251,17 @@ namespace Scaleform { namespace GFx { namespace AS3
     public:
         enum KindType
         {
-            kString = 11,
+            kNamespace = 11,
             kObject = 12,
             kClass = 13,
             kFunction = 14,
-            kNamespace = 15
+            kThunkFunction = 15
         };
 
         enum { kKindMask = 0x1F };
 
         KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-        bool IsObjectStrict() const { return GetKind() >= kObject && GetKind() <= kNamespace; }
+        bool IsObjectStrict() const { return GetKind() >= kObject && GetKind() <= kThunkFunction; }
 
         GASRefCountBase* GetGASRefCountBase() const { return value.VObj; }
 
@@ -8288,7 +8288,7 @@ namespace Scaleform { namespace GFx { namespace AS3
     {
         GASRefCountBase* result = 0;
         const Value::KindType kind = v.GetKind();
-        if (v.IsObjectStrict() || kind == Value::kString)
+        if (v.IsObjectStrict() || kind == Value::kNamespace)
         {
             GASRefCountBase* p = v.GetGASRefCountBase();
             if (p)
@@ -8296,7 +8296,7 @@ namespace Scaleform { namespace GFx { namespace AS3
                 int tag;
                 switch (kind)
                 {
-                case Value::kString:
+                case Value::kNamespace:
                     tag = 6;
                     break;
                 case Value::kObject:
@@ -8956,7 +8956,7 @@ namespace AS3 {
 
 class Value;
 
-namespace Abc { enum NamespaceKind { Kind_Public = 0 }; }
+namespace Abc { enum NamespaceKind { NS_Public = 0 }; }
 
 namespace Instances { namespace fl { class Namespace; } }
 
@@ -9598,7 +9598,7 @@ struct ThunkInfo;
 class Value {
     enum KindType {
         kString = 10, kNamespace, kObject, kClass, kFunction, kThunkFunction,
-        kThunkClosure, kVTableClosure
+        kThunkClosure, kVTableIndClosure
     };
     enum { KindMask = 31, WeakRef = 1 << 9 };
     unsigned Flags;
@@ -9616,7 +9616,7 @@ class Value {
             return value.first.ns;
         case kObject: case kClass: case kFunction: case kThunkFunction:
             return value.first.object;
-        case kThunkClosure: case kVTableClosure:
+        case kThunkClosure: case kVTableIndClosure:
             return value.second.receiver;
         default:
             return 0;
@@ -12298,11 +12298,11 @@ public:
         Event_MouseMove = 0x8,
         Event_MouseDown = 0x10,
         Event_MouseUp = 0x20,
-        Event_KeyDown = 0x2000,
-        Event_KeyUp = 0x4000,
-        Event_Rollover = 0x100000a,
-        Event_Rollout = 0x100000e,
-        Event_TextInput = 0x1000014
+        Event_RollOver = 0x2000,
+        Event_RollOut = 0x4000,
+        Event_MouseOver = 0x100000a,
+        Event_MouseWheel = 0x100000e,
+        Event_Resize = 0x1000014
     };
 
     EventId& operator=(const EventId& other)
@@ -12434,7 +12434,7 @@ public:
     enum KindType
     {
         kUndefined = 0,
-        kThunkFunction = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -12450,7 +12450,7 @@ public:
     };
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((UByte)(Flags >> 9) & 1) != 0; }
 
     __forceinline void Release()
@@ -12520,9 +12520,9 @@ public:
     {
         AL_Highest,
         AL_High,
-        AL_Frame,
         AL_EnterFrame,
-        AL_Manual
+        AL_Frame,
+        AL_ControllerEvents
     };
 
     struct ActionEntry
@@ -12596,10 +12596,10 @@ bool AvmInteractiveObj::OnEvent(const EventId& id)
 {
     switch (id.Id)
     {
-    case EventId::Event_TextInput:
+    case EventId::Event_Resize:
     {
         DisplayObject* pdispObj = pDispObj;
-        MovieRoot::ActionEntry* pe = GetAS3Root()->InsertEmptyAction(MovieRoot::AL_Manual);
+        MovieRoot::ActionEntry* pe = GetAS3Root()->InsertEmptyAction(MovieRoot::AL_ControllerEvents);
         pe->SetAction(pdispObj, id);
         return true;
     }
@@ -12607,13 +12607,13 @@ bool AvmInteractiveObj::OnEvent(const EventId& id)
     case EventId::Event_MouseMove:
     case EventId::Event_MouseDown:
     case EventId::Event_MouseUp:
-    case EventId::Event_KeyDown:
-    case EventId::Event_KeyUp:
+    case EventId::Event_RollOver:
+    case EventId::Event_RollOut:
     case 0x100000b:
     case 0x100000c:
     case 0x100000d:
-    case EventId::Event_Rollover:
-    case EventId::Event_Rollout:
+    case EventId::Event_MouseOver:
+    case EventId::Event_MouseWheel:
         if (HasAS3Obj())
         {
             DisplayObject* pdispObj = pDispObj;

@@ -276,7 +276,7 @@ class ActionInput
 public:
     enum ACTIONPRIORITY
     {
-        ACTIONPRIORITY_DEFAULT
+        AP_IMPERATIVE
     };
 
     struct Data

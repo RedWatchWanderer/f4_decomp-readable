@@ -5080,7 +5080,7 @@ namespace Scaleform
                 {
                     MN_QName = 0,
                     // set when the name was written with a leading '@'
-                    MN_Attr = 8
+                    MN_QNameA = 8
                 };
             }
 
@@ -5173,7 +5173,7 @@ namespace Scaleform
                         const ASString str = Name.AsString();
                         if (!str.IsEmpty() && str.ToCStr()[0] == '@')
                         {
-                            Kind |= Abc::MN_Attr;
+                            Kind |= Abc::MN_QNameA;
                             ASStringNode* node = str.SubstringNode(1, (int)str.GetSize());
                             node->AddRef();
                             {
@@ -7705,7 +7705,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kNamespace = 10
+        kString = 10
     };
 
     unsigned int Flags;
@@ -8199,7 +8199,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kNamespace = 10
+        kString = 10
     };
 
     unsigned int Flags;
@@ -8295,7 +8295,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kNamespace = 10
+        kString = 10
     };
 
     unsigned int Flags;
@@ -8516,7 +8516,7 @@ struct RefCountedNode {
 struct Value {
     enum KindType {
         kUndefined = 0,
-        kNumber = 9,
+        kClassTraits = 9,
         kString = 10
     };
 
@@ -8547,7 +8547,7 @@ struct Value {
     }
 
     ~Value() {
-        if (GetKind() > kNumber) {
+        if (GetKind() > kClassTraits) {
             if (IsRef()) {
                 RefCountedNode* p = VStr;
                 if (--p->RefCount == 0) {
@@ -8623,7 +8623,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kNamespace = 10
+        kString = 10
     };
 
     unsigned int Flags;
@@ -8712,12 +8712,12 @@ struct WeakProxy {
 class Value {
 public:
     enum { kKindMask = 0x1f, kWeakRef = 0x200 };
-    enum KindType { kLastPlainKind = 9 };
+    enum KindType { kClassTraits = 9 };
 
     ~Value() { Release(); }
 
     KindType GetKind() const { return (KindType)(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kLastPlainKind; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
     void Scaleform_GFx_AS3_Value_ReleaseInternal();   // ReleaseInternal: drops a strong reference
@@ -9340,16 +9340,16 @@ public:
   };
   ObjectInterface *pObjectInterface;
   enum ValueType {
-    Undefined,
-    Null,
-    Boolean,
-    Int,
-    UInt,
-    Number,
-    String,
-    StringW,
     Object,
     Array,
+    Boolean,
+    Int,
+    UInt32,
+    Int64,
+    UInt64,
+    StringW,
+    String,
+    Binary,
     DisplayObject,
     Closure
   };
@@ -9398,7 +9398,7 @@ public:
   unsigned TraitsType;
   bool IsInstance() const { return !((Flags >> 5) & 1); }
 };
-class Object {
+class String {
 public:
   char objectState[40];
   Traits *pTraits;
@@ -9411,7 +9411,7 @@ public:
     struct {
       void *V1, *V2;
     };
-    Object *pObject;
+    String *pObject;
     bool boolean;
     int methodIndex;
     size_t aux;
@@ -9448,14 +9448,14 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
   typedef GFx::Value V;
   V::ValueType type;
   int methodClosure = 0;
-  V::ValueType objectType = V::Object;
+  V::ValueType objectType = V::String;
   if (pdestVal->Type & 128)
     type = static_cast<V::ValueType>(pdestVal->Type & 15);
   else {
     int kind = value.GetKind();
     switch (kind) {
     case 0:
-      type = V::Undefined;
+      type = V::Object;
       break;
     case 1:
       type = V::Boolean;
@@ -9464,38 +9464,38 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
       type = V::Int;
       break;
     case 3:
-      type = V::UInt;
+      type = V::UInt32;
       break;
     case 4:
-      type = V::Number;
+      type = V::Int64;
       break;
     case 12:
     case 13:
     case 14:
     case 15:
-      type = value.value.V1 ? objectType : V::Null;
+      type = value.value.V1 ? objectType : V::Array;
       break;
     case 16:
-      type = value.value.V2 ? V::Closure : V::Null;
+      type = value.value.V2 ? V::Closure : V::Array;
       break;
     case 17:
       methodClosure = 1;
-      type = value.value.V2 ? V::Closure : V::Null;
+      type = value.value.V2 ? V::Closure : V::Array;
       break;
     default:
-      type = V::String;
+      type = V::UInt64;
       break;
     }
     if (((value.GetKind() >= 12 && value.GetKind() <= 15) ||
          value.GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kString) &&
         !value.value.V1)
-      type = V::Null;
+      type = V::Array;
   }
   if (pdestVal->IsManaged())
     pdestVal->ReleaseManagedValue();
   switch (type) {
-  case V::Undefined:
-  case V::Null:
+  case V::Object:
+  case V::Array:
     pdestVal->Type = type;
     break;
   case V::Boolean:
@@ -9509,16 +9509,16 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
       pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
     }
     break;
-  case V::UInt:
-    pdestVal->Type = V::UInt;
+  case V::UInt32:
+    pdestVal->Type = V::UInt32;
     if (!value.Convert2UInt32(pdestVal->mValue.uint)) {
       pAVM->OutputAndIgnoreException();
       pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
     }
     break;
-  case V::Number: {
+  case V::Int64: {
     double v;
-    pdestVal->Type = V::Number;
+    pdestVal->Type = V::Int64;
     if (value.Convert2Number(v))
       pdestVal->mValue.number = v;
     else {
@@ -9527,11 +9527,11 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
     }
     break;
   }
-  case V::String: {
+  case V::UInt64: {
     ASString str(pAVM->StringManagerRef->pEmpty);
     if (!value.Convert2String(str))
       pAVM->OutputAndIgnoreException();
-    pdestVal->Type = V::String | 64;
+    pdestVal->Type = V::UInt64 | 64;
     pdestVal->mValue.data = &str.pNode->pData;
     pdestVal->pObjectInterface = pMovieImpl->pObjectInterface;
     pMovieImpl->pObjectInterface->ObjectAddRef(pdestVal, pdestVal->mValue.data);
@@ -9558,13 +9558,13 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
       Scaleform_RefCountImpl_Release(ws);
     break;
   }
-  case V::Object: {
-    Object *object = value.value.pObject;
+  case V::String: {
+    String *object = value.value.pObject;
     Traits *traits = object->pTraits;
     if (traits->TraitsType - 17 < 12 && traits->IsInstance())
       objectType = V::DisplayObject;
     else if (traits->TraitsType == ::Scaleform::GFx::AS3::Traits_Array && traits->IsInstance())
-      objectType = V::Array;
+      objectType = V::Binary;
     pdestVal->Type = objectType | 64;
     pdestVal->mValue.data = object;
     pdestVal->pObjectInterface = pMovieImpl->pObjectInterface;
@@ -13383,7 +13383,7 @@ public:
     enum EType
     {
         tUnknown,
-        tCatch
+        tDead
     };
 
     Block(EType type, State* st, UPInt from)
@@ -13438,7 +13438,7 @@ TR::Block* Tracer::AddBlock(const TR::State& st, UPInt from, TR::Block::EType ty
         return 0;
 
     TR::Block* b = Blocks.GetLast();
-    bool isCatch = (type == TR::Block::tCatch);
+    bool isCatch = (type == TR::Block::tDead);
     while (b && from < b->From)
         b = b->pPrev;
 
@@ -13460,7 +13460,7 @@ TR::Block* Tracer::AddBlock(const TR::State& st, UPInt from, TR::Block::EType ty
     TR::State* newState = new (Heap) TR::State(st);
     States.PushBack(newState);
 
-    if (type == TR::Block::tCatch && !isCatch)
+    if (type == TR::Block::tDead && !isCatch)
         type = TR::Block::tUnknown;
 
     TR::Block* result;
@@ -13474,7 +13474,7 @@ TR::Block* Tracer::AddBlock(const TR::State& st, UPInt from, TR::Block::EType ty
     {
         result = new (Heap) TR::Block(type, newState, from);
         result->InsertNodeAfter(b);
-        if (type == TR::Block::tCatch)
+        if (type == TR::Block::tDead)
             result->IsInitialized = false;
         if (CurrBlock)
             result->CurOpStackSize = CurrBlock->CurOpStackSize;
@@ -13621,7 +13621,7 @@ struct SlotInfo
     enum Attribute
     {
         aNone = 0,
-        aDontEnum = 1
+        aReadOnly = 1
     };
 };
 
@@ -13775,7 +13775,7 @@ inline Value::Value(Class* v) : flags(kClass), proxy(0)
 
 void Class::AddConstructor(Object& obj) const
 {
-    obj.AddDynamicSlotValuePair(GetStringManager().CreateConstString("constructor"), Value(const_cast<Class*>(this)), SlotInfo::aDontEnum);
+    obj.AddDynamicSlotValuePair(GetStringManager().CreateConstString("constructor"), Value(const_cast<Class*>(this)), SlotInfo::aReadOnly);
 }
 
 }  // AS3
@@ -16797,7 +16797,7 @@ public:
     };
 
     enum LoadType {
-        LT_LoadVariables = 0x04,
+        LT_LoadText = 0x04,
         LT_LoadBinary = 0x20
     };
 
@@ -16889,7 +16889,7 @@ void MovieRoot::AddNewLoadQueueEntry(
     GFx::LoadQueueEntry::LoadMethod method) {
     LoadQueueEntry* pentry = new (pMovieImpl->GetHeap()) LoadQueueEntry(urlRequest, loader, method, false);
     if (pentry) {
-        pentry->Type = Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(loader) ? LoadQueueEntry::LT_LoadBinary : LoadQueueEntry::LT_LoadVariables;
+        pentry->Type = Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(loader) ? LoadQueueEntry::LT_LoadBinary : LoadQueueEntry::LT_LoadText;
         if (pentry->URL.GetLength() > 0 && pMovieImpl->GetTaskManager()) {
             AddLoadQueueEntryMT(pentry);
         } else {
@@ -24373,11 +24373,11 @@ class Value {
     void* Bonus;
     union { void* VObject; uint64_t raw[2]; } value;
 public:
-    enum KindType { kUndefined = 0, kString = 10, kObject = 12, kLastObject = 15 };
+    enum KindType { kUndefined = 0, kString = 10, kObject = 12, kThunkFunction = 15 };
     KindType GetKind() const { return KindType(Flags & 31); }
     bool IsNull() const {
         KindType kind = GetKind();
-        return ((kind >= kObject && kind <= kLastObject) || kind == kString) && !value.VObject;
+        return ((kind >= kObject && kind <= kThunkFunction) || kind == kString) && !value.VObject;
     }
     bool IsNullOrUndefined() const { return GetKind() == kUndefined || IsNull(); }
 };
@@ -24839,7 +24839,7 @@ public:
     struct ActionEntry;
 
     enum ActionLevel {
-        AL_Manual = 0,
+        AL_Highest = 0,
         AL_Count_ = 7
     };
 
@@ -27908,8 +27908,8 @@ namespace Scaleform
                 Value() : Flags(kUndefined), Bonus(0) {}
                 enum TraceNullType
                 {
-                    NullOrNot = 0,
-                    NotNull = 2
+                    NotNull = 0,
+                    NullOrNot = 2
                 };
 
                 Value(InstanceTraits::Traits& tr, TraceNullType isNull) { Bonus = 0; Flags = kInstanceTraits | ((isNull & ~8u) << 5); value.VS.VObj1 = (RefCounted*)&tr; }
@@ -30553,7 +30553,7 @@ namespace ns_Scaleform_GFx_AS3_MovieRoot_CreateStage {
 namespace Scaleform {
 namespace GFx {
 struct EventId {
-  enum IdCode { None };
+  enum IdCode { Event_Invalid };
   IdCode Id;
   unsigned WcharCode, KeyCode;
   union {
@@ -35574,20 +35574,20 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
-    Traits_QName,
+    Traits_Vector_int,
     Traits_XML,
     Traits_XMLList,
     Traits_Activation,
-    Traits_Catch
+    Traits_Catch,
+    Traits_QName,
+    Traits_InteractiveObject,
+    Traits_Shape,
+    Traits_MorphShape,
+    Traits_AVM1Movie
 };
 
 // src: GFx/AS3/AS3_Traits.h:333 (offsets Flags +0x70, pParent +0x90 per disassembly)
@@ -52847,7 +52847,7 @@ public:
 };
 class SlotInfo {
 public:
-  enum ValTarget { GetValue, Execute };
+  enum ValTarget { valGet, Execute };
   CheckResult GetSlotValueUnsafe(VM &, Value &, const Value &, const VTable *,
                                  ValTarget) const;
 };
@@ -52889,7 +52889,7 @@ public:
     return true;
   }
 };
-enum FindPropAttr { Get, Set, Execute };
+enum FindPropAttr { FindGet, FindSet, Execute };
 void FindObjProperty(PropRef &, VM &, const Value &, const Multiname &,
                      FindPropAttr);
 struct TypeInfo;
@@ -65046,7 +65046,7 @@ struct Value {
 class VM {
 public:
     enum ErrorID {
-        eClassNotFoundError = 0x429
+        eUndefinedVarError = 0x429
     };
 
     class Error {
@@ -65081,7 +65081,7 @@ bool VM::GetClassUnsafe(const StringDataPtr& gname, VMAppDomain& appDomain, Valu
         return true;
     }
     if (!HandleException) {
-        ThrowErrorInternal(Error(eClassNotFoundError, *this), Scaleform_GFx_AS3_fl_ReferenceErrorTI);
+        ThrowErrorInternal(Error(eUndefinedVarError, *this), Scaleform_GFx_AS3_fl_ReferenceErrorTI);
     }
     return false;
 }
@@ -71539,11 +71539,11 @@ public:
     enum KindType
     {
         kUndefined = 0,
-        kThunkFunction = 9,
+        kClassTraits = 9,
         kObject = 12,
         kClass = 13,
         kFunction = 14,
-        kNamespace = 15
+        kThunkFunction = 15
     };
 
     uint32_t Flags;
@@ -71563,13 +71563,13 @@ public:
         case kObject:
         case kClass:
         case kFunction:
-        case kNamespace:
+        case kThunkFunction:
             return true;
         default:
             return false;
         }
     }
-    bool IsRefCounted() const { return GetKind() > kThunkFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     Object* GetObject() const { return value.VObj; }
 
@@ -72218,10 +72218,10 @@ namespace Scaleform
                 enum MultinameKind
                 {
                     MN_QName = 0,
-                    MN_RTNS = 2,
+                    MN_Multiname = 2,
                     MN_RTName = 4,
                     // set when the name was written with a leading '@'
-                    MN_Attr = 8
+                    MN_QNameA = 8
                 };
             }
 
@@ -72385,7 +72385,7 @@ namespace Scaleform
                         const ASString str = Name.AsString();
                         if (!str.IsEmpty() && str.ToCStr()[0] == '@')
                         {
-                            Kind |= Abc::MN_Attr;
+                            Kind |= Abc::MN_QNameA;
                             ASStringNode* node = str.SubstringNode(1, (int)str.GetSize());
                             node->AddRef();
                             {
@@ -79270,7 +79270,7 @@ namespace AS3 {
     public:
         enum KindType {
             kUndefined = 0,
-            kVTableIndClosure = 9
+            kClassTraits = 9
         };
         enum {
             kKindMask = 0x1f,
@@ -79287,7 +79287,7 @@ namespace AS3 {
 
         KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
         bool IsUndefined() const { return GetKind() == kUndefined; }
-        bool IsRefCounted() const { return GetKind() > kVTableIndClosure; }
+        bool IsRefCounted() const { return GetKind() > kClassTraits; }
         bool IsWeakRef() const { return ((Flags >> kWeakRefShift) & 1) != 0; }
 
         void Release()
@@ -79313,7 +79313,7 @@ namespace AS3 {
 
     enum FindPropAttr {
         FindGet = 0,
-        FindCall = 1
+        FindSet = 1
     };
 
     // A found property: a slot, a dynamic value or nothing, tagged in the low bits.  src: PC_PDB_2019 (class name)
@@ -79353,7 +79353,7 @@ namespace AS3 {
     bool Object::HasProperty(const Multiname& prop_name, bool check_prototype)
     {
         PropRef result;
-        FindProperty(result, prop_name, check_prototype ? FindGet : FindCall);
+        FindProperty(result, prop_name, check_prototype ? FindGet : FindSet);
         return result.IsFound();
     }
 }
@@ -79559,7 +79559,7 @@ private:
 class SlotInfo {
 public:
     enum Attribute { aNone, aReadOnly, aDontEnum };
-    enum BindingType { btMethod = 11 };
+    enum BindingType { BT_Code = 11 };
 
     int GetBinding() const { return Binding; }
 
@@ -79679,7 +79679,7 @@ void Class::InitPrototypeFromVTable(Object& obj, Method f) const {
     unsigned __int64 firstOwnSlot = traits.GetFirstOwnSlotIndex();
     while (index.Get() < traits.GetSlotCount()) {
         const int binding = traits.GetSlotInfo(index, firstOwnSlot).GetBinding();
-        if ((binding & 0x7c00) == (SlotInfo::btMethod << 10)) {
+        if ((binding & 0x7c00) == (SlotInfo::BT_Code << 10)) {
             ASStringNode* node = traits.GetSlotNameNode(index, firstOwnSlot);
             obj.AddDynamicSlotValuePair(ASString(node), (this->*f)(vt.Get(static_cast<unsigned>(binding >> 15))),
                                         SlotInfo::aDontEnum);
@@ -91862,7 +91862,7 @@ public:
     enum ValTarget
     {
         valGet = 0,
-        valSet = 1
+        valExecute = 1
     };
     CheckResult GetSlotValueUnsafe(VM& vm, Value& value, const Value& thisValue, const VTable* vt = 0, ValTarget vtt = valGet) const;
     unsigned char unknown000[0x28];
@@ -92916,10 +92916,10 @@ namespace Scaleform
                 enum MultinameKind
                 {
                     MN_QName = 0,
-                    MN_RTNS = 2,
+                    MN_Multiname = 2,
                     MN_RTName = 4,
                     // set when the name was written with a leading '@'
-                    MN_Attr = 8
+                    MN_QNameA = 8
                 };
             }
 
@@ -93071,7 +93071,7 @@ namespace Scaleform
                         const ASString str = Name.AsString();
                         if (!str.IsEmpty() && str.ToCStr()[0] == '@')
                         {
-                            Kind |= Abc::MN_Attr;
+                            Kind |= Abc::MN_QNameA;
                             ASStringNode* node = str.SubstringNode(1, (int)str.GetSize());
                             node->AddRef();
                             {
@@ -93102,7 +93102,7 @@ namespace Scaleform
                     const Instances::fl::QName* qn = static_cast<const Instances::fl::QName*>(vs.Top().GetObject());
                     Name.Assign(qn->GetLocalName());
                     Obj.SetPtr(qn->GetNamespace());
-                    Kind &= ~(Abc::MN_RTNS | Abc::MN_RTName);
+                    Kind &= ~(Abc::MN_Multiname | Abc::MN_RTName);
                     vs.PopBack();
                 }
                 else
@@ -93968,8 +93968,8 @@ namespace Scaleform
                 Value() : Flags(kUndefined), Bonus(0) {}
                 enum TraceNullType
                 {
-                    NullOrNot = 0,
-                    NotNull = 2
+                    NotNull = 0,
+                    NullOrNot = 2
                 };
 
                 Value(InstanceTraits::Traits& tr, TraceNullType isNull) { Bonus = 0; Flags = kInstanceTraits | ((isNull & ~8u) << 5); value.VS.VObj1 = (RefCounted*)&tr; }
@@ -95331,7 +95331,7 @@ public:
     ThunkClosure,
     VTableClosure
   };
-  enum TraceNullType { NotNull, MaybeNull = 2 };
+  enum TraceNullType { NotNull, NullOrNot = 2 };
   Kind GetKind() const { return Kind(Flags & 31); }
   bool IsNull() const {
     const Kind kind = GetKind();
@@ -95562,7 +95562,7 @@ Value ValueArray::Scaleform_ArrayBase_Pop_AS3() {
 
 namespace Abc {
 struct Code {
-  enum OpCode { OpGetSlot = 0x6c };
+  enum OpCode { op_getslot = 0x6c };
 };
 } // namespace Abc
 class Tracer {
@@ -95596,7 +95596,7 @@ public:
            tr == vm.TraitsNumber->ITraits || tr == vm.TraitsBoolean->ITraits;
   }
   Value::TraceNullType CanBeNull(const InstanceTraits::Traits &type) const {
-    return IsNotNullableType(&type) ? Value::NotNull : Value::MaybeNull;
+    return IsNotNullableType(&type) ? Value::NotNull : Value::NullOrNot;
   }
 
 private:
@@ -100119,7 +100119,7 @@ class Value {
                 Scaleform_Memory_pGlobalHeap->Free(this);
         }
     };
-    enum KindType { LastImmediate = 9 };
+    enum KindType { kClassTraits = 9 };
     enum { KindMask = 31, WeakShift = 9 };
     unsigned Flags;
     WeakProxy* Bonus;
@@ -100130,7 +100130,7 @@ public:
     ~Value()
     {
         const unsigned flags = Flags;
-        if (static_cast<KindType>(flags & KindMask) > LastImmediate) {
+        if (static_cast<KindType>(flags & KindMask) > kClassTraits) {
             if (static_cast<unsigned char>(flags >> WeakShift) & 1) {
                 Bonus->Release();
                 Flags &= ~(KindMask | (1 << WeakShift));
@@ -100669,7 +100669,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kNamespace = 10
+        kString = 10
     };
 
     unsigned int Flags;
@@ -101345,7 +101345,7 @@ class Traits;
 class Value
 {
 public:
-    enum KindType { kInt = 2, kThunkFunction = 6, kNamespace = 9 };
+    enum KindType { kInt = 2, kMethodInd = 6, kClassTraits = 9 };
     union VU
     {
         int VInt;
@@ -101361,7 +101361,7 @@ public:
             Release();
     }
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     void Release()
     {
@@ -101423,7 +101423,7 @@ void VTable::SetMethod(AbsoluteIndex ind, const Value& m, SlotInfo::BindingType 
     }
     if (m.GetKind() == Value::kInt)
     {
-        Value tmp(Value::kThunkFunction, m.GetInt(), pTraits);
+        Value tmp(Value::kMethodInd, m.GetInt(), pTraits);
         v->Assign(tmp);
     }
     else
@@ -101519,11 +101519,11 @@ public:
     enum KindType
     {
         kUndefined = 0,
-        kThunkFunction = 9,
+        kClassTraits = 9,
         kObject = 12,
         kClass = 13,
         kFunction = 14,
-        kNamespace = 15
+        kThunkFunction = 15
     };
 
     uint32_t Flags;
@@ -101543,13 +101543,13 @@ public:
         case kObject:
         case kClass:
         case kFunction:
-        case kNamespace:
+        case kThunkFunction:
             return true;
         default:
             return false;
         }
     }
-    bool IsRefCounted() const { return GetKind() > kThunkFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     Object* GetObject() const { return VObj; }
 
@@ -101757,7 +101757,7 @@ public:
     enum KindType
     {
         kUndefined = 0,
-        kThunkClosure = 9,
+        kClassTraits = 9,
         kObject = 12
     };
 
@@ -101775,7 +101775,7 @@ public:
 
     KindType GetKind() const { return KindType(Flags & 0x1f); }
     bool IsUndefined() const { return GetKind() == kUndefined; }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void ReleaseWeakRef()
     {
@@ -102383,10 +102383,10 @@ namespace Scaleform
                 enum MultinameKind
                 {
                     MN_QName = 0,
-                    MN_RTNS = 2,
+                    MN_Multiname = 2,
                     MN_RTName = 4,
                     // set when the name was written with a leading '@'
-                    MN_Attr = 8
+                    MN_QNameA = 8
                 };
             }
 
@@ -102522,7 +102522,7 @@ namespace Scaleform
                         const ASString str = Name.AsString();
                         if (!str.IsEmpty() && str.ToCStr()[0] == '@')
                         {
-                            Kind |= Abc::MN_Attr;
+                            Kind |= Abc::MN_QNameA;
                             ASStringNode* node = str.SubstringNode(1, (int)str.GetSize());
                             node->AddRef();
                             {
@@ -102553,7 +102553,7 @@ namespace Scaleform
                     const Instances::fl::QName* qn = static_cast<const Instances::fl::QName*>(nameVal.GetObject());
                     Name.Assign(qn->GetLocalName());
                     Obj.SetPtr(qn->GetNamespace());
-                    Kind &= ~(Abc::MN_RTNS | Abc::MN_RTName);
+                    Kind &= ~(Abc::MN_Multiname | Abc::MN_RTName);
                 }
                 else
                 {
@@ -114314,8 +114314,8 @@ namespace Scaleform
                 Value() : Flags(kUndefined), Bonus(0) {}
                 enum TraceNullType
                 {
-                    NullOrNot = 0,
-                    NotNull = 1
+                    NotNull = 0,
+                    Null = 1
                 };
 
                 Value(InstanceTraits::Traits& tr, TraceNullType isNull) { Bonus = 0; Flags = kInstanceTraits | (isNull << 6); value.VS.VObj1 = (RefCounted*)&tr; }
@@ -114523,7 +114523,7 @@ namespace Scaleform
                 // src: PC_PDB_2019 0x1420dc620
                 void State::exec_1OpString()
                 {
-                    OpStack.Back().Assign(Value(GetVM().GetITraitsString(), Value::NotNull));
+                    OpStack.Back().Assign(Value(GetVM().GetITraitsString(), Value::Null));
                 }
             }
         }
@@ -119264,7 +119264,7 @@ public:
     enum ErrorID {
         eCheckTypeFailedError = 0x40A,
         eVerifyError = 0x42D,
-        eTypeCoercionFailed = 0x436
+        eIllegalOpMultinameError = 0x436
     };
 
     class Error {
@@ -119289,7 +119289,7 @@ public:
 
 void VM::exec_coerce(VMFile& file, const Abc::Multiname& mn) {
     if (mn.IsAttr() && !mn.HasName()) {
-        ThrowErrorInternal(Error(eTypeCoercionFailed, *this), Scaleform_GFx_AS3_fl_TypeErrorTI);
+        ThrowErrorInternal(Error(eIllegalOpMultinameError, *this), Scaleform_GFx_AS3_fl_TypeErrorTI);
         return;
     }
     Value& v = *OpStack_pCurrent;
@@ -119360,7 +119360,7 @@ public:
 class Value
 {
 public:
-    enum KindType { kUndefined = 0, kThunkFunction = 10, kObject = 12, kClass = 13, kFunction = 14, kNamespace = 15 };
+    enum KindType { kUndefined = 0, kString = 10, kObject = 12, kClass = 13, kFunction = 14, kThunkFunction = 15 };
     unsigned int Flags;     // 00
     void*        Bonus;     // 08
     void*        pObj;      // 10
@@ -119371,7 +119371,7 @@ public:
     bool IsObjectStrict() const
     {
         KindType k = GetKind();
-        return (k >= kObject && k <= kNamespace) || k == kThunkFunction;
+        return (k >= kObject && k <= kThunkFunction) || k == kString;
     }
     bool IsNull() const { return IsObjectStrict() && pObj == 0; }
     bool IsNullOrUndefined() const { return IsUndefined() || IsNull(); }
@@ -122243,9 +122243,9 @@ namespace Scaleform
 
                     enum ScopeType
                     {
-                        stGlobal,
-                        stScope,
-                        stStored
+                        stScopeStack,
+                        stStoredScope,
+                        stGlobalObject
                     };
                 private:
                     void FindProp(PropRef& result, const Multiname& mn, ScopeType& stype, UPInt& scope_index);
@@ -123940,7 +123940,7 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kVTableIndClosure = 9,
+        kClassTraits = 9,
         kNamespace = 11
     };
 
@@ -124009,7 +124009,7 @@ public:
 
     void PopBack() {
         Value* cur = pCurrent;
-        if (cur->GetKind() > Value::kVTableIndClosure) {
+        if (cur->GetKind() > Value::kClassTraits) {
             if (cur->IsWeakRef()) {
                 cur->ReleaseWeakRefInline();
             } else {
@@ -124131,7 +124131,7 @@ void Scaleform::GFx::AS3::VM::exec_dxnslate() {
     }
     {
         Value* cur = OpStack.pCurrent;
-        if (cur->GetKind() > Value::kVTableIndClosure) {
+        if (cur->GetKind() > Value::kClassTraits) {
             if (cur->IsWeakRef()) {
                 cur->ReleaseWeakRefInline();
             } else {
@@ -126079,9 +126079,9 @@ namespace Scaleform
 
                     enum ScopeType
                     {
-                        stGlobal,
-                        stScope,
-                        stStored
+                        stScopeStack,
+                        stStoredScope,
+                        stGlobalObject
                     };
                 private:
                     void FindProp(PropRef& result, const Multiname& mn, ScopeType& stype, UPInt& scope_index);
@@ -126512,7 +126512,7 @@ namespace Scaleform
                 {
                     eConvertNullToObjectError = 1009,
                     eConvertUndefinedToObjectError = 1010,
-                    ePropertyNotFoundError = 1065
+                    eUndefinedVarError = 1065
                 };
 
                 class Error
@@ -127350,9 +127350,9 @@ namespace Scaleform
 
                     enum ScopeType
                     {
-                        stGlobal,
-                        stScope,
-                        stStored
+                        stScopeStack,
+                        stStoredScope,
+                        stGlobalObject
                     };
                 private:
                     void FindProp(PropRef& result, const Multiname& mn, ScopeType& stype, UPInt& scope_index);
@@ -128090,13 +128090,13 @@ namespace AS3 {
     // src: Scaleform SDK (class shape)
     class Value {
     public:
-        enum KindType { kUndefined = 0, kInstanceTraits = 8, kThunkClosure = 9 };
+        enum KindType { kUndefined = 0, kInstanceTraits = 8, kClassTraits = 9 };
 
         Value() : Flags(kUndefined), Bonus(nullptr) {}
         Value(InstanceTraits::Traits& tr) : Flags(kInstanceTraits), Bonus(nullptr) { value.p0 = &tr; }
         Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value)
         {
-            if ((Flags & 0x1f) > kThunkClosure)
+            if ((Flags & 0x1f) > kClassTraits)
                 AddRefInternal();
         }
 
@@ -129765,9 +129765,9 @@ namespace Scaleform
 
                     enum ScopeType
                     {
-                        stGlobal,
-                        stScope,
-                        stStored
+                        stScopeStack,
+                        stStoredScope,
+                        stGlobalObject
                     };
                 private:
                     void FindProp(PropRef& result, const Multiname& mn, ScopeType& stype, UPInt& scope_index);
@@ -131759,12 +131759,12 @@ namespace AS3 {
     // src: Scaleform SDK (class shape)
     class Value {
     public:
-        enum KindType { kUndefined = 0, kThunkClosure = 9 };
+        enum KindType { kUndefined = 0, kClassTraits = 9 };
 
         Value() : Flags(kUndefined), Bonus(nullptr) {}
         Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value)
         {
-            if ((Flags & 0x1f) > kThunkClosure)
+            if ((Flags & 0x1f) > kClassTraits)
                 AddRefInternal();
         }
 
@@ -135241,7 +135241,7 @@ namespace Scaleform
                 {
                     eConvertNullToObjectError = 1009,
                     eConvertUndefinedToObjectError = 1010,
-                    eReadSealedError = 1035
+                    eIllegalSuperCallError = 1035
                 };
 
                 class Error
@@ -135324,7 +135324,7 @@ namespace Scaleform
 
                 Value value(args.ArgObject, Value::PickValue);
                 if (!GetSuperProperty(*this, &ot, args.ArgObject, value, args.ArgMN))
-                    ThrowReferenceError(Error(eReadSealedError, *this));
+                    ThrowReferenceError(Error(eIllegalSuperCallError, *this));
             }
         }
     }
@@ -136703,13 +136703,13 @@ namespace AS3 {
     // src: Scaleform SDK (class shape)
     class Value {
     public:
-        enum KindType { kUndefined = 0, kInstanceTraits = 8, kThunkClosure = 9 };
+        enum KindType { kUndefined = 0, kInstanceTraits = 8, kClassTraits = 9 };
 
         Value() : Flags(kUndefined), Bonus(nullptr) {}
         Value(InstanceTraits::Traits& tr) : Flags(kInstanceTraits), Bonus(nullptr) { value.p0 = &tr; }
         Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value)
         {
-            if ((Flags & 0x1f) > kThunkClosure)
+            if ((Flags & 0x1f) > kClassTraits)
                 AddRefInternal();
         }
 
@@ -137768,7 +137768,7 @@ namespace Abc {
         MN_RTQName      = 0x01,
         MN_Multiname    = 0x02,
         MN_NameLate     = 0x04,
-        MN_Attr         = 0x08,
+        MN_QNameA         = 0x08,
         MN_Typename     = 0x10,
         MN_Invalid      = 0x20
     };
@@ -141690,7 +141690,7 @@ public:
 class VM {
 public:
     enum ErrorID {
-        eCheckTypeFailedError = 0x411
+        eIsTypeMustBeClassError = 0x411
     };
 
     class Error {
@@ -141744,7 +141744,7 @@ void VM::exec_istypelate()
         const ClassTraits::Traits& tr = cls->GetClassTraits();
         top->SetBool(IsOfType(*top, tr));
     } else {
-        ThrowTypeError(Error(eCheckTypeFailedError, *this));
+        ThrowTypeError(Error(eIsTypeMustBeClassError, *this));
     }
 
     if (static_cast<int>(flags & 0x1f) > 9) {
@@ -143270,18 +143270,18 @@ public:
         kUInt = 3,
         kNumber = 4,
         kThunk = 5,
-        kThunkFunction = 6,
-        kThunkClosure = 7,
-        kVTableInd = 8,
-        kVTableIndClosure = 9,
+        kMethodInd = 6,
+        kVTableInd = 7,
+        kInstanceTraits = 8,
+        kClassTraits = 9,
         kString = 10,
         kNamespace = 11,
         kObject = 12,
         kClass = 13,
         kFunction = 14,
-        kThunkFunction2 = 15,
-        kMethodIndClosure = 16,
-        kVTableIndClosure2 = 17
+        kThunkFunction = 15,
+        kThunkClosure = 16,
+        kVTableIndClosure = 17
     };
 
     union V1U
@@ -143332,7 +143332,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1Fu); }
-    bool IsRefCounted() const { return GetKind() > kVTableIndClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
     __forceinline void Release()
@@ -143357,7 +143357,7 @@ public:
     void AddRef() const
     {
         const KindType kind = GetKind();
-        if (kind > kVTableIndClosure)
+        if (kind > kClassTraits)
         {
             if (IsWeakRef())
             {
@@ -143369,12 +143369,12 @@ public:
             }
             else if (kind > kString)
             {
-                if (kind <= kThunkFunction2)
+                if (kind <= kThunkFunction)
                 {
                     if (value.VS._1.VGC)
                         value.VS._1.VGC->AddRef();
                 }
-                else if (kind <= kVTableIndClosure2)
+                else if (kind <= kVTableIndClosure)
                 {
                     if (value.VS._2.VGC)
                         value.VS._2.VGC->AddRef();
@@ -143432,14 +143432,14 @@ void Value::ReleaseInternal()
     case kObject:
     case kClass:
     case kFunction:
-    case kThunkFunction2:
+    case kThunkFunction:
         if (reinterpret_cast<unsigned __int64>(value.VS._1.VPtr) & 1)
             value.VS._1.VPtr = reinterpret_cast<void*>(reinterpret_cast<unsigned __int64>(value.VS._1.VPtr) - 1);
         else if (value.VS._1.VGC)
             value.VS._1.VGC->Release();
         break;
-    case kMethodIndClosure:
-    case kVTableIndClosure2:
+    case kThunkClosure:
+    case kVTableIndClosure:
         if (reinterpret_cast<unsigned __int64>(value.VS._2.VPtr) & 1)
             value.VS._2.VPtr = reinterpret_cast<void*>(reinterpret_cast<unsigned __int64>(value.VS._2.VPtr) - 1);
         else if (value.VS._2.VGC)
@@ -143515,7 +143515,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
     }
 
     const KindType k = GetKind();
-    if (((k >= kObject && k <= kThunkFunction2) || k == kString) && value.VS._1.VPtr == 0)
+    if (((k >= kObject && k <= kThunkFunction) || k == kString) && value.VS._1.VPtr == 0)
     {
         result = NumberUtil::POSITIVE_ZERO();
         return true;
@@ -143530,7 +143530,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
     {
         v.Assign(value.VS._1.VNs->Uri);
     }
-    else if (k == kThunk || k == kThunkClosure || k == kMethodIndClosure || k == kVTableIndClosure2 || value.VS._1.VObj == 0)
+    else if (k == kThunk || k == kVTableInd || k == kThunkClosure || k == kVTableIndClosure || value.VS._1.VObj == 0)
     {
         v.Flags = kNumber;
         v.value.VNumber = 0.0;
@@ -147053,7 +147053,7 @@ public:
     enum KindType { kUndefined = 0, kInstanceTraits = 8, kClassTraits = 9, kString = 10 };
     enum { KindMask = 0x1f, WeakShift = 9, TraceNullShift = 5, TraceNullMask = 0x3e0 };
     enum { FirstDirectRefKind = 11, LastDirectRefKind = 15, FirstClosureKind = 16, LastClosureKind = 17 };
-    enum TraceNullType { NotNull = 0, Null = 1, MaybeNull = 2 };
+    enum TraceNullType { NotNull = 0, Null = 1, NullOrNot = 2 };
 
     Value() : Flags(kUndefined), pWeakProxy(0) {}
     Value(const InstanceTraits::Traits* traits, TraceNullType nullType)
@@ -147319,11 +147319,11 @@ void State::exec_nextname()
     tracer.PushNewOpCode(Abc::Code::op_nextname);
 
     if (traits->GetTraitsType() == Traits::Traits_Array && traits->IsInstanceTraits())
-        PushOp(Value(GetVM().TraitsClassClass->GetInstanceTraits(), Value::MaybeNull));
+        PushOp(Value(GetVM().TraitsClassClass->GetInstanceTraits(), Value::NullOrNot));
     else if (traits->IsDynamic())
         PushOp(Value::TraceCopy(Value(GetVM().TraitsUint->GetInstanceTraits(), Value::NotNull)));
     else
-        PushOp(Value(GetVM().TraitsString->GetInstanceTraits(), Value::MaybeNull));
+        PushOp(Value(GetVM().TraitsString->GetInstanceTraits(), Value::NullOrNot));
 
     obj.ReleaseOperand(flags, kind);
 }
@@ -148138,13 +148138,13 @@ namespace AS3 {
     // src: Scaleform SDK (class shape)
     class Value {
     public:
-        enum KindType { kUndefined = 0, kInt = 2, kThunkClosure = 9 };
+        enum KindType { kUndefined = 0, kInt = 2, kClassTraits = 9 };
 
         Value() : Flags(kUndefined), Bonus(nullptr) {}
         Value(int v) : Flags(kInt), Bonus(nullptr) { value.VInt = v; }
         Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value)
         {
-            if ((Flags & 0x1f) > kThunkClosure)
+            if ((Flags & 0x1f) > kClassTraits)
                 AddRefInternal();
         }
 
@@ -148264,13 +148264,13 @@ namespace AS3 {
     // src: Scaleform SDK (class shape)
     class Value {
     public:
-        enum KindType { kUndefined = 0, kNumber = 4, kInstanceTraits = 8, kThunkClosure = 9 };
+        enum KindType { kUndefined = 0, kNumber = 4, kInstanceTraits = 8, kClassTraits = 9 };
 
         Value() : Flags(kUndefined), Bonus(nullptr) {}
         Value(double v) : Flags(kNumber), Bonus(nullptr) { value.VNumber = v; }
         Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value)
         {
-            if ((Flags & 0x1f) > kThunkClosure)
+            if ((Flags & 0x1f) > kClassTraits)
                 AddRefInternal();
         }
 
@@ -148484,13 +148484,13 @@ namespace AS3 {
 
     class Value {
     public:
-        enum KindType { kThunkClosure = 9 };
+        enum KindType { kClassTraits = 9 };
         enum { kKindMask = 0x1f, kWeakRefBit = 9 };
 
         ~Value() { Release(); }
 
         KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-        bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+        bool IsRefCounted() const { return GetKind() > kClassTraits; }
         bool IsWeakRef() const { return ((Flags >> kWeakRefBit) & 1) != 0; }
 
         void Release()
@@ -149703,8 +149703,8 @@ namespace Scaleform
                 Value() : Flags(kUndefined), Bonus(0) {}
                 enum TraceNullType
                 {
-                    NullOrNot = 0,
-                    NotNull = 2
+                    NotNull = 0,
+                    NullOrNot = 2
                 };
 
                 Value(InstanceTraits::Traits& tr, TraceNullType isNull) { Bonus = 0; Flags = kInstanceTraits | ((isNull & ~8u) << 5); value.VS.VObj1 = (RefCounted*)&tr; }
@@ -152715,7 +152715,7 @@ namespace Scaleform
                 {
                     eConvertNullToObjectError = 1009,
                     eConvertUndefinedToObjectError = 1010,
-                    eReadSealedError = 1035
+                    eIllegalSuperCallError = 1035
                 };
 
                 class Error
@@ -152823,7 +152823,7 @@ namespace Scaleform
                     si = FindFixedSlot(*this, *parent, args.ArgMN, index, NULL);
                 }
                 if (!si || !si->SetSlotValue(*this, args.ArgValue, args.ArgObject, &parent->GetVT()))
-                    return ThrowReferenceError(Error(eReadSealedError, *this));
+                    return ThrowReferenceError(Error(eIllegalSuperCallError, *this));
             }
         }
     }
@@ -153020,18 +153020,18 @@ public:
         kUInt = 3,
         kNumber = 4,
         kThunk = 5,
-        kThunkFunction = 6,
-        kThunkClosure = 7,
-        kVTableInd = 8,
-        kVTableIndClosure = 9,
+        kMethodInd = 6,
+        kVTableInd = 7,
+        kInstanceTraits = 8,
+        kClassTraits = 9,
         kString = 10,
         kNamespace = 11,
         kObject = 12,
         kClass = 13,
         kFunction = 14,
-        kThunkFunction2 = 15,
-        kMethodIndClosure = 16,
-        kVTableIndClosure2 = 17
+        kThunkFunction = 15,
+        kThunkClosure = 16,
+        kVTableIndClosure = 17
     };
 
     union V1U
@@ -153082,7 +153082,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1Fu); }
-    bool IsRefCounted() const { return GetKind() > kVTableIndClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
     __forceinline void Release()
@@ -153107,7 +153107,7 @@ public:
     void AddRef() const
     {
         const KindType kind = GetKind();
-        if (kind > kVTableIndClosure)
+        if (kind > kClassTraits)
         {
             if (IsWeakRef())
             {
@@ -153119,12 +153119,12 @@ public:
             }
             else if (kind > kString)
             {
-                if (kind <= kThunkFunction2)
+                if (kind <= kThunkFunction)
                 {
                     if (value.VS._1.VGC)
                         value.VS._1.VGC->AddRef();
                 }
-                else if (kind <= kVTableIndClosure2)
+                else if (kind <= kVTableIndClosure)
                 {
                     if (value.VS._2.VGC)
                         value.VS._2.VGC->AddRef();
@@ -153182,14 +153182,14 @@ void Value::ReleaseInternal()
     case kObject:
     case kClass:
     case kFunction:
-    case kThunkFunction2:
+    case kThunkFunction:
         if (reinterpret_cast<unsigned __int64>(value.VS._1.VPtr) & 1)
             value.VS._1.VPtr = reinterpret_cast<void*>(reinterpret_cast<unsigned __int64>(value.VS._1.VPtr) - 1);
         else if (value.VS._1.VGC)
             value.VS._1.VGC->Release();
         break;
-    case kMethodIndClosure:
-    case kVTableIndClosure2:
+    case kThunkClosure:
+    case kVTableIndClosure:
         if (reinterpret_cast<unsigned __int64>(value.VS._2.VPtr) & 1)
             value.VS._2.VPtr = reinterpret_cast<void*>(reinterpret_cast<unsigned __int64>(value.VS._2.VPtr) - 1);
         else if (value.VS._2.VGC)
@@ -153265,7 +153265,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
     }
 
     const KindType k = GetKind();
-    if (((k >= kObject && k <= kThunkFunction2) || k == kString) && value.VS._1.VPtr == 0)
+    if (((k >= kObject && k <= kThunkFunction) || k == kString) && value.VS._1.VPtr == 0)
     {
         result = NumberUtil::POSITIVE_ZERO();
         return true;
@@ -153280,7 +153280,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
     {
         v.Assign(value.VS._1.VNs->Uri);
     }
-    else if (k == kThunk || k == kThunkClosure || k == kMethodIndClosure || k == kVTableIndClosure2 || value.VS._1.VObj == 0)
+    else if (k == kThunk || k == kVTableInd || k == kThunkClosure || k == kVTableIndClosure || value.VS._1.VObj == 0)
     {
         v.Flags = kNumber;
         v.value.VNumber = 0.0;
@@ -153798,7 +153798,7 @@ namespace Scaleform
                     kUInt = 3,
                     kNumber = 4,
                     kThunk = 5,
-                    kVTableIndTraits = 7,
+                    kVTableInd = 7,
                     kInstanceTraits = 8,
                     kString = 10,
                     kNamespace = 11,
@@ -154096,7 +154096,7 @@ namespace Scaleform
                     bt = _1.value.VS.VObj1 != 0 ? AS3Builtin_string : AS3Builtin_object;
                     break;
                 case Value::kThunk:
-                case Value::kVTableIndTraits:
+                case Value::kVTableInd:
                 case Value::kFunction:
                 case Value::kThunkFunction:
                 case Value::kThunkClosure:
@@ -154589,10 +154589,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -154621,7 +154621,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
             private:
@@ -155948,10 +155948,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -155980,7 +155980,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
             private:

@@ -381,7 +381,7 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
+    UIMR_HANDLED = 0,
 };
 
 
@@ -528,7 +528,7 @@ UI_MESSAGE_RESULTS ExamineConfirmMenu::ProcessMessage(UIMessage& arMessage)
         IMenu::ProcessMessage(arMessage);
         break;
     }
-    return kMessageResult_Handled;
+    return UIMR_HANDLED;
 }
 }   // namespace ns_ExamineConfirmMenu_ProcessMessage
 
@@ -902,13 +902,13 @@ bool Scaleform_GFx_Value_ObjectInterface_Invoke(ObjectInterface*, void*, Scalefo
 
 struct Scaleform_GFx_Value {
     ObjectInterface* pObjectInterface;
-    enum ValueType { Undefined, UInt = 4, String = 6, DisplayObject = 10, Mask = 0x8f };
+    enum ValueType { Undefined, UInt = 4, UInt64 = 6, DisplayObject = 10, Mask = 0x8f };
     ValueType Type;
     union { void* object; const char* string; uint32_t integer; } mValue;
     void* DataAux;
 
     Scaleform_GFx_Value() : pObjectInterface(0), Type(Undefined) {}
-    explicit Scaleform_GFx_Value(const char* value) : pObjectInterface(0), Type(String) { mValue.string = value; }
+    explicit Scaleform_GFx_Value(const char* value) : pObjectInterface(0), Type(UInt64) { mValue.string = value; }
     explicit Scaleform_GFx_Value(uint32_t value) : pObjectInterface(0), Type(UInt) { mValue.integer = value; }
     bool Managed() const { return (static_cast<uint8_t>(static_cast<uint32_t>(Type) >> 6) & 1) != 0; }
     void Release() {

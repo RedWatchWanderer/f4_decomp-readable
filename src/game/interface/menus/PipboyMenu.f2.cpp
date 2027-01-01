@@ -39,7 +39,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(MovieInterface*, Value*, v
 
 struct Value {
     MovieInterface* pObjectInterface;
-    enum Type { Undefined, Boolean = 2, Int = 3, UInt = 4, Number = 5, String = 6, Array = 9, Display = 10, Mask = 0x8f } type;
+    enum Type { Undefined, Boolean = 2, Int = 3, UInt = 4, Number = 5, Bool = 6, Array = 9, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; int32_t sinteger; double floating; void* object; bool boolean; const char* text; const char** managedText; } mValue;
     void* DataAux;
     Value() : pObjectInterface(0), type(Undefined) {}
@@ -66,7 +66,7 @@ struct Value {
         type = Undefined;
     }
     Type GetType() const { return static_cast<Type>(type & Mask); }
-    bool IsString() const { return (type & Mask) == String; }
+    bool IsString() const { return (type & Mask) == Bool; }
     const char* GetString() const {
         if (IsManaged())
             return *mValue.managedText;

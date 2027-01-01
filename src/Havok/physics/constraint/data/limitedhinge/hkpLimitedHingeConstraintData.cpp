@@ -510,8 +510,8 @@ class hkpConstraintAtom
 public:
 	enum SolvingMethod
 	{
-		SOLVING_METHOD_0 = 0,
-		SOLVING_METHOD_1 = 1
+		METHOD_STABILIZED = 0,
+		METHOD_OLD = 1
 	};
 };
 
@@ -530,11 +530,11 @@ void hkpLimitedHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingM
 {
 	switch (method)
 	{
-	case hkpConstraintAtom::SOLVING_METHOD_0:
+	case hkpConstraintAtom::METHOD_STABILIZED:
 		m_atoms_m_setupStabilization_m_enabled = 1;
 		m_atoms_m_ballSocket_m_solvingMethod = 0;
 		break;
-	case hkpConstraintAtom::SOLVING_METHOD_1:
+	case hkpConstraintAtom::METHOD_OLD:
 		m_atoms_m_setupStabilization_m_enabled = 0;
 		m_atoms_m_ballSocket_m_solvingMethod = 1;
 		break;
@@ -682,8 +682,8 @@ struct hkpConstraintAtom {
         TYPE_ANG_MOTOR,
         TYPE_RAGDOLL_MOTOR,
         TYPE_PULLEY,
-        TYPE_OVERWRITE_PIVOT,
-        TYPE_CONTACT,
+        TYPE_RACK_AND_PINION,
+        TYPE_COG_WHEEL,
         TYPE_SETUP_STABILIZATION
     };
 

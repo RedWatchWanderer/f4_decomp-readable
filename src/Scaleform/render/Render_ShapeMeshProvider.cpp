@@ -29,7 +29,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeM
 namespace ns_Scaleform_Render_ComputeBoundsFillAndStrokes {
 namespace Scaleform { namespace Render {
 
-enum BoundEdges { BoundEdges_Fill = 0 };
+enum BoundEdges { Bound_OuterEdges = 0 };
 
 template <class T>
 class Rect
@@ -4458,7 +4458,7 @@ namespace Render
 
 enum WrapMode
 {
-    WrapMode_Stretch = 0,
+    Wrap_Repeat = 0,
     WrapMode_Repeat  = 1
 };
 
@@ -7395,8 +7395,8 @@ public:
     enum DataStatus
     {
         Status_Clean = 0,
-        Status_Layer = 1,
-        Status_Path = 2
+        Status_StartLayer = 1,
+        Status_StartPath = 2
     };
 
     DataStatus Status;
@@ -7429,7 +7429,7 @@ void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char
     encoder.WriteUInt30(leftStyle);
     encoder.WriteUInt30(rightStyle);
     encoder.WriteUInt30(strokeStyle);
-    Status = Status_Path;
+    Status = Status_StartPath;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_StartPath_ArrayLH_POD
 

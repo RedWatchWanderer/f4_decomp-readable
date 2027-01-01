@@ -333,8 +333,8 @@ namespace UserEvents
 {
     enum INPUT_CONTEXT_ID
     {
-        ICID_MAIN_GAMEPLAY = 0,
-        ICID_CONSOLE = 6,
+        ICI_MAIN_GAMEPLAY = 0,
+        ICI_CONSOLE = 6,
         ICID_COUNT = 0x21,
     };
 }
@@ -383,9 +383,9 @@ void ControlMap::PushInputContext(UserEvents::INPUT_CONTEXT_ID aeNewActiveContex
     nsControlMap_ContextArrayLock.LockForWrite();
     if (ContextPriorityStack.size < MAX_CONTEXT_DEPTH && eNewContext < UserEvents::ICID_COUNT)
     {
-        if (ContextPriorityStack.size && eNewContext == UserEvents::ICID_MAIN_GAMEPLAY)
+        if (ContextPriorityStack.size && eNewContext == UserEvents::ICI_MAIN_GAMEPLAY)
             ContextPriorityStack.Insert(0, aeNewActiveContext);
-        else if (ContextPriorityStack.size && ContextPriorityStack.Last() == UserEvents::ICID_CONSOLE)
+        else if (ContextPriorityStack.size && ContextPriorityStack.Last() == UserEvents::ICI_CONSOLE)
             ContextPriorityStack.Insert(ContextPriorityStack.size - 1, aeNewActiveContext);
         else
             ContextPriorityStack.Push(eNewContext);
@@ -970,10 +970,10 @@ bool ControlMap::ControlMap_GetMappingFromEventName(const BSFixedString& arEvent
 // @f4 0x141b29c30  bsdevices/ControlMap.cpp:381
 namespace ns_ControlMap_GetMappings {
 enum INPUT_DEVICE {
-    kInputDevice_Keyboard = 0,
-    kInputDevice_Mouse = 1,
-    kInputDevice_Gamepad = 2,
-    kInputDevice_Total = 4
+    ID_KEYBOARD = 0,
+    ID_MOUSE = 1,
+    ID_GAMEPAD = 2,
+    ID_VIRTUAL_KEYBOARD = 4
 };
 
 class ControlMap {
@@ -1008,7 +1008,7 @@ public:
     };
 
     struct InputContext {
-        MappingArray<UserEventMapping> deviceMappings[kInputDevice_Total];
+        MappingArray<UserEventMapping> deviceMappings[ID_VIRTUAL_KEYBOARD];
     };
 
     uint64_t singletonPad;

@@ -59,8 +59,8 @@ namespace BSPlatform
     // src: PC_PDB_2019 (BSPlatform::BNetResult, reduced)
     enum BNetResult
     {
-        BNET_RESULT_PENDING = 4,
-        BNET_RESULT_NOT_INITIALIZED = 6
+        BNET_UNKNOWN_ERROR = 4,
+        BNET_NOT_INITIALIZED = 6
     };
 
     // src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform, reduced)
@@ -94,7 +94,7 @@ namespace BSPlatform
 
 BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::LoginPS4()
 {
-    BNetResult eresult = BNET_RESULT_PENDING;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
     upUser.reset();
     if (pParent && pParent->bInitialized)
     {
@@ -103,5 +103,5 @@ BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::LoginPS4()
         pParent->FlushRequest(uirequestId);
         return eresult;
     }
-    return BNET_RESULT_NOT_INITIALIZED;
+    return BNET_NOT_INITIALIZED;
 }

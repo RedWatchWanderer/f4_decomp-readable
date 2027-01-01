@@ -1586,8 +1586,8 @@ private:
 };
 
 enum DEFAULT_OBJECT {
-    kSprintStart = 0x36,
-    kSprintStop = 0x37
+    DO_ACTION_SPRINT_START = 0x36,
+    DO_ACTION_SPRINT_STOP = 0x37
 };
 
 namespace ActionInput {
@@ -1674,11 +1674,11 @@ void PlayerCharacter::UpdateControllerSprint()
             if (bwantSprint) {
                 if (PowerArmor::QActorInPowerArmor(*this) && PowerArmor_GetBatteryDrainSound())
                     PowerArmor::PlaySoundAtPlayer(*PowerArmor_GetBatteryDrainSound());
-                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kSprintStart, ActionInput::kTry);
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_SPRINT_START, ActionInput::kTry);
             } else {
                 if (PowerArmor::QActorInPowerArmor(*this) && PowerArmor_GetBatteryRechargeSound())
                     PowerArmor::PlaySoundAtPlayer(*PowerArmor_GetBatteryRechargeSound());
-                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kSprintStop, ActionInput::kTry);
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_SPRINT_STOP, ActionInput::kTry);
             }
         }
     }

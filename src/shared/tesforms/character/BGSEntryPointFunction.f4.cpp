@@ -389,7 +389,7 @@ extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount[];
 class BGSEntryPointFunction {
 public:
     enum ENTRY_POINT_FUNCTION_TYPE {
-        EPFT_ADD_LEVELED_LIST = 1
+        LEVELED_LIST_FUNCTION = 1
     };
 
 protected:
@@ -399,7 +399,7 @@ protected:
 // src: PC_PDB_2019 0x140561be0
 void BGSEntryPointFunction::AddLeveledListToTargetFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != EPFT_ADD_LEVELED_LIST || BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount[aeFunctionType] != acArgumentCount) {
+    if (aeFunctionType != LEVELED_LIST_FUNCTION || BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount[aeFunctionType] != acArgumentCount) {
         return;
     }
     for (uint32_t i = 0; i < acArgumentCount; ++i) {

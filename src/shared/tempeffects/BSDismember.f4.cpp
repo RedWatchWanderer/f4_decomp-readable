@@ -2030,8 +2030,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2069,10 +2069,10 @@ BSContainer::ForEachResult Unknown_Lambda::operator()(Unknown_Decal& arDecal) co
     Unknown_Manager* pManager = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     BSAutoLock<BSSpinLock> kAutoLock(pManager->kLock);
     for (Unknown_Element*& rElement : pManager->kArray) {
-        if (kFunctor.BSDismember_lambda_5a24c1c7_operator_call(rElement) != BSContainer::kContinue)
+        if (kFunctor.BSDismember_lambda_5a24c1c7_operator_call(rElement) != BSContainer::Continue)
             break;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSDismember_lambda_a925fb6c_operator_call
 

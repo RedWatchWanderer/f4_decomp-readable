@@ -1401,19 +1401,19 @@ class hkpConstraintData : public hkReferencedObject
 public:
     enum ConstraintType
     {
-        kBallAndSocket = 0,
-        kHinge = 1,
-        kLimitedHinge = 2,
-        kPrismatic = 6,
-        kRagdoll = 7,
-        kStiffSpring = 8,
-        kWheel = 9,
-        kBreakable = 12,
-        kMalleable = 13,
-        kPointToPlane = 14,
-        kPulley = 15,
-        kFixed = 23,
-        kDeformableFixed = 24
+        CONSTRAINT_TYPE_BALLANDSOCKET = 0,
+        CONSTRAINT_TYPE_HINGE = 1,
+        CONSTRAINT_TYPE_LIMITEDHINGE = 2,
+        CONSTRAINT_TYPE_PRISMATIC = 6,
+        CONSTRAINT_TYPE_RAGDOLL = 7,
+        CONSTRAINT_TYPE_STIFFSPRING = 8,
+        CONSTRAINT_TYPE_WHEEL = 9,
+        CONSTRAINT_TYPE_BREAKABLE = 12,
+        CONSTRAINT_TYPE_MALLEABLE = 13,
+        CONSTRAINT_TYPE_POINTTOPLANE = 14,
+        CONSTRAINT_TYPE_PULLEY = 15,
+        CONSTRAINT_TYPE_FIXED = 23,
+        CONSTRAINT_TYPE_DEFORMABLE_FIXED = 24
     };
 
     struct ConstraintInfo;
@@ -1556,74 +1556,74 @@ void getPivotTransform(const hkpConstraintData* data, int index, hkTransformf& p
     pivot.setIdentity();
     switch (data->getType())
     {
-    case hkpConstraintData::kHinge:
+    case hkpConstraintData::CONSTRAINT_TYPE_HINGE:
     {
         const hkpHingeConstraintData* source = static_cast<const hkpHingeConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kLimitedHinge:
+    case hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE:
     {
         const hkpLimitedHingeConstraintData* source = static_cast<const hkpLimitedHingeConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kPrismatic:
+    case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
     {
         const hkpPrismaticConstraintData* source = static_cast<const hkpPrismaticConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kRagdoll:
+    case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
     {
         const hkpRagdollConstraintData* source = static_cast<const hkpRagdollConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kWheel:
+    case hkpConstraintData::CONSTRAINT_TYPE_WHEEL:
     {
         const hkpWheelConstraintData* source = static_cast<const hkpWheelConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kPointToPlane:
+    case hkpConstraintData::CONSTRAINT_TYPE_POINTTOPLANE:
     {
         const hkpPointToPlaneConstraintData* source = static_cast<const hkpPointToPlaneConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kFixed:
+    case hkpConstraintData::CONSTRAINT_TYPE_FIXED:
     {
         const hkpFixedConstraintData* source = static_cast<const hkpFixedConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kDeformableFixed:
+    case hkpConstraintData::CONSTRAINT_TYPE_DEFORMABLE_FIXED:
     {
         const hkpDeformableFixedConstraintData* source = static_cast<const hkpDeformableFixedConstraintData*>(data);
         pivot = (&source->m_atoms.m_transforms.frameA)[index];
         break;
     }
-    case hkpConstraintData::kBallAndSocket:
+    case hkpConstraintData::CONSTRAINT_TYPE_BALLANDSOCKET:
     {
         const hkpBallAndSocketConstraintData* source = static_cast<const hkpBallAndSocketConstraintData*>(data);
         pivot.setTranslation((&source->m_atoms.pivotAtom.pivotA)[index]);
         break;
     }
-    case hkpConstraintData::kStiffSpring:
+    case hkpConstraintData::CONSTRAINT_TYPE_STIFFSPRING:
     {
         const hkpStiffSpringConstraintData* source = static_cast<const hkpStiffSpringConstraintData*>(data);
         pivot.setTranslation((&source->m_atoms.pivotAtom.pivotA)[index]);
         break;
     }
-    case hkpConstraintData::kPulley:
+    case hkpConstraintData::CONSTRAINT_TYPE_PULLEY:
     {
         const hkpPulleyConstraintData* source = static_cast<const hkpPulleyConstraintData*>(data);
         pivot.setTranslation((&source->m_atoms.pivotAtom.pivotA)[index]);
         break;
     }
-    case hkpConstraintData::kBreakable:
-    case hkpConstraintData::kMalleable:
+    case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE:
+    case hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE:
         getPivotTransform(static_cast<const hkpWrappedConstraintData*>(data)->GetWrappedConstraintData(), index, pivot);
         break;
     }

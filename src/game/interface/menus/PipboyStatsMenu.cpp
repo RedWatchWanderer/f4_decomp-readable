@@ -230,12 +230,12 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(Scaleform_GFx_Value_ObjectInt
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value_ObjectInterface*, Scaleform_GFx_Value*, void*);
 struct Scaleform_GFx_Value {
     Scaleform_GFx_Value_ObjectInterface* pObjectInterface;
-    enum Type { Undefined, Boolean = 2, String = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
+    enum Type { Undefined, Boolean = 2, Bool = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } mValue;
     void* DataAux;
     Scaleform_GFx_Value() : pObjectInterface(0), type(Undefined) {}
     explicit Scaleform_GFx_Value(bool v) : pObjectInterface(0), type(Boolean) { mValue.boolean = v; }
-    explicit Scaleform_GFx_Value(const char* v) : pObjectInterface(0), type(String) { mValue.text = v; }
+    explicit Scaleform_GFx_Value(const char* v) : pObjectInterface(0), type(Bool) { mValue.text = v; }
     explicit Scaleform_GFx_Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
     explicit Scaleform_GFx_Value(float value) : pObjectInterface(0), type(Number) { mValue.floating = value; }
     void Release() {

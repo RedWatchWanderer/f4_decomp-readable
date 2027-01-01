@@ -547,7 +547,7 @@ namespace ns_defaultPopDispatchFunc {
 // addr: 0x1418f06f0
 // src: reasoned from table dispatch on the job type byte; handler entries are 32 bytes
 
-enum JobPopFuncResult { POP_OK = 0 };
+enum JobPopFuncResult { POP_QUEUE_ENTRY = 0 };
 enum JobType { JOB_TYPE_MAX = 256 };
 
 class hkJobQueue;

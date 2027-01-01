@@ -2633,8 +2633,8 @@ namespace ns_MovementControllerNPC_ForceCurrentMovementType {
 class MovementControllerNPC {
 public:
   enum MOVEMENT_TYPE {
-    MT_0, MT_1, MT_2, MT_3, MT_4, MT_5, MT_6, MT_7,
-    MT_8, MT_9, MT_10, MT_11, MT_12, MT_13, MT_14, MT_15
+    MT_ANIMATION, MT_CONTROLS, MT_AI_LAND, MT_AI_FLIGHT, MT_AI_LAND_ROT_PLUS_ANIMATION, MT_CONTROLS_ROT_PLUS_ANIMATION, MT_NODE_FOLLOWING, MT_DIRECT_CONTROL,
+    MT_PLANNER_CONTROL, MT_DIRECT_CONTROL_ROT_PLUS_ANIMATION, MT_AI_LAND_LOW, MT_AI_FLIGHT_LOW, MT_AI_STATIC_PATH, MT_UNUSED_1, MT_UNUSED_2, MT_CONTROLS_WITH_TWEENER
   };
   void DoSetMotionDrivenControlsWithTweener();
 
@@ -2662,56 +2662,56 @@ void MovementControllerNPC::ForceCurrentMovementType(MOVEMENT_TYPE aeType) {
   bSetLoaded = false;
   bFullSetLoaded = false;
   switch (aeType) {
-  case MT_0:
-  case MT_1:
-  case MT_2:
-  case MT_3:
-  case MT_4:
-  case MT_5:
-  case MT_6:
-  case MT_12:
-  case MT_13:
-  case MT_14:
-  case MT_15:
+  case MT_ANIMATION:
+  case MT_CONTROLS:
+  case MT_AI_LAND:
+  case MT_AI_FLIGHT:
+  case MT_AI_LAND_ROT_PLUS_ANIMATION:
+  case MT_CONTROLS_ROT_PLUS_ANIMATION:
+  case MT_NODE_FOLLOWING:
+  case MT_AI_STATIC_PATH:
+  case MT_UNUSED_1:
+  case MT_UNUSED_2:
+  case MT_CONTROLS_WITH_TWEENER:
     MovementControllerNPC_OnMoveToHigh(this);
     break;
-  case MT_10:
-  case MT_11:
+  case MT_AI_LAND_LOW:
+  case MT_AI_FLIGHT_LOW:
     MovementControllerNPC_OnMoveToNotHigh(this);
     break;
   }
   switch (aeType) {
-  case MT_0:
+  case MT_ANIMATION:
     DoSetAnimationDriven();
     break;
-  case MT_1:
+  case MT_CONTROLS:
     DoSetMotionDrivenControls();
     break;
-  case MT_2:
+  case MT_AI_LAND:
     MovementControllerNPC_DoSetMotionDrivenLand(this);
     break;
-  case MT_3:
+  case MT_AI_FLIGHT:
     MovementControllerNPC_DoSetMotionDrivenFlight(this);
     break;
-  case MT_4:
+  case MT_AI_LAND_ROT_PLUS_ANIMATION:
     DoSetAnimationDrivenAllowPlannerRotation();
     break;
-  case MT_5:
+  case MT_CONTROLS_ROT_PLUS_ANIMATION:
     DoSetAnimationDrivenAllowControlsRotation();
     break;
-  case MT_6:
+  case MT_NODE_FOLLOWING:
     MovementControllerNPC_DoSetNodeFollowing(this);
     break;
-  case MT_10:
+  case MT_AI_LAND_LOW:
     MovementControllerNPC_DoSetMotionDrivenLandLow(this);
     break;
-  case MT_11:
+  case MT_AI_FLIGHT_LOW:
     MovementControllerNPC_DoSetMotionDrivenFlightLow(this);
     break;
-  case MT_12:
+  case MT_AI_STATIC_PATH:
     DoSetStaticPathing();
     break;
-  case MT_15:
+  case MT_CONTROLS_WITH_TWEENER:
     DoSetMotionDrivenControlsWithTweener();
     break;
   }

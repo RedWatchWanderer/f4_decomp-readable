@@ -16,7 +16,7 @@ namespace ns_BSTimerModifier_ctor {
 // Stand-ins for Havok behavior types (not present in the shared headers).
 
 enum hkbNodeType {
-    HKB_NODE_TYPE_TIMER_MODIFIER = 0x7b
+    HKB_NODE_TYPE_BS_TIMER = 0x7b
 };
 
 class hkbNode {
@@ -56,7 +56,7 @@ public:
 };
 
 BSTimerModifier::BSTimerModifier()
-    : hkbNode(HKB_NODE_TYPE_TIMER_MODIFIER)
+    : hkbNode(HKB_NODE_TYPE_BS_TIMER)
 {
     m_enabled = true;
     m_alarmTimeSeconds = 0.0f;

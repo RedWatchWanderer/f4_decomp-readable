@@ -166,7 +166,7 @@ extern BSTArray<BSString> ModManager_BlacklistedModsA;
 extern BSTArray<BSFixedString> ModManager_BlacklistedPluginFiles;
 extern int WalkDirectoryEntries(const char *, void *, bool);
 namespace BSPlatform {
-enum BNetResult { BNetSuccess };
+enum BNetResult { BNET_SUCCESS };
 }
 class StartMenuBase {
 public:

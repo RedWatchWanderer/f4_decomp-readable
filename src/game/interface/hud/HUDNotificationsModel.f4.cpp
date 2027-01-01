@@ -33,8 +33,8 @@
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -135,7 +135,7 @@ BSEventNotifyControl HUDNotificationsModel::ProcessEvent(const HUDNotificationEv
     if (!addToExisting) {
         NotificationsA.BSTArray_Add_NotificationInfo(arEvent);
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent
 
@@ -1619,8 +1619,8 @@ struct BSTValueEventValue<HUDObjectiveDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -2395,8 +2395,8 @@ struct BSTValueEventValue<HUDNotificationDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2527,8 +2527,8 @@ struct BSTValueEventValue<HUDNotificationDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2565,8 +2565,8 @@ void BSTValueEventSource<HUDNotificationDisplayEvent>::ClearValueIfHasValue()
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2631,7 +2631,7 @@ BSEventNotifyControl BSTValueEventSource_ExperienceMeterDisplayEvent::BSTValueEv
 {
     BSAutoLock<BSSpinLock> locker(DataLock);
     SendValue(arEvent.rValueEventSink);
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ProcessEvent
 
@@ -2747,8 +2747,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2791,7 +2791,7 @@ BSEventNotifyControl BSTValueEventSource<HUDNotificationDisplayEvent>::ProcessEv
     } else {
         rsink->ProcessEvent(BSTValueEvent<HUDNotificationDisplayEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ProcessEvent
 
@@ -2911,8 +2911,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2953,7 +2953,7 @@ BSEventNotifyControl BSTValueEventSource<HUDObjectiveDisplayEvent>::ProcessEvent
     } else {
         rsink->ProcessEvent(BSTValueEvent<HUDObjectiveDisplayEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ProcessEvent
 
@@ -3045,8 +3045,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3089,7 +3089,7 @@ BSEventNotifyControl BSTValueEventSource<HUDQuestVaultBoySwfName>::ProcessEvent(
     } else {
         rsink->ProcessEvent(BSTValueEvent<HUDQuestVaultBoySwfName>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ProcessEvent
 
@@ -3181,8 +3181,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3225,7 +3225,7 @@ BSEventNotifyControl BSTValueEventSource<HUDTutorialTextEvent>::ProcessEvent(con
     } else {
         rsink->ProcessEvent(BSTValueEvent<HUDTutorialTextEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_ProcessEvent
 
@@ -3329,8 +3329,8 @@ struct BSTValueEventValue<HUDNotificationDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3465,8 +3465,8 @@ struct BSTValueEventValue<HUDObjectiveDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3578,8 +3578,8 @@ struct BSTValueEventValue<HUDQuestVaultBoySwfName> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3691,8 +3691,8 @@ struct BSTValueEventValue<HUDTutorialTextEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 

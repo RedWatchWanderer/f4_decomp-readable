@@ -343,8 +343,8 @@ public:
 
 namespace BSContainer {
     enum ForEachResult {
-        Continue = 0,
-        Stop = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 

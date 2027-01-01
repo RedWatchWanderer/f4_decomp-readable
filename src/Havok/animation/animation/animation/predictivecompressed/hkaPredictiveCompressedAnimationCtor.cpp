@@ -1985,9 +1985,9 @@ namespace hkaPredictiveCompressedAnimation
     // Sample width a residual track is stored with.
     enum StorageClass
     {
-        STORAGE_CLASS_8BIT,
-        STORAGE_CLASS_16BIT,
-        STORAGE_CLASS_32BIT
+        STORAGE_STATIC,
+        STORAGE_REFERENCE,
+        STORAGE_DYNAMIC_RANGE
     };
 }
 
@@ -2026,11 +2026,11 @@ hkaPredictiveCompressedAnimationUtil::Range::getStorageClass(hkSimdFloat32 const
         __m128 const dist = _mm_max_ps(magnitude(fromMax), magnitude(fromMin));
 
         return _mm_ucomilt_ss(dist, tol)
-            ? hkaPredictiveCompressedAnimation::STORAGE_CLASS_16BIT
-            : hkaPredictiveCompressedAnimation::STORAGE_CLASS_8BIT;
+            ? hkaPredictiveCompressedAnimation::STORAGE_REFERENCE
+            : hkaPredictiveCompressedAnimation::STORAGE_STATIC;
     }
 
-    return hkaPredictiveCompressedAnimation::STORAGE_CLASS_32BIT;
+    return hkaPredictiveCompressedAnimation::STORAGE_DYNAMIC_RANGE;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_Range_getStorageClass
 

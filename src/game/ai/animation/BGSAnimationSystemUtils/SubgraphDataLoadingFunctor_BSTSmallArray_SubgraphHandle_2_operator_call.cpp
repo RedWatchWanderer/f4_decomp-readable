@@ -15,7 +15,7 @@
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 enum IO_TASK_PRIORITY
@@ -358,7 +358,7 @@ namespace
             }
         }
         bFirst = true;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     template BSContainer::ForEachResult SubgraphDataLoadingFunctor<BSTSmallArray<SubgraphHandle, 2> >::operator()(BShkbAnimationGraph& arAnimGraph);

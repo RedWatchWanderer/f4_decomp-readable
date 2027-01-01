@@ -1677,7 +1677,7 @@ enum BIPED_OBJECT {
 
 enum ENUM_FORM_ID {
     NO_FORM = 0,
-    kARMO = 0x1d
+    ARMO_ID = 0x1d
 };
 
 class TBO_InstanceData {
@@ -1817,7 +1817,7 @@ ItemChangeComparator::ItemChangeComparator() {
     ArmorRatingsA.Resize(BIPED_OBJECT_COUNT);
     for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_COUNT; ++uiarmorSlot) {
         BIPOBJECT* pbipObject = &(*pPlayer_2->vtable->GetBiped(pPlayer_2, false))->object[uiarmorSlot];
-        if (pbipObject && pbipObject->parent && pbipObject->parent->formType == kARMO) {
+        if (pbipObject && pbipObject->parent && pbipObject->parent->formType == ARMO_ID) {
             TESBoundObject* pequippedObj = pPlayer_2->GetEquippedObject(static_cast<BIPED_OBJECT>(uiarmorSlot), NO_FORM).pObject;
             InventoryInterface::Handle hequippedItem;
             InventoryInterface_Handle_ctor_TESBoundObject(&hequippedItem, hPlayer_2, pequippedObj);
@@ -3201,8 +3201,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3255,11 +3255,11 @@ BSContainer::ForEachResult EnchantmentVisitor::InventoryUserUIInterface_lambda_e
         const EffectVisitor visitor = { entryVal, itemCardArray, newEntryParam };
         for (EffectItem* pEffect : apEnch->listOfEffects)
         {
-            if (visitor.InventoryUserUIInterface_lambda_f530f1fc_operator_call(pEffect) != BSContainer::FER_CONTINUE)
+            if (visitor.InventoryUserUIInterface_lambda_f530f1fc_operator_call(pEffect) != BSContainer::Continue)
                 break;
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_e5574e48_operator_call
 
@@ -4521,8 +4521,8 @@ struct DropTarget
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct InventoryUserUIInterface_lambda_9f88af28_operator_call
@@ -4537,13 +4537,13 @@ struct InventoryUserUIInterface_lambda_9f88af28_operator_call
 
 ForEachResult InventoryUserUIInterface_lambda_9f88af28_operator_call::operator()(BGSInventoryItem_Stack& arStack)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     if (__this.GetData()[uiourStackID] == uiitemStackID)
     {
-        result = InventoryUserUIUtils::FindDroppedItemReference(*arFunctor.ref, *arStack.spExtra, *arFunctor.result) ? kStop : kContinue;
+        result = InventoryUserUIUtils::FindDroppedItemReference(*arFunctor.ref, *arStack.spExtra, *arFunctor.result) ? Stop : Continue;
         ++uiourStackID;
-        if (result == kContinue && uiourStackID == __this.size)
-            result = kStop;
+        if (result == Continue && uiourStackID == __this.size)
+            result = Stop;
     }
     ++uiitemStackID;
     return result;
@@ -5533,8 +5533,8 @@ namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574
 // that visits every effect of every enchantment in the array.
 
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
 class EffectItem;
@@ -5557,11 +5557,11 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
         iterator it = begin();
         const iterator last = end();
         for (; it != last; ++it) {
-            if (functor(*it) != kContinue) {
-                return kStop;
+            if (functor(*it) != Continue) {
+                return Stop;
             }
         }
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -5613,7 +5613,7 @@ struct ForEachEnchantmentEffect {
             VisitEffectFunctor visitor = {{pCapture00, pCapture08, pCapture10}};
             apEnchantment->listOfEffects.ForEach(visitor);
         }
-        return kContinue;
+        return Continue;
     }
 
     void* pCapture00;
@@ -5627,11 +5627,11 @@ struct EnchantmentArray : ItemArray<LocalEnchantmentItem*> {
 
 ForEachResult EnchantmentArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48(const ForEachEnchantmentEffect& functor) const {
     for (iterator it = begin(), last = end(); it != last; ++it) {
-        if (functor(*it) != kContinue) {
-            return kStop;
+        if (functor(*it) != Continue) {
+            return Stop;
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48
 
@@ -6372,7 +6372,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_8e1ca40c {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct Stack {
 	char pad00[0x10];
@@ -6418,23 +6418,23 @@ struct BGSInventoryItem {
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
 ForEachResult BGSInventoryItem_ForEachStack_lambda_8e1ca40c(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
-	ForEachResult result = kContinue;
+	ForEachResult result = Continue;
 	Stack* s = apItem->spStackData;
 	do {
 		if (!s) break;
-		ForEachResult res = kContinue;
+		ForEachResult res = Continue;
 		const SmallArrayUInt16& indices = arFunctor.__this.usStackIndexA;
 		const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
 		if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID) {
 			res = InventoryUserUIInterface_lambda_e5254c7a_operator_call(&arFunctor.arFunctor, *s, arFunctor.uiitemStackID);
 			++arFunctor.uiourStackID;
-			if (res == kContinue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
-				res = kStop;
+			if (res == Continue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
+				res = Stop;
 		}
 		++arFunctor.uiitemStackID;
 		result = res;
 		s = s->spNextStack;
-	} while (result == kContinue);
+	} while (result == Continue);
 	return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_8e1ca40c
@@ -6453,8 +6453,8 @@ extern "C" bool InventoryUserUIUtils_FindDroppedItemReference_ExtraDataList(TESO
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct Stack
@@ -6509,26 +6509,26 @@ struct BGSInventoryItem
 // BGSInventoryItem::ForEachStack with the dropped item stack lambda
 ForEachResult BGSInventoryItem_ForEachStack_lambda_9f88af28(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     Stack* s = apItem->spStackData;
     do
     {
         if (!s)
             break;
-        ForEachResult res = kContinue;
+        ForEachResult res = Continue;
         const SmallArrayUInt16& indices = arFunctor.__this.usStackIndexA;
         const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
         if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID)
         {
-            res = InventoryUserUIUtils_FindDroppedItemReference_ExtraDataList(arFunctor.arFunctor.rRef, *s->spExtra, arFunctor.arFunctor.rResult) ? kStop : kContinue;
+            res = InventoryUserUIUtils_FindDroppedItemReference_ExtraDataList(arFunctor.arFunctor.rRef, *s->spExtra, arFunctor.arFunctor.rResult) ? Stop : Continue;
             ++arFunctor.uiourStackID;
-            if (res == kContinue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
-                res = kStop;
+            if (res == Continue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
+                res = Stop;
         }
         ++arFunctor.uiitemStackID;
         result = res;
         s = s->spNextStack;
-    } while (result == kContinue);
+    } while (result == Continue);
     return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_9f88af28
@@ -6538,7 +6538,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_fcae2324 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct Stack {
 	char pad00[0x10];
@@ -6584,23 +6584,23 @@ struct BGSInventoryItem {
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
 ForEachResult BGSInventoryItem_ForEachStack_lambda_fcae2324(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
-	ForEachResult result = kContinue;
+	ForEachResult result = Continue;
 	Stack* s = apItem->spStackData;
 	do {
 		if (!s) break;
-		ForEachResult res = kContinue;
+		ForEachResult res = Continue;
 		const SmallArrayUInt16& indices = arFunctor.__this.usStackIndexA;
 		const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
 		if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID) {
 			res = InventoryUserUIInterface_lambda_900fde0c_operator_call(&arFunctor.arFunctor, *s, arFunctor.uiitemStackID);
 			++arFunctor.uiourStackID;
-			if (res == kContinue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
-				res = kStop;
+			if (res == Continue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
+				res = Stop;
 		}
 		++arFunctor.uiitemStackID;
 		result = res;
 		s = s->spNextStack;
-	} while (result == kContinue);
+	} while (result == Continue);
 	return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_fcae2324

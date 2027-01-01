@@ -490,7 +490,7 @@ class FileTypeConstants
 public:
     enum FileFormatType
     {
-        File_Unknown
+        File_Unopened
     };
 };
 
@@ -2325,7 +2325,7 @@ namespace Scaleform {
 
 namespace Render {
 enum ImageFileFormat {
-    IFF_Unknown = 0,
+    ImageFile_Unopened = 0,
     ImageFile_Unknown = 1,
     ImageFile_JPEG = 2,
     ImageFile_DDS = 3,
@@ -2334,8 +2334,8 @@ enum ImageFileFormat {
     ImageFile_PVR = 6,
     ImageFile_KTX = 7,
     ImageFile_GXT = 8,
-    IFF_9 = 9,
-    IFF_10 = 10,
+    ImageFile_GTX = 9,
+    ImageFile_GNF = 10,
     ImageFile_SIF = 11
 };
 }
@@ -2344,12 +2344,12 @@ namespace GFx {
 
 namespace FileTypeConstants {
 enum FileFormatType {
-    FFT_0 = 0,
-    FFT_10 = 10, FFT_11 = 11, FFT_12 = 12, FFT_13 = 13,
-    FFT_14 = 14, FFT_15 = 15, FFT_16 = 16, FFT_17 = 17,
-    FFT_18 = 18, FFT_19 = 19, FFT_20 = 20, FFT_21 = 21,
-    FFT_22 = 22, FFT_23 = 23, FFT_24 = 24, FFT_25 = 25,
-    FFT_26 = 26, FFT_27 = 27
+    File_Unopened = 0,
+    File_JPEG = 10, File_PNG = 11, File_GIF = 12, File_TGA = 13,
+    File_DDS = 14, File_HDR = 15, File_BMP = 16, File_DIB = 17,
+    File_PFM = 18, File_TIFF = 19, File_WAVE = 20, File_PVR = 21,
+    File_ETC = 22, File_SIF = 23, File_GXT = 24, File_GTX = 25,
+    File_GNF = 26, File_KTX = 27
 };
 }
 
@@ -2369,24 +2369,24 @@ Render::ImageFileFormat GFx::LoaderImpl::FileFormat2RenderImageFile(
 {
     switch (format)
     {
-    case GFx::FileTypeConstants::FFT_13: return Render::ImageFile_TGA;
-    case GFx::FileTypeConstants::FFT_14: return Render::ImageFile_DDS;
-    case GFx::FileTypeConstants::FFT_10: return Render::ImageFile_JPEG;
-    case GFx::FileTypeConstants::FFT_11: return Render::ImageFile_PNG;
-    case GFx::FileTypeConstants::FFT_23: return Render::ImageFile_SIF;
-    case GFx::FileTypeConstants::FFT_24: return Render::ImageFile_GXT;
-    case GFx::FileTypeConstants::FFT_21: return Render::ImageFile_PVR;
-    case GFx::FileTypeConstants::FFT_27: return Render::ImageFile_KTX;
-    case GFx::FileTypeConstants::FFT_12: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_15: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_16: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_17: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_18: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_19: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_20: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_22: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_25: return Render::ImageFile_Unknown;
-    case GFx::FileTypeConstants::FFT_26: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_TGA: return Render::ImageFile_TGA;
+    case GFx::FileTypeConstants::File_DDS: return Render::ImageFile_DDS;
+    case GFx::FileTypeConstants::File_JPEG: return Render::ImageFile_JPEG;
+    case GFx::FileTypeConstants::File_PNG: return Render::ImageFile_PNG;
+    case GFx::FileTypeConstants::File_SIF: return Render::ImageFile_SIF;
+    case GFx::FileTypeConstants::File_GXT: return Render::ImageFile_GXT;
+    case GFx::FileTypeConstants::File_PVR: return Render::ImageFile_PVR;
+    case GFx::FileTypeConstants::File_KTX: return Render::ImageFile_KTX;
+    case GFx::FileTypeConstants::File_GIF: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_HDR: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_BMP: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_DIB: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_PFM: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_TIFF: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_WAVE: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_ETC: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_GTX: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::File_GNF: return Render::ImageFile_Unknown;
     default: return Render::ImageFile_Unknown;
     }
 }
@@ -3745,7 +3745,7 @@ namespace Scaleform {
 namespace GFx {
 namespace FileTypeConstants {
 enum FileFormatType : int {
-    SWF = 0,
+    File_Unopened = 0,
 };
 }
 

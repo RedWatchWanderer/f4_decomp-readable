@@ -467,7 +467,7 @@ namespace BSScript
 {
     namespace BoundScript
     {
-        enum DiffType { kDiffNone };
+        enum DiffType { DIFF_ADD };
 
         class SimpleValue
         {
@@ -557,7 +557,7 @@ public:
 namespace BSScript {
 class BoundScript {
 public:
-  enum DiffType { Unchanged, Modified, Inherited, Added };
+  enum DiffType { DIFF_ADD, DIFF_EDIT, DIFF_INHERITED, DIFF_DELETE };
   class SimpleValue {
   public:
     unsigned eType : 16;
@@ -675,7 +675,7 @@ namespace ns_BSScript_BoundScript_operator_eq {
 namespace BSScript {
 class BoundScript : public BSIntrusiveRefCounted {
 public:
-    enum DiffType { TypeOnly = 3 };
+    enum DiffType { DIFF_DELETE = 3 };
     class SimpleValue {
     public:
         unsigned eType : 16;
@@ -704,8 +704,8 @@ bool BoundScript::operator==(const BoundScript& arOther) const
     bool skipValues = false;
     bool bretVal = sType.pData == arOther.sType.pData && uiPropertyCount == arOther.uiPropertyCount;
     if (bretVal && eDiffType != arOther.eDiffType) {
-        bretVal = eDiffType != TypeOnly && arOther.eDiffType != TypeOnly;
-    } else if (bretVal && eDiffType == TypeOnly) {
+        bretVal = eDiffType != DIFF_DELETE && arOther.eDiffType != DIFF_DELETE;
+    } else if (bretVal && eDiffType == DIFF_DELETE) {
         skipValues = true;
     }
 
@@ -1427,8 +1427,8 @@ namespace BoundScript
 // src: PDB 1.10.155 (the enumeration; the value used is the one the move constructor leaves behind)
 enum DiffType
 {
-    DIFF_TYPE_ZERO = 0,
-    DIFF_TYPE_ONE = 1
+    DIFF_ADD = 0,
+    DIFF_EDIT = 1
 };
 
 // src: PDB 1.10.155 (members, the move constructor, the destructor and the move assignment with their parameters); the
@@ -1441,7 +1441,7 @@ public:
     SimpleValue(SimpleValue&& aValue) : eType(aValue.eType), eDiffType(aValue.eDiffType)
     {
         aValue.eType = 0;
-        aValue.eDiffType = DIFF_TYPE_ONE;
+        aValue.eDiffType = DIFF_EDIT;
         data[0] = aValue.data[0];
         aValue.data[0] = 0;
         data[1] = aValue.data[1];

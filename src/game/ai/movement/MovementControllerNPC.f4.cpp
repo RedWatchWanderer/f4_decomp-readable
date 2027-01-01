@@ -64,7 +64,7 @@ class IMovementSelectIdle
 public:
     enum MOVEMENT_IDLE_TYPE
     {
-        kPrimary
+        MOVEMENT_IDLE_PATH_START
     };
 };
 
@@ -133,7 +133,7 @@ bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedStrin
     TESIdleForm* idle = (form && form->cFormType == 0x51) ? (TESIdleForm*)form : 0;
     BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator> interactionData(32);
     if (idle && InteractionUtils_GetInteractionDataForIdle(pActor, *idle, arDynamicIdleNameC, interactionData) && interactionData.size)
-        breturnVal = MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(pActor, (InteractionUtils::InteractionData*)interactionData.QBuffer(), arResultData, arMovementType != IMovementSelectIdle::kPrimary);
+        breturnVal = MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(pActor, (InteractionUtils::InteractionData*)interactionData.QBuffer(), arResultData, arMovementType != IMovementSelectIdle::MOVEMENT_IDLE_PATH_START);
     return breturnVal;
 }
 }   // namespace ns_MovementControllerNPC_RetrieveIdleData

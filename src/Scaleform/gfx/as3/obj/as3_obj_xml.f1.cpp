@@ -1993,7 +1993,7 @@ class Date {
     bool UseDST;
     double TimeValue;
 public:
-    enum DateEntry { year, month, day };
+    enum DateEntry { Date_Year, Date_Month, Date_Day };
     struct DateHolder {
         double entries[3];
         double timeOfDay, zoneAdjustment;
@@ -2716,7 +2716,7 @@ class Object : public Instance {};
 class Date : public Object
 {
 public:
-    enum TimeEntry { Hour, Minute, Second, Millisecond }; // Names inferred from MakeTime.
+    enum TimeEntry { Time_Hour, Time_Minute, Time_Second, Time_Ms }; // Names inferred from MakeTime.
     void applyTimeArg(TimeEntry arg, double value, double tza);
 
     static double MakeTime(double hour, double minute, double second, double ms);
@@ -2751,7 +2751,7 @@ void Date::applyTimeArg(TimeEntry arg, double value, double tza)
     TimeHolder t(TimeValue, tza);
     t.parts[arg] = value;
     TimeValue = TimeClip(t.day * 86400000.0
-                         + MakeTime(t.parts[Hour], t.parts[Minute], t.parts[Second], t.parts[Millisecond])
+                         + MakeTime(t.parts[Time_Hour], t.parts[Time_Minute], t.parts[Time_Second], t.parts[Time_Ms])
                          - t.zoneAdjustment);
 }
 

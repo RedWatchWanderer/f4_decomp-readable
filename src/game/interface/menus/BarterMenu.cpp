@@ -508,7 +508,7 @@ public:
   void *spStackData;
 };
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 struct StackVisitor {
   int &capsOwedByPlayer;
@@ -560,7 +560,7 @@ struct BGSInventoryList {
     BGSInventoryItemIterator first = data.begin();
     BGSInventoryItemIterator last = data.end();
     for (; first != last; ++first) {
-      if (visit(*first) != BSContainer::kContinue)
+      if (visit(*first) != BSContainer::Continue)
         break;
     }
   }
@@ -724,8 +724,8 @@ struct BarterMap {
   __forceinline void ForEach(const TradeVisitor &visit) const {
     BarterIterator entry(entries, capacity, BarterIterator::First);
     BarterIterator end(entries, capacity, BarterIterator::End);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != end && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != end && result == BSContainer::Continue) {
       result = BarterMenu_lambda_87787bd6_operator_call(&visit, entry->key, entry->value);
       ++entry;
     }
@@ -776,7 +776,7 @@ void BarterMenu::CompleteTrade() throw() {
             StackVisitor stacks = {capsOwedByPlayer, stackID};
             BGSInventoryItem_ForEachStack_lambda_7bb80f83(&item, stacks);
           }
-          return BSContainer::kContinue;
+          return BSContainer::Continue;
         });
     TESObjectREFR_PayGoldToContainer(spvendorContainer.ptr, pPlayer_2, -capsOwedByPlayer);
   }
@@ -2110,7 +2110,7 @@ uint32_t BarterMenu_lambda_4dffb70b_operator_call(VisitedItem* const& item)
 // @f4 0x140afd690  game/interface/menus/BarterMenu.cpp:534
 namespace ns_BarterMenu_lambda_14de808a_operator_call {
 // <lambda_14de808ac7286414d64d69972b5ccd23>::operator() (src: PC_PDB_2019 0x140afd690), bound by address
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct InventoryUserUIInterfaceEntry
 {
@@ -2135,8 +2135,8 @@ public:
     };
     template <class F> BSContainer::ForEachResult ForEachStack(const F& arFunc) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (Stack* pStack = spStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->spNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (Stack* pStack = spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->spNextStack)
             eResult = arFunc(*pStack);
         return eResult;
     }
@@ -2160,15 +2160,15 @@ struct StackLambda
     mutable unsigned int uiCount;
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack&) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (pEntry->GetData()[uiIndex] == uiCount)
         {
             if (uiCount == *puiStackIndex)
                 *pbFound = true;
             eResult = (BSContainer::ForEachResult)(*pbFound == false);
             ++uiIndex;
-            if (eResult == BSContainer::kContinue && uiIndex == pEntry->usStackIndexA_iSize)
-                eResult = BSContainer::kStop;
+            if (eResult == BSContainer::Continue && uiIndex == pEntry->usStackIndexA_iSize)
+                eResult = BSContainer::Stop;
         }
         ++uiCount;
         return eResult;
@@ -4393,8 +4393,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -4403,7 +4403,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -4451,7 +4451,7 @@ struct UpdateItems0fc6f497 {
     BSContainer::ForEachResult operator()(InventoryInterface::Handle& handle, BarterMenu::ItemBarterData*& data)
     {
         menu->UpdateBarterPropertiesOnList(handle, data);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BarterMenu* menu;
@@ -4476,8 +4476,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_0fc6f497<Update
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -4512,8 +4512,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -4522,7 +4522,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -4575,8 +4575,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4dacbd48<Work4d
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -4611,8 +4611,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -4621,7 +4621,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -4669,7 +4669,7 @@ struct UpdateItems4dffb70b {
     BSContainer::ForEachResult operator()(InventoryInterface::Handle& handle, BarterMenu::ItemBarterData*& data)
     {
         menu->UpdateBarterPropertiesOnList(handle, data);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BarterMenu* menu;
@@ -4694,8 +4694,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4dffb70b<Update
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -5033,8 +5033,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5043,7 +5043,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5084,7 +5084,7 @@ struct SumCounts {
     BSContainer::ForEachResult operator()(BSTScatterTableBase::Entry& entry)
     {
         total += entry.Value->CapsOwedByPlayer;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     int32_t& total;
@@ -5109,7 +5109,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ec47b977<SumCou
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
     while (entry != stop) {
-        if (functor(*entry) != BSContainer::kContinue) {
+        if (functor(*entry) != BSContainer::Continue) {
             break;
         }
         do {
@@ -5124,7 +5124,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_347f0a91 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct Stack {
 	char pad00[0x10];
@@ -5170,23 +5170,23 @@ struct BGSInventoryItem {
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
 ForEachResult BGSInventoryItem_ForEachStack_lambda_347f0a91(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
-	ForEachResult result = kContinue;
+	ForEachResult result = Continue;
 	Stack* s = apItem->spStackData;
 	do {
 		if (!s) break;
-		ForEachResult res = kContinue;
+		ForEachResult res = Continue;
 		const SmallArrayUInt16& indices = arFunctor.__this.usStackIndexA;
 		const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
 		if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID) {
 			res = BarterMenu_lambda_90691672_operator_call(&arFunctor.arFunctor, *s, arFunctor.uiitemStackID);
 			++arFunctor.uiourStackID;
-			if (res == kContinue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
-				res = kStop;
+			if (res == Continue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
+				res = Stop;
 		}
 		++arFunctor.uiitemStackID;
 		result = res;
 		s = s->spNextStack;
-	} while (result == kContinue);
+	} while (result == Continue);
 	return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_347f0a91
@@ -5196,7 +5196,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_398977dd {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct Stack {
 	char pad00[0x10];
@@ -5242,23 +5242,23 @@ struct BGSInventoryItem {
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
 ForEachResult BGSInventoryItem_ForEachStack_lambda_398977dd(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
-	ForEachResult result = kContinue;
+	ForEachResult result = Continue;
 	Stack* s = apItem->spStackData;
 	do {
 		if (!s) break;
-		ForEachResult res = kContinue;
+		ForEachResult res = Continue;
 		const SmallArrayUInt16& indices = arFunctor.__this.usStackIndexA;
 		const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
 		if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID) {
 			res = BarterMenu_lambda_5ead4c7d_operator_call(&arFunctor.arFunctor, *s, arFunctor.uiitemStackID);
 			++arFunctor.uiourStackID;
-			if (res == kContinue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
-				res = kStop;
+			if (res == Continue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
+				res = Stop;
 		}
 		++arFunctor.uiitemStackID;
 		result = res;
 		s = s->spNextStack;
-	} while (result == kContinue);
+	} while (result == Continue);
 	return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_398977dd
@@ -5324,8 +5324,8 @@ public:
 namespace BSContainer {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5373,7 +5373,7 @@ struct AppendStackIndex
     {
         Scaleform::GFx::Value element(value);
         array->SetElement((*index)++, element);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     Scaleform::GFx::Value* array;   // 00
@@ -5385,14 +5385,14 @@ struct SelectedStackFunctor
 {
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack* apStack) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (rIndices.GetData()[rNext] == rStackIndex)
         {
             rAppend(apStack, rStackIndex);
             ++rNext;
-            result = BSContainer::kContinue;
+            result = BSContainer::Continue;
             if (rNext == rIndices.usStackIndexA_iSize)
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
         }
         ++rStackIndex;
         return result;
@@ -5406,8 +5406,8 @@ struct SelectedStackFunctor
 
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const SelectedStackFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (Stack* pStack = spStackData; result == BSContainer::kContinue && pStack; pStack = pStack->spNextStack)
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (Stack* pStack = spStackData; result == BSContainer::Continue && pStack; pStack = pStack->spNextStack)
         result = arFunctor(pStack);
     return result;
 }
@@ -5418,7 +5418,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_6847ba7c {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct Stack {
 	char pad00[0x10];
@@ -5464,23 +5464,23 @@ struct BGSInventoryItem {
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
 ForEachResult BGSInventoryItem_ForEachStack_lambda_6847ba7c(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
-	ForEachResult result = kContinue;
+	ForEachResult result = Continue;
 	Stack* s = apItem->spStackData;
 	do {
 		if (!s) break;
-		ForEachResult res = kContinue;
+		ForEachResult res = Continue;
 		const SmallArrayUInt16& indices = arFunctor.__this.usStackIndexA;
 		const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
 		if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID) {
 			res = BarterMenu_lambda_14de808a_operator_call(&arFunctor.arFunctor, *s, arFunctor.uiitemStackID);
 			++arFunctor.uiourStackID;
-			if (res == kContinue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
-				res = kStop;
+			if (res == Continue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
+				res = Stop;
 		}
 		++arFunctor.uiitemStackID;
 		result = res;
 		s = s->spNextStack;
-	} while (result == kContinue);
+	} while (result == Continue);
 	return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_6847ba7c
@@ -5547,7 +5547,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BGSInventoryItem {
@@ -5580,7 +5580,7 @@ struct FindStackID {
     BSContainer::ForEachResult operator()(unsigned int stackID) const {
         if (stackID == wanted)
             found = true;
-        return found ? BSContainer::kStop : BSContainer::kContinue;
+        return found ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -5592,12 +5592,12 @@ struct lambda_dc0d178153be91d72a097a0ea73ba709 {
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack&) const {
         using namespace BSContainer;
-        ForEachResult result = kContinue;
+        ForEachResult result = Continue;
         if (entry.stackIDs[index] == stackID) {
             result = visitor(stackID);
             ++index;
-            if (result == kContinue && index == entry.stackIDs.size)
-                result = kStop;
+            if (result == Continue && index == entry.stackIDs.size)
+                result = Stop;
         }
         ++stackID;
         return result;
@@ -5608,9 +5608,9 @@ struct lambda_dc0d178153be91d72a097a0ea73ba709 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_dc0d178153be91d72a097a0ea73ba709>(const lambda_dc0d178153be91d72a097a0ea73ba709& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const Stack* stack = spStackData.pPtr;
-    while (result == BSContainer::kContinue && stack) {
+    while (result == BSContainer::Continue && stack) {
         result = arFunctor(*stack);
         stack = stack->spNextStack.pPtr;
     }
@@ -7523,8 +7523,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -7637,8 +7637,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 

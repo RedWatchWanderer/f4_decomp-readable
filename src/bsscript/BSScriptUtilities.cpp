@@ -129,8 +129,8 @@ namespace Internal
 
 enum StringIndexSize
 {
-    SIS_SMALL = 0,
-    SIS_LARGE = 1,
+    Small = 0,
+    Large = 1,
     SIS_NONE = 2
 };
 
@@ -194,7 +194,7 @@ bool ReadableStringTable::Init(const BSStorage& aInput, StringIndexSize aIndexSi
 
     switch (aIndexSize)
     {
-    case SIS_SMALL:
+    case Small:
         {
             int result = aInput.Read(sizeof(unsigned short), &stringLength);
             unsigned short count16 = 0;
@@ -204,7 +204,7 @@ bool ReadableStringTable::Init(const BSStorage& aInput, StringIndexSize aIndexSi
             ok = result == 0;
         }
         break;
-    case SIS_LARGE:
+    case Large:
         {
             unsigned int storedCount;
             int result = aInput.Read(sizeof(unsigned int), &storedCount);
@@ -411,8 +411,8 @@ namespace Internal {
 
 enum StringIndexSize
 {
-    SIS_SMALL = 0,
-    SIS_LARGE = 1
+    Small = 0,
+    Large = 1
 };
 
 class ReadableStringTable
@@ -432,10 +432,10 @@ bool ReadableStringTable::SkipString(const BSStorage& aInput) const
     uint32_t largeIndex;
     bool result = true;
     switch (IndexSize) {
-    case SIS_SMALL:
+    case Small:
         result = aInput.Read(sizeof(smallIndex), &smallIndex) == 0;
         break;
-    case SIS_LARGE:
+    case Large:
         result = aInput.Read(sizeof(largeIndex), &largeIndex) == 0;
         break;
     }
@@ -1177,8 +1177,8 @@ namespace BSScript
         // How many bytes a string index takes (value names assumed).
         enum StringIndexSize
         {
-            INDEX_SIZE_16 = 0,
-            INDEX_SIZE_32 = 1,
+            Small = 0,
+            Large = 1,
         };
 
         // src: PC_PDB_2019 (WritableStringTable, 24 bytes: the index size at 0x10)
@@ -1201,13 +1201,13 @@ namespace BSScript
             bool retVal = true;
             switch (IndexSize)
             {
-            case INDEX_SIZE_16:
+            case Small:
             {
                 const unsigned short usValue = static_cast<unsigned short>(aValue);
                 retVal = arOutput.WriteValue(usValue) == BSStorageDefs::kSuccess;
                 break;
             }
-            case INDEX_SIZE_32:
+            case Large:
             {
                 const unsigned int uiValue = aValue;
                 retVal = arOutput.WriteValue(uiValue) == BSStorageDefs::kSuccess;
@@ -2832,8 +2832,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kContinue = 1,
-		kBreak = 0
+		Continue = 1,
+		Stop = 0
 	};
 }
 
@@ -2970,8 +2970,8 @@ bool BSScript::Internal::WritableTypeTable::WriteObjMap(
 	BSScript::Internal::TypeMapIterator it = BSScript::Internal::Begin(*pObjTypeMap, pTable);
 	BSScript::Internal::TypeMapIterator itEnd = BSScript::Internal::End(*pObjTypeMap, pTable);
 
-	BSContainer::ForEachResult eResult = BSContainer::ForEachResult::kContinue;
-	while (itEnd != it && eResult == BSContainer::ForEachResult::kContinue)
+	BSContainer::ForEachResult eResult = BSContainer::ForEachResult::Continue;
+	while (itEnd != it && eResult == BSContainer::ForEachResult::Continue)
 	{
 		eResult = BSScriptUtilities_lambda_7a04f86c_operator_call(&capture, &it.pCurr->first, &it.pCurr->Value);
 
@@ -2991,8 +2991,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kContinue = 1,
-		kBreak = 0
+		Continue = 1,
+		Stop = 0
 	};
 }
 
@@ -3129,8 +3129,8 @@ bool BSScript::Internal::WritableTypeTable::WriteStructMap(
 	BSScript::Internal::TypeMapIterator it = BSScript::Internal::Begin(*pTypeMap, pTable);
 	BSScript::Internal::TypeMapIterator itEnd = BSScript::Internal::End(*pTypeMap, pTable);
 
-	BSContainer::ForEachResult eResult = BSContainer::ForEachResult::kContinue;
-	while (itEnd != it && eResult == BSContainer::ForEachResult::kContinue)
+	BSContainer::ForEachResult eResult = BSContainer::ForEachResult::Continue;
+	while (itEnd != it && eResult == BSContainer::ForEachResult::Continue)
 	{
 		eResult = BSScriptUtilities_lambda_0a851708_operator_call(&capture, &it.pCurr->first, &it.pCurr->Value);
 
@@ -4322,8 +4322,8 @@ namespace BSContainer
     // src: modding community (CommonLibF4 BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4348,7 +4348,7 @@ BSContainer::ForEachResult FillEmptyStringSlotFunctor::operator()(const BSFixedS
         if (*bsuccess)
             BSFixedString_operator_assign(&orderedNamesA->data[index], value);
     }
-    return *bsuccess ? BSContainer::kContinue : BSContainer::kStop;
+    return *bsuccess ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScriptUtilities_lambda_c8ed4544_operator_call
 

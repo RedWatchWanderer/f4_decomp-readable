@@ -1172,10 +1172,10 @@ extern void MakePathFromNodeCenters(const BSScrapArray<BSFastNavmeshTriLocation>
 
 class BSPathBuilder : public IPathBuilder {
   enum ADD_NODES_FROM_NAVMESH_RESULT {
-    ADD_NODES_NONE = -1,
-    ADD_NODES_SUCCESS = 0,
-    ADD_NODES_INCOMPLETE = 1,
-    ADD_NODES_FAILED = 2
+    ADD_NODES_FROM_NAVMESH_RESULT_INVALID = -1,
+    ADD_NODES_FROM_NAVMESH_RESULT_OK = 0,
+    ADD_NODES_FROM_NAVMESH_RESULT_INCOMPLETE = 1,
+    ADD_NODES_FROM_NAVMESH_RESULT_FAILED = 2
   };
 
   bool TryBuildStraightPath(BSPathingLocation &aStartLocation, BSPathingLocation &aGoalLocation);
@@ -1205,17 +1205,17 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
     BSPathingLocation &aStartLocation, BSPathingLocation &aGoalLocation, unsigned int aiFirstVirtualNodeIndex,
     unsigned int aiLastVirtualNodeIndex,
     const BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh> > &aspLoadedNavmeshes) {
-  ADD_NODES_FROM_NAVMESH_RESULT eResult = ADD_NODES_NONE;
+  ADD_NODES_FROM_NAVMESH_RESULT eResult = ADD_NODES_FROM_NAVMESH_RESULT_INVALID;
   if (bUseStraightLineCheckFirst_uValue_str && !spRequest->spAvoidNodeArray && !(spRequest->GoalLocation.uiClientData & 0xC)) {
     GetTracker().Message("Running straight-line check first");
     if (TryBuildStraightPath(aStartLocation, aGoalLocation)) {
       GetTracker().Message("Straight-line check succeeded");
-      eResult = ADD_NODES_SUCCESS;
+      eResult = ADD_NODES_FROM_NAVMESH_RESULT_OK;
     } else {
       GetTracker().Message("Straight-line check failed, using navmesh search");
     }
   }
-  if (eResult == ADD_NODES_NONE) {
+  if (eResult == ADD_NODES_FROM_NAVMESH_RESULT_INVALID) {
     GetTracker().Message("Running navmesh search");
 
     BSScrapArray<BSFastNavmeshEdgeHandle> BadNodes(32);
@@ -1257,7 +1257,7 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
 
       if (detailedPathInfos.size == 0) {
         bAttemptSmoothing = false;
-        eResult = ADD_NODES_FAILED;
+        eResult = ADD_NODES_FROM_NAVMESH_RESULT_FAILED;
         IPathBuilderTracker_Error(&GetTracker(), "Search did not find any loaded navmeshes to use for detailed path");
         bDone = true;
       } else {
@@ -1297,7 +1297,7 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
             IPathBuilderTracker_Warning(&GetTracker(),
                           "Triangle Search failed and returned 0 triangles, will try to use more navmeshes");
           } else {
-            eResult = ADD_NODES_FAILED;
+            eResult = ADD_NODES_FROM_NAVMESH_RESULT_FAILED;
             bDone = true;
             IPathBuilderTracker_Error(&GetTracker(), "Triangle search failed and returned 0 triangles");
           }
@@ -1329,7 +1329,7 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
           if (CheckEndLocationAgainstHighLevelPath(*spRequest.pPtr, *spSolution.pPtr, aiLastVirtualNodeIndex, pLastNode->Location.Location,
                             0.0f) == CHECK_END_WITHIN_RADIUS) {
             bDone = true;
-            eResult = ADD_NODES_SUCCESS;
+            eResult = ADD_NODES_FROM_NAVMESH_RESULT_OK;
             if (!bSmoothed)
               GetTracker().Message("End of smoothed path is within goal radius, path completed");
           } else if (!bDone && (usPass <= 0 || BadNodes.GetSize() > uiPrevBadNodeCount)) {
@@ -1342,14 +1342,14 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
           } else {
             bDone = true;
             if (spRequest->uiSearchFlags & 1) {
-              eResult = ADD_NODES_INCOMPLETE;
+              eResult = ADD_NODES_FROM_NAVMESH_RESULT_INCOMPLETE;
               IPathBuilderTracker_Warning(&GetTracker(), "End of smoothed path is NOT within goal radius, path is incomplete");
             } else {
               while (spSolution->CurrentPathingNodes.size != uiPrevNodeCount) {
                 BSPathingSolution *solution = spSolution.pPtr;
                 solution->CurrentPathingNodes.Remove(solution->CurrentPathingNodes.size - 1, 1);
               }
-              eResult = ADD_NODES_FAILED;
+              eResult = ADD_NODES_FROM_NAVMESH_RESULT_FAILED;
               IPathBuilderTracker_Error(&GetTracker(), "End of smoothed path is NOT within goal radius, and incomplete paths "
                                            "are not allowed, path failed");
             }
@@ -1362,26 +1362,26 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
               IPathBuilderTracker_Warning(&GetTracker(), "Smoothing failed but request allows ignoring it, using triangle centers");
               if (CheckEndLocationAgainstHighLevelPath(*spRequest.pPtr, *spSolution.pPtr, aiLastVirtualNodeIndex,
                                 pLastNode->Location.Location, 0.0f) == CHECK_END_WITHIN_RADIUS) {
-                eResult = ADD_NODES_SUCCESS;
+                eResult = ADD_NODES_FROM_NAVMESH_RESULT_OK;
                 GetTracker().Message("Last triangle center is within goal radius, path succeeded");
               } else if (spRequest->uiSearchFlags & 1) {
-                eResult = ADD_NODES_INCOMPLETE;
+                eResult = ADD_NODES_FROM_NAVMESH_RESULT_INCOMPLETE;
                 IPathBuilderTracker_Warning(&GetTracker(), "Last triangle center is NOT within goal radius, path incomplete");
               } else {
                 while (spSolution->CurrentPathingNodes.size != uiPrevNodeCount) {
                   BSPathingSolution *solution = spSolution.pPtr;
                   solution->CurrentPathingNodes.Remove(solution->CurrentPathingNodes.size - 1, 1);
                 }
-                eResult = ADD_NODES_FAILED;
+                eResult = ADD_NODES_FROM_NAVMESH_RESULT_FAILED;
                 IPathBuilderTracker_Error(&GetTracker(), "Last triangle center is NOT within goal radius, and incomplete paths "
                                              "are not allowed, path failed");
               }
             } else {
-              eResult = ADD_NODES_FAILED;
+              eResult = ADD_NODES_FROM_NAVMESH_RESULT_FAILED;
               IPathBuilderTracker_Error(&GetTracker(), "No triangle path, Smoothing Failed");
             }
           } else {
-            eResult = ADD_NODES_FAILED;
+            eResult = ADD_NODES_FROM_NAVMESH_RESULT_FAILED;
             IPathBuilderTracker_Error(&GetTracker(), "Smoothing Failed, no more attempts");
           }
         }
@@ -1531,9 +1531,9 @@ public:
 
 enum RAYCASTPATH_RESULT
 {
-    RAYCASTPATH_IN_PROGRESS = 0,   // src: reasoned
-    RAYCASTPATH_SUCCESS = 1,       // src: reasoned
-    RAYCASTPATH_FAILED = 2         // src: reasoned
+    RCP_NONE = 0,   // src: reasoned
+    RCP_SUCCESS = 1,       // src: reasoned
+    RCP_FAILED = 2         // src: reasoned
 };
 
 class BSPathing
@@ -1542,8 +1542,8 @@ public:
     enum FIND_CLOSEST_EDGES_RESULT
     {
         FIND_CLOSEST_EDGES_NONE = 0,        // src: reasoned
-        FIND_CLOSEST_EDGES_ON_NAVMESH = 1,  // src: reasoned
-        FIND_CLOSEST_EDGES_FOUND = 2        // src: reasoned
+        FIND_CLOSEST_EDGES_ONTRI = 1,  // src: reasoned
+        FIND_CLOSEST_EDGES_OK = 2        // src: reasoned
     };
 
     FIND_CLOSEST_EDGES_RESULT FindClosestEdges(BSPathingLocation& arLocation, unsigned char aucTraversalFlags,
@@ -1633,7 +1633,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
     {
         switch (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindClosestEdges(aStartLocation, spRequest->ActorAttributes.ucTraversalFlags, 10, aRetEdges))
         {
-        case BSPathing::FIND_CLOSEST_EDGES_FOUND:
+        case BSPathing::FIND_CLOSEST_EDGES_OK:
             if (BSPathManagerUtils::QIsTaskletThread())
             {
                 return BSPathManager::QInstance()->GetRayCastPathToNavMesh(spRequest, aRetEdges, aStartLocation, aRetPath,
@@ -1649,24 +1649,24 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
 
                 BSRayCastPath retPath;
                 BSPathingSearchRayCast rayCastSearch(FLT_MAX);
-                RAYCASTPATH_RESULT eResult = RAYCASTPATH_SUCCESS;
+                RAYCASTPATH_RESULT eResult = RCP_SUCCESS;
                 RAYCASTPATH_RESULT res = rayCastSearch.BuildPath(rayCastRequest, retPath);
-                while (res == RAYCASTPATH_IN_PROGRESS)
+                while (res == RCP_NONE)
                     res = rayCastSearch.BuildPath(rayCastRequest, retPath);
 
-                if (res == RAYCASTPATH_SUCCESS)
+                if (res == RCP_SUCCESS)
                     retPath.Nodes.CopyTo(aRetPath);
                 else
-                    eResult = RAYCASTPATH_FAILED;
+                    eResult = RCP_FAILED;
                 return eResult;
             }
-        case BSPathing::FIND_CLOSEST_EDGES_ON_NAVMESH:
+        case BSPathing::FIND_CLOSEST_EDGES_ONTRI:
             aRetPath.Add(aStartLocation);
-            return RAYCASTPATH_SUCCESS;
+            return RCP_SUCCESS;
         case BSPathing::FIND_CLOSEST_EDGES_NONE:
-            return RAYCASTPATH_FAILED;
+            return RCP_FAILED;
         }
-        return RAYCASTPATH_FAILED;
+        return RCP_FAILED;
     }
 
     RAYCASTPATH_RESULT eResult;
@@ -1675,11 +1675,11 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
     {
         aRetPath.Add(aStartLocation);
         aRetPath.Add(goalLoc);
-        eResult = RAYCASTPATH_SUCCESS;
+        eResult = RCP_SUCCESS;
     }
     else
     {
-        eResult = RAYCASTPATH_FAILED;
+        eResult = RCP_FAILED;
     }
     return eResult;
 }
@@ -1691,7 +1691,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
 namespace ns_BSPathBuilder_BuildStraightPathUsingRayCasts {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-enum RAYCASTPATH_RESULT { Pending, Success, Failure };
+enum RAYCASTPATH_RESULT { RCP_NONE, RCP_SUCCESS, RCP_FAILED };
 class BSPathingLocation {
 public:
   NiPoint3 Location;
@@ -1806,13 +1806,13 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildStraightPathUsingRayCasts(BSPathingLocati
     rayCastRequest.spInitialPathRequest.assign(spRequest.pPtr);
     BSRayCastPath retPath;
     BSPathingSearchRayCast rayCastSearch(FLT_MAX);
-    if (rayCastSearch.BuildPath(rayCastRequest, retPath) == Success) {
+    if (rayCastSearch.BuildPath(rayCastRequest, retPath) == RCP_SUCCESS) {
       BSTArray_CopyTo_BSPathManager(&retPath.Nodes, aRetPath);
-      return Success;
+      return RCP_SUCCESS;
     }
-    return Failure;
+    return RCP_FAILED;
   }
-  return Failure;
+  return RCP_FAILED;
 }
 }   // namespace ns_BSPathBuilder_BuildStraightPathUsingRayCasts
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

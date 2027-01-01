@@ -1942,7 +1942,7 @@ void TaskQueueInterface::QueueHavokCollisionFilterChange(bhkNPCollisionObject* a
 // @f4 0x140d5a510  game/misc/TaskQueueInterface.cpp:833
 namespace ns_TaskQueueInterface_QueueHavokCollisionLayerGroupChange {
 enum COL_LAYER {
-    COL_LAYER_UNIDENTIFIED = 0
+    L_UNIDENTIFIED = 0
 };
 
 

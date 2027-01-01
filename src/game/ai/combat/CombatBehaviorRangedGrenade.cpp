@@ -2379,7 +2379,7 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextGrenade(Comb
 
 // @f4 0x140889f60  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_08b76d7e {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct SimpleValue { uint64_t First; uint64_t b; uint64_t c; };
 
@@ -2407,11 +2407,11 @@ struct Array : BSScrapArrayAllocator, BSTArrayBase
 // src: PC_PDB_2019 0x140889f60
 BSContainer::ForEachResult Array::ForEach(const Functor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (SimpleValue* it = begin(), *last = end(); it != last; ++it)
     {
         result = functor.CombatBehaviorRangedGrenade_lambda_08b76d7e_operator_call(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

@@ -1813,7 +1813,7 @@ struct AccurateAttackRangeVisitor {
     float& result;
 };
 
-namespace BSContainer { enum ForEachResult { Continue, Stop }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -164,8 +164,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -174,7 +174,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -228,8 +228,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4e
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -359,8 +359,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -369,7 +369,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -425,8 +425,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -657,7 +657,7 @@ class QuestTargetArray : public BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // The member names are inferred from their uses.
@@ -754,8 +754,8 @@ protected:
     {
         Iterator it = begin();
         Iterator last = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it != last && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it != last && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 
@@ -907,7 +907,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class LambdaB3adb1ec;
 typedef LambdaB3adb1ec LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class GridCellArray {
 public:
@@ -943,7 +943,7 @@ static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell)
 {
     apCell->QueueReferences(false);
     apCell->QueueGrassData();
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x140ed0b50
@@ -955,7 +955,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
     } else {
         ForEachResult r = pGridCellA->ForEachAttachedCell();
         result = r;
-        if (r == BSContainer::kContinue) {
+        if (r == BSContainer::Continue) {
             TESObjectCELL* pskyCell = GetSkyCell();
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 VisitCell(pskyCell);
@@ -1081,8 +1081,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1128,7 +1128,7 @@ public:
         if (!sprune.m_pObject)
         {
             uiReplacementIndex = auiArrayIndex;
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
         if (!(fMaxAge >= sprune.m_pObject->fAge))
         {
@@ -1138,7 +1138,7 @@ public:
         BSHandleRefObject* ref = &sprune.m_pObject->handleRef;
         if ((AtomicDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     uint32_t uiReplacementIndex;    // 0
@@ -1163,7 +1163,7 @@ void PlayerCharacter::ForEachRune(F& aFunctor) const
 {
     for (uint32_t i = 0; i < RunesCast_iSize; ++i)
     {
-        if (aFunctor(RunesCast_pBuffer[i], i) != BSContainer::kContinue)
+        if (aFunctor(RunesCast_pBuffer[i], i) != BSContainer::Continue)
             return;
     }
 }

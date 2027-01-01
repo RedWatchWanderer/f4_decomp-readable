@@ -440,7 +440,7 @@ void IPathBuilderTracker_Message(IPathBuilderTracker*, const char*, ...) throw()
 void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(void* self, unsigned aiIndex, unsigned aiHowMany) throw();
 
 namespace BSPathing {
-enum UPDATE_DETAILED_PATH_RESULT { UDPR_FAILED = -1, UDPR_NO_CHANGE = 0, UDPR_CLEARED = 1, CREATED_DETAILED_PATH = 2 };
+enum UPDATE_DETAILED_PATH_RESULT { FAILED = -1, NO_CHANGE = 0, CLEARED_DETAILED_PATH = 1, CREATED_DETAILED_PATH = 2 };
 }
 
 class BSPathBuilder : public IPathBuilder {
@@ -466,14 +466,14 @@ BSPathing::UPDATE_DETAILED_PATH_RESULT BSPathBuilder::UpdateDetailedPath(unsigne
     int inewLastLoadedNodeIndex = -1;
     if (!FindLoadedNodeIndices(aiCurrentVirtualNodeIndex, inewFirstLoadedNodeIndex, inewLastLoadedNodeIndex)) {
         if (spSolution->CurrentPathingNodes.iSize == 0)
-            return BSPathing::UDPR_NO_CHANGE;
+            return BSPathing::NO_CHANGE;
         spSolution->ClearCurrentDetailedPath();
-        return BSPathing::UDPR_CLEARED;
+        return BSPathing::CLEARED_DETAILED_PATH;
     }
     if (spSolution->CurrentPathingNodes.iSize > 0) {
         const int iLastLoaded = inewLastLoadedNodeIndex;
         if (spSolution->iLastLoadedVirtualNodeIndex >= iLastLoaded)
-            return BSPathing::UDPR_NO_CHANGE;
+            return BSPathing::NO_CHANGE;
         spSolution->iFirstLoadedVirtualNodeIndex = aiCurrentVirtualNodeIndex;
         BSPathingLocation actorLocation(aCurrentActorLocation, spSolution->VirtualPathingNodes[aiCurrentVirtualNodeIndex].Location);
         spSolution->VirtualPathingNodes[aiCurrentVirtualNodeIndex].SetLocation(actorLocation);
@@ -482,11 +482,11 @@ BSPathing::UPDATE_DETAILED_PATH_RESULT BSPathBuilder::UpdateDetailedPath(unsigne
         spSolution->iLastLoadedVirtualNodeIndex = iLastLoaded;
         bPathUpdate = true;
         if (!BuildDetailedPathForLoadedVirtualNodes() || spSolution->bIncompletePath)
-            return BSPathing::UDPR_FAILED;
+            return BSPathing::FAILED;
         BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(&spSolution->CurrentPathingNodes, numDetailed - 1, 1);
     }
     else if (!BuildDetailedPath(aiCurrentVirtualNodeIndex))
-        return BSPathing::UDPR_FAILED;
+        return BSPathing::FAILED;
     return BSPathing::CREATED_DETAILED_PATH;
 }
 }   // namespace ns_BSPathBuilder_UpdateDetailedPath

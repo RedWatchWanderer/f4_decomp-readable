@@ -18,7 +18,7 @@ struct MemoryContext {
 };
 class NiFile {
 public:
-  enum OpenMode { READ_ONLY, WRITE_ONLY, APPEND_ONLY, READ_WRITE };
+  enum OpenMode { READ_ONLY, WRITE_ONLY, APPEND_ONLY, READWRITE };
 };
 class BSSystemFile {
 public:
@@ -178,7 +178,7 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
     m_filesize = (unsigned)m_pFile->GetSize();
   else
     m_filesize = 0;
-  bool getform = (aeAccessmode == NiFile::READ_WRITE) |
+  bool getform = (aeAccessmode == NiFile::READWRITE) |
                  (aeAccessmode == NiFile::READ_ONLY);
   TESFile_TESRewind(this, getform);
   bool result = true;

@@ -466,9 +466,9 @@ struct LocalBSTObjectArenaHeapAlloc
 
 enum CREATE_ASTARNODE_RESULT
 {
-    CAR_NEW = 0,
-    CAR_UPDATED = 1,
-    CAR_EXISTING = 2
+    ASTAR_CREATED_NEW_NODE = 0,
+    ASTAR_MUST_SET_LINKDATA = 1,
+    ASTAR_OLD_COST_IS_BETTER = 2
 };
 
 #define LocalAStarSearch AStarSearch
@@ -524,7 +524,7 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocatio
     {
         if (afCost >= arpRetNode->fCost)
         {
-            eResult = CAR_EXISTING;
+            eResult = ASTAR_OLD_COST_IS_BETTER;
         }
         else
         {
@@ -536,7 +536,7 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocatio
             pNode->ppPrevNode = nullptr;
             pNode->pNextNode = nullptr;
             arpRetNode->fCost = afCost;
-            eResult = CAR_UPDATED;
+            eResult = ASTAR_MUST_SET_LINKDATA;
         }
     }
     else
@@ -545,7 +545,7 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocatio
         arpRetNode->iKey = aiKey;
         arpRetNode->fCost = afCost;
         apThis->NodeMap.SetAtImpl(aiKey, arpRetNode);
-        eResult = CAR_NEW;
+        eResult = ASTAR_CREATED_NEW_NODE;
     }
     return eResult;
 }

@@ -454,8 +454,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -569,7 +569,7 @@ namespace
             if (arMonitor.pVoice)
                 arMonitor.pVoice->DestroyVoice();
             delete arMonitor.pEffect;
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 }
@@ -581,10 +581,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(Functor& functor)
 {
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
-        if (functor(*it) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(*it) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 template BSContainer::ForEachResult BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128> >::ForEach<MonitorReleaser>(MonitorReleaser& functor);

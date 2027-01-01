@@ -1883,8 +1883,8 @@ struct BSTValueEventValue<HUDEnemyHealthDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -2720,8 +2720,8 @@ struct BSTValueEventValue<SaveLoadMessageStringEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2903,8 +2903,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -2945,7 +2945,7 @@ BSEventNotifyControl BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ProcessEve
     } else {
         rsink->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_ProcessEvent
 
@@ -3075,8 +3075,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3119,7 +3119,7 @@ BSEventNotifyControl BSTValueEventSource<SaveLoadMessageStringEvent>::ProcessEve
     } else {
         rsink->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_ProcessEvent
 
@@ -3237,8 +3237,8 @@ struct BSTValueEventValue<SaveLoadMessageStringEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 

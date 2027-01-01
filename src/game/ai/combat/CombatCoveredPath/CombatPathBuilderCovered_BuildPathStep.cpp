@@ -351,9 +351,9 @@ public:
     enum STATE
     {
         NORMAL = 0,
-        FINISHED,
-        STATE_2,
-        STATE_3,
+        RESUMING,
+        RETRYING,
+        WAITING,
         SUCCESS,
         FAILURE
     };
@@ -397,7 +397,7 @@ public:
     enum STATE
     {
         NORMAL = 0,
-        FINISHED
+        RESUMING
     };
 
     virtual ~CombatNavmeshSearch();
@@ -857,7 +857,7 @@ void CombatPathBuilderCovered::BuildPathStep()
                 if (pRequest->Parameters_uiCoverKey != 0)
                     pRequest->spCoverSearch_m_pObject->AddCoverKey(pRequest->Parameters_uiCoverKey);
 
-                if (navmeshSearch.Search() == CombatNavmeshSearch::FINISHED)
+                if (navmeshSearch.Search() == CombatNavmeshSearch::RESUMING)
                 {
                     pathNodeArray.PrependTo<CombatNavmeshSearchNode, BSTArrayHeapAllocator>(navmeshSearch.NodeArray);
                     pathLinkArray.PrependTo<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(navmeshSearch.LinkArray);

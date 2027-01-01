@@ -1537,7 +1537,7 @@ struct BSScrapNavmeshInfoPath : public BSNavmeshInfoPathBase<BSScrapArrayAllocat
 class BSPathing {
 public:
     enum DOOR_LOCK_DISPOSITION {
-        DOOR_LOCK_DISPOSITION_0 = 0
+        DOOR_LOCK_DISPOSITION_NORMAL = 0
     };
 
     bool BuildNavmeshInfoPathUsingPrecomputedPaths(

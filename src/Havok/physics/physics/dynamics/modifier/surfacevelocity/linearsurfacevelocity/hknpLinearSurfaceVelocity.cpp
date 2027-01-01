@@ -23,7 +23,7 @@ public:
 
 class hknpLinearSurfaceVelocity : public hknpSurfaceVelocity {
 public:
-    enum ProjectMethod { PROJECT_NONE, PROJECT_ON_PLANE };
+    enum ProjectMethod { VELOCITY_PROJECT, VELOCITY_RESCALE };
 
     hknpLinearSurfaceVelocity(const hkVector4f& velocity, Space space, ProjectMethod projectMethod);
     virtual void calcSurfaceVelocity(const hkVector4f& position, const hkVector4f& normal,

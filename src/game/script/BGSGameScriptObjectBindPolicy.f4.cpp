@@ -2501,7 +2501,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BSCRC32
@@ -2884,7 +2884,7 @@ namespace
         {
             ++mCount;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }
 }

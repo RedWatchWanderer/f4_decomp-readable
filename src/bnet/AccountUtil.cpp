@@ -169,10 +169,10 @@ namespace bnet
 {
 enum AuthScheme
 {
-    AuthScheme_Xb1,
-    AuthScheme_Ps4,
-    AuthScheme_Steam,
-    AuthScheme_Google
+    DURANGO,
+    ORBIS,
+    STEAM,
+    GOOGLE
 };
 
 class AccountUtil
@@ -189,10 +189,10 @@ Url bnet::AccountUtil::GenerateLinkAccountUrl(const char* basePath, AuthScheme s
     const char* name;
     switch (scheme)
     {
-    case AuthScheme_Xb1: name = "xb1"; break;
-    case AuthScheme_Ps4: name = "ps4"; break;
-    case AuthScheme_Steam: name = "steam"; break;
-    case AuthScheme_Google: name = "google"; break;
+    case DURANGO: name = "xb1"; break;
+    case ORBIS: name = "ps4"; break;
+    case STEAM: name = "steam"; break;
+    case GOOGLE: name = "google"; break;
     default: name = ""; break;
     }
     bnet_Url_AppendPath(&url, name);
@@ -228,10 +228,10 @@ namespace bnet
 {
 enum AuthScheme
 {
-    AuthScheme_0,
-    AuthScheme_1,
-    AuthScheme_Steam,
-    AuthScheme_Google
+    DURANGO,
+    ORBIS,
+    STEAM,
+    GOOGLE
 };
 
 class AccountUtil
@@ -248,10 +248,10 @@ Url bnet::AccountUtil::GenerateUnlinkAccountUrl(const char* basePath, const Auth
     const char* name;
     switch (scheme)
     {
-    case AuthScheme_0: name = "xb1"; break;
-    case AuthScheme_1: name = "ps4"; break;
-    case AuthScheme_Steam: name = "steam"; break;
-    case AuthScheme_Google: name = "google"; break;
+    case DURANGO: name = "xb1"; break;
+    case ORBIS: name = "ps4"; break;
+    case STEAM: name = "steam"; break;
+    case GOOGLE: name = "google"; break;
     default: name = ""; break;
     }
     bnet_Url_AppendPath(&url, name);

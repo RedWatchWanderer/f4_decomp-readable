@@ -115,7 +115,7 @@ struct ParentMap
     }
 };
 
-namespace BSContainer { enum ForEachResult { STOP = 0, CONTINUE = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct RemoveLambda
 {
@@ -161,7 +161,7 @@ BSContainer::ForEachResult RemoveLambda::BGSObjectInstanceExtra_lambda_77bb5691_
             }
         }
     }
-    return *bcheckagain ? BSContainer::STOP : BSContainer::CONTINUE;
+    return *bcheckagain ? BSContainer::Stop : BSContainer::Continue;
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

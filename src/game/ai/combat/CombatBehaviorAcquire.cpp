@@ -3322,8 +3322,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3332,7 +3332,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3372,10 +3372,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<ActorUtils::ArmorRatingVisitor>(ActorUtils::ArmorRatingVisitor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -3415,7 +3415,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_ActorUtils_ArmorRatingVisitor(vo
 
 // @f4 0x1410d4820  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_0fdc3fe5 {
-namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
+namespace BSContainer { enum ForEachResult {Stop,Continue}; }
 class TESBoundObject;
 template<class T>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;}};
 class BGSInventoryItem {
@@ -3430,7 +3430,7 @@ namespace ActorUtils { class ArmorRatingVisitorBase {public:BSContainer::ForEach
 struct ContainerArmorVisitor {
  BGSInventoryItem& item;ActorUtils::ArmorRatingVisitorBase& functor;
  BSContainer::ForEachResult operator()(const ContainerObject* entry)const {
-  BSContainer::ForEachResult result=BSContainer::kContinue;
+  BSContainer::ForEachResult result=BSContainer::Continue;
   if(entry) {
    unsigned int count=entry->i_count;
    BGSInventoryItem& current=item;
@@ -3450,10 +3450,10 @@ public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
 template<>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerArmorVisitor>(const ContainerArmorVisitor& arFunc) {
  using namespace BSContainer;
- ForEachResult eresult=kContinue;
+ ForEachResult eresult=Continue;
  for(unsigned int i=0;i<uiNumContainerObjects;++i) {
   eresult=arFunc(pContainerObjectsA[i]);
-  if(eresult!=kContinue)i=uiNumContainerObjects;
+  if(eresult!=Continue)i=uiNumContainerObjects;
  }
  return eresult;
 }
@@ -3469,8 +3469,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kBreak    = 0,
-		kContinue = 1
+		Stop    = 0,
+		Continue = 1
 	};
 }
 
@@ -3542,19 +3542,19 @@ public:
 
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(AcquireFunctor const& arFunc)
 {
-	BSContainer::ForEachResult eResult = BSContainer::ForEachResult::kContinue;
+	BSContainer::ForEachResult eResult = BSContainer::ForEachResult::Continue;
 
 	for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
 	{
 		ContainerObject* pObject = pContainerObjectsA[i];
-		BSContainer::ForEachResult eIterResult = BSContainer::ForEachResult::kContinue;
+		BSContainer::ForEachResult eIterResult = BSContainer::ForEachResult::Continue;
 
 		if (pObject)
 			eIterResult = static_cast<BSContainer::ForEachResult>(arFunc(pObject));
 
 		eResult = eIterResult;
 
-		if (eIterResult != BSContainer::ForEachResult::kContinue)
+		if (eIterResult != BSContainer::ForEachResult::Continue)
 			i = uiNumContainerObjects;
 	}
 

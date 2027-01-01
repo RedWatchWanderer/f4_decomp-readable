@@ -6832,7 +6832,7 @@ struct ArrayData : ArrayDataBase<T, Allocator, Policy> {
 class MsgFormat {
   class fmt_record {
   public:
-    enum Type { String, Parameter } RecType;
+    enum Type { ErrorType, Parameter } RecType;
     struct str_ptr {
       const char *Str;
       unsigned char Len, ArgNum;
@@ -6842,11 +6842,11 @@ class MsgFormat {
       bool Allocated;
     };
     union fmt_value {
-      str_ptr String;
+      str_ptr ErrorType;
       fmt_ptr Formatter;
     } RecValue;
     fmt_record(Type type, const str_ptr &value) : RecType(type) {
-      RecValue.String = value;
+      RecValue.ErrorType = value;
     }
   };
   struct RecordArray {
@@ -6939,7 +6939,7 @@ void MsgFormat::Parse(const char *fmt) {
     fmt_record::str_ptr value;
     value.Str = start;
     value.Len = static_cast<unsigned char>(pos - start);
-    Data.Push(fmt_record(fmt_record::String, value));
+    Data.Push(fmt_record(fmt_record::ErrorType, value));
   }
 }
 } // namespace Scaleform

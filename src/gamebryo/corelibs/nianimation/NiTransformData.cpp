@@ -244,12 +244,12 @@ class NiAnimationKey
 public:
     enum KeyType
     {
-        LINEARKEY = 0,
-        QUADRATICKEY,
+        NOINTERP = 0,
+        LINKEY,
+        BEZKEY,
         TCBKEY,
         EULERKEY,
         STEPKEY,
-        CONSTKEY,
         NUMKEYTYPES
     };
 };

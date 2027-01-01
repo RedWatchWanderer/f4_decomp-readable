@@ -545,8 +545,8 @@ int FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraverseDoor()
 namespace ns_FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraversePortal {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -598,12 +598,12 @@ public:
 // src: PC_PDB_2019 0x142514f90
 BSContainer::ForEachResult FindPreferredConnectedNavmeshInfosWithinRadiusVisitor::TraversePortal(const BSNavmeshInfo& arSourceInfo, const BSNavmeshInfo& arDestInfo, bool abIsPreferred)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kStop;
+    BSContainer::ForEachResult eResult = BSContainer::Stop;
     if (abIsPreferred) {
         if (pResults->Find(&arDestInfo) == 0xFFFFFFFF) {
             if (!(SqrDistance(arDestInfo.ApproxLocation, *pCenter) > fRadiusSquared)) {
                 pResults->Add(&arDestInfo);
-                eResult = BSContainer::kContinue;
+                eResult = BSContainer::Continue;
             }
         }
     }

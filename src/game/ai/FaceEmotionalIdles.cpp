@@ -219,10 +219,10 @@ namespace FaceEmotionalIdles
     // src: PC_PDB_2019 0x1409c1400; enumerators named for their return conditions
     enum TransitionRequestResult
     {
-        kTransitionStarted = 0,
-        kInvalidInstance = -1,
-        kDialogueTransitionMissing = -2,
-        kSourceStateMissing = -3
+        TransitionQueuedSuccessfully = 0,
+        HandleIsInvalid = -1,
+        NoDirectTransitionExists = -2,
+        NoSuchState = -3
     };
 
     // src: reasoned from the fixed-size runtime storage selected by the instance handle
@@ -262,11 +262,11 @@ namespace FaceEmotionalIdles
     TransitionRequestResult TransitionForDialogue(const BSFixedString& arFromState, const InstanceData& arData,
                                                   float afTransitionTime)
     {
-        TransitionRequestResult result = kInvalidInstance;
+        TransitionRequestResult result = HandleIsInvalid;
         if (arData.uiInstanceHandle != static_cast<unsigned int>(-1))
         {
             InternalData* instance = &pInternalDataA[arData.uiInstanceHandle];
-            result = kSourceStateMissing;
+            result = NoSuchState;
             unsigned int i = 0;
             if (i < state_2.stateCount)
             {
@@ -277,10 +277,10 @@ namespace FaceEmotionalIdles
                     {
                         unsigned int first = state_2.offsets[i];
                         unsigned int next = state_2.offsets[i + 1];
-                        result = kDialogueTransitionMissing;
+                        result = NoDirectTransitionExists;
                         unsigned char* action = state_2.actions + first * state_2.actionSize;
                         unsigned char* pstopAt = state_2.actions + next * state_2.actionSize;
-                        for (; action < pstopAt && result != kTransitionStarted; action += state_2.actionSize)
+                        for (; action < pstopAt && result != TransitionQueuedSuccessfully; action += state_2.actionSize)
                         {
                             const StateAction& entry = *reinterpret_cast<const StateAction*>(action);
                             unsigned int actionID = entry.id;
@@ -291,7 +291,7 @@ namespace FaceEmotionalIdles
                                 *static_cast<float*>(buffer.pPtr) =
                                     afTransitionTime > 0.0f ? 1.0f / afTransitionTime : immediateRate;
                                 pEnterStatesA_3(actionID, buffer.pPtr, instance);
-                                result = kTransitionStarted;
+                                result = TransitionQueuedSuccessfully;
                                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                             }
                         }

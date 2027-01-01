@@ -66,7 +66,7 @@ public:
     enum KeyType
     {
         NOINTERP,
-        LINEAR,
+        LINKEY,
         BEZKEY,
         TCBKEY,
         EULERKEY,

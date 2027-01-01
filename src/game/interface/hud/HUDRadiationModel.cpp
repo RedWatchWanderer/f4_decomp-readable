@@ -229,7 +229,7 @@ namespace ns_HUDRadiationModel_ctor {
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
 // src: RTTI
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 struct EndLoadGameEvent;
 struct PlayerActiveEffectChanged {
     struct Event;
@@ -5232,8 +5232,8 @@ uint32_t BSTValueEventSource_CurrentRadsPercentOfLethal_ProcessEvent(PackedValue
 namespace ns_BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -5284,7 +5284,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CurrentRadiationSourceCount >::
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ProcessEvent
 
@@ -5292,8 +5292,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CurrentRadiationSourceCount >::
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadiationSourceCount {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -5342,7 +5342,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadiationSourceCount
 

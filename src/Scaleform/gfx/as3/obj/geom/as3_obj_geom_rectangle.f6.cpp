@@ -500,7 +500,7 @@ class Value {
         kNumber = 4,
         kLastPrimitive = 9,
         KindMask = 0x1f,
-        WeakRefShift = 9
+        kClassTraits = 9
     };
     union Payload {
         double Number;
@@ -520,7 +520,7 @@ class Value {
     {
         const unsigned flags = Flags;
         if (static_cast<KindType>(flags & KindMask) > kLastPrimitive) {
-            const unsigned char refFlags = static_cast<unsigned char>(flags >> WeakRefShift);
+            const unsigned char refFlags = static_cast<unsigned char>(flags >> kClassTraits);
             if (refFlags & 1)
                 ReleaseWeakRef();
             else
@@ -3557,7 +3557,7 @@ class Value {
         kNumber = 4,
         kLastPrimitive = 9,
         KindMask = 0x1f,
-        WeakRefShift = 9
+        kClassTraits = 9
     };
     union Payload {
         double Number;
@@ -3579,7 +3579,7 @@ public:
     {
         const unsigned flags = Flags;
         if (static_cast<KindType>(flags & KindMask) > kLastPrimitive) {
-            const unsigned char refFlags = static_cast<unsigned char>(flags >> WeakRefShift);
+            const unsigned char refFlags = static_cast<unsigned char>(flags >> kClassTraits);
             if (refFlags & 1)
                 ReleaseWeakRef();
             else

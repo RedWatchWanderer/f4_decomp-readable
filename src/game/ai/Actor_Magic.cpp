@@ -2024,8 +2024,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2226,7 +2226,7 @@ public:
         typedef BSTArray<BSTSmartPointer<ActiveEffect>, BSTArrayHeapAllocator>::iterator It;
         for (It it = DataA.ibegin(), itEnd = DataA.iend(); it != itEnd; ++it)
         {
-            if (arFunctor(*it) != BSContainer::kContinue)
+            if (arFunctor(*it) != BSContainer::Continue)
                 break;
         }
         --ucIterating;
@@ -2271,7 +2271,7 @@ struct CanCastWornEnchantmentVisitor
     {
         ActiveEffect* pEffect = arspEffect.get();
         bCanCast = !(pEffect && pEffect->QBoundItem() && MagicSystem::CheckBoundItemEffects(pToEquip, pEffect->QEffect()));
-        return bCanCast ? BSContainer::kContinue : BSContainer::kStop;
+        return bCanCast ? BSContainer::Continue : BSContainer::Stop;
     }
 
     EffectItem* pToEquip;
@@ -2396,7 +2396,7 @@ class EnchantmentItem;
 class MagicItem;
 
 namespace MagicSystem {
-enum CastingSource { kLeftHand, kRightHand, kOther, kInstant };
+enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
 }
 
 class TESForm {
@@ -2631,7 +2631,7 @@ void Actor::RefreshEquippedActorValueCharge(const BGSObjectInstance &arObject,
       TESEnchantableForm::GetFormEnchanting(arObject.pObject, pextra);
   if (pench && pench->methods->GetCastingType(pench)) {
     const ActorValueInfo *presource = MagicUtilities::GetAssociatedResource(
-        pench, MagicSystem::kRightHand);
+        pench, MagicSystem::RIGHT_HAND);
     if (presource) {
       DeleteModifiers(*presource);
       float fcharge;
@@ -2640,7 +2640,7 @@ void Actor::RefreshEquippedActorValueCharge(const BGSObjectInstance &arObject,
         fcharge = TESEnchantableForm::GetFormBaseCharge(arObject.pObject, pextra);
       SetActorValue(*presource, fcharge);
     }
-    SetSelectedSpell(MagicSystem::kRightHand, pench);
+    SetSelectedSpell(MagicSystem::RIGHT_HAND, pench);
   }
 }
 }   // namespace ns_Actor_RefreshEquippedActorValueCharge
@@ -3138,7 +3138,7 @@ class MagicItem;
 
 namespace MagicSystem {
 enum CannotCastReason {
-    kOK = 0,
+    NOCAST_OK = 0,
 };
 }  // namespace MagicSystem
 
@@ -3250,10 +3250,10 @@ namespace MagicSystem
 {
     enum CastingSource
     {
-        kLeftHand = 0,
-        kRightHand = 1,
-        kOther = 2,
-        kInstant = 3
+        LEFT_HAND = 0,
+        RIGHT_HAND = 1,
+        OTHER = 2,
+        INSTANT = 3
     };
 }
 
@@ -5891,7 +5891,7 @@ class MagicItem;
 class ActorValueInfo;
 class Actor;
 
-namespace MagicSystem { enum CastingSource { kLeftHand = 0, kRightHand = 1 }; }
+namespace MagicSystem { enum CastingSource { LEFT_HAND = 0, RIGHT_HAND = 1 }; }
 
 enum SOUL_LEVEL { kSoulNone = 0, kSoulPetty = 1, kSoulLesser = 2,
                   kSoulCommon = 3, kSoulGreater = 4, kSoulGrand = 5 };
@@ -6677,7 +6677,7 @@ struct WornEnchantmentContext {
 
 // src: container visitor result from symbol names.
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 // src: reasoned name for the captures used when applying a worn enchantment.
@@ -6693,7 +6693,7 @@ BSContainer::ForEachResult ApplyWornEnchantment::operator()(EnchantmentItem* apE
 {
     if (!apEnch || apEnch->GetCastingType() != MagicSystem::kConstantEffect ||
         apEnch->GetDelivery() != MagicSystem::kSelf || context.actor->IsSpellTarget(apEnch)) {
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     TESBoundObject* source = object;
@@ -6713,7 +6713,7 @@ BSContainer::ForEachResult ApplyWornEnchantment::operator()(EnchantmentItem* apE
         new (&objects.data[objects.AddUninitialized()]) TESBoundObject*(addedObject);
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_Magic_lambda_ffd50bfc_operator_call
 
@@ -8659,8 +8659,8 @@ struct CanCastWornEnchantmentVisitor
 // BSContainer::ForEachResult (BSVisit::BSVisitControl)  // src: PDB 1.10.155
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
 extern "C"
@@ -8694,14 +8694,14 @@ ForEachResult BSTArray_ForEach_CanCastWornEnchantmentVisitor(BSTArray* this_, Ca
             functor.bCanCast = pEffect == nullptr
                 || (static_cast<unsigned char>(pEffect->uiFlags >> 8) & 1) == 0
                 || !MagicSystem_CheckBoundItemEffects(functor.pToEquip, pEffect->pEffect);
-            result = functor.bCanCast ? kContinue : kStop;
-            if (result != kContinue)
+            result = functor.bCanCast ? Continue : Stop;
+            if (result != Continue)
                 break;
             ++pBuffer;
         } while (pBuffer != end);
         return result;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_ForEach_CanCastWornEnchantmentVisitor
 
@@ -8794,7 +8794,7 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct CastWornFunctor
@@ -8807,7 +8807,7 @@ struct CastWornFunctor
     {
         if (apEnchantment && actor->CanCastWornEnchantment(apEnchantment))
             (*caster)->CastWornEnchantment((MagicItem*)apEnchantment, *target, true);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8831,10 +8831,10 @@ BSContainer::ForEachResult EnchantmentArray::BSTArray_EnchantmentItem_BSTArrayHe
         EnchantmentItem** last = end();
         for (; it != last; ++it)
         {
-            if (functor(*it) == BSContainer::kStop)
+            if (functor(*it) == BSContainer::Stop)
                 break;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_0143ac9f
 
@@ -8844,8 +8844,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8895,7 +8895,7 @@ struct PreloadEnchantmentsFunctor
                     MagicItem_Preload(item);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8904,11 +8904,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::ForEach<PreloadEnchantmentsFunctor>(const PreloadEnchantmentsFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -9313,8 +9313,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9365,7 +9365,7 @@ struct UnloadMagicItemsFunctor
                     MagicItem_Unload(item, true);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9374,11 +9374,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<MagicItem*, BSTArrayHeapAllocator>::ForEach<UnloadMagicItemsFunctor>(const UnloadMagicItemsFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -9391,8 +9391,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9457,7 +9457,7 @@ struct CastWornEnchantmentsFunctor
             MagicCaster* result = vtable[0x3e0 / 8](caster, 3);
             MagicCaster_CastWornEnchantment(result, item, *object, false);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9466,11 +9466,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::ForEach<CastWornEnchantmentsFunctor>(const CastWornEnchantmentsFunctor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -9481,7 +9481,7 @@ BSContainer::ForEachResult BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Fo
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a {
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_a16fca6a6410193e689a996a95c7f097> >
 // src: PC_PDB_2019 0x140e17bf0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class TBO_InstanceData;
 class TESBoundObject;
@@ -9544,7 +9544,7 @@ struct Lambda
             if (bFound)
                 pc->pTarget->Dispel((TESBoundObject*)arItem.pObject, pc->bForce);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9555,11 +9555,11 @@ public:
     T* end() const { return size == 0 ? NULL : (T*)data + size; }
     template <class F> BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (const T* it = begin(), *last = end(); it != last; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -10202,8 +10202,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_49856243(TESContainer* list,
 namespace ns_TESContainer_ForEachContainerObject_lambda_8b17b3ff {
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -10250,7 +10250,7 @@ struct ForEachContainerLambda {
     FindEquippedExtraFunctor* pFunctor;
 
     BSContainer::ForEachResult operator()(ContainerObject* apObj) const {
-        BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apObj) {
             uint32_t uiCount = static_cast<uint32_t>(apObj->i_count);
             InventoryItem* pCurItem = pItem;
@@ -10265,7 +10265,7 @@ struct ForEachContainerLambda {
 
             FindEquippedExtraFunctor* pData = pFunctor;
             InventoryItem* pItemPtr = pItem;
-            eResult = BSContainer::CONTINUE;
+            eResult = BSContainer::Continue;
             if (pItemPtr->pObject == pData->pObject) {
                 InventoryStack* pIter = pItemPtr->spStackData;
                 do {
@@ -10280,7 +10280,7 @@ struct ForEachContainerLambda {
                     }
                     pIter = pIter->spNextStack;
                 } while (!pData->pExtra);
-                eResult = BSContainer::STOP;
+                eResult = BSContainer::Stop;
             }
         }
         return eResult;
@@ -10300,10 +10300,10 @@ public:
 // src: PC_PDB_2019 0x140e18280
 template <>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEachContainerLambda>(const ForEachContainerLambda& arFunc) {
-    BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::CONTINUE) {
+        if (eResult != BSContainer::Continue) {
             i = uiNumContainerObjects;
         }
     }
@@ -10884,8 +10884,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -10894,7 +10894,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -10958,7 +10958,7 @@ struct FindEquippedExtraFunctor {
         if (stack.spExtra->ExtraDataList_GetInstanceData() == wanted && (stack.usFlags & (1 << flagBit)) != 0) {
             found = stack.spExtra;
         }
-        return found == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return found == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 
     TESBoundObject* object;
@@ -10971,9 +10971,9 @@ struct FindEquippedExtraFunctor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunctor>(FindEquippedExtraFunctor& functor)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (eresult == BSContainer::kContinue && pstack) {
+    while (eresult == BSContainer::Continue && pstack) {
         eresult = functor(*pstack);
         pstack = pstack->spNextStack;
     }
@@ -11655,8 +11655,8 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 void ActiveEffect_Dispel(LocalActiveEffect* effect, bool force) throw();
 
 enum ForEachResult {
-    kContinue,
-    kStop
+    Stop,
+    Continue
 };
 
 struct LocalCheckSummonedActorEffect {
@@ -12173,8 +12173,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -12229,10 +12229,10 @@ namespace MagicSystem
 {
 enum CastingSource
 {
-    CS_LEFT_HAND = 0,
-    CS_RIGHT_HAND = 1,
-    CS_OTHER = 2,
-    CS_INSTANT = 3
+    LEFT_HAND = 0,
+    RIGHT_HAND = 1,
+    OTHER = 2,
+    INSTANT = 3
 };
 }
 
@@ -12397,7 +12397,7 @@ BSContainer::ForEachResult StopStartEquipabilityFunctor::operator()(EffectItem* 
     {
         if (bStart)
         {
-            MagicCaster* pcaster = pActor->GetMagicCaster(MagicSystem::CS_INSTANT);
+            MagicCaster* pcaster = pActor->GetMagicCaster(MagicSystem::INSTANT);
             pcaster->CastAbility(apEffect->pEffectSetting->pEquipAbility, false);
         }
         else
@@ -12407,7 +12407,7 @@ BSContainer::ForEachResult StopStartEquipabilityFunctor::operator()(EffectItem* 
             pAbility->Traverse(functor);
         }
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }
 }   // namespace ns_StopStartEquipabilityFunctor_operator_call

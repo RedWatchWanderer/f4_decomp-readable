@@ -148,7 +148,7 @@ public:
 
 class MagicCaster {
 public:
-    enum State { STATE_NONE = 0, STATE_START = 1, STATE_CHARGING = 2, STATE_READY = 3, STATE_RELEASE = 4, STATE_STOP = 5 };
+    enum State { STATE_NONE = 0, STATE_FOUND_IDENT = 1, STATE_CHARGING = 2, STATE_READY = 3, STATE_RELEASE = 4, STATE_STOP = 5 };
 
     virtual void VCaster000();
     virtual void VCaster001();

@@ -3844,7 +3844,7 @@ namespace ScaleformFile {
 
 namespace BSResource {
     struct ID { unsigned char data[12]; };
-    enum ErrorCode { kError_None = 0, EC_NOT_EXIST = 1 };
+    enum ErrorCode { EC_NONE = 0, EC_NOT_EXIST = 1 };
     template<class T> class EntryDB;
     template<class Traits, class DB> struct EntryDBTraits { struct CArgs {}; };
     template<class Data, class Args> class Entry { public: Data* data; };

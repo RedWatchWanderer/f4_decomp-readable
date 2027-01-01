@@ -55,10 +55,10 @@ public:
     };
 };
 enum COMBAT_WEAPON_TYPE {
-    kWeaponBow = 1,
-    kWeaponGun = 2,
-    kWeaponGrenade = 3,
-    kWeaponThrown = 4
+    COMBAT_WEAPON_BOW = 1,
+    COMBAT_WEAPON_GUN = 2,
+    COMBAT_WEAPON_GRENADE = 3,
+    COMBAT_WEAPON_THROWN = 4
 };
 
 class CombatBehaviorEquipContext {
@@ -261,10 +261,10 @@ void CombatBehaviorTreeActionEquipmentSelector_Initialize(CombatBehaviorTree* tr
                                 CreateValueNode<CombatBehaviorSequence, unsigned int, ItemKind>("Ranged Sequence", CombatInventoryItem::kTypeRanged, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
                                     TreeBuilder("Equip Ranged Weapon", CreateObject<CombatBehaviorEquipRangedWeapon>()).CombatBehaviorTree_TreeBuilder_operator_comma(
                                         CreateValueNode<ValueSelector, unsigned int, WeaponType>("Ranged Weapon Selector", ItemValue(GetWeaponType, ContextItem(&CombatBehaviorEquipContext::QEquippedItem)), CreateObject<ValueSelector>()).CombatBehaviorTree_TreeBuilder_operator_index(
-                                            CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Gun Link", kWeaponGun, CombatBehaviorTree_CreateLink("Gun")).CombatBehaviorTree_TreeBuilder_operator_comma(
-                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Grenade Link", kWeaponGrenade, CombatBehaviorTree_CreateLink("Grenade"))).CombatBehaviorTree_TreeBuilder_operator_comma(
-                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Thrown Link", kWeaponThrown, CombatBehaviorTree_CreateLink("Throw"))).CombatBehaviorTree_TreeBuilder_operator_comma(
-                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Bow Link", kWeaponBow, CombatBehaviorTree_CreateLink("Bow")))))))
+                                            CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Gun Link", COMBAT_WEAPON_GUN, CombatBehaviorTree_CreateLink("Gun")).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Grenade Link", COMBAT_WEAPON_GRENADE, CombatBehaviorTree_CreateLink("Grenade"))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Thrown Link", COMBAT_WEAPON_THROWN, CombatBehaviorTree_CreateLink("Throw"))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Bow Link", COMBAT_WEAPON_BOW, CombatBehaviorTree_CreateLink("Bow")))))))
                             .CombatBehaviorTree_TreeBuilder_operator_comma(
                                 CreateValueNode<CombatBehaviorSequence, unsigned int, ItemKind>("Shield Sequence", CombatInventoryItem::kTypeShield, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
                                     TreeBuilder("Equip Shield", CreateObject<CombatBehaviorEquipObject>()).CombatBehaviorTree_TreeBuilder_operator_comma(

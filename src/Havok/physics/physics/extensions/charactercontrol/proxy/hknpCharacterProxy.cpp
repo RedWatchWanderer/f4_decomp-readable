@@ -1499,7 +1499,7 @@ namespace ns_hknpCharacterProxyInternals_updatePhantom {
 
 
 struct hknpActivationBehavior {
-    enum Enum { ZERO, ACTIVATE, ALL };
+    enum Enum { KEEP_DEACTIVATED, ACTIVATE, ACTIVATE_NEW_OVERLAPS };
 };
 
 class hknpWorld {

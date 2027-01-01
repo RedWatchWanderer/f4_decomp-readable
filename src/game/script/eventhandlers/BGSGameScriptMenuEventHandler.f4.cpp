@@ -675,8 +675,8 @@ struct Unknown_ContextScope {
 
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -752,7 +752,7 @@ BSEventNotifyControl MenuEventHandler::ProcessEvent(const MenuOpenCloseEvent& ar
     Unknown_Captures dispatchFunctor = { this, &arEvt.MenuName, &bisOpening };
     BSAutoLock<BSSpinLock> lock(MenuOpenCloseLock);
     GetFromMapCallAndClear(MenuOpenCloseEvents, arEvt.MenuName, dispatchFunctor);
-    return BSEventNotify_Continue;
+    return Continue;
 }
 
 }

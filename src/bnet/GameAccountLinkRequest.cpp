@@ -8,7 +8,7 @@ struct JsonWriter { void BeginObject(); };
 
 namespace bnet {
 class GlobalInfo; class User;
-enum AuthScheme { AUTH_UNKNOWN = 0, AUTH_1, AUTH_2, AUTH_3 };
+enum AuthScheme { DURANGO = 0, ORBIS, STEAM, GOOGLE };
 class SessionAuthResult; class HttpResponseInfo;
 template<class T, class U> class Callback : public CbBase {};
 struct SessionTokenRequest {
@@ -70,10 +70,10 @@ GameAccountLinkRequest::GameAccountLinkRequest(GlobalInfo const& info, User cons
         writer.BeginObject();
         char const* s;
         switch (scheme) {
-            case AUTH_UNKNOWN: s = "xb1"; break;
-            case AUTH_1: s = "ps4"; break;
-            case AUTH_2: s = "steam"; break;
-            case AUTH_3: s = "google"; break;
+            case DURANGO: s = "xb1"; break;
+            case ORBIS: s = "ps4"; break;
+            case STEAM: s = "steam"; break;
+            case GOOGLE: s = "google"; break;
             default: s = ""; break;
         }
         bnet_impl_JsonBuilder_AddKeyValue_char(&writer, "scheme", s);

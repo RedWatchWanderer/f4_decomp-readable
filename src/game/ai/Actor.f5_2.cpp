@@ -2900,7 +2900,7 @@ namespace ns_Actor_CalculateLOS {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 enum ACTOR_LOS_LOCATION {
-    ACTOR_LOS_NONE = 0,
+    ACTOR_LOS_LOCATION_NONE = 0,
 };
 
 class Actor;
@@ -3363,7 +3363,7 @@ static inline void SetPhysicsPoint(__m128& value, const NiPoint3& point) {
 // src: PC_PDB_2019 0x140daabe0
 ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
     if (!apTarget || !apTarget->Get3D() || !apTarget->pCurrentProcess)
-        return ACTOR_LOS_NONE;
+        return ACTOR_LOS_LOCATION_NONE;
     NiPoint3 targetPosition = apTarget->position;
     if (afFOV < 0.0f)
         afFOV = DEG_1_Actor * fDetectionViewCone_uValue_str;
@@ -3375,7 +3375,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
             angle = fabsf(GetAngleDelta_BGSProcedureActivate(this->GetEyeHeading(), direction));
         }
         if (angle >= afFOV * 0.5f)
-            return ACTOR_LOS_NONE;
+            return ACTOR_LOS_LOCATION_NONE;
     }
     unsigned visiblePoint = 0;
     if (this->pParentCell && this->pParentCell->cCellState == TESObjectCELL::CS_ATTACHED) {

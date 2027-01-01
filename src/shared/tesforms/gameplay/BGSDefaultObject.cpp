@@ -348,7 +348,7 @@ void BGSDefaultObject_GetFormEditorID(BGSDefaultObject* apArg1)
 
 // @f4 0x1402d2470  shared/tesforms/gameplay/BGSDefaultObject.cpp:36
 namespace ns_DefaultObjectFormFactory_GetFormID {
-enum class ENUM_FORM_ID : int32_t { kDFOB = 0x6F };
+enum class ENUM_FORM_ID : int32_t { DFOB_ID = 0x6F };
 namespace {
 class DefaultObjectFormFactory;
 }
@@ -356,7 +356,7 @@ class DefaultObjectFormFactory;
 // src: RTTI and the modding community form factory interface.
 ENUM_FORM_ID GetFormID(const DefaultObjectFormFactory*)
 {
-    return ENUM_FORM_ID::kDFOB;
+    return ENUM_FORM_ID::DFOB_ID;
 }
 }   // namespace ns_DefaultObjectFormFactory_GetFormID
 

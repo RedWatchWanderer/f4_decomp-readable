@@ -823,7 +823,7 @@ namespace Render {
 
 enum class SortKeyType : int
 {
-    UserData = 14
+    SortKey_UserDataStart = 14
 };
 
 namespace UserDataState
@@ -855,7 +855,7 @@ private:
 // src: PC_PDB_2019 0x142398700
 SortKey::SortKey(SortKeyType keyType, UserDataState::Data* data)
 {
-    if (keyType == SortKeyType::UserData)
+    if (keyType == SortKeyType::SortKey_UserDataStart)
     {
         pImpl = (SortKeyInterface*)&Scaleform_Render_SKI_UserData_Start_Instance;
         Data = data;
@@ -989,7 +989,7 @@ namespace ns_Scaleform_Render_SortKey_ctor_BlendMode {
 namespace Scaleform {
 namespace Render {
 
-enum SortKeyType { SortKey_Dummy };
+enum SortKeyType { SortKey_None };
 enum BlendMode { Blend_None };
 
 class SortKeyInterface

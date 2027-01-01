@@ -972,7 +972,7 @@ penetration:
 }
 
 // src: PDB 1.10.155 (class and members)
-struct hknpShapeType { enum Enum { INVALID }; };
+struct hknpShapeType { enum Enum { CONVEX }; };
 // src: PDB 1.10.155 (class and members)
 class hknpShape : public hkReferencedObject
 {

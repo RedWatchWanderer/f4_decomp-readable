@@ -180,13 +180,13 @@ public:
 
 enum OBSTACLE_TASK_TYPE
 {
-    OBSTACLE_TASK_ADD = 0x10,
-    OBSTACLE_TASK_ADD_VARIANT = 0x11,
-    OBSTACLE_TASK_REMOVE = 0x20,
-    OBSTACLE_TASK_REMOVE_VARIANT = 0x21,
+    OBSTACLE_TASK_TYPE_ADD_OBSTACLE = 0x10,
+    OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE = 0x11,
+    OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE = 0x20,
+    OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE = 0x21,
     OBSTACLE_TASK_ADD_DOOR = 0x30,
-    OBSTACLE_TASK_REMOVE_DOOR = 0x40,
-    OBSTACLE_TASK_GROUP_MASK = 0x30
+    OBSTACLE_TASK_TYPE_REMOVE_DOOR = 0x40,
+    OBSTACLE_TASK_TYPE_ADD_DOOR = 0x30
 };
 
 enum OBSTACLE_TASK_RESULT { OBSTACLE_TASK_RESULT_SUCCESS, OBSTACLE_TASK_RESULT_FAILLURE };
@@ -257,8 +257,8 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
 {
     switch (aeType)
     {
-    case OBSTACLE_TASK_REMOVE:
-    case OBSTACLE_TASK_REMOVE_VARIANT:
+    case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE:
+    case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE:
     {
         bool canAdd = true;
         for (unsigned int index = 0; index < Operations.GetSize(); ++index)
@@ -266,7 +266,7 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
             const ObstacleTaskNavMeshOperation& operation = Operations[index];
             if (operation.spObstacle.m_pObject == apObstacle.m_pObject)
             {
-                if ((operation.eType & OBSTACLE_TASK_GROUP_MASK) == OBSTACLE_TASK_ADD)
+                if ((operation.eType & OBSTACLE_TASK_TYPE_ADD_DOOR) == OBSTACLE_TASK_TYPE_ADD_OBSTACLE)
                 {
                     Operations.Remove(index, 1);
                     --index;
@@ -281,13 +281,13 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
             return false;
         break;
     }
-    case OBSTACLE_TASK_ADD:
-    case OBSTACLE_TASK_ADD_VARIANT:
+    case OBSTACLE_TASK_TYPE_ADD_OBSTACLE:
+    case OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE:
         for (unsigned int index = 0; index < Operations.GetSize(); ++index)
         {
             const ObstacleTaskNavMeshOperation& operation = Operations[index];
             if (operation.spObstacle.m_pObject == apObstacle.m_pObject &&
-                (operation.eType & OBSTACLE_TASK_GROUP_MASK) == OBSTACLE_TASK_ADD)
+                (operation.eType & OBSTACLE_TASK_TYPE_ADD_DOOR) == OBSTACLE_TASK_TYPE_ADD_OBSTACLE)
                 return false;
         }
         break;
@@ -302,12 +302,12 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
         }
         break;
 
-    case OBSTACLE_TASK_REMOVE_DOOR:
+    case OBSTACLE_TASK_TYPE_REMOVE_DOOR:
         for (unsigned int index = 0; index < Operations.GetSize(); ++index)
         {
             const ObstacleTaskNavMeshOperation& operation = Operations[index];
             if (operation.spObstacle.m_pObject == apObstacle.m_pObject &&
-                operation.eType == OBSTACLE_TASK_REMOVE_DOOR)
+                operation.eType == OBSTACLE_TASK_TYPE_REMOVE_DOOR)
                 return false;
         }
         break;

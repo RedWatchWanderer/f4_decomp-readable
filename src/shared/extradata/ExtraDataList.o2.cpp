@@ -5112,8 +5112,8 @@ int FUN_0x(BSTArray_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16* arr,
 namespace ns_BSTArray_ForEach_lambda_348cf5da {
 namespace BSContainer {
 enum ForEachResult : int32_t {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5150,7 +5150,7 @@ struct LinkedRefSearchFunctor {
             }
             *searchData->found = true;
         }
-        return *searchData->found ? BSContainer::kStop : BSContainer::kContinue;
+        return *searchData->found ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -5195,10 +5195,10 @@ public:
 BSContainer::ForEachResult BSTArray<ExtraLinkedRef::LinkedRef, BSTSmallArrayHeapAllocator<16> >::ForEach(
     const LinkedRefSearchFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (ExtraLinkedRef::LinkedRef* it = begin(), *last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -5509,8 +5509,8 @@ namespace ns_BSTArray_ForEach_lambda_fd7f5e64 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -5600,7 +5600,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_fd7f5e64(BSTArray_ExtraLinked
             ExtraDataList_RemovePromotedRefOwner(ref->spExtraList, arFunc->apOwner);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_fd7f5e64
 

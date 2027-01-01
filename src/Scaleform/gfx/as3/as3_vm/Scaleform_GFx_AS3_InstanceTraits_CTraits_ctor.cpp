@@ -133,7 +133,7 @@ enum NamespaceKind {
 };
 enum MultinameKind {
     MN_QName = 0,
-    MN_Attr = 8
+    MN_QNameA = 8
 };
 } // namespace Abc
 
@@ -225,10 +225,10 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kThunkFunction = 9,
+        kClassTraits = 9,
         kString = 10,
-        kObject = 11,
-        kClass = 15,
+        kNamespace = 11,
+        kThunkFunction = 15,
         kThunkClosure = 16,
         kVTableIndClosure = 17
     };
@@ -270,7 +270,7 @@ public:
     }
 
     int GetKind() const { return Flags & 0x1f; }
-    bool IsRefCounted() const { return GetKind() > kThunkFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return static_cast<bool>((Flags >> 9) & 1); }
 
     void AddRef() const
@@ -657,7 +657,7 @@ Multiname::Multiname(const VM& vm, const TypeInfo& ti)
         ASString nm(Name.value.VStr);
         if (nm.GetSize() != 0 && nm.ToCStr()[0] == '@')
         {
-            Kind = static_cast<Abc::MultinameKind>(Kind | Abc::MN_Attr);
+            Kind = static_cast<Abc::MultinameKind>(Kind | Abc::MN_QNameA);
             ASString sub(nm.SubstringNode(1, nm.GetSize()));
             Name.Assign(sub);
         }

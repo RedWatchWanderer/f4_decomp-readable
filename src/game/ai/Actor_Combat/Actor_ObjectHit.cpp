@@ -91,7 +91,7 @@ class BGSImpactDataSet;
 class bhkWorld;
 class hknpShape;
 
-namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1, LIMB_WEAPON = 19 }; }
+namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1, LIMB_COM = 19 }; }
 enum PLAYER_ACTION { PLAYER_ACTION_DESTROY_OBJECT = 9 };
 
 
@@ -1210,7 +1210,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
           unsigned int uiFilter = 0;
           if (IsOnMount() && this == GetPlayerRefr())
           {
-              NiAVObject* pWeapon3D = ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::LIMB_WEAPON, false, false);
+              NiAVObject* pWeapon3D = ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::LIMB_COM, false, false);
               if (pWeapon3D)
               {
                   bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::GetbhkNPCollisionObject(pWeapon3D);

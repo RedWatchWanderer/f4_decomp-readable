@@ -702,8 +702,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -806,7 +806,7 @@ BSContainer::ForEachResult lambda_a8e809a9ecab1717c29c694da8329b76::operator()(
         }
     }
     // Go on with the next transmitter.
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_a8e809a9_operator_call
 
@@ -905,8 +905,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1021,7 +1021,7 @@ BSContainer::ForEachResult lambda_298336ac02bbcee4c6be3e113868cced::operator()(
     OuterCtx ctx;
     ctx.ahTransRef = &ahTransRef;
     apTransData->channels.PurgeEmptyChannels(&ctx);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_298336ac_operator_call
 
@@ -1163,8 +1163,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1196,7 +1196,7 @@ BSContainer::ForEachResult FindTransmitterNameLambda::operator()(BSPointerHandle
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahTransRef, sptransRef);
         rpName = sptransRef ? sptransRef->GetDisplayFullName() : 0;
     }
-    return rbFound ? BSContainer::kStop : BSContainer::kContinue;
+    return rbFound ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_RadioManager_lambda_a6ab018d_operator_call
 
@@ -1355,8 +1355,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 

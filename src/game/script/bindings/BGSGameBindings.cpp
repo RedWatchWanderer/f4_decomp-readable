@@ -2939,7 +2939,7 @@ namespace Rumble
 	enum RUMBLE_TYPE
 	{
 		BIG_MOTOR = 0,
-		RUMBLE_SMALL = 1
+		SMALL_MOTOR = 1
 	};
 
 	void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afDuration);
@@ -2965,7 +2965,7 @@ void GameScript_st_Game_ShakeController(BSScript::IVirtualMachine* apVM, unsigne
 {
 	arg1 = Clamp(arg1, 0.0f, 1.0f);
 	arg2 = Clamp(arg2, 0.0f, 1.0f);
-	Rumble::AddDiscreteRumble(Rumble::RUMBLE_SMALL, arg1, arg3);
+	Rumble::AddDiscreteRumble(Rumble::SMALL_MOTOR, arg1, arg3);
 	Rumble::AddDiscreteRumble(Rumble::BIG_MOTOR, arg2, arg3);
 }
 }   // namespace ns_GameScript_st_Game_ShakeController

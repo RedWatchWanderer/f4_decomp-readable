@@ -15,7 +15,7 @@ struct hkResult
 class hkStreamWriter
 {
 public:
-    enum SeekWhence { SEEK_SET = 0, SEEK_CUR = 1, SEEK_END = 2 };
+    enum SeekWhence { STREAM_SET = 0, STREAM_CUR = 1, SEEK_END = 2 };
     virtual ~hkStreamWriter();
     virtual hkResult seek(int offset, SeekWhence whence);
 };

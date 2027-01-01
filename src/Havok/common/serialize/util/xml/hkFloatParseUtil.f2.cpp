@@ -38,11 +38,11 @@ class hkFloatParseUtil
 public:
     enum Type
     {
-        TYPE_INF,
         TYPE_NEG_INF,
+        TYPE_INF,
+        TYPE_NEG_NAN,
         TYPE_NAN,
         TYPE_IND,
-        TYPE_NEG_ZERO,
         TYPE_FINITE
     };
 

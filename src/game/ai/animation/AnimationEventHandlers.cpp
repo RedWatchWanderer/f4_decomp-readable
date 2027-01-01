@@ -2968,8 +2968,8 @@ namespace ns_BedEnterHandler_executeHandler {
 // Sit and sleep states (names as in the modding community's Fallout 4 headers).
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_IS_SLEEPING = 7
 };
 
 class ActorState
@@ -3062,7 +3062,7 @@ bool BedEnterHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
     bool bResult = true;
     if (arActor.QStateBits18() == 1)
-        bResult = SitSleepIdleHandlerHelper::SetActorSitSleepState(arActor, SIT_SLEEP_STATE_IS_SLEEPING);
+        bResult = SitSleepIdleHandlerHelper::SetActorSitSleepState(arActor, SIT_SLEEP_IS_SLEEPING);
     return bResult;
 }
 }   // namespace ns_BedEnterHandler_executeHandler
@@ -3169,9 +3169,9 @@ class Actor;
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_WANT_TO_SIT = 5,
-    SIT_SLEEP_STATE_WANT_TO_WAKE = 8
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_WANT_TO_SLEEP = 5,
+    SIT_SLEEP_WANT_TO_WAKE = 8
 };
 
 class AIProcess
@@ -3249,14 +3249,14 @@ protected:
 bool BedFurnitureExitHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
     SIT_SLEEP_STATE estate = arActor.GetSitSleepState();
-    if (estate >= SIT_SLEEP_STATE_WANT_TO_SIT && estate <= SIT_SLEEP_STATE_WANT_TO_WAKE)
+    if (estate >= SIT_SLEEP_WANT_TO_SLEEP && estate <= SIT_SLEEP_WANT_TO_WAKE)
     {
         bool bResult = true;
         AIProcess* pProcess = arActor.pCurrentProcess;
         if (pProcess && Actor_GetProcessLevel(&arActor) <= 1)
-            pProcess->SetSitSleepState(&arActor, SIT_SLEEP_STATE_NORMAL);
+            pProcess->SetSitSleepState(&arActor, SIT_SLEEP_NORMAL);
         else
-            bResult = arActor.SetSitSleepState(SIT_SLEEP_STATE_NORMAL);
+            bResult = arActor.SetSitSleepState(SIT_SLEEP_NORMAL);
         return bResult;
     }
     return false;
@@ -6939,8 +6939,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6978,7 +6978,7 @@ void AttackStateChangeHandler::HandleAttackStateChange(Actor& arActor, const BSF
     {
         if (arActor.IsRangedAttacking(BGSEquipIndex_INVALID))
             arActor.SetAttackState(aEquipIndex, ATTACK_STATE_NONE);
-        if (arActor.ForEachAttackState(AttackStateLambda()) != BSContainer::kStop)
+        if (arActor.ForEachAttackState(AttackStateLambda()) != BSContainer::Stop)
             arActor.SetGunState(static_cast<GUN_STATE>(7), false);
     }
 }
@@ -10796,7 +10796,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907(PointerL
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e {
 // BSTArray<EquippedItem,BSTArrayHeapAllocator>::ForEach<<lambda_fd55d80e656b8db94faebb6d2f1042ea> >
 // src: PC_PDB_2019 0x140f718f0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 namespace BGSAudio
 {
@@ -10843,11 +10843,11 @@ public:
     const T* end() const { return uiSize == 0 ? NULL : (const T*)A::data + uiSize; }
     template <class F> BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (const T* it = begin(), *last = end(); it != last; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -10877,7 +10877,7 @@ struct Lambda
                 BGSAudio::PlayOneShot(pSound, 0, pPos, p3D);
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

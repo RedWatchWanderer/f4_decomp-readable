@@ -20,8 +20,8 @@ namespace ActorEquipManagerEvent
 
 enum BSEventNotifyControl
 {
-    kEvent_Notify_Continue = 0,
-    kEvent_Notify_Handled = 1
+    Continue = 0,
+    Stop = 1
 };
 
 namespace ActorValueEvents
@@ -91,10 +91,10 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(
             }
             else
             {
-                return kEvent_Notify_Continue;
+                return Continue;
             }
         }
         QueueItemCardRepopulate(eCategory);
     }
-    return kEvent_Notify_Continue;
+    return Continue;
 }

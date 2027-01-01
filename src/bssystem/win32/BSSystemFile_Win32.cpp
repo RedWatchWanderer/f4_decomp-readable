@@ -246,8 +246,8 @@ class BSSystemFile
 public:
     // enum value names are reasoned from the Win32 values DoOpen maps them to
     enum ErrorCode { kSuccess };
-    enum AccessMode { kRead, kReadWrite, kWrite };
-    enum OpenMode { kOpenExisting, kAppend, kCreateAlways, kTruncate, kCreateNew };
+    enum AccessMode { AM_RDONLY, AM_RDWR, AM_WRONLY };
+    enum OpenMode { OM_NONE, OM_APPEND, OM_CREAT, OM_TRUNC, OM_EXCL };
 private:
     ErrorCode DoOpen(const char* apcPath, AccessMode aeAccessMode, OpenMode aeOpenMode,
                      unsigned __int64 auiInitialSizeHint);
@@ -266,18 +266,18 @@ BSSystemFile::ErrorCode BSSystemFile::DoOpen(const char* apcPath, AccessMode aeA
     DWORD dwCreationDisposition = 0;
     switch (aeAccessMode)
     {
-    case kRead:      dwDesiredAccess = GENERIC_READ; break;
-    case kReadWrite: dwDesiredAccess = GENERIC_READ | GENERIC_WRITE; break;
-    case kWrite:     dwDesiredAccess = GENERIC_WRITE; break;
+    case AM_RDONLY:      dwDesiredAccess = GENERIC_READ; break;
+    case AM_RDWR: dwDesiredAccess = GENERIC_READ | GENERIC_WRITE; break;
+    case AM_WRONLY:     dwDesiredAccess = GENERIC_WRITE; break;
     }
 
     switch (aeOpenMode)
     {
-    case kOpenExisting: dwCreationDisposition = OPEN_EXISTING; break;
-    case kAppend:       dwCreationDisposition = OPEN_EXISTING; break;
-    case kCreateAlways: dwCreationDisposition = CREATE_ALWAYS; break;
-    case kTruncate:     dwCreationDisposition = TRUNCATE_EXISTING; break;
-    case kCreateNew:    dwCreationDisposition = CREATE_NEW; break;
+    case OM_NONE: dwCreationDisposition = OPEN_EXISTING; break;
+    case OM_APPEND:       dwCreationDisposition = OPEN_EXISTING; break;
+    case OM_CREAT: dwCreationDisposition = CREATE_ALWAYS; break;
+    case OM_TRUNC:     dwCreationDisposition = TRUNCATE_EXISTING; break;
+    case OM_EXCL:    dwCreationDisposition = CREATE_NEW; break;
     }
 
     DWORD dwFlagsAndAttributes = FILE_FLAG_SEQUENTIAL_SCAN;
@@ -287,11 +287,11 @@ BSSystemFile::ErrorCode BSSystemFile::DoOpen(const char* apcPath, AccessMode aeA
         dwFlagsAndAttributes |= FILE_FLAG_NO_BUFFERING;
 
     hFile = CreateFileA(apcPath, dwDesiredAccess, FILE_SHARE_READ, NULL, dwCreationDisposition, dwFlagsAndAttributes, NULL);
-    if (hFile == INVALID_HANDLE_VALUE && aeOpenMode == kAppend)
+    if (hFile == INVALID_HANDLE_VALUE && aeOpenMode == OM_APPEND)
         hFile = CreateFileA(apcPath, dwDesiredAccess, FILE_SHARE_READ, NULL, CREATE_ALWAYS, dwFlagsAndAttributes, NULL);
 
     ErrorCode eResult = hFile == INVALID_HANDLE_VALUE ? BSTranslateFileError(GetLastError()) : kSuccess;
-    if (eResult == ::BSSystemFile::EC_NONE && aeOpenMode == kAppend && !(uiFlags & 0x80000000))
+    if (eResult == ::BSSystemFile::EC_NONE && aeOpenMode == OM_APPEND && !(uiFlags & 0x80000000))
     {
         LARGE_INTEGER position;
         position.QuadPart = 0;

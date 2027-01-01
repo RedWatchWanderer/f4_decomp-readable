@@ -66,7 +66,7 @@ public:
 
 namespace GFx {
 
-enum TagType { Tag_DefineButton2 = 34 };
+enum TagType { Tag_ButtonCharacter2 = 34 };
 
 template<class T> class LogBase {
 public:

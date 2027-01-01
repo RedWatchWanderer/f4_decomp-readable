@@ -218,7 +218,7 @@ public:
     enum ValueType {
         VT_Undefined = 0x00,
         VT_Null = 0x01,
-        VT_Int = 0x04,
+        VT_UInt = 0x04,
         VT_String = 0x06,
         VT_ManagedBit = 0x40
     };
@@ -247,7 +247,7 @@ public:
         mValue.pString = ps;
     }
 
-    Value(int v) : pObjectInterface(0), Type(VT_Int) {
+    Value(int v) : pObjectInterface(0), Type(VT_UInt) {
         mValue.iVal = v;
     }
 
@@ -1801,7 +1801,7 @@ namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_CopyEven
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
 
-enum CopyEventDataAction { kCopyOnly = 0, kClearEventReceived = 1, kClearValue = 2 };
+enum CopyEventDataAction { DO_NOT_CLEAR = 0, CLEAR_EVENT_RECEIVED_FLAG = 1, CLEAR_EVENT_VALUE = 2 };
 
 // True when the masked action still carries the flag's bit.
 inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFlag)
@@ -1887,10 +1887,10 @@ BSTValueEventSink<SaveLoadMessageStringEvent>::CopyEventData(CopyEventDataAction
 {
     BSAutoLock<BSSpinLock> lock(DataLock);
     BSTEventValueData result(EventDataStruct);
-    if (IsActionSet(eActionFlag, kClearEventReceived)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_RECEIVED_FLAG)) {
         EventDataStruct.EventReceived = false;
     }
-    if (IsActionSet(eActionFlag, kClearValue)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_VALUE)) {
         EventDataStruct.OptionalValue.Reset();
     }
     return result;

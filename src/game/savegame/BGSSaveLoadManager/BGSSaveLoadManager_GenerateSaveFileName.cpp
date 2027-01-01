@@ -252,10 +252,10 @@ class BGSSaveLoadManager
 public:
     enum SAVEFILE_CATEGORY
     {
-        kSaveFile = 0,
-        kAutosaveFile = 1,
-        kQuicksaveFile = 2,
-        kExitSaveFile = 3
+        SAVEFILE_USER = 0,
+        SAVEFILE_AUTO = 1,
+        SAVEFILE_QUICK = 2,
+        SAVEFILE_EXIT = 3
     };
 
     void GenerateSaveFileName(char* apSaveFileName, bool abDisplayOnly, SAVEFILE_CATEGORY aSaveCategory);
@@ -308,17 +308,17 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
 
     const char* baseName = "Save";
     unsigned int saveNumber = iCurrentSaveGameNumber;
-    if (aSaveCategory == kAutosaveFile)
+    if (aSaveCategory == SAVEFILE_AUTO)
     {
         baseName = "Autosave";
         saveNumber = uiCurrentAutoSaveNumber;
     }
-    else if (aSaveCategory == kQuicksaveFile)
+    else if (aSaveCategory == SAVEFILE_QUICK)
     {
         baseName = "Quicksave";
         saveNumber = 0;
     }
-    else if (aSaveCategory == kExitSaveFile)
+    else if (aSaveCategory == SAVEFILE_EXIT)
     {
         baseName = "Exitsave";
         saveNumber = 0;

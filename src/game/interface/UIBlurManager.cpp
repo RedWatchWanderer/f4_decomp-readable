@@ -67,7 +67,7 @@ struct BlurEvent {
 };
 
 enum BSEventNotifyControl : int {
-    kBSEventNotifyControl_Continue = 0,
+    Continue = 0,
     kBSEventNotifyControl_Stop = 1,
 };
 
@@ -110,7 +110,7 @@ BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEv
         break;
     }
 
-    return kBSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_UIBlurManager_ProcessEvent_BlurEvent
 
@@ -701,8 +701,8 @@ void BSTEventSinkBlurEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiS
 namespace ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -744,7 +744,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BlurEvent >::ProcessEvent(KillS
         BSTSingletonSDMBase_pinstanceS_BlurEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BlurEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent
 

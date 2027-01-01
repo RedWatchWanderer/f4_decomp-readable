@@ -591,14 +591,14 @@ uint32_t GetPlayerUnderwearType()  // src: PC_PDB_2019 0x140c0abb0
 // @f4 0x140c0b610  game/interface/PipboyInventoryData.cpp:2182
 namespace ns_PipboyInventoryUtils_GetFilterFlag {
 enum ENUM_FORM_ID : uint8_t {
-    kArmorForm = 0x1d,
-    kBookForm = 0x1e,
-    kIngredientForm = 0x21,
-    kMiscForm = 0x23,
-    kWeaponForm = 0x2b,
-    kAmmoForm = 0x2c,
-    kAlchemyForm = 0x30,
-    kNoteForm = 0x32,
+    ARMO_ID = 0x1d,
+    BOOK_ID = 0x1e,
+    INGR_ID = 0x21,
+    MISC_ID = 0x23,
+    WEAP_ID = 0x2b,
+    AMMO_ID = 0x2c,
+    ALCH_ID = 0x30,
+    NOTE_ID = 0x32,
 };
 
 
@@ -610,7 +610,7 @@ public:
     ENUM_FORM_ID GetFormType() const { return formType; }
     const TESObjectMISC* AsMisc() const;
     bool IsLooseMod() const {
-        return formType == kMiscForm && (static_cast<uint8_t>(formFlags >> kLooseModBit) & 1) != 0;
+        return formType == MISC_ID && (static_cast<uint8_t>(formFlags >> kLooseModBit) & 1) != 0;
     }
 
 private:
@@ -640,7 +640,7 @@ private:
 };
 
 inline const TESObjectMISC* TESForm::AsMisc() const {
-    return GetFormType() == kMiscForm ? static_cast<const TESObjectMISC*>(this) : nullptr;
+    return GetFormType() == MISC_ID ? static_cast<const TESObjectMISC*>(this) : nullptr;
 }
 
 class ExtraDataList {
@@ -694,23 +694,23 @@ int GetFilterFlag(const BGSInventoryItem* apInventoryItem, const BGSInventoryIte
     int filter;
     const TESBoundObject* pobj = apInventoryItem->pObject;
     switch (pobj->GetFormType()) {
-    case kWeaponForm:
+    case WEAP_ID:
         filter = kWeapon;
         break;
-    case kAmmoForm:
+    case AMMO_ID:
         filter = kAmmo;
         break;
-    case kArmorForm:
+    case ARMO_ID:
         filter = kArmor;
         break;
-    case kIngredientForm:
-    case kAlchemyForm:
+    case INGR_ID:
+    case ALCH_ID:
         filter = kAid;
         break;
-    case kNoteForm:
+    case NOTE_ID:
         filter = kMisc | kNote;
         break;
-    case kMiscForm: {
+    case MISC_ID: {
         const TESObjectMISC* pmisc = pobj->AsMisc();
         if (pmisc->IsLooseMod())
             filter = kMod;
@@ -720,7 +720,7 @@ int GetFilterFlag(const BGSInventoryItem* apInventoryItem, const BGSInventoryIte
             filter = kMisc;
         break;
     }
-    case kBookForm:
+    case BOOK_ID:
         filter = kMisc | kBook;
         break;
     default:
@@ -1584,8 +1584,8 @@ int PipboyInventoryData::PipboyInventoryData_ProcessEvent_HolotapeStateChanged(c
 // @f4 0x140c0d2f0  game/interface/PipboyInventoryData.cpp:2672
 namespace ns_PipboyInventoryData_ProcessEvent_BGSInventoryItemEvent {
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 namespace BGSInventoryItemEvent {
@@ -1704,7 +1704,7 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const BGSInventoryItemEve
         }
         PipboyDataGroup_UnlockDataGroup(this);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_BGSInventoryItemEvent
 
@@ -3131,7 +3131,7 @@ class PipboyArray;
 extern BSFixedString PipboyInventoryData_SortedIDSKeySC;
 
 namespace BSContainer {
-enum ForEachResult { kContinue, kStop };  // src: reasoned names for traversal results
+enum ForEachResult { Stop, Continue };  // src: reasoned names for traversal results
 }
 
 class PipboyObject;
@@ -3634,15 +3634,15 @@ struct ScatterTableMapStorage {
 
 enum ENUM_FORM_ID {
     SCRL_ID = 0x1a,
-    kFormTypeArmor = 0x1d,
-    kFormTypeBook = 0x1e,
-    kFormTypeIngredient = 0x21,
-    kFormTypeMisc = 0x23,
-    kFormTypeWeapon = 0x2b,
-    kFormTypeAmmo = 0x2c,
-    kFormTypeKey = 0x2f,
-    kFormTypeAlchemy = 0x30,
-    kFormTypeNote = 0x32
+    ARMO_ID = 0x1d,
+    BOOK_ID = 0x1e,
+    INGR_ID = 0x21,
+    MISC_ID = 0x23,
+    WEAP_ID = 0x2b,
+    AMMO_ID = 0x2c,
+    KEYM_ID = 0x2f,
+    ALCH_ID = 0x30,
+    NOTE_ID = 0x32
 };
 
 class BGSInventoryItem {
@@ -3887,16 +3887,16 @@ void PipboyInventoryData::ClearAllItems()
         radAwayValid->SetValue(false);
     }
 
-    ClearAllItemsOnSection(kFormTypeWeapon);
-    ClearAllItemsOnSection(kFormTypeAmmo);
-    ClearAllItemsOnSection(kFormTypeArmor);
-    ClearAllItemsOnSection(kFormTypeNote);
-    ClearAllItemsOnSection(kFormTypeAlchemy);
-    ClearAllItemsOnSection(kFormTypeIngredient);
-    ClearAllItemsOnSection(kFormTypeBook);
+    ClearAllItemsOnSection(WEAP_ID);
+    ClearAllItemsOnSection(AMMO_ID);
+    ClearAllItemsOnSection(ARMO_ID);
+    ClearAllItemsOnSection(NOTE_ID);
+    ClearAllItemsOnSection(ALCH_ID);
+    ClearAllItemsOnSection(INGR_ID);
+    ClearAllItemsOnSection(BOOK_ID);
     ClearAllItemsOnSection(SCRL_ID);
-    ClearAllItemsOnSection(kFormTypeKey);
-    ClearAllItemsOnSection(kFormTypeMisc);
+    ClearAllItemsOnSection(KEYM_ID);
+    ClearAllItemsOnSection(MISC_ID);
 }
 }   // namespace ns_PipboyInventoryData_ClearAllItems
 
@@ -4137,7 +4137,7 @@ namespace ns_PipboyInventoryData_lambda_54ba5e51_operator_call {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESBoundObject;
@@ -4196,7 +4196,7 @@ BSContainer::ForEachResult InventoryItemClosure::operator()(const BGSInventoryIt
             bDone = true;
         }
     } while (!bDone);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_54ba5e51_operator_call
 
@@ -4659,8 +4659,8 @@ union AbbrevStorage  // src: reasoned
 // The array walk continues while the callback returns 1.
 enum class ForEachResult : unsigned int
 {
-	kContinue = 1,
-	kStop = 0
+	Continue = 1,
+	Stop = 0
 };
 
 // ---------------------------------------------------------------------------
@@ -4715,7 +4715,7 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 			&& (!TESCondition_IsTrue_TESObjectREFR(&apItem->Conditions, (TESObjectREFR*)pPlayer_2, (TESObjectREFR*)pPlayer_2)
 				|| !EffectSetting_CheckConditions(apItem->pEffectSetting, (TESObjectREFR*)pPlayer_2, (TESObjectREFR*)pPlayer_2))))
 	{
-		return ForEachResult::kContinue;
+		return ForEachResult::Continue;
 	}
 
 	float magnitude = 0.0f;
@@ -4862,7 +4862,7 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 
 	BSFixedStringCS_dtor(&entryText);
 
-	return ForEachResult::kContinue;
+	return ForEachResult::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_5333a19a_operator_call
 
@@ -5029,8 +5029,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5053,7 +5053,7 @@ BSContainer::ForEachResult AddStackFunctor::operator()(const BGSInventoryItem::S
         __this->AddItemToData(apInventoryItem, &arStack, uistackID);
     }
     ++uistackID;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_f61abdd6_operator_call
 
@@ -6436,7 +6436,7 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_54ba
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESBoundObject;
@@ -6491,7 +6491,7 @@ struct InventoryItemClosure
                 bDone = true;
             }
         } while (!bDone);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     PipboyInventoryData* pThis;
@@ -6514,8 +6514,8 @@ template <class T, class A>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, A>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (const_iterator kIter = begin(), kEnd = end(); kIter != kEnd && eResult == BSContainer::kContinue; ++kIter)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (const_iterator kIter = begin(), kEnd = end(); kIter != kEnd && eResult == BSContainer::Continue; ++kIter)
         eResult = functor(*kIter);
     return eResult;
 }
@@ -7017,7 +7017,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_02fc1470(TESContainer* list,
 
 // @f4 0x140c164b0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_3689ff35 {
-namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
+namespace BSContainer { enum ForEachResult {Stop,Continue}; }
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
 class ExtraDataList {
 public:
@@ -7035,8 +7035,8 @@ public:
  bool IsFlag20Set()const{return ((usFlags>>5)&1)!=0;}
  };
  template<class F> BSContainer::ForEachResult ForEachStack(const F& func)const {
-  BSContainer::ForEachResult result=BSContainer::kContinue;
-  for(const Stack* stack=spStackData.get();result==BSContainer::kContinue&&stack;stack=stack->spNextStack.get())
+  BSContainer::ForEachResult result=BSContainer::Continue;
+  for(const Stack* stack=spStackData.get();result==BSContainer::Continue&&stack;stack=stack->spNextStack.get())
    result=func(*stack);
   return result;
  }
@@ -7062,14 +7062,14 @@ struct InventoryDataVisitor {
    if(!stack.IsFlag20Set()&&InventoryUserUIUtils::IsValidItem(item,index)&&stack.uiCount>0)
     owner->AddItemToData(&item,&stack,index);
    ++index;
-   return BSContainer::kContinue;
+   return BSContainer::Continue;
   });
  }
 };
 struct ContainerInventoryVisitor {
  BGSInventoryItem& item;InventoryDataVisitor& functor;
  BSContainer::ForEachResult operator()(const ContainerObject* entry)const {
-  BSContainer::ForEachResult result=BSContainer::kContinue;
+  BSContainer::ForEachResult result=BSContainer::Continue;
   if(entry) {
    unsigned int count=entry->i_count;
    BGSInventoryItem& current=item;
@@ -7085,10 +7085,10 @@ struct ContainerInventoryVisitor {
 template<>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerInventoryVisitor>(const ContainerInventoryVisitor& arFunc) {
  using namespace BSContainer;
- ForEachResult result=kContinue;
+ ForEachResult result=Continue;
  for(unsigned int i=0;i<uiNumContainerObjects;++i) {
   result=arFunc(pContainerObjectsA[i]);
-  if(result!=kContinue)i=uiNumContainerObjects;
+  if(result!=Continue)i=uiNumContainerObjects;
  }
  return result;
 }
@@ -7273,8 +7273,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7283,7 +7283,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7321,7 +7321,7 @@ struct SetWork5fb977fc {
     BSContainer::ForEachResult operator()(const ENUM_FORM_ID& key)
     {
         data->RepopulateItemCardOnSection(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     PipboyInventoryData*& data;
@@ -7346,8 +7346,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_ENUM_FORM_ID<SetWork5f
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->key);
         do {
             ++entry;
@@ -7581,8 +7581,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7591,7 +7591,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7655,7 +7655,7 @@ struct AddStacks3d2fbbf5 {
             data->AddItemToData(&item, &stack, index);
         }
         ++index;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSInventoryItem& item;
@@ -7667,9 +7667,9 @@ struct AddStacks3d2fbbf5 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_3d2fbbf5<AddStacks3d2fbbf5>(AddStacks3d2fbbf5& arFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = arFunctor(*pstack);
         pstack = pstack->spNextStack;
     }
@@ -7688,7 +7688,7 @@ class PipboyObject;
 enum ENUM_FORM_ID : unsigned char {};
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -7740,21 +7740,21 @@ struct ForEachStackFunctor {
 		if (pEntry)
 			pThis->PopulateComparisonInfoForItem(
 				reinterpret_cast<TESForm*>(rpItem->pObject)->formType, pEntry->pLinkedObject);
-		return BSContainer::kContinue;
+		return BSContainer::Continue;
 	}
 	PipboyInventoryData* pThis;
 	const BGSInventoryItem*& rpItem;
 };
 
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const ForEachStackFunctor& arFunctor) const {
-	BSContainer::ForEachResult eResult = BSContainer::kContinue;
+	BSContainer::ForEachResult eResult = BSContainer::Continue;
 	Stack* pstack = spStackData.get();
 	do {
 		if (!pstack)
 			break;
 		eResult = arFunctor(pstack);
 		pstack = pstack->spNextStack.get();
-	} while (eResult == BSContainer::kContinue);
+	} while (eResult == BSContainer::Continue);
 	return eResult;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_c53eda14
@@ -7785,8 +7785,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7795,7 +7795,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7860,7 +7860,7 @@ struct AddStacksF61abdd6 {
             self->AddItemToData(item, &stack, index);
         }
         ++index;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     uint32_t& total;
@@ -7873,9 +7873,9 @@ struct AddStacksF61abdd6 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_f61abdd6<AddStacksF61abdd6>(AddStacksF61abdd6& arFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = arFunctor(*pstack);
         pstack = pstack->spNextStack;
     }

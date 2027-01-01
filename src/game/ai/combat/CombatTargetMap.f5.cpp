@@ -519,7 +519,7 @@ public:
 
 class CombatTargetLocationSearch : public CombatObject {
 public:
-    enum STATE { NONE, STATE_FAILED, FULL, STATE_RESERVED };
+    enum STATE { NONE, FAILED, FULL, SUCCESS };
     bool CalculateGoalLocations(const CombatNavmeshSearch* apSearch);
     bool ReserveGoalLocation(unsigned int auiIndex);
 
@@ -668,10 +668,10 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
             }
             eState = GoalLocationArray.empty() ? FULL : NONE;
         } else {
-            eState = STATE_FAILED;
+            eState = FAILED;
         }
     } else {
-        eState = STATE_FAILED;
+        eState = FAILED;
     }
     return !GoalLocationArray.empty();
 }

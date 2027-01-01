@@ -554,7 +554,7 @@ void hknpContactJacobianUtil_calculateContactPointsPosition(int solverType, void
 // @f4 0x1418949b0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:116
 namespace ns_hknpContactJacobianUtil_getProjVelDiff {
 // src: PC_PDB_2019 0x1418949b0 (function and parameter names, local names)
-namespace hknpContactSolverType { enum Enum { STREAM = 0, NORMAL = 1 }; }
+namespace hknpContactSolverType { enum Enum { STREAM = 0, MX = 1 }; }
 
 
 namespace hknpContactJacobianTypes
@@ -616,7 +616,7 @@ void hknpContactJacobianUtil::getProjVelDiff(hknpContactSolverType::Enum solverT
 {
     const hknpMotion* pMotionB = &motionB; // Q14: pointer to the second motion, kept for the bytes (the PDB lists no such local); 479 B with it, 468 B without (the last two angular products fold their memory operand into the multiply)
     int numPoints = hknpContactJacobianUtil_getNumContactPoints(solverType, jac);
-    if (solverType == hknpContactSolverType::NORMAL)
+    if (solverType == hknpContactSolverType::MX)
     {
         hkVector4f linDiff;
         linDiff.setSub(motionA.m_linearVelocity, pMotionB->m_linearVelocity);

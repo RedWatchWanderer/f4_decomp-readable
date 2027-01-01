@@ -837,8 +837,8 @@ extern BGSKeyword* Workshop_WorkshopItemKeyword_pForm;
 
 namespace Workshop {
     enum AssignmentCategory : uint8_t {
-        kAssignmentNone = 0,
-        kAssignmentArtillery = 3
+        UNASSIGNED = 0,
+        PROVISIONER = 3
     };
 
     struct AssignmentCategoryFinder {
@@ -859,9 +859,9 @@ extern "C" void BSTArray_ForEach_lambda_a51ed7bf(BSTArray<void*>* apArray, Works
 // src: PC_PDB_2019 0x1401ee5a0
 Workshop::AssignmentCategory Workshop::GetAssignmentCategoryForActor(TESObjectREFR& arActor)
 {
-    AssignmentCategory category = kAssignmentNone;
+    AssignmentCategory category = UNASSIGNED;
     if (Workshop_WorkshopResourceProvisionerAVObject_pForm && arActor.GetValue(*Workshop_WorkshopResourceProvisionerAVObject_pForm) > 0.0f) {
-        category = kAssignmentArtillery;
+        category = PROVISIONER;
     } else if (TESObjectREFR* pworkbench = arActor.spExtraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true)) {
         if (WorkshopExtraData* pchildrenExtra = static_cast<WorkshopExtraData*>(pworkbench->spExtraList->GetByType(0x51))) {
             AssignmentCategoryFinder finder = { &arActor, &category };
@@ -3542,8 +3542,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3559,7 +3559,7 @@ struct FindOtherEndpointFunc
             hFoundRef = ahLink;
             FoundLinkType = auiValue;
         }
-        return (hFoundRef == BSUntypedPointerHandle_21_5_hNull) ? BSContainer::kContinue : BSContainer::kStop;
+        return (hFoundRef == BSUntypedPointerHandle_21_5_hNull) ? BSContainer::Continue : BSContainer::Stop;
     }
 
     BSPointerHandle<TESObjectREFR> hRef;
@@ -3623,7 +3623,7 @@ public:
             for (const PowerLink* pLink = pPowerLinks->uiCount ? pPowerLinks->pLinks : 0; pLink != pEnd; ++pLink)
             {
                 TESForm* pForm = TESForm::GetFormByNumericID(pLink->uiFormID);
-                if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::kStop)
+                if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::Stop)
                     break;
             }
         }
@@ -3664,7 +3664,7 @@ BSContainer::ForEachResult FindSplineLambda::operator()(BSPointerHandle<TESObjec
             connected = true;
         }
     }
-    return connected ? BSContainer::kStop : BSContainer::kContinue;
+    return connected ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_086cbaef_operator_call
 
@@ -3791,8 +3791,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3808,7 +3808,7 @@ struct FindOtherEndpointFunc
             hOtherEndpoint = ahLink;
             uiValue = auiValue;
         }
-        return (hOtherEndpoint == BSUntypedPointerHandle_21_5_hNull) ? BSContainer::kContinue : BSContainer::kStop;
+        return (hOtherEndpoint == BSUntypedPointerHandle_21_5_hNull) ? BSContainer::Continue : BSContainer::Stop;
     }
 
     BSPointerHandle<TESObjectREFR> hEndpoint;
@@ -3872,7 +3872,7 @@ public:
             for (const PowerLink* pLink = pPowerLinks->uiCount ? pPowerLinks->pLinks : 0; pLink != pEnd; ++pLink)
             {
                 TESForm* pForm = TESForm::GetFormByNumericID(pLink->uiFormID);
-                if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::kStop)
+                if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::Stop)
                     break;
             }
         }
@@ -3905,7 +3905,7 @@ struct lambda_f072903c9f43c7a96682e3ea14407c08
             rhEnd = ahLink;
             ruiEnd = auiValue;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSPointerHandle<TESObjectREFR>& rhStart;
@@ -4056,7 +4056,7 @@ struct PowerUtils_GridAdjacencyMapNode
 
 enum ForEachResult
 {
-    kContinue = 1
+    Continue = 1
 };
 
 class Lambda
@@ -4071,7 +4071,7 @@ ForEachResult Lambda::Workshop_lambda_5d31bc06_operator_call(const PowerUtils_Gr
     FuncBase kFunc(kCallee.pCaptured0, kCallee.pCaptured1);
     if (arNode.pConnectionSet)
         arNode.pConnectionSet->ForEach(kFunc);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_Workshop_lambda_5d31bc06_operator_call
 
@@ -6640,8 +6640,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6746,8 +6746,8 @@ void Workshop::BuildWorkShopMenuNodeTree()
 namespace ns_Workshop_lambda_a75a944e_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6887,9 +6887,9 @@ BSContainer::ForEachResult WorkshopFindLambda::operator()(WorkshopRecipeForm* ap
     if (spworkshop->keywordForm.HasKeyword(apForm->pKeyword, 0) && apForm->pOwner && apForm->pOwner == pSplineEndpointMarker) {
         Workshop_WireNode_pRecipe = apForm;
         Workshop_WireNode_pForm = apForm->pOwner;
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_a75a944e_operator_call
 
@@ -6905,8 +6905,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -7052,8 +7052,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -8385,8 +8385,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -8395,7 +8395,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -8447,11 +8447,11 @@ BSContainer::ForEachResult BSTArray<Workshop::WorkshopMenuNode*, BSTArrayHeapAll
     BSContainer::ArrayElementDeleter<Workshop::WorkshopMenuNode>& functor)
 {
     for (Workshop::WorkshopMenuNode*& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            return BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_WorkshopMenuNode
 
@@ -8500,20 +8500,20 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 
     template <class Container, class Functor>
     ForEachResult ForEach(Container& arContainer, Functor& arFunctor)
     {
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         typename Container::iterator itBegin = arContainer.begin();
         typename Container::iterator& it = itBegin;
         for (typename Container::iterator itEnd = arContainer.end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != kContinue)
+            if (eResult != Continue)
                 break;
         }
         return eResult;
@@ -8544,19 +8544,19 @@ struct Lambda
             pSceneObject->SetCollisionObject(0);
             arspObject->SetSceneGraphObject(0);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
 BSContainer::ForEachResult BSTArray_ForEach_lambda_b5da8133(CollisionArray& arArray, const Lambda& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     CollisionArray::iterator itBegin = arArray.begin();
     CollisionArray::iterator& it = itBegin;
     for (CollisionArray::iterator itEnd = arArray.end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -12105,8 +12105,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (callback return type)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12141,7 +12141,7 @@ namespace SplineUtils
                 hFoundRef = reference;
                 FoundLinkType = linkType;
             }
-            return hFoundRef.handle != BSUntypedPointerHandle_21_5_hNull.handle ? BSContainer::kStop : BSContainer::kContinue;
+            return hFoundRef.handle != BSUntypedPointerHandle_21_5_hNull.handle ? BSContainer::Stop : BSContainer::Continue;
         }
 
         ObjectRefHandle hRef;
@@ -12169,7 +12169,7 @@ void ExtraDataList::ForEachPowerLink(F& arFunc)
         for (; pIt != pEnd; ++pIt) {
             TESObjectREFR* pLinked = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(pIt->uiFormID));
             BSPointerHandle<TESObjectREFR> hLinked(pLinked ? pLinked->GetHandle() : BSUntypedPointerHandle_21_5_hNull);
-            if (arFunc(hLinked, pIt->uiIndex) == BSContainer::kStop)
+            if (arFunc(hLinked, pIt->uiIndex) == BSContainer::Stop)
                 break;
         }
     }
@@ -12199,7 +12199,7 @@ BSContainer::ForEachResult Workshop::UpdateAllSplinesFunc::operator()(ObjectRefH
         AddUnique(Workshop_UpdatePositionItemsA, spwireSpline->GetHandle());
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_UpdateAllSplinesFunc_operator_call
 
@@ -12807,8 +12807,8 @@ bool Workshop::FindMagnetismRefrenceAlongLook::IsValid(TESObjectREFR& arRefr) co
 namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_TESDestructionStageChangedEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -12945,7 +12945,7 @@ BSEventNotifyControl WorkshopReferenceEventSink::ProcessEvent(const TESDestructi
             }
         }
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 
 }
@@ -12955,8 +12955,8 @@ BSEventNotifyControl WorkshopReferenceEventSink::ProcessEvent(const TESDestructi
 namespace ns_Workshop_WorkshopReferenceEventSink_ProcessEvent_TESOpenCloseEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -13095,7 +13095,7 @@ BSEventNotifyControl WorkshopReferenceEventSink::ProcessEvent(const TESOpenClose
             TaskQueueInterface_pInstance->QueueProcessWorkshopSwitchEvent(*pWorkshop, *spRef, arEvt.bOpened);
         }
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 
 }

@@ -1868,7 +1868,7 @@ struct BGSScene;
 
 enum SCENE_ACTOR_FLAG : unsigned int
 {
-    SCENE_ACTOR_FLAG_NONE = 0
+    SAF_NOPLAYERACTIVATION = 0
 };
 
 struct BGSBaseAlias
@@ -4267,7 +4267,7 @@ class BGSScenePhase;
 class TESQuest;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -4289,7 +4289,7 @@ public:
     template <class Visitor> void ForEach(Visitor& visitor)
     {
         for (T* first = begin(), *last = end(); first != last; ++first) {
-            if (visitor(*first) != BSContainer::kContinue)
+            if (visitor(*first) != BSContainer::Continue)
                 break;
         }
     }
@@ -4640,8 +4640,8 @@ class BGSScene;
 namespace BSContainer {
     // src: RTTI-style name from the target's decorated symbol
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4771,7 +4771,7 @@ BSContainer::ForEachResult BGSScene::AllowFaceTargetFunctor::operator()(BGSScene
             refr->handleRefObject.DecRefHandle();
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_AllowFaceTargetFunctor_operator_call
 
@@ -4813,7 +4813,7 @@ namespace ns_BGSScene_DisplaySpeechChallengeFunctor_operator_call {
 class BGSScene;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // src: PC_PDB_2019 (class name)
@@ -4912,7 +4912,7 @@ BSContainer::ForEachResult BGSScene::DisplaySpeechChallengeFunctor::operator()(B
             bFoundtext = true;
         }
     }
-    return bFoundtext ? BSContainer::kStop : BSContainer::kContinue;
+    return bFoundtext ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_DisplaySpeechChallengeFunctor_operator_call
 
@@ -5924,8 +5924,8 @@ void BGSScene_AddAction(LocalBGSScene* apScene, BGSSceneAction* apAction);
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // captures of the lambda: the source phase, the scene and the new phase
@@ -5945,7 +5945,7 @@ struct DuplicatePhaseLambda
             pNew->iStartPhase = *pusNewPhase;
             pNew->iEndPhase = *pusNewPhase;
         }
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -5970,10 +5970,10 @@ ForEachResult ActionArray::BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ForEach
     BGSSceneAction** itEnd = end();
     for (; it != itEnd; ++it)
     {
-        if (functor(*it) == kStop)
-            return kStop;
+        if (functor(*it) == Stop)
+            return Stop;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_BGSSceneAction_BSTArrayHeapAllocator_ForEach_lambda_d9ad01da
 
@@ -6083,8 +6083,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6177,10 +6177,10 @@ public:
             if (aliased == pActor->GetHandle() && apAction->GetActionType() == SAT_PACKAGE)
             {
                 static_cast<BGSSceneActionPackage*>(apAction)->CalculateCurrentScenePackage(pParentScene, pActor);
-                return BSContainer::kStop;
+                return BSContainer::Stop;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSScene* pParentScene;
@@ -6213,11 +6213,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::ForEach<CalculateActorScenePackageFunctor>(CalculateActorScenePackageFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSSceneAction*& action : *this)
     {
         result = functor(action);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;

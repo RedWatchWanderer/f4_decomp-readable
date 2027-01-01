@@ -1247,9 +1247,9 @@ class CombatPath : public CombatObject
 public:
     enum SPEED  // value names are guesses
     {
+        SPEED_NONE,
         SPEED_WALK,
-        SPEED_RUN,
-        SPEED_SPRINT
+        SPEED_FAST_WALK
     };
     enum DIRECTION
     {
@@ -1329,7 +1329,7 @@ void CombatBehaviorFallback::Enter()
             float fRadius = spattacker.pObject->GetRadius();
             if (!(fRadius > fMinRadius))
                 fRadius = fMinRadius;
-            float fspeed = CombatPath::CalculateSpeed(spattacker.pObject, CombatPath::SPEED_SPRINT, CombatPath::DIRECTION_BACKWARD);
+            float fspeed = CombatPath::CalculateSpeed(spattacker.pObject, CombatPath::SPEED_FAST_WALK, CombatPath::DIRECTION_BACKWARD);
             if (pcombatController->CheckStraightPath(destination, fspeed, fRadius, 1))
             {
                 NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateStraightPath(spattacker.pObject, destination, CombatPath_DEFAULT_RADIUS, 2));
@@ -3606,8 +3606,8 @@ namespace ns_BSTArray_ForEach_lambda_1a8ca760 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3656,13 +3656,13 @@ struct ShapeTest1a8ca7603564679c458ba7faf79337ef {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (!shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit == shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -3687,12 +3687,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_1a8ca760<ShapeTest1a8ca7603564679c458ba7faf79337ef>(ShapeTest1a8ca7603564679c458ba7faf79337ef& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -3705,8 +3705,8 @@ namespace ns_BSTArray_ForEach_lambda_e4f36d39 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3755,13 +3755,13 @@ struct ShapeTeste4f36d399c32a3b81afe0e86663c585c {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit != shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -3786,12 +3786,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_e4f36d39<ShapeTeste4f36d399c32a3b81afe0e86663c585c>(ShapeTeste4f36d399c32a3b81afe0e86663c585c& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

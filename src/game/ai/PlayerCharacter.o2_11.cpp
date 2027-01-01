@@ -21,8 +21,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -107,7 +107,7 @@ struct EquippedItemShiftVisitor
                 }
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -139,11 +139,11 @@ public:
 // src: PC_PDB_2019 0x140ece740
 BSContainer::ForEachResult EquippedArrayView::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(const EquippedItemShiftVisitor& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (const EquippedItem& rItem : *this)
     {
         eResult = functor(rItem);
-        if (eResult == BSContainer::kAbort)
+        if (eResult == BSContainer::Stop)
             break;
     }
     return eResult;

@@ -8,8 +8,8 @@
 // @f4 0x140841c60  shared/tesforms/world/TESObjectCELL.h:798
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -96,7 +96,7 @@ public:
             p3D->m_parent->DetachChild(p3D);
             pTargetNode->AttachChild(p3D, true);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -114,8 +114,8 @@ public:
 BSContainer::ForEachResult TESObjectCELL_Sub::ForEachReference(MoveMapRefFunctor& aFunc)
 {
     BSAutoLock<BSSpinLock> lock(kSpinLock);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (int32_t i = static_cast<int32_t>(ReferencesA.QSize()) - 1; i >= 0 && result == BSContainer::kContinue; --i) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (int32_t i = static_cast<int32_t>(ReferencesA.QSize()) - 1; i >= 0 && result == BSContainer::Continue; --i) {
         result = aFunc(ReferencesA[static_cast<uint32_t>(i)]);
     }
     return result;

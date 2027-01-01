@@ -10,11 +10,11 @@ namespace ns_ThumbstickDirectionHandler_HandleThumbstickEvent {
 // src: PC_PDB_2019 0x141b2e020
 
 enum DIRECTION_VAL {
-    DIRECTION_NONE = 0,
-    DIRECTION_UP = 1,
-    DIRECTION_RIGHT = 2,
-    DIRECTION_DOWN = 3,
-    DIRECTION_LEFT = 4
+    DV_NONE = 0,
+    DV_UP = 1,
+    DV_RIGHT = 2,
+    DV_DOWN = 3,
+    DV_LEFT = 4
 };
 
 struct NiPoint2 {
@@ -61,31 +61,31 @@ void ThumbstickDirectionHandler::HandleThumbstickEvent(float afPollDelta, float 
         DIRECTION_VAL edirection;
         if (inputVec.x == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x && inputVec.y == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y) {
             fRepeatTimer = fLongRepeatRate;
-            edirection = DIRECTION_NONE;
+            edirection = DV_NONE;
             uiNumRepeats = 0;
             fHeldTime = 0.0f;
         } else {
             inputVec.Unitize();
             // Partition unit circle at +/-45 degrees (sqrt(2)/2) into cardinal directions.
             if (fabsf(inputVec.x) < 0.70710677f) {
-                edirection = (inputVec.y < 0.0f) ? DIRECTION_DOWN : DIRECTION_UP;
+                edirection = (inputVec.y < 0.0f) ? DV_DOWN : DV_UP;
             } else {
-                edirection = (inputVec.x < 0.0f) ? DIRECTION_LEFT : DIRECTION_RIGHT;
+                edirection = (inputVec.x < 0.0f) ? DV_LEFT : DV_RIGHT;
             }
         }
 
         arPrevDir = eLastPressedDir;
         arCurrDir = edirection;
         eLastPressedDir = edirection;
-        if (edirection != DIRECTION_NONE) {
+        if (edirection != DV_NONE) {
             fHeldTime += afPollDelta;
             if (ShouldSendRepeatEvent(fHeldTime)) {
-                arPrevDir = DIRECTION_NONE;
+                arPrevDir = DV_NONE;
             }
         }
     } else if (inputVec.x == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x && inputVec.y == BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y) {
         fRepeatTimer = fLongRepeatRate;
-        eLastPressedDir = DIRECTION_NONE;
+        eLastPressedDir = DV_NONE;
         uiNumRepeats = 0;
         bDebounce = false;
         fHeldTime = 0.0f;

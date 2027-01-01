@@ -171,7 +171,7 @@ class bhkWorldReadGuard {
     }
 };
 namespace HitCaster {
-enum Size { Small, Large };
+enum Size { Small, Medium };
 // src: PC_PDB_2019 0x140635ef0
 bool CastShape(bhkWorld *apWorld, const NiPoint3A &aOrigin, const NiPoint3A &aDirection, float afPickDistance,
                unsigned auiGroup, Size aeSize, hknpCollisionQueryCollector &arCollector) {

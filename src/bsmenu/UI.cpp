@@ -2611,8 +2611,8 @@ public:
 
 enum ForEachResult
 {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 struct FindEntryKeyFunctor
@@ -2627,7 +2627,7 @@ ForEachResult FindEntryKeyFunctor::operator()(UIEntry* const& entry) const
 {
     void* const& key = entry->key;
     *bmenuOpen = arMenusNamesA->Find(key) != -1;
-    return *bmenuOpen ? kStop : kContinue;
+    return *bmenuOpen ? Stop : Continue;
 }
 }   // namespace ns_UI_lambda_6c28e7ae_operator_call
 
@@ -3521,8 +3521,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3531,7 +3531,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3587,8 +3587,8 @@ void MenuTable::BSTScatterTableBase_ForEachImpl_UIMenuEntry<CloseAllMenusFunctor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

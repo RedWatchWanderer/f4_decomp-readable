@@ -157,7 +157,7 @@ extern float AITimer_fTimer;
 class CombatController;
 class CombatAimController : public NiRefObject {
 public:
-  enum PRIORITY { kPriority0, kPriority1, LOW };
+  enum PRIORITY { NONE, VERY_LOW, LOW };
   CombatAimController(CombatController *apCombatController, PRIORITY aePriority, const NiPoint3 &arAimLocation);
   virtual void GetObjectType();
   virtual void SaveGame();
@@ -976,7 +976,7 @@ protected:
     CombatNavmeshSearch* search;
     unsigned char goalState[0x10];
 public:
-    enum RESULT { ContinueSearch, Goal, Candidate = 3 };
+    enum RESULT { NONE, GOAL, POTENTIAL_GOAL = 3 };
 };
 
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
@@ -1028,7 +1028,7 @@ static_assert(sizeof(CombatPathingGoalPolicyFindAttackLocation) == 152, "Attack 
 // src: PC_PDB_2019 0x141114140
 CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFindAttackLocation::IsGoal(const CombatNavmeshSearchNode& arNode)
 {
-    RESULT result = ContinueSearch;
+    RESULT result = NONE;
     const BSFastNavmeshTriLocation& tri = arNode;
 
     switch (arNode.ucGoalIndex) {
@@ -1037,7 +1037,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFindAttackLocation::IsGoa
             const NiPoint3 delta = tri.Location - search->spRequest->Start_Location.Location;
             const float distance = delta.Dot(delta);
             if (distance > Square(fCombatFindAttackLocationMinimumDistance.Float()))
-                result = InRange(tri.Location) ? Candidate : ContinueSearch;
+                result = InRange(tri.Location) ? POTENTIAL_GOAL : NONE;
         }
         break;
 
@@ -1076,7 +1076,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFindAttackLocation::IsGoa
                             -(spAimController->position - pathLocation.Location).GetUnclampedZAngleFromVector(), losOffset, 2);
                         if (CheckLOS(spAttacker, spTarget, pathLocation.Location + losOffset)) {
                             GoalLocation = pathLocation.Location;
-                            result = Goal;
+                            result = GOAL;
                         }
                     }
 

@@ -41,7 +41,7 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSLegalDocument {
 public:

@@ -242,8 +242,8 @@ extern bool TeleportDoorSearch_lambda_61c32295_operator_call(const CanOpenLock *
 extern const float fMinimalUsePathingCostSC_uValue_str;
 
 namespace BSPathing {
-enum TELEPORT_DOOR_PATH_RESTRICTION { AnySpace, TELEPORT_DOOR_PATH_START_SPACE_ONLY, InteriorOnly };
-enum DOOR_LOCK_DISPOSITION { CheckLocks, IgnoreLocks, PenalizeLocks, DOOR_LOCK_DISPOSITION_RADIO };
+enum TELEPORT_DOOR_PATH_RESTRICTION { TELEPORT_DOOR_PATH_NONE, TELEPORT_DOOR_PATH_START_SPACE_ONLY, TELEPORT_DOOR_PATH_INTERIORS_ONLY };
+enum DOOR_LOCK_DISPOSITION { DOOR_LOCK_DISPOSITION_NORMAL, DOOR_LOCK_DISPOSITION_IGNORELOCKS, DOOR_LOCK_DISPOSITION_LOCKS_ARE_MINIMAL_USE, DOOR_LOCK_DISPOSITION_RADIO };
 }
 
 class TeleportDoorSearch : public AStarSearch<ParentSpaceNode, TeleportLink, 1> {
@@ -277,7 +277,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
       cell->BuildTeleportDoorList(doorList);
   }
 
-  if (DoorLockDisposition == BSPathing::IgnoreLocks || DoorLockDisposition == BSPathing::DOOR_LOCK_DISPOSITION_RADIO || pLockData) {
+  if (DoorLockDisposition == BSPathing::DOOR_LOCK_DISPOSITION_IGNORELOCKS || DoorLockDisposition == BSPathing::DOOR_LOCK_DISPOSITION_RADIO || pLockData) {
     for (TESObjectREFR *pdoor : doorList) {
       if (static_cast<unsigned char>(pdoor->iFormFlags >> 11) & 1)
         continue;
@@ -289,7 +289,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
         if (world && world != StartNode.pWorldSpace)
           continue;
         break;
-      case BSPathing::InteriorOnly:
+      case BSPathing::TELEPORT_DOOR_PATH_INTERIORS_ONLY:
         if (!cell)
           continue;
         break;
@@ -300,11 +300,11 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
         CanOpenLock canOpenLock = {this};
         fdoorAdditionalCost = 0.0f;
         switch (DoorLockDisposition) {
-        case BSPathing::CheckLocks:
+        case BSPathing::DOOR_LOCK_DISPOSITION_NORMAL:
           if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, pdoor->GetFormID()))
             continue;
           break;
-        case BSPathing::PenalizeLocks:
+        case BSPathing::DOOR_LOCK_DISPOSITION_LOCKS_ARE_MINIMAL_USE:
           if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, pdoor->GetFormID()))
             fdoorAdditionalCost = fMinimalUsePathingCostSC_uValue_str;
           break;

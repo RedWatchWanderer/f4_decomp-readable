@@ -185,7 +185,7 @@ public:
   char formData[0x20];
   NiRefObject handle;
 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
+enum DETECTION_PRIORITY { DETECTION_PRIORITY_NONE = 0, DETECTION_PRIORITY_NORMAL = 3 };
 class Actor : public TESObjectREFR {
 public:
   bool Request360LOS(Actor *apTarget, DETECTION_PRIORITY aePriority);
@@ -279,7 +279,7 @@ bool CombatAimController::IsTargetKnown(float afTime) const {
     Actor *held = spattacker.spObject;
     Actor *attacker = spattacker.pObject;
     if (attacker && sptarget.pObject && sptarget.pActor)
-      bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+      bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_NORMAL);
     else
       bresult = true;
     if (held)
@@ -305,7 +305,7 @@ public:
   char formData[0x20];
   NiRefObject handle;
 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
+enum DETECTION_PRIORITY { DETECTION_PRIORITY_NONE = 0, DETECTION_PRIORITY_NORMAL = 3 };
 class Actor : public TESObjectREFR {
 public:
   bool Request360LOS(Actor *apTarget, DETECTION_PRIORITY aePriority);
@@ -398,7 +398,7 @@ bool CombatAimController::IsTargetSuspected(float afTime) const {
     Actor *held = spattacker.spObject;
     Actor *attacker = spattacker.pObject;
     if (attacker && sptarget.pObject && sptarget.pActor)
-      bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+      bresult = attacker->Request360LOS(sptarget.pActor, DETECTION_PRIORITY_NORMAL);
     else
       bresult = true;
     if (held)

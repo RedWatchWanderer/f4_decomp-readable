@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_API_NOT_INITIALIZED = -3 };
+enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_DEFAULT = 0 };
 
 extern "C" int g_module_numApiInUse[];
@@ -30,7 +30,7 @@ int NvAPI_SetGpuTopologies(void* pTopology, unsigned long flags)
     }
     if (nvapi_vtbl_111 == 0) {
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
-        return NVAPI_API_NOT_INITIALIZED;
+        return NVAPI_NO_IMPLEMENTATION;
     }
     cast = nvapi_vtbl_111;
     callStart = 0;

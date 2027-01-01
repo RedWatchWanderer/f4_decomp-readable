@@ -2492,7 +2492,7 @@ public:
 class IMovementQueryPathFollowing
 {
 public:
-    enum PATH_FOLLOWER_TURN_IN_PLACE_RESULT { kNone, TIPR_TURNING_TO_START_PATH, TIPR_TURNING_WHILE_ON_PATH, TIPR_TURNING_TO_END_PATH, TIPR_TURNING_TO_FACE_TARGET };
+    enum PATH_FOLLOWER_TURN_IN_PLACE_RESULT { TIPR_NOT_TURNING, TIPR_TURNING_TO_START_PATH, TIPR_TURNING_WHILE_ON_PATH, TIPR_TURNING_TO_END_PATH, TIPR_TURNING_TO_FACE_TARGET };
     virtual ~IMovementQueryPathFollowing();
     virtual void QLastGoalReached() const;
     virtual void QLastPathInterrupted() const;
@@ -2534,7 +2534,7 @@ IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPat
         if (pqueryState && pqueryState->Get()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
             return TIPR_TURNING_TO_FACE_TARGET;
     }
-    return kNone;
+    return TIPR_NOT_TURNING;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_IsPathFollowerTurningInPlace
 

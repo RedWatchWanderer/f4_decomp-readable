@@ -464,7 +464,7 @@ namespace TESAudio {
     bool SoundDistanceTest(const BGSSoundDescriptorForm& descriptor, const TESObjectREFR& owner, const NiPoint3* point);
 }
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
+enum BSEventNotifyControl { Continue = 0 };
 
 
 template<class T, class Manager>
@@ -588,7 +588,7 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
         }
     }
 
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 
 }
@@ -739,8 +739,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -803,7 +803,7 @@ BSContainer::ForEachResult Unknown_Lambda::BGSAnimAudioStateManager_lambda_07616
         arspSounds->RefAnimSounds_StopAllSounds();
         arRemoveRef = true;
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_0761635c_operator_call
 

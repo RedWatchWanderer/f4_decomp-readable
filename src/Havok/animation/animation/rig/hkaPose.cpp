@@ -33,8 +33,8 @@ class hkaPose
 public:
     enum PoseSpace
     {
-        POSE_SPACE_LOCAL = 0,
-        POSE_SPACE_MODEL = 1
+        MODEL_SPACE = 0,
+        LOCAL_SPACE = 1
     };
 
     hkaPose(PoseSpace space, hkaSkeleton const* skeleton, hkArrayBase<hkQsTransformf> const& pose);

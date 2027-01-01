@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_DEFAULT = 0 };
+enum _NVAPI_MODULE_ID { NVAPI_MODULE_GPU = 0 };
 enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_ERROR = -1 };
 
 extern unsigned char g_nvapi_moduleUnloadPending[];

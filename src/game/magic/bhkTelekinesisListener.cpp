@@ -147,9 +147,9 @@ struct bhkWorldWriteScope
 {
     enum Mode
     {
-        MODE_READ = 0,
+        MODE_IDLE = 0,
         MODE_WRITE = 1,
-        MODE_NONE = 2
+        MODE_COMPARE = 2
     };
 
     bhkWorldWriteScope(hknpBSWorld* apWorld) : pWorld(apWorld), eMode(MODE_WRITE)
@@ -162,7 +162,7 @@ struct bhkWorldWriteScope
         else
         {
             pWorld = 0;
-            eMode = MODE_NONE;
+            eMode = MODE_COMPARE;
         }
     }
 
@@ -170,7 +170,7 @@ struct bhkWorldWriteScope
     {
         if (pWorld)
         {
-            if (eMode == MODE_READ)
+            if (eMode == MODE_IDLE)
                 hknpBSWorld_unmarkForRead(pWorld);
             else
                 hknpBSWorld_unmarkForWrite(pWorld);

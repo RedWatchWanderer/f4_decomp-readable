@@ -133,7 +133,7 @@ public:
 };
 
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0, BSEventNotifyControl_Stop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 
 template <class T>
@@ -194,7 +194,7 @@ BSEventNotifyControl PipboyRadioData::ProcessEvent(const RadioManager::PipboyFre
     if (!bFound)
         AddStation(evt.fFrequency);
     static_cast<PipboyDataGroup_LockDataGroup_Group*>(static_cast<PipboyDataGroup*>(this))->PipboyDataGroup_UnlockDataGroup();
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent
 

@@ -470,8 +470,8 @@ namespace TomeCollection {
 enum ErrorCode {
     SUCCESS = 0,
     ERROR_OUT_OF_MEMORY = 1,
-    ERROR_INVALID_INPUT = 2,
-    ERROR_ALREADY_EXISTS = 3
+    ERROR_INVALID_PARAM = 2,
+    ERROR_NO_MATCHING_DATA = 3
 };
 }
 class RuntimeTomeGenerator {
@@ -815,7 +815,7 @@ TomeCollection::ErrorCode RuntimeTomeGenerator::buildTome(Result& result, const 
         result.m_tome = data;
         result.m_size.m_numClusters = m_numClusters;
         if (m_partial)
-            m_error = TomeCollection::ERROR_ALREADY_EXISTS;
+            m_error = TomeCollection::ERROR_NO_MATCHING_DATA;
         return m_error;
     }
 }

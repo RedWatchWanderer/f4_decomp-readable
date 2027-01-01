@@ -68,8 +68,8 @@ public:
 
 class IMovementSetPathFollowing {
 public:
-    enum STOP_MOVING_PREFERENCE { kStopNow = 0 };
-    enum STOP_MOVING_RESULT { kNotStopped = 0, kStopping = 1, kStopped = 2 };
+    enum STOP_MOVING_PREFERENCE { STOP_MOVING_ALWAYS = 0 };
+    enum STOP_MOVING_RESULT { STOP_MOVING_NO_CHANGE = 0, STOP_MOVING_PATH_WILL_COMPLETE = 1, STOP_MOVING_PATH_WILL_FAIL = 2 };
 
     virtual ~IMovementSetPathFollowing();
     virtual STOP_MOVING_RESULT StopMoving(STOP_MOVING_PREFERENCE aePreference) = 0;
@@ -93,12 +93,12 @@ public:
 IMovementSetPathFollowing::STOP_MOVING_RESULT MovementAgentPathFollowerVirtual::StopMoving(STOP_MOVING_PREFERENCE aePreference)
 {
     BSAutoWriteLock kLock(&Lock);
-    STOP_MOVING_RESULT eResult = kNotStopped;
-    if (aePreference == kStopNow) {
+    STOP_MOVING_RESULT eResult = STOP_MOVING_NO_CHANGE;
+    if (aePreference == STOP_MOVING_ALWAYS) {
         eState = kStateStopped;
         spRequest = 0;
         spPath = 0;
-        eResult = kStopped;
+        eResult = STOP_MOVING_PATH_WILL_FAIL;
     }
     return eResult;
 }

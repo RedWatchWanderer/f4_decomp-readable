@@ -1657,8 +1657,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1702,7 +1702,7 @@ BSContainer::ForEachResult CalcContainerWeight::operator()(const BGSInventoryIte
         fWeight = (arStack.uiCount - uinumAdjusted) * fBaseWeight + uinumAdjusted * fadjustedWeight;
     }
     fItemWeight += fWeight;
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CalcContainerWeight_operator_call_Stack
 
@@ -2241,7 +2241,7 @@ class BGSKeyword;
 template <class T, class Allocator> class BSTArray;
 
 namespace BSContainer {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+enum ForEachResult { Continue = 1, Stop = 0 };
 }
 
 class BGSKeywordForm {
@@ -2287,7 +2287,7 @@ BSContainer::ForEachResult GetKeywordItemCountFunctor::operator()(const BGSInven
 {
     pKeywordForm = arItem.pObject ? BGSKeywordForm::GetFormAsKeywordForm(arItem.pObject) : 0;
     if (uiFormType && (!arItem.pObject || arItem.pObject->cFormType != uiFormType))
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     pCurrentForm = arItem.pObject;
     BGSInventoryItem::Stack* pStack = arItem.spStackData;
     for (;;) {
@@ -2299,7 +2299,7 @@ BSContainer::ForEachResult GetKeywordItemCountFunctor::operator()(const BGSInven
         if (!pStack) break;
         pStack = pStack->spNextStack;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }
 }   // namespace ns_GetKeywordItemCountFunctor_operator_call_TESObjectREFR
@@ -2545,16 +2545,16 @@ uint32_t HasQuestObjectFunctor_operator_call_ExtraDataList(HasQuestObjectFunctor
 namespace ns_InitWornFunctor_operator_call_TESObjectREFR {
 namespace BSContainer {
 enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
 enum ENUM_FORM_ID {
-    kFormType_ARMO = 0x1D,
-    kFormType_LIGH = 0x22,
-    kFormType_WEAP = 0x2B,
-    kFormType_AMMO = 0x2C
+    ARMO_ID = 0x1D,
+    LIGH_ID = 0x22,
+    WEAP_ID = 0x2B,
+    AMMO_ID = 0x2C
 };
 
 class TESAmmo;
@@ -2612,22 +2612,22 @@ BSContainer::ForEachResult InitWornFunctor::operator()(const BGSInventoryItem& a
         if (pCurrentObj) {
             ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(pCurrentObj->cFormType);
             switch (formType) {
-            case kFormType_ARMO:
-            case kFormType_LIGH:
-            case kFormType_WEAP:
+            case ARMO_ID:
+            case LIGH_ID:
+            case WEAP_ID:
                 eCurrentFormType = formType;
                 arItem.ForEachStack(*this);
                 break;
-            case kFormType_AMMO:
+            case AMMO_ID:
                 rspBipedAnim.ptr->SetBipedAmmo(static_cast<TESAmmo*>(pCurrentObj));
                 bOK = true;
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             default:
                 break;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_InitWornFunctor_operator_call_TESObjectREFR
 
@@ -2873,7 +2873,7 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kContinue = 1
+    Continue = 1
 };
 }
 
@@ -2975,7 +2975,7 @@ BSContainer::ForEachResult RemoveOutfitItemsFunctor::operator()(BSTTuple<TESBoun
     BSPointerHandle<TESObjectREFR> dropped = refr->RemoveItem(data);
     (void)dropped;
     data.m_stacks.Release();
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RemoveOutfitItemsFunctor_operator_call_BSTTuple
 
@@ -7054,7 +7054,7 @@ bool DwordAt20CHasMaskBits(const BSAudioManager* fields, uint32_t auiFlag) {
 
 // @f4 0x14042b2a0  shared/tesforms/world/TESObjectREFR.cpp:341
 namespace ns_TESObjectREFRFactory_GetFormID {
-enum class ENUM_FORM_ID : int32_t { kREFR = 0x40 };
+enum class ENUM_FORM_ID : int32_t { REFR_ID = 0x40 };
 namespace {
 class TESObjectREFRFactory;
 }
@@ -7062,7 +7062,7 @@ class TESObjectREFRFactory;
 // src: RTTI and the modding community form factory interface.
 ENUM_FORM_ID GetFormID(const TESObjectREFRFactory*)
 {
-    return ENUM_FORM_ID::kREFR;
+    return ENUM_FORM_ID::REFR_ID;
 }
 }   // namespace ns_TESObjectREFRFactory_GetFormID
 

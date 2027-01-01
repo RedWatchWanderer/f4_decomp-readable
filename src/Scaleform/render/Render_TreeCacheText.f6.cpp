@@ -216,7 +216,7 @@ using MatrixPoolImpl::HMatrix;
 
 enum TransformFlags {
     TF_Matrix = 0x01,
-    TF_NeedCull = 0x20
+    TF_CullCxform = 0x20
 };
 
 struct TransformArgs {
@@ -504,7 +504,7 @@ struct TextTransform {
 void TreeCacheText::UpdateTransform(const TreeNode::NodeData* nodeData, const TransformArgs& t, TransformFlags flags)
 {
     __declspec(align(16)) TextTransform transform(t.CullRect);
-    updateCulling(nodeData, t, &transform.CullRect, static_cast<TransformFlags>(flags | TF_NeedCull));
+    updateCulling(nodeData, t, &transform.CullRect, static_cast<TransformFlags>(flags | TF_CullCxform));
     const Rect<float>& bounds = nodeData->AproxParentBounds;
     SortParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= ~CF_HasExpandedBounds;

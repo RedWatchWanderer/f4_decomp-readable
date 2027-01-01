@@ -46,11 +46,11 @@ public:
   T *m_pObject;
 };
 
-enum SIT_SLEEP_STATE { SIT_SLEEP_NONE = 0, SIT_SLEEP_SITTING = 3, SIT_SLEEP_WAITING_FOR_GETUP = 7, SIT_SLEEP_COUNT = 9 };
+enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL = 0, SIT_SLEEP_SITTING = 3, SIT_SLEEP_IS_SLEEPING = 7, SIT_SLEEP_COUNT = 9 };
 enum PACK_TARG_TYPE { PACK_TARG_OBJECT = 1 };
 enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_FOOD = 15 };
 enum ACQUIRE_TYPE { ACQUIRE_BUY = 3 };
-enum PACKAGE_PROCEDURE_TYPE { PACKAGE_PROCEDURE_EAT = 35 };
+enum PACKAGE_PROCEDURE_TYPE { PACKAGE_PROCEDURE_SANDBOX = 35 };
 
 struct ActorStateMethods {
   void *movementAndWeaponState[36];
@@ -325,7 +325,7 @@ static __forceinline TESBoundObject *GetFoodFromPackage(TESPackage *apPackage) {
 void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
   TESPackage *package = AIProcess_GetPackageThatIsRunning_2(self);
   SIT_SLEEP_STATE esitSleepState = GetSitSleepState(apActor);
-  if (esitSleepState == SIT_SLEEP_WAITING_FOR_GETUP) {
+  if (esitSleepState == SIT_SLEEP_IS_SLEEPING) {
     (*reinterpret_cast<ActorMethods **>(apActor))->InitiateGetUpPackage(apActor);
     return;
   }
@@ -406,7 +406,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
       TESObjectREFR *locRef = apLocRef;
       if (!locRef)
         locRef = package->GetLocationReference(apActor);
-      if (esitSleepState == SIT_SLEEP_NONE) {
+      if (esitSleepState == SIT_SLEEP_NORMAL) {
         if (!spcurrentFurniture && IsEmpty(self->pMiddleHigh->RefListChairBed))
           AIProcess_FindBedChairs(self, apActor, true, locRef);
       }
@@ -435,7 +435,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
         }
         AIProcess_SetTarget(self, apActor, ObjectRefHandle(self->pMiddleHigh->hCurrentFurniture));
         if (spcurrentFurniture) {
-          if (package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EAT)
+          if (package->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_SANDBOX)
             AIProcess_ProcessActivate_High(self, apActor, false);
         } else if (IsEmpty(self->pMiddleHigh->RefListChairBed)) {
           if (pfood) {
@@ -449,7 +449,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
         }
         if (Actor_DidPathingFail(apActor)) {
           AIProcess_ClearFurniture(self, *apActor, SIT_SLEEP_COUNT);
-          AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_NONE);
+          AIProcess_SetSitSleepState(self, apActor, SIT_SLEEP_NORMAL);
           SetIdleTimer(self, 0.0f);
         }
       } else {

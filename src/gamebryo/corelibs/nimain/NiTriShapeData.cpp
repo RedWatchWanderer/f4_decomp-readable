@@ -594,7 +594,7 @@ class NiPoint3;
 class NiColorA;
 class NiGeometryData {
 public:
-    enum DataFlags { NONE = 0 };
+    enum DataFlags { NBT_METHOD_NONE = 0 };
     template <class T> class TPtrAllocation { public: T* m_pkData; TPtrAllocation() : m_pkData(0) {} };
     virtual ~NiGeometryData();
     char pad[0x78];
@@ -620,7 +620,7 @@ public:
     NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
 };
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned int auiTriangles, unsigned short* pusTriList)
-    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), pkColor, NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NONE, auiTriangles)
+    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), pkColor, NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NBT_METHOD_NONE, auiTriangles)
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
 }   // namespace ns_NiTriShapeData_ctor_ushort_NiColorA
 
@@ -632,7 +632,7 @@ class NiPoint3;
 class NiColorA;
 class NiGeometryData {
 public:
-    enum DataFlags { NONE = 0 };
+    enum DataFlags { NBT_METHOD_NONE = 0 };
     template <class T> class TPtrAllocation { public: T* m_pkData; TPtrAllocation() : m_pkData(0) {} };
     virtual ~NiGeometryData();
     char pad[0x78];
@@ -670,7 +670,7 @@ class NiPoint3;
 class NiColorA;
 class NiGeometryData {
 public:
-    enum DataFlags { NONE = 0 };
+    enum DataFlags { NBT_METHOD_NONE = 0 };
     template <class T> class TPtrAllocation { public: T* m_pkData; TPtrAllocation() : m_pkData(0) {} };
     virtual ~NiGeometryData();
     char pad[0x78];
@@ -696,7 +696,7 @@ public:
     NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
 };
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, unsigned int auiTriangles, unsigned short* pusTriList)
-    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), NiGeometryData::TPtrAllocation<NiColorA>(), NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NONE, auiTriangles)
+    : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), NiGeometryData::TPtrAllocation<NiColorA>(), NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NBT_METHOD_NONE, auiTriangles)
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
 }   // namespace ns_NiTriShapeData_ctor_ushort_NiGeometryData
 

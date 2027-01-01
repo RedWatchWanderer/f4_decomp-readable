@@ -359,7 +359,7 @@ void GenerateCRC(unsigned int& aOut, unsigned int aValue, unsigned int aSeed);
 void GenerateCRC(unsigned int& aOut, unsigned long long aValue, unsigned int aSeed);
 }
 
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 class BSFixedStringCS
 {
@@ -562,7 +562,7 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyWorkshopData_ProcessEvent_Workshop
 

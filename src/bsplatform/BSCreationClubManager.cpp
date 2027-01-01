@@ -236,7 +236,7 @@ struct UgcPagedFilter : public _detail::UgcFilterInfo {
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSCreation;
 
 struct BSSearchParams {
@@ -469,7 +469,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -568,7 +568,7 @@ void BSCreationClubManager::OnGetPurchasedCreationsList(uint64_t aOperationId,
     if (prequest) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (eresult == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
+      if (eresult == BNET_SUCCESS && aupResult.get() && aupResult.get()->items.get()) {
         for (bnet::UgcContent* it = aupResult.get()->items.get()->begin(); it != aupResult.get()->items.get()->end(); ++it)
         {
           if (!it->flag)
@@ -632,7 +632,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -729,7 +729,7 @@ void BSCreationClubManager::OnGetFeaturedCreationsList(uint64_t aOperationId,
     if (prequest) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (eresult == BNETRESULT_OK && aupResult.get()) {
+      if (eresult == BNET_SUCCESS && aupResult.get()) {
         for (bnet::UgcContent* it = aupResult.get()->begin(); it != aupResult.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
@@ -797,7 +797,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -894,7 +894,7 @@ void BSCreationClubManager::OnSearchCreations(uint64_t aOperationId,
     if (prequest) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (eresult == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
+      if (eresult == BNET_SUCCESS && aupResult.get() && aupResult.get()->items.get()) {
         for (bnet::UgcContent* it = aupResult.get()->items.get()->begin(); it != aupResult.get()->items.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
@@ -1153,7 +1153,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -1250,7 +1250,7 @@ void BSCreationClubManager::OnGetCreationsListFromVccsEntitlements(uint64_t aOpe
     if (prequest) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (eresult == BNETRESULT_OK && aupResult.get()) {
+      if (eresult == BNET_SUCCESS && aupResult.get()) {
         for (bnet::UgcContent* it = aupResult.get()->begin(); it != aupResult.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
@@ -1327,7 +1327,7 @@ public:
 }
 }
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 BNetResult GetBNetResult(bnet::BNetError aeErrorCode);
 
@@ -1376,7 +1376,7 @@ void BSPlatform::BSCreationClubManager::OnGetVccsCatalogItemEntitlementList(
             dynamic_cast<BSAsyncRequest<EntitlementCallback> *>(prequestBase)) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       EntitlementIds entitlementIdList;
-      if (eresult == BNET_RESULT_OK && aupResult.pObject) {
+      if (eresult == BNET_SUCCESS && aupResult.pObject) {
         const bnet::VCCS::Catalog::Item &item = *aupResult.pObject;
         const size_t count = item.entitlements.size;
         const bnet::VCCS::Catalog::Entitlement *begin = item.entitlements.begin();
@@ -1413,8 +1413,8 @@ void std_Func_class_operator_call_BSModsManager(void* out, void* zero, void* own
 namespace BSPlatform {
 
 enum class BNetResult : int {
-    Success = 0,
-    Failure = 1
+    BNET_SUCCESS = 0,
+    BNET_IN_PROGRESS = 1
 };
 
 class BSAsyncRequestBase {
@@ -1465,7 +1465,7 @@ void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* ho
     if (!request->callback)
         goto done;
 
-    if (eresult == BSPlatform::BNetResult::Success) {
+    if (eresult == BSPlatform::BNetResult::BNET_SUCCESS) {
         StringRange* strings = *aupResult;
         if (strings) {
             char* text = strings->m_documentId_m_dynamicBuffer__Myfirst;
@@ -1487,7 +1487,7 @@ done:
 namespace ns_BSPlatform_BSCreationClubManager_OnUpdateCreation {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -1548,7 +1548,7 @@ void BSCreationClubManager::OnUpdateCreation(unsigned long long aOperationId, vo
 // @f4 0x1425c9bd0  bsplatform/BSCreationClubManager.cpp:1961
 namespace ns_BSPlatform_BSCreationClubManager_OnDeleteCreation {
 namespace BSPlatform {
-    enum BNetResult { Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 
     class BSAsyncRequestBase {
     public:
@@ -1653,7 +1653,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -1750,7 +1750,7 @@ void BSCreationClubManager::OnGetAuthoredCreationsList(uint64_t aOperationId,
     if (prequest) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSCreation, BSTArrayHeapAllocator> creationsList;
-      if (eresult == BNETRESULT_OK && aupResult.get() && aupResult.get()->items.get()) {
+      if (eresult == BNET_SUCCESS && aupResult.get() && aupResult.get()->items.get()) {
         for (bnet::UgcContent* it = aupResult.get()->items.get()->begin(); it != aupResult.get()->items.get()->end(); ++it)
           creationsList.push_back(BSCreation(*it));
       }
@@ -1983,7 +1983,7 @@ namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClu
 
 namespace BSPlatform {
 enum BNetResult {
-    kBNetResult_Ok = 0
+    BNET_SUCCESS = 0
 };
 struct BSCreation;
 }
@@ -2144,7 +2144,7 @@ namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClu
 
 namespace BSPlatform {
 enum BNetResult {
-    kBNetResult_Ok = 0
+    BNET_SUCCESS = 0
 };
 struct BSCreation;
 }
@@ -8913,7 +8913,7 @@ namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClu
 
 namespace BSPlatform {
 enum BNetResult {
-    kBNetResult_Ok = 0
+    BNET_SUCCESS = 0
 };
 struct BSCreation;
 }

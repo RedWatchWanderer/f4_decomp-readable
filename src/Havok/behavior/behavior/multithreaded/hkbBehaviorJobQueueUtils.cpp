@@ -23,7 +23,7 @@ class hkJobQueue
 public:
     enum JobPopFuncResult
     {
-        JOB_POP_RESULT_DONE = 0
+        POP_QUEUE_ENTRY = 0
     };
 
     enum JobStatus
@@ -94,7 +94,7 @@ struct hkJobQueue
     struct JobQueueEntry;
     enum JobPopFuncResult
     {
-        JOB_QUEUE_RESULT_OK = 0
+        POP_QUEUE_ENTRY = 0
     };
 };
 
@@ -113,7 +113,7 @@ struct hkbBehaviorJobQueueUtils
 hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue& queue, hkJobQueue::DynamicData* data, hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntry& jobOut)
 {
     memcpy(&jobOut, &jobIn, sizeof(hkJobQueue::JobQueueEntry));
-    return hkJobQueue::JOB_QUEUE_RESULT_OK;
+    return hkJobQueue::POP_QUEUE_ENTRY;
 }
 }   // namespace ns_hkbBehaviorJobQueueUtils_popBehaviorJob
 

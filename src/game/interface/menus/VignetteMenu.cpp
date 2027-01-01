@@ -137,9 +137,9 @@ enum UI_MESSAGE_TYPE
 
 enum UI_MESSAGE_RESULTS
 {
-    UI_MESSAGE_HANDLED,
-    UI_MESSAGE_IGNORE,
-    UI_MESSAGE_PASS_ON
+    UIMR_HANDLED,
+    UIMR_IGNORE,
+    UIMR_PASS_ON
 };
 
 class UIMessage
@@ -182,7 +182,7 @@ protected:
 // src: PC_PDB_2019 0x140be9d60
 UI_MESSAGE_RESULTS VignetteMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS eResult = UI_MESSAGE_HANDLED;
+    UI_MESSAGE_RESULTS eResult = UIMR_HANDLED;
     if (arMessage.eType != UI_MESSAGE_HIDE)
     {
         eResult = GameMenuBase::ProcessMessage(arMessage);
@@ -192,7 +192,7 @@ UI_MESSAGE_RESULTS VignetteMenu::ProcessMessage(UIMessage& arMessage)
         bClosing = true;
         if (menuObj.IsObject())
         {
-            eResult = UI_MESSAGE_IGNORE;
+            eResult = UIMR_IGNORE;
             menuObj.Invoke("AnimateOut");
         }
     }

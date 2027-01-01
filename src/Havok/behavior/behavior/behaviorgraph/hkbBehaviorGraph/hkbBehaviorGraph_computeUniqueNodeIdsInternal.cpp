@@ -8,7 +8,7 @@ class hkbStateMachine;
 // src: PDB 1.10.155 hkbNode constructor; node types from the derived constructors.
 enum hkbNodeType
 {
-    HKB_NODE_TYPE_BEHAVIOR_REFERENCE = 2,
+    HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR = 2,
     HKB_NODE_TYPE_STATE_MACHINE = 8
 };
 
@@ -141,7 +141,7 @@ void hkbBehaviorGraph::computeUniqueNodeIdsInternal(int& nextIdInOut, hkArray<Gl
             for (int j = 0; j < rootwardTransitionDatas.getSize(); ++j) {
                 rootwardTransitionDatas[j]->m_stateMachineByNodeId.insert(node->getId(), static_cast<hkbStateMachine*>(node));
             }
-        } else if (node->getType() == HKB_NODE_TYPE_BEHAVIOR_REFERENCE) {
+        } else if (node->getType() == HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR) {
             hkbBehaviorGraph* referencedBehavior = static_cast<hkbBehaviorReferenceGenerator*>(node)->getBehavior();
             if (referencedBehavior != 0) {
                 referencedBehavior->computeUniqueNodeIdsInternal(nextIdInOut, rootwardTransitionDatas);

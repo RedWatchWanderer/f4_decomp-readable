@@ -122,7 +122,7 @@ namespace BSAnimNote
 {
 enum AnimNoteType
 {
-    kAnimNoteType_None = 0
+    BS_ANT_INVALID = 0
 };
 }
 

@@ -245,7 +245,7 @@ Workshop_CaravanMenu::Workshop_CaravanMenu(const UIMessage&)
 namespace ns_Workshop_CaravanMenu_ProcessMessage {
 enum UI_MESSAGE_RESULTS
 {
-    UI_MESSAGE_RESULTS_0 = 0
+    UIMR_HANDLED = 0
 };
 
 namespace nsWS_Caravan
@@ -403,7 +403,7 @@ public:
 // src: PC_PDB_2019 0x140c00cb0
 UI_MESSAGE_RESULTS Workshop_CaravanMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = UI_MESSAGE_RESULTS_0;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType)
     {
     case UIMT_SHOW:

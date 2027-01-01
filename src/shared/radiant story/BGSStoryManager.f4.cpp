@@ -134,9 +134,9 @@ class BGSStoryManager {
   BSLog *pLog;
 public:
   enum LOG_ENTRY_TYPE {
-    StartEvent, TimedOutEvent, FinishedEvent, NodePassed, NodeFailed,
-    MaxQuests, AlreadyRunning, WaitingForReset, RunOnce, AlreadyRunUnderNode,
-    ResetNode, QuestPassed, QuestFailed, UnfilledAliases, TimedOutAliases
+    LOG_ENTRY_STARTEDPROCESSINGEVENT, LOG_ENTRY_TIMEDOUTPROCESSINGEVENT, LOG_ENTRY_FINISHEDPROCESSINGEVENT, LOG_ENTRY_ENTEREDNODE, LOG_ENTRY_FAILEDCONDITIONSONNODE,
+    LOG_ENTRY_FAILEDMAXQUESTSUNDERNODE, LOG_ENTRY_QUESTISRUNNING, LOG_ENTRY_WAITINGTORESETQUEST, LOG_ENTRY_ALREADYRANQUEST_DOONCE, LOG_ENTRY_ALREADYRANQUEST_DOALLNODE,
+    LOG_ENTRY_RESETTING_DOALLNODE, LOG_ENTRY_STARTEDQUEST, LOG_ENTRY_FAILEDCONDITIONSONQUEST, LOG_ENTRY_FAILEDTOFILLALIASESONQUEST, LOG_ENTRY_TIMEDOUTFILLINGALIASESONQUEST
   };
   void AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *apEvent, BGSStoryManagerTreeForm *apForm,
                    BGSStoryManagerNodeBase *apParentForm, bool abConsumedEvent, float afTimePassed, float afTimeUntilReset);
@@ -157,7 +157,7 @@ void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *ap
     cparentDashes[i] = '-';
   cparentDashes[uiNumParents] = 0;
   switch (aeType) {
-  case StartEvent: {
+  case LOG_ENTRY_STARTEDPROCESSINGEVENT: {
     char peventbuf[1024];
     unsigned eventIndex = apEvent->uiIndex;
     const BGSRegisteredStoryEvent *peventData = BGSStoryEventManager_GetEventData(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), eventIndex);
@@ -166,63 +166,63 @@ void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *ap
     FormatTextBuffer(cbuf, sizeof(cbuf), "Started processing event %08X: %s - %s\r\n", eventID, BGSRegisteredStoryEvent_QName(peventData), peventbuf);
     break;
   }
-  case TimedOutEvent: {
+  case LOG_ENTRY_TIMEDOUTPROCESSINGEVENT: {
     char peventbuf[1024];
     BGSStoryEventManager_BuildDisplayStringForEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), peventbuf, sizeof(peventbuf), *apEvent);
     FormatTextBuffer(cbuf, sizeof(cbuf), "Timed out processing event\r\n");
     break;
   }
-  case FinishedEvent: {
+  case LOG_ENTRY_FINISHEDPROCESSINGEVENT: {
     char peventbuf[1024];
     BGSStoryEventManager_BuildDisplayStringForEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), peventbuf, sizeof(peventbuf), *apEvent);
     FormatTextBuffer(cbuf, sizeof(cbuf), "Finished process event.\r\n");
     break;
   }
-  case NodePassed: {
+  case LOG_ENTRY_ENTEREDNODE: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sNode '%s' passed\r\n", cparentDashes, apForm->GetFormEditorID());
     break;
   }
-  case NodeFailed: {
+  case LOG_ENTRY_FAILEDCONDITIONSONNODE: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sNode '%s' failed conditions\r\n", cparentDashes, apForm->GetFormEditorID());
     break;
   }
-  case AlreadyRunning: {
+  case LOG_ENTRY_QUESTISRUNNING: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' under Node '%s' is already running\r\n", cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID());
     break;
   }
-  case WaitingForReset: {
+  case LOG_ENTRY_WAITINGTORESETQUEST: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' under Node '%s' waiting for reset (%4.2f/%4.2f hours)\r\n", cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID(), afTimePassed * 24.0f, afTimeUntilReset * 24.0f);
     break;
   }
-  case RunOnce: {
+  case LOG_ENTRY_ALREADYRANQUEST_DOONCE: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' under Node '%s' has already been run and cannot be run again.\r\n", cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID());
     break;
   }
-  case AlreadyRunUnderNode: {
+  case LOG_ENTRY_ALREADYRANQUEST_DOALLNODE: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' under Node '%s' has already been run and cannot be run again because it is under a do all before repeating node.\r\n", cparentDashes, apForm->GetFormEditorID(), apParentForm->GetFormEditorID());
     break;
   }
-  case ResetNode: {
+  case LOG_ENTRY_RESETTING_DOALLNODE: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sNode '%s' is flagged as do all before repeating and is resetting after failing to pick a quest.\r\n", cparentDashes, apForm->GetFormEditorID());
     break;
   }
-  case MaxQuests: {
+  case LOG_ENTRY_FAILEDMAXQUESTSUNDERNODE: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sNode '%s' has reached its maximum number of running quests\r\n", cparentDashes, apForm->GetFormEditorID());
     break;
   }
-  case QuestPassed: {
+  case LOG_ENTRY_STARTEDQUEST: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' passed %s\r\n", cparentDashes, apForm->GetFormEditorID(), abConsumedEvent ? "(ate event)" : "(shared event)");
     break;
   }
-  case QuestFailed: {
+  case LOG_ENTRY_FAILEDCONDITIONSONQUEST: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' failed conditions\r\n", cparentDashes, apForm->GetFormEditorID());
     break;
   }
-  case UnfilledAliases: {
+  case LOG_ENTRY_FAILEDTOFILLALIASESONQUEST: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' failed to fill aliases\r\n", cparentDashes, apForm->GetFormEditorID());
     break;
   }
-  case TimedOutAliases: {
+  case LOG_ENTRY_TIMEDOUTFILLINGALIASESONQUEST: {
     FormatTextBuffer(cbuf, sizeof(cbuf), "%sQuest '%s' timed out filling aliases\r\n", cparentDashes, apForm->GetFormEditorID());
     break;
   }

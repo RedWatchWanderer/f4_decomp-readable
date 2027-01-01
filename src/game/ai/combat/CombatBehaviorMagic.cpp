@@ -4711,7 +4711,7 @@ public:
         unsigned int uiStackIndex;           // 08
     };
 
-    enum STATUS { STATUS_ZERO = 0, FAILED = 1 };
+    enum STATUS { NORMAL = 0, FAILED = 1 };
 
     void Descend(unsigned int auiChild);
 
@@ -5302,7 +5302,7 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
-struct MagicSystem { public: enum CastingType { kCastingType }; };
+struct MagicSystem { public: enum CastingType { CONSTANT_EFFECT }; };
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;

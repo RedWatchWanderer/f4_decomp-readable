@@ -161,8 +161,8 @@ struct BSMusicEvent {
 };
 
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue,
-    BSEventNotifyControl_Stop,
+    Continue,
+    Stop,
 };
 
 
@@ -229,7 +229,7 @@ public:
 // Adds, removes, pauses or resumes music types as the events ask.  src: PC_PDB_2019 0x142487220
 BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEvent& aEvt, BSTEventSource<BSMusicEvent>* apSource)
 {
-    BSEventNotifyControl result = BSEventNotifyControl_Continue;
+    BSEventNotifyControl result = Continue;
     Unknown_ContextScope context(0x31);
     BSAutoLock<BSSpinLock> guard(MusicLock);
     switch (aEvt.eMsgType) {
@@ -293,7 +293,7 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
         }
         break;
     default:
-        result = BSEventNotifyControl_Stop;
+        result = Stop;
         break;
     }
     return result;

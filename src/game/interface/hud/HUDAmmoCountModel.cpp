@@ -114,8 +114,8 @@ uint32_t HUDAmmoCountModel_lambda_ad5103b6_operator_call(VisitedItem* const& ite
 namespace ns_HUDAmmoCountModel_lambda_5630a0e0_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -247,12 +247,12 @@ struct EquippedAmmoCountLambda {
 // src: PC_PDB_2019 0x140a19fe0
 BSContainer::ForEachResult EquippedAmmoCountLambda::operator()(const EquippedItem& arEquippedWeapon) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     TESObjectWEAP* pWeapon = arEquippedWeapon.pObject;
     if ((uint8_t)(pWeapon->weaponType - 10) <= 1) {
         data = (pWeapon->rawWeaponType != 10) + 1;
         pPlayer_2->ForEachEquippedItem(EquippedAmmoCountFunctor(arEquippedWeapon, data));
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
     }
     return eResult;
 }
@@ -439,8 +439,8 @@ int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(lambda_b44a3bb1* self, layou
 namespace ns_HUDAmmoCountModel_lambda_a69386e2_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -464,7 +464,7 @@ public:
 
     template <class Functor>
     BSContainer::ForEachResult ForEachStack(Functor arFunctor) const {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         const Stack* pStack = spStackData;
         do {
             if (!pStack) {
@@ -472,7 +472,7 @@ public:
             }
             eResult = arFunctor(*pStack);
             pStack = pStack->spNextStack;
-        } while (eResult == BSContainer::kContinue);
+        } while (eResult == BSContainer::Continue);
         return eResult;
     }
 };
@@ -502,11 +502,11 @@ BSContainer::ForEachResult lambda_a69386e269afbc3f7e6d92f89a32be26::operator()(c
             AmmoTotal* pTotal = pData->m_pTotal;
             arItem.ForEachStack([pTotal](const BGSInventoryItem::Stack& arStack) -> BSContainer::ForEachResult {
                 pTotal->m_uiTotal += arStack.uiCount;
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             });
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_a69386e2_operator_call
 
@@ -668,8 +668,8 @@ bool ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent(void* arContai
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -736,12 +736,12 @@ struct HUDFindThrownWeaponFunctor {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
         if (arItem.pObject->cFormType != rFormType)
-            return BSContainer::kContinue;
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            return BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         HUDAmmoCountModel* pModel = rpModel;
         const TESObjectWEAP* pWeap = static_cast<const TESObjectWEAP*>(arItem.pObject);
         if (pWeap->weaponType >= 10 && pWeap->weaponType <= 11) {
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
             *pModel->pThrownType = (static_cast<const TESObjectWEAP*>(arItem.pObject)->weaponType == 10) ? 1 : 2;
             TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(pPlayer_2, HUDThrownAmmoCountFunctor(arItem, pModel->pThrownType));
         }
@@ -775,10 +775,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach<HUDFindThrownWeaponFunctor>(const HUDFindThrownWeaponFunctor& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -793,8 +793,8 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a693
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 // BGSInventoryItem::Stack, only the fields used here.
@@ -844,12 +844,12 @@ bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
 
 ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(const ItemArray* apArray, Lambda& functor)
 {
-    ForEachResult eResult = kContinue;
+    ForEachResult eResult = Continue;
     BGSInventoryItem* pIter = apArray->m_uiSize == 0 ? 0 : apArray->m_pData;
     BGSInventoryItem* pEnd = apArray->m_uiSize == 0 ? 0 : apArray->m_pData + apArray->m_uiSize;
     for (; pIter != pEnd; ++pIter)
     {
-        eResult = kContinue;
+        eResult = Continue;
         if (HasIndexedStackActivity(pIter, 0))
         {
             LocalCaptures& rCap = *functor.arFunctor;
@@ -864,7 +864,7 @@ ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69
                 }
             }
         }
-        if (eResult != kContinue)
+        if (eResult != Continue)
             break;
     }
     return eResult;

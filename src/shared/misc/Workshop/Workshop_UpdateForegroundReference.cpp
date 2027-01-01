@@ -350,7 +350,7 @@ public:
     enum Type
     {
         TYPE_UNKNOWN = 0,
-        TYPE_NULL = 1,
+        TYPE_CONSTRAINT = 1,
         TYPE_GROUP = 2,
         TYPE_USER = 4
     };

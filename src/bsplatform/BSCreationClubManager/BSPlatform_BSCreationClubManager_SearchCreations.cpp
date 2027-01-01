@@ -48,9 +48,9 @@ namespace BSPlatform
     // src: reasoned names for the synchronous request results
     enum BNetResult
     {
-        RequestRejected = 2,
-        RequestIncomplete = 4,
-        LoginRequired = 7
+        BNET_INVALID_REQUEST_ID = 2,
+        BNET_UNKNOWN_ERROR = 4,
+        BNET_NOT_LOGGED_IN = 7
     };
 
     // src: RTTI
@@ -139,7 +139,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::SearchCreations(
     const BSSearchParams& arSearchParams, CreationArray& arCreationsOut)
 {
     static const size_t creationSize = 0x108; // src: reasoned from the element stride
-    BNetResult eresult = RequestIncomplete;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
 
     auto* creation = static_cast<unsigned char*>(arCreationsOut.data);
     if (creation)
@@ -167,8 +167,8 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::SearchCreations(
             pParent->FlushRequest(uirequestId);
             return eresult;
         }
-        return RequestRejected;
+        return BNET_INVALID_REQUEST_ID;
     }
 
-    return LoginRequired;
+    return BNET_NOT_LOGGED_IN;
 }

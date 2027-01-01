@@ -45,7 +45,7 @@ struct MemoryContextScope {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kReshow, kHide };
-enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
+enum UI_MESSAGE_RESULTS { UIMR_HANDLED, UIMR_IGNORE, UIMR_PASS_ON };
 
 class IUIMessageData {
 public:
@@ -406,7 +406,7 @@ public:
 // src: PC_PDB_2019 0x140bc7d60
 UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS eResult = kHandled;
+    UI_MESSAGE_RESULTS eResult = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kShow:
         TerminalMenu_InitMenu(this, arMessage.QData());
@@ -427,7 +427,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
         if (TerminalMenuUtils_pHolotapeMovie) {
             if (uiMovie->GetVisible()) {
                 TerminalMenu_SwapMovies(this, *TerminalMenuUtils_pHolotapeMovie, *uiMovie);
-                eResult = kIgnore;
+                eResult = UIMR_IGNORE;
             } else {
                 TerminalMenu_SwapMovies(this, *uiMovie, *TerminalMenuUtils_pHolotapeMovie);
             }

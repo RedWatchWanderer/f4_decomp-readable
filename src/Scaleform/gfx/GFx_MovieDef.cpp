@@ -5259,7 +5259,7 @@ class MovieDataDef : public TimelineDef, public ResourceReport
 public:
     enum MovieDataType
     {
-        MovieDataType_Default
+        MT_Empty
     };
 
     MovieDataDef(const ResourceKey& creationKey, MovieDataType mtype, const char* purl,

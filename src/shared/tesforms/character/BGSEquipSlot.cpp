@@ -454,8 +454,8 @@ namespace ns_BGSEquipSlot_GetBaseSlotIndex {
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 class BGSEquipSlot;
@@ -482,7 +482,7 @@ struct BaseSlotIndexFunctor
     ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
         ++*puiIndex;
-        return apSlot != *ppEquipSlot ? kContinue : kStop;
+        return apSlot != *ppEquipSlot ? Continue : Stop;
     }
 
     unsigned int* puiIndex;
@@ -506,13 +506,13 @@ public:
     {
         if (!ParentSlotA.empty())
         {
-            ForEachResult eResult = kContinue;
+            ForEachResult eResult = Continue;
             BGSEquipSlot** it = ParentSlotA.begin();
             BGSEquipSlot** itEnd = ParentSlotA.end();
             for (; it != itEnd; ++it)
             {
                 eResult = BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(*it, arFlag, arFunctor);
-                if (eResult != kContinue)
+                if (eResult != Continue)
                 {
                     break;
                 }
@@ -530,7 +530,7 @@ unsigned int BGSEquipSlot::BGSEquipSlot_GetBaseSlotIndex(const BGSEquipSlot* apE
     kFunctor.puiIndex = &uiindex;
     kFunctor.ppEquipSlot = &apEquipSlot;
     SlotFlag kFlag = SlotFlag();
-    if (ForEachBaseSlot(kFlag, kFunctor) == kStop)
+    if (ForEachBaseSlot(kFlag, kFunctor) == Stop)
     {
         return uiindex - 1;
     }
@@ -682,8 +682,8 @@ uint32_t BGSEquipSlot::BGSEquipSlot_GetSlotCount()
 namespace ns_BGSEquipSlot_GetSlotIndex {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 class BGSEquipSlot;
@@ -725,13 +725,13 @@ public:
     {
         if (ParentSlotA.iSize != 0 && (uiFlags & 1) == 0)
         {
-            ForEachResult eResult = kContinue;
+            ForEachResult eResult = Continue;
             BGSEquipSlot** it = ParentSlotA.begin();
             BGSEquipSlot** itEnd = ParentSlotA.end();
             for (; it != itEnd; ++it)
             {
                 eResult = BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(*it, arFlag, arFunctor);
-                if (eResult != kContinue)
+                if (eResult != Continue)
                 {
                     break;
                 }
@@ -739,7 +739,7 @@ public:
             return eResult;
         }
         arFunctor.uiindex[0] = arFunctor.uiindex[0] + 1;
-        return this == *arFunctor.apEquipSlot ? kStop : kContinue;
+        return this == *arFunctor.apEquipSlot ? Stop : Continue;
     }
 };
 
@@ -750,7 +750,7 @@ unsigned int BGSEquipSlot::BGSEquipSlot_GetSlotIndex(const BGSEquipSlot* apEquip
     kFunctor.uiindex = &uiindex;
     kFunctor.apEquipSlot = &apEquipSlot;
     SlotFlag kFlag = SlotFlag();
-    if (ForEachBaseSlot(kFlag, kFunctor) == kStop)
+    if (ForEachBaseSlot(kFlag, kFunctor) == Stop)
     {
         return uiindex - 1;
     }
@@ -806,8 +806,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -858,11 +858,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachParent(F& f) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (BGSEquipSlot** it = ParentSlotA.begin(), **e = ParentSlotA.end(); it != e; ++it)
         {
             result = f(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -897,8 +897,8 @@ BSContainer::ForEachResult Lambda::BGSEquipSlot_lambda_5ff2689f_operator_call(BG
     {
         result = (BSContainer::ForEachResult)!apForm->GetFlag4();
     }
-    apForm->SetFlag4(result == BSContainer::kStop);
-    return BSContainer::kContinue;
+    apForm->SetFlag4(result == BSContainer::Stop);
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSEquipSlot_lambda_5ff2689f_operator_call
 
@@ -1295,8 +1295,8 @@ namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe {
 
 enum ForEachResult : int
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct BGSEquipSlot;
@@ -1337,7 +1337,7 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
     if (ParentSlotA.iSize != 0)
     {
         const BSTArray_BGSEquipSlot_ptr* pArray = &ParentSlotA;
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         BGSEquipSlot* const* pBegin = 0;
         if (pArray->iSize)
             pBegin = pArray->pBuffer;
@@ -1349,7 +1349,7 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
         for (; pIter != pEnd; ++pIter)
         {
             eResult = BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(*pIter, &kFunctor, arFunctor);
-            if (eResult != kContinue)
+            if (eResult != Continue)
                 break;
         }
         return eResult;
@@ -1365,8 +1365,8 @@ struct lambda_ca0843d6 { unsigned int* uicount; };   // the members used here
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct BGSEquipSlot;
@@ -1403,7 +1403,7 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(const lambda_ca0843d6* arFunctor) co
     if (ParentSlotA.iSize != 0)
     {
         const BSTArray_BGSEquipSlot_ptr* pArray = &ParentSlotA;
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         BGSEquipSlot* const* pBegin = 0;
         if (pArray->iSize)
             pBegin = pArray->pBuffer;
@@ -1415,14 +1415,14 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(const lambda_ca0843d6* arFunctor) co
         for (; pIter != pEnd; ++pIter)
         {
             eResult = BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(*pIter, &kFunctor, arFunctor);
-            if (eResult != kContinue)
+            if (eResult != Continue)
                 break;
         }
         return eResult;
     }
     uint32_t* pIndex = reinterpret_cast<uint32_t*>(arFunctor->uicount);
     ++*pIndex;
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ca0843d6
 
@@ -1432,8 +1432,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1455,7 +1455,7 @@ struct CountBaseSlotFunctor
     BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
         ++uiindex;
-        return (apSlot != apEquipSlot) ? BSContainer::kContinue : BSContainer::kStop;
+        return (apSlot != apEquipSlot) ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -1497,7 +1497,7 @@ BSContainer::ForEachResult BGSEquipSlot::ForEachBaseSlot(const CheckSlotFunctor&
 {
     if (ParentSlotA.size != 0)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BGSEquipSlot* const* it = ParentSlotA.begin();
         BGSEquipSlot* const* last = ParentSlotA.end();
         for (; it != last; ++it)
@@ -1505,7 +1505,7 @@ BSContainer::ForEachResult BGSEquipSlot::ForEachBaseSlot(const CheckSlotFunctor&
             if (arCheckSlotFunctor(*it))
             {
                 eResult = (*it)->ForEachBaseSlot(arCheckSlotFunctor, arFunctor);
-                if (eResult != BSContainer::kContinue)
+                if (eResult != BSContainer::Continue)
                 {
                     break;
                 }

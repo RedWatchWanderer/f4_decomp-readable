@@ -4972,7 +4972,7 @@ struct hknpCollisionQueryType
     {
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 struct hkcdRayQueryFlags { enum Enum {}; };
@@ -6534,7 +6534,7 @@ struct hknpCollisionQueryType
     {
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 struct hkcdRayQueryFlags { enum Enum {}; };

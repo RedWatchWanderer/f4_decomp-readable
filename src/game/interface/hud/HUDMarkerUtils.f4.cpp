@@ -329,7 +329,7 @@ extern void ArrayQuickSortRecursive_CompassLocationComparator(BSTArray<unsigned,
 
 enum MarkerIconTypes
 {
-    MARKER_ICON_LOCATION = 5
+    MIT_MARKER_LOCATIONS = 5
 };
 enum VisitAction
 {
@@ -451,7 +451,7 @@ void CalculateCompassMarkersFunctor::UpdateLocationMarkers()
         if (spmarker.m_pObject && !TestFlag(spmarker.m_pObject, 11) && TESObjectREFR_GetMapMarkerData(spmarker.m_pObject))
         {
             RefHandle h = *worldLocations.Get(CompassLocationIndices.entries()[i]);
-            CalculateCompassMarkersFunctor_CalculateCompassAngle(this, h, MARKER_ICON_LOCATION, false, false);
+            CalculateCompassMarkersFunctor_CalculateCompassAngle(this, h, MIT_MARKER_LOCATIONS, false, false);
         }
     }
 }
@@ -593,9 +593,9 @@ extern void PlayerCharacter_FindActorsToDisplayOnTheHUD(PlayerCharacter *self);
 extern bool ActorUtils_IsReconScopeTarget(const Actor &arActor);
 
 enum MarkerIconTypes {
-  MARKER_ICON_ENEMY = 4,
-  MARKER_ICON_HOMING = 6,
-  MARKER_ICON_RECON = 10
+  MIT_MARKER_ENEMY = 4,
+  MIT_MARKER_ENEMY_TARGETED = 6,
+  MIT_MARKER_RECON = 10
 };
 class CalculateCompassMarkersFunctor {
 public:
@@ -618,13 +618,13 @@ void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
     if (spActor.m_pObject) {
       bool bRecon = ActorUtils_IsReconScopeTarget(*spActor.m_pObject);
       CalculateCompassAngle(hActor,
-                            bRecon ? MARKER_ICON_RECON : MARKER_ICON_ENEMY,
+                            bRecon ? MIT_MARKER_RECON : MIT_MARKER_ENEMY,
                             bRecon, true);
     }
   });
   ObjectRefHandle hHoming = pPlayer_2->hHomingTarget;
   if (hHoming.iBits != BSUntypedPointerHandle_21_5_hNull.iBits)
-    CalculateCompassAngle(hHoming, MARKER_ICON_HOMING, true, true);
+    CalculateCompassAngle(hHoming, MIT_MARKER_ENEMY_TARGETED, true, true);
 }
 }   // namespace ns_CalculateCompassMarkersFunctor_UpdateEnemyMarkers
 
@@ -876,9 +876,9 @@ public:
 // src: reasoned name (the values used here)
 enum MarkerIconTypes
 {
-    MARKER_ICON_QUEST = 1,
-    MARKER_ICON_QUEST_DOOR = 2,
-    MARKER_ICON_QUEST_ENEMY = 5
+    MIT_MARKER_QUEST = 1,
+    MIT_MARKER_QUEST_DOOR = 2,
+    MIT_MARKER_LOCATIONS = 5
 };
 
 // src: PC_PDB_2019 (CalculateCompassMarkersFunctor)
@@ -900,8 +900,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -920,10 +920,10 @@ struct lambda_a1f1457ea9b2191ce6ebf992608a68a1
 BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
     const TESQuestTarget::REF_DATA* apData) const
 {
-    MarkerIconTypes eType = MARKER_ICON_QUEST;
+    MarkerIconTypes eType = MIT_MARKER_QUEST;
     if (apData->_TeleportPath_Doors_iSize != 0) {
         // A target with references of its own is shown as a door marker.
-        eType = MARKER_ICON_QUEST_DOOR;
+        eType = MIT_MARKER_QUEST_DOOR;
     } else {
         // Look the target reference up.
         // Q14: the lookup goes through an inline helper whose pointer is copied into the owning holder; a single
@@ -938,7 +938,7 @@ BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
             BGSKeyword* pEnemyKeyword =
                 (BGSKeyword*)rManager.objectArray[BGSDefaultObjectManager::kQuestTargetEnemyKeyword];
             if (pKeywordForm->HasKeyword(pEnemyKeyword, 0))
-                eType = MARKER_ICON_QUEST_ENEMY;
+                eType = MIT_MARKER_LOCATIONS;
             // Until a hostile target is found, a living, conscious actor in combat with the player is one.
             if (!hostile) {
                 Actor* pActor = GetAsActor_TESForm(sptargetRef);
@@ -952,7 +952,7 @@ BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
     if (!apData->_TeleportPath_bWorldMapOnly && (apData->_TeleportPath_Doors_iSize != 0 || apData->_TeleportPath_Spaces_iSize != 0))
         __this->CalculateCompassAngle(apData->GetTrackingRef(), eType, true, hostile);
     // Go on with the next target.
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDMarkerUtils_lambda_a1f1457e_operator_call
 
@@ -1065,8 +1065,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1147,9 +1147,9 @@ BSContainer::ForEachResult lambda_e16ddf2766488de3515c3a6b5dab2970::operator()(c
     }
     // The marker is kept.
     abRemove = false;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 remove:
     abRemove = true;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HUDMarkerUtils_lambda_e16ddf27_operator_call

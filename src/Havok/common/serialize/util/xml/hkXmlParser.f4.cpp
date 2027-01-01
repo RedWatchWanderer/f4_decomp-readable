@@ -18,7 +18,7 @@ namespace ns_hkXmlParser_Characters_canonicalize {
 
 class hkXmlParser {
 public:
-    enum NodeType { START_ELEMENT, END_ELEMENT, CHARACTERS };
+    enum NodeType { INVALID, START_ELEMENT, END_ELEMENT };
 
     struct Node : public hkReferencedObject {
         NodeType type;  // 10

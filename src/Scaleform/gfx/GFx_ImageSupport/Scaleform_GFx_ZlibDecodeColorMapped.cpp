@@ -19,7 +19,7 @@ public:
 
 namespace Render {
 
-enum ImageFormat { Image_R8G8B8 = 3, Image_P8 = 9 };
+enum ImageFormat { Image_R8G8B8 = 3, Image_A8 = 9 };
 
 class Palette;
 typedef void (*CopyScanlineFunc)(unsigned char*, const unsigned char*, size_t, Palette*, void*);
@@ -77,7 +77,7 @@ bool ZlibDecodeColorMapped(const ZlibDecodeParams& params, Render::ImageData* pd
 {
     using namespace Render;
     ImageScanlineBuffer<0x300> colorMap(Image_R8G8B8, params.ColorTableSize, Image_R8G8B8);
-    ImageScanlineBuffer<0x400> sourceScanline(Image_P8, params.Width, Image_P8);
+    ImageScanlineBuffer<0x400> sourceScanline(Image_A8, params.Width, Image_A8);
     ImageScanlineBuffer<0x800> finalScanline(Image_R8G8B8, params.Width, params.Format);
 
     const int colorMapBytes = params.ColorTableSize * 3;

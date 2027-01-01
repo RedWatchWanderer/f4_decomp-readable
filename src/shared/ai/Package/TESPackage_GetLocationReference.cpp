@@ -5,16 +5,16 @@
 class Actor;
 class TESPackage;
 enum PACK_LOC_TYPE {
-  nearReference = 0,
-  nearCurrentLocation = 2,
-  nearEditorLocation = 3,
-  objectID = 4,
+  PLT_REFERENCE = 0,
+  PLT_CURRLOC = 2,
+  PLT_EDITORLOC = 3,
+  PLT_OBJECT = 4,
   PLT_TYPE = 5,
-  linkedReference = 6,
-  referenceAlias = 8,
-  locationAlias = 9,
+  PLT_LINKEDREF = 6,
+  PLT_REF_ALIAS = 8,
+  PLT_LOC_ALIAS = 9,
   PLT_EDITOR_CELL = 13,
-  collectionAlias = 14
+  PLT_REF_COLLECTION = 14
 };
 class PackageLocation {
 public:
@@ -128,22 +128,22 @@ public:
 TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
   TESObjectREFR *result = 0;
   PackageLocation *pLoc = pPackLoc;
-  if (pLoc && pLoc->GetLocType() != nearCurrentLocation) {
+  if (pLoc && pLoc->GetLocType() != PLT_CURRLOC) {
     switch (pLoc->GetLocType()) {
-    case nearReference:
+    case PLT_REFERENCE:
       if (pLoc->GetLocReference())
         result = pLoc->GetLocReference();
       break;
-    case linkedReference:
+    case PLT_LINKEDREF:
       if (apActor && apActor->GetLinkedRef(0))
         result = apActor->GetLinkedRef(0);
       break;
-    case nearEditorLocation:
+    case PLT_EDITORLOC:
     case PLT_EDITOR_CELL:
       if (apActor)
         result = apActor;
       break;
-    case objectID:
+    case PLT_OBJECT:
     case PLT_TYPE:
       if (apActor && apActor->pCurrentProcess &&
           AIProcess_GetPackageThatIsRunning_2(apActor->pCurrentProcess) == this) {
@@ -154,20 +154,20 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
           result = apActor;
       }
       break;
-    case locationAlias:
-    case referenceAlias:
-    case collectionAlias: {
+    case PLT_LOC_ALIAS:
+    case PLT_REF_ALIAS:
+    case PLT_REF_COLLECTION: {
       TESQuest *pquest = pOwnerQuest;
       SmartPtr spref;
       if (pquest) {
-        if (pLoc->GetLocType() == locationAlias) {
+        if (pLoc->GetLocType() == PLT_LOC_ALIAS) {
           BGSLocation *ploc = pquest->GetAliasedLoc(pLoc->uiAliasID);
           if (ploc) {
             RefHandle marker = ploc->hWorldLocMarker;
             ResolveHandle(&marker.handle, spref);
             result = spref.m_pObject;
           }
-        } else if (pLoc->GetLocType() == collectionAlias) {
+        } else if (pLoc->GetLocType() == PLT_REF_COLLECTION) {
           ResolveHandle(
               pquest
                   ->GetAliasCollectionRef(pLoc->uiAliasID,
@@ -175,7 +175,7 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
                   .Raw(),
               spref);
           result = spref.m_pObject;
-        } else if (pLoc->GetLocType() == referenceAlias) {
+        } else if (pLoc->GetLocType() == PLT_REF_ALIAS) {
           ResolveHandle(pquest->GetAliasedRef(pLoc->uiAliasID).Raw(),
                                   spref);
           result = spref.m_pObject;

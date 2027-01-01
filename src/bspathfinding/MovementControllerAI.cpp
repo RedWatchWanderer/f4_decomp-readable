@@ -1223,8 +1223,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        ForEachResult_Continue = 1,
-        ForEachResult_Stop = 2
+        Continue = 1,
+        SkipChildren = 2
     };
 }
 
@@ -1275,13 +1275,13 @@ template<class F1, class F2, class T>
 bool MovementControllerAI::ForEachAgentMapping(F1& arMappingFunctor, F2& arModifyFunctor,
                                                BSScrapArray<T> const& arMappingArray)
 {
-    BSContainer::ForEachResult result = BSContainer::ForEachResult_Continue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     unsigned int i = 0;
     if (arMappingArray.iSize > 0)
     {
         do
         {
-            if (result != BSContainer::ForEachResult_Continue)
+            if (result != BSContainer::Continue)
                 break;
             unsigned int idxTmp = i;
             T const* pBase = arMappingArray.pBuffer;
@@ -1295,7 +1295,7 @@ bool MovementControllerAI::ForEachAgentMapping(F1& arMappingFunctor, F2& arModif
             ++i;
         } while (i < arMappingArray.iSize);
     }
-    return result == BSContainer::ForEachResult_Continue;
+    return result == BSContainer::Continue;
 }
 
 typedef unsigned int MappingFn(BSTTuple<unsigned int, unsigned int> const&);
@@ -1653,8 +1653,8 @@ namespace ns_MovementControllerAI_ForEachArbiterMapping_BSContainer {
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1701,13 +1701,13 @@ public:
     bool ForEachArbiterMapping(MappingFunctor& arMappingFunctor, ModifyFunctor& arModifyFunctor,
                                BSScrapArray<T> const& arMappingArray)
     {
-        BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;
+        BSContainer::ForEachResult result = BSContainer::ForEachResult::Continue;
         for (uint32_t i = 0; i < arMappingArray.size(); i++) {
-            if (result != BSContainer::ForEachResult::kContinue)
+            if (result != BSContainer::ForEachResult::Continue)
                 break;
             result = arModifyFunctor(spArbitersA[arMappingFunctor(arMappingArray.begin()[i])]);
         }
-        return result == BSContainer::ForEachResult::kContinue;
+        return result == BSContainer::ForEachResult::Continue;
     }
 
     uint64_t qwRefCount;      // 0x00
@@ -2878,8 +2878,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        ForEachResult_Continue = 1,
-        ForEachResult_Stop = 2
+        Continue = 1,
+        SkipChildren = 2
     };
 }
 
@@ -2972,7 +2972,7 @@ BSContainer::ForEachResult AddAgentToArbiters::operator()(MovementAgent* apAgent
         ((void (*)(void*, ActiveAgentSmartPtr*))(*(void***)obj)[0x78 / 8])(obj, &attachAgent);
     }
     releaseAgent(attachAgent.spAgent);
-    return BSContainer::ForEachResult_Continue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AddAgentToArbiters_operator_call
 

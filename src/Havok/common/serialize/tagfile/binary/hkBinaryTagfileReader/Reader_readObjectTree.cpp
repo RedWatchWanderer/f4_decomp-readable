@@ -60,7 +60,7 @@ class hkIArchive : public hkReferencedObject {
 };
 namespace hkBinaryTagfile {
 enum TagType {
-    TAG_INVALID = -1,
+    TAG_EOF = -1,
     TAG_FILE_INFO = 1,
     TAG_METADATA,
     TAG_OBJECT,
@@ -121,7 +121,7 @@ hkDataObject Reader::readObjectTree() {
         }
         return hkDataObject();
     }
-    for (TagType tag = static_cast<TagType>(readInt()); tag != TAG_INVALID;
+    for (TagType tag = static_cast<TagType>(readInt()); tag != TAG_EOF;
          tag = static_cast<TagType>(readInt())) {
         switch (tag) {
         case TAG_FILE_INFO:

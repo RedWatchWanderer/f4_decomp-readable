@@ -371,8 +371,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -468,9 +468,9 @@ struct lambda_e672c220885e0534a75da60652580110
 template <class F>
 BSContainer::ForEachResult NiNode::ForEachChild(const F& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     unsigned int uicurChild = 0;
-    while (eResult == BSContainer::kContinue && uicurChild < m_kChildren.GetSize())
+    while (eResult == BSContainer::Continue && uicurChild < m_kChildren.GetSize())
     {
         NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
         if (pchild)
@@ -489,19 +489,19 @@ inline BSContainer::ForEachResult lambda_e672c220885e0534a75da60652580110::opera
 {
     const unsigned __int64 uiFlags = apChild->uiFlags;
     if (!IsFlagSet(uiFlags, 11) && apChild->kWorldBound.fRadius == 0.0f)
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     if (uiFlags & 1)
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
 
     if (apChild->IsGeometry())
     {
         __this->AddP1(reinterpret_cast<BSGeometry*>(apChild), apChild->kWorldBound, false, false, false, rpSubGroup);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     NiNode* pNode = apChild->IsNode();
     if (!pNode)
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
 
     if (pNode->GetFlag14())
     {
@@ -513,13 +513,13 @@ inline BSContainer::ForEachResult lambda_e672c220885e0534a75da60652580110::opera
             else
                 pFadeNode->OnVisibleFadeInOnly();
             __this->AddP1FadeNode(pFadeNode, rpSubGroup);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     }
 
     CullingJob::SubGroup* pSubGroup = rpSubGroup;
     lambda_e672c220885e0534a75da60652580110 kChildren = { __this, pSubGroup };
     pNode->ForEachChild(kChildren);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_e672c220

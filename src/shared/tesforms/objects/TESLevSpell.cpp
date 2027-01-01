@@ -160,7 +160,7 @@ namespace MagicSystem
 {
     enum School
     {
-        kSchoolNone = 0
+        ALTERATION = 0
     };
 }
 

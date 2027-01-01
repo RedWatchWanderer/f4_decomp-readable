@@ -1364,8 +1364,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -1410,10 +1410,10 @@ namespace
                 if (!_stricmp(pName, apForm->GetFormEditorID()))
                 {
                     pFound = apForm;
-                    return BSContainer::kStop;
+                    return BSContainer::Stop;
                 }
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
 
         BSFixedString sName;   // 0x00
@@ -1443,7 +1443,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, Functor& arFunc)
     BSTArray<TESForm*>& rForms = pFormArrayA[aeType];
     for (BSTArray<TESForm*>::iterator it = rForms.begin(), itEnd = rForms.end(); it != itEnd; ++it)
     {
-        if (arFunc(*it) == BSContainer::kStop)
+        if (arFunc(*it) == BSContainer::Stop)
             break;
     }
 }
@@ -1629,8 +1629,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1649,12 +1649,12 @@ public:
 // src: PC_PDB_2019 0x140d1c9e0
 BSContainer::ForEachResult FindImpactEffectFunctor::operator()(TESForm* apForm)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const char* pWantedID = strEditorID.QString();
     if (_stricmp(pWantedID, apForm->GetFormEditorID()) == 0)
     {
         pFoundForm = apForm;
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
     }
     return eResult;
 }

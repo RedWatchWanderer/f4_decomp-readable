@@ -12,8 +12,8 @@
 // What an event sink tells its source after handling an event.
 enum BSEventNotifyControl
 {
-    BSEVENTNOTIFY_CONTINUE = 0,
-    BSEVENTNOTIFY_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 // The form type of a door (the DOOR record).  src: modding community
@@ -136,5 +136,5 @@ BSEventNotifyControl DoorObstacleAdapter::ProcessEvent(const TESOpenCloseEvent& 
             DynamicNavmesh::QInstance().UpdateNavmeshTransformsForObject(arEvt.pRef, parentXF, Workshop::GetNavmeshLayer(arEvt.pRef));
         }
     }
-    return BSEVENTNOTIFY_CONTINUE;
+    return Continue;
 }

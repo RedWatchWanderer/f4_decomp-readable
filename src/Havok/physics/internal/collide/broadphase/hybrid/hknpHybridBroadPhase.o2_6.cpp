@@ -40,7 +40,7 @@ struct hknpHybridTree { unsigned char pad[0x28]; int m_numLeaves; };
 
 class hknpBroadPhase {
 public:
-    enum UpdateMode { UPDATE_DEFAULT, UPDATE_ALL };
+    enum UpdateMode { UPDATE_DYNAMIC, UPDATE_ALL };
     virtual ~hknpBroadPhase();
     virtual void addBodies();
     virtual void removeBodies();

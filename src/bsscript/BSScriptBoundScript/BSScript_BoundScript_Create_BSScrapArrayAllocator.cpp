@@ -60,7 +60,7 @@ namespace BSScript
     public:
         enum DiffType
         {
-            DIFF_NONE = 0
+            DIFF_ADD = 0
         };
 
         // src: PC_PDB_2019 (BoundScript::PropertySetting, 32 bytes)

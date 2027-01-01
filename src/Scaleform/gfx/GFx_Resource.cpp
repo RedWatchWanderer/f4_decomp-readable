@@ -525,8 +525,8 @@ class ResourceWeakLib {
 public:
     struct ResourceNode {
         enum NodeType {
-            Node_Resolver,
-            Node_Resource
+            Node_Resource,
+            Node_Resolver
         };
 
         struct HashOp {};
@@ -2181,9 +2181,9 @@ namespace Scaleform
             enum ResolveState
             {
                 RS_Unbound,
-                RS_Waiting,
                 RS_Available,
-                RS_Error
+                RS_WaitingResolve,
+                RS_NeedsResolve
             };
 
             class ResourceSlot : public RefCountImplCore

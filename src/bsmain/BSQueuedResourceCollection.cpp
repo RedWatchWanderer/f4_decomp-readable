@@ -222,9 +222,9 @@ enum BS_TASK_STATE
 {
     BS_TASK_STATE_PENDING = 0,
     BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_LOCKED = 3,
-    BS_TASK_STATE_FINISHING = 4,
-    BS_TASK_STATE_FINISHED = 5,
+    BS_TASK_STATE_RUNNING = 3,
+    BS_TASK_STATE_FINISHED = 4,
+    BS_TASK_STATE_COMPLETED = 5,
 };
 
 class IOManager
@@ -340,13 +340,13 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
     bool bresult = QQueueing();
     if (!bresult &&
         (eoldState == BS_TASK_STATE_PENDING || eoldState == BS_TASK_STATE_QUEUED) &&
-        _InterlockedCompareExchange((VolatileLong*)&eState, BS_TASK_STATE_LOCKED, eoldState) == eoldState) {
+        _InterlockedCompareExchange((VolatileLong*)&eState, BS_TASK_STATE_RUNNING, eoldState) == eoldState) {
         _mm_mfence();
         if (DoGetBusyHandleCount() == 0 && CanCompleteOnCurrentThread()) {
             uiBusyCount = 0;
-            eState = BS_TASK_STATE_FINISHING;
-            CheckFinished();
             eState = BS_TASK_STATE_FINISHED;
+            CheckFinished();
+            eState = BS_TASK_STATE_COMPLETED;
             if (eoldState == BS_TASK_STATE_QUEUED)
                 pIOManager_2->RemoveTask(this);
         } else {

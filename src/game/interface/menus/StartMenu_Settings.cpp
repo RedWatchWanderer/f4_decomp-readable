@@ -150,8 +150,8 @@ public:
 // What a visitor returns.  src: PC_PDB_2019 (enum name BSContainer::ForEachResult); values src: reasoned
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -205,7 +205,7 @@ public:
     {
         FormArray& forms = formArrays[type];
         for (FormArray::iterator it = forms.begin(), end = forms.end(); it != end; ++it) {
-            if (*it && functor(*it) == BSContainer::kStop) {
+            if (*it && functor(*it) == BSContainer::Stop) {
                 break;
             }
         }
@@ -457,8 +457,8 @@ public:
 // What a visitor returns.  src: PC_PDB_2019 (enum name BSContainer::ForEachResult); values src: reasoned
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -496,7 +496,7 @@ BSContainer::ForEachResult nsStartMenu_Settings::MarkAsShownFunctor::operator()(
         entry.SetMember("defaultVal", Scaleform::GFx::Value(defaultVolume));
         rEntryList.PushBack(entry);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_nsStartMenu_Settings_MarkAsShownFunctor_operator_call
 #pragma pop_macro("SF_INLINE")

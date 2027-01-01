@@ -1261,7 +1261,7 @@ class BGSHeadPart
 public:
     enum HeadPartType
     {
-        kTypeMisc = 0,
+        HeadPartMisc = 0,
     };
 };
 
@@ -2033,7 +2033,7 @@ struct NiPoint3 {
 extern NiPoint3 NiPoint3_ZERO;
 namespace BGSCharacterMorph {
 enum Axis {
-  PosX, PosY, PosZ, RotX, RotY, RotZ, ScaleX, ScaleY, ScaleZ
+  Axis_PosX, Axis_PosY, Axis_PosZ, Axis_RotX, Axis_RotY, RotZ, Axis_ScaleX, Axis_ScaleY, Axis_ScaleZ
 };
 struct Transform {
   NiPoint3 kPosition, kRotation, kScale;
@@ -2132,27 +2132,27 @@ void BGSChargenUtils::SetFacialBoneRegionValue(unsigned auiID, Axis aeAxis,
     Transform ktransform;
     pTargetNPC->GetFacialBoneRegionTransform(auiID, ktransform);
     switch (aeAxis) {
-    case PosX:
+    case Axis_PosX:
       ktransform.kPosition.x = afValue;
       break;
-    case PosY:
+    case Axis_PosY:
       ktransform.kPosition.y = afValue;
       break;
-    case PosZ:
+    case Axis_PosZ:
       ktransform.kPosition.z = afValue;
       break;
-    case RotX:
+    case Axis_RotX:
       ktransform.kRotation.x = afValue;
       break;
-    case RotY:
+    case Axis_RotY:
       ktransform.kRotation.y = afValue;
       break;
     case RotZ:
       ktransform.kRotation.z = afValue;
       break;
-    case ScaleX:
-    case ScaleY:
-    case ScaleZ:
+    case Axis_ScaleX:
+    case Axis_ScaleY:
+    case Axis_ScaleZ:
       ktransform.kScale.x = afValue;
       break;
     }
@@ -2898,8 +2898,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3013,8 +3013,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -6366,7 +6366,7 @@ public:
 };
 class BGSChargenUtils {
 public:
-  enum UndoType { Weight, Bone, HairColor, Hair, FacialHair, Tint, SkinTone, Sliders };
+  enum UndoType { UNDO_WEIGHT, UNDO_SCULPT, UNDO_HAIRCOLOR, UNDO_HAIRSTYLE, UNDO_BEARD, UNDO_DETAILS, UNDO_COLOR, UNDO_MORPHS };
   struct UndoData {
     struct Vec3 {
       float x, y, z;
@@ -6419,14 +6419,14 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
   arData.eType = aeType;
   arData.uiTargetID = auiTargetRegion;
   switch (aeType) {
-  case Weight: {
+  case UNDO_WEIGHT: {
     const TESNPC *npc = pTargetNPC;
     arData.kWeight.x = npc->MorphWeight.thin;
     arData.kWeight.y = npc->MorphWeight.muscular;
     arData.kWeight.z = npc->MorphWeight.large;
     break;
   }
-  case Bone: {
+  case UNDO_SCULPT: {
     BGSCharacterMorph_Transform ktransform;
     TESNPC_GetFacialBoneRegionTransform(pTargetNPC, auiTargetRegion, &ktransform);
     arData.uiTargetID = auiTargetRegion;
@@ -6440,16 +6440,16 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
     TESNPC_CopyMorphSlidersTo(pTargetNPC, arData.MorphSliderValues);
     break;
   }
-  case HairColor:
+  case UNDO_HAIRCOLOR:
     arData.uiFeatureIndex = BGSChargenUtils_GetHairColorIndex(this);
     break;
-  case Hair:
+  case UNDO_HAIRSTYLE:
     arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, BGSHeadPart::HeadPartHair);
     break;
-  case FacialHair:
+  case UNDO_BEARD:
     arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, BGSHeadPart::HeadPartFacialHair);
     break;
-  case Tint: {
+  case UNDO_DETAILS: {
     void *ptintingData = &rTargetActor == TESObjectREFR_pPlayerRefr ? pPlayer_2->tintEntries : pTargetNPC->pTintingData;
     if (ptintingData)
       BGSCharacterTint_Entries_CopyFrom(&arData.kTintEntries, ptintingData);
@@ -6457,7 +6457,7 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
       BGSCharacterTint_Entries_Clear(&arData.kTintEntries);
     break;
   }
-  case SkinTone: {
+  case UNDO_COLOR: {
     const unsigned region = BGSChargenUtils_GetFacialRegionFromHeadPartType(this, BGSHeadPart::HeadPartEyes);
     if (arData.uiTargetID == region)
       arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, BGSHeadPart::HeadPartEyes);
@@ -6465,7 +6465,7 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
       arData.uiFeatureIndex = BGSChargenUtils_GetSkinToneColorIndex(this);
     break;
   }
-  case Sliders:
+  case UNDO_MORPHS:
     TESNPC_CopyMorphSlidersTo(pTargetNPC, arData.MorphSliderValues);
     break;
   }
@@ -6576,9 +6576,9 @@ void PlayerCharacter_SetTintingData(void* player, uint32_t index, float weight, 
 class BGSChargenUtils {
 public:
     enum UndoType {
-        kWeightType = 0,
-        kHairColorType = 2,
-        kMorphSlidersType = 7
+        UNDO_WEIGHT = 0,
+        UNDO_HAIRCOLOR = 2,
+        UNDO_MORPHS = 7
     };
 
     struct UndoData {
@@ -6615,7 +6615,7 @@ void BGSChargenUtils_SetSkinToneColorIndex(BGSChargenUtils* handler, uint32_t va
 void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
 {
     switch (arData.eType) {
-    case kWeightType: {
+    case UNDO_WEIGHT: {
         NiPoint3 kweight;
         kweight.x = arData.kWeight.x;
         kweight.y = arData.kWeight.y;
@@ -6654,7 +6654,7 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
         BSTScatterTableBase_dtor_uint_float(&compareMap.inner);
         break;
     }
-    case kHairColorType:
+    case UNDO_HAIRCOLOR:
         BGSChargenUtils_SetHairColor(this, arData.uiFeatureIndex);
         break;
     case ::BGSChargenUtils::UNDO_HAIRSTYLE:
@@ -6691,7 +6691,7 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
             BGSChargenUtils_SetSkinToneColorIndex(this, arData.uiFeatureIndex);
         }
         break;
-    case kMorphSlidersType:
+    case UNDO_MORPHS:
         TESNPC_CopyMorphSlidersFrom(pTargetNPC, arData.MorphSliderValues);
         bNeedsFullUpdate = 1;
         break;
@@ -9126,8 +9126,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -9136,7 +9136,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -9189,8 +9189,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_a826d946<Worka8
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -9211,8 +9211,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9325,8 +9325,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -9409,7 +9409,7 @@ struct ApplyMorphFunctor
     BSContainer::ForEachResult operator()(const BSFixedString& arMorph, const float& afValue) const
     {
         BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->ApplyCharGenMorphToHead(phead, __this.pTargetNPC, arMorph, afValue);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     BSFaceGenNiNode*& phead;
     const BGSChargenUtils& __this;

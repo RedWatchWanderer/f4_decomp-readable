@@ -943,10 +943,10 @@ namespace Scaleform {
 namespace Render {
 
 enum ResizeImageType {
+    ResizeNone,
     ResizeRgbToRgb,
     ResizeRgbaToRgba,
-    ResizeRgbToRgba,
-    ResizeGray
+    ResizeRgbToRgba
 };
 
 struct ImagePlane {

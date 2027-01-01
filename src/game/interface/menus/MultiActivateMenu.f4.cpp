@@ -1744,8 +1744,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1786,6 +1786,6 @@ BSEventNotifyControl BSTValueEventSource<MultiActivateUseRolloverEvent>::Process
     } else {
         requester->ProcessEvent(BSTValueEvent<MultiActivateUseRolloverEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_ProcessEvent

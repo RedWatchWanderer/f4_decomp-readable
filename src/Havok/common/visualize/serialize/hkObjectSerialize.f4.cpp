@@ -299,7 +299,7 @@ public:
 };
 class hkObjectCopier {
 public:
-  enum ObjectCopierFlagBits { NoFlags = 0 };
+  enum ObjectCopierFlagBits { FLAG_NONE = 0 };
 };
 typedef hkFlags<hkObjectCopier::ObjectCopierFlagBits, unsigned> CopierFlags;
 class hkDisplaySerializeOStream : public hkOArchive {};

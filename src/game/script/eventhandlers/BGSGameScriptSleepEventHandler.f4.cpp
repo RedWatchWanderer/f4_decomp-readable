@@ -57,8 +57,8 @@ struct BSTThreadScrapSTLAllocator
 // src: PC_PDB_2019
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -207,7 +207,7 @@ BSEventNotifyControl GameScript::SleepEventHandler::ProcessEvent(const TESSleepS
     SleepStartArgumentsFunctor functor = { &arEvt, this };
     BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> argFunctor(functor);
     EventManager.Broadcast(*spVM, sOnPlayerSleepStartEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent
 
@@ -262,8 +262,8 @@ struct TESSleepStopEvent
 // src: PC_PDB_2019
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 // src: PC_PDB_2019 (BSTEventSink<Event>)
@@ -418,7 +418,7 @@ BSEventNotifyControl GameScript::SleepEventHandler::ProcessEvent(const TESSleepS
     SleepStopArgumentsFunctor functor = { &arEvt, this };
     BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> argFunctor(functor);
     EventManager.Broadcast(*spVM, sOnPlayerSleepStopEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent
 

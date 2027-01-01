@@ -84,7 +84,7 @@ extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 class NiFile {
 public:
-    enum OpenMode { READ_ONLY, WRITE_ONLY, APPEND_ONLY, READ_WRITE };
+    enum OpenMode { READ_ONLY, WRITE_ONLY, APPEND_ONLY, READWRITE };
     virtual ~NiFile();
     virtual void v01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
     virtual uint64_t WriteImpl(const void *apBuffer, uint64_t auiBytes);

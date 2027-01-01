@@ -2384,8 +2384,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        ForEachResult_Stop = 0,
-        ForEachResult_Continue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2434,7 +2434,7 @@ extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, u
 
 BSContainer::ForEachResult BSTObjectArena::ForEach(const Functor& aFunctor) const
 {
-    BSContainer::ForEachResult eresult = BSContainer::ForEachResult_Continue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     Page* pcurr = pHead;
     uint32_t uinumObj = Size;
     Mesh* pobj = (Mesh*)pCurrHeadPos;
@@ -2442,7 +2442,7 @@ BSContainer::ForEachResult BSTObjectArena::ForEach(const Functor& aFunctor) cons
     while (uinumObj != 0)
     {
         --uinumObj;
-        if (eresult != BSContainer::ForEachResult_Continue)
+        if (eresult != BSContainer::Continue)
             break;
         hclBufferDefinition* holder = aFunctor.apBufferDefinition;
         const char* raw = holder->m_name;
@@ -2450,8 +2450,8 @@ BSContainer::ForEachResult BSTObjectArena::ForEach(const Functor& aFunctor) cons
         int len = hkStringPtr_getLength((const void*)((char*)holder + 0x10));
         if (strncmp(pobj->m_name, str, len) == 0)
             *aFunctor.pmesh = pobj;
-        eresult = (*aFunctor.pmesh == 0) ? BSContainer::ForEachResult_Continue
-                                            : BSContainer::ForEachResult_Stop;
+        eresult = (*aFunctor.pmesh == 0) ? BSContainer::Continue
+                                            : BSContainer::Stop;
         pobj = (Mesh*)((char*)pobj + 0x28);
         if ((char*)pobj >= end)
         {
@@ -2490,8 +2490,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2611,8 +2611,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey);
     }
 
@@ -2707,7 +2707,7 @@ struct FindSkeletonFunctor
         hkaSkeleton* pSkeleton = arSkeleton;
         if (!strncmp(pName, pSkeleton->m_name.cString(), pSkeleton->m_name.getLength()))
             rpFound = pSkeleton;
-        return rpFound ? BSContainer::kStop : BSContainer::kContinue;
+        return rpFound ? BSContainer::Stop : BSContainer::Continue;
     }
     hkaSkeleton*& rpFound;
     const char* pName;

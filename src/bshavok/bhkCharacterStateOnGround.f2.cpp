@@ -65,7 +65,7 @@ struct hknpShapeKey : hkHandle<hkUint32, 0xffffffff, hknpShapeKeyTag>
     __forceinline hknpShapeKey(hkUint32 v) : hkHandle<hkUint32, 0xffffffff, hknpShapeKeyTag>(v) {}
     __forceinline hknpShapeKey() {}
 };
-struct hkcdRayQueryFlags { enum Enum { ENABLE_INSIDE_HITS = 1 }; };
+struct hkcdRayQueryFlags { enum Enum { DISABLE_BACK_FACING_TRIANGLE_HITS = 1 }; };
 struct hknpCollisionQueryType { enum Enum { NONE = 0 }; };
 class hknpCollisionFilter;
 class hknpBSWorld;
@@ -158,7 +158,7 @@ inline void hkcdRay_setEndPoints(hkcdRay& ray, hkVector4fParameter start, hkVect
 class bhkPickData
 {
 public:
-    enum COLLECTOR_TYPE { CT_ALL = 0, INVALID = 3 };
+    enum COLLECTOR_TYPE { ALL_HIT = 0, INVALID = 3 };
     __forceinline bhkPickData(CFilter arFilter)
     {
         npCastQuery.m_filterData.m_materialId = 0xffff;
@@ -228,7 +228,7 @@ public:
         HK_CHARACTER_USER_STATE_3 = 8,
         HK_CHARACTER_USER_STATE_4 = 9,
         HK_CHARACTER_USER_STATE_5 = 10,
-        HK_CHARACTER_USER_STATE_6 = 11
+        HK_CHARACTER_MAX_STATE_ID = 11
     };
 
     virtual hknpCharacterStateType getType() const;
@@ -437,7 +437,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
 
     if (!arInput.QFlag(8) && !arInput.bFakeSupport &&
         (arInput.GetWantState() == arInput.Context.getState() ||
-         arInput.GetWantState() == hknpCharacterState::HK_CHARACTER_USER_STATE_6 ||
+         arInput.GetWantState() == hknpCharacterState::HK_CHARACTER_MAX_STATE_ID ||
          arInput.GetWantState() == hknpCharacterState::HK_CHARACTER_JUMPING))
     {
         hkVector4f ccpos;
@@ -495,7 +495,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
         hkVector4f delta;
         delta.setSub(curLoc, supStartLoc);
         if (delta.length<3>().getReal() > fBS2HkScaleSC_bhkCharacterStateOnGround * 64.0f ||
-            arInput.eWantState != hknpCharacterState::HK_CHARACTER_USER_STATE_6)
+            arInput.eWantState != hknpCharacterState::HK_CHARACTER_MAX_STATE_ID)
             arInput.bFakeSupport = false;
     }
 
@@ -548,7 +548,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
     arInput.OutVelocity.add(arInput.SurfaceInfo.m_surfaceVelocity);
 
     const bool bwantJumpButUnable = arInput.eWantState == hknpCharacterState::HK_CHARACTER_JUMPING && !arInput.QFlag(10);
-    if (arInput.eWantState != hknpCharacterState::HK_CHARACTER_USER_STATE_6)
+    if (arInput.eWantState != hknpCharacterState::HK_CHARACTER_MAX_STATE_ID)
         arInput.UpdateState();
     if (bwantJumpButUnable)
     {

@@ -22,7 +22,7 @@ struct MemoryContextScope
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_kContinue = 0
+    Continue = 0
 };
 
 namespace BSContainer
@@ -422,5 +422,5 @@ BSEventNotifyControl GameScript::CombatEventHandler::ProcessEvent(const TESMagic
         DispatchAndClean<Internal::MagicEffectApplyRegistrationList> aliasFunctor(rPolicy, MagicEffectApplyEvents, dispatchFunctor);
         rtarget->ForEachAlias(&aliasFunctor);
     }
-    return BSEventNotifyControl_kContinue;
+    return Continue;
 }

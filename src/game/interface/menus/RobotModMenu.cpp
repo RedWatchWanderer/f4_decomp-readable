@@ -1407,8 +1407,8 @@ bool GetPrefixForKeywordAndIndex(void* apKeyword, uint8_t acIndex, void* arPrefi
 namespace ns_RobotModMenu_lambda_1b9e4786_operator_call {
 namespace BSContainer {
 enum ForEachResult {
-	kStop = 0,
-	kContinue = 1
+	Stop = 0,
+	Continue = 1
 };
 }
 
@@ -1465,12 +1465,12 @@ BSContainer::ForEachResult OuterLambda::RobotModMenu_lambda_1b9e4786_operator_ca
 		BGSMod::Attachment::Mod* const* it = pDataHandler->ModsA.begin();
 		BGSMod::Attachment::Mod* const* itEnd = pDataHandler->ModsA.end();
 		for (; it != itEnd; ++it) {
-			if (*it && kInner.RobotModMenu_lambda_9b253986_operator_call(*it) == BSContainer::kStop)
+			if (*it && kInner.RobotModMenu_lambda_9b253986_operator_call(*it) == BSContainer::Stop)
 				break;
 		}
-		return *bretVal ? BSContainer::kStop : BSContainer::kContinue;
+		return *bretVal ? BSContainer::Stop : BSContainer::Continue;
 	}
-	return BSContainer::kStop;
+	return BSContainer::Stop;
 }
 }   // namespace ns_RobotModMenu_lambda_1b9e4786_operator_call
 
@@ -1533,7 +1533,7 @@ public:
     ExtraDataList* spExtraList;
 };
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct Entry {
     void* m_key;
@@ -1596,7 +1596,7 @@ ForEachResult Lambda::operator()(BGSMod::Attachment::Mod* apForm) const
            && !IsModListed(apForm)
            && (!this->pnode->value || BuildABot_CanModBePlacedAtIdx(*apForm, this->pnode->value->m_placementIndex));
     *this->bretVal = (unsigned char)ok;
-    return !(canBeUsedOnForm && *this->bretVal) ? kContinue : kStop;
+    return !(canBeUsedOnForm && *this->bretVal) ? Continue : Stop;
 }
 }   // namespace ns_RobotModMenu_lambda_9b253986_operator_call
 
@@ -2937,8 +2937,8 @@ class TESForm;
 
 namespace BSContainer {
     enum ForEachResult {
-        kContinue = 1,
-        kStop = 0
+        Continue = 1,
+        Stop = 0
     };
 }
 
@@ -2971,7 +2971,7 @@ typedef struct {
 BSContainer::ForEachResult Lambda::operator()(TESForm* apForm, uint32_t auiCount) const
 {
     array.Add(apForm, auiCount);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_e45f1b26_operator_call
 
@@ -5928,8 +5928,8 @@ public:
 namespace BSContainer {
 // src: PC_PDB_2019 0x140bb3850
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -5988,7 +5988,7 @@ BSContainer::ForEachResult ForEachModSlot(ModTreeNode* apModTreeNode,
 {
     BSContainer::ForEachResult result =
         static_cast<BSContainer::ForEachResult>(apModTreeNode != nullptr);
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         const unsigned int hasMods = apModTreeNode->IsModSlot();
         if (hasMods) {
             result = static_cast<BSContainer::ForEachResult>(arFunc(*apModTreeNode) && hasMods);
@@ -5998,7 +5998,7 @@ BSContainer::ForEachResult ForEachModSlot(ModTreeNode* apModTreeNode,
             if (child) {
                 result = ForEachModSlot(child, arFunc);
             }
-            if (result != BSContainer::kContinue) {
+            if (result != BSContainer::Continue) {
                 break;
             }
         }

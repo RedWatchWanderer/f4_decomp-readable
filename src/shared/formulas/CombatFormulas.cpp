@@ -622,8 +622,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -660,7 +660,7 @@ struct Unknown_Lambda {
             float& rfValue = ***pppfValue;
             rfValue = !(rfValue >= pData->AimModelData_fAimModelBaseStability) ? rfValue : pData->AimModelData_fAimModelBaseStability;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     float*** pppfValue;
@@ -679,14 +679,14 @@ public:
 template <>
 BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsigned char aeFormType, const Unknown_Lambda& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     BSAutoLock<BSSpinLock> kAutoLock(GetEquippedItemArrayLock());
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = GetEquippedItemArray();
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.pObject->ucFormType == aeFormType) {
                 eResult = arFunctor(rItem);
-                if (eResult != BSContainer::kContinue)
+                if (eResult != BSContainer::Continue)
                     break;
             }
         }

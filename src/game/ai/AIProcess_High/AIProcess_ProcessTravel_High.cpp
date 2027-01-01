@@ -123,9 +123,9 @@ class TESWorldSpace;
 
 enum SIT_SLEEP_STATE
 {
-    NORMAL = 0,
+    SIT_SLEEP_NORMAL = 0,
     SITTING = 3,
-    SLEEPING = 7,
+    SIT_SLEEP_IS_SLEEPING = 7,
     SIT_SLEEP_COUNT = 9
 };
 
@@ -172,8 +172,8 @@ enum ACTOR_LIFE_STATE
 enum FLY_STATE
 {
     FLY_STATE_NONE = 0,
-    FLY_STATE_HOVERING = 4,
-    FLY_STATE_LANDING = 5
+    FLY_STATE_LANDING = 4,
+    FLY_STATE_PERCHING = 5
 };
 
 // src: PDB layout of ActorState (size 0x10); slots 35 to 37 named from Actor's overrides
@@ -553,12 +553,12 @@ class PlayerCharacter;
 // src: PDB 1.10.155 (the gun states the actor state's nGunState holds)
 enum GUN_STATE
 {
-    GUN_STATE_DRAWN = 0,
+    GUN_STATE_NONE = 0,
     GUN_STATE_RELAXED = 1,
-    GUN_STATE_ALERT = 2,
-    GUN_STATE_FIRE_SIGHTED = 3,
-    GUN_STATE_SIGHTED = 4,
-    GUN_STATE_FIRE = 5
+    GUN_STATE_DOWN = 2,
+    GUN_STATE_ALERT = 3,
+    GUN_STATE_RELOADING = 4,
+    GUN_STATE_READY = 5
 };
 
 // src: PDB 1.10.155 (enumerators)
@@ -1691,7 +1691,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
             {
                 if (pRef && pRef->IsFurniture())
                 {
-                    if ((spcurrentFurniture == pRef && esitSleepState == SITTING) || esitSleepState == SLEEPING)
+                    if ((spcurrentFurniture == pRef && esitSleepState == SITTING) || esitSleepState == SIT_SLEEP_IS_SLEEPING)
                     {
                         if (pPackage->IsMustComplete() && !pPackage->pPackTarg)
                             pHigh->fPackageEvalTimer = 0.0f;
@@ -1701,7 +1701,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         AddToProcedureIndexRunning(apActor, 1);
                         return;
                     }
-                    if (esitSleepState == NORMAL && bNotPathing && apActor != GetPlayer() && spcurrentFurniture)
+                    if (esitSleepState == SIT_SLEEP_NORMAL && bNotPathing && apActor != GetPlayer() && spcurrentFurniture)
                     {
                         if (spcurrentFurniture->GetMarkerUsed(AIProcess_GetFurnitureMarkerID(this), true))
                         {
@@ -1845,7 +1845,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                 else if (Actor_GetCommandState(apActor) && static_cast<int>(apActor->nWeaponState) < 3)
                                 {
                                     AddToProcedureIndexRunning(apActor, 1);
-                                    if (esitSleepState == NORMAL)
+                                    if (esitSleepState == SIT_SLEEP_NORMAL)
                                         ClearFurniture(*apActor, SIT_SLEEP_COUNT);
                                     bDone = true;
                                 }
@@ -1861,7 +1861,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                     {
                                         if (abInterateindex)
                                             AddToProcedureIndexRunning(apActor, 1);
-                                        if (esitSleepState == NORMAL)
+                                        if (esitSleepState == SIT_SLEEP_NORMAL)
                                             ClearFurniture(*apActor, SIT_SLEEP_COUNT);
                                     }
                                     bDone = true;
@@ -1870,7 +1870,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                 {
                                     if (abInterateindex)
                                         AddToProcedureIndexRunning(apActor, 1);
-                                    if (esitSleepState == NORMAL)
+                                    if (esitSleepState == SIT_SLEEP_NORMAL)
                                         ClearFurniture(*apActor, SIT_SLEEP_COUNT);
                                     bDone = true;
                                 }
@@ -1884,7 +1884,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
 
                         if (!bDone)
                         {
-                            if (esitSleepState != NORMAL)
+                            if (esitSleepState != SIT_SLEEP_NORMAL)
                             {
                                 bAtLocation = true;
                             }
@@ -1942,7 +1942,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         bAtLocation = pPackage->IsActorAtSecondLocation(spTargetActor, apActor, false, fUnspecifiedRadius, false);
                     else
                         bAtLocation = pPackage->IsActorAtLocation(apActor, false, fUnspecifiedRadius, false);
-                    if (apActor->DoesFly() && apActor->nFlyState == FLY_STATE_HOVERING)
+                    if (apActor->DoesFly() && apActor->nFlyState == FLY_STATE_LANDING)
                         bAtLocation = true;
                 }
             }
@@ -1982,7 +1982,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     return;
                 }
                 if (apActor->DoesFly() && bAtLocation && pRef->IsSkyMarker() &&
-                    (apActor->nFlyState == FLY_STATE_NONE || apActor->nFlyState == FLY_STATE_LANDING))
+                    (apActor->nFlyState == FLY_STATE_NONE || apActor->nFlyState == FLY_STATE_PERCHING))
                 {
                     apActor->InitiateGetUpPackage();
                     return;
@@ -2000,7 +2000,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         TESObjectCELL* pActorCell = apActor->GetParentCell();
                         if (!pActorCell || !pActorCell->IsInterior() || pActorCell == spcurrentFurniture->GetParentCell())
                         {
-                            if (esitSleepState != SITTING && esitSleepState != SLEEPING)
+                            if (esitSleepState != SITTING && esitSleepState != SIT_SLEEP_IS_SLEEPING)
                             {
                                 if (pMiddleHigh->iAnimActionSuccess == 0)
                                 {
@@ -2030,7 +2030,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         if ((pRef && pRef->GetBaseForm()->IsHeadingMarker()) ||
                             (pPackage->GetPackageLocation() && pPackage->GetPackageLocation()->GetLocType() == PACK_LOC_NEAR_EDITOR))
                         {
-                            if (!apActor->DidPathingFail() && esitSleepState == NORMAL && (!pHigh || !pHigh->bForceRotate))
+                            if (!apActor->DidPathingFail() && esitSleepState == SIT_SLEEP_NORMAL && (!pHigh || !pHigh->bForceRotate))
                             {
                                 if (pRef)
                                     apActor->RequestRotate(pRef->data.Angle.z, fHeadingMarkerAngleTolerance_uValue_str * DEG_TO_RAD_AIProcess_High);
@@ -2119,7 +2119,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         return;
                     }
                 }
-                else if (esitSleepState == NORMAL)
+                else if (esitSleepState == SIT_SLEEP_NORMAL)
                 {
                     NiPoint3 goalLocation = NiPoint3::ZERO;
                     if (bSecondLoc)
@@ -2128,7 +2128,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         goalLocation = pPackage->GetLocationCoord(apActor);
 
                     PathingRequestPtr spRequest;
-                    if (apActor->nFlyState != FLY_STATE_NONE && apActor->nFlyState != FLY_STATE_LANDING)
+                    if (apActor->nFlyState != FLY_STATE_NONE && apActor->nFlyState != FLY_STATE_PERCHING)
                     {
                         if (!pRef->IsSkyMarker())
                         {
@@ -2210,7 +2210,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
 
             if (!bAtLocation)
             {
-                if (esitSleepState == NORMAL && !apActor->IsPathing())
+                if (esitSleepState == SIT_SLEEP_NORMAL && !apActor->IsPathing())
                 {
                     NiPointer<Actor> splocactor;
                     if (pPackage->GetPackageLocation())

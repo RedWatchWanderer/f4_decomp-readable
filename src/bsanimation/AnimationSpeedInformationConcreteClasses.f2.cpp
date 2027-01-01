@@ -20,7 +20,7 @@
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
 
 namespace AnimationSpeedInformationTypes {
-enum GraphSpeedInputResponse { kNone = 0, kExact = 1, kAdjusted = 2 };
+enum GraphSpeedInputResponse { GSIR_NO_SPEED_INFO_AVAILABLE = 0, GSIR_CAN_BE_REACHED = 1, GSIR_NEAREST_RETURNED = 2 };
 struct RequestedSpeed {
   float fRequestedSpeed;
 };
@@ -71,7 +71,7 @@ IndividualClipAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionI
     StateAdjustmentArena &arStateAdjustementToMakeA) const {
   if (!directions.size ||
       !AreDirectionsCloseEnoughToUseAsBin(afDirectionC, static_cast<const float *>(directionsData.data)[0]))
-    return AnimationSpeedInformationTypes::kNone;
+    return AnimationSpeedInformationTypes::GSIR_NO_SPEED_INFO_AVAILABLE;
   arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(fSpeed);
   if (PlaybackSpeedVariable.QLength()) {
     float fRatio = (arRequestedSpeed.fRequestedSpeed - fSpeed) / fSpeed;
@@ -79,19 +79,19 @@ IndividualClipAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionI
     if (fabsf(fRatio) < fMaxAdjustment) {
       arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(arRequestedSpeed.fRequestedSpeed);
       arStateAdjustementToMakeA.Add<const BSFixedString &, float>(PlaybackSpeedVariable, fRatio + 1.0f);
-      return AnimationSpeedInformationTypes::kExact;
+      return AnimationSpeedInformationTypes::GSIR_CAN_BE_REACHED;
     }
     arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(
         ((fRatio > 0.0f ? 1.0f : -1.0f) * fMaxAdjustment + 1.0f) * fSpeed);
     arStateAdjustementToMakeA.Add<const BSFixedString &, float>(
         PlaybackSpeedVariable, fRatio < 1.0f ? 1.0f - fMaxAdjustment : fMaxAdjustment + 1.0f);
-    return AnimationSpeedInformationTypes::kAdjusted;
+    return AnimationSpeedInformationTypes::GSIR_NEAREST_RETURNED;
   }
   if (fabsf(arRequestedSpeed.fRequestedSpeed - fSpeed) < FLT_EPSILON) {
     arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(fSpeed);
-    return AnimationSpeedInformationTypes::kExact;
+    return AnimationSpeedInformationTypes::GSIR_CAN_BE_REACHED;
   }
-  return AnimationSpeedInformationTypes::kNone;
+  return AnimationSpeedInformationTypes::GSIR_NO_SPEED_INFO_AVAILABLE;
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl
 
@@ -750,7 +750,7 @@ namespace AnimationSpeedInformationTypes
 
     enum class GraphSpeedInputResponse
     {
-        eNone = 0
+        GSIR_NO_SPEED_INFO_AVAILABLE = 0
     };
 
     struct AnimationStateAdjustment;
@@ -806,7 +806,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
     AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput,
     AdjustmentArena& arStateAdjustementToMakeA) const
 {
-    AnimationSpeedInformationTypes::GraphSpeedInputResponse response = AnimationSpeedInformationTypes::GraphSpeedInputResponse::eNone;
+    AnimationSpeedInformationTypes::GraphSpeedInputResponse response = AnimationSpeedInformationTypes::GraphSpeedInputResponse::GSIR_NO_SPEED_INFO_AVAILABLE;
     int uibinIndex = -1;
     int uibestIndex = -1;
     unsigned int ui = 0;

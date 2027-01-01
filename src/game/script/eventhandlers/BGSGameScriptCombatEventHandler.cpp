@@ -2076,9 +2076,9 @@ namespace GameScript
     {
         enum BoolFilter
         {
-            kFalse,
-            kTrue,
-            kAny
+            FILTER_DO_NOT_CARE,
+            FILTER_TRUE_ONLY,
+            FILTER_FALSE_ONLY
         };
     }
 
@@ -9607,7 +9607,7 @@ struct MagicEffectApplyFilter
 
 bool GameScript_MagicEffectApplyFilter_Save(const MagicEffectApplyFilter* apEntry, void* apArg1, void* apArg2);
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct MatchesAllFiltersFunctor
 {
@@ -9618,7 +9618,7 @@ struct MatchesAllFiltersFunctor
     ForEachResult operator()(const MagicEffectApplyFilter& arEntry) const
     {
         *allMatch = GameScript_MagicEffectApplyFilter_Save(&arEntry, arg1, arg2);
-        return *allMatch ? kContinue : kStop;
+        return *allMatch ? Continue : Stop;
     }
 };
 
@@ -9658,10 +9658,10 @@ public:
 // src: PC_PDB_2019 0x1412f70e0 (BSTArray<GameScript::MagicEffectApplyFilter>::ForEach<lambda>; placeholder name)
 ForEachResult MagicEffectApplyFilterArray::BSTArray_ForEach_MagicEffectApplyFilter(const MatchesAllFiltersFunctor& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -9680,8 +9680,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9727,7 +9727,7 @@ struct FormPassesFilterLambda
     BSContainer::ForEachResult operator()(TESForm* apForm) const
     {
         rbPasses = GameScript_SimpleFormPassesFilter(rpFilter, apForm);
-        return rbPasses ? BSContainer::kStop : BSContainer::kContinue;
+        return rbPasses ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool& rbPasses;              // 00
@@ -9737,12 +9737,12 @@ struct FormPassesFilterLambda
 template <class Func>
 void BGSListForm::ForEachIDAndItemInList(const Func& arFunc) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; i < ArrayOfForms.GetSize() && eResult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; i < ArrayOfForms.GetSize() && eResult == BSContainer::Continue; ++i)
         eResult = arFunc(ArrayOfForms[i]);
 
-    if (pScriptAddedTempFormA && eResult == BSContainer::kContinue) {
-        for (unsigned int i = 0; i < pScriptAddedTempFormA->GetSize() && eResult == BSContainer::kContinue; ++i)
+    if (pScriptAddedTempFormA && eResult == BSContainer::Continue) {
+        for (unsigned int i = 0; i < pScriptAddedTempFormA->GetSize() && eResult == BSContainer::Continue; ++i)
             eResult = arFunc(TESForm::GetFormByNumericID((*pScriptAddedTempFormA)[i]));
     }
 }
@@ -9753,7 +9753,7 @@ template void BGSListForm::ForEachIDAndItemInList<FormPassesFilterLambda>(const 
 // @f4 0x1412f7290  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0468405c {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 namespace BSScript { class Object; }
 typedef struct {} BSTSmartPointerIntrusiveRefCount;
@@ -9850,10 +9850,10 @@ void BSTScatterTableBase_ForEachImpl_lambda_0468405c(TableLocal const* tbl, Func
             } while (!done);
         }
         Entry* end2 = tbl->pTable ? tbl->pTable + tbl->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (p != end2) {
             do {
-                if (result != BSContainer::kContinue) break;
+                if (result != BSContainer::Continue) break;
                 if (p->Key.ptr != 0 && BSScript_Object_GetHandle(p->Key.ptr) == aFunctor.aObjToFind) {
                     if (BSFixedString_QLength(aFunctor.aScriptName) == 0 || BSScript_IsTypeOrParentType(aFunctor.aScriptName, p->Key.ptr)) {
                         CombineLocal blk;
@@ -9876,7 +9876,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0468405c(TableLocal const* tbl, Func
                         BSScript_ICachedErrorMessage_dtor(&msg);
                     }
                 }
-                result = BSContainer::kContinue;
+                result = BSContainer::Continue;
                 do { p += 1; } while (p < end1 && p->pNext == 0);
             } while (p != end2);
         }
@@ -10557,8 +10557,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -10678,8 +10678,8 @@ public:
     {
         ConstIterator it = begin();
         ConstIterator itEnd = end();
-        BSContainer::ForEachResult eRes = BSContainer::kContinue;
-        for (; it != itEnd && eRes == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eRes = BSContainer::Continue;
+        for (; it != itEnd && eRes == BSContainer::Continue; ++it)
         {
             eRes = aFunctor(it->first, it->second);
         }
@@ -10725,10 +10725,10 @@ namespace GameScript
     template <class T, class TFunc>
     static BSContainer::ForEachResult ForEachArray(BSTArray<T, BSTArrayHeapAllocator>& arArray, const TFunc& arFunc)
     {
-        BSContainer::ForEachResult eRes = BSContainer::kContinue;
+        BSContainer::ForEachResult eRes = BSContainer::Continue;
         BSTArrayIterator<T> it = ArrayBegin(arArray);
         BSTArrayIterator<T> itEnd = ArrayEnd(arArray);
-        for (; it != itEnd && eRes == BSContainer::kContinue; ++it)
+        for (; it != itEnd && eRes == BSContainer::Continue; ++it)
         {
             eRes = arFunc(*it);
         }
@@ -10794,13 +10794,13 @@ struct lambda_a7731ee06a55f93feffb04055243a4af
                     {
                         if (arFilter.hCauseHandle == oldHandle)
                             arFilter.hCauseHandle = newHandle;
-                        return BSContainer::kContinue;
+                        return BSContainer::Continue;
                     });
                 }
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             });
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -10874,7 +10874,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_afa2e970(BSTScatterTableBase* table,
 // @f4 0x1412f7b70  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a7fcc10d {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BSScript {
@@ -10964,7 +10964,7 @@ typedef struct {
                 }
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 } HitFilterReplaceFunctor;
 
@@ -10992,10 +10992,10 @@ public:
             } while (!done);
         }
         Entry* end2 = pTable ? pTable + uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (p != end2) {
             do {
-                if (result != BSContainer::kContinue) break;
+                if (result != BSContainer::Continue) break;
                 result = aFunctor(p->key, p->value);
                 do { p += 1; } while (p < end1 && p->next == 0);
             } while (p != end2);
@@ -11254,7 +11254,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_3cfc4638(Table* table, void* aFuncto
 // @f4 0x1412f7e50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e7abf569 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 namespace BSScript { class Object; }
 typedef struct {} BSTSmartPointerIntrusiveRefCount;
@@ -11351,10 +11351,10 @@ void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(TableLocal const* tbl, Func
             } while (!done);
         }
         Entry* end2 = tbl->pTable ? tbl->pTable + tbl->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (p != end2) {
             do {
-                if (result != BSContainer::kContinue) break;
+                if (result != BSContainer::Continue) break;
                 if (p->Key.ptr != 0 && BSScript_Object_GetHandle(p->Key.ptr) == aFunctor.aObjToFind) {
                     if (BSFixedString_QLength(aFunctor.aScriptName) == 0 || BSScript_IsTypeOrParentType(aFunctor.aScriptName, p->Key.ptr)) {
                         CombineLocal blk;
@@ -11377,7 +11377,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(TableLocal const* tbl, Func
                         BSScript_ICachedErrorMessage_dtor(&msg);
                     }
                 }
-                result = BSContainer::kContinue;
+                result = BSContainer::Continue;
                 do { p += 1; } while (p < end1 && p->pNext == 0);
             } while (p != end2);
         }
@@ -13552,8 +13552,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -13778,7 +13778,7 @@ struct HitFilterSetSaveEntryFunctor
             *pbretVal = bKeySaved && aspValue.pPtr->Save(*paSaveLoadInterface, *paHandleReaderWriter, *parStorage);
         else
             *pbretVal = bKeySaved && SaveEmptySet(*parStorage);
-        return *pbretVal ? BSContainer::kContinue : BSContainer::kStop;
+        return *pbretVal ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -13797,9 +13797,9 @@ bool SaveMap(const BSTHashMap<ObjectPtr, HitFilterSetPtr, BSTDefaultScatterTable
         MapType::const_iterator it = aMapToSave.begin();
         MapType::Entry* pEnd = aMapToSave.end();
         HitFilterSetSaveEntryFunctor saveFunctor = { &bretVal, &aSaveKeyFunctor, &aSaveLoadInterface, &aHandleReaderWriter, &arStorage };
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (; it.pCurrent != pEnd; ++it) {
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             eResult = saveFunctor(it.pCurrent->key, it.pCurrent->value);
         }
@@ -13817,8 +13817,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -14043,7 +14043,7 @@ struct MagicEffectApplyFilterSetSaveEntryFunctor
             *pbretVal = bKeySaved && aspValue.pPtr->Save(*paSaveLoadInterface, *paHandleReaderWriter, *parStorage);
         else
             *pbretVal = bKeySaved && SaveEmptySet(*parStorage);
-        return *pbretVal ? BSContainer::kContinue : BSContainer::kStop;
+        return *pbretVal ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -14062,9 +14062,9 @@ bool SaveMap(const BSTHashMap<ObjectPtr, MagicEffectApplyFilterSetPtr, BSTDefaul
         MapType::const_iterator it = aMapToSave.begin();
         MapType::Entry* pEnd = aMapToSave.end();
         MagicEffectApplyFilterSetSaveEntryFunctor saveFunctor = { &bretVal, &aSaveKeyFunctor, &aSaveLoadInterface, &aHandleReaderWriter, &arStorage };
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (; it.pCurrent != pEnd; ++it) {
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             eResult = saveFunctor(it.pCurrent->key, it.pCurrent->value);
         }
@@ -14081,8 +14081,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -14260,9 +14260,9 @@ bool SaveMap(const BSTHashMap<Key, BSTSmartPointer<Value, BSTSmartPointerIntrusi
         typedef BSTHashMap<Key, BSTSmartPointer<Value, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> MapType;
         typename MapType::const_iterator it = aMapToSave.begin();
         typename MapType::Entry* pEnd = aMapToSave.end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (; it.pCurrent != pEnd; ++it) {
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             eResult = saveFunctor(it.pCurrent->key, it.pCurrent->value);
         }
@@ -14287,8 +14287,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -14466,9 +14466,9 @@ bool SaveMap(const BSTHashMap<Key, BSTSmartPointer<Value, BSTSmartPointerIntrusi
         typedef BSTHashMap<Key, BSTSmartPointer<Value, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> MapType;
         typename MapType::const_iterator it = aMapToSave.begin();
         typename MapType::Entry* pEnd = aMapToSave.end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (; it.pCurrent != pEnd; ++it) {
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             eResult = saveFunctor(it.pCurrent->key, it.pCurrent->value);
         }
@@ -17378,7 +17378,7 @@ namespace ns_GameScript_DispatchAndClean_operator_call_HitRegistrationList {
 extern "C" const char* BGSRefAlias_CollType;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct BSFixedString {
@@ -17435,7 +17435,7 @@ namespace GameScript {
         else
             uiHandle = HandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
         GameScript_GetFromMapCallAndClear_HitRegistrationList_function(*rMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_GameScript_DispatchAndClean_operator_call_HitRegistrationList
@@ -17445,7 +17445,7 @@ namespace ns_GameScript_DispatchAndClean_operator_call_MagicEffectApplyRegistrat
 extern "C" const char* BGSRefAlias_CollType;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct BSFixedString {
@@ -17502,7 +17502,7 @@ namespace GameScript {
         else
             uiHandle = HandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
         GameScript_GetFromMapCallAndClear_MagicEffectApplyRegistrationList_function(*rMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_GameScript_DispatchAndClean_operator_call_MagicEffectApplyRegistrationList
@@ -17512,7 +17512,7 @@ namespace ns_GameScript_DispatchAndClean_operator_call_RadiationDamageRegistrati
 extern "C" const char* BGSRefAlias_CollType;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct BSFixedString {
@@ -17569,7 +17569,7 @@ namespace GameScript {
         else
             uiHandle = HandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
         GameScript_GetFromMapCallAndClear_RadiationDamageRegistrationList_function(*rMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }
 }   // namespace ns_GameScript_DispatchAndClean_operator_call_RadiationDamageRegistrationList

@@ -233,7 +233,7 @@ public:
 
 namespace DrawableImage { enum ChannelBits { CHANNEL_BITS_0 = 0 }; }
 
-namespace DisplacementMapFilterNS { enum DisplacementMode { DISPLACEMENT_MODE_0 = 0 }; }
+namespace DisplacementMapFilterNS { enum DisplacementMode { DisplacementMode_Wrap = 0 }; }
 
 class Color {
 public:

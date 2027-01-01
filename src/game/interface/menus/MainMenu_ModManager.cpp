@@ -5158,7 +5158,7 @@ public:
 
 namespace BSPlatform
 {
-    enum BNetResult { BNET_RESULT_OK };
+    enum BNetResult { BNET_SUCCESS };
     class BSUserContent
     {
     public:

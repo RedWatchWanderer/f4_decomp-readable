@@ -53,7 +53,7 @@ namespace TESObjectREFRSync {
 
 class SyncQueueObj {
 public:
-    enum SYNC_STATUS { SYNC_DONE, SYNC_WAITING, SYNC_FAILED };
+    enum SYNC_STATUS { SYNC_OK, SYNC_WAIT, SYNC_FAIL };
     virtual ~SyncQueueObj();
     unsigned int uiRefCount;
 };
@@ -76,7 +76,7 @@ private:
 SyncQueueObj::SYNC_STATUS PassengerInteraction::SyncWithMount(const NiPointer<Actor>& arspActor,
                                                               const NiPointer<Actor>& arspMount)
 {
-    SYNC_STATUS eStatus = SYNC_FAILED;
+    SYNC_STATUS eStatus = SYNC_FAIL;
     if (arspActor && arspMount) {
         NiAVObject* pmount3d = modelVirtuals(arspMount).Get3D(arspMount);
         NiAVObject* pactor3d = modelVirtuals(arspActor).Get3DForView(arspActor, false);
@@ -96,10 +96,10 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::SyncWithMount(const NiPointer<Ac
                 pmountSyncObject = pmount3d;
             if (TESObjectREFRSync::Add(arspActor, arspMount, pmountSyncObject, NiTransform_IDENTITY, false)) {
                 bSynced = true;
-                eStatus = SYNC_DONE;
+                eStatus = SYNC_OK;
             }
         } else {
-            eStatus = SYNC_WAITING;
+            eStatus = SYNC_WAIT;
         }
     }
     return eStatus;

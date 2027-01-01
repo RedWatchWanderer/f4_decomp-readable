@@ -2291,8 +2291,8 @@ namespace Scaleform
                 State_InitPending,
                 State_InitFailed,
                 State_Valid,
-                State_Dead,
-                State_Lost
+                State_Lost,
+                State_Dead
             };
 
             virtual void VSlot01();
@@ -2330,7 +2330,7 @@ namespace Scaleform
             pPrev = 0;
             pNext = 0;
             ReleaseHWTextures(true);
-            State = State_Lost;
+            State = State_Dead;
             pFormat = 0;
             ImageBase* image = pImage;
             if (image)

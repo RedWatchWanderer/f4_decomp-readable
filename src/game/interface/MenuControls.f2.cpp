@@ -34,10 +34,10 @@ class Event
 public:
     enum EventType
     {
-        None = 0,
-        MouseDown = 1,
-        MouseUp = 2,
-        MouseMove = 3,
+        Unknown = 0,
+        MouseMove = 1,
+        MouseDown = 2,
+        MouseUp = 3,
         MouseWheel = 4,
         KeyDown = 5,
         KeyUp = 6
@@ -225,7 +225,7 @@ namespace GFx {
 class Event {
 public:
     enum EventType {
-        None = 0,
+        Unknown = 0,
         MouseMove = 1,
         MouseDown = 2,
         MouseUp = 3

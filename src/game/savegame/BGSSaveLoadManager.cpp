@@ -4981,7 +4981,7 @@ namespace ns_TES_ForEachLoadedCell_lambda_79152dff {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct LoadedCellLambda
@@ -5025,7 +5025,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_79152dff(const Load
     else
     {
         result = GridCellArray_ForEachAttachedCell_lambda_79152dff(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->IsAttached())
@@ -5042,7 +5042,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class lambda_50a8b7ee28d5089266454c6919cbed2f;
 typedef lambda_50a8b7ee28d5089266454c6919cbed2f LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -5095,7 +5095,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == 8)
             result = sky->TESObjectCELL_ForEachReference_lambda_50a8b7ee(arFunc);

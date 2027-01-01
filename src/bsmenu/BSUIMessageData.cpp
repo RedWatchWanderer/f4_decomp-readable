@@ -565,7 +565,7 @@ class Event;
 }
 }
 
-enum UI_MESSAGE_TYPE { kScaleformEvent = 5 };
+enum UI_MESSAGE_TYPE { UIMT_SCALEFORM_EVENT = 5 };
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -642,7 +642,7 @@ void BSUIScaleformData::SendUIScaleformEvent(const BSFixedString& arMenuName, Sc
         std::unique_ptr<BSUIScaleformData> pdata(new BSUIScaleformData);
         if (pdata) {
             pdata->event = apEvent;
-            BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, kScaleformEvent, pdata);
+            BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(arMenuName, UIMT_SCALEFORM_EVENT, pdata);
         }
     }
 }

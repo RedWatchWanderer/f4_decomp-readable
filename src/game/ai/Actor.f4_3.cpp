@@ -364,7 +364,7 @@ private:
 
 enum SCENE_ACTOR_FLAG {
     SAF_OPTIONAL = 1,
-    kSceneActorFlag2 = 2,
+    SAF_RUN_ONLY_SCENE_PACKAGES = 2,
     SAF_NOCOMMANDSTATE = 3
 };
 
@@ -576,7 +576,7 @@ void Actor::SetCurrentScene(BGSScene* apScene)
         SetSceneDialogue(false);
         uiMoreFlags &= ~(kSceneScheduleFlag2 | kSceneScheduleFlag3);
     } else {
-        if (apScene->ComputeSceneActorFlagValue(this, kSceneActorFlag2))
+        if (apScene->ComputeSceneActorFlagValue(this, SAF_RUN_ONLY_SCENE_PACKAGES))
             uiMoreFlags |= kSceneScheduleFlag2;
         if (apScene->ComputeSceneActorFlagValue(this, SAF_NOCOMMANDSTATE))
             uiMoreFlags |= kSceneScheduleFlag3;

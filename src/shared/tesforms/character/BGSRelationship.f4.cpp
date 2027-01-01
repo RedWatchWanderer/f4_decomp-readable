@@ -45,7 +45,7 @@ extern void *operator_new(unsigned __int64);
 class BGSAssociationType;
 class BGSRelationship : public TESForm {
 public:
-  enum RELATIONSHIP_LEVEL { RL_NONE = 0 };
+  enum RELATIONSHIP_LEVEL { LOVER = 0 };
   BGSRelationship();
   static void *operator new(size_t size) { return operator_new(size); }
   static BGSRelationship *SetRelationshipLevel(TESNPC *apNPC1, TESNPC *apNPC2,

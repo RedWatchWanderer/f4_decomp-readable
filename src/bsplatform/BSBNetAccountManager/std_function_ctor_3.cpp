@@ -14,7 +14,7 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-	BNetResult_None
+	BNET_SUCCESS
 };
 
 class BSEntitlement;

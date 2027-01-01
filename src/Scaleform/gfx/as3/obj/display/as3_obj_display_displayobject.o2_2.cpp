@@ -2563,7 +2563,7 @@ public:
 class VM
 {
 public:
-    enum ErrorID { eNullPointerError = 0x40a };
+    enum ErrorID { eCheckTypeFailedError = 0x40a };
 
     class Error
     {
@@ -2623,7 +2623,7 @@ void InteractiveObject::contextMenuSet(const Value& result, const Value& value)
         }
     }
     VM& vm = GetVM();
-    vm.ThrowUninitializedError(VM::Error(VM::eNullPointerError, vm));
+    vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
 }
 
 }
@@ -5895,7 +5895,7 @@ class VM {
 public:
     enum ErrorID {
         eNullPointerError = 2007,
-        eParamMustBeChildError = 2025
+        eMustBeChildError = 2025
     };
 
     class Error {
@@ -5956,7 +5956,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer::getChil
         reinterpret_cast<const Scaleform::GFx::DisplayObjectBase*>(child->pDispObj));
     if (idx < 0) {
         VM* vm = pTraits->pVM;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, VM::Error(VM::eParamMustBeChildError, *vm));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, VM::Error(VM::eMustBeChildError, *vm));
         return;
     }
 

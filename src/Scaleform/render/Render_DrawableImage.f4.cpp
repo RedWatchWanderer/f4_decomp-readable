@@ -2273,8 +2273,8 @@ namespace Scaleform
         public:
             enum DrawableImageStateFlags
             {
-                DIState_CPUDirty = 0x01,
-                DIState_GPUDirty = 0x02
+                DIState_Mapped = 0x01,
+                DIState_MappedRead = 0x02
             };
 
             ~DrawableImage();
@@ -2301,13 +2301,13 @@ namespace Scaleform
             Interfaces rifs;
             pContext->GetRenderInterfaces(&rifs);
 
-            if (DrawableImageState & (DIState_CPUDirty | DIState_GPUDirty))
+            if (DrawableImageState & (DIState_Mapped | DIState_MappedRead))
             {
                 Lock::Locker lock(&pQueue->QueueLock);
-                if ((DrawableImageState & (DIState_CPUDirty | DIState_GPUDirty)) && pTexture)
+                if ((DrawableImageState & (DIState_Mapped | DIState_MappedRead)) && pTexture)
                 {
                     pTexture->Unmap();
-                    DrawableImageState &= ~(DIState_CPUDirty | DIState_GPUDirty);
+                    DrawableImageState &= ~(DIState_Mapped | DIState_MappedRead);
                 }
             }
 

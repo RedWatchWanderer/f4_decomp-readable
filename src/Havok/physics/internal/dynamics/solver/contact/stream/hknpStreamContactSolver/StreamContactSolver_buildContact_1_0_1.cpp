@@ -381,7 +381,7 @@ namespace hkBlockStreamBase
 
 namespace StreamContactSolver
 {
-    // Header flags follow the sibling writer specialization. MODIFIER_FUNC_MASK is our combined mask.
+    // Header flags follow the sibling writer specialization. MODIFIER_MFOLD_DATA is our combined mask.
     enum JacHeaderType
     {
         JH_DYNAMIC_STATIC = 1,
@@ -399,7 +399,7 @@ namespace StreamContactSolver
     {
         MODIFIER_MASSCHANGER = 1,
         MODIFIER_SURFACEVEL = 2,
-        MODIFIER_FUNC_MASK = 0x1c
+        MODIFIER_MFOLD_DATA = 0x1c
     };
 
     struct JacAngular
@@ -1189,7 +1189,7 @@ namespace StreamContactSolver
                 manifold->m_invInertiaAndMassFactorB.store<4, HK_IO_NATIVE_ALIGNED, HK_ROUND_TRUNCATE>(
                     inertia->m_inertiaFactorB);
             }
-            if (modTypes & MODIFIER_FUNC_MASK)
+            if (modTypes & MODIFIER_MFOLD_DATA)
             {
                 hknpStreamContactSolverTypes::JacModMfoldData* __restrict mfoldData =
                     hknpStreamContactJacobianUtil::getJacModMfoldData(jm);

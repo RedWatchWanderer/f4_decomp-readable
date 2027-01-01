@@ -42,7 +42,7 @@ class QueryExt
  public:
     enum QueryType
     {
-        QUERYTYPE_PATH = 0
+        QUERYTYPE_SHORTEST_PATH = 0
     };
 
     static size_t getMemoryRequirement(QueryType type, const Tome* tome);
@@ -51,7 +51,7 @@ class QueryExt
 // src: PDB 1.10.155 0x1428ae240 (Umbra::QueryExt::getMemoryRequirement); shape from the CK twin 0x142bd5da0
 size_t QueryExt::getMemoryRequirement(QueryType type, const Tome* tome)
 {
-    if (type != QUERYTYPE_PATH)
+    if (type != QUERYTYPE_SHORTEST_PATH)
         return 0;
     if (!tome)
         return 0;

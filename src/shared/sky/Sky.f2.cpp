@@ -164,15 +164,15 @@ public:
 class TESWeather {
 public:
     enum ColorTime {
-        CT_SUNRISE = 0,
-        CT_DAY = 1,
-        CT_SUNSET = 2,
-        CT_NIGHT = 3,
+        SUNRISE = 0,
+        DAY = 1,
+        SUNSET = 2,
+        NIGHT = 3,
         CT_EARLY_SUNRISE = 4,
-        CT_LATE_SUNRISE = 5,
-        CT_EARLY_SUNSET = 6,
-        CT_LATE_SUNSET = 7,
-        CT_COUNT = 8
+        LATE_SUNRISE = 5,
+        EARLY_SUNSET = 6,
+        LATE_SUNSET = 7,
+        NUM_TIMES = 8
     };
 
     uint64_t aHeader[455];
@@ -259,7 +259,7 @@ public:
 
 // src: PC_PDB_2019 0x14064cb40
 void Sky::GetGodraysSettings(NVGodrays::MediumSettings* apMedium, NVGodrays::PostprocessSettings* apPost) {
-    TESWeather::ColorTime timeIdx[2] = { TESWeather::CT_DAY, TESWeather::CT_SUNRISE };
+    TESWeather::ColorTime timeIdx[2] = { TESWeather::DAY, TESWeather::SUNRISE };
     float fTimeWeights[2] = { 1.0f, 0.0f };
 
     float fBeginSunset = GetBeginSunsetColors();
@@ -311,7 +311,7 @@ void Sky::GetGodraysSettings(NVGodrays::MediumSettings* apMedium, NVGodrays::Pos
                 for (uint32_t j = 0; j < 2; j++) {
                     float weight = fWeatherWeights[i] * fTimeWeights[j];
                     uint32_t uiTime = static_cast<uint32_t>(timeIdx[j]);
-                    BGSGodRays* pGodRays = (uiTime < TESWeather::CT_COUNT)
+                    BGSGodRays* pGodRays = (uiTime < TESWeather::NUM_TIMES)
                         ? pWeathers[i]->pGodRaysA[uiTime]
                         : 0;
                     if (pGodRays) {
@@ -461,10 +461,10 @@ class Sky {
 public:
     // src: reasoned names from the mode transitions
     enum SKY_MODE {
-        SKY_MODE_NONE,
-        SKY_MODE_INTERIOR,
-        SKY_MODE_SKYDOME_ONLY,
-        SKY_MODE_FULL,
+        SM_NONE,
+        SM_INTERIOR,
+        SM_SKYDOME_ONLY,
+        SM_FULL,
         SKY_MODE_WORLD_MAP
     };
 
@@ -547,17 +547,17 @@ void Sky::SetMode(SKY_MODE aeNewMode)
         }
     }
 
-    const bool bgoingToFullOrSkydome = aeNewMode == SKY_MODE_SKYDOME_ONLY || aeNewMode == SKY_MODE_FULL;
-    if ((eMode == SKY_MODE_NONE || eMode == SKY_MODE_INTERIOR || eMode == SKY_MODE_WORLD_MAP) && bgoingToFullOrSkydome) {
+    const bool bgoingToFullOrSkydome = aeNewMode == SM_SKYDOME_ONLY || aeNewMode == SM_FULL;
+    if ((eMode == SM_NONE || eMode == SM_INTERIOR || eMode == SKY_MODE_WORLD_MAP) && bgoingToFullOrSkydome) {
         ReloadAllTextures();
         if (pClouds) {
             pClouds->bForceUpdate = true;
         }
         if (pSun && pSun->spSunBaseNode) {
-            pSun->spSunBaseNode->SetAppCulled(aeNewMode == SKY_MODE_SKYDOME_ONLY);
+            pSun->spSunBaseNode->SetAppCulled(aeNewMode == SM_SKYDOME_ONLY);
         }
-    } else if ((eMode == SKY_MODE_SKYDOME_ONLY || eMode == SKY_MODE_FULL || eMode == SKY_MODE_WORLD_MAP) &&
-               (aeNewMode == SKY_MODE_NONE || aeNewMode == SKY_MODE_INTERIOR)) {
+    } else if ((eMode == SM_SKYDOME_ONLY || eMode == SM_FULL || eMode == SKY_MODE_WORLD_MAP) &&
+               (aeNewMode == SM_NONE || aeNewMode == SM_INTERIOR)) {
         eMode = aeNewMode;
         if (pPrecip) {
             pPrecip->Update(0.0f);
@@ -587,7 +587,7 @@ void Sky::SetMode(SKY_MODE aeNewMode)
 
     eMode = aeNewMode;
     UpdateHDRValues();
-    if (eMode != SKY_MODE_FULL) {
+    if (eMode != SM_FULL) {
         ClearReferenceEffects();
     }
 }
@@ -1763,7 +1763,7 @@ public:
     enum EShaderPropertyFlag {
         BSSP_FLAG_ZBUFFER_TEST = 0x1f,
         BSSP_FLAG_ZBUFFER_WRITE = 0x20,
-        kZBufferTest = 0x2d,
+        TGSP_FLAG_BILLBOARD = 0x2d,
         kNone = 0x40
     };
     static bool SetFlagRecurse(NiAVObject* apObject, EShaderPropertyFlag aeFlag, bool abValue, bool abRecurseChildren, EShaderPropertyFlag aeSkipFlag);
@@ -1944,7 +1944,7 @@ void Sky::UpdateAurora()
                     spRoot->AttachChild(spAuroraRoot, true);
                     BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::BSSP_FLAG_ZBUFFER_TEST, true, false, BSShaderProperty::kNone);
                     BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::BSSP_FLAG_ZBUFFER_WRITE, false, false, BSShaderProperty::kNone);
-                    BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::kZBufferTest, true, false, BSShaderProperty::kNone);
+                    BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::TGSP_FLAG_BILLBOARD, true, false, BSShaderProperty::kNone);
                     BSEffectShaderProperty::SetBaseColorAlphaRecurse(spAuroraRoot, fOpacity);
                     hAurora3d = 0;
                     pAurora->DecRefCount();
@@ -2893,14 +2893,14 @@ namespace ns_GetTimes {
 class TESWeather {
 public:
 	enum ColorTime {
-		kTime0 = 0,
-		kTime1 = 1,
-		kTime2 = 2,
-		kTime3 = 3,
+		SUNRISE = 0,
+		DAY = 1,
+		SUNSET = 2,
+		NIGHT = 3,
 		kTime4 = 4,
-		kTime5 = 5,
-		kTime6 = 6,
-		kTime7 = 7
+		LATE_SUNRISE = 5,
+		EARLY_SUNSET = 6,
+		LATE_SUNSET = 7
 	};
 };
 
@@ -2913,25 +2913,25 @@ void GetTimes(float afGameHour, TESWeather::ColorTime& aeTime1, TESWeather::Colo
 		float third = mid + quarter;
 		float first = quarter + afSunriseBegin;
 		if (afGameHour < first) {
-			aeTime1 = TESWeather::kTime3;
+			aeTime1 = TESWeather::NIGHT;
 			aeTime2 = TESWeather::kTime4;
 			afWeight1 = (first - afGameHour) / quarter;
 		} else if (afGameHour < mid) {
 			aeTime1 = TESWeather::kTime4;
-			aeTime2 = TESWeather::kTime0;
+			aeTime2 = TESWeather::SUNRISE;
 			afWeight1 = (mid - afGameHour) / quarter;
 		} else if (afGameHour < third) {
-			aeTime1 = TESWeather::kTime0;
-			aeTime2 = TESWeather::kTime5;
+			aeTime1 = TESWeather::SUNRISE;
+			aeTime2 = TESWeather::LATE_SUNRISE;
 			afWeight1 = (third - afGameHour) / quarter;
 		} else {
-			aeTime1 = TESWeather::kTime5;
-			aeTime2 = TESWeather::kTime1;
+			aeTime1 = TESWeather::LATE_SUNRISE;
+			aeTime2 = TESWeather::DAY;
 			afWeight1 = (afSunriseEnd - afGameHour) / quarter;
 		}
 	} else if (!(afSunriseEnd > afGameHour) && !(afGameHour > afSunsetBegin)) {
-		aeTime1 = TESWeather::kTime1;
-		aeTime2 = TESWeather::kTime1;
+		aeTime1 = TESWeather::DAY;
+		aeTime2 = TESWeather::DAY;
 		afWeight1 = 1.0f;
 	} else if (!(afSunsetBegin >= afGameHour) && !(afGameHour >= afSunsetEnd)) {
 		float half = (afSunsetEnd - afSunsetBegin) * 0.5f;
@@ -2940,25 +2940,25 @@ void GetTimes(float afGameHour, TESWeather::ColorTime& aeTime1, TESWeather::Colo
 		float third = mid + quarter;
 		float first = quarter + afSunsetBegin;
 		if (afGameHour < first) {
-			aeTime1 = TESWeather::kTime1;
-			aeTime2 = TESWeather::kTime6;
+			aeTime1 = TESWeather::DAY;
+			aeTime2 = TESWeather::EARLY_SUNSET;
 			afWeight1 = (first - afGameHour) / quarter;
 		} else if (afGameHour < mid) {
-			aeTime1 = TESWeather::kTime6;
-			aeTime2 = TESWeather::kTime2;
+			aeTime1 = TESWeather::EARLY_SUNSET;
+			aeTime2 = TESWeather::SUNSET;
 			afWeight1 = (mid - afGameHour) / quarter;
 		} else if (afGameHour < third) {
-			aeTime1 = TESWeather::kTime2;
-			aeTime2 = TESWeather::kTime7;
+			aeTime1 = TESWeather::SUNSET;
+			aeTime2 = TESWeather::LATE_SUNSET;
 			afWeight1 = (third - afGameHour) / quarter;
 		} else {
-			aeTime1 = TESWeather::kTime7;
-			aeTime2 = TESWeather::kTime3;
+			aeTime1 = TESWeather::LATE_SUNSET;
+			aeTime2 = TESWeather::NIGHT;
 			afWeight1 = (afSunsetEnd - afGameHour) / quarter;
 		}
 	} else {
-		aeTime1 = TESWeather::kTime3;
-		aeTime2 = TESWeather::kTime3;
+		aeTime1 = TESWeather::NIGHT;
+		aeTime2 = TESWeather::NIGHT;
 		afWeight1 = 1.0f;
 	}
 	afWeight2 = 1.0f - afWeight1;

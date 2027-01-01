@@ -4690,9 +4690,9 @@ struct bhkNPCollisionObject {
 class BGSProjectile {
 public:
     enum BGSProjectileFlags {
-        kMissile = 0x10000,
-        kBeam = 0x40000,
-        kArrow = 0x400000
+        MOTION_MISSILE = 0x10000,
+        MOTION_BEAM = 0x40000,
+        MOTION_ARROW = 0x400000
     };
 };
 
@@ -4712,19 +4712,19 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
     void* pparentCell = pPlayer_2->CurrentWorldOwner();
     if (pparentCell) {
         switch (aeMotionType) {
-        case BGSProjectile::kMissile: {
+        case BGSProjectile::MOTION_MISSILE: {
             void* storage = Allocate(0x2c0, 16, true);
             aspProjectile.Reset(storage ? MissileProjectile_ctor_ProjectileLaunchData(storage, &arLaunchData) : 0);
             break;
         }
-        case BGSProjectile::kBeam: {
+        case BGSProjectile::MOTION_BEAM: {
             void* storage = Allocate(0x380, 16, true);
             Projectile* projectile = storage ? BeamProjectile_ctor(storage, &arLaunchData) : 0;
             NiPointer_Projectile_operator_assign_TESObjectWEAP(&aspProjectile, projectile);
             aspProjectile.m_pObject->RuntimeFlags() |= 1;
             break;
         }
-        case BGSProjectile::kArrow: {
+        case BGSProjectile::MOTION_ARROW: {
             void* storage = TESObjectREFR_operator_new(0x2d0);
             NiPointer_Projectile_operator_assign_TESObjectWEAP(&aspProjectile, storage ? ArrowProjectile_ctor_ProjectileLaunchData(storage, &arLaunchData) : 0);
             break;
@@ -5585,8 +5585,8 @@ namespace BSContainer
     // src: PC_PDB_2019
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5661,11 +5661,11 @@ public:
     template <class Func>
     BSContainer::ForEachResult ForEach(const Func& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (iterator it = begin(), last = end(); it != last; ++it) {
             const iterator& rIter = it;   // the game keeps the iterator in memory (reloaded after the interlocked add)
             result = functor(*rIter);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;
@@ -5681,7 +5681,7 @@ struct FindVATSCommandFunc
         VATSCommand* pCommand = arspCommand.get();
         if (pCommand->eAction != VATSCommand::kType11 && pCommand->eAction != VATSCommand::kType5 && !(pCommand->ucFlags & 1))
             rspResult = arspCommand;
-        return rspResult ? BSContainer::kStop : BSContainer::kContinue;
+        return rspResult ? BSContainer::Stop : BSContainer::Continue;
     }
 
     BSTSmartPointer<VATSCommand>& rspResult;

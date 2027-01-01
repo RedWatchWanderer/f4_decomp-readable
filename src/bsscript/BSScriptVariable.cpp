@@ -62,27 +62,27 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNone = 0,
-            kObject = 1,
-            kString = 2,
-            kInt = 3,
-            kFloat = 4,
-            kBool = 5,
-            kVar = 6,
-            kStruct = 7,
-            kNoneArray = 11,
-            kVarArray = 17,
+            NONE = 0,
+            OBJECT = 1,
+            STRING = 2,
+            INT = 3,
+            FLOAT = 4,
+            BOOL = 5,
+            VAR = 6,
+            STRUCT = 7,
+            ARRAY_OBJECT = 11,
+            ARRAY_STRUCT = 17,
             kArraysEnd = 18
         };
 
-        TypeInfo() : uiRawType(0) { eRawType = kNone; }
+        TypeInfo() : uiRawType(0) { eRawType = NONE; }
 
         RawType GetRawType() const;
 
         bool IsArray() const
         {
             unsigned int type = (unsigned int)uiRawType;
-            if (type >= kNoneArray && type <= kVarArray)
+            if (type >= ARRAY_OBJECT && type <= ARRAY_STRUCT)
                 return true;
             return type >= kArraysEnd && (type & 1);
         }
@@ -109,19 +109,19 @@ namespace BSScript
 
         void SetInt(int aiValue)
         {
-            if (VarType.GetRawType() == TypeInfo::kInt)
+            if (VarType.GetRawType() == TypeInfo::INT)
                 uiValue = aiValue;
         }
 
         void SetFloat(float afValue)
         {
-            if (VarType.GetRawType() == TypeInfo::kFloat)
+            if (VarType.GetRawType() == TypeInfo::FLOAT)
                 uiValue = *(unsigned int*)&afValue;
         }
 
         void SetBool(bool abValue)
         {
-            if (VarType.GetRawType() == TypeInfo::kBool)
+            if (VarType.GetRawType() == TypeInfo::BOOL)
                 uiValue = abValue;
         }
 
@@ -152,31 +152,31 @@ namespace BSScript
 
         switch (VarType.GetRawType())
         {
-        case TypeInfo::kObject:
+        case TypeInfo::OBJECT:
             {
                 BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> spObject;
                 FromObject(spObject);
             }
             break;
-        case TypeInfo::kStruct:
+        case TypeInfo::STRUCT:
             {
                 BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> spStruct;
                 FromStruct(spStruct);
             }
             break;
-        case TypeInfo::kString:
+        case TypeInfo::STRING:
             FromString(BSFixedString::QEmptyString());
             break;
-        case TypeInfo::kInt:
+        case TypeInfo::INT:
             SetInt(0);
             break;
-        case TypeInfo::kFloat:
+        case TypeInfo::FLOAT:
             SetFloat(0.0f);
             break;
-        case TypeInfo::kBool:
+        case TypeInfo::BOOL:
             SetBool(false);
             break;
-        case TypeInfo::kVar:
+        case TypeInfo::VAR:
             FromVar(Variable());
             break;
         }
@@ -443,27 +443,27 @@ namespace BSScript
     public:
         enum RawType : unsigned int
         {
-            kNone = 0,
-            kObject = 1,
-            kString = 2,
-            kInt = 3,
-            kFloat = 4,
-            kBool = 5,
-            kVar = 6,
-            kStruct = 7,
-            kArrayObject = 11,
-            kArrayString = 12,
-            kArrayInt = 13,
-            kArrayFloat = 14,
-            kArrayBool = 15,
-            kArrayVar = 16,
-            kArrayStruct = 17,
+            NONE = 0,
+            OBJECT = 1,
+            STRING = 2,
+            INT = 3,
+            FLOAT = 4,
+            BOOL = 5,
+            VAR = 6,
+            STRUCT = 7,
+            ARRAY_OBJECT = 11,
+            ARRAY_STRING = 12,
+            ARRAY_INT = 13,
+            ARRAY_FLOAT = 14,
+            ARRAY_BOOL = 15,
+            ARRAY_VAR = 16,
+            ARRAY_STRUCT = 17,
             kTypeCount = 18,
         };
 
         bool IsArray() const
         {
-            return (eRawType >= kArrayObject && eRawType <= kArrayStruct) || (eRawType >= kTypeCount && (uiData & 1) != 0);
+            return (eRawType >= ARRAY_OBJECT && eRawType <= ARRAY_STRUCT) || (eRawType >= kTypeCount && (uiData & 1) != 0);
         }
 
         union
@@ -2655,32 +2655,32 @@ namespace BSScript
     public:
         enum RawType : unsigned int
         {
-            kNone = 0,
-            kObject = 1,
-            kString = 2,
-            kInt = 3,
-            kFloat = 4,
-            kBool = 5,
-            kVar = 6,
-            kStruct = 7,
-            kArrayObject = 11,
-            kArrayString = 12,
-            kArrayInt = 13,
-            kArrayFloat = 14,
-            kArrayBool = 15,
-            kArrayVar = 16,
-            kArrayStruct = 17,
+            NONE = 0,
+            OBJECT = 1,
+            STRING = 2,
+            INT = 3,
+            FLOAT = 4,
+            BOOL = 5,
+            VAR = 6,
+            STRUCT = 7,
+            ARRAY_OBJECT = 11,
+            ARRAY_STRING = 12,
+            ARRAY_INT = 13,
+            ARRAY_FLOAT = 14,
+            ARRAY_BOOL = 15,
+            ARRAY_VAR = 16,
+            ARRAY_STRUCT = 17,
             kTypeCount = 18,
         };
 
         enum
         {
-            kArrayOffset = kArrayObject - kObject,
+            kArrayOffset = ARRAY_OBJECT - OBJECT,
         };
 
         bool IsArray() const
         {
-            return (eRawType >= kArrayObject && eRawType <= kArrayStruct) || (eRawType >= kTypeCount && (uiData & 1) != 0);
+            return (eRawType >= ARRAY_OBJECT && eRawType <= ARRAY_STRUCT) || (eRawType >= kTypeCount && (uiData & 1) != 0);
         }
 
         IComplexType* GetComplexType() const
@@ -2697,7 +2697,7 @@ namespace BSScript
 
         static RawType GetElementType(RawType aeType)
         {
-            return (unsigned int)(aeType - kArrayObject) <= kArrayStruct - kArrayObject ? (RawType)(aeType - kArrayOffset) : aeType;
+            return (unsigned int)(aeType - ARRAY_OBJECT) <= ARRAY_STRUCT - ARRAY_OBJECT ? (RawType)(aeType - kArrayOffset) : aeType;
         }
 
         RawType GetArrayRawType() const;
@@ -2709,11 +2709,11 @@ namespace BSScript
         };
     };
 
-    // The raw type of the elements of an array type (kNone when it is not an array).
+    // The raw type of the elements of an array type (NONE when it is not an array).
     // src: PC_PDB_2019 0x1426f28d0
     TypeInfo::RawType TypeInfo::GetArrayRawType() const
     {
-        return IsArray() ? GetElementType(GetRawType()) : kNone;
+        return IsArray() ? GetElementType(GetRawType()) : NONE;
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetArrayRawType

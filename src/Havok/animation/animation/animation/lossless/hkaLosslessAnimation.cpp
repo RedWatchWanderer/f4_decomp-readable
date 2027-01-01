@@ -598,9 +598,9 @@ class hkaLosslessCompressedAnimation : public hkaAnimation
 public:
     enum LosslessTrackType
     {
-        LOSSLESS_STATIC = 0,
+        TRACK_TYPE_CLEAR = 0,
         TRACK_TYPE_STATIC = 1,
-        LOSSLESS_DYNAMIC = 2
+        TRACK_TYPE_DYNAMIC = 2
     };
 
 private:
@@ -613,10 +613,10 @@ private:
 hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation::compare(const hkVector4f& firstFrame, const hkVector4f& currentFrame, const hkVector4f& referenceFrame, int comp, float tolerance)
 {
     if (!hkMath::notEqual(currentFrame(comp), referenceFrame(comp), tolerance))
-        return LOSSLESS_STATIC;
+        return TRACK_TYPE_CLEAR;
     if (!hkMath::notEqual(currentFrame(comp), firstFrame(comp), tolerance))
         return TRACK_TYPE_STATIC;
-    return LOSSLESS_DYNAMIC;
+    return TRACK_TYPE_DYNAMIC;
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f
 

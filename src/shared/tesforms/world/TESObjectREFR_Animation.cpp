@@ -368,7 +368,7 @@ public:
   BSPointerHandle() throw();
 };
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue };
+enum BSEventNotifyControl { Continue };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -448,15 +448,15 @@ protected:
 BSEventNotifyControl TESObjectREFR::ProcessEvent(const BSAnimationGraphEvent &arEvtC, BSTEventSource<BSAnimationGraphEvent> *) {
   if (BGSAnimSoundStateManager::IsAnimSoundTag(arEvtC.TagC, arEvtC.PayloadC.QLength())) {
     BGSAnimSoundStateManager::ProcessEvent(BGSAnimSoundEvent(GetHandle(), arEvtC.TagC, arEvtC.PayloadC));
-    return BSEventNotifyControl_Continue;
+    return Continue;
   }
   if (arEvtC.TagC == FixedStrings_strGraphDeleting) {
     ReleaseAllAnimSounds();
-    return BSEventNotifyControl_Continue;
+    return Continue;
   }
   if (arEvtC.TagC == FixedStrings_strObjectActivated) {
     InitChildActivates(0);
-    return BSEventNotifyControl_Continue;
+    return Continue;
   }
   if (arEvtC.TagC == FixedStrings_strHavokDynamicEvent) {
     if (arEvtC.PayloadC.QLength()) {
@@ -464,17 +464,17 @@ BSEventNotifyControl TESObjectREFR::ProcessEvent(const BSAnimationGraphEvent &ar
       NiAVObject *pdetachObject = BSUtilities::GetObjectByName(TESObjectREFR::Get3D(), nodeToGet, true, true);
       if (pdetachObject)
         TaskQueueInterface_pInstance->QueueHavokMotionChange(pdetachObject, hknpMotionPropertiesId::DYNAMIC, true);
-      return BSEventNotifyControl_Continue;
+      return Continue;
     }
   } else if (arEvtC.TagC == FixedStrings_strCullBoneEvent && arEvtC.PayloadC.QLength()) {
     SetBoneCulled(arEvtC.PayloadC, true);
-    return BSEventNotifyControl_Continue;
+    return Continue;
   } else {
     bool bopen = false;
     if (BGSOpenCloseForm::IsOpenCloseEvent(arEvtC.TagC, bopen) && BGSOpenCloseForm::IsOpenCloseForm(data.pObjectReference))
       BGSOpenCloseForm::HandleAnimEnd(this, bopen);
   }
-  return BSEventNotifyControl_Continue;
+  return Continue;
 }
 }   // namespace ns_TESObjectREFR_ProcessEvent_BSAnimationGraphEvent
 

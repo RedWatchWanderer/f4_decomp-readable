@@ -51,7 +51,7 @@ enum EXTRA_DATA_TYPE {
 
 enum OBJECT_ACTION {
     OBJECT_ACTION_NONE = 0,
-    OBJECT_ACTION_RESET = 1
+    OBJECT_ACTION_USE_DEFAULT = 1
 };
 
 // src: PC_PDB_2019 (class name)
@@ -109,7 +109,7 @@ void ExtraDataList::SetActionFlag(OBJECT_ACTION aeType)
     ScopedMemoryContext context(94);
     ExtraAction* pExtra = static_cast<ExtraAction*>(ExtraDataList_GetExtraData(this, kExtraData_Action));
     if (pExtra) {
-        if (aeType == OBJECT_ACTION_RESET && !pExtra->pActionRef) {
+        if (aeType == OBJECT_ACTION_USE_DEFAULT && !pExtra->pActionRef) {
             BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(ExtraRWLock);
             BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
             if (pRemoved)
@@ -117,7 +117,7 @@ void ExtraDataList::SetActionFlag(OBJECT_ACTION aeType)
         } else {
             pExtra->eAction = static_cast<uint8_t>(aeType);
         }
-    } else if (aeType != OBJECT_ACTION_RESET) {
+    } else if (aeType != OBJECT_ACTION_USE_DEFAULT) {
         AddExtra(new ExtraAction(static_cast<uint8_t>(aeType)));
     }
 }
@@ -168,7 +168,7 @@ enum EXTRA_DATA_TYPE {
 
 enum OBJECT_ACTION {
     OBJECT_ACTION_NONE = 0,
-    OBJECT_ACTION_RESET = 1
+    OBJECT_ACTION_USE_DEFAULT = 1
 };
 
 // src: PC_PDB_2019 (class name)
@@ -226,7 +226,7 @@ void ExtraDataList::SetActionRef(TESObjectREFR* apRefIn)
     ScopedMemoryContext context(94);
     ExtraAction* pExtra = static_cast<ExtraAction*>(ExtraDataList_GetExtraData(this, kExtraData_Action));
     if (pExtra) {
-        if (pExtra->eAction == OBJECT_ACTION_RESET && !apRefIn) {
+        if (pExtra->eAction == OBJECT_ACTION_USE_DEFAULT && !apRefIn) {
             BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(ExtraRWLock);
             BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
             if (pRemoved)

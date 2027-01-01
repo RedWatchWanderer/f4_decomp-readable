@@ -95,7 +95,7 @@ struct ScopedMemoryContext
 class BSThread
 {
 public:
-    enum StackSize { STACK_DEFAULT = 0 };
+    enum StackSize { INHERIT_MAIN = 0 };
 
     virtual ~BSThread();
 

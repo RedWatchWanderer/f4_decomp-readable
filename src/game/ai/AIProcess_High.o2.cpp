@@ -4992,7 +4992,7 @@ inline float AsFloat(uint32_t bits)
 
 enum ForEachResult
 {
-    kContinue = 1
+    Continue = 1
 };
 
 struct KnowledgeUpdater
@@ -5019,7 +5019,7 @@ ForEachResult KnowledgeUpdater::AIProcess_High_lambda_359b4acd_operator_call(BST
     {
         arbRemove = true;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_AIProcess_High_lambda_359b4acd_operator_call
 
@@ -6450,8 +6450,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6478,7 +6478,7 @@ struct EquippedItemLambda7b855bfb
     {
         if (item.pObject->cFormType == *pFormType)
             return AIProcess_High_lambda_c5a9f73b_operator_call(pContext, &item);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -6510,11 +6510,11 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach<EquippedItemLambda7b855bfb>(const EquippedItemLambda7b855bfb& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const EquippedItem& item : *this)
     {
         result = functor(item);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -6576,8 +6576,8 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_898fbaca
 
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6638,7 +6638,7 @@ BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_l
             it->weaponData->GenerateFireLocationData(**h->pactor, *(BGSObjectInstanceT<TESObjectWEAP> const*)it, it->equipIndex);
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_898fbaca
 

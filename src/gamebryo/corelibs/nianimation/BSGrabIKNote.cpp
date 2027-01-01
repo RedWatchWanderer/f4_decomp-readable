@@ -200,11 +200,11 @@ public:
 
     enum GRABIK_STATE
     {
-        GRABIK_OFF = 0,
-        GRABIK_ON = 1
+        BS_GIK_NONE = 0,
+        BS_GIK_START = 1
     };
 
-    BSGrabIKNote() : BSAnimNote(ANT_GRABIK), eArm(GRABIK_LEFT), fGain(0.0f), eState(GRABIK_OFF) {}
+    BSGrabIKNote() : BSAnimNote(ANT_GRABIK), eArm(GRABIK_LEFT), fGain(0.0f), eState(BS_GIK_NONE) {}
 
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 

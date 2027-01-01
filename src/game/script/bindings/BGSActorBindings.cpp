@@ -5120,11 +5120,11 @@ struct ScriptType
     enum Kind
     {
         kNone = 0,
-        kString = 2,
-        kInteger = 3,
-        kFloat = 4,
-        kBoolean = 5,
-        kVariable = 6
+        kText = 2,
+        kComment = 3,
+        kDecl = 4,
+        kCData = 5,
+        kDocType = 6
     };
 
     struct Primitive
@@ -5557,11 +5557,11 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "AllowBleedoutDialogue", "Actor", GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBleedoutDialogue, BSScript_NativeFunction1_Actor_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "AllowBleedoutDialogue", "Actor", GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBleedoutDialogue, BSScript_NativeFunction1_Actor_void_bool_vftable, ScriptType::kNone, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "AllowPCDialogue", "Actor", GameScript_mem_Actor_AllowPCDialogue, BSScript_NativeFunction1_Actor_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "AllowPCDialogue", "Actor", GameScript_mem_Actor_AllowPCDialogue, BSScript_NativeFunction1_Actor_void_bool_vftable, ScriptType::kNone, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5573,7 +5573,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "CanFlyHere", "Actor", GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "CanFlyHere", "Actor", GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5609,7 +5609,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "Dismount", "Actor", GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "Dismount", "Actor", GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5625,7 +5625,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction2(storage, "EnableAI", "Actor", GameScript_BindActorToScript_mem_Actor_EnableAI_Actor_EnableAI, BSScript_NativeFunction2_Actor_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kBoolean, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction2(storage, "EnableAI", "Actor", GameScript_BindActorToScript_mem_Actor_EnableAI_Actor_EnableAI, BSScript_NativeFunction2_Actor_void_bool_bool_vftable, ScriptType::kNone, ScriptType::kCData, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5641,7 +5641,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "EvaluatePackage", "Actor", GameScript_mem_Actor_EvaluatePackage, BSScript_NativeFunction1_Actor_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "EvaluatePackage", "Actor", GameScript_mem_Actor_EvaluatePackage, BSScript_NativeFunction1_Actor_void_bool_vftable, ScriptType::kNone, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5649,7 +5649,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetBribeAmount", "Actor", GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetBribeAmount", "Actor", GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5657,7 +5657,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetCombatState", "Actor", GameScript_mem_Actor_GetCombatState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetCombatState", "Actor", GameScript_mem_Actor_GetCombatState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5685,7 +5685,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "GetEquippedItemType", "Actor", GameScript_mem_Actor_GetEquippedItemType, BSScript_NativeFunction1_Actor_int_unsigned_int_vftable, ScriptType::kInteger, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction1(storage, "GetEquippedItemType", "Actor", GameScript_mem_Actor_GetEquippedItemType, BSScript_NativeFunction1_Actor_int_unsigned_int_vftable, ScriptType::kComment, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5697,15 +5697,15 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetFlyingState", "Actor", GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetFlyingState", "Actor", GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetGoldAmount", "Actor", GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount, BSScript_NativeFunction0_Actor_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetGoldAmount", "Actor", GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount, BSScript_NativeFunction0_Actor_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetHighestRelationshipRank", "Actor", GameScript_mem_Actor_GetHighestRelationshipRank, BSScript_NativeFunction0_Actor_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetHighestRelationshipRank", "Actor", GameScript_mem_Actor_GetHighestRelationshipRank, BSScript_NativeFunction0_Actor_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5717,7 +5717,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetLevel", "Actor", GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetLevel", "Actor", GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5725,19 +5725,19 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetLightLevel", "Actor", GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel, BSScript_NativeFunction0_Actor_float_vftable, ScriptType::kFloat) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetLightLevel", "Actor", GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel, BSScript_NativeFunction0_Actor_float_vftable, ScriptType::kDecl) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetLowestRelationshipRank", "Actor", GameScript_mem_Actor_GetLowestRelationshipRank, BSScript_NativeFunction0_Actor_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetLowestRelationshipRank", "Actor", GameScript_mem_Actor_GetLowestRelationshipRank, BSScript_NativeFunction0_Actor_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetNoBleedoutRecovery", "Actor", GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetNoBleedoutRecovery", "Actor", GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetPlayerControls", "Actor", GameScript_mem_Actor_GetPlayerControls, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetPlayerControls", "Actor", GameScript_mem_Actor_GetPlayerControls, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5749,11 +5749,11 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetSitState", "Actor", GameScript_mem_Actor_GetSitState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetSitState", "Actor", GameScript_mem_Actor_GetSitState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetSleepState", "Actor", GameScript_mem_Actor_GetSleepState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kInteger) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "GetSleepState", "Actor", GameScript_mem_Actor_GetSleepState, BSScript_NativeFunction0_Actor_unsigned_int_vftable, ScriptType::kComment) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5789,31 +5789,31 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAIEnabled", "Actor", GameScript_BindActorToScript_mem_Actor_IsAIEnabled_Actor_IsAIEnabled, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAIEnabled", "Actor", GameScript_BindActorToScript_mem_Actor_IsAIEnabled_Actor_IsAIEnabled, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAlarmed", "Actor", GameScript_mem_Actor_IsAlarmed, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAlarmed", "Actor", GameScript_mem_Actor_IsAlarmed, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAlerted", "Actor", GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAlerted", "Actor", GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAllowedToFly", "Actor", GameScript_mem_Actor_IsAllowedToFly, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsAllowedToFly", "Actor", GameScript_mem_Actor_IsAllowedToFly, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsArrested", "Actor", GameScript_mem_Actor_IsArrested, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsArrested", "Actor", GameScript_mem_Actor_IsArrested, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsArrestingTarget", "Actor", GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsArrestingTarget", "Actor", GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsBeingRidden", "Actor", GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsBeingRidden", "Actor", GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5821,23 +5821,23 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsBleedingOut", "Actor", GameScript_mem_Actor_IsBleedingOut, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsBleedingOut", "Actor", GameScript_mem_Actor_IsBleedingOut, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsBribed", "Actor", GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsBribed", "Actor", GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsChild", "Actor", GameScript_BindActorToScript_mem_Actor_IsChild_Actor_IsChild, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsChild", "Actor", GameScript_BindActorToScript_mem_Actor_IsChild_Actor_IsChild, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsCommandedActor", "Actor", GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCommandedActor, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsCommandedActor", "Actor", GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCommandedActor, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsDead", "Actor", GameScript_mem_Actor_IsDead, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsDead", "Actor", GameScript_mem_Actor_IsDead, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
@@ -5850,7 +5850,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     {
         MemoryManager *manager = MemoryManager_Instance();
         NativeFunction *storage = static_cast<NativeFunction*>(MemoryManager_Allocate(manager, sizeof(NativeFunction), 0, false));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsDoingFavor", "Actor", GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsDoingFavor", "Actor", GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         MemoryManager *manager = MemoryManager_Instance();
@@ -5860,11 +5860,11 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     {
         MemoryManager *manager = MemoryManager_Instance();
         NativeFunction *storage = static_cast<NativeFunction*>(MemoryManager_Allocate(manager, sizeof(NativeFunction), 0, false));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsEssential", "Actor", GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsEssential", "Actor", GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsFlying", "Actor", GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsFlying", "Actor", GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
@@ -5872,7 +5872,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsGuard", "Actor", GameScript_BindActorToScript_mem_Actor_IsGuard_Actor_IsGuard, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsGuard", "Actor", GameScript_BindActorToScript_mem_Actor_IsGuard_Actor_IsGuard, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
@@ -5888,7 +5888,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsInIronSights", "Actor", GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsInIronSights", "Actor", GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
@@ -5896,7 +5896,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsInScene", "Actor", GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsInScene", "Actor", GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
@@ -5916,7 +5916,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsPlayerTeammate", "Actor", GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerTeammate, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsPlayerTeammate", "Actor", GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerTeammate, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
@@ -5940,15 +5940,15 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsTrespassing", "Actor", GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsTrespassing", "Actor", GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsUnconscious", "Actor", GameScript_BindActorToScript_mem_Actor_IsUnconscious_Actor_IsUnconscious, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsUnconscious", "Actor", GameScript_BindActorToScript_mem_Actor_IsUnconscious_Actor_IsUnconscious, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsWeaponDrawn", "Actor", GameScript_BindActorToScript_mem_Actor_IsWeaponDrawn_Actor_IsWeaponDrawn, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructFunction0(storage, "IsWeaponDrawn", "Actor", GameScript_BindActorToScript_mem_Actor_IsWeaponDrawn_Actor_IsWeaponDrawn, BSScript_NativeFunction0_Actor_bool_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
@@ -5976,7 +5976,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));
-        apVM->BindNativeMethod(storage ? ConstructLatentObjectFunction(storage, BSScript_NativeFunction2_Actor_bool_TESObjectREFR_float_ctor, "PathToReference", "Actor", GameScript_latentMem_Actor_PathToReference, apVM, BSScript_NativeLatentFunction2_Actor_bool_TESObjectREFR_float_vftable, ScriptType::kBoolean) : 0);
+        apVM->BindNativeMethod(storage ? ConstructLatentObjectFunction(storage, BSScript_NativeFunction2_Actor_bool_TESObjectREFR_float_ctor, "PathToReference", "Actor", GameScript_latentMem_Actor_PathToReference, apVM, BSScript_NativeLatentFunction2_Actor_bool_TESObjectREFR_float_vftable, ScriptType::kCData) : 0);
     }
     {
         NativeFunction *storage = static_cast<NativeFunction*>(operator_new(sizeof(NativeFunction)));

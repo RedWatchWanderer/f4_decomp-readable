@@ -617,7 +617,7 @@ public:
   const char *pData;
 };
 
-enum UI_MESSAGE_RESULTS { kHandled = 0, kIgnore = 1, kPassOn = 2 };
+enum UI_MESSAGE_RESULTS { UIMR_HANDLED = 0, UIMR_IGNORE = 1, UIMR_PASS_ON = 2 };
 enum UI_MESSAGE_TYPE {
   kUpdate = 0,
   kShow = 1,
@@ -766,7 +766,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
       } else if (revent->str == InterfaceStrings_QPauseMenuBackOutFromLoadGame()) {
         PauseMenu_OnBackOutFromLoadGame(this, arMessage.QData()->flag);
       } else {
-        returnVal = kPassOn;
+        returnVal = UIMR_PASS_ON;
       }
     }
     break;
@@ -792,7 +792,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     menuObj.GetMember("shouldIgnoreInput", &value);
     bool ignoreInput = value.IsBool() && value.GetBool();
     if (ignoreInput)
-      returnVal = kHandled;
+      returnVal = UIMR_HANDLED;
     else
       returnVal = IMenu::ProcessMessage(arMessage);
     break;

@@ -51,7 +51,7 @@ public:
     enum KindType {
         kUndefined = 0,
         kNumber = 4,
-        kThunk = 9
+        kClassTraits = 9
     };
 
     uint32_t Flags;
@@ -67,7 +67,7 @@ public:
     Value(double v) : Flags(4), Bonus(0) { value.VNumber = v; }
 
     ~Value() {
-        if ((int)(Flags & 0x1F) > kThunk) {
+        if ((int)(Flags & 0x1F) > kClassTraits) {
             if ((uint8_t)(Flags >> 9) & 1) {
                 ReleaseWeakRef();
             } else {

@@ -1005,8 +1005,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1126,8 +1126,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey);
     }
 
@@ -2846,8 +2846,8 @@ enum ErrorCode { E_NO_ERROR = 0 };
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2902,7 +2902,7 @@ BSContainer::ForEachResult Lambda_fb16b42b9f66e88dc3caf2fc1338de59::operator()(
     } else {
         *bretVal = *bretVal && GameScript::SaveEmptySet(*pStorage);
     }
-    return *bretVal ? BSContainer::kContinue : BSContainer::kStop;
+    return *bretVal ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_fb16b42b_operator_call
 
@@ -4551,8 +4551,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4666,8 +4666,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = arFunctor(it.pEntry->kKey, it.pEntry->pValue);
     }
 
@@ -4712,7 +4712,7 @@ bool GameScript_SaveMap_EventRegistrationObjectList(const RegistrationMap& aMapT
                 bSuccess = bSuccess && apValue->Save(aSaveLoadInterface, aHandleReaderWriter, arStorage);
             else
                 bSuccess = bSuccess && GameScript::SaveEmptySet(arStorage);
-            return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+            return bSuccess ? BSContainer::Continue : BSContainer::Stop;
         };
         aMapToSave.ForEach(saveEntry);
     }

@@ -16,8 +16,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -79,7 +79,7 @@ namespace
             }
 
             ++uiIndex;
-            return fBestHealth < PowerArmor_fNewBatteryCapacity_uValue_str ? BSContainer::kContinue : BSContainer::kStop;
+            return fBestHealth < PowerArmor_fNewBatteryCapacity_uValue_str ? BSContainer::Continue : BSContainer::Stop;
         }
 
         const TESBoundObject* pBestObject;  // 0x00
@@ -93,7 +93,7 @@ namespace
 template <class Functor>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(Functor& arFunctor) const
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
 
     const Stack* pstack = spStackData.get();
     do
@@ -103,7 +103,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(Functor& arFunctor) co
 
         eresult = arFunctor(*pstack);
         pstack = pstack->spNextStack;
-    } while (eresult == BSContainer::kContinue);
+    } while (eresult == BSContainer::Continue);
     return eresult;
 }
 

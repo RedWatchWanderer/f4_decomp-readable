@@ -1550,7 +1550,7 @@ enum Enum {
   CONVEX, CONVEX_POLYTOPE, SPHERE, CAPSULE, TRIANGLE,
   COMPRESSED_MESH, EXTERN_MESH, STATIC_COMPOUND, DYNAMIC_COMPOUND,
   HEIGHT_FIELD, COMPRESSED_HEIGHT_FIELD, SCALED_CONVEX,
-  MASKED_FIRST, MASKED_LAST, LOD, EMPTY, USER_FIRST, USER_LAST = 19, COUNT
+  MASKED_FIRST, MASKED_COMPOUND, LOD, EMPTY, USER_0, USER_3 = 19, COUNT
 };
 }
 
@@ -1574,13 +1574,13 @@ protected:
     case hknpShapeType::DYNAMIC_COMPOUND: return DYNAMIC;
     case hknpShapeType::HEIGHT_FIELD:
     case hknpShapeType::COMPRESSED_HEIGHT_FIELD: return HEIGHT;
-    case hknpShapeType::USER_FIRST:
-    case hknpShapeType::USER_FIRST + 1:
-    case hknpShapeType::USER_FIRST + 2:
-    case hknpShapeType::USER_LAST: return USER;
+    case hknpShapeType::USER_0:
+    case hknpShapeType::USER_0 + 1:
+    case hknpShapeType::USER_0 + 2:
+    case hknpShapeType::USER_3: return USER;
     case hknpShapeType::LOD: return LOD;
     case hknpShapeType::MASKED_FIRST:
-    case hknpShapeType::MASKED_LAST: return MASKED;
+    case hknpShapeType::MASKED_COMPOUND: return MASKED;
     case hknpShapeType::SCALED_CONVEX: return SCALED;
     default: return COUNT;
     }
@@ -8159,8 +8159,8 @@ namespace BSContainer
     // Whether a container walk goes on.  src: RTTI
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -12009,7 +12009,7 @@ void ChunkQueue_PopFrontItem(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_
 namespace ns_PowerUtils_PowerGrid_ClearLogicGateOuput {
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace PowerUtils
@@ -12133,8 +12133,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 

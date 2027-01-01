@@ -213,7 +213,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -230,7 +230,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void* GetObject() const { return value; }
 
@@ -3643,7 +3643,7 @@ public:
         kInt,
         kUInt,
         kNumber,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3686,7 +3686,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void* GetObject() const { return value2.VObj; }
 
@@ -12158,7 +12158,7 @@ struct LocalVU {
 };
 
 struct AS3Value {
-    enum KindType { kVTableIndClosure = 9 };
+    enum KindType { kClassTraits = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -12169,7 +12169,7 @@ struct AS3Value {
 
     AS3Value(const AS3Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
-        if (other.GetKind() > kVTableIndClosure) {
+        if (other.GetKind() > kClassTraits) {
             if (other.IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_AddRefWeakRef(&other);
             } else {
@@ -12181,7 +12181,7 @@ struct AS3Value {
 };
 
 AS3Value::~AS3Value() {
-    if (GetKind() > kVTableIndClosure) {
+    if (GetKind() > kClassTraits) {
         if (IsWeakRef()) {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
         } else {
@@ -19195,7 +19195,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -19212,7 +19212,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void* GetObject() const { return value; }
 
@@ -19506,7 +19506,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -19523,7 +19523,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void* GetObject() const { return value; }
 
@@ -19632,11 +19632,11 @@ class Object;
 struct TypeInfo;
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
     Value() : Flags(0), Bonus(0) {}
     ~Value() { Release(); }
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     Object* GetObject() const { return pObj; }
     void Release() {
@@ -19861,7 +19861,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -19878,7 +19878,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void* GetObject() const { return value; }
 
@@ -19958,7 +19958,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -19975,7 +19975,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void* GetObject() const { return value; }
 
@@ -20483,10 +20483,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -20546,7 +20546,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
                 bool IsObject() const { KindType k = GetKind(); return k == kObject || k == kClass || k == kFunction || k == kThunkFunction; }
                 Instances::fl::Object* GetObject() const { return value.VObj; }
@@ -21172,10 +21172,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -21235,7 +21235,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
                 bool IsObject() const { KindType k = GetKind(); return k == kObject || k == kClass || k == kFunction || k == kThunkFunction; }
                 Instances::fl::Object* GetObject() const { return value.VObj; }
@@ -22283,10 +22283,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -22327,7 +22327,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
                 bool IsObject() const { KindType k = GetKind(); return k == kObject || k == kClass || k == kFunction || k == kThunkFunction; }
                 Instances::fl::Object* GetObject() const { return value.VObj; }
@@ -24883,10 +24883,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -24925,7 +24925,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
                 bool IsObject() const { KindType k = GetKind(); return k == kObject || k == kClass || k == kFunction || k == kThunkFunction; }
                 Instances::fl::Object* GetObject() const { return value.VObj; }

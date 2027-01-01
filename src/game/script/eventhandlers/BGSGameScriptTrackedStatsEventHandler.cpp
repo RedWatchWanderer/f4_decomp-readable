@@ -1043,8 +1043,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1142,7 +1142,7 @@ BSContainer::ForEachResult SaveTrackedStatFunctor::BGSGameScriptTrackedStatsEven
 {
     retVal = arStorage.WriteValue(aSaveLoadInterface.GetSaveHandleForObject(aObj.pForm)) == BSStorageDefs::kNoError;
     retVal = retVal && arStorage.WriteValue(aObj.Second) == BSStorageDefs::kNoError;
-    return retVal ? BSContainer::kContinue : BSContainer::kStop;
+    return retVal ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_3bccc65c_operator_call
 
@@ -2273,8 +2273,8 @@ namespace ns_GameScript_SaveMap_StatsEventList {
 
 namespace BSContainer {
 enum ForEachResult {
-	kStop = 0,
-	kContinue = 1
+	Stop = 0,
+	Continue = 1
 };
 }
 
@@ -2398,8 +2398,8 @@ public:
 	{
 		const_iterator it = begin();
 		const StatsEntry* pEnd = end();
-		BSContainer::ForEachResult result = BSContainer::kContinue;
-		for (; it.pCur != pEnd && result == BSContainer::kContinue; ++it)
+		BSContainer::ForEachResult result = BSContainer::Continue;
+		for (; it.pCur != pEnd && result == BSContainer::Continue; ++it)
 			result = arFunctor(*it);
 		return result;
 	}
@@ -2428,7 +2428,7 @@ struct SaveEntryFunctor {
 		} else {
 			bResult = bResult && arStorage.WriteValue<uint32_t>(0) == BSStorageDefs::kNoError;
 		}
-		return bResult ? BSContainer::kContinue : BSContainer::kStop;
+		return bResult ? BSContainer::Continue : BSContainer::Stop;
 	}
 };
 

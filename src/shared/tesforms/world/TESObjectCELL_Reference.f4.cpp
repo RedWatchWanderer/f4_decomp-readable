@@ -2811,7 +2811,7 @@ struct bhkWorldLock {
     Mode eMode;
 };
 
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 
 // Stops a keyframed body, locking its world for writing unless it is the world already locked (a cell-reference lambda).
 struct StopKeyframedBody {
@@ -2830,7 +2830,7 @@ BSEventNotifyControl StopKeyframedBody::TESObjectCELL_Reference_lambda_35d78784_
         apObject->m_uFlags |= 0x40;
         apObject->SetVelocity(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
     }
-    return kContinue;
+    return Continue;
 }
 
 // @f4 0x1403e5290  gamebryo/corelibs/nimain/NiObjectNET.h:131

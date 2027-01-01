@@ -896,7 +896,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArra
 // @f4 0x141b2dbc0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_DeviceConnectEvent {
 enum INPUT_EVENT_TYPE {
-    INPUT_EVENT_TYPE_BUTTON = 0
+    IET_BUTTON = 0
 };
 
 // src: PC_PDB_2019 (InputEvent: queued events are chained through pNext; a cached event is free while its

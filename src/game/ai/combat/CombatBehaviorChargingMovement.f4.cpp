@@ -5738,7 +5738,7 @@ public:
   long refCount;
   unsigned flags;
   BSPointerHandle_Actor hActor;
-  enum STATE { FOLLOWING = 2, FAILED = 6, STOPPING = 7, BUILT = 8 };
+  enum STATE { FOLLOWING = 2, FAILED = 6, QUEUED = 7, BUILT = 8 };
   STATE eState;
   char requestData[0x40 - 0x18];
   void SetState(STATE);
@@ -5780,7 +5780,7 @@ void CombatSharedPathT<CombatPath>::BeginPath() {
     eInternalState = FAILED;
     return;
   }
-  if (eState == STOPPING) {
+  if (eState == QUEUED) {
     SetState(BUILT);
     eInternalState = BUILT;
     return;

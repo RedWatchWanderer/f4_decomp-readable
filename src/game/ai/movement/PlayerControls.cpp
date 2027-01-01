@@ -557,7 +557,7 @@ namespace ns_PlayerControls_ClearLerpGraph {
 class PlayerControls {
 public:
     enum LERP_GRAPH {
-        LERP_GRAPH_0 = 0,
+        LG_MOVEMENT_THIRD = 0,
         LERP_GRAPH_1 = 1,
         LERP_GRAPH_2 = 2
     };
@@ -587,7 +587,7 @@ public:
 
 void PlayerControls::ClearLerpGraph(LERP_GRAPH aeGraphID) {
     if ((uint32_t)aeGraphID > ::PlayerControls::LG_LOOKING) {
-        aeGraphID = LERP_GRAPH_0;
+        aeGraphID = LG_MOVEMENT_THIRD;
     }
 
     uiTopGraphPoint[aeGraphID] = 1;
@@ -666,7 +666,7 @@ float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, fl
 // @f4 0x140f42ef0  game/ai/movement/PlayerControls.cpp:2404
 namespace ns_PlayerControls_CanPerformAction {
 // Private types until the shared headers define them.
-enum DEFAULT_OBJECT { DEFAULT_OBJECT_NONE = 0 };
+enum DEFAULT_OBJECT { DO_UNUSED01 = 0 };
 
 class BSFixedString {
 public:
@@ -2520,8 +2520,8 @@ int32_t Find_PlayerInputHandler_BSTArrayHeapAllocator_PlayerInputHandler(BSTArra
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 } // namespace BSContainer
 
@@ -2551,11 +2551,11 @@ struct CheckAttackingFunctor {
             EquippedObject* obj = item.object;
             if (obj && (obj->weaponType == 10 || obj->weaponType == 11)) {
                 if (Actor_IsAttacking(pPlayer_2, item.equipIndex)) {
-                    return BSContainer::kStop;
+                    return BSContainer::Stop;
                 }
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2587,12 +2587,12 @@ struct EquippedItemArray {
 
 BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(
     const CheckAttackingFunctor& functor) const {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const_iterator it = begin();
     const_iterator last = end();
     for (; it != last; ++it) {
-        if (functor(*it) == BSContainer::kStop) {
-            result = BSContainer::kStop;
+        if (functor(*it) == BSContainer::Stop) {
+            result = BSContainer::Stop;
             break;
         }
     }

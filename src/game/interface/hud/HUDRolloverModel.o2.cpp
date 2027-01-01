@@ -10298,8 +10298,8 @@ uint32_t BSTValueEventSource_HUDRolloverIsCrime_ProcessEvent(BSTValueEventSource
 namespace ns_BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10350,7 +10350,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDCommmandModeEvent >::Process
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ProcessEvent
 
@@ -10358,8 +10358,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDCommmandModeEvent >::Process
 namespace ns_BSTGlobalEvent_EventSource_HUDReinitializedEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10410,7 +10410,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDReinitializedEvent >::Proces
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDReinitializedEvent_ProcessEvent
 
@@ -10418,8 +10418,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDReinitializedEvent >::Proces
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_AutoLoadDoorRolloverEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10472,7 +10472,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDo
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_AutoLoadDoorRolloverEvent
 
@@ -10480,8 +10480,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDo
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDCommmandModeEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10534,7 +10534,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommman
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDCommmandModeEvent
 
@@ -10542,8 +10542,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommman
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDReinitializedEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10596,7 +10596,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReiniti
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDReinitializedEvent
 
@@ -10604,8 +10604,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReiniti
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PickRefStateChangedEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10658,7 +10658,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefSta
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PickRefStateChangedEvent
 
@@ -10666,8 +10666,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefSta
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CompanionMenuEnabled {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10720,7 +10720,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionM
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CompanionMenuEnabled
 
@@ -10728,8 +10728,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionM
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_InventoryUpdateEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10782,7 +10782,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryU
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_InventoryUpdateEvent
 
@@ -10790,8 +10790,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryU
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCommandTypeEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10844,7 +10844,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerComm
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCommandTypeEvent
 
@@ -10852,8 +10852,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerComm
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10906,7 +10906,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickConta
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
@@ -10914,8 +10914,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickConta
 namespace ns_BSTGlobalEvent_EventSource_InventoryUpdateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -10966,7 +10966,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<InventoryUpdateEvent >::Process
         BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_InventoryUpdateEvent_ProcessEvent
 
@@ -10974,8 +10974,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<InventoryUpdateEvent >::Process
 namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -11026,7 +11026,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PipboyLightEvent >::ProcessEven
         BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_ProcessEvent
 
@@ -11034,8 +11034,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PipboyLightEvent >::ProcessEven
 namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -11086,7 +11086,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerCommandTypeEvent >::Proce
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ProcessEvent
 

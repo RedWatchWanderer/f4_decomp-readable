@@ -275,7 +275,7 @@ namespace BSJobs
     {
         SYNC_NONE = 0,
         SYNC_SIGNAL = 1,
-        SYNC_WAIT = 2
+        SYNC_SYNCHRONIZE = 2
     };
 
     class JobListLocal
@@ -336,7 +336,7 @@ void BSJobs::JobListLocal::InsertSyncPoint(BSJobs::SyncType aeSyncType)
             Flags |= FLAG_SIGNALLED;
         }
         break;
-    case SYNC_WAIT:
+    case SYNC_SYNCHRONIZE:
         if (static_cast<unsigned char>(Flags >> 2) & 1)
         {
             JobInstance& rJob = JobA[JobA.AddUninitialized_()];

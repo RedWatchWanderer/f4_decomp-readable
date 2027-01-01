@@ -264,7 +264,7 @@ class FontMap
 public:
 	enum MapFontFlags
 	{
-		MFF_Original = 0x0000
+		MFF_Normal = 0x0000
 	};
 
 	class MapEntry
@@ -2143,7 +2143,7 @@ namespace Scaleform
         public:
             enum MapFontFlags
             {
-                MFF_Original = 0
+                MFF_Normal = 0
             };
 
             class MapEntry

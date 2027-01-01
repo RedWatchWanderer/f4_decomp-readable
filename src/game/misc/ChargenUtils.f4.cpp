@@ -650,7 +650,7 @@ namespace LooksMenuEvent { enum EventType {}; }
 class BGSChargenUtils
 {
 public:
-    enum EditMode : unsigned { kEditFull = 0, kEditFace = 1, kEditHair = 2, kEditBody = 3 };
+    enum EditMode : unsigned { Mode_Chargen = 0, Mode_Remake = 1, Mode_Haircut = 2, Mode_BodyMod = 3 };
     struct AxisRemappingData { int AxisMap[6]; };
     void Initialize(TESObjectREFR* apVendor, EditMode aMode);
     void ClearMetadata();
@@ -800,26 +800,26 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
     }
     const OptionOrder fnsortOptions(psortedOptionList);
     ClearMetadata();
-    if (aMode <= kEditFace)
+    if (aMode <= Mode_Remake)
         pCharacterPresetsA = prace->GetPresets(esex);
-    if (aMode <= kEditHair) {
+    if (aMode <= Mode_Haircut) {
         HairColorsA.Clear();
         const BSTArray<BGSColorForm*, BSTArrayHeapAllocator>* const pcolors = prace->GetHairColors(esex);
         if (pcolors) {
             for (BSTArrayIterator<BGSColorForm*> it = pcolors->begin(), last = pcolors->end(); it != last; ++it) {
                 BGSColorForm* pcolor = *it;
-                if (!bPlayableOnly || (pcolor->QPlayable() && (!psortedOptionList || aMode == kEditHair || psortedOptionList->GetItemIndex(reinterpret_cast<TESForm*>(pcolor)) >= 0) && pcolor->Conditions.IsTrue(reinterpret_cast<TESObjectREFR*>(&rTargetActor), apVendor)))
+                if (!bPlayableOnly || (pcolor->QPlayable() && (!psortedOptionList || aMode == Mode_Haircut || psortedOptionList->GetItemIndex(reinterpret_cast<TESForm*>(pcolor)) >= 0) && pcolor->Conditions.IsTrue(reinterpret_cast<TESObjectREFR*>(&rTargetActor), apVendor)))
                     HairColorsA.Add(pcolor);
             }
         }
         if (psortedOptionList)
             QuickSort(HairColorsA, fnsortOptions);
     }
-    if (aMode <= kEditFace)
+    if (aMode <= Mode_Remake)
         pComplexionsA = prace->GetComplexions(esex);
     for (unsigned i = 0; i < 10; ++i)
         HeadPartsA[i].Clear();
-    if (aMode <= kEditBody) {
+    if (aMode <= Mode_BodyMod) {
         const AddHeadPart addHeadPart(prace, esex, this, apVendor);
         const BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>& rparts = BSTSingletonSDMBase_pinstanceS_TESDataHandler->HeadPartsA;
         for (BSTArrayIterator<BGSHeadPart*> it = rparts.begin(), last = rparts.end(); it != last; ++it)
@@ -830,7 +830,7 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
             for (unsigned i = 0; i < 10; ++i)
                 QuickSort(HeadPartsA[i], fnsortOptions);
     }
-    if (aMode == kEditFull || aMode == kEditFace || aMode == kEditBody) {
+    if (aMode == Mode_Chargen || aMode == Mode_Remake || aMode == Mode_BodyMod) {
         FacialBoneRegionAxisRemapping.Clear();
         char cremappingFileNameBuf[260];
         FormatTextBuffer(cremappingFileNameBuf, sizeof(cremappingFileNameBuf), "Meshes\\Actors\\Character\\CharacterAssets\\%sFacialBoneRegionUIRemapping%s.txt", prace->GetFormEditorID(), esex == SEX_MALE ? "Male" : "Female");
@@ -899,7 +899,7 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
         ptargetRace->ForEachMorphGroup(pTargetNPC->GetSex(), addGroup);
     }
     FaceExtraEntriesA.Clear();
-    if (aMode == kEditFull || aMode == kEditFace || aMode == kEditBody) {
+    if (aMode == Mode_Chargen || aMode == Mode_Remake || aMode == Mode_BodyMod) {
         const BSTArray<BGSCharacterTint::Template::Group*, BSTArrayHeapAllocator>& rgroups = pTargetNPC->GetTintingTemplate()->GroupsA;
         for (unsigned i = 0; i < rgroups.size; ++i) {
             BGSCharacterTint::Template::Group* const pgroup = rgroups.GetAt(i);
@@ -909,10 +909,10 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
                 BGSCharacterTint::Template::Entry* const ptemplate = *it;
                 BGSCharacterTint::EntrySlot eslot = ptemplate->eSlot;
                 bool valid = BGSCharacterTint::GetEntryType(eslot) != ::BGSCharacterTint::Type_Mask;
-                if (valid && aMode > kEditFace) {
+                if (valid && aMode > Mode_Remake) {
                     valid = false;
                     if (ptemplate->IsFaceExtra())
-                        valid = aMode == kEditBody;
+                        valid = aMode == Mode_BodyMod;
                 }
                 if (!valid)
                     continue;

@@ -120,7 +120,7 @@ private:
 };
 
 struct hknpMotionPropertiesId : hkHandle<hkUint16, 65535, hknpMotionPropertiesIdBaseDiscriminant> {
-    enum Preset { PRESET_DYNAMIC = 1, PRESET_COUNT = 5 };
+    enum Preset { PRESET_DYNAMIC = 1, NUM_PRESETS = 5 };
 };
 
 class __declspec(align(16)) hknpMotionProperties {
@@ -157,7 +157,7 @@ void hknpMotionPropertiesLibrary::initialize(const hknpWorld* world)
     magnitude.zeroIfTrue(nonpositive);
     const hkReal gravity = magnitude.getReal();
     const hkReal tolerance = world->getCollisionTolerance().getReal();
-    for (int index = 0; index < hknpMotionPropertiesId::PRESET_COUNT; ++index) {
+    for (int index = 0; index < hknpMotionPropertiesId::NUM_PRESETS; ++index) {
         hknpMotionProperties props;
         props.setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC, 9.81f, 1.0f);
         props.setPreset(static_cast<hknpMotionPropertiesId::Preset>(index), gravity, tolerance);

@@ -1414,8 +1414,8 @@ public:
 };
 
 enum CopyEventDataAction {
-    kCopyEventData_ClearChanged = 1,
-    kCopyEventData_ClearEvent = 2
+    CLEAR_EVENT_RECEIVED_FLAG = 1,
+    CLEAR_EVENT_VALUE = 2
 };
 
 
@@ -1442,9 +1442,9 @@ BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink
 {
     BSAutoLock<BSSpinLock> kAutoLock(DataLock);
     BSTEventValueData kData(EventDataStruct);
-    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & CLEAR_EVENT_RECEIVED_FLAG))
         EventDataStruct.EventReceived = false;
-    if (0 != (eActionFlag & kCopyEventData_ClearEvent))
+    if (0 != (eActionFlag & CLEAR_EVENT_VALUE))
         EventDataStruct.OptionalValue.Reset();
     return kData;
 }

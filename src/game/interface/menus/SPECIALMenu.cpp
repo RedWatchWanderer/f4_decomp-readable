@@ -719,7 +719,7 @@ bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uin
 
 struct Scaleform_GFx_Value {
     ObjectInterface* pObjectInterface;
-    enum ValueType { Undefined, Boolean = 2, UInt = 4, Number = 5, String = 6, Array = 9, DisplayObject = 10, Mask = 0x8f };
+    enum ValueType { Object, Boolean = 2, UInt32 = 4, Int64 = 5, UInt64 = 6, Binary = 9, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
         bool boolean;
@@ -731,7 +731,7 @@ struct Scaleform_GFx_Value {
     } mValue;
     void* DataAux;
 
-    Scaleform_GFx_Value() : pObjectInterface(0), type(Undefined) {}
+    Scaleform_GFx_Value() : pObjectInterface(0), type(Object) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     void Set(const char* member, Scaleform_GFx_Value& value) {
@@ -742,16 +742,16 @@ struct Scaleform_GFx_Value {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
             pObjectInterface = 0;
         }
-        type = Undefined;
+        type = Object;
     }
     void AssignString(const char* value) {
         Clear();
-        type = String;
+        type = UInt64;
         mValue.string = value;
     }
     void AssignUInt(uint32_t value) {
         Clear();
-        type = UInt;
+        type = UInt32;
         mValue.integer = value;
     }
     bool At(uint32_t index, Scaleform_GFx_Value& value) const { return Scaleform_GFx_Value_ObjectInterface_GetElement(pObjectInterface, mValue.object, index, &value); }
@@ -856,7 +856,7 @@ ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 };
 
 void SPECIALMenu::UpdateMenu() {
-    if (DataArray.Type() != Scaleform_GFx_Value::Array) return;
+    if (DataArray.Type() != Scaleform_GFx_Value::Binary) return;
     Scaleform_GFx_Value listObj, tempVal;
     DataArray.At(0, listObj);
     FullName& name = Actor_GetNPC(pPlayer_2)->name;

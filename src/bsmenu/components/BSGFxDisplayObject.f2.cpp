@@ -343,9 +343,9 @@ protected:
 class BSGFxDisplayObjectScopedUpdate {
 public:
     enum VERTICAL_ALIGNMENT {
-        kAlignTop = 0,
-        kAlignCenter = 1,
-        kAlignBottom = 2
+        VA_BOTTOM = 0,
+        VA_CENTER = 1,
+        VA_TOP = 2
     };
 
     BSGFxDisplayObject& RefDisplayObject;
@@ -361,13 +361,13 @@ void BSGFxDisplayObjectScopedUpdate::AlignVertical(VERTICAL_ALIGNMENT eAlignment
     NiRect<float> currentBounds = RefDisplayObject.GetBounds("parent");
     float deltaY = 0.0f;
     switch (eAlignment) {
-    case kAlignTop:
+    case VA_BOTTOM:
         deltaY = aY - currentBounds.m_bottom;
         break;
-    case kAlignCenter:
+    case VA_CENTER:
         deltaY = aY - (currentBounds.m_top + currentBounds.m_bottom) * 0.5f;
         break;
-    case kAlignBottom:
+    case VA_TOP:
         deltaY = aY - currentBounds.m_top;
         break;
     }

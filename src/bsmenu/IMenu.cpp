@@ -421,13 +421,13 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern bool UI_UseFreezeFrameDuringGamePause(const UI* self);
 
 enum MENU_RENDER_CONTEXT {
-    kMenuDelete,
-    kPreDisplay,
-    kRenderScreenspace,
-    kRenderCopyQuads,
-    kRenderImagespace,
-    kEnsureDisplayMenuCalled,
-    kPostDisplay
+    MRC_MENU_DELETE,
+    MRC_PRE_DISPLAY,
+    MRC_RENDER_SCREENSPACE,
+    MRC_RENDER_COPYQUADS,
+    MRC_RENDER_IMAGESPACE,
+    MRC_ENSURE_DISPLAY_MENU_CALLED,
+    MRC_POST_DISPLAY
 };
 
 class IMenu {
@@ -449,12 +449,12 @@ public:
 bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixedString& arCustomRendererName) const {
     bool bpassesTest = false;
     switch (aeReason) {
-    case kMenuDelete:
-    case kPreDisplay:
-    case kPostDisplay:
+    case MRC_MENU_DELETE:
+    case MRC_PRE_DISPLAY:
+    case MRC_POST_DISPLAY:
         bpassesTest = true;
         break;
-    case kRenderScreenspace:
+    case MRC_RENDER_SCREENSPACE:
         if (bHasDoneFirstAdvanceMovie && !((uiMenuFlags & 0x8000) > 0)) {
             bpassesTest = true;
             if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) {
@@ -466,21 +466,21 @@ bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixe
             bpassesTest = false;
         }
         break;
-    case kRenderCopyQuads:
+    case MRC_RENDER_COPYQUADS:
         if (bPassesTopMenuTest && bMenuCanBeVisible && bHasDoneFirstAdvanceMovie && bHasQuadsForCumstomRenderer &&
             (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() && arCustomRendererName.pData == CustomRendererName.pData)
             bpassesTest = true;
         else
             bpassesTest = false;
         break;
-    case kRenderImagespace:
+    case MRC_RENDER_IMAGESPACE:
         if (bHasDoneFirstAdvanceMovie && (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() &&
             arCustomRendererName.pData == CustomRendererName.pData)
             bpassesTest = true;
         else
             bpassesTest = false;
         break;
-    case kEnsureDisplayMenuCalled:
+    case MRC_ENSURE_DISPLAY_MENU_CALLED:
         bpassesTest = AdvanceWithoutRenderCount > 0;
         break;
     }
@@ -885,9 +885,9 @@ uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
 // @f4 0x14210f9f0  bsmenu/IMenu.cpp:299
 namespace ns_IMenu_ProcessScaleformEvent {
 enum UI_MESSAGE_RESULTS {
-    kHandled = 0,
-    kPassOn = 1,
-    kIgnore = 2
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2
 };
 
 namespace Scaleform {
@@ -988,7 +988,7 @@ protected:
 
 // src: PC_PDB_2019 0x14210f9f0
 UI_MESSAGE_RESULTS IMenu::ProcessScaleformEvent(Scaleform::GFx::Movie* apMovie, const IUIMessageData* apData) {
-    UI_MESSAGE_RESULTS eResult = kIgnore;
+    UI_MESSAGE_RESULTS eResult = UIMR_PASS_ON;
     if (apMovie && apData) {
         Scaleform::GFx::Event* pevent = static_cast<const BSUIScaleformData*>(apData)->pEvent;
         if (pevent->Type >= 1 && pevent->Type <= 4) {
@@ -999,7 +999,7 @@ UI_MESSAGE_RESULTS IMenu::ProcessScaleformEvent(Scaleform::GFx::Movie* apMovie, 
         }
 
         apMovie->HandleEvent(*pevent);
-        eResult = kHandled;
+        eResult = UIMR_HANDLED;
     }
     return eResult;
 }

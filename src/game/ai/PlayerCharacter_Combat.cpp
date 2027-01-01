@@ -624,7 +624,7 @@ public:
 enum ACTOR_COMBAT_STATE { ACTOR_COMBAT_STATE_NONE };
 class CombatPositionMap {
 public:
-  enum POSITION { PRIMARY, POSITION_1, POSITION_2 };
+  enum POSITION { PRIMARY, SECONDARY, POSITION_2 };
   void UnreservePosition(BSPointerHandle<Actor> ahActor, POSITION aePosition);
   void ReservePosition(Actor *apActor, const NiPoint3 &arLocation, POSITION aePosition);
 };
@@ -2358,8 +2358,8 @@ namespace ns_BSTArray_ForEach_lambda_33a1f69a {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2899,16 +2899,16 @@ struct Unknown_Array::Lambda {
         if (ShouldDisplayHUDMarker(hActor, *pPlayerPos, fDist)) {
             pPlayer->ActorsToDisplayOnTheHUDArray.Add(hActor);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
 BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_33a1f69a(const Lambda& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (Unknown_Handle& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            result = BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            result = BSContainer::Stop;
             break;
         }
     }

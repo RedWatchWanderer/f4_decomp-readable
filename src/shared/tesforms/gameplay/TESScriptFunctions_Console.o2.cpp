@@ -3894,7 +3894,7 @@ public:
 	bool IsRunning() const { return IsStarted() && !IsStopping() && !spPromoteTask_m_pObject; }
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 BSContainer::ForEachResult ShowQuestsFunctor(TESForm* apForm)
 {
@@ -3905,7 +3905,7 @@ BSContainer::ForEachResult ShowQuestsFunctor(TESForm* apForm)
 		ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 		log->PrintLine("%s (%s) -- Stage %u", quest->GetFormEditorID(), running ? "On" : "Off", quest->GetCurrentStage());
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_ShowQuestsFunctor
 
@@ -10145,8 +10145,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -10333,7 +10333,7 @@ BSContainer::ForEachResult LayerArena::ForEach<PrintDisableLayer>(const PrintDis
         }
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_BSInputEnableManager
 
@@ -10520,7 +10520,7 @@ namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_4b0f
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class BSFixedString
@@ -10547,7 +10547,7 @@ struct FindNodeLambda
     {
         if (BSstristr_BGSModelMaterialSwap(arpNode->name.BSFixedString_QString(), pName))
             rpFound = arpNode;
-        return rpFound == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return rpFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -10567,13 +10567,13 @@ public:
 
 BSContainer::ForEachResult NodeArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_4b0f2976(const FindNodeLambda& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     NiNode** pIter = begin();
     NiNode** pEnd = end();
     for (; pIter != pEnd; ++pIter)
     {
         eResult = functor(*pIter);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -10585,8 +10585,8 @@ namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_ForEach_lambda_6a8
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -10641,7 +10641,7 @@ BSContainer::ForEachResult BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_ForE
         objective->SetState(QOS_DISPLAYED);
         objective->SetState(QOS_COMPLETED_DISPLAYED);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_ForEach_lambda_6a8ffa4d
 
@@ -12337,8 +12337,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -12445,8 +12445,8 @@ protected:
     {
         Iterator curr = begin();
         const Iterator last = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != last && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != last && eResult == BSContainer::Continue)
         {
             eResult = aFunctor(curr->key, curr->value);
             ++curr;
@@ -12476,7 +12476,7 @@ struct OutputFaceGenModelsToFile
 {
     BSContainer::ForEachResult operator()(const BSFixedString& akName, const FaceGenEntryPtr& aspEntry)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kStop;
+        BSContainer::ForEachResult eResult = BSContainer::Stop;
         if (pStream)
         {
             if (aspEntry)
@@ -12485,7 +12485,7 @@ struct OutputFaceGenModelsToFile
                 FormatTextBuffer(cBuffer, sizeof(cBuffer), "\t%3u\t%s\r\n", aspEntry->pModelData->uiIndex - 1, pName);
                 pStream->PutS(cBuffer);
             }
-            eResult = BSContainer::kContinue;
+            eResult = BSContainer::Continue;
         }
         return eResult;
     }
@@ -12525,8 +12525,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -12535,7 +12535,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -12578,7 +12578,7 @@ struct PrintNames {
     {
         uint64_t id = key;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%08X%08X - '%s'", uint32_t(id >> 32), uint32_t(id), name.QString());
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -12601,8 +12601,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_1dc2a7e0<PrintN
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -12870,7 +12870,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class lambda_0b13e2fc870e20977d913b718b1b5503;
 typedef lambda_0b13e2fc870e20977d913b718b1b5503 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -12923,7 +12923,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_0b13e2fc(arFunc);
@@ -12943,7 +12943,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class lambda_573b147980e6b4fe02499c59704fb00a;
 typedef lambda_573b147980e6b4fe02499c59704fb00a LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -12996,7 +12996,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_573b1479(arFunc);
@@ -13016,7 +13016,7 @@ struct GridDistantArray;
 struct NiDirectionalLight;
 class lambda_a5f6bec27ce70096ed4d6e4ff5d588cb;
 typedef lambda_a5f6bec27ce70096ed4d6e4ff5d588cb LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -13069,7 +13069,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
             goto visitInterior;
         result = pGridCellA->ForEachAttachedCell(func);
     }
-    if (result == BSContainer::kContinue) {
+    if (result == BSContainer::Continue) {
         TESObjectCELL* sky = GetSkyCell();
         if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->ForEachReference(arFunc);
@@ -13252,7 +13252,7 @@ uint32_t TESObjectCELL::TESObjectCELL_ForEachReference_lambda_0b13e2fc(ReverseVi
 // @f4 0x1405404a0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_37053430 {
 namespace BSContainer {
-    enum ForEachResult : uint32_t { kContinue = 1 };
+    enum ForEachResult : uint32_t { Continue = 1 };
 }
 
 struct TESBoundObject;
@@ -13360,7 +13360,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_370534308
         }
         pstack = pstack->spNextStack;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_37053430
 
@@ -13412,7 +13412,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+enum ForEachResult { Stop, Continue }; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -13428,7 +13428,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, kNoParents, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13442,7 +13442,7 @@ public:
         BSContainer::ForEachResult operator()(const VariableInfo& variable, size_t) const
         {
             svarNamesA->Add(variable.name);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -13497,7 +13497,7 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
@@ -13508,7 +13508,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* pend = pvar + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
-        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
+        for (; pvar != pend && econtinue == BSContainer::Continue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
@@ -13517,7 +13517,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
@@ -13538,7 +13538,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+enum ForEachResult { Stop, Continue }; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -13554,7 +13554,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, kNoParents, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13568,7 +13568,7 @@ public:
         BSContainer::ForEachResult operator()(const VariableInfo& variable, size_t) const
         {
             svarNamesA->Add(variable.name);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -13623,7 +13623,7 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
@@ -13634,7 +13634,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* pend = pvar + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
-        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
+        for (; pvar != pend && econtinue == BSContainer::Continue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
@@ -13643,7 +13643,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
@@ -13664,7 +13664,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+enum ForEachResult { Stop, Continue }; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -13680,7 +13680,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, kNoParents, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13694,7 +13694,7 @@ public:
         BSContainer::ForEachResult operator()(const VariableInfo& variable, size_t) const
         {
             svarNamesA->Add(variable.name);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -13749,7 +13749,7 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
@@ -13760,7 +13760,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* pend = pvar + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
-        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
+        for (; pvar != pend && econtinue == BSContainer::Continue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
@@ -13769,7 +13769,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
@@ -13790,7 +13790,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+enum ForEachResult { Stop, Continue }; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -13806,7 +13806,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, kNoParents, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13820,7 +13820,7 @@ public:
         BSContainer::ForEachResult operator()(const VariableInfo& variable, size_t) const
         {
             svarNamesA->Add(variable.name);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -13875,7 +13875,7 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
             result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
@@ -13886,7 +13886,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* end = variable + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && result == BSContainer::kContinue; ++variable) {
+        for (; variable != end && result == BSContainer::Continue; ++variable) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
@@ -13895,7 +13895,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             result = arFunctor(*variable, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::Continue) {
             result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
@@ -13916,7 +13916,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+enum ForEachResult { Stop, Continue }; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -13932,7 +13932,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, kNoParents, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13946,7 +13946,7 @@ public:
         BSContainer::ForEachResult operator()(const VariableInfo& variable, size_t) const
         {
             svarNamesA->Add(variable.name);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 
@@ -14001,7 +14001,7 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
@@ -14012,7 +14012,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* pvar = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* pend = pvar + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(pend), 0, 0};
-        for (; pvar != pend && econtinue == BSContainer::kContinue; ++pvar) {
+        for (; pvar != pend && econtinue == BSContainer::Continue; ++pvar) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
@@ -14021,7 +14021,7 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
             econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }

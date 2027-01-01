@@ -276,8 +276,8 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
 namespace ns_TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor {
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -358,7 +358,7 @@ template <class F>
 struct ForEachReferenceFunc {
     BSContainer::ForEachResult operator()(TESObjectCELL* apCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (apCell)
             result = apCell->TESObjectCELL_ForEachReference_FindRoadMarkersFunctor(rFunc);
         return result;
@@ -390,14 +390,14 @@ template <>
 BSContainer::ForEachResult TESWorldSpace::ForEachCell<const ForEachReferenceFunc<FindRoadMarkersFunctor> >(
     const ForEachReferenceFunc<FindRoadMarkersFunctor>& aFunc, TESObjectCELL* apStartCell)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (GetPersistentCell())
         result = aFunc(GetPersistentCell());
 
     BSTCellMap<int, TESObjectCELL*>::iterator iterEnd = CellMap.end();
     BSTCellMap<int, TESObjectCELL*>::iterator iter = CellMap.begin();
     if (apStartCell) {
-        while (iter != iterEnd && result == BSContainer::kContinue) {
+        while (iter != iterEnd && result == BSContainer::Continue) {
             TESObjectCELL* pCell = 0;
             CellMap.GetAt(iter, pCell);
             ++iter;
@@ -407,7 +407,7 @@ BSContainer::ForEachResult TESWorldSpace::ForEachCell<const ForEachReferenceFunc
             }
         }
     }
-    while (iter != iterEnd && result == BSContainer::kContinue) {
+    while (iter != iterEnd && result == BSContainer::Continue) {
         TESObjectCELL* pCell = 0;
         CellMap.GetAt(iter, pCell);
         ++iter;
@@ -420,7 +420,7 @@ BSContainer::ForEachResult TESWorldSpace::ForEachCell<const ForEachReferenceFunc
 // @f4 0x140755980  shared/fileio/TES.h:603
 namespace ns_TES_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -700,14 +700,14 @@ template <>
 BSContainer::ForEachResult TES::TES_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor<ForEachReferenceFunc<FindRoadMarkersFunctor> >(const ForEachReferenceFunc<FindRoadMarkersFunctor>& arFunc, TESObjectCELL* apStartCell, TESWorldSpace* apStartWorld) {
     if (!apStartWorld) {
         BSContainer::ForEachResult eInteriorResult = BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachInteriorCell(arFunc, apStartCell);
-        if (eInteriorResult != BSContainer::kContinue)
+        if (eInteriorResult != BSContainer::Continue)
             return eInteriorResult;
     }
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (TESWorldSpace* pWorld : BSTSingletonSDMBase_pinstanceS_TESDataHandler->WorldSpaces) {
         if (pWorld) {
             eResult = pWorld->TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(arFunc, apStartCell);
-            if (eResult == BSContainer::kStop)
+            if (eResult == BSContainer::Stop)
                 break;
         }
     }
@@ -766,7 +766,7 @@ void TESDataHandler_ForEachFormOfType_TES(TESDataHandler* owner, int aeType, Obj
 namespace ns_TESDataHandler_ForEachInteriorCell_FindRoadMarkersFunctor {
 // TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >
 // src: PC_PDB_2019 0x1405ea310
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 namespace { struct CheckRefAgainstConditionsFunc { void* p; }; }
 
@@ -795,7 +795,7 @@ public:
 
 template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell(const F& arFunc, TESObjectCELL* apStartInt)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     unsigned int uicount = interiorCells.m_usSize;
     unsigned int i = 0;
     if (apStartInt)
@@ -806,7 +806,7 @@ template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCel
                 break;
         }
     }
-    for (; i < uicount && eresult == BSContainer::kContinue; i++)
+    for (; i < uicount && eresult == BSContainer::Continue; i++)
     {
         TESObjectCELL* pcell = interiorCells.m_pBase[i];
         if (pcell)
@@ -825,8 +825,8 @@ namespace ns_TES_ForEachReference_FindRoadMarkersFunctor {
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -874,11 +874,11 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* self, const FindRoadMarkersFunctor& arFunc, TESObjectCELL* apStartCell, TESWorldSpace* apStartWorld) {
     TESDataHandler* dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     const ForEachReferenceFunc<FindRoadMarkersFunctor> func = { &arFunc };
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
 
     if (!apStartWorld) {
         uint32_t count = dh->interiorCellCount;
-        BSContainer::ForEachResult cellResult = BSContainer::kContinue;
+        BSContainer::ForEachResult cellResult = BSContainer::Continue;
         uint32_t idx = 0;
         if (apStartCell) {
             uint32_t i = 0;
@@ -890,7 +890,7 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
             idx = i;
         }
         for (; idx < count; ++idx) {
-            if (cellResult != BSContainer::kContinue) {
+            if (cellResult != BSContainer::Continue) {
                 break;
             }
             TESObjectCELL* cell = dh->interiorCells[idx];
@@ -899,7 +899,7 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
             }
         }
         dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-        if (cellResult != BSContainer::kContinue) {
+        if (cellResult != BSContainer::Continue) {
             return cellResult;
         }
     }
@@ -911,7 +911,7 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
         TESWorldSpace* ws = *it;
         if (ws) {
             result = ws->ForEachCell(func, apStartCell);
-            if (result == BSContainer::kStop) {
+            if (result == BSContainer::Stop) {
                 break;
             }
         }

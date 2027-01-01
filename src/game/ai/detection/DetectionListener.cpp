@@ -48,9 +48,9 @@ namespace ns_DetectionCollector_DetectionUpdated {
 // Which detection priority the collector reports.
 enum DETECTION_PRIORITY
 {
-    DEPRIORITY_NONE = 0,
-    DEPRIORITY_LOW = 1,
-    DEPRIORITY_HIGH = 2
+    DETECTION_PRIORITY_NONE = 0,
+    DETECTION_PRIORITY_VERY_LOW = 1,
+    DETECTION_PRIORITY_LOW = 2
 };
 
 class ActorKnowledge;
@@ -132,7 +132,7 @@ DETECTION_PRIORITY DetectionCollector::DetectionUpdated(ActorKnowledge* apKnowle
 {
     bool bSkip = (uiFlags >> 1) & 1;
     if (bSkip)
-        return DEPRIORITY_NONE;
+        return DETECTION_PRIORITY_NONE;
 
     KnowledgeArray.Add(apKnowledge);
 
@@ -145,22 +145,22 @@ DETECTION_PRIORITY DetectionCollector::DetectionUpdated(ActorKnowledge* apKnowle
 
     bool bUpdated = (uiFlags & 1) != 0;
     if (!bUpdated)
-        return DEPRIORITY_NONE;
+        return DETECTION_PRIORITY_NONE;
 
     if (KnowledgeArray.size != uiCount)
     {
         bool bAdd = (uiFlags >> 2) & 1;
         bool bCount = (uiFlags >> 3) & 1;
         if (!bAdd)
-            return DEPRIORITY_NONE;
+            return DETECTION_PRIORITY_NONE;
         if (!bCount)
-            return DEPRIORITY_NONE;
+            return DETECTION_PRIORITY_NONE;
     }
 
     uiFlags |= 2;
     DetectionFinished();
 
-    return DEPRIORITY_NONE;
+    return DETECTION_PRIORITY_NONE;
 }
 }   // namespace ns_DetectionCollector_DetectionUpdated
 

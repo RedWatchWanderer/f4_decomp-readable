@@ -3555,13 +3555,13 @@ class TESNPC;
 
 namespace PackageNS {
     enum CRIME_TYPE {
-        CRIME_NONE = -1,
-        CRIME_STEAL = 0,
-        CRIME_PICKPOCKET = 1,
-        CRIME_TRESPASS = 2,
-        CRIME_ATTACK = 3,
-        CRIME_MURDER = 4,
-        CRIME_ESCAPE = 5
+        CRIME_TYPE_NONE = -1,
+        CRIME_TYPE_STEAL = 0,
+        CRIME_TYPE_PICKPOCKET = 1,
+        CRIME_TYPE_TRESPASS = 2,
+        CRIME_TYPE_ATTACK = 3,
+        CRIME_TYPE_MURDER = 4,
+        CRIME_TYPE_ESCAPE = 5
     };
 }
 
@@ -3618,7 +3618,7 @@ unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE aeType, TESFactio
     if (pCrimeFaction) {
         const FACTION_CRIME_DATA_VALUES & values = pCrimeFaction->CrimeData.Crimevalues;
         switch (aeType) {
-        case PackageNS::CRIME_STEAL: {
+        case PackageNS::CRIME_TYPE_STEAL: {
             float fMult = values.fStealCrimeGoldMult;
             float fstealval = (float)aiValue * fMult;
             if (fstealval < 1.0f && fMult != 0.0f) {
@@ -3628,19 +3628,19 @@ unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE aeType, TESFactio
             }
             break;
         }
-        case PackageNS::CRIME_PICKPOCKET:
+        case PackageNS::CRIME_TYPE_PICKPOCKET:
             usGold = values.usPickpocketCrimeGold;
             break;
-        case PackageNS::CRIME_ATTACK:
+        case PackageNS::CRIME_TYPE_ATTACK:
             usGold = values.usAssaultCrimeGold;
             break;
-        case PackageNS::CRIME_MURDER:
+        case PackageNS::CRIME_TYPE_MURDER:
             usGold = values.usMurderCrimeGold;
             break;
-        case PackageNS::CRIME_TRESPASS:
+        case PackageNS::CRIME_TYPE_TRESPASS:
             usGold = values.usTrespassCrimeGold;
             break;
-        case PackageNS::CRIME_ESCAPE:
+        case PackageNS::CRIME_TYPE_ESCAPE:
             usGold = values.usEscapeCrimeGold;
             break;
         }
@@ -6419,7 +6419,7 @@ public:
 
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
@@ -6565,7 +6565,7 @@ BSEventNotifyControl Actor::ProcessEvent(const bhkCharacterMoveFinishEvent& arEv
       pcon->iFlags &= ~0x80;
     }
   }
-  return kContinue;
+  return Continue;
 }
 }   // namespace ns_Actor_ProcessEvent_bhkCharacterMoveFinishEvent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

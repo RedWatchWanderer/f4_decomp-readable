@@ -426,7 +426,7 @@ public:
 
     enum RebuildCachesMode
     {
-        REBUILD_DELAYED = 0,
+        REBUILD_COLLISION_CACHES = 0,
         KEEP_COLLISION_CACHES = 1
     };
 
@@ -812,9 +812,9 @@ struct __declspec(align(16)) MoveData
 
 enum MOVE_RESULTS
 {
-    MOVE_RESULT_MOVED = 0,
-    MOVE_RESULT_NOT_MOVED = 1,
-    MOVE_RESULT_DEFERRED = 2
+    MOVE_OK = 0,
+    MOVE_ERROR = 1,
+    MOVE_DEFERRED = 2
 };
 
 class bhkNPCollisionObject : public NiObject {
@@ -1083,7 +1083,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         arData.bDeferMove = false;
         FinishMoveImpl(arData);
         RecordTimer("Et");
-        return MOVE_RESULT_MOVED;
+        return MOVE_OK;
     }
 
     iFlags &= ~0x90u;
@@ -1098,7 +1098,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
     const float ftotalTime = arData.fTime;
     bhkWorld* pw = GetWorldImpl();
     if (arData.fTime <= 0.0001f || !pw)
-        return MOVE_RESULT_NOT_MOVED;
+        return MOVE_ERROR;
 
     AlignedPoint3A zero;
     zero = NiPoint3::ZERO;
@@ -1190,11 +1190,11 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         {
             ApplyMoveImmediately();
             CalculatePitchAndRoll();
-            eResult = MOVE_RESULT_MOVED;
+            eResult = MOVE_OK;
         }
         else
         {
-            eResult = MOVE_RESULT_DEFERRED;
+            eResult = MOVE_DEFERRED;
         }
     }
     else
@@ -1212,7 +1212,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         SetPositionImpl(ConvertPosition(kNewPos), true, true);
         pOrientationCtrl->UpdateNoSimImpl();
         arData.bDeferMove = false;
-        eResult = MOVE_RESULT_MOVED;
+        eResult = MOVE_OK;
     }
 
     if (!BumpedBodyIdExpirationM.table.empty())

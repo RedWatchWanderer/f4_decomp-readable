@@ -235,7 +235,7 @@ struct MagicItem;
 
 enum CannotCastReason // src: PDB 1.10.155
 {
-    CannotCast_None = 0
+    NOCAST_OK = 0
 };
 
 extern "C" {
@@ -283,7 +283,7 @@ void ActorMagicCaster_RequestCastImpl(ActorMagicCaster* self)
 {
     ActorMagicCasterVtbl* vtable = self->vtable;
     MagicItem* spell = self->pCurrentSpell;
-    CannotCastReason reason = CannotCast_None;
+    CannotCastReason reason = NOCAST_OK;
     bool secondaryFlag = false;
 
     if (!vtable->CheckCast(self, spell, vtable->GetIsDualCasting(self), nullptr, &reason, secondaryFlag))
@@ -311,7 +311,7 @@ void ActorMagicCaster_RequestCastImpl(ActorMagicCaster* self)
 
 // @f4 0x140c52780  game/magic/ActorMagicCaster.cpp:339
 namespace ns_ActorMagicCaster_StartChargeImpl {
-class MagicItem;class BGSArtObject;class BGSArtObjectCloneTask;namespace MagicSystem{enum CannotCastReason{UnknownReason};enum CastingSource{SourceUnknown=-1};}
+class MagicItem;class BGSArtObject;class BGSArtObjectCloneTask;namespace MagicSystem{enum CannotCastReason{NOCAST_OK};enum CastingSource{SourceUnknown=-1};}
 enum DEFAULT_OBJECT{NoDefaultObject=394};
 namespace SourceActionMap{bool DoAction(TESObjectREFR*,DEFAULT_OBJECT);}
 extern DEFAULT_OBJECT gSourceActionMap[][4];
@@ -898,7 +898,7 @@ namespace EffectArchetypes {
 
 namespace MagicSystem {
     enum CastingSource {
-        kLeftHand = 0
+        LEFT_HAND = 0
     };
 }
 

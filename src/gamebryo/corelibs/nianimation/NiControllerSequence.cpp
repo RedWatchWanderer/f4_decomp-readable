@@ -1814,7 +1814,7 @@ public:
         INACTIVE,
         ANIMATING,
         EASEIN,
-        EASINGOUT,
+        EASEOUT,
         TRANSSOURCE,
         TRANSDEST,
         MORPHSOURCE

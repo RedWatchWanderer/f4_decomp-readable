@@ -169,7 +169,7 @@ class NiNode : public NiAVObject {
 public:
     virtual void AttachChild(NiAVObject *child, bool firstAvailable);
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BuildOverlayFunctor {
 public:
     NiNode *pparent;
@@ -249,5 +249,5 @@ BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell
         poverlay->m_kLocal.m_Translate = NiPoint3(minExtent.x, minExtent.y, 0);
         pparent->AttachChild(poverlay, true);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

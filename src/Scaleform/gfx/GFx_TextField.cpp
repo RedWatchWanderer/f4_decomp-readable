@@ -11237,8 +11237,8 @@ void TextField::SetCandidateListFont(Sprite* psprite) throw()
     pDocument->pDocument->GetTextAndParagraphFormat(&ptextFormat, &pparaFormat, cursorPos);
 
     String fontList = ptextFormat->GetFontList();
-    enum FontStyle { Italic = 1, Bold = 2 };
-    unsigned int style = (ptextFormat->IsBold() ? Bold : 0) | (ptextFormat->IsItalic() ? Italic : 0);
+    enum FontStyle { Bold = 1, Italic = 2 };
+    unsigned int style = (ptextFormat->IsBold() ? Italic : 0) | (ptextFormat->IsItalic() ? Bold : 0);
     if (pParent)
     {
         FontManager* fontManager = pParent->GetFontManager();

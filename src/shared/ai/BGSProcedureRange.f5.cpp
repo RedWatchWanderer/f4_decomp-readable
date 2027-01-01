@@ -889,8 +889,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -943,6 +943,6 @@ BSContainer::ForEachResult lambda_53988c36a183fc66f0cb842d2b07498d::operator()(
         bremovedAny = true;
     }
     // Go on with the next follower.
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSProcedureRange_lambda_53988c36_operator_call

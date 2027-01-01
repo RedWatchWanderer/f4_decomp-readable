@@ -61,12 +61,12 @@ public:
   enum Type {
     None,
     Identifier,
-    String,
-    Integer,
+    StringLit,
+    IntLit,
     Float,
-    Boolean,
-    Local,
-    Member,
+    BoolLit,
+    LocalVar,
+    MemberVar,
     Property
   };
   Type kType;
@@ -79,7 +79,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == StringLit || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
           ->~BSFixedString();
   }
@@ -2091,12 +2091,12 @@ public:
   enum Type {
     None,
     Identifier,
-    String,
+    StringLit,
     Integer,
     Float,
-    Boolean,
-    Local,
-    Member,
+    BoolLit,
+    LocalVar,
+    MemberVar,
     Property
   };
   Type kType;
@@ -2107,7 +2107,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == StringLit || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
           ->~BSFixedString();
   }
@@ -2524,12 +2524,12 @@ public:
   enum Type {
     None,
     Identifier,
-    String,
+    StringLit,
     Integer,
     Float,
-    Boolean,
-    Local,
-    Member,
+    BoolLit,
+    LocalVar,
+    MemberVar,
     Property
   };
   Type kType;
@@ -2540,7 +2540,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == StringLit || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
           ->~BSFixedString();
   }
@@ -6165,9 +6165,9 @@ public:
     String,
     Integer,
     Float,
-    Boolean,
-    Local,
-    Member,
+    BoolLit,
+    LocalVar,
+    MemberVar,
     Property
   };
   Type kType;
@@ -6335,13 +6335,13 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
   bool success = false;
   arbIsSelfVar = false;
   arbIsStateVar = false;
-  if (akArg.kType == ByteCode::Argument::Local) {
+  if (akArg.kType == ByteCode::Argument::LocalVar) {
     unsigned uivarIndex = 0;
     BSScript_ByteCode_Argument_GetLocalVarIndex(&akArg, uivarIndex);
     arpVariable = static_cast<Variable *>(BSScript_Stack_GetStackFrameVariable(
         pTopFrame->rkParent, pTopFrame, uivarIndex, uiFrameMemoryPage));
     success = true;
-  } else if (akArg.kType == ByteCode::Argument::Member) {
+  } else if (akArg.kType == ByteCode::Argument::MemberVar) {
     unsigned uivarIndex = 0;
     BSScript_ByteCode_Argument_GetMemberVarIndex(&akArg, uivarIndex);
     switch (uivarIndex) {

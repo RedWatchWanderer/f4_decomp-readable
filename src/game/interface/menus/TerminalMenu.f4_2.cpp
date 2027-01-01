@@ -616,10 +616,10 @@ class TerminalMenu {
 public:
     // What the terminal shows.  src: modding community (Buffout 4 PDB, name); values src: reasoned
     enum Mode {
-        MODE_0,
-        MODE_1,
-        MODE_2,
-        MODE_3
+        TMM_INIT,
+        TMM_HACK,
+        TMM_LOGIN,
+        TMM_LIST
     };
 
     // TerminalMenu::SetDisplayMode  // src: modding community (Buffout 4 PDB)
@@ -634,9 +634,9 @@ void TerminalMenu::SetDisplayMode(Mode aeMode)
 {
     Scaleform::GFx::Value param;
     switch (aeMode) {
-    case MODE_1:
-    case MODE_3:
-        param.SetBoolean(aeMode == MODE_1);
+    case TMM_HACK:
+    case TMM_LIST:
+        param.SetBoolean(aeMode == TMM_HACK);
         MenuObj.Invoke("SetDisplayMode", 0, &param, 1);
         break;
     }
@@ -1553,8 +1553,8 @@ enum ENUM_FORM_ID {
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -1604,8 +1604,8 @@ public:
     template <class F>
     __forceinline BSContainer::ForEachResult ForEachStack(F& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (Stack* stack = stackData; result == BSContainer::kContinue && stack; stack = stack->nextStack) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (Stack* stack = stackData; result == BSContainer::Continue && stack; stack = stack->nextStack) {
             result = functor(*stack);
         }
         return result;
@@ -1630,11 +1630,11 @@ public:
         T* last = end();
         for (; it != last; ++it) {
             BSContainer::ForEachResult result = functor(*it);
-            if (result != BSContainer::kContinue) {
+            if (result != BSContainer::Continue) {
                 return result;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     T* data;
@@ -1699,7 +1699,7 @@ struct FindHolotapeFunctor {
             ExtraDataList* extra = item.stackData->extra;
             arhHolotapeOriginalRef = extra->GetOriginalReference();
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 // The lambda that checks each object of a base container, written as a class named after its type (lambda types
@@ -3220,8 +3220,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3267,7 +3267,7 @@ BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_o
         entryList->PushBack(obj);
         __this->MenuItemList.Add<const BGSTerminal::MenuItem&, const BGSTerminal*>(item, *psourceTerminal);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TerminalMenu_lambda_592d46bb_operator_call
 

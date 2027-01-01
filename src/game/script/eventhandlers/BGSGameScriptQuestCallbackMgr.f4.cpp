@@ -952,8 +952,8 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_kContinue = 0,
-    BSEventNotifyControl_kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1031,7 +1031,7 @@ namespace ns_GameScript_QuestCallbackMgr_ProcessEvent_TESQuestStageItemDoneEvent
 // BSTScatterTableDefaultKVStorage; shared headers BSSpinLock.h, MemoryManager.h
 
 // src: PC_PDB_2019 return type of the BSTEventSink<T>::ProcessEvent overrides (decorated W4BSEventNotifyControl)
-enum BSEventNotifyControl { kContinue, kStop };   // src: reasoned (0 = keep notifying)
+enum BSEventNotifyControl { Continue, Stop };   // src: reasoned (0 = keep notifying)
 
 
 
@@ -1250,7 +1250,7 @@ BSEventNotifyControl QuestCallbackMgr::ProcessEvent(const TESQuestStageItemDoneE
         if (spWaiting->kStages.empty())
             kWaitingOnQuestStage.Remove(arEvt.uiQuestFormID);
     }
-    return kContinue;
+    return Continue;
 }
 
 }  // namespace GameScript
@@ -1709,8 +1709,8 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_kContinue = 0,
-    BSEventNotifyControl_kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1772,7 +1772,7 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(const BGSEventPr
         pWaiting->ResumeAllScripts(arEvt.bStartedQuest);
         kWaitingOnProcessEvent.Remove(arEvt.uiEventID);
     }
-    return BSEventNotifyControl_kContinue;
+    return Continue;
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_ProcessEvent_BGSEventProcessedEvent
 

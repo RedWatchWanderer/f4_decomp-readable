@@ -180,7 +180,7 @@ struct PartialUpdateContext {
 
 // src: PC_PDB_2019, inventory stack iteration result
 namespace BSContainer {
-    enum ForEachResult { kContinue = 1 };
+    enum ForEachResult { Continue = 1 };
 }
 
 // src: PC_PDB_2019 0x140af4600, stack grouping closure
@@ -220,5 +220,5 @@ BSContainer::ForEachResult lambda_af80ec7b665694b9764561e6f8b32104::operator()(
     }
 
     ++*uistackID;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

@@ -2869,8 +2869,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2944,11 +2944,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -2988,11 +2988,11 @@ static BSContainer::ForEachResult BGSDecalManager_lambda_021bdc3a_operator_call(
             if (!(afDelta[1] + afDelta[0] + afDelta[2] > fLimit))
             {
                 *apLambda->bvalid = false;
-                return BSContainer::kStop;
+                return BSContainer::Stop;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_021bdc3a
 
@@ -3002,8 +3002,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3077,11 +3077,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -3130,11 +3130,11 @@ static BSContainer::ForEachResult BGSDecalManager_lambda_021bdc3a_operator_call(
             if (!(afDelta[1] + afDelta[0] + afDelta[2] > fLimit))
             {
                 *apLambda->bvalid = false;
-                return BSContainer::kStop;
+                return BSContainer::Stop;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_ForEachDecal_lambda_021bdc3a
 

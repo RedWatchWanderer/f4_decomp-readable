@@ -15854,7 +15854,7 @@ public:
     enum KindType
     {
         kUndefined = 0,
-        kMethodInd = 9,
+        kClassTraits = 9,
         kString = 10,
         kNamespace = 11,
         kObject = 12,
@@ -15877,7 +15877,7 @@ public:
     VStr VS;
 
     KindType GetKind() const { return (KindType)(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kMethodInd; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const

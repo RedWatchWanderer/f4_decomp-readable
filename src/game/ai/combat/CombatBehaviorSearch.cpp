@@ -2164,7 +2164,7 @@ public:
     {
         NONE = 0,
         GOAL = 1,
-        RESULT_GOAL = 2,
+        ALTERNATE_GOAL = 2,
     };
 
     CombatNavmeshSearch* pSearch;       // 00 (reasoned name)
@@ -2198,7 +2198,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicySearchWander::IsGoal(cons
         if (!threatMap->CheckLocationForThreats(request->hActor, arNode.Location, radius, distance / request->GetSpeed())) {
             if (spLOSMap.get() && spLOSMap.get()->GetAt(arNode.pNavMesh->QNavmeshID(), arNode.usTriangle) == 0x7f) {
                 if (!pSearch->pAlternateGoalNode)
-                    return RESULT_GOAL;
+                    return ALTERNATE_GOAL;
             } else {
                 return GOAL;
             }
@@ -5570,8 +5570,8 @@ namespace ns_BSTArray_ForEach_lambda_98afc5d1 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5620,13 +5620,13 @@ struct ShapeTest98afc5d1b34569384a0354a505456194 {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (!shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit == shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -5651,12 +5651,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_98afc5d1<ShapeTest98afc5d1b34569384a0354a505456194>(ShapeTest98afc5d1b34569384a0354a505456194& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

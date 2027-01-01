@@ -4824,7 +4824,7 @@ namespace ns_BSFaceGenUtils_lambda_70f6e012_operator_call {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class BSFixedString
@@ -4965,7 +4965,7 @@ BSContainer::ForEachResult ClothLambda::BSFaceGenUtils_lambda_70f6e012_operator_
             }
         }
     }
-    return found ? BSContainer::kStop : BSContainer::kContinue;
+    return found ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_70f6e012_operator_call
 
@@ -7013,7 +7013,7 @@ public:
 
 namespace BSVisit
 {
-enum BSVisitControl { kContinue, kStop, kSkip };
+enum BSVisitControl { Continue, Stop, SkipChildren };
 }
 
 namespace BSFaceGenUtils
@@ -7032,10 +7032,10 @@ public:
                 geometry->m_pkParent == head && geometry->name == headPart->cFormEditorID) {
                 head->DetachChild(geometry);
                 npc->RemoveHeadPart(headPart, false);
-                return BSVisit::kStop;
+                return BSVisit::Stop;
             }
         }
-        return BSVisit::kContinue;
+        return BSVisit::Continue;
     }
 };
 }
@@ -7046,14 +7046,14 @@ namespace BSVisit
 template <class Visitor>
 BSVisitControl TraverseScenegraphAVObjectsPostOrder(NiAVObject* apAVObject, Visitor& visitor)
 {
-    BSVisitControl econtrol = kContinue;
+    BSVisitControl econtrol = Continue;
     if (apAVObject) {
         if (NiNode* pnode = apAVObject->AsNode()) {
             const unsigned int icount = pnode->GetChildren().GetSize();
-            for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+            for (unsigned int i = 0; i < icount && econtrol != Stop; ++i)
                 econtrol = TraverseScenegraphAVObjectsPostOrder(pnode->GetChildren()[i].get(), visitor);
         }
-        if (econtrol != kStop)
+        if (econtrol != Stop)
             econtrol = visitor(apAVObject);
     }
     return econtrol;

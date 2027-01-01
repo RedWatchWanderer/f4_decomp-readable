@@ -14,7 +14,7 @@ struct hkGeometry : hkReferencedObject {
     hkArray<hkVector4f> m_vertices;
     hkArray<Triangle> m_triangles;
 };
-enum GeometryType { kStaticGeometry, kDynamicGeometry };
+enum GeometryType { GEOMETRY_STATIC, GEOMETRY_DYNAMIC_VERTICES };
 struct NiColorA {
     float r, g, b, a;
     NiColorA& operator=(const NiColor& color) {
@@ -79,7 +79,7 @@ BSTriShape* CreateBSTriShape(const hkGeometry& arhkGeom, const hknpBody* apBody,
             pidxA[3 * i + 2] = static_cast<unsigned short>(arhkGeom.m_triangles[i].m_c);
         }
 
-        if (aeGeomType == kStaticGeometry)
+        if (aeGeomType == GEOMETRY_STATIC)
             ptri = IRendererResourceManager_pInstance->methods->CreateTriShape(
                 IRendererResourceManager_pInstance, itriCountC, ivertCountC, pvertA, nullptr, pcolorA, pidxA);
         else

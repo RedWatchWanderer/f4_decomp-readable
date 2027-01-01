@@ -247,8 +247,8 @@ private:
 // src: PC_PDB_2019 iterator return type
 namespace BSContainer {
     enum ForEachResult {
-        kContinue,
-        kStop
+        Stop,
+        Continue
     };
 }
 
@@ -267,7 +267,7 @@ public:
     template <class Visitor>
     void ForEach(const Visitor& visit) const {
         for (const T& item : *this) {
-            if (visit(item) == BSContainer::kStop) {
+            if (visit(item) == BSContainer::Continue) {
                 break;
             }
         }
@@ -288,8 +288,8 @@ public:
     template <class Visitor>
     void ForEachStack(const Visitor& visit) const {
         const Stack* stack = spStackData.get();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        while (result == BSContainer::kContinue) {
+        BSContainer::ForEachResult result = BSContainer::Stop;
+        while (result == BSContainer::Stop) {
             if (!stack) {
                 break;
             }
@@ -381,7 +381,7 @@ struct InventoryObjectSearch {
             } else {
                 ++index;
             }
-            return matched ? BSContainer::kStop : BSContainer::kContinue;
+            return matched ? BSContainer::Continue : BSContainer::Stop;
         }
     };
 
@@ -393,7 +393,7 @@ struct InventoryObjectSearch {
             object = item.pObject;
             stackID = stackIDInItem;
         }
-        return object ? BSContainer::kStop : BSContainer::kContinue;
+        return object ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -3762,7 +3762,7 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_CONTINUE = 0,
+        Stop = 0,
     };
 }
 
@@ -3896,7 +3896,7 @@ BSContainer::ForEachResult BGSTESObjectREFRBindings_lambda_c823770f_operator_cal
         ToHavokVector(fscaleImpulse * apThis->__this.kDirection, hkimpulse);
         hknpBSWorld_applyBodyLinearImpulse(apThis->pphysicsWorld, rBody.m_id, hkimpulse);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Stop;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_c823770f_operator_call
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -17617,7 +17617,7 @@ public:
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
     enum AVType {
-        kDerived = 5,
+        CONDITION = 5,
         kAll = 10
     };
 
@@ -17654,8 +17654,8 @@ public:
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -17667,7 +17667,7 @@ struct SumDamageLambda {
     __forceinline BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
         rfTotal += rpActor->kActorValueOwner.GetBaseActorValue(*apInfo) - rpActor->kActorValueOwner.GetActorValue(*apInfo);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     // The same call operator, as compiled out of line in the game.
@@ -17681,7 +17681,7 @@ struct FilteredActorValueVisitor {
     {
         if ((eType == ActorValue::kAll || apInfo->eAVType == (uint32_t)eType) && !apInfo->GetIsHidden())
             return rFunctor.BGSTESObjectREFRBindings_lambda_e7061bee_operator_call(apInfo);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     const SumDamageLambda& rFunctor;
     ActorValue::AVType eType;
@@ -17690,7 +17690,7 @@ struct FilteredActorValueVisitor {
 // src: PC_PDB_2019 0x14141ceb0
 void ActorValue::ForEachActorValue(const SumDamageLambda& arFunctor, AVType aeType)
 {
-    if (aeType == kDerived)
+    if (aeType == CONDITION)
     {
         QInstance().DerivedA.ForEach(arFunctor);
     }
@@ -19099,8 +19099,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -19109,7 +19109,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -19180,10 +19180,10 @@ struct UniqueIDOwner0ec14f25 {
         uint16_t id = 0;
         uint32_t baseID = 0;
         stack.spExtra->ExtraDataList_GetUniqueID(id, baseID);
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (id == uniqueID) {
             TESForm*** slot = found;
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
             TESForm* owner = stack.spExtra->ExtraDataList_GetOwner();
             if (owner && owner->cFormType == kNPC_) {
                 **slot = owner;
@@ -19200,9 +19200,9 @@ struct UniqueIDOwner0ec14f25 {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_14b10196<UniqueIDOwner0ec14f25>(UniqueIDOwner0ec14f25& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = functor(*pstack);
         pstack = pstack->spNextStack;
     }
@@ -19495,7 +19495,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BGSInventoryItem {
@@ -19525,9 +19525,9 @@ struct FindOriginalBaseByUniqueID {
         unsigned short stackID = 0;
         unsigned int ownerID = 0;
         stack.spExtra.pPtr->GetUniqueID(stackID, ownerID);
-        BSContainer::ForEachResult visitResult = BSContainer::kContinue;
+        BSContainer::ForEachResult visitResult = BSContainer::Continue;
         if (stackID == uniqueID) {
-            visitResult = BSContainer::kStop;
+            visitResult = BSContainer::Stop;
             TESBoundObject*& base = fallback;
             TESBoundObject**& output = result;
             *output = stack.spExtra.pPtr->GetLevCreaOriginalBase();
@@ -19543,9 +19543,9 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindOriginalBaseByUniqueID>(
     const FindOriginalBaseByUniqueID& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const Stack* pstack = spStackData.pPtr;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = arFunctor(*pstack);
         pstack = pstack->spNextStack.pPtr;
     }

@@ -543,12 +543,12 @@ class bhkCollisionFilter;
 // src: PDB 1.10.155 (the gun states the actor state's nGunState holds)
 enum GUN_STATE
 {
-    GUN_STATE_DRAWN = 0,
+    GUN_STATE_NONE = 0,
     GUN_STATE_RELAXED = 1,
-    GUN_STATE_ALERT = 2,
-    GUN_STATE_FIRE_SIGHTED = 3,
-    GUN_STATE_SIGHTED = 4,
-    GUN_STATE_FIRE = 5
+    GUN_STATE_DOWN = 2,
+    GUN_STATE_ALERT = 3,
+    GUN_STATE_RELOADING = 4,
+    GUN_STATE_READY = 5
 };
 
 // src: PDB 1.10.155 (enumerators)
@@ -1136,7 +1136,7 @@ void AIProcess::UpdateGunState(Actor& arActor)
         !arActor.IsPlayerRef() &&
         arActor.GetInteractionHandle() == BSUntypedPointerHandle_21_5_hNull)
     {
-        bool bgunDown = arActor.QGunState() == GUN_STATE_ALERT;
+        bool bgunDown = arActor.QGunState() == GUN_STATE_DOWN;
         bool binCombat = arActor.IsInCombat();
         if (pHigh->GunState_CollisionRequest.ullData != 0xffffffffffffffffui64)
         {
@@ -1146,7 +1146,7 @@ void AIProcess::UpdateGunState(Actor& arActor)
             {
                 if (eresult == bhkCollisionQuery::RESULTS_READY && collisionResult.HasHit() != bgunDown)
                 {
-                    if (arActor.ChangeGunState(bgunDown ? GUN_STATE_ALERT : GUN_STATE_DRAWN))
+                    if (arActor.ChangeGunState(bgunDown ? GUN_STATE_DOWN : GUN_STATE_NONE))
                         bgunDown = !bgunDown;
                 }
                 pHigh->GunState_CollisionRequest.ullData = 0xffffffffffffffffui64;
@@ -1232,7 +1232,7 @@ void AIProcess::UpdateGunState(Actor& arActor)
         fRelaxDelay = fGunRelaxedWaitTime.Float();
 
     if ((arActor.IsPlayerRef() || !arActor.IsInActiveCombat()) &&
-        (arActor.QGunState() == GUN_STATE_FIRE_SIGHTED || arActor.QGunState() == GUN_STATE_FIRE) &&
+        (arActor.QGunState() == GUN_STATE_ALERT || arActor.QGunState() == GUN_STATE_READY) &&
         ElapsedTime(pHigh->GunState_fGunStateChangedTimeStamp) > fRelaxDelay &&
         !arActor.ChangeGunState(GUN_STATE_RELAXED))
     {

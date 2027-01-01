@@ -104,7 +104,7 @@ class BSTEventSource;
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_kContinue = 0
+    Continue = 0
 };
 
 template <class T>
@@ -663,5 +663,5 @@ BSEventNotifyControl GameScript::BasicEventHandler::ProcessEvent(const TESTrapHi
             break;
         }
     }
-    return BSEventNotifyControl_kContinue;
+    return Continue;
 }

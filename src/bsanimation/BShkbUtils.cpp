@@ -2617,10 +2617,10 @@ public:
         {
             FLAG_USE_TRIGGER_INTERVAL = 1,
             FLAG_USE_INITIATE_INTERVAL = 2,
-            FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE = 4,
-            FLAG_DISABLE_CONDITION = 8,
-            FLAG_ENABLE_EVENT_TRIGGER = 0x10,
-            FLAG_IS_GLOBAL = 0x2000
+            FLAG_UNINTERRUPTIBLE_WHILE_PLAYING = 4,
+            FLAG_UNINTERRUPTIBLE_WHILE_DELAYED = 8,
+            FLAG_DELAY_STATE_CHANGE = 0x10,
+            FLAG_TO_NESTED_STATE_ID_IS_VALID = 0x2000
         };
 
         TimeInterval m_triggerInterval;             // 0x00
@@ -2693,7 +2693,7 @@ namespace
         const int toStateId = arTransitionInfo.m_toStateId;
         ariToStateID = toStateId;
 
-        if (arTransitionInfo.m_flags.get() & hkbStateMachine::TransitionInfo::FLAG_IS_GLOBAL)
+        if (arTransitionInfo.m_flags.get() & hkbStateMachine::TransitionInfo::FLAG_TO_NESTED_STATE_ID_IS_VALID)
         {
             const int itoStateIndexC = arStateMachine.getStateIndex(toStateId);
 
@@ -3582,8 +3582,8 @@ public:
     enum NodeType
     {
         NODE_TYPE_BEHAVIOR_REFERENCE = 2,
-        NODE_TYPE_CLIP = 4,
-        NODE_TYPE_STATE_MACHINE = 8
+        NODE_TYPE_BLEND = 4,
+        NODE_TYPE_MODIFIER = 8
     };
 
     uint64_t m_userData;
@@ -3780,13 +3780,13 @@ void LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8(
     hkbNode* node;
     while ((node = traverser.Next()) != nullptr)
     {
-        if (abSetIDs && node->m_type == hkbNode::NODE_TYPE_STATE_MACHINE)
+        if (abSetIDs && node->m_type == hkbNode::NODE_TYPE_MODIFIER)
         {
             node->m_id = static_cast<unsigned short>(ucNodeIDPrefix * 0x200 + usrCount);
             ++usrCount;
         }
 
-        if (abAssignClipGeneratorsAsQuerySingletonC && node->m_type == hkbNode::NODE_TYPE_CLIP)
+        if (abAssignClipGeneratorsAsQuerySingletonC && node->m_type == hkbNode::NODE_TYPE_BLEND)
             node->m_userData = 4;
 
         if (node->m_type == hkbNode::NODE_TYPE_BEHAVIOR_REFERENCE)

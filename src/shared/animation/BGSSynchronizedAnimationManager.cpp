@@ -1803,8 +1803,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1931,8 +1931,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -2757,7 +2757,7 @@ private:
 
 namespace BSContainer {
 // src: PC_PDB_2019 and the predicate's continuation test.
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 // src: PC_PDB_2019 0x140814750
@@ -2788,8 +2788,8 @@ void BSTArray<AnimationInstancePtr, BSTArrayHeapAllocator>::ConditionalRemove(
     const RemoveAnimationPredicate& aFunctor, bool abRemoveFast)
 {
     Iterator&& curr = Iterator(*this, 0);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    while (curr != Iterator(*this, size) && eResult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    while (curr != Iterator(*this, size) && eResult == BSContainer::Continue) {
         bool bshouldDelete = false;
         eResult = BGSSynchronizedAnimationManager_lambda_418f8121_operator_call(aFunctor, *curr, bshouldDelete);
         if (bshouldDelete) {
@@ -3268,8 +3268,8 @@ BSContainer::ForEachResult SceneEventArena::BSTObjectArena_ForEach_BSTObjectAren
 namespace ns_BSTObjectArena_ForEach_lambda_8caff1fb {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3366,7 +3366,7 @@ struct CopySceneEventsFunctor {
         if (p) {
             new (p) SceneEvent(item);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -3379,12 +3379,12 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_8caff1fb(SceneEventAren
     SceneEvent* pend = pcurr->m_kItems + 32;
 
     if (!uinumObj) {
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     while (uinumObj--) {
-        if (aFunctor(*pobj) == BSContainer::kStop) {
-            return BSContainer::kStop;
+        if (aFunctor(*pobj) == BSContainer::Stop) {
+            return BSContainer::Stop;
         }
         ++pobj;
         if (pobj >= pend) {
@@ -3397,7 +3397,7 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_8caff1fb(SceneEventAren
         }
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_8caff1fb
 
@@ -3406,7 +3406,7 @@ namespace ns_BSTObjectArena_ForEach_lambda_f37ef498 {
 void BSCRC32_GenerateCRC(uint32_t& auiCRC, const void* apData, uint32_t auiSize, uint32_t auiSeed);
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct SceneEventData {
@@ -3433,7 +3433,7 @@ struct SceneEventFunctor {
     BSContainer::ForEachResult operator()(const SceneEventEntry& entry) const {
         outHashes[outIndex++] = entry.hashOrId;
         BSCRC32_GenerateCRC(outHashes[outIndex++], entry.data, 0x40, 0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -3464,8 +3464,8 @@ BSContainer::ForEachResult BSTObjectArena::BSTObjectArena_ForEach_lambda_f37ef49
 
     while (uinumObj != 0) {
         --uinumObj;
-        if (aFunctor(*pobj) == BSContainer::kStop) {
-            return BSContainer::kStop;
+        if (aFunctor(*pobj) == BSContainer::Stop) {
+            return BSContainer::Stop;
         }
         ++pobj;
         if (pobj >= pend) {
@@ -3476,7 +3476,7 @@ BSContainer::ForEachResult BSTObjectArena::BSTObjectArena_ForEach_lambda_f37ef49
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_f37ef498
 

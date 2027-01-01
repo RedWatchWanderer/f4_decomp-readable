@@ -520,7 +520,7 @@ struct TlsGuard {
 
 class ImageSpaceManager {
 public:
-    enum ImageSpaceEffectEnum : int { EFFECT_NONE = 0 };
+    enum ImageSpaceEffectEnum : int { EFFECT_WORLD_CAMERA = 0 };
     void RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTarget, ImageSpaceEffectParam* apParam);
 
     int ScissorRect[4];                          // 0x00
@@ -18482,9 +18482,9 @@ namespace BSGraphics {
 class PixelShader;
 struct ConstantGroup;
 enum ConstantGroupLevel : int {
-    kLow = 0,
-    kMedium = 1,
-    kHigh = 2
+    CONSTANT_GROUP_LEVEL_TECHNIQUE = 0,
+    CONSTANT_GROUP_LEVEL_MATERIAL = 1,
+    CONSTANT_GROUP_LEVEL_GEOMETRY = 2
 };
 ConstantGroup& GetConstantGroup(PixelShader* apShader, ConstantGroupLevel aeLevel);
 }

@@ -151,7 +151,7 @@ template <class T> struct hkArrayBase {
 class hkArrayStreamWriter : public hkStreamWriter
 {
 public:
-    enum ArrayOwnership { ARRAY_BORROW, ARRAY_TAKE };
+    enum ArrayOwnership { ARRAY_TAKE, ARRAY_BORROW };
 
     hkArrayStreamWriter(hkArrayBase<char>* arr, hkMemoryAllocator& allocator, ArrayOwnership o);
     virtual ~hkArrayStreamWriter();

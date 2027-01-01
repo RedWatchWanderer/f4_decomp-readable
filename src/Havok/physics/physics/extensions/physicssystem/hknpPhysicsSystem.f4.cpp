@@ -831,8 +831,8 @@ struct hknpActivationBehavior {
 typedef hknpThreadSafetyCheck::Accessor<1> WriteAccess;
 class hknpWorld : public hkReferencedObject {
 public:
-  enum AdditionMode { ADD_IMMEDIATELY = 2 };
-  enum AdditionFlagsEnum { DEFAULT_FLAGS = 0 };
+  enum AdditionMode { ADD_BODY_IN_NEXT_STEP = 2 };
+  enum AdditionFlagsEnum { NO_FLAGS = 0 };
   char m_managersAndSimulation[0x5a0];
   hkVector4f m_gravity;
   hkReferencedObject* m_defaultModifierSet;
@@ -1216,8 +1216,8 @@ class hknpWorld {
   mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 
 public:
-  enum AdditionMode { Immediate };
-  enum AdditionFlagsEnum { Default = 0 };
+  enum AdditionMode { DO_NOT_ADD_BODY };
+  enum AdditionFlagsEnum { NO_FLAGS = 0 };
   void addBodies(const hknpBodyId *, int, AdditionMode,
                  hkFlags<AdditionFlagsEnum, unsigned char>);
   __forceinline hkBool32 isBodyValid(hknpBodyId id) const {

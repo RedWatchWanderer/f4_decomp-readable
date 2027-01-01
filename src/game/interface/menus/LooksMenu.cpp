@@ -1693,7 +1693,7 @@ class BGSHeadPart {
 public:
     // The kind of a head part.  src: modding community (Buffout 4 PDB, name)
     enum HeadPartType {
-        kMisc = 0
+        HeadPartMisc = 0
     };
 };
 

@@ -710,7 +710,7 @@ template <class T, class Alloc>
 unsigned int AddUnique(BSTArray<T, Alloc>& arr, const T& item);
 extern "C" BSSpinLock ProcessArraysLock;
 
-enum PROCESS_TYPE { PROCESS_TYPE_DUMMY };
+enum PROCESS_TYPE { PROCESS_TYPE_HIGH };
 
 class ProcessLists {
     char m_pad00[0xa0];
@@ -936,8 +936,8 @@ public:
 	enum LevelFlags
 	{
 		LOW = 1,
-		MIDDLE_LOW = 2,
-		MIDDLE_HIGH = 4,
+		MIDDLELOW = 2,
+		MIDDLEHIGH = 4,
 	};
 
 	void UpdateNonHighActors(float afSecondsPassed, bool abSleeping, LevelFlags aeFlags);
@@ -977,9 +977,9 @@ void ProcessLists::UpdateNonHighActors(float afSecondsPassed, bool abSleeping, L
 	LowListIndex::Reset();
 	// 20.0f
 	LowListIndex Indexer(20.0f, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar), abSleeping, afSecondsPassed, LowActorHandleArray.GetSize());
-	if (aeFlags & MIDDLE_HIGH)
+	if (aeFlags & MIDDLEHIGH)
 		UpdateMiddleHighList(false);
-	if (aeFlags & MIDDLE_LOW)
+	if (aeFlags & MIDDLELOW)
 		UpdateMiddleLowList(false);
 	if (aeFlags & LOW)
 		DoUpdateLowList(false);
@@ -9405,7 +9405,7 @@ uint32_t BSTArray_ForEach_DetachTempEffectFunctor(ItemArray_BSTArray_ForEach_Det
 
 // @f4 0x140f16020  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 enum TEMP_EFFECT_TYPE { };
 
@@ -9510,7 +9510,7 @@ struct FindTempEffectFunctor {
                 || (apEffect->GetType() == 9 && apEffect->uiUnknown38 == uiUnknown04 && apEffect->pUnknownB8 == pUnknown08))
                 pFound = apEffect;
         }
-        return pFound == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return pFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 }
@@ -9530,10 +9530,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         while (current != last) {
             eResult = functor(*current);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -9545,10 +9545,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         while (current != last) {
             eResult = functor(*current);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -9562,7 +9562,7 @@ template BSContainer::ForEachResult BSTArray<NiPointer<BSTempEffect>, BSTArrayHe
 
 // @f4 0x140f160e0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_NiPointer_BSTempEffect_FindTempEffectFunctor_ProcessLists_2 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 enum TEMP_EFFECT_TYPE { };
 
@@ -9667,7 +9667,7 @@ struct FindTempEffectFunctor {
                 || (apEffect->GetType() == 9 && apEffect->uiUnknown38 == uiUnknown04 && apEffect->pUnknownB8 == pUnknown08))
                 pFound = apEffect;
         }
-        return pFound == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return pFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 }
@@ -9687,10 +9687,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         while (current != last) {
             eResult = functor(*current);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -9702,10 +9702,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         while (current != last) {
             eResult = functor(*current);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -9723,8 +9723,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9809,7 +9809,7 @@ namespace
             {
                 effect->Pop();
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
 
         const void* target;
@@ -9854,10 +9854,10 @@ BSContainer::ForEachResult TempEffectArray::BSTArray_ForEach_PopMatchingEffectsF
 {
     for (const NiPointer<BSTempEffect>& entry : *this)
     {
-        if (functor(entry) == BSContainer::kStop)
-            return BSContainer::kStop;
+        if (functor(entry) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_PopMatchingEffectsFunctor
 

@@ -196,7 +196,7 @@ struct CombatRange
 enum ACQUIRE_RESULT
 {
     ACQUIRE_RESULT_DESTROYED = 0,
-    kNeedsBattery = 10,
+    ACQUIRE_RESULT_REQUIRES_AMMO = 10,
     ACQUIRE_RESULT_VALID = 13
 };
 
@@ -546,7 +546,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
                     }
                 }
             }
-            eResult = batteryItem.hRef.iBits ? ACQUIRE_RESULT_VALID : kNeedsBattery;
+            eResult = batteryItem.hRef.iBits ? ACQUIRE_RESULT_VALID : ACQUIRE_RESULT_REQUIRES_AMMO;
         }
         if (eResult != ACQUIRE_RESULT_VALID)
             return;

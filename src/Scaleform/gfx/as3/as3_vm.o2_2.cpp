@@ -11107,8 +11107,8 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kNamespace = 10,
-        kObject = 13
+        kString = 10,
+        kClass = 13
     };
 
     struct VU {
@@ -11148,7 +11148,7 @@ public:
 
 void Value::AssignObject(RefCountBase* v) {
     Release();
-    Flags = (Flags & ~0x1Fu) | kObject;
+    Flags = (Flags & ~0x1Fu) | kClass;
     VU u;
     u.VObj = v;
     value = u;
@@ -11862,8 +11862,8 @@ struct OpCodeInfo
 // Multiname kinds whose namespace and/or name live on the operand stack.
 enum MultinameKind
 {
-    MN_RTQName = 1, MN_RTQNameL = 5, MN_RTQNameA = 6,
-    MN_MultinameL = 9, MN_RTQNameLA = 13, MN_MultinameLA = 14
+    MN_RTQName = 1, MN_RTQNameL = 5, MN_MultinameL = 6,
+    MN_RTQNameA = 9, MN_RTQNameLA = 13, MN_MultinameLA = 14
 };
 
 struct Multiname
@@ -11943,8 +11943,8 @@ void Tracer::CalcOpStackSize(Abc::Code::OpCode opcode, unsigned __int64 arg1, un
             stack -= 2;
             break;
         case Abc::MN_RTQName:
-        case Abc::MN_RTQNameA:
         case Abc::MN_MultinameL:
+        case Abc::MN_RTQNameA:
         case Abc::MN_MultinameLA:
             --stack;
             break;
@@ -12212,14 +12212,14 @@ class Value {
 public:
     enum KindType {
         kUndefined = 0,
-        kClass = 8,
-        kFunction = 9
+        kInstanceTraits = 8,
+        kClassTraits = 9
     };
 
     enum TraceNullType {
-        kNotNull = 0,
-        kNull = 1,
-        kCanBeNull = 2
+        NotNull = 0,
+        Null = 1,
+        NullOrNot = 2
     };
 
     unsigned int Flags;
@@ -12264,10 +12264,10 @@ public:
         case Value::kUndefined:
             tr = GetVM()->pTraitsUndefined;
             break;
-        case Value::kClass:
+        case Value::kInstanceTraits:
             tr = v.VTraits;
             break;
-        case Value::kFunction:
+        case Value::kClassTraits:
             tr = v.VTraits;
             break;
         default:
@@ -12292,10 +12292,10 @@ Value::TraceNullType Tracer::LocalCanBeNull(const Value& v) const {
     case Value::kUndefined:
         tr = GetVM()->pTraitsUndefined;
         break;
-    case Value::kClass:
+    case Value::kInstanceTraits:
         tr = v.VTraits;
         break;
-    case Value::kFunction:
+    case Value::kClassTraits:
         tr = v.VTraits;
         break;
     default:
@@ -12308,9 +12308,9 @@ Value::TraceNullType Tracer::LocalCanBeNull(const Value& v) const {
             tr = vm->pTraitsB;
     }
     if (!tr)
-        return Value::kCanBeNull;
+        return Value::NullOrNot;
     if (tr->IsClassTraits())
-        return Value::kNotNull;
+        return Value::NotNull;
     return CanBeNull(*static_cast<const InstanceTraits::Traits*>(tr));
 }
 
@@ -19090,7 +19090,7 @@ class Value
 public:
     enum TraceNullType
     {
-        TNT_None = 0,
+        NotNull = 0,
         TNT_Null = 8,
         TNT_Undefined = 16
     };

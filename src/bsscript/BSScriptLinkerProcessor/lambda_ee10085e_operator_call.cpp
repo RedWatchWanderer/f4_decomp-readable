@@ -340,7 +340,7 @@ extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(
     ErrorLogger* logger, const ICachedErrorMessage& message, ErrorLogger::Severity severity);
 }
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 template<class K> struct BSTScatterTableDefaultHashPolicy;
 template<class K, class V, class Store> struct BSTScatterTableEntry {
@@ -691,6 +691,6 @@ BSContainer::ForEachResult lambda_ee10085e1adc088269972a2277eaa01d::operator()(
         arLinkerOutput.defaults.Set(asName, convertedValue);
     arLinkerOutput.constants.Put(asName, aVar.bIsConst);
     NameList_Add_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(&variableOrderA, asName);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }

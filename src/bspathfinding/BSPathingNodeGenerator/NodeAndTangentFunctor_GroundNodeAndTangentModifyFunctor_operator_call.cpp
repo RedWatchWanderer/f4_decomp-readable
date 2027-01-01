@@ -13,8 +13,8 @@ class BSPathingNode;
 // counter-clockwise tangent (-sin, cos).
 enum ANGLE_DIRECTION
 {
-    ANGLE_DIRECTION_COUNTERCLOCKWISE = 0,
-    ANGLE_DIRECTION_CLOCKWISE = 1,
+    AD_CCW = 0,
+    AD_CW = 1,
 };
 
 
@@ -103,7 +103,7 @@ namespace
             kTangent.z = Modify::GetTangentHeight();
             kTangent.x = arAngle.fSin;
             kTangent.y = arAngle.fCos;
-            if (aeDir == ANGLE_DIRECTION_COUNTERCLOCKWISE)
+            if (aeDir == AD_CCW)
                 kTangent.x = -kTangent.x;
             else
                 kTangent.y = -kTangent.y;

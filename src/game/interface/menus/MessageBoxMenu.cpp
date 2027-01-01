@@ -73,7 +73,7 @@ namespace ns_MessageMenuManager_CreateOKMessage {
 // src: PDB 1.10.155
 enum WARNING_TYPES
 {
-	WARNING_TYPE_NONE = 0
+	WARN_DEFAULT = 0
 };
 
 class IMessageBoxCallback;
@@ -104,7 +104,7 @@ void MessageMenuManager::CreateOKMessage(const char *apHeaderText, const char *a
 // @f4 0x1412ada60  game/interface/menus/MessageBoxMenu.cpp:200
 namespace ns_MessageMenuManager_CreateYesNoMessage {
 class IMessageBoxCallback;
-enum WARNING_TYPES { kWarningDefault = 0 };
+enum WARNING_TYPES { WARN_DEFAULT = 0 };
 
 class MessageMenuManager {
 public:
@@ -395,8 +395,8 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
 };
 
 
@@ -466,18 +466,18 @@ UI_MESSAGE_RESULTS MessageBoxMenu::ProcessMessage(UIMessage& arMessage)
     switch (arMessage.eType) {
     case kMessage_Show:
         if (BSTSingletonSDMBase_pinstanceS_MessageMenuManager->count == 0 || TES_bLoadingMenuOpen) {
-            return kMessageResult_Ignore;
+            return UIMR_IGNORE;
         }
         SendHUDMessage_PushHudMode(HUDMode::QMessageMode());
         ShowMessage();
-        return kMessageResult_Handled;
+        return UIMR_HANDLED;
     case kMessage_Hide:
         if (BSTSingletonSDMBase_pinstanceS_MessageMenuManager->count != 0) {
             ShowMessage();
-            return kMessageResult_Ignore;
+            return UIMR_IGNORE;
         }
         SendHUDMessage_PopHudMode(HUDMode::QMessageMode());
-        return kMessageResult_Handled;
+        return UIMR_HANDLED;
     default:
         return IMenu::ProcessMessage(arMessage);
     }

@@ -517,8 +517,8 @@ class CombatAimController : public CombatAimControllerBase
 public:
     enum PRIORITY
     {
-        PRIORITY_DEFAULT = 0,
-        PRIORITY_LOW = 1,
+        NONE = 0,
+        VERY_LOW = 1,
         LOW = 2
     };
 

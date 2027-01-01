@@ -343,9 +343,9 @@ struct hkTrackerLayoutTypeInfo {
 class hkTrackerTypeTreeNode {
 public:
     enum Type {
-        TYPE_CLASS = 3,
+        TYPE_CLASS_TEMPLATE = 3,
         TYPE_NAMED = 16,
-        TYPE_STRUCT = 18,
+        TYPE_CLASS = 18,
         TYPE_ARRAY = 19,
     };
     Type m_type;
@@ -392,9 +392,9 @@ hk_size_t hkTrackerLayoutCalculator::calcTypeSize(const hkTrackerTypeTreeNode* t
     switch (type->m_type) {
         case hkTrackerTypeTreeNode::TYPE_ARRAY:
             return calcTypeSize(type->m_contains) * type->m_dimension;
-        case hkTrackerTypeTreeNode::TYPE_CLASS:
+        case hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE:
         case hkTrackerTypeTreeNode::TYPE_NAMED:
-        case hkTrackerTypeTreeNode::TYPE_STRUCT: {
+        case hkTrackerTypeTreeNode::TYPE_CLASS: {
             hkTrackerLayoutHandler* handler = getHandler(type->m_name);
             if (handler) {
                 size = handler->getSize(type, this);
@@ -848,7 +848,7 @@ public:
         TYPE_UNKNOWN = 0,
         TYPE_POINTER = 1,
         TYPE_REFERENCE = 2,
-        TYPE_NAMED = 3,
+        TYPE_CLASS_TEMPLATE = 3,
         TYPE_INT8 = 4,
         TYPE_INT16 = 5,
         TYPE_INT32 = 6,

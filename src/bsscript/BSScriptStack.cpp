@@ -882,7 +882,7 @@ class StackFrame {
 
 class Stack {
 public:
-    enum PushResult { PR_OK, PR_FAILED };
+    enum PushResult { PUSH_SUCCESS, PUSH_FAIL };
 
     PushResult PushFrame(const BSTSmartPointer<IFunction>& apFunc, const BSTSmartPointer<ObjectTypeInfo>& apObjType, const Variable& akSelf, const BSScrapArray<Variable>& akArguments);
     bool PopFrame();
@@ -905,19 +905,19 @@ private:
 // src: PC_PDB_2019 0x142703d70
 Stack::PushResult Stack::PushFrame(const BSTSmartPointer<IFunction>& apFunc, const BSTSmartPointer<ObjectTypeInfo>& apObjType, const Variable& akSelf, const BSScrapArray<Variable>& akArguments)
 {
-    PushResult eresult = PR_FAILED;
+    PushResult eresult = PUSH_FAIL;
     if (apFunc.pPtr && apObjType.pPtr) {
         uint32_t uiNumArgs = akArguments.size;
         if (uiNumArgs <= apFunc.pPtr->GetStackFrameSize()) {
             eresult = PushBlankFrame(apFunc.pPtr->GetStackFrameSize(), false);
-            if (eresult == PR_OK && pTop) {
+            if (eresult == PUSH_SUCCESS && pTop) {
                 if (pProfilePolicy) {
                     IFunction* pFunc = apFunc.pPtr;
                     pProfilePolicy->StackFramePushed(uiStackID, uiFrames - 1, akSelf, pFunc->GetObjectTypeName(), pFunc->GetStateName(), pFunc->GetName());
                 }
                 if (!pTop->InitFrame(apFunc, apObjType, akSelf, akArguments)) {
                     PopFrame();
-                    eresult = PR_FAILED;
+                    eresult = PUSH_FAIL;
                 }
             }
         }

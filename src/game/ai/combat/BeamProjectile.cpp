@@ -1157,9 +1157,9 @@ public:
 namespace BSVisit {
 enum BSVisitControl
 {
-    kContinue = 0,
-    kSkip = 1,
-    kStop = 2
+    Continue = 0,
+    Stop = 1,
+    SkipChildren = 2
 };
 }
 
@@ -1173,7 +1173,7 @@ struct UpdateGeometryBoundFunc
     {
         if (!apGeometry->IsParticlesGeom())
             UpdateBound(*apGeometry, fScale);
-        return BSVisit::kContinue;
+        return BSVisit::Continue;
     }
 };
 }
@@ -1187,7 +1187,7 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor);
 template <>
 BSVisitControl TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFunc>(NiAVObject* apAVObject, ScaleBeamUtil::UpdateGeometryBoundFunc& visitor)
 {
-    BSVisitControl econtrol = kContinue;
+    BSVisitControl econtrol = Continue;
     if (apAVObject)
     {
         BSGeometry* pgeom = apAVObject->IsGeometry();
@@ -1203,7 +1203,7 @@ BSVisitControl TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFu
                 unsigned int icount = pnode->m_kChildren_count;
                 for (unsigned int i = 0; i < icount; ++i)
                 {
-                    if (econtrol == kSkip)
+                    if (econtrol == Stop)
                         break;
                     NiAVObject* child = pnode->m_kChildren_data[i];
                     econtrol = TraverseScenegraphGeometries<ScaleBeamUtil::UpdateGeometryBoundFunc>(child, visitor);

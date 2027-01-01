@@ -350,7 +350,7 @@ class hknpWorld {
     char dispatchAndLibraries[336];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 protected:
-    enum PivotLocation { BODY_PIVOT };
+    enum PivotLocation { PIVOT_BODY_POSITION };
     void updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId, const hkQuaternionf*, PivotLocation, hknpActivationBehavior::Enum);
 public:
     void setBodyTransform(hknpBodyId, const hkTransformf&, hknpActivationBehavior::Enum);
@@ -378,7 +378,7 @@ void hknpWorld::setBodyTransform(hknpBodyId bodyId, const hkTransformf& transfor
         preserved.getColumn(3).setXYZ_W(transform.getColumn(3), body.m_transform.getColumn(3));
         preserved.getColumn(0).setXYZ_W(transform.getColumn(0), body.m_transform.getColumn(0));
         body.m_transform = preserved;
-        updateMotionAndAttachedBodiesAfterModifyingTransform(bodyId, &orientation, BODY_PIVOT, behavior);
+        updateMotionAndAttachedBodiesAfterModifyingTransform(bodyId, &orientation, PIVOT_BODY_POSITION, behavior);
         m_bodyChanged.fire(this, bodyId);
     }
 }
@@ -2976,8 +2976,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_base[0x10];
@@ -3006,7 +3006,7 @@ void hknpWorld::setBodyCollisionFilterInfo(hknpBodyId bodyId, unsigned int colli
     if (body->m_collisionFilterInfo != collisionFilterInfo)
     {
         body->m_collisionFilterInfo = collisionFilterInfo;
-        if (cacheBehavior == REBUILD_CACHES && body->m_broadPhaseId + 1 != 0)
+        if (cacheBehavior == REBUILD_COLLISION_CACHES && body->m_broadPhaseId + 1 != 0)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
     }
@@ -3087,8 +3087,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_base[0x10];
@@ -3117,7 +3117,7 @@ void hknpWorld::setBodyMaterial(hknpBodyId bodyId, hknpMaterialId materialId, Re
     if (pBody->m_materialId != materialId.m_value)
     {
         pBody->m_materialId = materialId.m_value;
-        if (cacheBehavior == REBUILD_CACHES)
+        if (cacheBehavior == REBUILD_COLLISION_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
     }
@@ -3198,8 +3198,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_base[0x10];
@@ -3228,7 +3228,7 @@ void hknpWorld::setBodyQuality(hknpBodyId bodyId, hknpBodyQualityId qualityId, R
     if (pBody->m_qualityId != qualityId.m_value)
     {
         pBody->m_qualityId = qualityId.m_value;
-        if (cacheBehavior == REBUILD_CACHES)
+        if (cacheBehavior == REBUILD_COLLISION_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
     }
@@ -3428,8 +3428,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_base[0x10];
@@ -3456,7 +3456,7 @@ void hknpWorld::enableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags enabledFla
     {
         body.m_flags = oldFlags | enabled;
         m_broadPhase->fire(&bodyId, 1);
-        if (cacheBehavior == REBUILD_CACHES)
+        if (cacheBehavior == REBUILD_COLLISION_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
     }
@@ -3530,8 +3530,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_base[0x10];
@@ -3558,7 +3558,7 @@ void hknpWorld::disableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags disabledF
     {
         body.m_flags = oldFlags & ~disabled;
         m_broadPhase->fire(&bodyId, 1);
-        if (cacheBehavior == REBUILD_CACHES)
+        if (cacheBehavior == REBUILD_COLLISION_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
     }
@@ -3630,8 +3630,8 @@ class hknpWorld
 public:
     enum RebuildCachesMode
     {
-        REBUILD_CACHES = 0,
-        DONT_REBUILD_CACHES = 1
+        REBUILD_COLLISION_CACHES = 0,
+        KEEP_COLLISION_CACHES = 1
     };
 
     unsigned char m_base[0x10];
@@ -3660,7 +3660,7 @@ void hknpWorld::enableBodySpuFlags(hknpBodyId bodyId,
     if ((oldFlags & enabled) != enabled)
     {
         body.m_spuFlags = oldFlags | enabled;
-        if (cacheBehavior == REBUILD_CACHES)
+        if (cacheBehavior == REBUILD_COLLISION_CACHES)
         {
             rebuildBodyCollisionCaches(bodyId);
         }
@@ -3729,7 +3729,7 @@ public:
 class hknpWorld
 {
 public:
-    enum RebuildCachesMode { REBUILD_COLLISION_CACHES, DONT_REBUILD_COLLISION_CACHES };
+    enum RebuildCachesMode { REBUILD_COLLISION_CACHES, KEEP_COLLISION_CACHES };
     void rebuildBodyCollisionCaches(hknpBodyId bodyId);
     void disableBodySpuFlags(hknpBodyId bodyId, hkFlags<hknpBody::SpuFlagsEnum, unsigned char> disabledFlags, RebuildCachesMode cacheBehavior);
 

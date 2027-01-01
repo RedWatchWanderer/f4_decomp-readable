@@ -65,9 +65,9 @@ public:
 };
 enum ImageFormat {
   Image_None = 0,
-  Image_YUV420 = 200,
-  Image_YUVA420 = 201,
-  Image_Convertible = 0x100000
+  Image_Y8_U2_V2 = 200,
+  Image_Y8_U2_V2_A8 = 201,
+  ImageFormat_Convertible = 0x100000
 };
 enum ResizeImageType { Resize_None = 0 };
 template <class T> class Size {
@@ -126,9 +126,9 @@ public:
     switch (format & 0xfff) {
     case Image_None:
       return 0;
-    case Image_YUV420:
+    case Image_Y8_U2_V2:
       return 3;
-    case Image_YUVA420:
+    case Image_Y8_U2_V2_A8:
       return 4;
     default:
       return 1;
@@ -300,7 +300,7 @@ bool Texture::Update() {
       if (!image1)
         return false;
       imageData1 = image1->Data;
-      imageData1.Format = ImageFormat(format | Image_Convertible);
+      imageData1.Format = ImageFormat(format | ImageFormat_Convertible);
       source = &imageData1;
     }
     if (!pImage->Decode(source,

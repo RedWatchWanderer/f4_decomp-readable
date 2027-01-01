@@ -2779,8 +2779,8 @@ namespace ns_TESScriptFunctions_Console_lambda_b72aea2c_operator_call {
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3030,7 +3030,7 @@ public:
 };
 
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 3
+    IO_TASK_PRIORITY_MID = 3
 };
 
 class QueuedFile {
@@ -3068,7 +3068,7 @@ namespace {
     class ForceReloadLoadingTask : public IAnimationGraphManagerLoadingTask {
     public:
         ForceReloadLoadingTask(const BSScrapArray<BSStaticStringT<260> >& arProjects, Actor* apActor)
-            : IAnimationGraphManagerLoadingTask(arProjects, IO_TASK_PRIORITY_LOW), pActor(apActor)
+            : IAnimationGraphManagerLoadingTask(arProjects, IO_TASK_PRIORITY_MID), pActor(apActor)
         {
             apActor->animGraphHolder.ClearAnimationGraphManager();
         }
@@ -3138,7 +3138,7 @@ BSContainer::ForEachResult ForceReloadAnimationsSaver::operator()(BSPointerHandl
             actorsToEnsureStayA.push_back(spactor);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_b72aea2c_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -3266,8 +3266,8 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3289,7 +3289,7 @@ struct AddStackToRefLambda {
             BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(pactor, kInstance, uistack, 1, 0, false, false, true, false, false);
         }
         ++uistack;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -3415,14 +3415,14 @@ static inline void CopyPropertyInfo(BSScript_PropertyTypeInfo* dest, const BSScr
     BSFixedString_operator_assign(&dest->sDocString, &src->sDocString);
 }
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 ForEachResult TESScriptFunctions_Console_lambda_821bd9e7_operator_call(Context* context, BSFixedString* asPropertyName)
 {
     if (context->bfilteringForVariables[0] != 0) {
         const char* matchText = BSFixedString_QString(context->asVarMatchPattern);
         const char* nameText = BSFixedString_QString(asPropertyName);
         if (!WildCard_Match(nameText, matchText, 0))
-            return kContinue;
+            return Continue;
     }
 
     ObjectTypeInfo* typeInfo = *context->apType;
@@ -3486,7 +3486,7 @@ ForEachResult TESScriptFunctions_Console_lambda_821bd9e7_operator_call(Context* 
 
     if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
         typeInfo->Release(1);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_821bd9e7_operator_call
 
@@ -3608,14 +3608,14 @@ static inline void CopyPropertyInfo(BSScript_PropertyTypeInfo* dest, const BSScr
     BSFixedString_operator_assign(&dest->sDocString, &src->sDocString);
 }
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 ForEachResult TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(Context* context, BSFixedString* asPropertyName)
 {
     if (context->bfilteringForVariables[0] != 0) {
         const char* matchText = BSFixedString_QString(context->asVarMatchPattern);
         const char* nameText = BSFixedString_QString(asPropertyName);
         if (!WildCard_Match(nameText, matchText, 0))
-            return kContinue;
+            return Continue;
     }
 
     ObjectTypeInfo* typeInfo = *context->apType;
@@ -3679,7 +3679,7 @@ ForEachResult TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(Context* 
 
     if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
         typeInfo->Release(1);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_bb6ebe36_operator_call
 
@@ -3801,14 +3801,14 @@ static inline void CopyPropertyInfo(BSScript_PropertyTypeInfo* dest, const BSScr
     BSFixedString_operator_assign(&dest->sDocString, &src->sDocString);
 }
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 ForEachResult TESScriptFunctions_Console_lambda_e531ef80_operator_call(Context* context, BSFixedString* asPropertyName)
 {
     if (context->bfilteringForVariables[0] != 0) {
         const char* matchText = BSFixedString_QString(context->asVarMatchPattern);
         const char* nameText = BSFixedString_QString(asPropertyName);
         if (!WildCard_Match(nameText, matchText, 0))
-            return kContinue;
+            return Continue;
     }
 
     ObjectTypeInfo* typeInfo = *context->apType;
@@ -3872,7 +3872,7 @@ ForEachResult TESScriptFunctions_Console_lambda_e531ef80_operator_call(Context* 
 
     if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
         typeInfo->Release(1);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_e531ef80_operator_call
 
@@ -3994,14 +3994,14 @@ static inline void CopyPropertyInfo(BSScript_PropertyTypeInfo* dest, const BSScr
     BSFixedString_operator_assign(&dest->sDocString, &src->sDocString);
 }
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 ForEachResult TESScriptFunctions_Console_lambda_1b052bf3_operator_call(Context* context, BSFixedString* asPropertyName)
 {
     if (context->bfilteringForVariables[0] != 0) {
         const char* matchText = BSFixedString_QString(context->asVarMatchPattern);
         const char* nameText = BSFixedString_QString(asPropertyName);
         if (!WildCard_Match(nameText, matchText, 0))
-            return kContinue;
+            return Continue;
     }
 
     ObjectTypeInfo* typeInfo = *context->apType;
@@ -4065,7 +4065,7 @@ ForEachResult TESScriptFunctions_Console_lambda_1b052bf3_operator_call(Context* 
 
     if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
         typeInfo->Release(1);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1b052bf3_operator_call
 
@@ -4187,14 +4187,14 @@ static inline void CopyPropertyInfo(BSScript_PropertyTypeInfo* dest, const BSScr
     BSFixedString_operator_assign(&dest->sDocString, &src->sDocString);
 }
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 ForEachResult TESScriptFunctions_Console_lambda_796055a1_operator_call(Context* context, BSFixedString* asPropertyName)
 {
     if (context->bfilteringForVariables[0] != 0) {
         const char* matchText = BSFixedString_QString(context->asVarMatchPattern);
         const char* nameText = BSFixedString_QString(asPropertyName);
         if (!WildCard_Match(nameText, matchText, 0))
-            return kContinue;
+            return Continue;
     }
 
     ObjectTypeInfo* typeInfo = *context->apType;
@@ -4258,7 +4258,7 @@ ForEachResult TESScriptFunctions_Console_lambda_796055a1_operator_call(Context* 
 
     if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
         typeInfo->Release(1);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_796055a1_operator_call
 

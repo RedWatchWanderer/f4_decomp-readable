@@ -286,7 +286,7 @@ public:
 
 enum BSEventNotifyControl
 {
-    kContinue = 0
+    Continue = 0
 };
 
 template <class T>
@@ -513,5 +513,5 @@ BSEventNotifyControl MultiActivateManager::ProcessEvent(const PickRefUpdateEvent
             SendHUDMessage::SetHUDMode(HUDMode::QDialogueMode(), nextButtonsDataA.QSize() == 4);
         }
     }
-    return kContinue;
+    return Continue;
 }

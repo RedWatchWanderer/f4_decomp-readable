@@ -4482,8 +4482,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -4492,7 +4492,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -4548,7 +4548,7 @@ struct SaveThreats {
     {
         buffer->SaveFormID(id, 0);
         CombatObjectSaver::CombatObjectT_Save_CombatObject(buffer, threat);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -4571,8 +4571,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_382bbbf8<SaveTh
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

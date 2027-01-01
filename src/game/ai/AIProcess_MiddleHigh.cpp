@@ -9678,7 +9678,7 @@ public:
 
 namespace MagicSystem
 {
-    enum FlareType { kNone = 0 };
+    enum FlareType { FLARE_NONE = 0 };
     FlareType CheckEffectFlares(const EffectSetting* apEffect);
 }
 
@@ -10004,7 +10004,7 @@ namespace BGSBodyPartDefs
 enum LIMB_ENUM
 {
     LIMB_TORSO = 0,
-    LIMB_HEAD1 = 1,
+    LIMB_HEAD_1 = 1,
     LIMB_FACE_TARGET_SOURCE = 0x19
 };
 }
@@ -10056,7 +10056,7 @@ void AIProcess::StoreNodes(NiNode* apNode, BGSBodyPartData* apBodyPartData)
     {
         DamageRootNodeSetter setDamageRootNodes = { pMiddleHigh, apNode };
         BGSBodyPartData_ForEachPart_DamageRootNodeSetter(apBodyPartData, setDamageRootNodes);
-        pMiddleHigh->pHeadNode = ActorUtils::GetBodyPart3D(apBodyPartData, *apNode, BGSBodyPartDefs::LIMB_HEAD1, true);
+        pMiddleHigh->pHeadNode = ActorUtils::GetBodyPart3D(apBodyPartData, *apNode, BGSBodyPartDefs::LIMB_HEAD_1, true);
         pMiddleHigh->pTorsoNode = ActorUtils::GetBodyPart3D(apBodyPartData, *apNode, BGSBodyPartDefs::LIMB_TORSO, true);
         if (apBodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_FACE_TARGET_SOURCE))
             pMiddleHigh->pFaceTargetSourceNode = ActorUtils::GetBodyPart3D(apBodyPartData, *apNode, BGSBodyPartDefs::LIMB_FACE_TARGET_SOURCE, false);
@@ -14091,7 +14091,7 @@ extern unsigned int WeaponCullBooleanNumBits;
 extern unsigned char WeaponCullBooleanMask;
 
 enum WEAPON_CULL_TYPE {
-    WEAPON_CULL_TYPE_REFCOUNT = 0
+    WEAPON_CULL_GENERAL = 0
 };
 
 struct MiddleHighProcessData {
@@ -14115,7 +14115,7 @@ class AIProcess {
 bool AIProcess::CullWeapons(WEAPON_CULL_TYPE aWeaponCullType) {
     bool ret = !AreWeaponsCulled();
     if (pMiddleHigh) {
-        if (aWeaponCullType == WEAPON_CULL_TYPE_REFCOUNT) {
+        if (aWeaponCullType == WEAPON_CULL_GENERAL) {
             unsigned char count = pMiddleHigh->ucWeaponCullCounter >> WeaponCullBooleanNumBits;
             pMiddleHigh->ucWeaponCullCounter = (unsigned char)((pMiddleHigh->ucWeaponCullCounter & WeaponCullBooleanMask) | ((unsigned char)(count + 1) << WeaponCullBooleanNumBits));
         } else {
@@ -14129,7 +14129,7 @@ bool AIProcess::CullWeapons(WEAPON_CULL_TYPE aWeaponCullType) {
 
 // @f4 0x140e7ce80  game/ai/AIProcess_MiddleHigh.cpp:9832
 namespace ns_AIProcess_UncullWeapons {
-enum WEAPON_CULL_TYPE { kCountedCull = 0 };
+enum WEAPON_CULL_TYPE { WEAPON_CULL_GENERAL = 0 };
 extern unsigned int WeaponCullBooleanNumBits;
 extern uint8_t WeaponCullBooleanMask;
 
@@ -14154,7 +14154,7 @@ bool AIProcess::UncullWeapons(WEAPON_CULL_TYPE aWeaponCullType)
     bool ret = WeaponsCulled();
     if (pMiddleHigh) {
         uint8_t& code = pMiddleHigh->WeaponCullCode();
-        if (aWeaponCullType == kCountedCull) {
+        if (aWeaponCullType == WEAPON_CULL_GENERAL) {
             uint8_t cullcounter = code >> static_cast<uint8_t>(WeaponCullBooleanNumBits);
             if (cullcounter > 0) {
                 --cullcounter;
@@ -19056,8 +19056,8 @@ namespace ns_BSTArray_ForEach_lambda_13756b5e {
 
 namespace BSContainer {
 enum ForEachResult {
-    kContinue = 0,
-    kStop = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -19170,7 +19170,7 @@ public:
             if (slot)
                 *slot = *itRef.p;
         }
-        return BSContainer::kStop;
+        return BSContainer::Continue;
     }
 };
 
@@ -19856,8 +19856,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -19866,7 +19866,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -19948,7 +19948,7 @@ struct EffectFlares {
     {
         uint32_t flares = MagicSystem::MagicSystem_CheckEffectFlares(item->QEffectSetting());
         flags |= flares;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     uint32_t& flags;
@@ -19958,10 +19958,10 @@ struct EffectFlares {
 template <>
 BSContainer::ForEachResult ActiveEffectArray::BSTArray_ForEach_lambda_d9fb5679<EffectFlares>(EffectFlares& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (Item& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -19982,7 +19982,7 @@ public:
 uint32_t MagicSystem_CheckEffectFlares(const EffectSetting*);
 namespace MagicSystem
 {
-    enum FlareType { kNone = 0 };
+    enum FlareType { FLARE_NONE = 0 };
 
 }
 
@@ -20122,8 +20122,8 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c
 
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -20207,7 +20207,7 @@ BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_l
             }
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c
 
@@ -20511,8 +20511,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -20521,7 +20521,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -20566,10 +20566,10 @@ extern int32_t InventoryUserUIUtils_ItemChangeComparator_iAmmoValue;
 struct SetAmmoItemInfoFunctor {
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         if (item.pObject == ammo) {
             InventoryUserUIUtils::ItemChangeComparator::SetItemInfoHelper(item, 0, InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage, InventoryUserUIUtils_ItemChangeComparator_iAmmoValue);
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
         }
         return result;
     }
@@ -20582,10 +20582,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<SetAmmoItemInfoFunctor>(SetAmmoItemInfoFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSInventoryItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

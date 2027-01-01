@@ -906,7 +906,7 @@ public:
 // (enumerator names reasoned from use).
 enum UI_DEPTH_PRIORITY
 {
-    kUIDepthDefault = 0,
+    UIDP_UNDEFINED = 0,
     UIDP_STANDARD = 6
 };
 
@@ -920,7 +920,7 @@ namespace Interface3D
     };
     enum PostEffect
     {
-        kPostEffectDefault = 0,
+        PE_NONE = 0,
         PE_HUD_GLASS = 2
     };
     enum BackgroundMode
@@ -929,7 +929,7 @@ namespace Interface3D
     };
     enum OffscreenMenuSize
     {
-        kOffscreenMenuSizeDefault = 0,
+        OM_PIPBOY = 0,
         OM_FULL_FRAME = 1
     };
 

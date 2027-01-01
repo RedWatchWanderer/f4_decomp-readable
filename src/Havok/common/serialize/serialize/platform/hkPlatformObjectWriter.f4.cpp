@@ -144,7 +144,7 @@ class hkObjectCopier : public hkReferencedObject
 public:
     enum ObjectCopierFlagBits
     {
-        OBJECT_COPIER_NONE = 0
+        FLAG_NONE = 0
     };
 
     hkObjectCopier(hkStructureLayout const& platformLayout, hkStructureLayout const& hostLayout,

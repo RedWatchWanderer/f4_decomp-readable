@@ -4237,8 +4237,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4300,7 +4300,7 @@ BSContainer::ForEachResult NonTransControllerTargetFinder::operator()(BShkNonTra
         cinfo.pRoot = pRoot;
         apController->FindTarget(cinfo.Params, cinfo.pRoot);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NonTransControllerTargetFinder_operator_call
 
@@ -4327,7 +4327,7 @@ namespace ns_SaveVariablesFunctor_operator_call {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 namespace BSContainer {
-enum ForEachResult : int { kStop = 0, kContinue = 1 };
+enum ForEachResult : int { Stop = 0, Continue = 1 };
 }
 
 struct hkbRoleAttribute {
@@ -4427,15 +4427,15 @@ BSContainer::ForEachResult SaveVariablesFunctor::operator()(
     if (info.m_type < hkbVariableInfo::VARIABLE_TYPE_POINTER) {
         if (graph->m_variableValueSet->getWord(index) ==
                 data->m_variableInitialValues->getWord(index) && !bAlwaysSaveAllInfoS_uValue_str)
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
     } else if (info.m_type > hkbVariableInfo::VARIABLE_TYPE_POINTER) {
         const hkVector4f& initial = data->m_variableInitialValues->getQuad(index);
         const hkbVariableValueSet* current = graph->m_variableValueSet;
         if (!current->getQuad(index).allEqual<4>(initial,
                 hkSimdFloat32::convert(xmm_3a83126f3a83126f3a83126f3a83126f)) && !bAlwaysSaveAllInfoS_uValue_str)
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
     } else {
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     pStream->Write(arVariableName);
@@ -4448,7 +4448,7 @@ BSContainer::ForEachResult SaveVariablesFunctor::operator()(
         pStream->Write(false);
         pStream->WriteImpl(pGraph->m_variableValueSet->getQuad(aiVariableIndex));
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_SaveVariablesFunctor_operator_call
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

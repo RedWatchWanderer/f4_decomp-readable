@@ -607,7 +607,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 class NiAVObject;
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1, kSkip = 2 };
+enum BSVisitControl { Continue = 0, Stop = 1, SkipChildren = 2 };
 }
 
 namespace BSTextureStreamer {
@@ -1418,8 +1418,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1428,7 +1428,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1482,7 +1482,7 @@ struct UpdateChildA5847fce {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
         self->ProcessObjectsLocal_UpdateRec(child);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     ProcessObjectsLocal* self;
@@ -1492,8 +1492,8 @@ struct UpdateChildA5847fce {
 template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChildA5847fce>(UpdateChildA5847fce& aFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
         if (pchild) {
             result = aFunctor(pchild);
@@ -2637,8 +2637,8 @@ void BSTEventSinkBSResource_CacheEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 namespace ns_ArchiveCacheEvent_ProcessEvent {
 enum BSEventNotifyControl
 {
-	kContinue = 0,
-	kStop = 1
+	Continue = 0,
+	Stop = 1
 };
 
 namespace BSResource
@@ -2671,7 +2671,7 @@ public:
 // src: PC_PDB_2019 0x140d6c070
 BSEventNotifyControl ArchiveCacheEvent::ProcessEvent(const BSResource::CacheEvent& arEvt, BSTEventSource<BSResource::CacheEvent>* apSource)
 {
-	BSEventNotifyControl result = kContinue;
+	BSEventNotifyControl result = Continue;
 	switch (arEvt.eType) {
 	case ::BSResource::COPIED:
 		if (100.0f > arEvt.fValue)

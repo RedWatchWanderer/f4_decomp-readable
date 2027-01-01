@@ -47,7 +47,7 @@ namespace bnet
 
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    enum BNetResult { BNET_SUCCESS };
 
     struct BSErrorLogInfo
     {
@@ -326,7 +326,7 @@ struct BSBethesdaPlatform;
 }
 extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_NONE = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:

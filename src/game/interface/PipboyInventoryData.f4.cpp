@@ -137,10 +137,10 @@ struct BGSInventoryInterface_EquippedItemData {
 
 enum EQUIP_TYPE {
     ET_NONE,
-    kEquipped,
+    ET_EQUIPPED,
     ET_LEFT_HAND_EQUIP,
-    kPrimaryWeaponSlot,
-    kBothWeaponSlots,
+    ET_RIGHT_HAND_EQUIP,
+    ET_BOTH_HAND_EQUIP,
     kEquippedArmor
 };
 
@@ -175,7 +175,7 @@ EQUIP_TYPE GetEquipState(const BGSInventoryItem* apInventoryItem, const BGSInven
                 return ET_NONE;
 
             if (CountEquippedSlots(equippedItemData.Slots) > 1)
-                return kBothWeaponSlots;
+                return ET_BOTH_HAND_EQUIP;
             // The slot mask occupies the low byte of the inventory entry's equip flags.
             if (!(reinterpret_cast<const uint8_t&>(equippedItemData.Slots) & BGSInventoryInterface_EquippedItemData::kPrimarySlotMask))
                 return ET_LEFT_HAND_EQUIP;
@@ -184,7 +184,7 @@ EQUIP_TYPE GetEquipState(const BGSInventoryItem* apInventoryItem, const BGSInven
             const BGSEquipSlot* pequipSlot = pequipType ? pequipType->GetEquipSlot(equippedItemData.Obj.spInstanceData) : 0;
             if (pequipSlot) {
                 const bool hasMultipleSlots = pequipSlot->HasMultipleSlots();
-                return static_cast<EQUIP_TYPE>(kPrimaryWeaponSlot + (hasMultipleSlots ? 1 : 0));
+                return static_cast<EQUIP_TYPE>(ET_RIGHT_HAND_EQUIP + (hasMultipleSlots ? 1 : 0));
             }
             return ET_NONE;
         }
@@ -1027,7 +1027,7 @@ namespace ns_PipboyInventoryData_ProcessEvent_FavoriteMgr_Events {
 // What an event handler tells its source
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0   // src: reasoned (the answer this handler gives)
+    Continue = 0   // src: reasoned (the answer this handler gives)
 };
 
 namespace BSCRC32
@@ -1357,7 +1357,7 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const FavoriteMgr_Events:
     BSsprintf(arrayKeyChar, 10, "%d", 48);
     arrayKey = arrayKeyChar;
     fnProcessPipboyArray(pSinksA_pBuffer->GetMember<PipboyArray>(arrayKey));
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_FavoriteMgr_Events
 
@@ -3216,8 +3216,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3283,10 +3283,10 @@ public:
     {
         for (const auto& rItem : *this)
         {
-            if (arFunctor(rItem) != BSContainer::kContinue)
-                return BSContainer::kAbort;
+            if (arFunctor(rItem) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -3333,7 +3333,7 @@ BSContainer::ForEachResult EnchantmentVisitor::operator()(EnchantmentItem* apEnc
         EffectItemVisitor kVisitor(enchantment, unknownTarget, aDamageValuesPerType);
         apEnch->listOfEffects.ForEach(kVisitor);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_ecc0a0cc_operator_call
 
@@ -3881,7 +3881,7 @@ PipboyObject* GetItemCardEntry(PipboyObject* apItemObj, const BSFixedStringCS& a
 
 // @f4 0x140c13930  game/interface/PipboyInventoryData.cpp:1671
 namespace ns_PipboyInventoryData_lambda_9f7090dd_operator_call {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3899,10 +3899,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         while (current != last) {
             result = visit(*current);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -3985,7 +3985,7 @@ BSContainer::ForEachResult lambda_9f7090dd335f61535d6a9f8f8742851e::operator()(c
         lambda_2be16369557feea04d819a563e5dfc49 visitor = { ritemCardSection, this };
         apEnch->listOfEffects.ForEach(visitor);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_9f7090dd_operator_call
 
@@ -4159,7 +4159,7 @@ void lambda_c2c85e48c587e3423afd91b2ce165a49::operator()(
 
 // @f4 0x140c15e70  bscore/BSTArray.h:700
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_88d973a9 {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
@@ -4239,10 +4239,10 @@ public:
     {
         iterator current = begin();
         iterator last = end();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         while (current != last) {
             result = functor(*current);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
             ++current;
         }
@@ -4257,7 +4257,7 @@ public:
     BSContainer::ForEachResult operator()(PipboyObject* apObject) const
     {
         pArray->CreateElement<unsigned int>(apObject->GetId());
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

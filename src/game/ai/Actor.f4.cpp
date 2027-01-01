@@ -3044,11 +3044,11 @@ void Actor::HideDroppedItems() {
 namespace ns_Actor_GetIgnoreCrime {
 namespace PackageNS {
 enum CRIME_TYPE {
-  CRIME_STEAL,
-  CRIME_PICKPOCKET,
-  CRIME_TRESPASS,
-  CRIME_ATTACK,
-  CRIME_MURDER
+  CRIME_TYPE_STEAL,
+  CRIME_TYPE_PICKPOCKET,
+  CRIME_TYPE_TRESPASS,
+  CRIME_TYPE_ATTACK,
+  CRIME_TYPE_MURDER
 };
 }
 class TESFaction {
@@ -3204,8 +3204,8 @@ bool Actor::GetIgnoreCrime(PackageNS::CRIME_TYPE aeType, Actor *apCriminal,
     if (!bflag) {
       if (crime)
         bflag = ignores(crime, pactortarget, aeType);
-      if (!bflag && aeType != PackageNS::CRIME_PICKPOCKET &&
-          (aeType != PackageNS::CRIME_ATTACK || apTarget != this))
+      if (!bflag && aeType != PackageNS::CRIME_TYPE_PICKPOCKET &&
+          (aeType != PackageNS::CRIME_TYPE_ATTACK || apTarget != this))
         bflag =
             apCriminal == pPlayer_2 && Actor_CheckRelationshipValueforCrime(aiCrimeGold, apTarget);
     }
@@ -5792,7 +5792,7 @@ public:
 
 enum COMMAND_TYPE
 {
-    kNoCommand = 0,
+    COMMAND_NONE = 0,
 };
 
 enum PROCESS_LEVEL : unsigned
@@ -5992,7 +5992,7 @@ void Actor::EvaluatePackage(bool abImmediate, bool abResetAI)
 
         if (currentProcess) {
             currentProcess->SetCommandPackage(nullptr);
-            currentProcess->SetCommandType(kNoCommand);
+            currentProcess->SetCommandType(COMMAND_NONE);
 
             TESPackage* activePackage = currentProcess->CurrentPackage_pPackage;
             if (activePackage && activePackage->GetUnlockDoorsAtEnd()) {
@@ -7220,7 +7220,7 @@ public:
     virtual BSPointerHandle<TESObjectREFR> GetLocationRefHandle() const;
 };
 
-enum PTYPE { PTYPE_GUARD_WARN = 0xe, PTYPE_ALARM = 0x12 };
+enum PTYPE { PTYPE_GUARD_WARN = 0xe, PTYPE_CUSTOM = 0x12 };
 enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };
 enum PACK_INTERRUPT_TARGET { PIT_GUARDWARN_GUARDEDREF = 2, PIT_GUARDWARN_TRESPASSERREF = 3 };
 enum PACK_INTERRUPT_LOCATION { PIL_GUARDWARN_GUARDEDREF = 2, PIL_GUARDWARN_TRESPASSERREF = 3 };
@@ -7586,7 +7586,7 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
         EndInterruptPackage(false);
         pOverride->InitializeChosenPackage(this);
         pCurrentProcess->SetCurrentPackage(pOverride, this);
-        if (pOverride->PackData_cPackType == PTYPE_ALARM && pCurrentProcess->CurrentPackage.pData) {
+        if (pOverride->PackData_cPackType == PTYPE_CUSTOM && pCurrentProcess->CurrentPackage.pData) {
             BGSPackageDataList& rpackageData = pCurrentProcess->CurrentPackage.pData->DataList;
             rpackageData.RemapInterruptData(PIT_GUARDWARN_TRESPASSERREF, PIL_GUARDWARN_TRESPASSERREF, ahActorToWarn);
             NiPointer<TESObjectREFR> sptarget = GetRefSmartPointer(ahOptionalTargetRef);
@@ -8303,10 +8303,10 @@ class TESObjectREFR;
 class Actor;
 class BGSDialogueBranch;
 
-enum PTYPE { PTYPE_MOVEMENT_BLOCKED = 0x24, PTYPE_COMMAND = 0x18 };
+enum PTYPE { PTYPE_MOVEMENT_BLOCKED = 0x24, PTYPE_SPECTATOR = 0x18 };
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 4 };
 enum DIALOGUE_SUBTYPE { DST_FAVOR_PATHING_REJECT = 0x18 };
-enum COMMAND_TYPE { COMMAND_TYPE_NONE = 0 };
+enum COMMAND_TYPE { COMMAND_NONE = 0 };
 
 class TESPackage
 {
@@ -8642,7 +8642,7 @@ void Actor::InitiateMovementBlockedPackage()
     {
         StopCurrentDialogue(false);
         pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DST_FAVOR_PATHING_REJECT, pPlayer_2, 0, false, false, true, false);
-        pCurrentProcess->SetCommandType(COMMAND_TYPE_NONE);
+        pCurrentProcess->SetCommandType(COMMAND_NONE);
         EvaluatePackage(false, false);
     }
     else if (!pbasepack || pbasepack->PackData_cPackType != PTYPE_MOVEMENT_BLOCKED)
@@ -8657,7 +8657,7 @@ void Actor::InitiateMovementBlockedPackage()
             if (pCurrentProcess)
             {
                 TESPackage* pRunning = pCurrentProcess->AIProcess_GetPackageThatIsRunning_2();
-                if (pRunning && pRunning->PackData_cPackType == PTYPE_COMMAND)
+                if (pRunning && pRunning->PackData_cPackType == PTYPE_SPECTATOR)
                     return;
             }
             if (IsInActiveCombat())
@@ -9653,13 +9653,13 @@ public:
 
 enum COMMAND_TYPE
 {
-    COMMAND_TYPE_NONE = 0,
-    COMMAND_TYPE_CALL = 1,
-    COMMAND_TYPE_FOLLOW = 2,
-    COMMAND_TYPE_ACTIVATE = 5,
-    COMMAND_TYPE_WORKSHOP = 10,
-    COMMAND_TYPE_WORKSHOP_ASSIGN = 11,
-    COMMAND_TYPE_WORKSHOP_RESOURCE = 12
+    COMMAND_NONE = 0,
+    COMMAND_CALL = 1,
+    COMMAND_FOLLOW = 2,
+    COMMAND_INSPECT = 5,
+    COMMAND_ASSIGN = 10,
+    COMMAND_RIDE = 11,
+    COMMAND_ENTER = 12
 };
 
 class TESObjectREFR;
@@ -10100,15 +10100,15 @@ void Actor::InitiateFavorPackage(TESObjectREFR* apRef, COMMAND_TYPE aeType)
     }
     if (apRef == this) {
         switch (aeType) {
-        case COMMAND_TYPE_CALL:
+        case COMMAND_CALL:
             apRef = pPlayer_2;
             break;
-        case COMMAND_TYPE_FOLLOW:
+        case COMMAND_FOLLOW:
             EndInterruptPackage(false);
             ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pWaitingForPlayer;
             SetActorValue(pInfo, 0.0f);
             pCurrentProcess->SetCommandPackage(0);
-            pCurrentProcess->SetCommandType(COMMAND_TYPE_NONE);
+            pCurrentProcess->SetCommandType(COMMAND_NONE);
             pCurrentProcess->SetCommandState(false, false, 0);
             pCurrentProcess->SetPCapLineFired(false);
             pCurrentProcess->StopCurrentIdle(*this, false, true);
@@ -10119,7 +10119,7 @@ void Actor::InitiateFavorPackage(TESObjectREFR* apRef, COMMAND_TYPE aeType)
             pCurrentProcess->SetCommandState(true, false, 0);
             goto done;
         }
-    } else if (aeType == COMMAND_TYPE_ACTIVATE || (aeType >= COMMAND_TYPE_WORKSHOP && aeType <= COMMAND_TYPE_WORKSHOP_RESOURCE)) {
+    } else if (aeType == COMMAND_INSPECT || (aeType >= COMMAND_ASSIGN && aeType <= COMMAND_ENTER)) {
         InitiateCommandModeActivatePackage(apRef, aeType);
         goto done;
     }
@@ -10639,7 +10639,7 @@ struct ActorHandleScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 namespace PackageNS {
-enum CRIME_TYPE { CRIME_STEAL, CRIME_PICKPOCKET, CRIME_TRESPASS, CRIME_ATTACK, CRIME_MURDER };
+enum CRIME_TYPE { CRIME_TYPE_STEAL, CRIME_TYPE_PICKPOCKET, CRIME_TYPE_TRESPASS, CRIME_TYPE_ATTACK, CRIME_TYPE_MURDER };
 }
 
 class Crime {
@@ -10992,8 +10992,8 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
     return;
   if (Actor_GetShouldAttackActor(this, apAttacker, 0))
     return;
-  if (pcrimefac && !Actor_GetIgnoreCrime(this, PackageNS::CRIME_ATTACK, apAttacker, this, pcrimefac->CrimeData_Crimevalues_iAssaultCrimeGold)) {
-    Crime *pcrime = new Crime(PackageNS::CRIME_ATTACK, RefManager::GetHandle(this), ActorManager::GetHandle(apAttacker), 0, 0, 0);
+  if (pcrimefac && !Actor_GetIgnoreCrime(this, PackageNS::CRIME_TYPE_ATTACK, apAttacker, this, pcrimefac->CrimeData_Crimevalues_iAssaultCrimeGold)) {
+    Crime *pcrime = new Crime(PackageNS::CRIME_TYPE_ATTACK, RefManager::GetHandle(this), ActorManager::GetHandle(apAttacker), 0, 0, 0);
     ++pPlayer_2->iAssaults;
     bool bGuardSaw = false;
     bool bAlarm = false;
@@ -11036,7 +11036,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
     RefSmartPointer spcrimeRef(pcrime->GetVictim());
     ActorSmartPointer spcriminal(pcrime->GetCriminal());
     ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pcrime);
-    Actor_SayCrimeDialogue(this, PackageNS::CRIME_ATTACK, spcriminal, spcrimeRef, DST_COMBAT_ASSAULT);
+    Actor_SayCrimeDialogue(this, PackageNS::CRIME_TYPE_ATTACK, spcriminal, spcrimeRef, DST_COMBAT_ASSAULT);
     if (bAlarm || (!IsDead(true) && Actor_RequestDetectionLevel(this, spcriminal, DETECTION_PRIORITY_NORMAL) > 0)) {
       Actor_AddCrimeTrackingFactionCrimeGold(this, pcrime);
       bGuardSaw = true;
@@ -11300,7 +11300,7 @@ struct ActorHandleScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 namespace PackageNS {
-enum CRIME_TYPE { CRIME_STEAL, CRIME_PICKPOCKET, CRIME_TRESPASS, CRIME_ATTACK, CRIME_MURDER };
+enum CRIME_TYPE { CRIME_TYPE_STEAL, CRIME_TYPE_PICKPOCKET, CRIME_TYPE_TRESPASS, CRIME_TYPE_ATTACK, CRIME_TYPE_MURDER };
 }
 
 class Crime {
@@ -11667,7 +11667,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
         if (ProcessLists_GetAlarmRunningOnPlayer(BSTSingletonSDMBase_pinstanceS_ProcessLists))
           bAlarm = true;
       }
-      Crime *pcrime = new Crime(PackageNS::CRIME_MURDER, RefManager::GetHandle(this), ActorManager::GetHandle(ptargactor), 0, 0, 0);
+      Crime *pcrime = new Crime(PackageNS::CRIME_TYPE_MURDER, RefManager::GetHandle(this), ActorManager::GetHandle(ptargactor), 0, 0, 0);
       ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pcrime);
       if (apRef == pPlayer_2) {
         ++pPlayer_2->iMurders;
@@ -15621,8 +15621,8 @@ namespace BGSInventoryListEvent {
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -15663,11 +15663,11 @@ public:
     template <class Func>
     BSContainer::ForEachResult ForEach(Func& aFunc) const {
         for (const auto& item : *this) {
-            if (aFunc(item) != BSContainer::kContinue) {
-                return BSContainer::kStop;
+            if (aFunc(item) != BSContainer::Continue) {
+                return BSContainer::Stop;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -23838,8 +23838,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -24685,9 +24685,9 @@ class TESFaction;
 class TESForm { unsigned char formData[0x20]; };
 
 enum FIGHT_REACTION {
-    kNeutral = 0,
-    kEnemy = 1,
-    kAlly = 2
+    FIGHT_REACTION_NEUTRAL = 0,
+    FIGHT_REACTION_ENEMY = 1,
+    FIGHT_REACTION_ALLY = 2
 };
 
 class TESReactionForm {
@@ -24819,7 +24819,7 @@ private:
 
 // src: PC_PDB_2019 0x140da3040
 FIGHT_REACTION Actor::GetFactionFightReaction(TESFaction* apFaction) {
-    FIGHT_REACTION ereaction = kNeutral;
+    FIGHT_REACTION ereaction = FIGHT_REACTION_NEUTRAL;
     if (apFaction) {
         BSTSmallArray<TESFaction*, 128> myfactionsArray;
         IntegrateFactionArrays(myfactionsArray);
@@ -24828,9 +24828,9 @@ FIGHT_REACTION Actor::GetFactionFightReaction(TESFaction* apFaction) {
         if (position != end) {
             do {
                 const FIGHT_REACTION relation = apFaction->reactions.GetFactionCombatRelation(*position);
-                if (ereaction != kAlly || relation == kEnemy) {
+                if (ereaction != FIGHT_REACTION_ALLY || relation == FIGHT_REACTION_ENEMY) {
                     ereaction = relation;
-                    if (ereaction == kEnemy)
+                    if (ereaction == FIGHT_REACTION_ENEMY)
                         break;
                 }
             } while (++position != end);
@@ -26101,7 +26101,7 @@ public:
 
 enum DETECTION_TYPE
 {
-    DETECTION_TYPE_0 = 0
+    DETECTION_TYPE_NORMAL = 0
 };
 
 enum ACTOR_LOS_LOCATION
@@ -26570,7 +26570,7 @@ public:
     TESForm* objects[kTotalDefaultObjects];
 };
 
-enum FLY_STATE { kTakingOff = 1 };
+enum FLY_STATE { FLY_STATE_TAKEOFF = 1 };
 
 class Actor : public TESObjectREFR {
 public:
@@ -26585,7 +26585,7 @@ protected:
 // src: PC_PDB_2019 0x140dac770
 void Actor::StartFlight(FLY_STATE newState)
 {
-    if (newState != kTakingOff)
+    if (newState != FLY_STATE_TAKEOFF)
         SetFlyState(newState);
 
     BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
@@ -28764,7 +28764,7 @@ void Actor::ActivatedReference(TESObjectREFR* apRef, TESBoundObject* apObject, i
 // @f4 0x140db0fc0  game/ai/Actor.cpp:32308
 namespace ns_Actor_OnWarpActor {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -28884,7 +28884,7 @@ public:
         if (pExtra) {
             BSAutoLock<BSSpinLock> lock(ExtraInteraction_Lock);
             for (auto& spInteraction : pExtra->InteractionsA) {
-                if (f(spInteraction) != BSContainer::kContinue) break;
+                if (f(spInteraction) != BSContainer::Continue) break;
             }
         }
     }
@@ -28914,7 +28914,7 @@ public:
 BSContainer::ForEachResult Actor::OnWarpActor(const MovementMessageWarpToLocation& arWarpToLocation)
 {
     ActorPackage* pPackage = pCurrentProcess->GetRunOncePackage();
-    if (pPackage && pPackage->eType == 0x31) return BSContainer::kContinue;
+    if (pPackage && pPackage->eType == 0x31) return BSContainer::Continue;
 
     BSPathingLocation dest(arWarpToLocation.Location);
     BSTSmartPointer<BSPathingCell> spCell(dest.GetCell());
@@ -28926,7 +28926,7 @@ BSContainer::ForEachResult Actor::OnWarpActor(const MovementMessageWarpToLocatio
         }
         WarpFollowers(dest.Location, arWarpToLocation.EulerAngles.z, arWarpToLocation.EulerAngles.x, ppathingCell->GetCell(), ppathingCell->GetWorldSpace(), false, false);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_OnWarpActor
 
@@ -29258,8 +29258,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -29350,7 +29350,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
     }
 
     FinishNewPath(arNewPathMessage);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_OnNewPath
 
@@ -29569,7 +29569,7 @@ int Actor::OnPathComplete(MovementMessagePathComplete* arPathCompleteMessage)
 namespace ns_Actor_OnFreezeDirection {
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };   // value names are guesses
+enum ForEachResult { Stop = 0, Continue = 1 };   // value names are guesses
 }
 
 class BSStringPool { public: struct Entry; };
@@ -29935,7 +29935,7 @@ BSContainer::ForEachResult Actor::OnFreezeDirection(const MovementMessageFreezeD
                 pCurrentProcess->FreezeGraphLocomotionEvents(false);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_OnFreezeDirection
 
@@ -33095,8 +33095,8 @@ struct BSAnimationGraphEvent
 
 enum BSEventNotifyControl
 {
-    BENC_CONTINUE = 0,
-    BENC_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class T> class BSTEventSource;
@@ -33288,7 +33288,7 @@ __forceinline BSPointerHandle<Actor> MakeActorHandle(Actor* apActor)
 BSEventNotifyControl Actor::ProcessEvent(const BSAnimationGraphEvent& arEventC, BSTEventSource<BSAnimationGraphEvent>* apSrc)
 {
     BSEventNotifyControl ereturnControl = TESObjectREFR::ProcessEvent(arEventC, apSrc);
-    if (ereturnControl == BENC_CONTINUE)
+    if (ereturnControl == Continue)
     {
         BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy> > spresponseMap;
         if (!pCurrentProcess || !pCurrentProcess->GetAnimationEventResponse(spresponseMap) ||
@@ -34966,8 +34966,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -35105,7 +35105,7 @@ public:
             uiCount = 0;
         }
         fTotal += static_cast<float>(uiCount) * fItemWeight;
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 
     Actor* pOwner;
@@ -35208,7 +35208,7 @@ public:
             BSTArray<BGSInventoryItem>::const_iterator itEnd = pList->aData.end();
             for (; it != itEnd; ++it)
             {
-                if (BGSInventoryItem_IsEquipped_uint(&*it, 0) && arFunctor(*it) != BSContainer::FER_CONTINUE)
+                if (BGSInventoryItem_IsEquipped_uint(&*it, 0) && arFunctor(*it) != BSContainer::Continue)
                     break;
             }
         }
@@ -35865,8 +35865,8 @@ extern const BSFixedString FixedStrings_strWeaponPower;   // the weapon charge g
 namespace BSContainer {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -35892,7 +35892,7 @@ BSContainer::ForEachResult Actor_lambda_05b5fd17_operator_call(const ChargeCaptu
                 (*apCaptures->spbiped3rd)->SetBipObjectGraphVar(BIPED_OBJECT_WEAPON, FixedStrings_strWeaponPower, fProgress);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_05b5fd17_operator_call
 
@@ -37166,8 +37166,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -37227,7 +37227,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_BGSInventoryItem_BSTArrayHeap
             instances->Add(BGSObjectInstance(object, item.GetInstanceData(item.GetEquippedStackID())));
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_47a53347
 
@@ -38200,7 +38200,7 @@ struct DismemberClosure {
     void* brefreshClothExtraDataCache;
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 static __forceinline bhkWorld* GetbhkWorld(const Actor* apActor)
 {
@@ -38238,7 +38238,7 @@ static __forceinline ForEachResult DismemberChild(const DismemberClosure& aClosu
             BGSBodyPart_HideShowMeatcap(apChild, aClosure.pbodyPart->Data_cGeometrySegmentIndex, 101, false, false);
         }
     }
-    return kContinue;
+    return Continue;
 }
 
 struct ChildIterator {
@@ -38261,10 +38261,10 @@ ForEachResult NiNode_ForEachChild_lambda_b643950f(const NiNode* self, const Dism
 {
     NiAVObject* pchild;
     for (ChildIterator it(self); it.Read(pchild); it.Advance()) {
-        if (pchild && DismemberChild(aFunctor, pchild) == kStop)
-            return kStop;
+        if (pchild && DismemberChild(aFunctor, pchild) == Stop)
+            return Stop;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_b643950f
 
@@ -38486,8 +38486,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -38514,7 +38514,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
         arItem.pData->ReleaseSounds(true);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -38536,12 +38536,12 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.pObject->ucFormType == aeFormType) {
-                if (arFunctor(rItem) != BSContainer::kContinue)
+                if (arFunctor(rItem) != BSContainer::Continue)
                     break;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_04f11981
 
@@ -38632,8 +38632,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -38674,7 +38674,7 @@ struct Unknown_Lambda {
         const Unknown_Outer& rOuter = *pOuter;
         if (arItem.pObject)
             TaskQueueInterface_pInstance->QueueReparentWeapon(rOuter.pActor, static_cast<const TESObjectWEAP*>(arItem.pObject), arItem.kEquipIndex, *rOuter.pbFlag);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const Unknown_Outer* pOuter;
@@ -38698,12 +38698,12 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.pObject->ucFormType == aeFormType) {
-                if (arFunctor(rItem) != BSContainer::kContinue)
+                if (arFunctor(rItem) != BSContainer::Continue)
                     break;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_3560a192
 
@@ -38860,8 +38860,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -38900,7 +38900,7 @@ struct Unknown_Lambda {
     {
         if (arItem.pObject)
             TaskQueueInterface_pInstance->QueueReparentWeapon(pOuter->pActor, static_cast<const TESObjectWEAP*>(arItem.pObject), arItem.kEquipIndex, false);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const Unknown_Outer* pOuter;
@@ -38924,12 +38924,12 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.pObject->ucFormType == aeFormType) {
-                if (arFunctor(rItem) != BSContainer::kContinue)
+                if (arFunctor(rItem) != BSContainer::Continue)
                     break;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b991f485
 
@@ -38952,8 +38952,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -38980,7 +38980,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
         arItem.pData->StopLoopingFireSounds();
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -39002,12 +39002,12 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.pObject->ucFormType == aeFormType) {
-                if (arFunctor(rItem) != BSContainer::kContinue)
+                if (arFunctor(rItem) != BSContainer::Continue)
                     break;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_bc7914cb
 
@@ -39015,8 +39015,8 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 namespace ns_AIProcess_ForEachEquippedItem_lambda_ea6aa37b {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -39036,10 +39036,10 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (T& rElement : *this) {
             eResult = arFunctor(rElement);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -39071,7 +39071,7 @@ public:
 struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
-        return arItem.pData->pData10 != **pppTarget ? BSContainer::kContinue : BSContainer::kStop;
+        return arItem.pData->pData10 != **pppTarget ? BSContainer::Continue : BSContainer::Stop;
     }
 
     const void*** pppTarget;
@@ -39094,10 +39094,10 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = AIProcess_GetEquippedItemArray();
     if (pArray) {
         return pArray->ForEach([&](EquippedItem& arItem) -> BSContainer::ForEachResult {
-            return arItem.pObject->ucFormType == aeFormType ? arFunctor(arItem) : BSContainer::kContinue;
+            return arItem.pObject->ucFormType == aeFormType ? arFunctor(arItem) : BSContainer::Continue;
         });
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_ea6aa37b
 
@@ -39212,8 +39212,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -39243,7 +39243,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
         arItem.pData->ReleaseSounds(**ppbReleaseAll);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     bool** ppbReleaseAll;
@@ -39262,14 +39262,14 @@ public:
 template <>
 BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsigned char aeFormType, const Unknown_Lambda& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     BSAutoLock<BSSpinLock> kAutoLock(GetEquippedItemArrayLock());
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = GetEquippedItemArray();
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.pObject->ucFormType == aeFormType) {
                 eResult = arFunctor(rItem);
-                if (eResult != BSContainer::kContinue)
+                if (eResult != BSContainer::Continue)
                     break;
             }
         }

@@ -155,7 +155,7 @@ namespace ns_hkbTestIdSelector_canSelect {
 
 enum hkbNodeType
 {
-    HKB_NODE_TYPE_Const = 8,
+    HKB_NODE_TYPE_STATE_MACHINE = 8,
     HKB_NODE_TYPE_First = 0x30,
     HKB_NODE_TYPE_Last = 0x3F
 };
@@ -175,7 +175,7 @@ private:
 
 bool hkbTestIdSelector::canSelect(hkbNodeType nodeType)
 {
-    return nodeType == HKB_NODE_TYPE_Const ||
+    return nodeType == HKB_NODE_TYPE_STATE_MACHINE ||
            (nodeType >= HKB_NODE_TYPE_First && nodeType <= HKB_NODE_TYPE_Last);
 }
 }   // namespace ns_hkbTestIdSelector_canSelect

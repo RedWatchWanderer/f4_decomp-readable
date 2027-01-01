@@ -568,62 +568,62 @@ public:
 
 enum SOUND_MSG
 {
-    MSG_INIT = 1,
+    MINITIALIZE_PLATFORM = 1,
     MTERMINATE_THREAD = 2,
     MCATEGORY_FREQUENCY_MULT = 4,
-    MSG_MUTE = 6,
-    MSG_UNMUTE = 7,
-    MSG_PLAY = 8,
-    MSG_PAUSE = 9,
-    MSG_UNPAUSE = 10,
-    MSG_STOP = 11,
-    MSG_PLAY_AT = 12,
-    MSG_SET_VOLUME = 13,
-    MSG_FADE_VOLUME = 14,
-    MSG_SET_FREQUENCY = 15,
-    MSG_SET_FREQUENCY_VARIANCE = 16,
+    MMUTE = 6,
+    MUNMUTE = 7,
+    MPLAY = 8,
+    MPAUSE = 9,
+    MUNPAUSE = 10,
+    MSTOP = 11,
+    MPLAY_AFTER = 12,
+    MSET_VOLUME = 13,
+    MFADE_VOLUME = 14,
+    MSET_FREQUENCY = 15,
+    MSET_FREQUENCY_VARIANCE = 16,
     MVOLUME_LEVELS_CHANGED = 17,
-    MSG_FADE = 18,
-    MSG_SET_POSITION = 19,
+    MFADE_TO = 18,
+    MSET_POS = 19,
     MSG_SET_BEAM_END = 20,
-    MSG_SET_ATTENUATION = 21,
+    MSET_STATIC_ATTENUATION = 21,
     MADD_SOUND_TO_LIST = 22,
     MADD_SYNCED_PLAYBACK_SOUND = 23,
-    MSG_RELEASE_NOW = 24,
-    MSG_RELEASE_FADED = 25,
-    MSG_KILL_ALL = 26,
+    MRELEASE_SOUND_ID = 24,
+    MNON_FORWARDING_RELEASE_ID = 25,
+    MRELEASE_ALL = 26,
     MRELEASE_GAMESOUND = 27,
     MREGISTER_MOVING_SOUND = 28,
     MUNREGISTER_MOVING_SOUND = 29,
-    MSG_STOP_FOLLOWERS = 30,
+    MSTOP_MOVING_SOUNDS_ON_TARGET = 30,
     MSWAP_MOVING_SOUND_TARGET = 31,
     MSUSPEND_THREAD = 32,
-    MSG_LISTENER_POSITION = 33,
-    MSG_LISTENER_FRONT = 34,
-    MSG_LISTENER_TOP = 35,
-    MSG_SET_CALLBACK = 36,
-    MSG_SEEK = 37,
-    MSG_SET_LOOPING = 38,
-    MSG_SET_PRIORITY = 39,
-    MSG_INVALIDATE_SOURCE = 40,
-    MSG_SET_TIME = 41,
-    MSG_SET_CATEGORY = 42,
-    MSG_SET_OUTPUT_MODEL = 43,
-    MSG_SET_EFFECT_CHAIN = 44,
-    MSG_SET_REVERB = 45,
-    MSG_CATEGORY_MESSAGE = 46,
-    MSG_FADE_CATEGORY = 47,
-    MSG_CLONE = 48,
-    MSG_OUTPUT_MODEL_FREQUENCY = 49,
-    MSG_OVERRIDE_LOCATION = 50,
-    MSG_CLEAR_LOCATION = 51
+    MSET_LISTENER_POSITION = 33,
+    MSET_LISTENER_ORIENTATION_FRONT = 34,
+    MSET_LISTENER_ORIENTATION_TOP = 35,
+    MSET_COMPLETION_CALLBACK = 36,
+    MSEEK = 37,
+    MSET_AT_LISTENER = 38,
+    MSET_PRIORITY = 39,
+    MINVALIDATE_SOURCE = 40,
+    MSET_SPEED_OF_SOUND = 41,
+    MSET_CATEGORY = 42,
+    MSET_OUTPUT_MODEL = 43,
+    MSET_EFFECT_CHAIN = 44,
+    MSET_REVERB_INDEX = 45,
+    MCATEGORY_MESSAGE = 46,
+    MCATEGORY_FADE = 47,
+    MCLONE_SOUND = 48,
+    MSET_OPM_FREQUENCY_OVERRIDE = 49,
+    MSET_LOCATION_OVERRIDE = 50,
+    MCLEAR_LOCATION_OVERRIDE = 51
 };
 
 enum PROCESS_AUDIO_MESSAGE_RESULT
 {
-    AUDIO_MESSAGE_PROCESSED = 0,
-    AUDIO_MESSAGE_DEFERRED = 1,
-    AUDIO_MESSAGE_STOP = 2
+    PAMR_PROCESSED = 0,
+    PAMR_DEFERRED = 1,
+    PAMR_THREAD_SUSPENDED = 2
 };
 
 class BSSoundMessage
@@ -1013,30 +1013,30 @@ bool IsPossibleMultiMessage(SOUND_MSG aeMsg)
 {
     bool bmulti = false;
     switch (aeMsg) {
-    case MSG_MUTE:
-    case MSG_PLAY:
-    case MSG_PAUSE:
-    case MSG_UNPAUSE:
-    case MSG_STOP:
-    case MSG_PLAY_AT:
-    case MSG_SET_VOLUME:
-    case MSG_FADE_VOLUME:
-    case MSG_SET_FREQUENCY:
-    case MSG_SET_FREQUENCY_VARIANCE:
-    case MSG_FADE:
-    case MSG_SET_POSITION:
+    case MMUTE:
+    case MPLAY:
+    case MPAUSE:
+    case MUNPAUSE:
+    case MSTOP:
+    case MPLAY_AFTER:
+    case MSET_VOLUME:
+    case MFADE_VOLUME:
+    case MSET_FREQUENCY:
+    case MSET_FREQUENCY_VARIANCE:
+    case MFADE_TO:
+    case MSET_POS:
     case MSG_SET_BEAM_END:
-    case MSG_SET_ATTENUATION:
-    case MSG_RELEASE_NOW:
+    case MSET_STATIC_ATTENUATION:
+    case MRELEASE_SOUND_ID:
     case MREGISTER_MOVING_SOUND:
     case MUNREGISTER_MOVING_SOUND:
-    case MSG_SEEK:
-    case MSG_SET_LOOPING:
-    case MSG_SET_PRIORITY:
-    case MSG_SET_CATEGORY:
-    case MSG_SET_OUTPUT_MODEL:
-    case MSG_SET_EFFECT_CHAIN:
-    case MSG_SET_REVERB:
+    case MSEEK:
+    case MSET_AT_LISTENER:
+    case MSET_PRIORITY:
+    case MSET_CATEGORY:
+    case MSET_OUTPUT_MODEL:
+    case MSET_EFFECT_CHAIN:
+    case MSET_REVERB_INDEX:
         bmulti = true;
         break;
     }
@@ -1174,7 +1174,7 @@ public:
 // Keeps the message with a sound that is not ready for it yet.
 inline void QueueForLater(BSGameSound& arSound, BSSoundMessage& arMsg, PROCESS_AUDIO_MESSAGE_RESULT& areResult)
 {
-    areResult = AUDIO_MESSAGE_DEFERRED;
+    areResult = PAMR_DEFERRED;
     arSound.QueueMessage(&arMsg);
 }
 
@@ -1197,7 +1197,7 @@ void BSAudioManager::HandleRegisterMovingSound(uint32_t auiID, const NiPointer<N
                 pmsg = pFreeMessages->Pop();
                 MessageSpinLock.Unlock();
             }
-            if (pmsg) new (pmsg) BSSoundMessage(MSG_SET_POSITION, auiID, pos);
+            if (pmsg) new (pmsg) BSSoundMessage(MSET_POS, auiID, pos);
             psound->QueueMessage(pmsg);
         }
 
@@ -1210,7 +1210,7 @@ void BSAudioManager::HandleRegisterMovingSound(uint32_t auiID, const NiPointer<N
                 if (psound->QPrepared())
                     psound->SetOutputModel(pmodel);
                 else
-                    psound->QueueMessage(AcquireMessage(MSG_SET_OUTPUT_MODEL, auiID, 0, const_cast<BSISoundOutputModel*>(pmodel), 0, NiPoint3::ZERO));
+                    psound->QueueMessage(AcquireMessage(MSET_OUTPUT_MODEL, auiID, 0, const_cast<BSISoundOutputModel*>(pmodel), 0, NiPoint3::ZERO));
             }
         }
     }
@@ -1220,10 +1220,10 @@ void BSAudioManager::HandleRegisterMovingSound(uint32_t auiID, const NiPointer<N
 // @f4-second-body 0x141ad0a40
 bool BSAudioManager::DropOrDeferMessage(BSSoundMessage& arMsg, BSGameSound*& arpSound, PROCESS_AUDIO_MESSAGE_RESULT& areResult)
 {
-    areResult = AUDIO_MESSAGE_PROCESSED;
+    areResult = PAMR_PROCESSED;
     if (SoundMap.GetAt(arMsg.QSoundID(), arpSound)) {
         if (arpSound->QPrepared()) return false;
-        areResult = AUDIO_MESSAGE_DEFERRED;
+        areResult = PAMR_DEFERRED;
         arpSound->QueueMessage(&arMsg);
     }
     return true;
@@ -1261,16 +1261,16 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
             uint32_t uiID = *it;
             BSSoundMessage* pmsg = GetFreeMessage(apMsg);
             pmsg->uiID = uiID;
-            if (ProcessMessage(pmsg) != AUDIO_MESSAGE_DEFERRED) FreeMessage(pmsg);
+            if (ProcessMessage(pmsg) != PAMR_DEFERRED) FreeMessage(pmsg);
         }
     }
 
     BSGameSound* ptmpSound = 0;
     const uint64_t uinow = GetTickCount64();
-    PROCESS_AUDIO_MESSAGE_RESULT eresult = AUDIO_MESSAGE_PROCESSED;
+    PROCESS_AUDIO_MESSAGE_RESULT eresult = PAMR_PROCESSED;
 
     switch (apMsg->QMessage()) {
-    case MSG_INIT:
+    case MINITIALIZE_PLATFORM:
         if (tPlatformInstanceS->Init()) {
             uiStateFlags |= 2;
         } else {
@@ -1301,7 +1301,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                         } else if (InitSettings.bAsyncOpen && (BSSystemFileStreamer::QEnabled() || ptmpSound->ucPriority <= ucAsyncPriorityThreshold)) {
                             ptmpSound->StartAsyncOpen();
                         } else if (!pIOManager_2) {
-                            eresult = AUDIO_MESSAGE_DEFERRED;
+                            eresult = PAMR_DEFERRED;
                             DeferMessage(*apMsg);
                         } else {
                             pIOManager_2->AddTask(reinterpret_cast<IOTask*>(new AudioLoadForPlaybackTask(ptmpSound)));
@@ -1325,7 +1325,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
             BSGameSound* pold;
             if (SoundMap.GetAt(apMsg->QSoundID(), pold)) {
                 if (!pold->QPrepared()) {
-                    eresult = AUDIO_MESSAGE_DEFERRED;
+                    eresult = PAMR_DEFERRED;
                     DeferMessage(*apMsg);
                 } else {
                     SyncManager.AddToFamily(pold->uiSoundID, ptmpSound->uiSoundID);
@@ -1345,8 +1345,8 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_RELEASE_NOW:
-    case MSG_RELEASE_FADED:
+    case MRELEASE_SOUND_ID:
+    case MNON_FORWARDING_RELEASE_ID:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             if (apMsg->iData == 0 && ptmpSound->QPlaying() && !ptmpSound->QPaused()) {
                 ptmpSound->uiSoundTypeFlags |= 0x10;
@@ -1361,7 +1361,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_KILL_ALL:
+    case MRELEASE_ALL:
         SoundMap.ForEach(SoundKiller());
         break;
 
@@ -1369,7 +1369,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (BSGameSound* psound = static_cast<BSGameSound*>(apMsg->pData)) tPlatformInstanceS->DestroySound(psound);
         break;
 
-    case MSG_SET_CALLBACK: {
+    case MSET_COMPLETION_CALLBACK: {
         // Q14: the pointer is tested through a local, and the callback below reads the message again
         void* pdata = apMsg->pData;
         if (pdata) {
@@ -1407,28 +1407,28 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_SET_LOOPING:
+    case MSET_AT_LISTENER:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             ptmpSound->SetLooping(apMsg->iData != 0);
             ptmpSound->UpdateLooping();
         }
         break;
 
-    case MSG_SEEK:
+    case MSEEK:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) DoApplySeek(*ptmpSound, static_cast<uint32_t>(apMsg->iData));
         break;
 
-    case MSG_PLAY: {
+    case MPLAY: {
         BSGameSound* psound;
         if (SoundMap.GetAt(apMsg->QSoundID(), psound)) {
             if (apMsg->iData == 0 && psound->pOutputModel && psound->pOutputModel->DoGetUseSoSDelay() && psound->QHasPosition()) {
                 NiPoint3 pos;
                 psound->GetEmitterPosition(pos);
                 pos -= *BSAudio_GetListenerPosition(tPlatformInstanceS);
-                apMsg->uiMessage = MSG_PLAY_AT;
+                apMsg->uiMessage = MPLAY_AFTER;
                 apMsg->iData = static_cast<int64_t>(pos.Length() * fInvSpeedInUnitsPerMS) + uinow;
                 DeferMessage(*apMsg);
-                eresult = AUDIO_MESSAGE_DEFERRED;
+                eresult = PAMR_DEFERRED;
             } else if (psound->QPrepared()) {
                 psound->ClearWaiting();
                 DoStartPlayback(*psound);
@@ -1439,37 +1439,37 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_PAUSE:
+    case MPAUSE:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             if (!SyncManager.HandlePauseUnpause(*ptmpSound, true, false)) ptmpSound->Pause(false);
         }
         break;
 
-    case MSG_UNPAUSE:
+    case MUNPAUSE:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             if (!SyncManager.HandlePauseUnpause(*ptmpSound, false, false)) ptmpSound->UnPause(false);
         }
         break;
 
-    case MSG_STOP:
+    case MSTOP:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             if (!SyncManager.HandleStop(*ptmpSound)) ptmpSound->Stop(false);
         }
         break;
 
-    case MSG_PLAY_AT:
+    case MPLAY_AFTER:
         if (static_cast<uint64_t>(apMsg->iData) <= uinow) {
             if (SoundMap.Contains(apMsg->QSoundID())) {
-                apMsg->uiMessage = MSG_PLAY;
+                apMsg->uiMessage = MPLAY;
                 eresult = ProcessMessage(apMsg);
             }
         } else {
             DeferMessage(*apMsg);
-            eresult = AUDIO_MESSAGE_DEFERRED;
+            eresult = PAMR_DEFERRED;
         }
         break;
 
-    case MSG_FADE: {
+    case MFADE_TO: {
         BSGameSound* psound;
         if (SoundMap.GetAt(apMsg->QSoundID(), psound)) {
             if (psound->QPrepared()) {
@@ -1487,7 +1487,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                         *apMsg = NullMessageC;
                         apMsg->uiID = psound->uiSoundID;
                         apMsg->uiMessage = efollowup;
-                        if (efollowup == MSG_RELEASE_NOW) apMsg->iData = 1;
+                        if (efollowup == MRELEASE_SOUND_ID) apMsg->iData = 1;
                         eresult = ProcessMessage(apMsg);
                     }
                 } else {
@@ -1498,12 +1498,12 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                         ruscurrent = usatten;
                         psound->SetVolume(psound->fCurrentVolume);
                     }
-                    eresult = AUDIO_MESSAGE_DEFERRED;
+                    eresult = PAMR_DEFERRED;
                 }
                 psound->SetVolume(psound->fCurrentVolume);
-                if (eresult == AUDIO_MESSAGE_DEFERRED) DeferMessage(*apMsg);
+                if (eresult == PAMR_DEFERRED) DeferMessage(*apMsg);
             } else {
-                eresult = AUDIO_MESSAGE_DEFERRED;
+                eresult = PAMR_DEFERRED;
                 DeferMessage(*apMsg);
             }
         }
@@ -1517,7 +1517,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         });
         break;
 
-    case MSG_SET_VOLUME:
+    case MSET_VOLUME:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             BSTSmartPointer<VolumeFadeDesc> spdesc;
             VolumeFadeMap.Remove(apMsg->QSoundID(), spdesc);
@@ -1526,7 +1526,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_FADE_VOLUME:
+    case MFADE_VOLUME:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             BSTSmartPointer<VolumeFadeDesc> spdesc;
             float fstartVolume = ptmpSound->fCurrentVolume;
@@ -1550,18 +1550,18 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_SET_FREQUENCY:
+    case MSET_FREQUENCY:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->SetFrequency(apMsg->iData * 0.001f);
         break;
 
-    case MSG_SET_FREQUENCY_VARIANCE:
+    case MSET_FREQUENCY_VARIANCE:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->ucFreqVariance = static_cast<uint8_t>(apMsg->iData);
         break;
 
-    case MSG_MUTE:
-    case MSG_UNMUTE:
+    case MMUTE:
+    case MUNMUTE:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
-            ptmpSound->usSystemAttenuation = apMsg->uiMessage == MSG_MUTE ? 4000 : 0;
+            ptmpSound->usSystemAttenuation = apMsg->uiMessage == MMUTE ? 4000 : 0;
             ptmpSound->SetVolume(ptmpSound->fCurrentVolume);
         }
         break;
@@ -1570,7 +1570,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->uiStateFlags.Set(0x8000);
         break;
 
-    case MSG_SET_POSITION: {
+    case MSET_POS: {
         BSGameSound* psound;
         if (SoundMap.GetAt(apMsg->QSoundID(), psound)) {
             NiPoint3 pos(apMsg->GetVector3());
@@ -1589,13 +1589,13 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->SetBeamEnd(apMsg->GetVector3());
         break;
 
-    case MSG_SET_ATTENUATION:
+    case MSET_STATIC_ATTENUATION:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             ptmpSound->SetStaticAttenuation(static_cast<uint16_t>(apMsg->iData));
         }
         break;
 
-    case MSG_STOP_FOLLOWERS:
+    case MSTOP_MOVING_SOUNDS_ON_TARGET:
         HandleStopMovingSoundOnTarget(apMsg);
         break;
 
@@ -1617,10 +1617,10 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
     case MSUSPEND_THREAD:
         pGarbageMessages->Push(apMsg);
         pUpdateThread->Suspend();
-        eresult = AUDIO_MESSAGE_STOP;
+        eresult = PAMR_THREAD_SUSPENDED;
         break;
 
-    case MSG_LISTENER_POSITION: {
+    case MSET_LISTENER_POSITION: {
         BSAudioListener* plistener = tPlatformInstanceS->pListener;
         if (plistener) {
             plistener->SetPosition(apMsg->GetVector3());
@@ -1628,7 +1628,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_LISTENER_FRONT: {
+    case MSET_LISTENER_ORIENTATION_FRONT: {
         BSAudioListener* plistener = tPlatformInstanceS->pListener;
         if (plistener) {
             NiPoint3 unitFront(apMsg->GetVector3());
@@ -1638,7 +1638,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_LISTENER_TOP: {
+    case MSET_LISTENER_ORIENTATION_TOP: {
         BSAudioListener* plistener = tPlatformInstanceS->pListener;
         if (plistener) {
             NiPoint3 unitTop(apMsg->GetVector3());
@@ -1648,11 +1648,11 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_SET_PRIORITY:
+    case MSET_PRIORITY:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->ucPriority = static_cast<uint8_t>(apMsg->iData);
         break;
 
-    case MSG_INVALIDATE_SOURCE: {
+    case MINVALIDATE_SOURCE: {
         uint32_t uiID = apMsg->uiID;
         const BSISoundOutputModel* pdescriptor = 0;
         if (AudioCallbacks.pResolveDescriptor && AudioCallbacks.pResolveDescriptor(uiID, pdescriptor)) {
@@ -1662,11 +1662,11 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_SET_TIME:
+    case MSET_SPEED_OF_SOUND:
         if (uiStateFlags & 1) tPlatformInstanceS->SetTime(static_cast<float>(apMsg->iData));
         break;
 
-    case MSG_SET_CATEGORY:
+    case MSET_CATEGORY:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) {
             BSISoundCategory* pnewCategory = static_cast<BSISoundCategory*>(apMsg->pData);
             BSISoundCategory*& rpcategory = ptmpSound->pCategory;
@@ -1680,15 +1680,15 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_SET_OUTPUT_MODEL:
+    case MSET_OUTPUT_MODEL:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->SetOutputModel(static_cast<const BSISoundOutputModel*>(apMsg->pData));
         break;
 
-    case MSG_SET_EFFECT_CHAIN:
+    case MSET_EFFECT_CHAIN:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->SetEffectChain(apMsg->pData);
         break;
 
-    case MSG_CATEGORY_MESSAGE:
+    case MCATEGORY_MESSAGE:
         // Q14: the forwarded message is MSG_RELEASE (4), written as a difference
         if (apMsg->uiID - 4 == 0) {
             apMsg->uiMessage = apMsg->uiID;
@@ -1700,7 +1700,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_FADE_CATEGORY: {
+    case MCATEGORY_FADE: {
         BSISoundCategory* pcategory = static_cast<BSISoundCategory*>(apMsg->pData);
         if (pcategory) {
             // Q14: the key is a copy of the category pointer, with no meaning of its own
@@ -1725,14 +1725,14 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_CLONE:
+    case MCLONE_SOUND:
         if (SoundMap.GetAt(apMsg->QSoundID(), ptmpSound)) {
             uint32_t uisrcID = ptmpSound->uiSoundID;
             uint32_t uidestID = static_cast<uint32_t>(apMsg->iData);
             BSGameSound* pdestSound;
             if (SoundMap.GetAt(uidestID, pdestSound)) {
                 if (!ptmpSound->QPrepared() || !pdestSound->QPrepared()) {
-                    eresult = AUDIO_MESSAGE_DEFERRED;
+                    eresult = PAMR_DEFERRED;
                     DeferMessage(*apMsg);
                     break;
                 }
@@ -1762,11 +1762,11 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_SET_REVERB:
+    case MSET_REVERB_INDEX:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->SetReverbIndex(apMsg->iData);
         break;
 
-    case MSG_OUTPUT_MODEL_FREQUENCY: {
+    case MSET_OPM_FREQUENCY_OVERRIDE: {
         const BSISoundOutputModel* pmodel = static_cast<const BSISoundOutputModel*>(apMsg->pData);
         float fmult = apMsg->vector3[0];
         OPMFrequencyOverrideMap.SetAt(pmodel, fmult);
@@ -1775,14 +1775,14 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_OVERRIDE_LOCATION: {
+    case MSET_LOCATION_OVERRIDE: {
         const NiAVObject* pobj = static_cast<const NiAVObject*>(apMsg->pData);
         NiPoint3 overrideLoc(apMsg->GetVector3());
         LocationOverrideMap.SetAt(pobj, overrideLoc);
         break;
     }
 
-    case MSG_CLEAR_LOCATION: {
+    case MCLEAR_LOCATION_OVERRIDE: {
         const NiAVObject* pobj = static_cast<const NiAVObject*>(apMsg->pData);
         LocationOverrideMap.Remove(pobj);
         break;

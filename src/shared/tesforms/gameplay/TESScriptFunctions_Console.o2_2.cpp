@@ -2262,8 +2262,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2281,7 +2281,7 @@ struct OutputFaceGenModelsToFile
 // src: PC_PDB_2019 0x14054bca0
 BSContainer::ForEachResult anonymous_namespace::OutputFaceGenModelsToFile::operator()(const BSFixedString& aName, const NiPointer<BSFaceGenModelMap::Entry>& aspEntry)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kStop;
+    BSContainer::ForEachResult eResult = BSContainer::Stop;
     if (pFile)
     {
         if (aspEntry.m_pObject)
@@ -2290,7 +2290,7 @@ BSContainer::ForEachResult anonymous_namespace::OutputFaceGenModelsToFile::opera
             FormatTextBuffer(cOutputBuffer, sizeof(cOutputBuffer), "\t%3u\t%s\r\n", aspEntry.m_pObject->spModel->m_uiRefCount - 1, name);
             pFile->PutS(cOutputBuffer);
         }
-        eResult = BSContainer::kContinue;
+        eResult = BSContainer::Continue;
     }
     return eResult;
 }
@@ -2348,8 +2348,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2384,11 +2384,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -2454,7 +2454,7 @@ BSContainer::ForEachResult ShowQuestTargetsFunctor::operator()(TESQuest* const& 
             } while (it != itEnd);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ShowQuestTargetsFunctor_operator_call
 
@@ -3072,8 +3072,8 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0 {
 // src: RTTI (std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, ...>)
 namespace BSContainer {
 enum ForEachResult {
-    ForEachResult_Continue,
-    ForEachResult_Stop
+    Stop,
+    Continue
 };
 }
 

@@ -236,7 +236,7 @@ public:
     unsigned short Destination() const { return (m_uFlags >> 5) & 15; }
 };
 namespace BSGraphics {
-    enum AlphaBlendMode { BlendDisabled, BlendStandard, BlendAdditive, BlendMultiply, BlendPremultiplied };
+    enum AlphaBlendMode { BlendDisabled, ALPHA_BLEND_MODE_SRCALPHA_INVSRCALPHA, ALPHA_BLEND_MODE_SRCALPHA_ONE, ALPHA_BLEND_MODE_DEST_ZERO, ALPHA_BLEND_MODE_ONE_INVSRCALPHA };
 }
 class BSShader {
 public:
@@ -258,17 +258,17 @@ BSGraphics::AlphaBlendMode BSShader::GetAlphaBlendMode(const NiAlphaProperty* ap
     if (apShaderProperty->fAlpha < 1.0f || blending) {
         if (hasFactors) {
             if (apAlpha->Source() == A::SrcAlpha && apAlpha->Destination() == A::InvSrcAlpha)
-                eret = BlendStandard;
+                eret = ALPHA_BLEND_MODE_SRCALPHA_INVSRCALPHA;
             else if ((apAlpha->Source() == A::SrcAlpha && apAlpha->Destination() == A::One) || (apAlpha->Source() == A::One && apAlpha->Destination() == A::One))
-                eret = BlendAdditive;
+                eret = ALPHA_BLEND_MODE_SRCALPHA_ONE;
             else if ((apAlpha->Source() == A::Zero && apAlpha->Destination() == A::SrcColor) || (apAlpha->Source() == A::DestColor && apAlpha->Destination() == A::Zero))
-                eret = BlendMultiply;
+                eret = ALPHA_BLEND_MODE_DEST_ZERO;
             else if (apAlpha->Source() == A::SrcAlpha && apAlpha->Destination() == A::InvDestAlpha)
-                eret = BlendAdditive;
+                eret = ALPHA_BLEND_MODE_SRCALPHA_ONE;
             else if (apAlpha->Source() == A::One && apAlpha->Destination() == A::InvSrcAlpha)
-                eret = BlendPremultiplied;
+                eret = ALPHA_BLEND_MODE_ONE_INVSRCALPHA;
         } else {
-            eret = BlendStandard;
+            eret = ALPHA_BLEND_MODE_SRCALPHA_INVSRCALPHA;
         }
     }
     return eret;

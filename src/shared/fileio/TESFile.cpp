@@ -901,7 +901,7 @@ namespace ns_TESFile_SetDependenciesChecked {
 
 enum TES_RETURN_CODE
 {
-    TES_RETURN_CODE_OK = 0
+    TES_ERROR_NONE = 0
 };
 
 class TESFile;
@@ -2094,7 +2094,7 @@ extern const int NiFile_ms_iSeekSet;  // NiFile::ms_iSeekSet (src: PDB 1.10.155)
 // src: CommonLibF4 TESForms.h
 enum ENUM_FORM_ID
 {
-    kNONE = 0
+    NO_FORM = 0
 };
 
 ENUM_FORM_ID TESForm_GetFormTypeFromFormString(uint32_t formString);  // TESForm::GetFormTypeFromFormString (src: PDB 1.10.155)
@@ -2151,7 +2151,7 @@ public:
     {
         if (m_currentform.form == 0) {
             if (!TESFile_ReadFormHeader()) {
-                return kNONE;
+                return NO_FORM;
             }
             m_currentchunkID = 0;
             m_actualChunkSize = 0;
@@ -2851,8 +2851,8 @@ namespace ns_TESFile_StartForm {
 
 enum TES_RETURN_CODE
 {
-    TES_RETURN_CODE_OK = 0,
-    TES_RETURN_CODE_WRITE_ERROR = 10
+    TES_ERROR_NONE = 0,
+    TES_ERROR_WRITE_FAILURE = 10
 };
 
 struct FormTypeInfo
@@ -2928,12 +2928,12 @@ public:
             if (uiWritten < auiSize)
             {
                 (void)errno;
-                m_lastError = TES_RETURN_CODE_WRITE_ERROR;
-                return TES_RETURN_CODE_WRITE_ERROR;
+                m_lastError = TES_ERROR_WRITE_FAILURE;
+                return TES_ERROR_WRITE_FAILURE;
             }
         }
-        m_lastError = TES_RETURN_CODE_OK;
-        return TES_RETURN_CODE_OK;
+        m_lastError = TES_ERROR_NONE;
+        return TES_ERROR_NONE;
     }
 
     TES_RETURN_CODE m_lastError;
@@ -3111,8 +3111,8 @@ namespace ns_TESFile_AddChunk {
 // src: PC_PDB_2019 0x140131d70
 
 enum TES_RETURN_CODE {
-    TES_NO_ERROR = 0,
-    TES_ERROR_WRITE = 10
+    TES_ERROR_NONE = 0,
+    TES_ERROR_WRITE_FAILURE = 10
 };
 
 struct CHUNK {
@@ -3161,7 +3161,7 @@ public:
 };
 
 TES_RETURN_CODE TESFile::AddChunk(CHUNK_ID aChunkID, void* apData, unsigned int aiSize) {
-    TES_RETURN_CODE eErr = TES_NO_ERROR;
+    TES_RETURN_CODE eErr = TES_ERROR_NONE;
     CHUNK chunk;
     uint16_t sSize = static_cast<uint16_t>(aiSize);
 
@@ -3172,24 +3172,24 @@ TES_RETURN_CODE TESFile::AddChunk(CHUNK_ID aChunkID, void* apData, unsigned int 
         m_savechunkoffset += 10;
         if (m_pFile->Write(&chunk, 6) < 6) {
             int iErr = errno;
-            m_lastError = TES_ERROR_WRITE;
-            eErr = TES_ERROR_WRITE;
+            m_lastError = TES_ERROR_WRITE_FAILURE;
+            eErr = TES_ERROR_WRITE_FAILURE;
         } else {
-            m_lastError = TES_NO_ERROR;
-            eErr = TES_NO_ERROR;
+            m_lastError = TES_ERROR_NONE;
+            eErr = TES_ERROR_NONE;
         }
-        if (eErr != TES_NO_ERROR) {
+        if (eErr != TES_ERROR_NONE) {
             return eErr;
         }
         if (m_pFile->Write(&aiSize, 4) < 4) {
             int iErr = errno;
-            m_lastError = TES_ERROR_WRITE;
-            eErr = TES_ERROR_WRITE;
+            m_lastError = TES_ERROR_WRITE_FAILURE;
+            eErr = TES_ERROR_WRITE_FAILURE;
         } else {
-            m_lastError = TES_NO_ERROR;
-            eErr = TES_NO_ERROR;
+            m_lastError = TES_ERROR_NONE;
+            eErr = TES_ERROR_NONE;
         }
-        if (eErr != TES_NO_ERROR) {
+        if (eErr != TES_ERROR_NONE) {
             return eErr;
         }
         sSize = 0;
@@ -3200,13 +3200,13 @@ TES_RETURN_CODE TESFile::AddChunk(CHUNK_ID aChunkID, void* apData, unsigned int 
     chunk.chunk = aChunkID;
     if (m_pFile->Write(&chunk, 6) < 6) {
         int iErr = errno;
-        m_lastError = TES_ERROR_WRITE;
-        eErr = TES_ERROR_WRITE;
+        m_lastError = TES_ERROR_WRITE_FAILURE;
+        eErr = TES_ERROR_WRITE_FAILURE;
     } else {
-        m_lastError = TES_NO_ERROR;
-        eErr = TES_NO_ERROR;
+        m_lastError = TES_ERROR_NONE;
+        eErr = TES_ERROR_NONE;
     }
-    if (eErr != TES_NO_ERROR) {
+    if (eErr != TES_ERROR_NONE) {
         return eErr;
     }
 
@@ -3214,15 +3214,15 @@ TES_RETURN_CODE TESFile::AddChunk(CHUNK_ID aChunkID, void* apData, unsigned int 
         unsigned int uiWriteSize = aiSize;
         if (m_pFile->Write(apData, uiWriteSize) < uiWriteSize) {
             int iErr = errno;
-            m_lastError = TES_ERROR_WRITE;
-            eErr = TES_ERROR_WRITE;
+            m_lastError = TES_ERROR_WRITE_FAILURE;
+            eErr = TES_ERROR_WRITE_FAILURE;
         } else {
-            m_lastError = TES_NO_ERROR;
-            eErr = TES_NO_ERROR;
+            m_lastError = TES_ERROR_NONE;
+            eErr = TES_ERROR_NONE;
         }
     } else {
-        m_lastError = TES_NO_ERROR;
-        eErr = TES_NO_ERROR;
+        m_lastError = TES_ERROR_NONE;
+        eErr = TES_ERROR_NONE;
     }
     return eErr;
 }

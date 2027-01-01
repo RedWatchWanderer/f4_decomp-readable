@@ -28,7 +28,7 @@ extern BSFixedString OnStartEventC, OnEndEventC, OnChangeEventC;
 extern BSFixedString &BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 
@@ -261,6 +261,6 @@ BSEventNotifyControl FragmentEventHandler::ProcessEvent(
   BSFixedString_dtor(&eventName);
   BSFixedString_dtor(&funcName);
   BSFixedString_dtor(&objName);
-  return kContinue;
+  return Continue;
 }
 }

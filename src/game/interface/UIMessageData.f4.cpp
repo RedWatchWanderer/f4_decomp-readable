@@ -27,7 +27,7 @@
 
 // @f4 0x1412b9410  game/interface/UIMessageData.cpp:45
 namespace ns_SendUIMessage_ShowFaderMenu {
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_SHOW = 1 };
+enum UI_MESSAGE_TYPE { UIMT_SHOW = 1 };
 
 extern __declspec(thread) unsigned etMemContextS;
 struct ScopedMemoryContext {
@@ -148,7 +148,7 @@ void ShowFaderMenu(bool abFadeOut, bool abBlackFade, float afFadeDuration, bool 
     pdata->bBlockPlayerInput = abBlockPlayerInput;
     pdata->DataFlags = aeDataFlags;
     UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage_FaderData(pQueue, InterfaceStrings::QFaderMenu(), UI_MESSAGE_TYPE_SHOW, spMessage);
+    UIMessageQueue_AddMessage_FaderData(pQueue, InterfaceStrings::QFaderMenu(), UIMT_SHOW, spMessage);
 }
 }
 }   // namespace ns_SendUIMessage_ShowFaderMenu
@@ -191,7 +191,7 @@ public:
 class TESBoundObject;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
 
-enum UI_MESSAGE_TYPE { kInventoryUpdate = 7 };
+enum UI_MESSAGE_TYPE { UIMT_INVENTORY_UPDATE = 7 };
 class UIMessage
 {
 public:
@@ -286,7 +286,7 @@ namespace SendUIMessage
             ref = ahInventoryRef;
             obj = apUpdateObj;
             UIMessageQueue& queue = *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            queue.AddMessage(InterfaceStrings::QTopMenu(), kInventoryUpdate, pinvData);
+            queue.AddMessage(InterfaceStrings::QTopMenu(), UIMT_INVENTORY_UPDATE, pinvData);
 
             InventoryUpdateEvent event = { ahInventoryRef, true };
             if (!BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent)
@@ -323,7 +323,7 @@ public:
 
 enum UI_MESSAGE_TYPE
 {
-    kUnknown = 0
+    UIMT_UPDATE = 0
 };
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
@@ -404,7 +404,7 @@ void SendUIRefHandleMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeT
 // @f4 0x1412b9a70  game/interface/UIMessageData.cpp:240
 namespace ns_SendUITESFormMessage {
 enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_NONE = 0
+    UIMT_UPDATE = 0
 };
 
 
@@ -487,10 +487,10 @@ class BSFixedString;
 
 // What a UI message asks a menu to do.  src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
+    UIMT_UPDATE = 0,
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
     kForceHide = 4
 };
 
@@ -527,7 +527,7 @@ void CloseMenu()
 {
     MemoryContextScope context(66);
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    queue->AddMessage(InterfaceStrings::InterfaceStrings_QDialogueMenu(), kHide);
+    queue->AddMessage(InterfaceStrings::InterfaceStrings_QDialogueMenu(), UIMT_HIDE);
 }
 }
 }   // namespace ns_DialogueMenuUtils_CloseMenu
@@ -802,7 +802,7 @@ private:
     const char* pData;
 };
 
-enum UI_MESSAGE_TYPE { kDialogueUpdate = 6 };
+enum UI_MESSAGE_TYPE { UIMT_USER_EVENT = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -905,7 +905,7 @@ void DialogueMenuUtils::ShowButtons()
     pdata->command = InterfaceStrings::QDialogueShowButtons();
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings::QDialogueMenu();
-    queue->AddMessage(menu, kDialogueUpdate, pdata);
+    queue->AddMessage(menu, UIMT_USER_EVENT, pdata);
 }
 }   // namespace ns_DialogueMenuUtils_ShowButtons
 
@@ -921,7 +921,7 @@ private:
     const char* pData;
 };
 
-enum UI_MESSAGE_TYPE { kDialogueUpdate = 6 };
+enum UI_MESSAGE_TYPE { UIMT_USER_EVENT = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -1024,7 +1024,7 @@ void DialogueMenuUtils::HideButtons()
     pdata->command = InterfaceStrings::QDialogueHideButtons();
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings::QDialogueMenu();
-    queue->AddMessage(menu, kDialogueUpdate, pdata);
+    queue->AddMessage(menu, UIMT_USER_EVENT, pdata);
 }
 }   // namespace ns_DialogueMenuUtils_HideButtons
 

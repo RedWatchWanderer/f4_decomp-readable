@@ -4858,8 +4858,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -4868,7 +4868,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -4907,7 +4907,7 @@ struct DataItemTraversalFunctor {
     BSContainer::ForEachResult operator()(ExtraAttachedArrows3D::DataItem& item)
     {
         item.FinishLoadGame(root);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     NiAVObject* root;
@@ -4918,10 +4918,10 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::ForEach<DataItemTraversalFunctor>(DataItemTraversalFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (ExtraAttachedArrows3D::DataItem& item : *this) {
         result = functor(item);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

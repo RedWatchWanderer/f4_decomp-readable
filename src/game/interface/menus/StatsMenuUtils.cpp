@@ -105,7 +105,7 @@ namespace nsStatsMenuUtils {
 namespace ns_StatsMenuUtils_lambda_c70783ff_operator_call {
 // <lambda_c70783ff1bf9097540d4719b1f9a7c76>::operator()
 // src: PC_PDB_2019 0x140bc4f60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class EffectSetting
 {
@@ -253,7 +253,7 @@ BSContainer::ForEachResult Lambda::StatsMenuUtils_lambda_c70783ff_operator_call(
         *drugged = *drugged || (pmagicItem->GetSpellType() == 7 && pmagicItem->p1b0 != 0);
         *addicted = *addicted || pmagicItem->GetSpellType() == 10;
     }
-    return (*drugged && *addicted) ? BSContainer::kStop : BSContainer::kContinue;
+    return (*drugged && *addicted) ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_StatsMenuUtils_lambda_c70783ff_operator_call
 

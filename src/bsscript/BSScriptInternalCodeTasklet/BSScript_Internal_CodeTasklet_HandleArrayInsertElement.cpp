@@ -171,13 +171,13 @@ class Argument {
 public:
     enum Type {
         None = 0,
-        kTypeString = 1,
-        kTypeInteger = 2,
-        kTypeFloat = 3,
+        Var = 1,
+        StringLit = 2,
+        IntLit = 3,
         kTypeBool = 4,
-        kTypeIdentifier = 5,
-        kTypeLocalVar = 6,
-        kTypeMemberVar = 7,
+        BoolLit = 5,
+        LocalVar = 6,
+        MemberVar = 7,
         TypeName = 8
     };
 
@@ -201,7 +201,7 @@ public:
 
     void Destroy()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
+        if ((unsigned int)(kType - Var) <= (unsigned int)(StringLit - Var) || kType == TypeName)
             reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 

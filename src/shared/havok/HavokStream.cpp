@@ -1357,7 +1357,7 @@ void hknpModifier_operator_delete(void* p)
 namespace ns_HavokSystem_ApplyEditorDataFunctor_operator_call {
 // BSContainer::ForEachResult HavokSystem::`anonymous namespace'::ApplyEditorDataFunctor::operator()(TESForm* apForm)
 // src: PC_PDB_2019 0x140634ae0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class BSFixedString
 {
@@ -1422,7 +1422,7 @@ BSContainer::ForEachResult LocalApplyEditorDataFunctor::HavokSystem_ApplyEditorD
         ulTriggerLayer |= 1ull << pLayer->uiCollisionIdx;
     if ((unsigned char)pLayer->bSensor & 1)
         ulSensorLayer |= 1ull << pLayer->uiCollisionIdx;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_HavokSystem_ApplyEditorDataFunctor_operator_call
 

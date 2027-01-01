@@ -7,8 +7,8 @@
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -113,12 +113,12 @@ struct DuplicateReferenceVisitor {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOriginalReference;
 
     bool CheckOriginal(const BGSInventoryItem& arItem) {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const BGSInventoryItem::Stack* pStack = arItem.spStackData.get();
-             eResult == BSContainer::kContinue && pStack;
+             eResult == BSContainer::Continue && pStack;
              pStack = pStack->spNextStack.get()) {
             hOriginalReference = pStack->spExtra->GetOriginalReference();
-            eResult = hOriginalReference.uiHandle == BSUntypedPointerHandle_21_5_hNull ? BSContainer::kContinue : BSContainer::kStop;
+            eResult = hOriginalReference.uiHandle == BSUntypedPointerHandle_21_5_hNull ? BSContainer::Continue : BSContainer::Stop;
         }
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOriginal(hOriginalReference);
         return hOriginal == pReference->GetHandle();
@@ -126,7 +126,7 @@ struct DuplicateReferenceVisitor {
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) {
         bFound = (arItem.pObject == pReference->data.pObjectReference) && CheckOriginal(arItem);
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -135,7 +135,7 @@ struct ContainerReferenceVisitor {
     DuplicateReferenceVisitor& rFunctor;
 
     BSContainer::ForEachResult operator()(const ContainerObject* apEntry) const {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apEntry) {
             uint32_t uiCount = apEntry->uiCount;
             BGSInventoryItem& rCurrent = rItem;
@@ -153,10 +153,10 @@ struct ContainerReferenceVisitor {
 template <>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerReferenceVisitor>(const ContainerReferenceVisitor& arFunc) {
     using namespace BSContainer;
-    ForEachResult eresult = kContinue;
+    ForEachResult eresult = Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         eresult = arFunc(pContainerObjectsA[i]);
-        if (eresult != kContinue) {
+        if (eresult != Continue) {
             i = uiNumContainerObjects;
         }
     }

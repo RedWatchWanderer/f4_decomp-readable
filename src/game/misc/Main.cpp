@@ -7804,8 +7804,8 @@ struct Unknown_ContextScope {
 
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -7845,7 +7845,7 @@ BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent(const 
     } else if (arEvent.eType == ::PositionPlayerEvent::POST_POSITION_PLAYER) {
         BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = true;
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_CharacterCollisionMessagePlayerAdapter_ProcessEvent
 
@@ -7893,7 +7893,7 @@ namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESSleepStartEvent {
 
 enum BSEventNotifyControl
 {
-    kControlContinue = 0
+    Continue = 0
 };
 
 
@@ -7948,7 +7948,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(TESSleepStar
         }
     }
     instance_bForceImmediate = 1;
-    return kControlContinue;
+    return Continue;
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESSleepStartEvent
 
@@ -7963,7 +7963,7 @@ extern "C" char BSPathManager_QInstance_instance[];
 extern "C" void* BSPathManager_ctor(void*);
 extern "C" void atexit_BSPathManager_QInstance_instance_address(void);
 
-enum BSEventNotifyControl { kBSEventNotifyControl_Continue = 0 };
+enum BSEventNotifyControl { Continue = 0 };
 
 struct TESSleepStopEvent;
 template <class T> class BSTEventSource;
@@ -7993,7 +7993,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(
 
     etMemContextS = saved.v;
     instance_bForceImmediate = 0;
-    return kBSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESSleepStopEvent
 
@@ -8054,7 +8054,7 @@ namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESWaitStopEvent {
 
 enum BSEventNotifyControl
 {
-    kControlContinue = 0
+    Continue = 0
 };
 
 
@@ -8112,7 +8112,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(TESWaitStopE
         }
     }
     instance_bForceImmediate = 0;
-    return kControlContinue;
+    return Continue;
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESWaitStopEvent
 
@@ -8279,8 +8279,8 @@ public:
 
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -8357,7 +8357,7 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(cons
 {
     SwitchToLoadedSetControllerFunctor functor;
     BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachHighActor(functor);
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStopEvent
 

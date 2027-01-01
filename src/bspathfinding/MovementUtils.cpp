@@ -623,7 +623,7 @@ namespace ns_MovementUtils_DenormalizeSpeedForDirection {
 // src: PC_PDB_2019 0x1424eb190
 
 namespace Movement {
-enum SPEED_DIRECTION { SD_LEFT = 0, SD_RIGHT = 1, SD_FORWARD = 2, SD_BACK = 3, SD_ROTATE = 4 };
+enum SPEED_DIRECTION { SD_LEFT = 0, RIGHT = 1, FORWARD = 2, BACK = 3, SD_ROTATE = 4 };
 
 // The maximum speeds per direction: a 0 entry, walk, run and sprint.
 struct MaxSpeeds {
@@ -641,8 +641,8 @@ float DenormalizeSpeedForDirection(float afSpeedC, const Movement::SPEED_DIRECTI
 float MovementUtils::DenormalizeSpeedForDirection(float afSpeedC, const Movement::SPEED_DIRECTION& areDirectionC,
                                                   const Movement::MaxSpeeds& arCurrentMaxSpeedsC, bool abSprintingC)
 {
-    if (areDirectionC == Movement::SD_FORWARD && abSprintingC && afSpeedC >= 1.99f)
-        return arCurrentMaxSpeedsC.afSpeeds[Movement::SD_FORWARD][3];
+    if (areDirectionC == Movement::FORWARD && abSprintingC && afSpeedC >= 1.99f)
+        return arCurrentMaxSpeedsC.afSpeeds[Movement::FORWARD][3];
     if (afSpeedC <= 1.0f)
         return afSpeedC * arCurrentMaxSpeedsC.afSpeeds[areDirectionC][1];
     if (afSpeedC <= 2.0f)

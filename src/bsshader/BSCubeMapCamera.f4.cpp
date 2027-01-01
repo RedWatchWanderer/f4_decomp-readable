@@ -391,7 +391,7 @@ public:
 class BSCubeMapCamera : public NiCamera {
 public:
     enum etFace { FACE_COUNT = 6 };
-    enum etFaceEnableFlags { FACE_ALL = 0x3f };
+    enum etFaceEnableFlags { FACE_ENABLE_ALL = 0x3f };
 
     void SetupTransformation(etFace eFace);
 

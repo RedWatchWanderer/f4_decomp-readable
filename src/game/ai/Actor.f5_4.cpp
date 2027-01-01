@@ -33,14 +33,14 @@ namespace ns_NavMeshMovement_Move {
 
 enum MOVE_RESULTS
 {
-    MOVE_RESULT_MOVED = 0,
-    MOVE_RESULT_NOT_MOVED = 1,
-    MOVE_RESULT_MOVED_DEFERRED = 2
+    MOVE_OK = 0,
+    MOVE_ERROR = 1,
+    MOVE_DEFERRED = 2
 };
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0
+    SIT_SLEEP_NORMAL = 0
 };
 
 class hknpCharacterState
@@ -1026,7 +1026,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
     static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "AI process");
     static_assert(offsetof(Actor, spMovementController) == 0x318, "movement");
     static_assert(offsetof(bhkCharacterController, iFlags) == 0x300, "flags");
-    MOVE_RESULTS eResult = MOVE_RESULT_NOT_MOVED;
+    MOVE_RESULTS eResult = MOVE_ERROR;
     bhkCharacterController* pcon = arActor.pCurrentProcess ? arActor.pCurrentProcess->GetCharController() : 0;
     NiAVObject* p3d = arActor.Get3D();
     BSFadeNode* pfadeNode = (p3d && p3d->GetFlagBit(14)) ? p3d->IsFadeNode() : 0;
@@ -1105,7 +1105,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                             tmpLoc.z = fheightNavMesh;
                         }
                     }
-                    else if (aeSitState == SIT_SLEEP_STATE_NORMAL)
+                    else if (aeSitState == SIT_SLEEP_NORMAL)
                     {
                         tmpLoc.z = fheightNavMesh;
                     }
@@ -1113,7 +1113,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                     // Q14: declared at outer scope for local normal load ordering
                     hkVector4f rotDir;
                     WorldWriteLocker kLocker(bhkNPCollisionObject_GetWorld(pcon));
-                    eResult = MOVE_RESULT_MOVED_DEFERRED;
+                    eResult = MOVE_DEFERRED;
                     if ((pcon->iFlags & 0x46000001) && ustriangle != 0xffff && !bcollisionDisabled)
                     {
                         NiPoint3 navmeshNorm = spmesh->GetNormal(ustriangle);
@@ -1156,7 +1156,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                     else
                     {
                         pcon->SetPosition(tmpLoc);
-                        eResult = MOVE_RESULT_MOVED;
+                        eResult = MOVE_OK;
                     }
                     if (pcon->Context.getState() == hknpCharacterState::HKNP_CHARACTER_IN_AIR)
                         pcon->SetTrueState(hknpCharacterState::HKNP_CHARACTER_ON_GROUND);
@@ -1173,7 +1173,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                         pcon->SetCollisionFilterInfo(colFilter);
                     }
 
-                    if (eResult == MOVE_RESULT_MOVED_DEFERRED)
+                    if (eResult == MOVE_DEFERRED)
                     {
                         pcon->iFlags |= 0x400000;
                         UnsubscribeControllerFromWorld(*pcon);

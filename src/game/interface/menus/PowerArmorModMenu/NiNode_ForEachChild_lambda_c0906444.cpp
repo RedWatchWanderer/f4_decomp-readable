@@ -11,8 +11,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -190,7 +190,7 @@ struct lambda_c0906444cb43e2cb3e56c59073085d9c
                 }
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
@@ -198,9 +198,9 @@ struct lambda_c0906444cb43e2cb3e56c59073085d9c
 template <class T>
 BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     uint32_t uicurChild = 0;
-    while (eResult == BSContainer::FER_CONTINUE && uicurChild < m_kChildren_m_usSize)
+    while (eResult == BSContainer::Continue && uicurChild < m_kChildren_m_usSize)
     {
         NiAVObject* pchild = m_kChildren_m_pBase[uicurChild];
         if (pchild)

@@ -36,8 +36,8 @@ struct AutoMemContext {
 
 namespace Rumble {
 enum RUMBLE_TYPE {
-    RUMBLE_LEFT = 0,
-    RUMBLE_RIGHT = 1
+    BIG_MOTOR = 0,
+    SMALL_MOTOR = 1
 };
 
 // src: PC_PDB_2019 0x141b26070
@@ -47,7 +47,7 @@ void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime) {
     RumbleEntry dtemp;
     dtemp.fTime = afTime;
     dtemp.fIntensity = afIntensity;
-    if (aeType == RUMBLE_RIGHT) {
+    if (aeType == SMALL_MOTOR) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&SmallMotorDiscreteA);
         uint32_t idx = SmallMotorDiscreteA.AddUninitialized(functor, SmallMotorDiscreteA.capacity, sizeof(RumbleEntry));
         if (idx != 0xffffffffu) {

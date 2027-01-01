@@ -1695,8 +1695,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1787,7 +1787,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_BSPointerHandle(const BSTB
             if (*child)
             {
                 BSContainer::ForEachResult result = BSTBTreePolicy_IterateNode_BSPointerHandle(*child, arFunctor);
-                if (result != BSContainer::kContinue)
+                if (result != BSContainer::Continue)
                     return result;
             }
             const Lambda& lam = *arFunctor.rFunctor;
@@ -1801,9 +1801,9 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_BSPointerHandle(const BSTB
             ++entry;
             ++child;
         } while (--uientry);
-        return *child ? BSTBTreePolicy_IterateNode_BSPointerHandle(*child, arFunctor) : BSContainer::kContinue;
+        return *child ? BSTBTreePolicy_IterateNode_BSPointerHandle(*child, arFunctor) : BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_BSPointerHandle
 
@@ -2453,7 +2453,7 @@ namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_fcd86065_operator_cal
 // src: PC_PDB_2019 0x140643710
 // BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::SetForEachConstShimFunctor<<lambda_fcd86065518896d613a06576ac24d166>>::operator()
 
-namespace BSContainer { enum ForEachResult { kContinue = 1, kBreak = 0 }; }
+namespace BSContainer { enum ForEachResult { Continue = 1, Stop = 0 }; }
 
 
 struct BSPointerHandle_TESObjectREFR { unsigned int iBits; };
@@ -2512,7 +2512,7 @@ BSContainer::ForEachResult SetForEachConstShimFunctor<Lambda>::operator()(BSPoin
     NiPointer_TESObjectREFR sp;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(key, sp);
     ActiveTriggers_BodyLeftTrigger(*holder->rbody, sp);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // Force instantiation so the decorated name is emitted.

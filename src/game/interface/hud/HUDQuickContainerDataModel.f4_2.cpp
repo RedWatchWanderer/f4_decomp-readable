@@ -216,8 +216,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -395,7 +395,7 @@ struct QuickContainerStackGrouper
         }
 
         ++rStackIndex;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -404,9 +404,9 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<QuickContainerStackGrouper>(
     const QuickContainerStackGrouper& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const Stack* pStack = spStackData.pPtr;
-    while (eResult == BSContainer::kContinue)
+    while (eResult == BSContainer::Continue)
     {
         if (!pStack)
         {

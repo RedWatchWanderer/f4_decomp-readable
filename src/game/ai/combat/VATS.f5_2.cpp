@@ -2309,8 +2309,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2370,7 +2370,7 @@ namespace
     BSContainer::ForEachResult WouldKillAllCombatantsIdentifyNearestTargetFunctor::operator()(CombatGroup* apGroup)
     {
         // Go on with the next group unless a member survives the spell.
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (uint32_t i = 0; i < apGroup->MemberArray.GetSize(); ++i)
         {
             // Look up the member's actor; members that no longer resolve are skipped.
@@ -2389,10 +2389,10 @@ namespace
                     // This member would survive: not all of them would die, so there is no target to pick.
                     // End the loop and stop the walk over the groups.
                     // Q14: the loop is ended by moving the index to the end, before the target is cleared; a break,
-                    // returning kStop here, or clearing the target first compiles to different code.
+                    // returning Stop here, or clearing the target first compiles to different code.
                     bWouldKillAll = false;
                     i = apGroup->MemberArray.GetSize();
-                    eResult = BSContainer::kStop;
+                    eResult = BSContainer::Stop;
                     spNearestTarget.Assign(0);
                 }
                 else

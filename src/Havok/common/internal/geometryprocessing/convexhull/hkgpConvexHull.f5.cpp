@@ -2926,7 +2926,7 @@ extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 class hkgpConvexHullImpl;
 class hkgpConvexHull : public hkReferencedObject {
 public:
-    enum Side { ON_PLANE, POSITIVE, NEGATIVE, CROSSING, INVALID };
+    enum Side { ZERO, POSITIVE, NEGATIVE, CROSSING, INVALID };
     struct BuildConfig {
         hkBool m_allowLowerDimensions, m_alwaysComputeProjectionPlane;
         float m_minCosAngle;
@@ -3007,7 +3007,7 @@ hkgpConvexHull::Side hkgpConvexHullImpl::splitByPlane<hkgpConvexHullImpl::Positi
                 ++numPos;
         }
         if (!numNeg) {
-            if (!numPos) return hkgpConvexHull::ON_PLANE;
+            if (!numPos) return hkgpConvexHull::ZERO;
             return hkgpConvexHull::POSITIVE;
         }
         if (!numPos)
@@ -3147,7 +3147,7 @@ hkgpConvexHull::Side hkgpConvexHullImpl::splitByPlane<hkgpConvexHullImpl::Positi
         if (numNeg > numPos)
             return hkgpConvexHull::NEGATIVE;
         if (numPos) return hkgpConvexHull::POSITIVE;
-        return hkgpConvexHull::ON_PLANE;
+        return hkgpConvexHull::ZERO;
     }
     default: {
         char assertBuf[512];
@@ -3220,7 +3220,7 @@ class hkgpConvexHull
   public:
     enum Inputs
     {
-        INTERNAL_VERTICES = 0
+        SOURCE_VERTICES = 0
     };
     struct BuildConfig
     {
@@ -3742,7 +3742,7 @@ bool hkgpConvexHullImpl::decimateVertices(int numVerticesToKeep, bool containmen
             if (dimensions >= 2)
             {
                 hkGeometry geometry;
-                current->generateGeometry(hkgpConvexHull::INTERNAL_VERTICES, geometry, 0, false);
+                current->generateGeometry(hkgpConvexHull::SOURCE_VERTICES, geometry, 0, false);
                 hkgpCgo::Config cgoConfig;
                 cgoConfig.m_maxVertices = numVerticesToKeep;
                 if (containment)

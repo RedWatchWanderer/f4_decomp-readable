@@ -2198,7 +2198,7 @@ void updateConstraintBodiesCollisionFilters(uint32_t& childCollisionFilterInfo, 
 namespace ns_hkArrayUtil_construct_hknpMotionProperties {
 namespace hkTrait { template <int B> struct TraitBool {}; }
 
-struct hknpMotionPropertiesId { enum Preset { PRESET_DEFAULT = 0, PRESET_CUSTOM = 1 }; };
+struct hknpMotionPropertiesId { enum Preset { PRESET_DEFAULT = 0, PRESET_BROAD_PHASE_TRIGGER = 1 }; };
 
 
 struct hkArrayUtil
@@ -2219,7 +2219,7 @@ void hkArrayUtil::construct(T* t, int n, hkTrait::TraitBool<0> formal)
             if (t)
             {
                 t->m_isExclusive = 0;
-                t->setPreset(hknpMotionPropertiesId::PRESET_CUSTOM, 9.81f, 1.0f);
+                t->setPreset(hknpMotionPropertiesId::PRESET_BROAD_PHASE_TRIGGER, 9.81f, 1.0f);
             }
             ++t;
         } while (--count != 0);

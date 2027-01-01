@@ -1041,8 +1041,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1231,6 +1231,6 @@ BSContainer::ForEachResult lambda_e333792d86dc21fcea4eec1ed8ab9cd5::operator()(
         aspInteraction->ClearHelper(false);
     }
     // Go on with the next interaction.
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_RefrInteraction_lambda_e333792d_operator_call

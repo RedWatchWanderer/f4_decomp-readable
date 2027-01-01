@@ -38,8 +38,8 @@ struct GraphSpeedInput
 // src: PC_PDB_2019
 enum GraphSpeedInputResponse
 {
-    GraphSpeedInputResponseNone = 0,
-    GraphSpeedInputResponseInterpolated = 2
+    GSIR_NO_SPEED_INFO_AVAILABLE = 0,
+    GSIR_NEAREST_RETURNED = 2
 };
 
 // src: PC_PDB_2019
@@ -227,7 +227,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
     if (uiWrapIndex == 0xFFFFFFFF && fDelta > 0.0f && fDelta != FLT_MAX)
         uiWrapIndex = 0;
 
-    GraphSpeedInputResponse eResponse = GraphSpeedInputResponseNone;
+    GraphSpeedInputResponse eResponse = GSIR_NO_SPEED_INFO_AVAILABLE;
     if (uimatchingBin != 0xFFFFFFFF)
     {
         eResponse = ContourA[uimatchingBin]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
@@ -261,25 +261,25 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
                         bool buseUpperBinC = AreDirectionsCloseEnoughToUseAsBin(afDirectionC, fupperDirectionC);
                         GraphSpeedInput lowerInput;
                         GraphSpeedInput upperInput;
-                        GraphSpeedInputResponse elowerResult = buseLowerBinC ? ContourA[uiLowerIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fLowerDirection, arLastStateAdjustementMadeAC, lowerInput, arStateAdjustementToMakeA) : GraphSpeedInputResponseNone;
-                        GraphSpeedInputResponse eupperResult = buseUpperBinC ? ContourA[uiWrapIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fupperDirectionC, arLastStateAdjustementMadeAC, upperInput, arStateAdjustementToMakeA) : GraphSpeedInputResponseNone;
-                        if (elowerResult != GraphSpeedInputResponseNone && eupperResult != GraphSpeedInputResponseNone)
+                        GraphSpeedInputResponse elowerResult = buseLowerBinC ? ContourA[uiLowerIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fLowerDirection, arLastStateAdjustementMadeAC, lowerInput, arStateAdjustementToMakeA) : GSIR_NO_SPEED_INFO_AVAILABLE;
+                        GraphSpeedInputResponse eupperResult = buseUpperBinC ? ContourA[uiWrapIndex]->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, fupperDirectionC, arLastStateAdjustementMadeAC, upperInput, arStateAdjustementToMakeA) : GSIR_NO_SPEED_INFO_AVAILABLE;
+                        if (elowerResult != GSIR_NO_SPEED_INFO_AVAILABLE && eupperResult != GSIR_NO_SPEED_INFO_AVAILABLE)
                         {
                             float fdirectionDist = fupperDirectionC - fLowerDirection;
                             WrapIntoRange(fdirectionDist, 0.0f, TWOPI_AnimationSpeedInformationConcreteClasses);
                             float fpercentOfUpperC = fdirectionDist > FLT_EPSILON ? (afDirectionC - fLowerDirection) / fdirectionDist : 0.0f;
                             arGraphSpeedInput = GraphSpeedInput((1.0f - fpercentOfUpperC) * lowerInput.fGraphSpeedInput + upperInput.fGraphSpeedInput * fpercentOfUpperC);
-                            eResponse = GraphSpeedInputResponseInterpolated;
+                            eResponse = GSIR_NEAREST_RETURNED;
                         }
-                        else if (buseLowerBinC && elowerResult != GraphSpeedInputResponseNone)
+                        else if (buseLowerBinC && elowerResult != GSIR_NO_SPEED_INFO_AVAILABLE)
                         {
                             arGraphSpeedInput.fGraphSpeedInput = lowerInput.fGraphSpeedInput;
-                            eResponse = GraphSpeedInputResponseInterpolated;
+                            eResponse = GSIR_NEAREST_RETURNED;
                         }
-                        else if (buseUpperBinC && eupperResult != GraphSpeedInputResponseNone)
+                        else if (buseUpperBinC && eupperResult != GSIR_NO_SPEED_INFO_AVAILABLE)
                         {
                             arGraphSpeedInput.fGraphSpeedInput = upperInput.fGraphSpeedInput;
-                            eResponse = GraphSpeedInputResponseInterpolated;
+                            eResponse = GSIR_NEAREST_RETURNED;
                         }
                     }
                 }

@@ -515,19 +515,19 @@ namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry {
 
 enum hkDisplayGeometryType
 {
-    HK_DISPLAY_INVALID = 0,
-    HK_DISPLAY_POINT = 1,
-    HK_DISPLAY_LINE = 2,
-    HK_DISPLAY_TRIANGLE = 3,
-    HK_DISPLAY_BOX = 4,
-    HK_DISPLAY_NODE = 5,
-    HK_DISPLAY_GEOMETRY = 6,
-    HK_DISPLAY_SPHERE = 7,
+    HK_DISPLAY_RECTANGLE = 0,
+    HK_DISPLAY_SPHERE = 1,
+    HK_DISPLAY_BOX = 2,
+    HK_DISPLAY_AABB = 3,
+    HK_DISPLAY_CONE = 4,
+    HK_DISPLAY_SEMICIRCLE = 5,
+    HK_DISPLAY_CONVEX = 6,
+    HK_DISPLAY_PLANE = 7,
     HK_DISPLAY_CAPSULE = 8,
-    HK_DISPLAY_PLANE = 9,
-    HK_DISPLAY_CYLINDER = 10,
+    HK_DISPLAY_CYLINDER = 9,
+    HK_DISPLAY_TAPERED_CAPSULE = 10,
     HK_DISPLAY_MESH = 11,
-    HK_DISPLAY_SPLINE = 12
+    HK_DISPLAY_WIREFRAME = 12
 };
 
 class hkDisplayGeometry : public hkReferencedObject
@@ -564,37 +564,37 @@ unsigned int hkDisplaySerializeOStream::computeBytesRequired(hkDisplayGeometry* 
     unsigned int bytesRequired = 1;
     switch (dg->m_type)
     {
-    case HK_DISPLAY_GEOMETRY:
+    case HK_DISPLAY_CONVEX:
         bytesRequired = hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(*dg->m_geometry) + 0x1d;
         break;
-    case HK_DISPLAY_POINT:
+    case HK_DISPLAY_SPHERE:
         bytesRequired = 0x35;
         break;
     case HK_DISPLAY_CAPSULE:
-    case HK_DISPLAY_PLANE:
+    case HK_DISPLAY_CYLINDER:
         bytesRequired = 0x41;
         break;
-    case HK_DISPLAY_CYLINDER:
+    case HK_DISPLAY_TAPERED_CAPSULE:
         bytesRequired = 0x45;
         break;
-    case HK_DISPLAY_LINE:
-    case HK_DISPLAY_SPHERE:
+    case HK_DISPLAY_BOX:
+    case HK_DISPLAY_PLANE:
         bytesRequired = 0x29;
         break;
-    case HK_DISPLAY_TRIANGLE:
+    case HK_DISPLAY_AABB:
         bytesRequired = 0x19;
         break;
-    case HK_DISPLAY_BOX:
+    case HK_DISPLAY_CONE:
         bytesRequired = 0x25;
         break;
-    case HK_DISPLAY_NODE:
+    case HK_DISPLAY_SEMICIRCLE:
         bytesRequired = 0x35;
         break;
     case HK_DISPLAY_MESH:
         hkDisplayMesh_serializeMeshData(dg);
         bytesRequired = hkDisplayMesh_getSeriaizedMeshDataSize(dg) + 5;
         break;
-    case HK_DISPLAY_SPLINE:
+    case HK_DISPLAY_WIREFRAME:
         bytesRequired = hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(((hkDisplaySplineGeometry*)dg)->m_points) + 0x1d;
         break;
     }

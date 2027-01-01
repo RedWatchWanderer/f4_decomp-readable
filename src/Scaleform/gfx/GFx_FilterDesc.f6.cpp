@@ -109,7 +109,7 @@ enum FilterType {
     Filter_Shadow = 1,
     Filter_Glow = 2,
     Filter_Bevel = 3,
-    Filter_ColorMatrix = 4
+    Filter_GradientGlow = 4
 };
 
 struct Color {

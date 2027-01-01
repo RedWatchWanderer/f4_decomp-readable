@@ -78,7 +78,7 @@ namespace BSResource
         ERROR_NOT_FOUND = 1,
         ERROR_INVALID = 2,
         ERROR_MEMORY = 3,
-        ERROR_IO = 4,
+        ERROR_CORRUPT_TOME = 4,
         ERROR_BAD_SIZE = 5,
         ERROR_BUSY = 6
     };

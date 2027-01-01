@@ -2430,8 +2430,8 @@ class hknpWorld : public hkReferencedObject {
 public:
   char bodyManager[0x690 - sizeof(hkReferencedObject)];
   hknpThreadSafetyCheck check;
-  enum AdditionMode { AddNow = 1 };
-  enum AdditionFlagsEnum { NoFlags = 0 };
+  enum AdditionMode { ADD_BODY_NOW = 1 };
+  enum AdditionFlagsEnum { NO_FLAGS = 0 };
   hknpMotionId createMotion(const hknpMotionCinfo &) throw();
   hknpBodyId createBody(const hknpBodyCinfo &, AdditionMode,
                            unsigned char) throw();
@@ -2655,7 +2655,7 @@ inline hknpBodyId hknpWorld::createBody(const hknpBodyCinfo &body,
   check.releaseReadAccess();
   hknpBodyCinfo copy = body;
   copy.m_motionId = createMotion(motion);
-  return createBody(copy, AddNow, NoFlags);
+  return createBody(copy, ADD_BODY_NOW, NO_FLAGS);
 }
 // src: PC_PDB_2019 0x14124caa0
 void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
@@ -3577,8 +3577,8 @@ private:
 
 class hknpWorld : public hkReferencedObject {
 public:
-    enum AdditionMode { DO_NOT_ADD_BODY, ADD_BODY_NOW, ADD_BODY_LATER };
-    enum AdditionFlagsEnum { NO_ADDITION_FLAGS = 0 };
+    enum AdditionMode { DO_NOT_ADD_BODY, ADD_BODY_NOW, ADD_BODY_IN_NEXT_STEP };
+    enum AdditionFlagsEnum { NO_FLAGS = 0 };
     typedef hkFlags<AdditionFlagsEnum, hkUint8> AdditionFlags;
 
     hknpBodyId createDynamicBody(const hknpBodyCinfo& bodyCinfo, const hknpMotionCinfo& motionCinfo,

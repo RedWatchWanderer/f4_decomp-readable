@@ -5320,7 +5320,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };
@@ -5833,7 +5833,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };

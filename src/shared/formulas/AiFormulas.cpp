@@ -23,13 +23,13 @@ class PlayerCharacter : public Actor {};
 
 enum CHARISMA_CHALLENGE_DIFFICULTY
 {
-    kEasy = 1,
-    kMedium,
-    kHard,
-    kAlwaysSucceed,
-    kEasyAlternate,
-    kMediumAlternate,
-    kHardAlternate
+    CC_CHALLENGE_EASY = 1,
+    CC_CHALLENGE_MEDIUM,
+    CC_CHALLENGE_HARD,
+    CC_CHALLENGE_ALWAYS_SUCCEEDS,
+    CC_CHALLENGE_EASY_REPEATABLE,
+    CC_CHALLENGE_MEDIUM_REPEATABLE,
+    CC_CHALLENGE_HARD_REPEATABLE
 };
 
 class TBO_InstanceData
@@ -88,19 +88,19 @@ float AiFormulas::GetSpeechChallengeChance(float afCharisma, CHARISMA_CHALLENGE_
 {
     float chance;
     switch (challengeLevel) {
-    case kAlwaysSucceed:
+    case CC_CHALLENGE_ALWAYS_SUCCEEDS:
         chance = 100.0f;
         break;
-    case kEasy:
-    case kEasyAlternate:
+    case CC_CHALLENGE_EASY:
+    case CC_CHALLENGE_EASY_REPEATABLE:
         chance = fAVDCharismaMultEasy.uValue.f * afCharisma + fAVDCharismaBaseEasy.uValue.f;
         break;
-    case kMedium:
-    case kMediumAlternate:
+    case CC_CHALLENGE_MEDIUM:
+    case CC_CHALLENGE_MEDIUM_REPEATABLE:
         chance = fAVDCharismaMultMedium.uValue.f * afCharisma + fAVDCharismaBaseMedium.uValue.f;
         break;
-    case kHard:
-    case kHardAlternate:
+    case CC_CHALLENGE_HARD:
+    case CC_CHALLENGE_HARD_REPEATABLE:
         chance = fAVDCharismaMultHard.uValue.f * afCharisma + fAVDCharismaBaseHard.uValue.f;
         break;
     default:

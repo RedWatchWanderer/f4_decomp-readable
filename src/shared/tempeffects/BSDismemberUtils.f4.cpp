@@ -854,8 +854,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -972,12 +972,12 @@ struct BSBoneByTransformFinder
 // src: PC_PDB_2019 0x14029df10
 BSContainer::ForEachResult BSBoneByTransformFinder::operator()(const NiTransform* const& arTrans) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kStop;
+    BSContainer::ForEachResult eResult = BSContainer::Stop;
     BSFlattenedBoneRef kRef(0, -1);
     BSFlattenedBoneTree::GetBoneByTransform(*pbonetree, arTrans, kRef);
     if (!kRef.spBaseObj.m_pObject || kRef.GetName() != *arBoneName)
     {
-        eResult = BSContainer::kContinue;
+        eResult = BSContainer::Continue;
         ++*uiboneindex;
     }
     return eResult;

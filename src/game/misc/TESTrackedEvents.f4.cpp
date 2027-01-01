@@ -157,8 +157,8 @@ namespace MiscStatManager
 // src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 // src: PC_PDB_2019 (ChestLooted::Event)
@@ -216,7 +216,7 @@ namespace
                 }
             }
         }
-        return BSEventNotifyControl_Continue;
+        return Continue;
     }
 }
 }   // namespace ns_ChestLootedToMiscStatHandler_ProcessEvent

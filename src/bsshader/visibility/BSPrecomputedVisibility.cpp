@@ -2872,7 +2872,7 @@ void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 3
+    IO_TASK_PRIORITY_MID = 3
 };
 
 class IOTask {
@@ -2905,7 +2905,7 @@ public:
 
 // src: PC_PDB_2019 0x1427b3b40
 TomeCollectionBuildTask::TomeCollectionBuildTask()
-    : IOTask(IO_TASK_PRIORITY_LOW, false), spTomeCollection(0), spPreviousTomeCollection(0) {
+    : IOTask(IO_TASK_PRIORITY_MID, false), spTomeCollection(0), spPreviousTomeCollection(0) {
 }
 
 } // namespace MultiCellVisibilityData

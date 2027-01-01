@@ -856,7 +856,7 @@ class Query
         ERROR_OK = 0,
         ERROR_GENERIC_ERROR = 1,
         ERROR_OUT_OF_MEMORY = 2,
-        ERROR_INVALID_INPUT = 3,
+        ERROR_INVALID_ARGUMENT = 3,
         ERROR_SLOTDATA_UNAVAILABLE = 4,
         ERROR_OUTSIDE_SCENE = 5,
         ERROR_NO_TOME = 6

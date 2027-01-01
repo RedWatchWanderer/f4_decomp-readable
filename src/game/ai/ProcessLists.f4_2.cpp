@@ -56,7 +56,7 @@ public:
 
 
 
-enum TEMP_EFFECT_TYPE { TEMP_EFFECT_TYPE_COUNT = 7 };
+enum TEMP_EFFECT_TYPE { TEMP_EFFECT_DEFAULT = 7 };
 
 class BSTempEffect : public NiRefObject {
 public:
@@ -165,7 +165,7 @@ static __forceinline void LoadEffects(BSTArray<NiPointer<BSTempEffect>, BSTArray
     uint64_t uiOffset = 0;
     for (uint32_t i = 0; i < uiCount; ++i) {
         char* pData = static_cast<char*>(arArray.data);
-        TEMP_EFFECT_TYPE etype = TEMP_EFFECT_TYPE_COUNT;
+        TEMP_EFFECT_TYPE etype = TEMP_EFFECT_DEFAULT;
         apBuffer->LoadDataEndian(&etype, 4, 4);
         *reinterpret_cast<NiPointer<BSTempEffect>*>(pData + uiOffset) = BSTempEffect::CreateEffectForLoadGame(etype);
         (*reinterpret_cast<NiPointer<BSTempEffect>*>(pData + uiOffset))->LoadGame(apBuffer);

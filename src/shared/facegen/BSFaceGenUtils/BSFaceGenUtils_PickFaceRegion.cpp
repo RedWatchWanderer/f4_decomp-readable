@@ -223,7 +223,7 @@ enum BSVisitControl { BS_VISIT_CONTINUE = 0, BS_VISIT_STOP = 1 };
 }
 
 namespace BSFaceGenUtils {
-enum PickFaceGeomType { PICK_NONE = 0, PICK_HAIR = 1, PICK_FACE = 2, PICK_EYES = 3 };
+enum PickFaceGeomType { PICKFACE_NONE = 0, PICKFACE_HAIR = 1, PICKFACE_FACE = 2, PICKFACE_EYES = 3 };
 
 void HighlightHair(BSTriShape* phair);
 
@@ -316,7 +316,7 @@ namespace BSFaceGenUtils {
 // src: PC_PDB_2019 0x14068cf70
 PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOrigin, const NiPoint3& aDir, unsigned int& auiRegionID, const BSTArray<unsigned char, BSTArrayHeapAllocator>& aMaskLookup, unsigned int auiMaskDimension, bool aPickHair)
 {
-    PickFaceGeomType kreturn = PICK_NONE;
+    PickFaceGeomType kreturn = PICKFACE_NONE;
     TESRace* prace = (*reinterpret_cast<TESObjectREFRSlots* const*>(apRefObject))->GetVisualsRace(apRefObject);
     if (prace) {
         BSTriShape* pface = 0;
@@ -404,7 +404,7 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
                         int iy = FloorToInt(fdimension * precord->m_texture.y);
                         unsigned int uiregion = static_cast<const unsigned char*>(aMaskLookup.data)[iy * auiMaskDimension + ix];
                         auiRegionID = uiregion;
-                        kreturn = PICK_FACE;
+                        kreturn = PICKFACE_FACE;
                     } else {
                         BSGraphics::TriShapeDataAccess* pskintsda = BSGraphics::Utility::GetTriShapeDataAccess(pface, true);
                         unsigned int uifirst = uitriindex * 3;
@@ -476,16 +476,16 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
                             }
                             auiRegionID = uibestregion;
                         }
-                        kreturn = PICK_FACE;
+                        kreturn = PICKFACE_FACE;
                     }
                 } else {
                     if (pres != speyes)
                         break;
-                    kreturn = PICK_EYES;
+                    kreturn = PICKFACE_EYES;
                 }
             } while (false);
         }
-        if (kreturn == PICK_NONE && phair) {
+        if (kreturn == PICKFACE_NONE && phair) {
             unsigned int uihairvert = phair->VertexCount;
             MemoryManager::AutoScrapBuffer ptbuffer(uihairvert * sizeof(NiPoint3), 8);
             NiPoint3* pskinnedhairpos = static_cast<NiPoint3*>(ptbuffer.pPtr);
@@ -506,7 +506,7 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
             ktemppick.m_eIntersectType = 1;
             ktemppick.PickObjects(aOrigin, aDir, false);
             if (ktemppick.m_pickResults.m_uiValidResults > 0) {
-                kreturn = PICK_HAIR;
+                kreturn = PICKFACE_HAIR;
                 HighlightHair(phair);
                 HighlightHair(phairline);
             } else {

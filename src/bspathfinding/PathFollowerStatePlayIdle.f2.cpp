@@ -105,7 +105,7 @@ struct PathFollowerStateUpdateData {
 
 class PathFollowerStatePlayIdle : public IPathFollowerState {
 public:
-  enum STATE { STATE_0, STATE_PLAYING, STATE_DONE, STATE_3, STATE_PLAYING_THIS_FRAME };
+  enum STATE { STATE_IDLE, STATE_PLAYING, STATE_DONE, STATE_PLAYED, STATE_PLAYING_THIS_FRAME };
   BSTSmartPointer<PathIdleData> spIdleData;
   STATE eState;
   void Init(const PathFollowerStateUpdateData &arData, const BSTSmartPointer<PathIdleData> &aspIdleData,

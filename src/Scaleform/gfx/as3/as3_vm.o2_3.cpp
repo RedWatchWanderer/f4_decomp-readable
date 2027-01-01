@@ -2374,10 +2374,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -2406,7 +2406,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
             private:
@@ -2605,8 +2605,8 @@ namespace Scaleform
                 enum BindingType
                 {
                     BT_Unknown,
-                    BT_Value,
                     BT_ValueArray,
+                    BT_Value,
                     BT_ObjectAS,
                     BT_ObjectCpp,
                     BT_Boolean,
@@ -2625,7 +2625,7 @@ namespace Scaleform
                     char* p = (char*)&obj + GetValueInd();
                     switch (GetBindingType())
                     {
-                    case BT_ValueArray:
+                    case BT_Value:
                         ((Value*)p)->~Value();
                         break;
                     case BT_ObjectAS:
@@ -3494,7 +3494,7 @@ bool Tracer::EmitGetAbsObject(void* st, Value* value, bool objOnStack)
 namespace ns_Scaleform_GFx_AS3_Tracer_EmitGetSlot {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-namespace Abc { namespace Code { enum OpCode { OP_pushundefined = 0x21 }; } }
+namespace Abc { namespace Code { enum OpCode { op_pushundefined = 0x21 }; } }
 
 class Value {
 public:
@@ -3538,7 +3538,7 @@ bool Tracer::EmitGetSlot(TR::State& st, const Value& value, unsigned __int64 ind
     case 0:
         if (objOnStack)
             EmitPopPrevResult(st);
-        op = Abc::Code::OP_pushundefined;
+        op = Abc::Code::op_pushundefined;
         break;
     case 1:
         if (objOnStack)
@@ -4975,8 +4975,8 @@ public:
         kInt = 2,
         kUInt = 3,
         kNumber = 4,
-        kNamespace = 10,
-        kObject = 13
+        kString = 10,
+        kClass = 13
     };
 
     unsigned int Flags;
@@ -8749,7 +8749,7 @@ template <int Stat> class RefCountCollector;
 class Value
 {
 public:
-    enum KindType { kString = 10, kNamespace = 11, kObject = 12, kClass = 13, kFunction = 14, kThunk = 15, kThunkFunction = 16, kVTableInd = 17 };
+    enum KindType { kString = 10, kNamespace = 11, kObject = 12, kClass = 13, kFunction = 14, kThunkFunction = 15, kThunkClosure = 16, kVTableIndClosure = 17 };
     typedef void (*GcOp)(RefCountCollector<328>*, const RefCountBaseGC<328>**);
 
     unsigned int Flags;
@@ -8765,7 +8765,7 @@ public:
     bool IsGarbageCollectable() const { return GetKind() > kString; }
     const RefCountBaseGC<328>** GetObjectPtr() const
     {
-        return (GetKind() - kNamespace <= (unsigned)(kThunk - kNamespace)) ? (const RefCountBaseGC<328>**)&VS._1 : 0;
+        return (GetKind() - kNamespace <= (unsigned)(kThunkFunction - kNamespace)) ? (const RefCountBaseGC<328>**)&VS._1 : 0;
     }
     void ForEachChild_GC(RefCountCollector<328>* prcc, GcOp op) const
     {
@@ -8774,9 +8774,9 @@ public:
             int kind = GetKind();
             if (kind >= kNamespace)
             {
-                if (kind > kThunk)
+                if (kind > kThunkFunction)
                 {
-                    if (kind <= kVTableInd && VS._2)
+                    if (kind <= kVTableIndClosure && VS._2)
                         op(prcc, (const RefCountBaseGC<328>**)&VS._2);
                 }
                 else if (VS._1)
@@ -8833,7 +8833,7 @@ template <int Stat> class RefCountCollector;
 class Value
 {
 public:
-    enum KindType { kString = 10, kNamespace = 11, kObject = 12, kClass = 13, kFunction = 14, kThunk = 15, kThunkFunction = 16, kVTableInd = 17 };
+    enum KindType { kString = 10, kNamespace = 11, kObject = 12, kClass = 13, kFunction = 14, kThunkFunction = 15, kThunkClosure = 16, kVTableIndClosure = 17 };
     typedef void (*GcOp)(RefCountCollector<328>*, const RefCountBaseGC<328>**);
 
     unsigned int Flags;
@@ -8849,7 +8849,7 @@ public:
     bool IsGarbageCollectable() const { return GetKind() > kString; }
     const RefCountBaseGC<328>** GetObjectPtr() const
     {
-        return (GetKind() - kNamespace <= (unsigned)(kThunk - kNamespace)) ? (const RefCountBaseGC<328>**)&VS._1 : 0;
+        return (GetKind() - kNamespace <= (unsigned)(kThunkFunction - kNamespace)) ? (const RefCountBaseGC<328>**)&VS._1 : 0;
     }
     void ForEachChild_GC(RefCountCollector<328>* prcc, GcOp op) const
     {
@@ -8858,9 +8858,9 @@ public:
             int kind = GetKind();
             if (kind >= kNamespace)
             {
-                if (kind > kThunk)
+                if (kind > kThunkFunction)
                 {
-                    if (kind <= kVTableInd && VS._2)
+                    if (kind <= kVTableIndClosure && VS._2)
                         op(prcc, (const RefCountBaseGC<328>**)&VS._2);
                 }
                 else if (VS._1)
@@ -8895,9 +8895,9 @@ typedef void (*GCOp)(RefCountCollector<328>*, const RefCountBaseGC<328>**);
 class Value
 {
 public:
-    enum KindType { kNamespace = 10, kClass0 = 11, kEnd0 = 15, kEnd1 = 17 };
+    enum KindType { kString = 10, kClass0 = 11, kEnd0 = 15, kEnd1 = 17 };
     KindType GetKind() const { return KindType(Flags & 0x1F); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kString; }
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
 
     union VU
@@ -9301,15 +9301,15 @@ public:
 class Value
 {
 public:
-    // Kind numbers 11..17 hold collectable pointers; names past kObject are guesses.
+    // Kind numbers 11..17 hold collectable pointers; names past kNamespace are guesses.
     enum KindType
     {
-        kNamespace = 10,
-        kObject = 11,
-        kClass = 12,
-        kFunction = 13,
-        kThunkFunction = 14,
-        kVTableIndFunction = 15,
+        kString = 10,
+        kNamespace = 11,
+        kObject = 12,
+        kClass = 13,
+        kFunction = 14,
+        kThunkFunction = 15,
         kThunkClosure = 16,
         kVTableIndClosure = 17
     };
@@ -9318,8 +9318,8 @@ public:
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1F); }
     bool IsWeakRef() const { return ((Flags >> kWeakRef) & 1) != 0; }
-    bool IsGarbageCollectable() const { return GetKind() > kNamespace && !IsWeakRef(); }
-    bool IsObject() const { return GetKind() >= kObject && GetKind() <= kVTableIndFunction; }
+    bool IsGarbageCollectable() const { return GetKind() > kString && !IsWeakRef(); }
+    bool IsObject() const { return GetKind() >= kNamespace && GetKind() <= kThunkFunction; }
 
     // Address of the object pointer as a collector reference (null if not an object kind).
     const RefCountBaseGC<328>** GetObjectGCRef() const
@@ -9339,11 +9339,11 @@ inline void ForEachChild_GC_Internal(RefCountCollector<328>* prcc, const Value& 
 {
     switch (v.GetKind())
     {
+    case Value::kNamespace:
     case Value::kObject:
     case Value::kClass:
     case Value::kFunction:
     case Value::kThunkFunction:
-    case Value::kVTableIndFunction:
         if (v.VS1)
             (*op)(prcc, v.GetObjectGCRef());
         break;
@@ -9497,8 +9497,8 @@ namespace Scaleform
                 enum BindingType
                 {
                     BT_Unknown,
-                    BT_Value,
                     BT_ValueArray,
+                    BT_Value,
                     BT_ObjectAS,
                     BT_ObjectCpp
                 };
@@ -9537,10 +9537,10 @@ namespace Scaleform
                         }
                     }
                     break;
-                case BT_ValueArray:
+                case BT_Value:
                     AS3::ForEachChild_GC(prcc, *(const Value*)((const char*)&obj + GetValueInd()), op);
                     break;
-                case BT_Value:
+                case BT_ValueArray:
                     AS3::ForEachChild_GC(prcc, obj.GetFixedValue((UInt32)GetValueInd()), op);
                     break;
                 default:
@@ -15524,16 +15524,16 @@ class SlotInfo
 public:
     enum BindingType
     {
-        BT_None,
-        BT_ConstChar,
+        BT_Unknown,
+        BT_ValueArray,
         BT_Value,
-        BT_ValueRef,
-        BT_DisplayObject,
-        BT_Class,
-        BT_Function,
-        BT_Namespace,
-        BT_ValueHolder,
-        BT_ConstValue
+        BT_ObjectAS,
+        BT_ObjectCpp,
+        BT_Boolean,
+        BT_Int,
+        BT_UInt,
+        BT_Number,
+        BT_String
     };
 
     BindingType GetBindingType() const;
@@ -20396,9 +20396,9 @@ private:
         kFunction = 14,
         kThunkFunction = 15,
         kThunkClosure = 16,
-        kVTableClosure = 17,
+        kVTableIndClosure = 17,
         KindMask = 0x1f,
-        WeakRefShift = 9
+        kClassTraits = 9
     };
 
     union Extra
@@ -20424,7 +20424,7 @@ private:
     };
 
     KindType GetKind() const { return static_cast<KindType>(Flags.Bits & KindMask); }
-    bool IsWeakRef() const { return ((Flags.Bits >> WeakRefShift) & 1) != 0; }
+    bool IsWeakRef() const { return ((Flags.Bits >> kClassTraits) & 1) != 0; }
     bool IsRefCounted() const { return GetKind() > kLastNonRefCounted; }
 
     void AddRefWeakRef() const { Payload.Bonus.pWeakProxy->AddRef(); }
@@ -20451,7 +20451,7 @@ private:
             AddRefObject(Payload.value.pObject);
             break;
         case kThunkClosure:
-        case kVTableClosure:
+        case kVTableIndClosure:
             AddRefObject(Payload.value.VClosure.pObject);
             break;
         }
@@ -20611,7 +20611,7 @@ Value VM::GetDefaultValue(const ClassTraits::Traits& ctr) const
                 object = fallback.Payload.value.pObject;
                 break;
             case Value::kThunkClosure:
-            case Value::kVTableClosure:
+            case Value::kVTableIndClosure:
                 object = fallback.Payload.value.VClosure.pObject;
                 break;
             default:
@@ -20646,7 +20646,7 @@ Value VM::GetDefaultValue(const ClassTraits::Traits& ctr) const
             object = fallback.Payload.value.pObject;
             break;
         case Value::kThunkClosure:
-        case Value::kVTableClosure:
+        case Value::kVTableIndClosure:
             object = fallback.Payload.value.VClosure.pObject;
             break;
         default:
@@ -22573,7 +22573,7 @@ namespace Scaleform
                     kUndefined = 0,
                     kNumber = 4,
                     kThunk = 5,
-                    kVTableIndTraits = 7,
+                    kVTableInd = 7,
                     kInstanceTraits = 8,
                     kString = 10,
                     kNamespace = 11,
@@ -22837,7 +22837,7 @@ namespace Scaleform
                     {
                     case Value::kThunk:
                         return GetVM().GetClassTraitsFunction().GetThunkTraits();
-                    case Value::kVTableIndTraits:
+                    case Value::kVTableInd:
                     case Value::kVTableIndClosure:
                         return GetVM().GetClassTraitsFunction().GetVTableTraits();
                     case Value::kThunkClosure:

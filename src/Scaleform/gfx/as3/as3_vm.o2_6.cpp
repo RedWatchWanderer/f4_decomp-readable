@@ -1835,10 +1835,10 @@ namespace AS3 {
 class FlashUI {
 public:
     enum OutputMessageType {
-        OutputMessageTypeNormal = 0,
-        OutputMessageTypeWarning = 1,
-        OutputMessageTypeError = 2,
-        OutputMessageTypeDebug = 3
+        Output_Message = 0,
+        Output_Error = 1,
+        Output_Warning = 2,
+        Output_Action = 3
     };
 };
 
@@ -1857,13 +1857,13 @@ void MovieRoot::Output(FlashUI::OutputMessageType type, const char* msg)
     }
     uint32_t flags;
     switch (type) {
-    case OutputMessageTypeWarning:
+    case Output_Error:
         flags = 0x34000;
         break;
-    case OutputMessageTypeError:
+    case Output_Warning:
         flags = 0x24000;
         break;
-    case OutputMessageTypeDebug:
+    case Output_Action:
         flags = 0x6000;
         break;
     default:
@@ -2748,10 +2748,10 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 class WeakProxy { public: void Release() { if (--RefCount == 0) Scaleform_Memory_pGlobalHeap->Free(this); } int RefCount; };
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
     enum { kKindMask = 0x1f, kWeakRef = 0x200 };
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void Pick(Value& other);
     void Release() {
@@ -8441,10 +8441,10 @@ namespace Scaleform
                     MN_MultinameL = 6,
                     MN_MultinameLA = 14,
                     MN_Typename = 16,
-                    MN_RTNS = 2,
+                    MN_Multiname = 2,
                     MN_RTName = 4,
                     // set when the name was written with a leading '@'
-                    MN_Attr = 8
+                    MN_QNameA = 8
                 };
             }
 
@@ -8603,7 +8603,7 @@ namespace Scaleform
                         const ASString str = Name.AsString();
                         if (!str.IsEmpty() && str.ToCStr()[0] == '@')
                         {
-                            Kind |= Abc::MN_Attr;
+                            Kind |= Abc::MN_QNameA;
                             ASStringNode* node = str.SubstringNode(1, (int)str.GetSize());
                             node->AddRef();
                             {
@@ -8632,8 +8632,8 @@ namespace Scaleform
                 enum OutputMessageType
                 {
                     Output_Message,
-                    Output_Warning,
-                    Output_Error
+                    Output_Error,
+                    Output_Warning
                 };
 
                 virtual ~FlashUI();
@@ -8676,7 +8676,7 @@ namespace Scaleform
                 switch (obj.Kind)
                 {
                 case Abc::MN_Typename:
-                    GetVM().GetUI().Output(FlashUI::Output_Error, "Reading chained multiname in itself.");
+                    GetVM().GetUI().Output(FlashUI::Output_Warning, "Reading chained multiname in itself.");
                     Read(obj);
                     break;
                 case Abc::MN_RTQNameL:

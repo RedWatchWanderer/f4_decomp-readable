@@ -1512,7 +1512,7 @@ void GameScript::InventoryEventHandler::RemoveAllInventoryEventFilters(const BST
 // @f4 0x141327ad0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:687
 namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -1674,7 +1674,7 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
       }
     }
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent
@@ -1682,7 +1682,7 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
 // @f4 0x141328570  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:587
 namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -1936,7 +1936,7 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
       }
     }
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent

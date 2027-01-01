@@ -195,7 +195,7 @@ public:
 class BGSChargenUtils
 {
 public:
-    enum EditMode { EDIT_MODE_0 = 0, Mode_Remake = 1 };
+    enum EditMode { Mode_Chargen = 0, Mode_Remake = 1 };
 
     void ChangeSex(SEX aeSex);
     void Initialize(TESObjectREFR* ref, EditMode mode) throw();

@@ -308,8 +308,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -464,7 +464,7 @@ BSContainer::ForEachResult lambda_b8533e123c19b201f44378bca55b9501::operator()(T
 			lambda_b8533e12_operator_call_data.SetAt(pcat, newData, static_cast<BGSSoundCategory*>(apForm));
 		}
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESAudio_lambda_b8533e12_operator_call
 

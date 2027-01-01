@@ -955,7 +955,7 @@ public:
 
 enum BIPED_OBJECT
 {
-    BIPED_OBJECT_NONE = -1
+    BO_NONE = -1
 };
 
 enum SEX
@@ -3601,7 +3601,7 @@ struct BIPOBJECT
 enum BIPED_OBJECT
 {
     // src: reasoned name (no biped slot)
-    BIPED_OBJECT_NONE = -1
+    BO_NONE = -1
 };
 
 // src: PC_PDB_2019 (BipedAnim)
@@ -3636,7 +3636,7 @@ void BipedAnim::SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon
         if (spactorRef) {
             // The biped slot the weapon goes to for this equip index.
             BIPED_OBJECT eboWeapon = GetBipedObject(spactorRef, arWeapon.pObject, aEquipIndex);
-            if (eboWeapon != BIPED_OBJECT_NONE) {
+            if (eboWeapon != BO_NONE) {
                 // Nothing to do when the slot already shows this weapon instance with its 3D attached.
                 // Q14: the slot's instance is named by a reference for the two compares; indexing the slot there, or
                 // naming the whole slot by a reference, gives other register roles.
@@ -4114,7 +4114,7 @@ extern BGSKeyword* AmmoWornKeyword_pForm;   // the keyword the ammo needs to sho
 
 enum BIPED_OBJECT
 {
-    BIPED_OBJECT_AMMO = 40
+    BO_QUIVER = 40
 };
 
 
@@ -4139,7 +4139,7 @@ void BipedAnim::SetBipedAmmo(TESAmmo* apAmmo)
     if (apAmmo && apAmmo->cFormType == AMMO_ID)
     {
         if (!bSkipRemovePart)
-            RemovePart(&object[BIPED_OBJECT_AMMO], true);
+            RemovePart(&object[BO_QUIVER], true);
         NiPointer<TESObjectREFR> spactorRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, spactorRef);
         BGSKeyword* pKeyword = AmmoWornKeyword_pForm;
@@ -4150,9 +4150,9 @@ void BipedAnim::SetBipedAmmo(TESAmmo* apAmmo)
             {
                 {
                     const BGSObjectInstance kAmmo(reinterpret_cast<TESForm*>(apAmmo), 0);
-                    object[BIPED_OBJECT_AMMO].Parent = kAmmo;
+                    object[BO_QUIVER].Parent = kAmmo;
                 }
-                object[BIPED_OBJECT_AMMO].pPart = &apAmmo->kModelMaterialSwap;
+                object[BO_QUIVER].pPart = &apAmmo->kModelMaterialSwap;
             }
         }
     }
@@ -5645,14 +5645,14 @@ class bhkAutoWorldMark
 public:
     enum MarkType
     {
-        kRead = 0,
-        kWrite = 1,
+        Read = 0,
+        Write = 1,
         Empty = 2
     };
 
     void Mark()
     {
-        if (eMark == kRead)
+        if (eMark == Read)
             pWorld->hknpBSWorld_markForRead();
         else
             pWorld->markForWrite();
@@ -5682,7 +5682,7 @@ public:
     {
         if (pWorld)
         {
-            if (eMark == kRead)
+            if (eMark == Read)
                 pWorld->unmarkForRead();
             else
                 pWorld->unmarkForWrite();
@@ -5729,7 +5729,7 @@ public:
 
 enum BIPED_OBJECT
 {
-    BIPED_OBJECT_NONE = -1
+    BO_NONE = -1
 };
 
 class CFilter
@@ -5815,7 +5815,7 @@ void BipedAnim::InitHavok(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
             if (spactorRef)
             {
                 BIPED_OBJECT eshieldObj = spactorRef->GetShieldObject();
-                if (aeBipedObject != BIPED_OBJECT_NONE && aeBipedObject == eshieldObj)
+                if (aeBipedObject != BO_NONE && aeBipedObject == eshieldObj)
                     bPipboy = true;
             }
         }
@@ -5829,7 +5829,7 @@ void BipedAnim::InitHavok(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
                 bhkWorld* pWorld = pCell->GetHavokWorld();
                 if (pWorld)
                 {
-                    bhkAutoWorldMark mark(pWorld, bhkAutoWorldMark::kWrite);
+                    bhkAutoWorldMark mark(pWorld, bhkAutoWorldMark::Write);
                     unsigned int uiGroup = 0;
                     Actor* pActor = spactorRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
                     NiPointer<Actor> spmount;
@@ -5900,8 +5900,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOREACH_STOP = 0,
-        FOREACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5944,10 +5944,10 @@ public:
         TElement* pEnd = end();
         for (; pIter != pEnd; ++pIter)
         {
-            if (arFunctor(*pIter) != BSContainer::FOREACH_CONTINUE)
-                return BSContainer::FOREACH_STOP;
+            if (arFunctor(*pIter) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::FOREACH_CONTINUE;
+        return BSContainer::Continue;
     }
 };
 
@@ -6844,7 +6844,7 @@ int BipedAnim_lambda_46f8217d_helper_func_cdecl(BSGeometry* apGeom)
 
 // @f4 0x1401c4cd0  shared/misc/BipedAnim.cpp:1461
 namespace ns_AttachModsForBipedObject {
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
+enum BIPED_OBJECT { BO_NONE = -1 };
 enum ENUM_FORM_ID { kNONE = 0 };
 
 class BGSInventoryInterface;
@@ -7026,8 +7026,8 @@ namespace ns_BipedAnim_lambda_626d7614_operator_call {
 
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -7216,7 +7216,7 @@ BSContainer::ForEachResult BipedAnim_lambda_626d7614_operator_call(AttachBoneClo
             pRoot->HandleMissingAttachBone(apBone, true);
     }
     ++(*pThis->m);
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_626d7614_operator_call
 
@@ -7341,11 +7341,11 @@ namespace BSSkin
 
 namespace BSContainer
 {
-    // src: reasoned (the engine's ForEach result: an int-sized enum, kContinue = 1)
+    // src: reasoned (the engine's ForEach result: an int-sized enum, Continue = 1)
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -7379,7 +7379,7 @@ BSContainer::ForEachResult lambda_85d514ab1754718b91a3565984871ead::operator()(N
             pskin->SetBone(m, apSkeleton);
     }
     ++m;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BipedAnim_lambda_85d514ab_operator_call
 
@@ -7597,8 +7597,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -7607,7 +7607,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7680,10 +7680,10 @@ struct FindEquippedExtraDataFunctor {
     {
         if ((stack.usFlags & 7) != 0) {
             found = stack.spExtra->GetByType(type);
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
         ++stackIndex;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSExtraData* found;
@@ -7695,9 +7695,9 @@ struct FindEquippedExtraDataFunctor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>(FindEquippedExtraDataFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = functor(*pstack);
         pstack = pstack->spNextStack;
     }
@@ -7816,9 +7816,9 @@ namespace BGSCharacterTint {
 namespace BSVisit {
     enum BSVisitControl
     {
-        BS_CONTINUE = 0,
-        BS_SKIP = 1,
-        BS_STOP = 2
+        Continue = 0,
+        Stop = 1,
+        SkipChildren = 2
     };
 }
 
@@ -7942,12 +7942,12 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
                 ? reinterpret_cast<BSLightingShaderProperty*>(pprop)
                 : 0;
         if (!pLightingProperty)
-            return BSVisit::BS_CONTINUE;
+            return BSVisit::Continue;
 
         NiPointer<TESObjectREFR> spactorRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, spactorRef);
         if (!spactorRef)
-            return BSVisit::BS_CONTINUE;
+            return BSVisit::Continue;
 
         TESBoundObject* pBaseObject = spactorRef->data.pObjectReference;
         TESNPC* pRootFaceNPC = TESNPC_GetRootFaceNPC(reinterpret_cast<TESNPC*>(pBaseObject));
@@ -7974,7 +7974,7 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
             pLightingProperty->MakeValidForRendering(pGeometry);
         }
     }
-    return BSVisit::BS_CONTINUE;
+    return BSVisit::Continue;
 }
 }   // namespace ns_DoAdjustSkinComplexion_operator_call
 

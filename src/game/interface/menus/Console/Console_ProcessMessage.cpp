@@ -79,7 +79,7 @@ class MenuValue : public Value {
 
 class Event {
   public:
-    enum EventType { MouseDown = 2, MouseUp = 3, KeyDown = 5, SetFocus = 8, KillFocus = 9, CharEvent = 0x1d };
+    enum EventType { MouseDown = 2, MouseUp = 3, KeyDown = 5, SetFocus = 8, KillFocus = 9, Char = 0x1d };
     Event(EventType aeType) {
         Modifiers = 0;
         Type = aeType;
@@ -91,10 +91,10 @@ class KeyEvent : public Event {
   public:
     unsigned int KeyCode;
 };
-class CharEvent : public Event {
+class Char : public Event {
   public:
-    CharEvent(unsigned int auiWchar, unsigned char aucKeyboardIndex)
-        : Event(Event::CharEvent), WcharCode(auiWchar), KeyboardIndex(aucKeyboardIndex) {}
+    Char(unsigned int auiWchar, unsigned char aucKeyboardIndex)
+        : Event(Event::Char), WcharCode(auiWchar), KeyboardIndex(aucKeyboardIndex) {}
     unsigned int WcharCode;
     unsigned char KeyboardIndex;
 };
@@ -140,7 +140,7 @@ class Movie {
 } // namespace GFx
 } // namespace Scaleform
 
-enum UI_MESSAGE_RESULTS { UI_MESSAGE_HANDLED = 0, UI_MESSAGE_IGNORE = 1, UI_MESSAGE_PASS = 2 };
+enum UI_MESSAGE_RESULTS { UIMR_HANDLED = 0, UIMR_IGNORE = 1, UIMR_PASS_ON = 2 };
 
 class ScriptCompiler;
 class ControlMap;
@@ -372,7 +372,7 @@ class Console {
 
 // src: PC_PDB_2019 0x14125a810
 UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
-    UI_MESSAGE_RESULTS eresult = bMinimized ? UI_MESSAGE_PASS : UI_MESSAGE_HANDLED;
+    UI_MESSAGE_RESULTS eresult = bMinimized ? UIMR_PASS_ON : UIMR_HANDLED;
     if (!pUIMovie)
         return eresult;
 
@@ -408,7 +408,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                 MenuObj.Invoke("ClearHistory");
                 break;
             }
-            eresult = UI_MESSAGE_HANDLED;
+            eresult = UIMR_HANDLED;
         }
         break;
     }
@@ -430,7 +430,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         BSTSingletonSDMBase_pinstanceS_MenuCursor->bConsoleOpen = true;
         pRumbleLock = new Rumble::AutoRumblePause();
         ProcessConsoleLog();
-        eresult = UI_MESSAGE_HANDLED;
+        eresult = UIMR_HANDLED;
         break;
     }
     case 3: {
@@ -440,12 +440,12 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
             !IsSameString(static_cast<BSUIMessageData *>(arMessage.QData())->fixedString, InterfaceStrings_QClosingAllMenus())) {
             if (!bMinimized && MenuObj.GetMember("shown", &value) && value.GetBool()) {
                 MenuObj.Invoke("Hide");
-                eresult = UI_MESSAGE_IGNORE;
+                eresult = UIMR_IGNORE;
             } else if (MenuObj.GetMember("hiding", &value) && value.GetBool()) {
-                eresult = UI_MESSAGE_IGNORE;
+                eresult = UIMR_IGNORE;
             }
         }
-        if (eresult != UI_MESSAGE_IGNORE) {
+        if (eresult != UIMR_IGNORE) {
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, false);
             if (pPlayer_2)
                 pPlayer_2->ResetPlayingTimeStart();
@@ -458,9 +458,9 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
     case 5:
         if (arMessage.QData() && !bMinimized) {
             const Scaleform::GFx::Event *pevent = static_cast<BSUIScaleformData *>(arMessage.QData())->pEvent;
-            if (pevent->Type == Scaleform::GFx::Event::CharEvent) {
-                const Scaleform::GFx::CharEvent *pCharEvent =
-                    static_cast<const Scaleform::GFx::CharEvent *>(pevent);
+            if (pevent->Type == Scaleform::GFx::Event::Char) {
+                const Scaleform::GFx::Char *pCharEvent =
+                    static_cast<const Scaleform::GFx::Char *>(pevent);
                 if (pCharEvent->WcharCode == 0x16) {
                     if (OpenClipboard(GetMain()->QWindow())) {
                         if (IsClipboardFormatAvailable(1) || IsClipboardFormatAvailable(7)) {
@@ -469,7 +469,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                             if (pclipBoardStr) {
                                 const size_t uiLength = strlen(pclipBoardStr);
                                 for (size_t i = 0; i < uiLength; ++i) {
-                                    Scaleform::GFx::CharEvent virtualChar(pclipBoardStr[i], pCharEvent->KeyboardIndex);
+                                    Scaleform::GFx::Char virtualChar(pclipBoardStr[i], pCharEvent->KeyboardIndex);
                                     pUIMovie->HandleEvent(virtualChar);
                                 }
                             }
@@ -525,7 +525,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         }
         break;
     case 7:
-        eresult = UI_MESSAGE_PASS;
+        eresult = UIMR_PASS_ON;
         break;
     }
     return eresult;

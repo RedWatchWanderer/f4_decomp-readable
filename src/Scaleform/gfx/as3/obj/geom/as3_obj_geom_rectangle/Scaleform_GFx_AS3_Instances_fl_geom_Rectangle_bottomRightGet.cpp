@@ -7,7 +7,7 @@ namespace AS3 {
     // src: Scaleform SDK (class shape)
     class Value {
     public:
-        enum KindType { kNumber = 4, kThunkClosure = 9 };
+        enum KindType { kNumber = 4, kClassTraits = 9 };
         enum { kKindMask = 0x1f, kWeakRefBit = 9 };
         typedef double Number;
 
@@ -15,7 +15,7 @@ namespace AS3 {
         ~Value() { Release(); }
 
         KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-        bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+        bool IsRefCounted() const { return GetKind() > kClassTraits; }
         bool IsWeakRef() const { return ((Flags >> kWeakRefBit) & 1) != 0; }
 
         void Release()

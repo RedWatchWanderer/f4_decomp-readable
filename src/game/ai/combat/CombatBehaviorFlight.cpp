@@ -1898,7 +1898,7 @@ private:
 
 // src: reasoned names for the perch search result and its captured inputs.
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 struct CombatHandlePtr_Actor {
@@ -2024,12 +2024,12 @@ BSContainer::ForEachResult CombatBehaviorFlight_lambda_f9eeca40_operator_call(co
         }
         NiPointer_CombatDisableActionController_operator_assign(&search->__this->spDisableActionController, controller);
 
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
         search->__this->CheckTargetTimer.Start(1.0f);
         goto done;
     }
 nextPerch:
-    result = BSContainer::kContinue;
+    result = BSContainer::Continue;
 done:
     return result;
 }

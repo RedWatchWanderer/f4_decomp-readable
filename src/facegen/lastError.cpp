@@ -13,7 +13,7 @@
 
 // @f4 0x14292da50  facegen/lastError.cpp:61
 namespace ns_futSetLastError {
-enum FutErrorCodeE : int { FUT_ERROR_NONE = 0 };
+enum FutErrorCodeE : int { FUTERR_NONE = 0 };
 extern int lastError;
 extern char lastError_txt_0;
 void fr2Assert(const char* file, int line);
@@ -41,7 +41,7 @@ void futSetLastError(FutErrorCodeE err, std::basic_string<char, std::char_traits
 namespace ns_futGetLastError {
 enum FutErrorCodeE
 {
-    FUT_ERROR_NONE = 0
+    FUTERR_NONE = 0
 };
 
 struct FutErrorC

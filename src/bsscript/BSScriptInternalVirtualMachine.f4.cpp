@@ -1480,8 +1480,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1608,8 +1608,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -2430,8 +2430,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2558,8 +2558,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -3618,9 +3618,9 @@ public:
     // Value names are guesses; the numbers come from the code.
     enum RawType
     {
-        kNone = 0,
-        kObject = 1,
-        kStruct = 7
+        NONE = 0,
+        OBJECT = 1,
+        STRUCT = 7
     };
 
     TypeInfo(RawType aeType) : uiRawType(0) { eRawType = aeType; }
@@ -3691,14 +3691,14 @@ bool VirtualMachine::CreateArray(TypeInfo::RawType aeElementType, const BSFixedS
 {
     TypeInfo newType(aeElementType);
     bool bsuccess = true;
-    if (aeElementType == TypeInfo::kObject)
+    if (aeElementType == TypeInfo::OBJECT)
     {
         BSTSmartPointer<ObjectTypeInfo> pobjType;
         bsuccess = GetScriptObjectType(asElementObjectTypeName, pobjType) && pobjType;
         if (bsuccess)
             newType = TypeInfo(pobjType, false);
     }
-    else if (aeElementType == TypeInfo::kStruct)
+    else if (aeElementType == TypeInfo::STRUCT)
     {
         BSTSmartPointer<StructTypeInfo> pstructType;
         bsuccess = GetScriptStructType(asElementObjectTypeName, pstructType) && pstructType;
@@ -5891,8 +5891,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6019,8 +6019,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -7146,7 +7146,7 @@ public:
 
 enum MEM_CONTEXT : unsigned int
 {
-    MC_VM_STACK = 0x12,
+    MC_VM_SYSTEM = 0x12,
     MC_VM_OBJECT = 0x14
 };
 
@@ -7285,14 +7285,14 @@ class TypeInfo
 public:
     enum RawType
     {
-        kRawTypeNone = 0,
-        kRawTypeObject = 1
+        NONE = 0,
+        OBJECT = 1
     };
 
     TypeInfo()
     {
         uData.pComplexTypeInfo = 0;
-        uData.eRawType = kRawTypeNone;
+        uData.eRawType = NONE;
     }
     TypeInfo(RawType rawType)
     {
@@ -7660,7 +7660,7 @@ public:
     TypeInfo GetBaseObjectType()
     {
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spObjType;
-        return GetScriptObjectType(sBaseObjectNameC_BSScriptInternalVirtualMachine, spObjType) ? TypeInfo(spObjType, false) : TypeInfo(TypeInfo::kRawTypeObject);
+        return GetScriptObjectType(sBaseObjectNameC_BSScriptInternalVirtualMachine, spObjType) ? TypeInfo(spObjType, false) : TypeInfo(TypeInfo::OBJECT);
     }
 
 private:
@@ -7695,7 +7695,7 @@ inline bool BSScript::Internal::VirtualMachine::GetProperty(const BSTSmartPointe
     BSFixedString kName(pPropertyName);
     PropertyTypeInfo kFound(rObjType->GetPropertyInfo(kName, true));
     rPropertyInfo = kFound;
-    if (rPropertyInfo.kType.GetRawType() != TypeInfo::kRawTypeNone)
+    if (rPropertyInfo.kType.GetRawType() != TypeInfo::NONE)
     {
         rObjTypeOut = rObjType;
         return true;
@@ -7712,7 +7712,7 @@ inline void BSScript::Internal::VirtualMachine::CreateStackImpl(uint32_t uiStack
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spExisting;
     if (!kAllRunningStacks.GetAt(uiStackID, spExisting))
     {
-        AutoMemContext kMemContext(MC_VM_STACK);
+        AutoMemContext kMemContext(MC_VM_SYSTEM);
         rStack = new Stack(rkMemoryPagePolicy, pProfilePolicy, uiStackID, eStackType, rCallback, rObj);
         while (!kAllRunningStacks.SetAt(uiStackID, rStack))
             kAllRunningStacks.Grow();
@@ -7788,7 +7788,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                 bool btypeMatches = ksourceType == kdestType;
                 if (!btypeMatches)
                 {
-                    if (kdestType.GetRawType() == TypeInfo::kRawTypeObject && ksourceType.GetRawType() == TypeInfo::kRawTypeObject)
+                    if (kdestType.GetRawType() == TypeInfo::OBJECT && ksourceType.GetRawType() == TypeInfo::OBJECT)
                     {
                         const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& ksrcObj = kpropValue.AsObjectReference();
                         BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> kdestObj;
@@ -8196,7 +8196,7 @@ public:
 };
 class TypeInfo {
 public:
-  enum RawType { None, ObjectType };
+  enum RawType { NONE, OBJECT };
   RawType GetRawType() const;
   ObjectTypeInfo *GetObjectTypeInfo() const;
 };
@@ -8377,7 +8377,7 @@ bool VirtualMachine::GetObjectBySaveHandle(uint64_t aHandle,
                                            const TypeInfo &aDesiredType,
                                            ObjectPtr &arObj) const {
   bool retVal = GetObjectBySaveHandle(aHandle, arObj);
-  if (!retVal && aDesiredType.GetRawType() == TypeInfo::ObjectType) {
+  if (!retVal && aDesiredType.GetRawType() == TypeInfo::OBJECT) {
     ObjectTypeInfo *pobjTypeInfo = aDesiredType.GetObjectTypeInfo();
     if (pobjTypeInfo) {
       uint64_t empty = rkHandlePolicy.methods->EmptyHandle(&rkHandlePolicy);
@@ -8526,8 +8526,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8689,8 +8689,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -10431,8 +10431,8 @@ public:
 class Stack {
 public:
     enum StackType {
-        ST_REGULAR = 0,
-        ST_EVENT = 2
+        TYPE_NORMAL = 0,
+        TYPE_INIT_EVENT = 2
     };
     ~Stack();
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
@@ -11386,7 +11386,7 @@ namespace BSScript
     public:
         enum StackType
         {
-            kNormal = 0
+            TYPE_NORMAL = 0
         };
 
         ~Stack();
@@ -11558,7 +11558,7 @@ bool BSScript::Internal::VirtualMachine::DispatchPropCallImpl(bool aIsGetter, co
             BSTSmartPointer<IFuncCallQuery> sprawFuncQuery(new RawFuncCallQuery(aIsGetter ? IFuncCallQuery::kPropGet : IFuncCallQuery::kPropSet,
                                                                          spobjType, aPropName, spself, functionArguments));
             BSTSmartPointer<Stack> spstack;
-            CreateStack(Stack::kNormal, aspCallback, BSTSmartPointer<Object>(), spstack);
+            CreateStack(Stack::TYPE_NORMAL, aspCallback, BSTSmartPointer<Object>(), spstack);
             Stack* pStack = spstack.get();
             if (pStack && QueueFunctionCall(pStack, sprawFuncQuery))
             {
@@ -12604,8 +12604,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -12732,8 +12732,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -13218,8 +13218,8 @@ namespace ns_BSScript_Internal_VirtualMachine_SaveArrayTable {
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -13304,7 +13304,7 @@ public:
         const_iterator kIt = begin();
         const_iterator kEnd = end();
         for (; kIt != kEnd; ++kIt) {
-            if (akFunctor(*kIt) != BSContainer::kContinue) {
+            if (akFunctor(*kIt) != BSContainer::Continue) {
                 break;
             }
         }
@@ -13437,8 +13437,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -13565,8 +13565,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -13893,24 +13893,24 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNone = 0,
-            kObject = 1,
-            kString = 2,
-            kInt = 3,
-            kFloat = 4,
-            kBool = 5,
-            kVar = 6,
-            kStruct = 7,
-            kArrayStart = 11,
-            kArrayEnd = 17
+            NONE = 0,
+            OBJECT = 1,
+            STRING = 2,
+            INT = 3,
+            FLOAT = 4,
+            BOOL = 5,
+            VAR = 6,
+            STRUCT = 7,
+            ARRAY_OBJECT = 11,
+            ARRAY_STRUCT = 17
         };
 
-        TypeInfo() : uiData(0) { SetRawType(kNone); }
+        TypeInfo() : uiData(0) { SetRawType(NONE); }
         TypeInfo(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arspType, bool abArray);
         TypeInfo(const BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount>& arspType, bool abArray);
 
-        static bool IsArrayRawType(unsigned char aucType) { return aucType >= kArrayStart && aucType <= kArrayEnd; }
-        static bool IsValidRawType(unsigned char aucType) { return aucType <= kStruct || IsArrayRawType(aucType); }
+        static bool IsArrayRawType(unsigned char aucType) { return aucType >= ARRAY_OBJECT && aucType <= ARRAY_STRUCT; }
+        static bool IsValidRawType(unsigned char aucType) { return aucType <= STRUCT || IsArrayRawType(aucType); }
 
         void SetRawType(RawType aeType) { *reinterpret_cast<unsigned int*>(&uiData) = aeType; }
 
@@ -14109,11 +14109,11 @@ namespace BSScript
                     char serrorString[1024];
                     FormatTextBuffer(serrorString, sizeof(serrorString), "Loaded invalid type %u for array 0x%016I64X", ucType, uiscriptHandle);
                     PostError(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorString), ErrorLogger::kError);
-                    eType = TypeInfo::kNone;
+                    eType = TypeInfo::NONE;
                     arbDataValid = false;
                 }
 
-                if (eType == TypeInfo::kObject || eType == TypeInfo::kStruct)
+                if (eType == TypeInfo::OBJECT || eType == TypeInfo::STRUCT)
                     bReadOK = bReadOK && kReadableStringTable.ReadString(aStorage, sobjTypeName);
                 else
                     sobjTypeName = BSShaderDataEmptyPath();
@@ -14125,14 +14125,14 @@ namespace BSScript
                     TypeInfo newType;
                     newType.SetRawType(eType);
                     bool bTypeOK;
-                    if (eType == TypeInfo::kObject)
+                    if (eType == TypeInfo::OBJECT)
                     {
                         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
                         bTypeOK = GetScriptObjectType(sobjTypeName, pobjType) && pobjType.pPtr;
                         if (bTypeOK)
                             newType = TypeInfo(pobjType, false);
                     }
-                    else if (eType == TypeInfo::kStruct)
+                    else if (eType == TypeInfo::STRUCT)
                     {
                         BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> pstructType;
                         bTypeOK = GetScriptStructType(sobjTypeName, pstructType) && pstructType.pPtr;
@@ -14336,7 +14336,7 @@ namespace ns_BSScript_Internal_VirtualMachine_SaveObjects {
 
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -14351,10 +14351,10 @@ public:
 namespace BSContainer {
 template <class Container, class Functor>
 ForEachResult ForEach(Container& arContainer, Functor& arFunctor) {
-    ForEachResult eResult = kContinue;
+    ForEachResult eResult = Continue;
     for (typename Container::iterator it = arContainer.begin(), itEnd = arContainer.end(); it != itEnd; ++it) {
         eResult = arFunctor(*it);
-        if (eResult != kContinue)
+        if (eResult != Continue)
             break;
     }
     return eResult;
@@ -14384,8 +14384,8 @@ public:
                 ++pCurrent;
         }
         const Entry* pStop = pEntries ? pEntries + uiCapacity : 0;
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (pCurrent != pStop && eResult == BSContainer::kContinue) {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (pCurrent != pStop && eResult == BSContainer::Continue) {
             eResult = arFunctor(pCurrent->key, pCurrent->value);
             do {
                 ++pCurrent;
@@ -14412,8 +14412,8 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEach(Functor& arFunctor) const {
         const T* pData = data();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::kContinue; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::Continue; ++i)
             eResult = arFunctor(pData[i]);
         return eResult;
     }
@@ -14502,11 +14502,11 @@ public:
         : rkStorage(arStorage), kHandlePolicy(arHandlePolicy), kSaveLoadInterface(arSaveLoadInterface), kVM(arVM), kObjHandle(auiHandle), bSuccess(true) {}
     BSContainer::ForEachResult operator()(const AttachedScript& arScript) {
         WriteObjectToDisk(arScript.get());
-        return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
     BSContainer::ForEachResult operator()(const BSTSmartPointer<Object>& arspObject) {
         WriteObjectToDisk(arspObject.get());
-        return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
     void WriteObjectToDisk(const Object* apObject);   // 0x14274b470
 
@@ -14544,7 +14544,7 @@ struct AttachedSaver {
         WriteSingleObjectFunctor kFunctor(rStorage, rHandlePolicy, rSaveLoadInterface, rVM, auiHandle);
         arScripts.ForEach(kFunctor);
         bResult = (bResult && kFunctor.bSuccess) ? true : false;
-        return bResult ? BSContainer::kContinue : BSContainer::kStop;
+        return bResult ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -15369,8 +15369,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -15587,8 +15587,8 @@ public:
         // Q14: a while loop with the increment after the call; the for form lays the result test out differently
         iterator it = begin();
         const iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it != itEnd && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (it != itEnd && eResult == BSContainer::Continue)
         {
             eResult = arFunctor.BSScript_Internal_WriteStacksFunctor_operator_call(it->uiKey, it->spValue);
             ++it;
@@ -17581,7 +17581,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -17734,7 +17734,7 @@ BSContainer::ForEachResult BSScriptInternalVirtualMachine_lambda_7f79f4e6_operat
         SaveStructErrorLambda describe = {uiscriptHandle};
         self->__this->ReportError(describe);
     }
-    return self->bsaveSucceeded ? BSContainer::kContinue : BSContainer::kStop;
+    return self->bsaveSucceeded ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_7f79f4e6_operator_call
 
@@ -17783,7 +17783,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -17921,7 +17921,7 @@ BSContainer::ForEachResult BSScriptInternalVirtualMachine_lambda_2b59ae28_operat
         else
             self->__this->ReportMessage("Null struct written to save game", 1);
     }
-    return self->bsaveSucceeded ? BSContainer::kContinue : BSContainer::kStop;
+    return self->bsaveSucceeded ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_2b59ae28_operator_call
 
@@ -17949,14 +17949,14 @@ namespace BSScript {
 class TypeInfo {
 public:
     enum RawType {
-        kNone,
-        kObject,
-        kString,
-        kInt,
-        kFloat,
-        kBool,
-        kVar,
-        kStruct
+        NONE,
+        OBJECT,
+        STRING,
+        INT,
+        FLOAT,
+        BOOL,
+        VAR,
+        STRUCT
     };
 
     TypeInfo(RawType aType)
@@ -17974,7 +17974,7 @@ public:
 // A script value.  src: PC_PDB_2019 0x14274e3d0 (callee BSScript::Variable::Assign)
 class Variable {
 public:
-    Variable(const Variable& aOther) : VarType(TypeInfo::kNone), uiValue(0) { Assign(aOther); }
+    Variable(const Variable& aOther) : VarType(TypeInfo::NONE), uiValue(0) { Assign(aOther); }
 
 private:
     void Assign(const Variable& aOther);
@@ -18547,8 +18547,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -18648,7 +18648,7 @@ struct CollectStructsFunctor
             if (spOwner->pKey == rpKey)
                 rNames.PushBack(arName);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const void* const& rpKey;
@@ -18664,8 +18664,8 @@ void BSTScatterTableBase<Traits>::ForEachImpl(const F& aFunctor) const
 {
     const_iterator it = begin();
     const_iterator itEnd = end();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (; it != itEnd && eResult == BSContainer::Continue; ++it)
         eResult = aFunctor(it->kKey, it->kValue);
 }
 
@@ -19599,7 +19599,7 @@ private:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };  // src: reasoned from the return value
+enum ForEachResult { Stop = 0, Continue = 1 };  // src: reasoned from the return value
 }
 
 // src: reasoned as the thread-local heap to use when formatting save errors
@@ -19631,7 +19631,7 @@ class Variable;
 // src: PC_PDB_2019 (type names and accessors)
 class TypeInfo {
 public:
-    enum RawType { kNone = 0, kObject = 1, kStruct = 7 };
+    enum RawType { NONE = 0, OBJECT = 1, STRUCT = 7 };
 
     RawType GetRawType() const;
     ObjectTypeInfo* GetObjectTypeInfo() const;
@@ -19826,7 +19826,7 @@ private:
 // src: PC_PDB_2019 0x14275e6b0
 BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPointer<Array>& apArray)
 {
-    TypeInfo::RawType erawType = TypeInfo::kNone;
+    TypeInfo::RawType erawType = TypeInfo::NONE;
     BSFixedString selementArrayTypeName;
     BSFixedString_ctor(&selementArrayTypeName);
     uint64_t uiscriptHandle = 0;
@@ -19836,11 +19836,11 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
         uiscriptHandle = SaveLoadInterface->GetSaveHandleForArray(apArray.get());
         const TypeInfo& elementType = apArray->elementType;
         erawType = elementType.GetRawType();
-        if (erawType == TypeInfo::kObject) {
+        if (erawType == TypeInfo::OBJECT) {
             const ObjectTypeInfo* objectType = elementType.GetObjectTypeInfo();
             if (objectType)
                 selementArrayTypeName = objectType->name;
-        } else if (erawType == TypeInfo::kStruct) {
+        } else if (erawType == TypeInfo::STRUCT) {
             const StructTypeInfo* structType = elementType.GetStructTypeInfo();
             if (structType)
                 selementArrayTypeName = structType->name;
@@ -19851,7 +19851,7 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
 
     bSuccess = bSuccess && rStorage->Write(uiscriptHandle) == BSStorageDefs::kSuccess;
     bSuccess = bSuccess && rStorage->Write(static_cast<uint8_t>(erawType)) == BSStorageDefs::kSuccess;
-    if (erawType == TypeInfo::kObject || erawType == TypeInfo::kStruct)
+    if (erawType == TypeInfo::OBJECT || erawType == TypeInfo::STRUCT)
         bSuccess = bSuccess && SaveLoadInterface->GetWritableStringTable().WriteString(*rStorage, selementArrayTypeName);
 
     bSuccess = bSuccess && rStorage->Write(uiarrayLength) == BSStorageDefs::kSuccess;
@@ -19866,7 +19866,7 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
             message.Release();
         }
     }
-    const BSContainer::ForEachResult result = bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+    const BSContainer::ForEachResult result = bSuccess ? BSContainer::Continue : BSContainer::Stop;
     BSFixedString_dtor(&selementArrayTypeName);
     return result;
 }
@@ -19949,8 +19949,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -20116,7 +20116,7 @@ BSContainer::ForEachResult ArraySaveFunctor::BSScript_Internal_WriteArraysFuncto
             virtualMachine->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Null array written to save game"), BSScript::ErrorLogger::kWarning);
         }
     }
-    return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+    return bSuccess ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScript_Internal_WriteArraysFunctor_operator_call
 
@@ -20742,8 +20742,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -20790,8 +20790,8 @@ void BuildReloadListFunctor::BSScript_Internal_BuildReloadListFunctor_BuildChild
     BSAutoLock<BSSpinLock> kLocker(pObject->kTypeInfoLock);
     ChildTable::iterator it = pObject->kTable.begin();
     const ChildTable::iterator itEnd = pObject->kTable.end();
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (; it != itEnd && eResult == BSContainer::Continue; ++it)
         eResult = kfunctor.BSScript_Internal_BuildChildReferenceFunctor_operator_call((*it).key, (*it).value);
 }
 }   // namespace ns_BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap

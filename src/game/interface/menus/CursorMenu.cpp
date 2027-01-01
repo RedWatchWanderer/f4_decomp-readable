@@ -178,7 +178,7 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_PassOn = 2,
+    UIMR_PASS_ON = 2,
 };
 
 
@@ -338,7 +338,7 @@ UI_MESSAGE_RESULTS CursorMenu::ProcessMessage(UIMessage& arMessage)
     } else {
         IMenu::ProcessMessage(arMessage);
     }
-    return kMessageResult_PassOn;
+    return UIMR_PASS_ON;
 }
 }   // namespace ns_CursorMenu_ProcessMessage
 

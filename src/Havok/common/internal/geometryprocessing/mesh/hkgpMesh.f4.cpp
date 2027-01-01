@@ -6194,13 +6194,13 @@ struct hkgpAbstractMeshDefinitions
     enum Error
     {
         VALID,
-        UNUSED_VERTEX,
-        VERTEX_NOT_IN_MESH,
-        TRIANGLE_NOT_IN_MESH,
-        DUPLICATE_TRIANGLE,
+        ORPHAN_VERTEX,
+        ZOMBIE_VERTEX,
+        ZOMBIE_TRIANGLE,
+        VOID_TRIANGLE,
         INVALID_BIND,
-        SELF_LINKED_TRIANGLE,
-        DEGENERATE_EDGE
+        SELF_EDGE,
+        NULL_EDGE
     };
 
     template <typename T>
@@ -6306,20 +6306,20 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
                     current = current->m_next;
                 }
                 if (!current) {
-                    return VERTEX_NOT_IN_MESH;
+                    return ZOMBIE_VERTEX;
                 }
                 vmap.insert(vertex, vertex);
             }
             if (edge.start() == edge.end()) {
-                return DEGENERATE_EDGE;
+                return NULL_EDGE;
             }
             if (linked.m_triangle) {
                 if (triangle == linked.m_triangle) {
-                    return SELF_LINKED_TRIANGLE;
+                    return SELF_EDGE;
                 }
                 if (!tmap.hasKey(linked.m_triangle)) {
                     if (!m_triangles.contains(linked.m_triangle)) {
-                        return TRIANGLE_NOT_IN_MESH;
+                        return ZOMBIE_TRIANGLE;
                     }
                     tmap.insert(linked.m_triangle, linked.m_triangle);
                 }
@@ -6327,13 +6327,13 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
                     return INVALID_BIND;
                 }
                 if (edge.apex() == linked.apex()) {
-                    return DUPLICATE_TRIANGLE;
+                    return VOID_TRIANGLE;
                 }
             }
         }
     }
     if (checkForOrphanVertices && vmap.getSize() != m_vertices.m_size) {
-        return UNUSED_VERTEX;
+        return ORPHAN_VERTEX;
     }
     return VALID;
 }

@@ -16,8 +16,8 @@
 
 enum BSEventNotifyControl
 {
-    kEventNotifyControl_Continue = 0,
-    kEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 namespace ActorValueEvents
@@ -281,5 +281,5 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(
         PipboyDataGroup_UnlockDataGroup(this);
     }
 
-    return kEventNotifyControl_Continue;
+    return Continue;
 }

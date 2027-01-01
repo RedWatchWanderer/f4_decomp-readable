@@ -17,7 +17,7 @@ public:
 
     enum TrackFlags
     {
-        TRACK_FLAG_ADDITIVE_POSE = 1 << 4,
+        TRACK_FLAG_DISABLED = 1 << 4,
     };
 
     struct TrackMasterHeader
@@ -63,7 +63,7 @@ public:
     }
     __forceinline bool isPoseAdditive() const
     {
-        return (getTrack(TRACK_POSE).getTrackHeader()->m_flags.get(TRACK_FLAG_ADDITIVE_POSE) != 0);
+        return (getTrack(TRACK_POSE).getTrackHeader()->m_flags.get(TRACK_FLAG_DISABLED) != 0);
     }
     __forceinline const hkQsTransformf* getTrackDataQsTransform(int trackId) const
     {

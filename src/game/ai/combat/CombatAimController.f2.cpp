@@ -41,7 +41,7 @@ public:
   char data_Angle[0x10];
 };
 class DetectionState;
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
+enum DETECTION_PRIORITY { DETECTION_PRIORITY_NONE = 0, DETECTION_PRIORITY_NORMAL = 3 };
 class Actor : public TESObjectREFR {
 public:
   DetectionState *RequestDetectionState(Actor *apTarget,
@@ -187,7 +187,7 @@ bool CombatAimController::HasTargetLOS(float afTime) const {
     CombatTargetPtr sptarget(GetTarget());
     if (spattacker.pObject && sptarget.pObject) {
       DetectionState *state =
-          spattacker.pObject->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+          spattacker.pObject->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_NORMAL);
       good = !sptarget.pActor || (state && (state->GetFlag(3) || IsRecent(state->fLast360LOSTimeStamp, afTime)));
     }
   } else {
@@ -217,7 +217,7 @@ public:
   char data_Angle[0x10];
 };
 class DetectionState;
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
+enum DETECTION_PRIORITY { DETECTION_PRIORITY_NONE = 0, DETECTION_PRIORITY_NORMAL = 3 };
 class Actor : public TESObjectREFR {
 public:
   DetectionState *RequestDetectionState(Actor *apTarget,
@@ -363,7 +363,7 @@ bool CombatAimController::IsTargetSeen() const {
     CombatTargetPtr sptarget(GetTarget());
     DetectionState *pdetectionState = 0;
     if (spattacker.pObject && sptarget.pObject)
-      pdetectionState = spattacker.pObject->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+      pdetectionState = spattacker.pObject->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_NORMAL);
     seen = !sptarget.pActor || (pdetectionState && IsRecent(pdetectionState->fLast360LOSTimeStamp));
   } else {
     seen = IsRecent(pCombatController->pCombatState->fTargetLastSeenTimeStamp);
@@ -389,7 +389,7 @@ public:
   NiRefObject handle;
 };
 class DetectionState;
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
+enum DETECTION_PRIORITY { DETECTION_PRIORITY_NONE = 0, DETECTION_PRIORITY_NORMAL = 3 };
 class Actor : public TESObjectREFR {
 public:
   DetectionState *RequestDetectionState(Actor *apTarget,
@@ -494,7 +494,7 @@ bool CombatAimController::GetTargetLastSeenLocation(NiPoint3 &arLocation) const 
     CombatTargetPtr sptarget(GetTarget());
     if (attacker && sptarget.pObject) {
       DetectionState *state =
-          attacker->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_HIGH);
+          attacker->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_NORMAL);
       if (!sptarget.pActor || (state && IsRecent(state->fLast360LOSTimeStamp))) {
         const NiPoint3 &loc = state ? state->Last360LOSLocation
                                     : *(NiPoint3 *)((char *)sptarget.pObject + 0xd0);

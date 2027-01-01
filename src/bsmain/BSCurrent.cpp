@@ -218,9 +218,9 @@ public:
     enum TYPE
     {
         TYPE_NONE,
-        TYPE_ONE,
-        TYPE_TWO,
-        TYPE_THREE
+        TYPE_TARGET_INFO,
+        TYPE_SESSION_NEW,
+        TYPE_REQUEST_FPS
     };
 
     Action(const Velocities& arVelocities, const __m128& arValue0, const __m128& arValue1, TYPE aeType);
@@ -237,14 +237,14 @@ Action::Action(const Velocities& arVelocities, const __m128& arValue0, const __m
     case TYPE_NONE:
         ParamA[0] = ZeroC;
         break;
-    case TYPE_ONE:
+    case TYPE_TARGET_INFO:
         ParamA[0] = arValue0;
         break;
-    case TYPE_TWO:
+    case TYPE_SESSION_NEW:
         ParamA[0] = arValue0;
         ParamA[1] = arValue1;
         break;
-    case TYPE_THREE:
+    case TYPE_REQUEST_FPS:
         ParamA[0] = arValue0;
         ParamA[1] = arValue1;
         break;

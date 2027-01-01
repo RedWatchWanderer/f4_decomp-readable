@@ -810,7 +810,7 @@ struct NearbyActor {
   float distanceSquared;
 };
 extern NearbyActor ActorRelativeToPlayer_ActorsA[][64];
-enum PLAYER_ACTION : int { kNoAction = 0 };
+enum PLAYER_ACTION : int { PLAYER_ACTION_NONE = 0 };
 class TESIdleForm;
 // Priorities, behaviors, idle IDs and dialogue codes pass as 32-bit integers.
 extern bool AIProcess_GetGreetingFlag(AIProcess const *self);
@@ -862,7 +862,7 @@ static inline unsigned CollectNearby(ActorHandle *out, unsigned capacity, float 
 // src: PC_PDB_2019 0x140f11a30
 void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
                            float &fPlayerActionCommentTimer, float fPlayerKnockObjectCommentTimer) {
-  if (eAction == kNoAction)
+  if (eAction == PLAYER_ACTION_NONE)
     return;
   int subtype = 0;
   Actor *ptalk = 0;
@@ -928,7 +928,7 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
             AIProcess_SetPlayerActionReactionType(pprocess, eAction);
             AIProcess_SetPickNewIdle(pprocess, true);
             AIProcess_SetupSpecialIdle(pprocess, *actor, DO_ACTION_IDLE, 0, true, 0);
-            AIProcess_SetPlayerActionReactionType(pprocess, kNoAction);
+            AIProcess_SetPlayerActionReactionType(pprocess, PLAYER_ACTION_NONE);
           }
           break;
         }

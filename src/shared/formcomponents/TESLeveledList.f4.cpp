@@ -1301,9 +1301,9 @@ struct INSTANCE_FILTER {
 
 
 enum LeveledListAllBelowForce {
-    LL_ALL_BELOW_DEFAULT = 0,
-    LL_ALL_BELOW_FORCE = 1,
-    LL_ALL_BELOW_SHIFT_UP = 2
+    DEFAULT = 0,
+    ALWAYS = 1,
+    SHIFT_UP = 2
 };
 
 struct KeywordChanceFunctor {
@@ -1437,7 +1437,7 @@ void TESLeveledList::CalculateCurrentForm(
     }
 
     int iminlevel = iMaxLevel;
-    if ((GetCalcAllBelow() && aeAllBelowForce == LL_ALL_BELOW_DEFAULT) || aeAllBelowForce == LL_ALL_BELOW_FORCE) {
+    if ((GetCalcAllBelow() && aeAllBelowForce == DEFAULT) || aeAllBelowForce == ALWAYS) {
         int iMaxDiff = GetMaxLevelDifference();
         if (iMaxDiff) {
             iminlevel = asLevel - iMaxDiff;
@@ -1446,7 +1446,7 @@ void TESLeveledList::CalculateCurrentForm(
         }
     }
 
-    bool bShiftUp = (aeAllBelowForce == LL_ALL_BELOW_SHIFT_UP);
+    bool bShiftUp = (aeAllBelowForce == SHIFT_UP);
     unsigned int uiFirstIndex = static_cast<unsigned int>(-1);
     bool bDone = false;
     int iLastLevel = 0;

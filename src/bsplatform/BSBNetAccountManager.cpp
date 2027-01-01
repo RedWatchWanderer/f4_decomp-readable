@@ -188,7 +188,7 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
@@ -449,7 +449,7 @@ struct FixedStringArg {
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSLegalDocument;
 
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>&)> LocalFn;
@@ -641,7 +641,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -744,7 +744,7 @@ void BSBNetAccountManager::OnListLegalDocuments(uint64_t aOperationId,
     if (prequest) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSLegalDocument, BSTArrayHeapAllocator> documentList;
-      if (aspResult.get() && eresult == BNETRESULT_OK) {
+      if (aspResult.get() && eresult == BNET_SUCCESS) {
         for (bnet::LegalDocument* it = aspResult.get()->begin(); it != aspResult.get()->end(); ++it)
           documentList.push_back(BSLegalDocument(*it));
         DocumentLess compare = DocumentLess();
@@ -780,7 +780,7 @@ class User;
 
 namespace BSPlatform {
 
-enum BNetResult { kResultOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase
 {
@@ -835,7 +835,7 @@ void BSBNetAccountManager::OnAcceptLegalDocument(unsigned __int64 aOperationId, 
             dynamic_cast<BSAsyncRequest<std::function<void (BNetResult, unsigned __int64)> >*>(prequestBase);
         if (prequest)
         {
-            BNetResult eresult = kResultOk;
+            BNetResult eresult = BNET_SUCCESS;
             if (!abResult || aeErrorCode)
                 eresult = GetBNetResult(aeErrorCode);
             if (prequest->callback)
@@ -888,7 +888,7 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -985,7 +985,7 @@ void BSBNetAccountManager::OnListEntitlements(uint64_t aOperationId,
     if (prequest) {
       BNetResult eresult = GetBNetResult(aeErrorCode);
       BSTArray<BSEntitlement, BSTArrayHeapAllocator> entitlementsList;
-      if (aspResult.get() && eresult == BNETRESULT_OK) {
+      if (aspResult.get() && eresult == BNET_SUCCESS) {
         for (bnet::Entitlements::Item* it = aspResult.get()->begin(); it != aspResult.get()->end(); ++it)
           entitlementsList.push_back(BSEntitlement(*it));
       }
@@ -1085,7 +1085,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSLegalDocument;
@@ -1105,7 +1105,7 @@ void BSBNetAccountManager::GetLegalDocumentsListSyncCallback(BNetResult aeResult
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apDocumentListOut && aeResult == kBNetResult_Success)
+    if (apDocumentListOut && aeResult == BNET_SUCCESS)
         arDocumentList.CopyTo(*apDocumentListOut);
 }
 
@@ -1135,7 +1135,7 @@ namespace BSPlatform {
 
 enum BNetResult
 {
-    kBNetResult_Success = 0
+    BNET_SUCCESS = 0
 };
 
 class BSEntitlement;
@@ -1155,7 +1155,7 @@ void BSBNetAccountManager::GetEntitlementsListSyncCallback(BNetResult aeResult, 
 {
     if (apResultOut)
         *apResultOut = aeResult;
-    if (apEntitlementsListOut && aeResult == kBNetResult_Success)
+    if (apEntitlementsListOut && aeResult == BNET_SUCCESS)
         arEntitlementsList.CopyTo(*apEntitlementsListOut);
 }
 
@@ -5383,7 +5383,7 @@ struct Member08 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSEntitlement;
 class BSAsyncRequestBase {
 public:
@@ -5462,7 +5462,7 @@ struct Member08 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSLegalDocument;
 class BSAsyncRequestBase {
 public:
@@ -13284,7 +13284,7 @@ namespace BSPlatform
 {
 enum BNetResult
 {
-    BNetResult_Unknown = 0
+    BNET_SUCCESS = 0
 };
 }
 
@@ -13311,7 +13311,7 @@ void std_Func_impl_Do_call_lambda_fb41d256(LambdaStorage* obj, BSPlatform::BNetR
     obj->_Callee__Object_eresult;
     const char* fourth = *_V3;
     *obj->_Callee__Object_eresult = (int)value;
-    if (value == BSPlatform::BNetResult_Unknown)
+    if (value == BSPlatform::BNET_SUCCESS)
     {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(obj->_Callee__Object_arEmailAddressOut, third, 0);
         BSStringT_char_1_DynamicMemoryManagementPol_Set(obj->_Callee__Object_arCountryCodeOut, fourth, 0);

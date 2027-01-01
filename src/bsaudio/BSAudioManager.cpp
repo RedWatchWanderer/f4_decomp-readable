@@ -633,8 +633,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3722,8 +3722,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3862,8 +3862,8 @@ void BSAudioManager::HandleStopMovingSoundOnTarget(BSSoundMessage* apMsg)
         functor.pFadeTime = &uiflags;
         BSTHashMap<unsigned int, NiPointer<NiAVObject> >::iterator it = MovingRefrMap.begin();
         BSTHashMap<unsigned int, NiPointer<NiAVObject> >::iterator itEnd = MovingRefrMap.end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
         {
             eResult = functor(it.pCur->key, it.pCur->value);
         }
@@ -8090,7 +8090,7 @@ namespace BSContainer
     enum ForEachResult
     {
         kContinue = 0,
-        kStop = 1,
+        Continue = 1,
     };
 }
 
@@ -8200,7 +8200,7 @@ void BSTScatterTableBase<BSTScatterTableTraits<Key, Value, Storage, HashPolicy, 
 {
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
-        if (aFunctor(it->kKey, it->kValue) == BSContainer::kStop)
+        if (aFunctor(it->kKey, it->kValue) == BSContainer::Continue)
             break;
     }
 }
@@ -8586,8 +8586,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8700,8 +8700,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -8782,7 +8782,7 @@ struct FindSoundByIDFunctor
         const unsigned __int64 uiID = (static_cast<unsigned __int64>(arpSound->uiIDHigh) << 32) | arpSound->uiIDLow;
         if (uiID == ulsearchHash && !(arpSound->uiFlags & 1))
             pplayingSound = arpSound;
-        return pplayingSound ? BSContainer::kStop : BSContainer::kContinue;
+        return pplayingSound ? BSContainer::Stop : BSContainer::Continue;
     }
     const unsigned __int64& ulsearchHash;
     BSGameSound*& pplayingSound;
@@ -8858,8 +8858,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -8868,7 +8868,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -8909,7 +8909,7 @@ struct ResetVolumes9a9c7dad {
     BSContainer::ForEachResult operator()(uint32_t& id, BSGameSound*& sound)
     {
         sound->BSGameSound_SetVolume(sound->fCurrentVolume);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8932,8 +8932,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_9a9c7dad<ResetV
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -8954,8 +8954,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -9068,8 +9068,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -9147,7 +9147,7 @@ struct FlagSoundsOfOwnerFunctor
     {
         if (arpSound->pOwner == pmodel)
             arpSound->uiFlags |= 0x8000;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     const void* const& pmodel;
 };

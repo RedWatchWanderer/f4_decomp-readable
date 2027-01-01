@@ -92,9 +92,9 @@ namespace BSScript
             BOOL = 5,
             VAR = 6,
             STRUCT = 7,
-            ARRAY_START = 10,
+            ARRAY_TYPE_START = 10,
             ARRAY_OBJECT = 11,
-            ARRAY_END = 17,
+            ARRAY_STRUCT = 17,
             COMPLEX_START = 18
         };
 
@@ -109,7 +109,7 @@ namespace BSScript
         bool IsArray() const
         {
             unsigned int uiType = (unsigned int)uData.uiRawType;
-            return (uiType - ARRAY_OBJECT <= (unsigned int)(ARRAY_END - ARRAY_OBJECT)) || (uiType >= COMPLEX_START && (uData.uiRawType & 1) != 0);
+            return (uiType - ARRAY_OBJECT <= (unsigned int)(ARRAY_STRUCT - ARRAY_OBJECT)) || (uiType >= COMPLEX_START && (uData.uiRawType & 1) != 0);
         }
 
         bool operator!=(const TypeInfo& arOther) const { return uData.uiRawType != arOther.uData.uiRawType; }
@@ -124,8 +124,8 @@ namespace BSScript
                     uData.uiRawType &= ~1ULL;
                 else
                 {
-                    if (uiType - ARRAY_OBJECT <= (unsigned int)(ARRAY_END - ARRAY_OBJECT))
-                        uiType -= ARRAY_START;
+                    if (uiType - ARRAY_OBJECT <= (unsigned int)(ARRAY_STRUCT - ARRAY_OBJECT))
+                        uiType -= ARRAY_TYPE_START;
                     uData.eRawType = (RawType)uiType;
                 }
             }

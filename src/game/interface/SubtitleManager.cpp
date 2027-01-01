@@ -463,7 +463,7 @@ void ArrayQuickSortRecursive_SubtitleInfo(SortedRange* range, void* items, unsig
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390 {
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::ForEach<<lambda_28f1639018a5d2e442513a87856fbc6f> >
 // src: PC_PDB_2019 0x1412b4380
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 template <int A, int B> class BSUntypedPointerHandle
 {
@@ -491,11 +491,11 @@ public:
     T* end() const { return size == 0 ? NULL : (T*)data + size; }
     template <class F> BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (T* it = begin(), *last = end(); it != last; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         }
         return result;

@@ -298,7 +298,7 @@ public:
 };
 
 enum FilterType {
-    Filter_DisplacementMap = 0
+    Filter_Blur = 0
 };
 
 class Filter : public RefCountBase<Filter, 2> {
@@ -1231,7 +1231,7 @@ namespace Scaleform
     {
         enum FilterType
         {
-            Filter_None,
+            Filter_Blur,
             Filter_CacheAsBitmap = 11
         };
 
@@ -1438,7 +1438,7 @@ namespace Scaleform
     {
         enum FilterType
         {
-            Filter_None,
+            Filter_Blur,
             Filter_CacheAsBitmap = 11
         };
 

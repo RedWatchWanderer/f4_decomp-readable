@@ -328,9 +328,9 @@ public:
 class IFunction : public RefCount {
 public:
     enum CallResult {
-        kCallDone = 0,
-        kCallWaiting = 2,
-        kCallFailed = 4
+        CR_COMPLETED = 0,
+        CR_INPROGRESS = 2,
+        CR_FAILED_ABORT = 4
     };
 
     virtual void unk00();
@@ -406,7 +406,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
                                                bool abInScriptTasklet) const
 {
     MemoryContextScope context(0x12);
-    CallResult eresult = kCallFailed;
+    CallResult eresult = CR_FAILED_ABORT;
     char serrorStr[1024];
     char serrorText[1024];
 
@@ -419,7 +419,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
             const uint32_t uistackID = apStack->uiStackID;
             if (bLatent) {
                 BSScript_Internal_VirtualMachine_SetWaitingForLatent(&arkVM, uistackID);
-                eresult = kCallWaiting;
+                eresult = CR_INPROGRESS;
                 bool bstarted = Unk16(knonConstSelf, arkVM, uistackID, kretVal, pframe);
                 if (bstarted) {
                     bstarted = kretVal.IsTrue();
@@ -433,7 +433,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
                     arkVM.ReturnFromLatent(uistackID, *BSScript_Variable_QNoneValue());
                 }
             } else if (Unk16(knonConstSelf, arkVM, uistackID, kretVal, pframe)) {
-                eresult = kCallDone;
+                eresult = CR_COMPLETED;
                 apStack->kReturnValue = kretVal;
             } else {
                 BSsprintf_char_uint64(serrorStr, 1024, "Unable to call %s - no native object bound to the script object, or object is of incorrect type", BSFixedString_QString(&sName));

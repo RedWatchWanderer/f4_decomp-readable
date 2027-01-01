@@ -196,7 +196,7 @@ HUDMessagesModel::HUDMessagesModel()
 namespace ns_HUDMessagesModel_ProcessEvent_HUDInventoryChangeMessageEvent {
 enum BSEventNotifyControl
 {
-    kEventNotifyContinue = 0
+    Continue = 0
 };
 
 struct TESBoundObject;
@@ -291,7 +291,7 @@ BSEventNotifyControl HUDMessagesModel::ProcessEvent(
         }
     }
 
-    return kEventNotifyContinue;
+    return Continue;
 }
 }   // namespace ns_HUDMessagesModel_ProcessEvent_HUDInventoryChangeMessageEvent
 
@@ -3401,8 +3401,8 @@ int HasHUDMessagesEventSink_ReceiveEvent(BSTValueEventSinkHasHUDMessages* sink,
 namespace ns_BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3453,7 +3453,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent 
         BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ProcessEvent
 
@@ -3461,8 +3461,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent 
 namespace ns_BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3513,7 +3513,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowHUDMessageEvent >::ProcessE
         BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent->~EventSource();
         BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ProcessEvent
 

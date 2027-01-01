@@ -4344,9 +4344,9 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 // Locks a bhkWorld for the lifetime of the object, unless this thread already holds it.
 struct bhkWorldLockScope {
     enum Mode {
-        MODE_READ = 0,
+        MODE_IDLE = 0,
         MODE_WRITE = 1,
-        MODE_NONE = 2
+        MODE_COMPARE = 2
     };
 
     bhkWorldLockScope(bhkWorld* world) : world(world), mode(MODE_WRITE)
@@ -4356,14 +4356,14 @@ struct bhkWorldLockScope {
                 hknpBSWorld_markForWrite(world);
         } else {
             this->world = 0;
-            mode = MODE_NONE;
+            mode = MODE_COMPARE;
         }
     }
 
     ~bhkWorldLockScope()
     {
         if (world) {
-            if (mode == MODE_READ)
+            if (mode == MODE_IDLE)
                 hknpBSWorld_unmarkForRead(world);
             else
                 hknpBSWorld_unmarkForWrite(world);

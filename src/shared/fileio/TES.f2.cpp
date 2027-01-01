@@ -884,7 +884,7 @@ void TES::InitFadeOutMultipliers()
 // @f4 0x140102f80  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESWorldSpace;
@@ -939,9 +939,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachAttachedCell(const F& arFunc, TESObjectCELL* apStartCell)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
-            for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (unsigned int x = 0; x < uiDimension && result == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < uiDimension && result == BSContainer::Continue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
@@ -1048,7 +1048,7 @@ BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesForAll
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pCell)
         result = TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(pCell, rFunc);
     return result;
@@ -1070,7 +1070,7 @@ template <class F> struct ForEachCellInBoundsFunctor
 
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         float fCellX;
         float fCellY;
         pCell->GetWorldXandY(fCellX, fCellY);
@@ -1097,7 +1097,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
         eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (eres == BSContainer::kContinue)
+        if (eres == BSContainer::Continue)
             eres = arFunc(GetSkyCell());
     }
     return eres;
@@ -1110,7 +1110,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103170  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESWorldSpace;
@@ -1165,9 +1165,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachAttachedCell(const F& arFunc, TESObjectCELL* apStartCell)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
-            for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (unsigned int x = 0; x < uiDimension && result == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < uiDimension && result == BSContainer::Continue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
@@ -1274,7 +1274,7 @@ BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesForAll
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pCell)
         result = TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(pCell, rFunc);
     return result;
@@ -1296,7 +1296,7 @@ template <class F> struct ForEachCellInBoundsFunctor
 
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         float fCellX;
         float fCellY;
         pCell->GetWorldXandY(fCellX, fCellY);
@@ -1323,7 +1323,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
         eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (eres == BSContainer::kContinue)
+        if (eres == BSContainer::Continue)
             eres = arFunc(GetSkyCell());
     }
     return eres;
@@ -1336,7 +1336,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103360  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESWorldSpace;
@@ -1391,9 +1391,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachAttachedCell(const F& arFunc, TESObjectCELL* apStartCell)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
-            for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (unsigned int x = 0; x < uiDimension && result == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < uiDimension && result == BSContainer::Continue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
@@ -1500,7 +1500,7 @@ BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfAnyB
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pCell)
         result = TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(pCell, rFunc);
     return result;
@@ -1522,7 +1522,7 @@ template <class F> struct ForEachCellInBoundsFunctor
 
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         float fCellX;
         float fCellY;
         pCell->GetWorldXandY(fCellX, fCellY);
@@ -1549,7 +1549,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
         eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (eres == BSContainer::kContinue)
+        if (eres == BSContainer::Continue)
             eres = arFunc(GetSkyCell());
     }
     return eres;
@@ -1562,7 +1562,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103550  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESWorldSpace;
@@ -1617,9 +1617,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachAttachedCell(const F& arFunc, TESObjectCELL* apStartCell)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
-            for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (unsigned int x = 0; x < uiDimension && result == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < uiDimension && result == BSContainer::Continue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
@@ -1726,7 +1726,7 @@ BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfAnyB
 template <>
 inline BSContainer::ForEachResult ClosestByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pCell)
         result = TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(pCell, rFunc);
     return result;
@@ -1748,7 +1748,7 @@ template <class F> struct ForEachCellInBoundsFunctor
 
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         float fCellX;
         float fCellY;
         pCell->GetWorldXandY(fCellX, fCellY);
@@ -1775,7 +1775,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
         eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (eres == BSContainer::kContinue)
+        if (eres == BSContainer::Continue)
             eres = arFunc(GetSkyCell());
     }
     return eres;
@@ -1788,7 +1788,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103740  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESWorldSpace;
@@ -1843,9 +1843,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachAttachedCell(const F& arFunc, TESObjectCELL* apStartCell)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
-            for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (unsigned int x = 0; x < uiDimension && result == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < uiDimension && result == BSContainer::Continue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
@@ -1952,7 +1952,7 @@ BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfBase
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pCell)
         result = TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(pCell, rFunc);
     return result;
@@ -1974,7 +1974,7 @@ template <class F> struct ForEachCellInBoundsFunctor
 
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         float fCellX;
         float fCellY;
         pCell->GetWorldXandY(fCellX, fCellY);
@@ -2001,7 +2001,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
         eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (eres == BSContainer::kContinue)
+        if (eres == BSContainer::Continue)
             eres = arFunc(GetSkyCell());
     }
     return eres;
@@ -2014,7 +2014,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103930  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class TESWorldSpace;
@@ -2069,9 +2069,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachAttachedCell(const F& arFunc, TESObjectCELL* apStartCell)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
-            for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (unsigned int x = 0; x < uiDimension && result == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < uiDimension && result == BSContainer::Continue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
@@ -2178,7 +2178,7 @@ BSContainer::ForEachResult TESObjectCELL_ForEachReference_FilterReferencesOfBase
 template <>
 inline BSContainer::ForEachResult CollectByRadiusFunc::operator()(TESObjectCELL* pCell) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (pCell)
         result = TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_FindClosestReference(pCell, rFunc);
     return result;
@@ -2200,7 +2200,7 @@ template <class F> struct ForEachCellInBoundsFunctor
 
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         float fCellX;
         float fCellY;
         pCell->GetWorldXandY(fCellX, fCellY);
@@ -2227,7 +2227,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
         float fMinY = arAABBCenter.y - afHalfWidth;
         float fMaxY = arAABBCenter.y + afHalfWidth;
         eres = pGridCellA->ForEachAttachedCell(ForEachCellInBoundsFunctor<F>(arFunc, fMinX, fMaxX, fMinY, fMaxY), 0);
-        if (eres == BSContainer::kContinue)
+        if (eres == BSContainer::Continue)
             eres = arFunc(GetSkyCell());
     }
     return eres;
@@ -2297,7 +2297,7 @@ public:
         return *this;
     }
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 namespace {
 struct FindClosestReference {
     NiPoint3 Center;
@@ -2309,7 +2309,7 @@ struct FindClosestReference {
             const_cast<FindClosestReference*>(this)->fClosestDistSqr = distance;
             *pClosest = aspRef;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 template<class T> struct FilterReferencesForAllKeywordsOfSet {
@@ -2322,7 +2322,7 @@ template<class T> struct FilterReferencesForAllKeywordsOfSet {
 // src: PC_PDB_2019 0x140107450
 template<> BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet<FindClosestReference>::operator()(NiPointer<TESObjectREFR>& aspRef) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (aspRef.m_pObject)
     {
         bool bhasall = true;
@@ -2378,7 +2378,7 @@ public:
 
 template<class T> class NiPointer { public: T* m_pObject; };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 namespace {
 struct CollectReferences;
 template<class T> struct FilterReferencesForAllKeywordsOfSet;
@@ -2401,7 +2401,7 @@ extern BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet_CollectRef
 // src: PC_PDB_2019 0x1401077c0
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     float fdistSqr = FLT_MAX;
     if (apRef)
         fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)
@@ -2513,7 +2513,7 @@ public:
 
 template<class T> class NiPointer { public: T* m_pObject; };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 namespace {
 
@@ -2555,7 +2555,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
 {
 
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
 
     float fdistSqr = FLT_MAX;
 
@@ -2689,7 +2689,7 @@ public:
 
 template<class T> class NiPointer { public: T* m_pObject; };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 namespace {
 
@@ -2731,7 +2731,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
 {
 
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
 
     float fdistSqr = FLT_MAX;
 
@@ -2865,7 +2865,7 @@ public:
 
 template<class T> class NiPointer { public: T* m_pObject; };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 namespace {
 
@@ -2907,7 +2907,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
 {
 
-    BSContainer::ForEachResult eres = BSContainer::kContinue;
+    BSContainer::ForEachResult eres = BSContainer::Continue;
 
     float fdistSqr = FLT_MAX;
 
@@ -2995,7 +2995,7 @@ public:
     OBJ_REFR data;
 };
 template<class T> class NiPointer { public: T* m_pObject; };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 namespace {
 struct FindClosestReference;
 template<class T> struct FilterReferencesOfBaseObject {
@@ -3019,7 +3019,7 @@ extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR*);
 extern BSContainer::ForEachResult FindClosestReference_operator_call(const FindClosestReference*, NiPointer<TESObjectREFR>&);
 template<> __forceinline BSContainer::ForEachResult KeywordFilter::operator()(NiPointer<TESObjectREFR> spref) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     TESObjectREFR* ref = spref.m_pObject;
     NiPointer<TESObjectREFR> copy = { ref };
     if (ref) ref->IncRefCount();
@@ -3031,7 +3031,7 @@ template<> __forceinline BSContainer::ForEachResult KeywordFilter::operator()(Ni
 // src: PC_PDB_2019 0x1401080e0
 template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::operator()(TESObjectREFR* apRef) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     float fdistSqr = FLT_MAX;
     if (apRef)
         fdistSqr = bXYOnly ? SqrXYLength(apRef->data.Location - rCenter)

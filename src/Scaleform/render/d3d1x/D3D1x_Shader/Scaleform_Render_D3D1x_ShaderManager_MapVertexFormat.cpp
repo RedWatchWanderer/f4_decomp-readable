@@ -65,8 +65,8 @@ namespace Scaleform
                 enum ShaderVersion
                 {
                     ShaderVersion_D3D1xFL9X,
-                    ShaderVersion_D3D1xFL10X,
-                    ShaderVersion_D3D1xFL11X
+                    ShaderVersion_D3D1xFL93,
+                    ShaderVersion_D3D1xFL10X
                 };
             };
             struct VertexShaderDesc;
@@ -135,7 +135,7 @@ namespace Scaleform
                 floatPositionElements[i].Attribute = VET_None;
 
                 Base::MapVertexFormat(fill, &floatPositionFormat, single, batch, instanced,
-                                      (ShaderModel >= ShaderDesc::ShaderVersion_D3D1xFL11X ? MVF_HasInstancing : 0) | MVF_Align | MVF_EndianSwap);
+                                      (ShaderModel >= ShaderDesc::ShaderVersion_D3D1xFL10X ? MVF_HasInstancing : 0) | MVF_Align | MVF_EndianSwap);
             }
         }
     }

@@ -137,7 +137,7 @@ struct ActorValueChangedEvent {
 namespace Workshop {
 struct WorkshopModeEvent;
 }
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
@@ -202,5 +202,5 @@ PipboyWorkshopData::ProcessEvent(const ChangedEvent &arEvent,
       }
     }
   }
-  return kContinue;
+  return Continue;
 }

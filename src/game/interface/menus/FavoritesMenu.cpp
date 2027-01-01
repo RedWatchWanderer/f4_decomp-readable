@@ -545,7 +545,7 @@ namespace InventoryInterface
     };
 }
 
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 namespace BGSInventoryListEvent
 {
@@ -616,7 +616,7 @@ BSEventNotifyControl FavoritesManager::ProcessEvent(const BGSInventoryListEvent:
             }
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_FavoritesManager_ProcessEvent_BGSInventoryListEvent
 

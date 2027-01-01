@@ -49,7 +49,7 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 namespace BSCRC32 {
@@ -197,11 +197,11 @@ struct lambda_4d1281f606b1a74235cff0b5d9b32cf9 {
 BSContainer::ForEachResult lambda_4d1281f606b1a74235cff0b5d9b32cf9::operator()(
     const ObjectRefHandle& ahReceiver, SceneChannel::Handles& ahHandles) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (!(ahReceiver == arNewRcvrData.reference) &&
         (ahHandles.hMusic.GetSoundType_BSSoundHandle_IsValid() || ahHandles.hVoice.GetSoundType_BSSoundHandle_IsValid())) {
         // Q14: Set the iteration result before publishing synchronization.
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
         bsynced = true;
         bool bisPipboy = &arNewRcvrData == pPipboyReceiver;
         SceneChannel::Handles newHandles;

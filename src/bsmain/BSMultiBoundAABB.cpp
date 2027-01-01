@@ -340,7 +340,7 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class BSMultiBoundShape
 {
 public:
-    enum BSMBIntersectResult { None, Partial, ContainsTarget };
+    enum BSMBIntersectResult { BS_INTERSECT_NONE, BS_INTERSECT_PARTIAL, BS_INTERSECT_CONTAINSTARGET };
     virtual BSMBIntersectResult CheckBound(const NiBound&) const;
 private:
     unsigned char state[0x10];
@@ -376,8 +376,8 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundAABB::CheckBound(const NiBoun
     uint32_t innerFlags = XMVector4GreaterR(withinV, XMVectorZero());
     uint32_t outerFlags = XMVector4GreaterR(intersectV, XMVectorZero());
     if ((innerFlags & XM_CRMASK_CR6FALSE) != 0)
-        return ContainsTarget;
-    return (outerFlags & XM_CRMASK_CR6FALSE) != 0 ? Partial : None;
+        return BS_INTERSECT_CONTAINSTARGET;
+    return (outerFlags & XM_CRMASK_CR6FALSE) != 0 ? BS_INTERSECT_PARTIAL : BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundAABB_CheckBound_NiBound
 

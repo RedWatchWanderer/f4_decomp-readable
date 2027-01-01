@@ -771,7 +771,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 // @f4 0x1411f1020  game/ai/movement/StaticAvoidNodeManager.h:136
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1411f1020
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct Lambda { void* pCapture; };
 
@@ -803,7 +803,7 @@ public:
 
 template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& aFunctor)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     if (kAvoidNodes.size())
     {
         BSAutoLock<BSSpinLock> kLocker(Lock);

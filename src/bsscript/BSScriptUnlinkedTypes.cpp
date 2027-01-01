@@ -1807,7 +1807,7 @@ public:
 namespace BSContainer {
 
 enum class ForEachResult : unsigned int {
-    kContinue = 1,
+    Continue = 1,
 };
 
 }  // namespace BSContainer
@@ -1841,7 +1841,7 @@ BSContainer::ForEachResult UnlinkedTypes::CountInstructionInfo::operator()(ByteC
         totalSize += aArgument.GetBitStreamSize(firstArg, secondArg);
     }
     ++instructionIndex;
-    return BSContainer::ForEachResult::kContinue;
+    return BSContainer::ForEachResult::Continue;
 }
 
 }  // namespace BSScript
@@ -1982,8 +1982,8 @@ namespace BSScript
 namespace ns_BSScript_UnlinkedTypes_WriteInstructionsFunctor_operator_call_Argument {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }  // namespace BSContainer
 
@@ -2057,7 +2057,7 @@ struct WriteInstructionsFunctor : InstructionFunctor {  // src: PDB 1.10.155
 BSContainer::ForEachResult BSScript::UnlinkedTypes::WriteInstructionsFunctor::BSScript_UnlinkedTypes_WriteInstructionsFunctor_operator_call(
     const ByteCode::Argument* aArgument)
 {
-    BSContainer::ForEachResult result = BSContainer::kStop;
+    BSContainer::ForEachResult result = BSContainer::Stop;
 
     this->bValid = this->bValid && BSScript_ByteCode_Argument_WriteToStorage(aArgument, this->StringTable, this->rOutput);
 
@@ -2086,7 +2086,7 @@ BSContainer::ForEachResult BSScript::UnlinkedTypes::WriteInstructionsFunctor::BS
 
 done:
     ++this->uiCurArgument;
-    result = this->bValid ? BSContainer::kContinue : BSContainer::kStop;
+    result = this->bValid ? BSContainer::Continue : BSContainer::Stop;
     return result;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_WriteInstructionsFunctor_operator_call_Argument
@@ -2194,7 +2194,7 @@ extern "C" void BSScript_UnlinkedTypes_UnpackInstructionsFunctor_dtor(UnpackInst
 namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_operator_call_Opcode {
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1 }; // src: reasoned from the iteration callback
+    enum ForEachResult { Continue = 1 }; // src: reasoned from the iteration callback
 }
 
 
@@ -2324,7 +2324,7 @@ namespace UnlinkedTypes
         eCurOpcode = aeOpcode;
         uiCurArgument = 0;
         uiNumArguments = auiNumArguments;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 }
 }
@@ -2904,8 +2904,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2914,7 +2914,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2958,11 +2958,11 @@ BSContainer::ForEachResult BSTArray<BSScript::UnlinkedTypes::StructOrderInfo*, B
     BSContainer::ArrayElementDeleter<BSScript::UnlinkedTypes::StructOrderInfo>& functor)
 {
     for (BSScript::UnlinkedTypes::StructOrderInfo*& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            return BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_StructOrderInfo
 

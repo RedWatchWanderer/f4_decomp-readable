@@ -94,7 +94,7 @@ public:
     virtual void PathSlot20();
     virtual void PathSlot21();
     virtual void UpdateActivePath();
-    enum STATE { ActiveFirst = 1, ActiveLast = 4, Arrived, Failed, BUILT = 8 };
+    enum STATE { BUILDING = 1, PAUSED = 4, COMPLETED, FAILED, BUILT = 8 };
     ActorHandle hActor;
     STATE eState, eLastState;
     int eSpeed;
@@ -102,7 +102,7 @@ public:
     CombatPathController* spPathController;
     unsigned Flags;
     STATE GetState() const { return eState; }
-    bool IsActive() const { return eState >= ActiveFirst && eState <= ActiveLast; }
+    bool IsActive() const { return eState >= BUILDING && eState <= PAUSED; }
     void SetState(STATE);
     void UpdatePathControllers();
 };
@@ -174,12 +174,12 @@ void CombatCoveredPath::UpdateCoveredPath() {
     if (spCoveredPath->GetState() == BUILT && eState != BUILT) {
         if (!RequestSuppressiveFire(spSuppressiveFireBehavior) || spSuppressiveFireBehavior->CheckReady())
             BeginPath();
-    } else if (spCoveredPath->GetState() == Failed) {
+    } else if (spCoveredPath->GetState() == FAILED) {
         if (!RequestSuppressiveFire(spSuppressiveFireBehavior) || spSuppressiveFireBehavior->CheckReady()) {
             spCoveredPath = 0;
             BeginPath();
         }
-    } else if (spCoveredPath->GetState() == Arrived) {
+    } else if (spCoveredPath->GetState() == COMPLETED) {
         ResolvedActor spactor(hActor);
         Actor* actor = spactor.pObject;
         float delay;

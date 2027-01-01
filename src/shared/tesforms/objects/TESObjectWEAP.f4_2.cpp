@@ -127,7 +127,7 @@ public:
     TESRace* pFormRace;
 };
 
-enum DEFAULT_OBJECT { DEFAULT_OBJECT_0 };
+enum DEFAULT_OBJECT { DO_UNUSED01 };
 
 
 namespace WeaponUtils

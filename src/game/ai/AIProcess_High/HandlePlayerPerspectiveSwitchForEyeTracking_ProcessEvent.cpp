@@ -114,7 +114,7 @@ struct Event {
   unsigned perspective;
 };
 } // namespace FirstThirdPersonSwitch
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 namespace {
 class HandlePlayerPerspectiveSwitchForEyeTracking {
 public:
@@ -158,6 +158,6 @@ BSEventNotifyControl HandlePlayerPerspectiveSwitchForEyeTracking::ProcessEvent(
     } else
       EyeTrackingService_ChangePlayersEye(sp3rdPersonEye, spCamera);
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace

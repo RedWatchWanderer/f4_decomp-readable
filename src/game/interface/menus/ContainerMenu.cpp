@@ -700,8 +700,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -787,7 +787,7 @@ BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_7c9e9ead_oper
     }
     if (!bFound)
         tempInv->Add(arOldEntry);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenu_lambda_7c9e9ead_operator_call
 
@@ -808,8 +808,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -895,7 +895,7 @@ BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_418c70d6_oper
     }
     if (!bFound)
         tempInv->Add(arOldEntry);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ContainerMenu_lambda_418c70d6_operator_call
 
@@ -905,8 +905,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1040,7 +1040,7 @@ struct ContainerMenu_lambda_93da2d36_operator_call
 // <lambda_93da2d36e23b39daac013e5d6cc4ebb1>::operator() in ContainerMenu.cpp
 BSContainer::ForEachResult ContainerMenu_lambda_93da2d36_operator_call::operator()(const InventoryUserUIInterfaceEntry& arEntry) const
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
     if (pItem)
     {
@@ -1053,7 +1053,7 @@ BSContainer::ForEachResult ContainerMenu_lambda_93da2d36_operator_call::operator
                 reinterpret_cast<const ComponentArrayHeader*>(pMisc->pComponentDataA)->uiSize != 0)
             {
                 if (__this->TransferItem(arEntry, 0xFFFFFFFF, false) == ContainerMenu::TR_FAILED)
-                    eresult = BSContainer::kStop;
+                    eresult = BSContainer::Stop;
             }
         }
     }
@@ -1188,8 +1188,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1209,7 +1209,7 @@ struct lambda_ddaa98aa32d5d4bf21938e7fed09bc7a
 // src: PC_PDB_2019 0x141267460
 BSContainer::ForEachResult lambda_ddaa98aa32d5d4bf21938e7fed09bc7a::operator()(const BGSInventoryItem_Stack& arStack, uint32_t auiStackID) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     *uistackCount += static_cast<int32_t>(arStack.uiCount);
 
     if (pOwner->bFlag43d && !spdroppedItem->m_pObject)
@@ -2211,7 +2211,7 @@ namespace ns_BGSInventoryItem_ForEachStack_lambda_e684aac8 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct Stack {
 	char pad00[0x10];
@@ -2257,23 +2257,23 @@ struct BGSInventoryItem {
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
 ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
-	ForEachResult result = kContinue;
+	ForEachResult result = Continue;
 	Stack* s = apItem->spStackData;
 	do {
 		if (!s) break;
-		ForEachResult res = kContinue;
+		ForEachResult res = Continue;
 		const SmallArrayUInt16& indices = arFunctor.__this.usStackIndexA;
 		const uint16_t* pIndex = indices.uiUsingInternalBuffer ? indices.Buffer.InternalA : indices.Buffer.pExternal;
 		if (pIndex[arFunctor.uiourStackID] == arFunctor.uiitemStackID) {
 			res = ContainerMenu_lambda_ddaa98aa_operator_call(&arFunctor.arFunctor, *s, arFunctor.uiitemStackID);
 			++arFunctor.uiourStackID;
-			if (res == kContinue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
-				res = kStop;
+			if (res == Continue && arFunctor.uiourStackID == arFunctor.__this.usStackIndexA.size)
+				res = Stop;
 		}
 		++arFunctor.uiitemStackID;
 		result = res;
 		s = s->spNextStack;
-	} while (result == kContinue);
+	} while (result == Continue);
 	return result;
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_e684aac8

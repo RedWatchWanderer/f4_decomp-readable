@@ -22,7 +22,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -52,7 +52,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -316,7 +316,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -346,7 +346,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -664,7 +664,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -694,7 +694,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -911,7 +911,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -941,7 +941,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -1060,7 +1060,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -1090,7 +1090,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -1532,7 +1532,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -1562,7 +1562,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -1696,7 +1696,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -1716,7 +1716,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -2008,7 +2008,7 @@ public:
         kObject = 12,
         kClass = 13,
         kFunction = 14,
-        kNamespace = 15
+        kThunkFunction = 15
     };
 
     uint32_t Flags;
@@ -2023,7 +2023,7 @@ public:
 
     bool IsNull() const {
         KindType k = GetKind();
-        return ((k >= kObject && k <= kNamespace) || k == kString) && VObj == 0;
+        return ((k >= kObject && k <= kThunkFunction) || k == kString) && VObj == 0;
     }
 
     void* GetObject() const {
@@ -2916,7 +2916,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -2946,7 +2946,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -3657,7 +3657,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -3687,7 +3687,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -4210,7 +4210,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -4240,7 +4240,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -4836,7 +4836,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -4866,7 +4866,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -5498,7 +5498,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -5528,7 +5528,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -6555,7 +6555,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -6585,7 +6585,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -6802,7 +6802,7 @@ namespace AS3 {
 class Value {
 public:
     // src: reasoned (kinds 2 and 3 are int and uint; 9 is the last kind without a counted object)
-    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kThunkClosure = 9 };
+    enum KindType { kUndefined = 0, kInt = 2, kUInt = 3, kClassTraits = 9 };
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
@@ -6832,7 +6832,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunkClosure; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef()
@@ -7248,7 +7248,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -7272,7 +7272,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -10266,7 +10266,7 @@ public:
         kInt       = 2,
         kUInt      = 3,
         kNumber    = 4,
-        kThunkFunction = 9,
+        kClassTraits = 9,
         kString    = 10
     };
 
@@ -10339,7 +10339,7 @@ private:
     }
 
     bool IsRefCounted() const {
-        return GetKind() > kThunkFunction;
+        return GetKind() > kClassTraits;
     }
 
     bool IsWeakRef() const {
@@ -14885,8 +14885,8 @@ namespace Scaleform
             {
                 enum KeyType
                 {
-                    CSS_None = 0,
-                    CSS_Tag = 2,
+                    CSS_Tag = 0,
+                    CSS_None = 2,
                     CSS_Class = 1
                 };
 

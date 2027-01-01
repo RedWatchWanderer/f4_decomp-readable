@@ -34,15 +34,15 @@ namespace ns_CombatBehaviorContextGun_GetDesiredGunState {
 // The states a gun can be in.  // src: PC_PDB_2019 GUN_STATE (enumerator names not in the facts)
 enum GUN_STATE
 {
-    GUN_STATE_0 = 0,
-    GUN_STATE_1 = 1,
-    GUN_STATE_2 = 2,
-    GUN_STATE_3 = 3,
-    GUN_STATE_4 = 4,
-    GUN_STATE_5 = 5,
-    GUN_STATE_6 = 6,
-    GUN_STATE_7 = 7,
-    GUN_STATE_8 = 8
+    GUN_STATE_NONE = 0,
+    GUN_STATE_RELAXED = 1,
+    GUN_STATE_DOWN = 2,
+    GUN_STATE_ALERT = 3,
+    GUN_STATE_RELOADING = 4,
+    GUN_STATE_READY = 5,
+    GUN_STATE_SIGHTED = 6,
+    GUN_STATE_FIRING = 7,
+    GUN_STATE_FIRING_SIGHTED = 8
 };
 
 
@@ -182,7 +182,7 @@ extern float AITimer_fTimer;        // the AI timer's current time
 // src: PC_PDB_2019 0x14088f050
 GUN_STATE CombatBehaviorContextGun::GetDesiredGunState() const
 {
-    GUN_STATE eState = GUN_STATE_3;
+    GUN_STATE eState = GUN_STATE_ALERT;
 
     const char* pController = *reinterpret_cast<char* const*>(*reinterpret_cast<char* const*>(
         reinterpret_cast<const char*>(CombatBehaviorController_pCurrentThread) + 0x158) + 0x68);
@@ -209,7 +209,7 @@ GUN_STATE CombatBehaviorContextGun::GetDesiredGunState() const
         float fMaxAngle = (pAttacker->nGunState - 1 <= 2 ? fCombatRangedGunReadyHeadingAngleMin_uValue_str : fCombatRangedGunReadyHeadingAngleMax_uValue_str) * DEG_1_CombatBehaviorRangedGun;
         if (!(fdelta > fMaxAngle))
         {
-            eState = GUN_STATE_5;
+            eState = GUN_STATE_READY;
             pController = *reinterpret_cast<char* const*>(*reinterpret_cast<char* const*>(
                 reinterpret_cast<const char*>(CombatBehaviorController_pCurrentThread) + 0x158) + 0x68);
             const char* pCombatState = *reinterpret_cast<char* const*>(pController + 0x48);
@@ -229,7 +229,7 @@ GUN_STATE CombatBehaviorContextGun::GetDesiredGunState() const
                     const bool bSighted = pAttacker->nGunState == 6 || pAttacker->nGunState == 8;
                     float fDistance = bSighted ? fCombatRangedGunSightedDistanceMin_uValue_str : fCombatRangedGunSightedDistanceMax_uValue_str;
                     if (CombatUtilities_CalculateDistanceSquared_TESObjectREFR(pAttacker, sptarget.pObject) > fDistance * fDistance)
-                        eState = CombatPathUtilities_GetDesiredSpeed(pAttacker) < 4 ? GUN_STATE_6 : GUN_STATE_5;
+                        eState = CombatPathUtilities_GetDesiredSpeed(pAttacker) < 4 ? GUN_STATE_SIGHTED : GUN_STATE_READY;
                 }
             }
         }
@@ -429,7 +429,7 @@ struct ClipArray : BSScrapArrayAllocator, BSTArrayBase {
 
 class CombatAnimation {
 public:
-  enum ANIM { RELOAD = 26, Shuffle = 29 };
+  enum ANIM { RELOAD = 26, SHUFFLE = 29 };
   BGSActionData ActionData;
   ClipArray ClipData;
   unsigned eState;
@@ -501,7 +501,7 @@ void CombatBehaviorGunReloadBehindCover::Update() {
       displacement.y = start.y - attacker->data.Location.y;
       displacement.x = start.x - attacker->data.Location.x;
       NiPoint3A offset(displacement);
-      CombatMovementAnimation shuffleAnim(attacker, CombatAnimation::Shuffle, offset);
+      CombatMovementAnimation shuffleAnim(attacker, CombatAnimation::SHUFFLE, offset);
       if (roll(fCombatRangedGunReloadBehindCoverShuffleChance_uValue_str) &&
           shuffleAnim.FindAnimation(0, shuffleAnim.fMovementDistance, 0, DEG_180_CombatBehaviorRangedGun)) {
         controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;

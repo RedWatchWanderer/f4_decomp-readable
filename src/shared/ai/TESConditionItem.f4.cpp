@@ -15,16 +15,16 @@ enum ENUM_COMPARISON_CONDITION {};
 
 enum CONDITIONITEMOBJECT
 {
-    kObject_Target = 1,
-    kObject_RunOnRef,
-    kObject_CombatTarget,
-    kObject_LinkedRef,
-    kObject_AliasRef,
-    kObject_PackDataRef,
+    CIO_TARGET = 1,
+    CIO_REF,
+    CIO_COMBATTARGET,
+    CIO_LINKEDREF,
+    CIO_QUESTALIAS,
+    CIO_PACKDATA,
     CIO_EVENTDATA,
     CIO_COMMANDTARGET,
-    kObject_CameraRef,
-    kObject_KillerRef
+    CIO_EVENT_CAMERA_REF,
+    CIO_MY_KILLER
 };
 
 class TESConditionItem;
@@ -363,15 +363,15 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
 
     switch (Data.eObject)
     {
-    case kObject_Target:
+    case CIO_TARGET:
         pSubjectRef = pTargetRef;
         pTargetRef = aParamData.pActionRef;
         break;
-    case kObject_RunOnRef:
+    case CIO_REF:
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Data.hRunOnRef, sptempref);
         pSubjectRef = sptempref;
         break;
-    case kObject_CameraRef:
+    case CIO_EVENT_CAMERA_REF:
     {
         NiPointer<CameraObject> spCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera->unknown028;
         pSubjectRef = nullptr;
@@ -379,7 +379,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
             pSubjectRef = spCamera->unknown1a0;
         break;
     }
-    case kObject_CombatTarget:
+    case CIO_COMBATTARGET:
     {
         pTargetRef = pSubjectRef;
         NiPointer<Actor> spActor(pSubjectRef ? AsActor(pSubjectRef) : nullptr);
@@ -391,12 +391,12 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         }
         break;
     }
-    case kObject_LinkedRef:
+    case CIO_LINKEDREF:
         if (pSubjectRef)
             pSubjectRef = pSubjectRef->GetLinkedRef(Data.GetLinkedKeyword());
         pTargetRef = nullptr;
         break;
-    case kObject_AliasRef:
+    case CIO_QUESTALIAS:
     {
         pSubjectRef = nullptr;
         pTargetRef = nullptr;
@@ -408,7 +408,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         }
         break;
     }
-    case kObject_PackDataRef:
+    case CIO_PACKDATA:
     {
         NiPointer<TESObjectREFR> spref = pSubjectRef;
         pSubjectRef = nullptr;
@@ -453,7 +453,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
     case CIO_COMMANDTARGET:
         pSubjectRef = pPlayer_2->unknown0d28;
         break;
-    case kObject_KillerRef:
+    case CIO_MY_KILLER:
         if (Actor* pActor = AsActor(pSubjectRef))
         {
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pActor->hMyKiller, sptempref);

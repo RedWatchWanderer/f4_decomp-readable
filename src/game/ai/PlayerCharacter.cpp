@@ -12350,7 +12350,7 @@ enum DifficultyLevel
 {
     DIFFICULTY_VERY_EASY = 0,
     DIFFICULTY_VERY_HARD = 4,
-    DIFFICULTY_HARDEST = 5,
+    DIFFICULTY_SURVIVAL = 5,
     DIFFICULTY_HIGH = 6,
 };
 
@@ -12363,7 +12363,7 @@ private:
 
 // PlayerCharacter::ConstrainDifficultyLevel, with the survival flag passed in.
 // Q14: the clamped value goes into a separate result, the parameter itself is only read: the survival mapping then
-// tests a value of its own, which keeps the `>= DIFFICULTY_HARDEST` test on the bump-down path.
+// tests a value of its own, which keeps the `>= DIFFICULTY_SURVIVAL` test on the bump-down path.
 inline int ConstrainDifficulty(int aiDifficulty, bool abTrueSurvival)
 {
     int iResult;
@@ -12373,8 +12373,8 @@ inline int ConstrainDifficulty(int aiDifficulty, bool abTrueSurvival)
         iResult = DIFFICULTY_VERY_EASY;
     else
         iResult = aiDifficulty;
-    if (iResult >= DIFFICULTY_HARDEST)
-        iResult = abTrueSurvival ? DIFFICULTY_HIGH : DIFFICULTY_HARDEST;
+    if (iResult >= DIFFICULTY_SURVIVAL)
+        iResult = abTrueSurvival ? DIFFICULTY_HIGH : DIFFICULTY_SURVIVAL;
     return iResult;
 }
 
@@ -13337,16 +13337,16 @@ void PlayerCharacter::ReAddLights()
 // @f4 0x140eb1560  game/ai/PlayerCharacter.cpp:12629
 namespace ns_PlayerCharacter_OnPlayerAction {
 enum DEFAULT_OBJECT {
-    kActionLeftAttack = 0x21,
-    kActionRightAttack = 0x25,
-    kActionRightRelease = 0x27,
-    kActionLeftPowerAttack = 0x3a,
-    kActionRightPowerAttack = 0x3b,
-    kActionDualPowerAttack = 0x3c,
-    kActionReload = 0x6c,
-    kActionFireSingle = 0x71,
-    kActionFireCharge = 0x72,
-    kActionFireAuto = 0x74
+    DO_ACTION_LEFTATTACK = 0x21,
+    DO_ACTION_RIGHTATTACK = 0x25,
+    DO_ACTION_RIGHTRELEASE = 0x27,
+    DO_ACTION_LEFT_POWER_ATTACK = 0x3a,
+    DO_ACTION_RIGHT_POWER_ATTACK = 0x3b,
+    DO_ACTION_DUAL_POWER_ATTACK = 0x3c,
+    DO_ACTION_RELOAD = 0x6c,
+    DO_ACTION_FIRESINGLE = 0x71,
+    DO_ACTION_FIRECHARGE = 0x72,
+    DO_ACTION_FIREAUTO = 0x74
 };
 enum PLAYER_ACTION {};
 enum ATTACK_STATE_ENUM {};
@@ -13433,26 +13433,26 @@ extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // src: PC_PDB_2019 0x140eb1560
 void PlayerCharacter::OnPlayerAction(DEFAULT_OBJECT aeAction, TESActionData* apActionData) {
-    bool secondary = aeAction == kActionLeftAttack || aeAction == kActionLeftPowerAttack;
+    bool secondary = aeAction == DO_ACTION_LEFTATTACK || aeAction == DO_ACTION_LEFT_POWER_ATTACK;
     BGSEquipIndex index(static_cast<unsigned char>(secondary));
     BGSObjectInstanceT<TESObjectWEAP> weapon = GetCurrentWeapon(index);
     int type = weapon.pObject ? weapon.pObject->WeaponData.eType : 0;
     switch (aeAction) {
-    case kActionLeftPowerAttack:
-    case kActionRightPowerAttack:
-    case kActionDualPowerAttack:
+    case DO_ACTION_LEFT_POWER_ATTACK:
+    case DO_ACTION_RIGHT_POWER_ATTACK:
+    case DO_ACTION_DUAL_POWER_ATTACK:
         if (GetAttackState(BGSEquipIndex_DEFAULT) == 6)
             BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(this, 0, 3, 27, false, -1.0f);
-    case kActionLeftAttack:
-    case kActionRightAttack:
+    case DO_ACTION_LEFTATTACK:
+    case DO_ACTION_RIGHTATTACK:
         if (GetAttackState(BGSEquipIndex_DEFAULT) >= 1 && GetAttackState(BGSEquipIndex_DEFAULT) <= 2 &&
-            ((weapon.pObject && weapon.pObject->IsMelee()) || (type == 0 && aeAction == kActionRightAttack))) {
+            ((weapon.pObject && weapon.pObject->IsMelee()) || (type == 0 && aeAction == DO_ACTION_RIGHTATTACK))) {
             TESObjectREFR* target = apActionData->spTargetRef;
             VATS* vats = BSTSingletonSDMBase_pinstanceS_VATS;
             vats->ProcessAttack(BSFixedString_QLength(&apActionData->TargetAnimEvent) != 0, target);
         }
         break;
-    case kActionRightRelease:
+    case DO_ACTION_RIGHTRELEASE:
         if (weapon.pObject && weapon.pObject->IsGun()) {
             if (!methods->IsInCombat(this))
                 AddPlayerAction(static_cast<PLAYER_ACTION>(3), 0);
@@ -13463,16 +13463,16 @@ void PlayerCharacter::OnPlayerAction(DEFAULT_OBJECT aeAction, TESActionData* apA
             WeaponAttack_QEventSource().Notify(event);
         }
         break;
-    case kActionFireSingle:
-    case kActionFireCharge:
-    case kActionFireAuto:
+    case DO_ACTION_FIRESINGLE:
+    case DO_ACTION_FIRECHARGE:
+    case DO_ACTION_FIREAUTO:
         if (weapon.pObject) {
             BSTSingletonSDMBase_pinstanceS_VATS->ProcessAttack(false, 0);
             WeaponAttack::Event event = {weapon.pObject};
             WeaponAttack_QEventSource().Notify(event);
         }
         break;
-    case kActionReload:
+    case DO_ACTION_RELOAD:
         if (weapon.pObject)
             pCurrentProcess->SetupFireSounds(*this, weapon, BGSEquipIndex_DEFAULT);
         break;
@@ -15019,7 +15019,7 @@ extern float fAICommentTimeWindow_uValue_str;
 
 enum PLAYER_ACTION {
     kNoPlayerAction = 15,
-    kUnusedPlayerAction = 16
+    PLAYER_ACTION_INVALID_MARKER = 16
 };
 
 struct PlayerActionObject {
@@ -15061,9 +15061,9 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apA
     while (ecurr < kNoPlayerAction) {
         if (ecurr == aeAction) {
             if (eMostRecentAction == ecurr) {
-                eMostRecentAction = entry.eNext == kUnusedPlayerAction ? kNoPlayerAction : entry.eNext;
+                eMostRecentAction = entry.eNext == PLAYER_ACTION_INVALID_MARKER ? kNoPlayerAction : entry.eNext;
             } else {
-                PlayerActionObjectsA[eprev].eNext = entry.eNext == kUnusedPlayerAction ? kNoPlayerAction : entry.eNext;
+                PlayerActionObjectsA[eprev].eNext = entry.eNext == PLAYER_ACTION_INVALID_MARKER ? kNoPlayerAction : entry.eNext;
             }
             break;
         }
@@ -19086,7 +19086,7 @@ public:
 
 enum PLAYER_ACTION
 {
-    kPlayerAction_Swing = 1
+    PLAYER_ACTION_SWING_MELEE_WEAPON = 1
 };
 
 namespace WeaponAttack
@@ -19159,7 +19159,7 @@ void PlayerCharacter::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
     {
         if (!IsInCombat())
         {
-            AddPlayerAction(kPlayerAction_Swing, 0);
+            AddPlayerAction(PLAYER_ACTION_SWING_MELEE_WEAPON, 0);
         }
         CombatDialogueManager* mgr = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
         int arg4 = IsPowerAttacking() ? 26 : 25;
@@ -20833,7 +20833,7 @@ namespace ns_PlayerCharacter_DrinkPotion {
 
 enum REMOVE_TYPE {
     REMOVE_TYPE_NONE = 0,
-    REMOVE_TYPE_CONSUME = 2
+    REMOVE_TYPE_CONSUMED = 2
 };
 
 class MagicItem {
@@ -20878,7 +20878,7 @@ bool PlayerCharacter::DrinkPotion(AlchemyItem* apPotion, unsigned int auiStackID
         if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) {
             magicTarget.StartSpell(apPotion);
         }
-        AddPlayerRemoveItemEvent(*apPotion, 0, pPlayer_2, REMOVE_TYPE_CONSUME);
+        AddPlayerRemoveItemEvent(*apPotion, 0, pPlayer_2, REMOVE_TYPE_CONSUMED);
     }
     --PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
     return bsuccess;

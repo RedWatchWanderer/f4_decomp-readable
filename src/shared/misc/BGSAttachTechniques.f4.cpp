@@ -546,8 +546,8 @@ void BGSParticleArrayAttach::Init()
 namespace ns_BGSAttachTechniques_lambda_7639f01d_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -729,7 +729,7 @@ BSContainer::ForEachResult BGSAttachTechniques_lambda_7639f01d_operator_call(Att
         (*pThis->m_ppRoot)->HandleMissingAttachBone(apBone, true);
     }
     ++(*pThis->m_pIndex);
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSAttachTechniques_lambda_7639f01d_operator_call
 

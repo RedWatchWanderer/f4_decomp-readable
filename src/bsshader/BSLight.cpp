@@ -137,7 +137,7 @@ class BSLensFlareRenderData;
 
 class BSLight : public NiRefObject {
 public:
-  enum eShape { SHAPE_NONE = 0 };
+  enum eShape { BSL_SHAPE_NONE = 0 };
   BSLight();
   virtual ~BSLight() throw();
 
@@ -191,7 +191,7 @@ BSLight::BSLight()
       pPortalGraph(0), pCullingProcess(0), uiAddFadeNodeLock(0), bPointLight(false), bAmbientLight(false),
       bDynamicLight(false), bPortalStrict(false), bShowDebugTexture(false), bAffectLand(true), bAffectWater(false),
       bLODFade(true), bSpecular(true), bAttenuationOnly(false), bIgnoreRoughness(false), bIgnoreRim(false),
-      bOccluded(false), bStencilVolume(false), bTemporary(false), kShape(SHAPE_NONE), pLensFlare(0) {
+      bOccluded(false), bStencilVolume(false), bTemporary(false), kShape(BSL_SHAPE_NONE), pLensFlare(0) {
 }
 }   // namespace ns_BSLight_ctor
 
@@ -2727,7 +2727,7 @@ extern NiColorA NiColorA_WHITE;
 
 class BSLight {
 public:
-    enum eShape { None, Screen, Sphere, Hemisphere, BSL_SHAPE_OVOID, Box, Cone };
+    enum eShape { BSL_SHAPE_NONE, BSL_SHAPE_SCREENQUAD, BSL_SHAPE_SPHERE, BSL_SHAPE_HEMISPHERE, BSL_SHAPE_OVOID, BSL_SHAPE_BOX, BSL_SHAPE_CONE };
     char transforms[0xa0];
     float fCenterAndHalfExtents[6];
     NiLight* spLight;
@@ -2750,13 +2750,13 @@ void BSLight::SetShape(eShape aShape, float afParamX, float afParamY, float afPa
     BSDFLightShader* pdflightshader = reinterpret_cast<BSDFLightShader*>(BSShaderManager_GetShader(5));
     if (!pdflightshader) return;
     switch (kShape) {
-    case Screen: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spScreenShape); break;
-    case Sphere: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spSphereShape); break;
-    case Hemisphere:
+    case BSL_SHAPE_SCREENQUAD: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spScreenShape); break;
+    case BSL_SHAPE_SPHERE: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spSphereShape); break;
+    case BSL_SHAPE_HEMISPHERE:
         NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spHemisphereShape);
         bStencilVolume = true;
         break;
-    case Box:
+    case BSL_SHAPE_BOX:
         NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, pdflightshader->spBoxShape);
         fCenterAndHalfExtents[0] = afParamX;
         fCenterAndHalfExtents[1] = afParamY;
@@ -2766,7 +2766,7 @@ void BSLight::SetShape(eShape aShape, float afParamX, float afParamY, float afPa
         fCenterAndHalfExtents[5] = afParamHZ;
         bStencilVolume = true;
         break;
-    case Cone:
+    case BSL_SHAPE_CONE:
         if (BSGraphics_Renderer_TryLock(BSGraphics_gRenderer)) {
             NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, BSShaderUtil_GenerateCone(afParamX, afParamY, afParamZ, 18, NiColorA_WHITE, false));
             spLight->SetModelBound(spGeometry->kModelBound);

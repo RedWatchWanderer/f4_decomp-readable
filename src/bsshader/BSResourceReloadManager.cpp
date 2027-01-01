@@ -235,8 +235,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -245,7 +245,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -315,7 +315,7 @@ struct ListChildren6de13da0 {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
         list->BSTList_NiAVObject_BSTListHeapAllocator_AddFront(child);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSTList<NiAVObject*, BSTListHeapAllocator>* list;
@@ -325,8 +325,8 @@ struct ListChildren6de13da0 {
 template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_6de13da0<ListChildren6de13da0>(ListChildren6de13da0& aFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
         if (pchild) {
             result = aFunctor(pchild);

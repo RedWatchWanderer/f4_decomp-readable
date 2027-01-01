@@ -1690,8 +1690,8 @@ struct REF_DATA {};
 
 namespace BSContainer {
 enum ForEachResult {
-    kContinue = 1,
-    kStop = 0
+    Continue = 1,
+    Stop = 0
 };
 }
 
@@ -1744,7 +1744,7 @@ BSContainer::ForEachResult TargetListUpdater<TESQuestTarget*, BSScrapArrayAlloca
 
     if (apTarget->TargetA_iSize != 0) {
         if (index != 0xFFFFFFFFu)
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         TargetArray* arr = this->targets;
         uint32_t newIndex = arr->base.AddUninitialized(
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arr->allocator), arr->capacity, 8u);
@@ -1752,11 +1752,11 @@ BSContainer::ForEachResult TargetListUpdater<TESQuestTarget*, BSScrapArrayAlloca
             TESQuestTarget** slot = arr->data + newIndex;
             if (slot) {
                 *slot = apTarget;
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     if (index != 0xFFFFFFFFu) {
         TargetArray* arr = this->targets;
@@ -1767,7 +1767,7 @@ BSContainer::ForEachResult TargetListUpdater<TESQuestTarget*, BSScrapArrayAlloca
         arr->base.MoveItems(arr->data, index, arr->base.size - backCount, backCount, 8u);
         --arr->base.size;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }  // namespace
 }   // namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call

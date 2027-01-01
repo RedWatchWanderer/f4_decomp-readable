@@ -1010,7 +1010,7 @@ class HttpResponseInfo;
 template <class T> class UniquePtr {};
 template <class T> class Count {};
 template <class A, class B> class Callback {};
-namespace UgcType { enum UploadStatus { kZero = 0 }; }
+namespace UgcType { enum UploadStatus { Initiated = 0 }; }
 template <class Cb>
 class HttpRequest : public HttpRequestBase {
 public:

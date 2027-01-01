@@ -44,13 +44,13 @@ void *AllocateDefaultAlignedBytes(unsigned __int64 aSize) throw();
 
 
 enum SCENE_ACTION_TYPE {
-  SCENE_ACTION_DIALOGUE,
-  SCENE_ACTION_PACKAGE,
-  SCENE_ACTION_TIMER,
-  SCENE_ACTION_PLAYER_DIALOGUE,
-  SCENE_ACTION_START_SCENE,
-  SCENE_ACTION_NPC_RESPONSE_DIALOGUE,
-  SCENE_ACTION_RADIO
+  SAT_DIALOGUE,
+  SAT_PACKAGE,
+  SAT_TIMER,
+  SAT_PLAYER_DIALOGUE,
+  SAT_START_SCENE,
+  SAT_NPC_RESPONSE_DIALOGUE,
+  SAT_RADIO
 };
 
 class BGSSceneAction {
@@ -138,25 +138,25 @@ BGSSceneAction *BGSSceneAction::CreateAction(SCENE_ACTION_TYPE aeType) {
   ScopedMemoryContext context(107);
   BGSSceneAction *paction = 0;
   switch (aeType) {
-  case SCENE_ACTION_DIALOGUE:
+  case SAT_DIALOGUE:
     paction = new BGSSceneActionDialogue;
     break;
-  case SCENE_ACTION_PACKAGE:
+  case SAT_PACKAGE:
     paction = new BGSSceneActionPackage;
     break;
-  case SCENE_ACTION_TIMER:
+  case SAT_TIMER:
     paction = new BGSSceneActionTimer;
     break;
-  case SCENE_ACTION_PLAYER_DIALOGUE:
+  case SAT_PLAYER_DIALOGUE:
     paction = new BGSSceneActionPlayerDialogue;
     break;
-  case SCENE_ACTION_START_SCENE:
+  case SAT_START_SCENE:
     paction = new BGSSceneActionStartScene;
     break;
-  case SCENE_ACTION_NPC_RESPONSE_DIALOGUE:
+  case SAT_NPC_RESPONSE_DIALOGUE:
     paction = new BGSSceneActionNPCResponseDialogue;
     break;
-  case SCENE_ACTION_RADIO:
+  case SAT_RADIO:
     paction = new BGSSceneActionRadio;
     break;
   }

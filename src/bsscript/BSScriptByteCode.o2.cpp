@@ -79,14 +79,14 @@ struct ScopedString : BSFixedString {
 class Argument {
   enum Type {
     None,
-    Identifier,
-    String,
-    Integer,
+    Var,
+    StringLit,
+    IntLit,
     Float,
-    Boolean,
-    Local,
-    Member,
-    Property
+    BoolLit,
+    LocalVar,
+    MemberVar,
+    TypeName
   };
   Type kType;
   char cValBuffer[8];
@@ -115,25 +115,25 @@ bool Argument::WriteToStorage(
   switch (kType) {
   case None:
     break;
-  case Identifier: {
+  case Var: {
     ScopedString sstring;
-    GetString<Identifier>(sstring);
+    GetString<Var>(sstring);
     success = success && akStringTable.WriteString(arkOutput, sstring);
     break;
   }
-  case String: {
+  case StringLit: {
     ScopedString sstring;
-    GetString<String>(sstring);
+    GetString<StringLit>(sstring);
     success = success && akStringTable.WriteString(arkOutput, sstring);
     break;
   }
-  case Property: {
+  case TypeName: {
     ScopedString sstring;
-    GetString<Property>(sstring);
+    GetString<TypeName>(sstring);
     success = success && akStringTable.WriteString(arkOutput, sstring);
     break;
   }
-  case Integer:
+  case IntLit:
     success =
         success && !arkOutput.Write(*reinterpret_cast<const int *>(cValBuffer));
     break;
@@ -141,7 +141,7 @@ bool Argument::WriteToStorage(
     success = success &&
               !arkOutput.Write(*reinterpret_cast<const float *>(cValBuffer));
     break;
-  case Boolean: {
+  case BoolLit: {
     bool bvalue = *reinterpret_cast<const int *>(cValBuffer) != 0;
     success =
         success && !arkOutput.Write(static_cast<unsigned char>(bvalue ? 1 : 0));

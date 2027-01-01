@@ -40,7 +40,7 @@ namespace ns_BSPathingSearchRayCast_BuildPath {
 
 extern float fFloatMaxStepMultC, fFloatMaxDropMultC;
 enum RAYCAST_REQUEST_TYPE { FromGoal, ToGoal };
-enum RAYCASTPATH_RESULT { RCP_NONE, Success, Failure };
+enum RAYCASTPATH_RESULT { RCP_NONE, RCP_SUCCESS, RCP_FAILED };
 
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
@@ -282,15 +282,15 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
         BoundsMin.z = fzmin;
         BoundsMax.z = zMax;
         if (!InitRayCasts()) {
-            aRetPath.eResult = Failure;
-            return Failure;
+            aRetPath.eResult = RCP_FAILED;
+            return RCP_FAILED;
         } else {
           NodeArray pathNodeArray;
           if (RayCastRecurse(aRequest.StartLocation, aRequest.GoalLocation.Location, pathNodeArray)) {
               BSTArray_CopyTo_BSPathingNode_576(&pathNodeArray,aRetPath.Nodes);
-              aRetPath.eResult = Success;
+              aRetPath.eResult = RCP_SUCCESS;
           } else {
-              aRetPath.eResult = Failure;
+              aRetPath.eResult = RCP_FAILED;
           }
           CleanUpRayCasts();
           return aRetPath.eResult;
@@ -316,23 +316,23 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
                     LocalLocation startLoc(pointOnEdge,edge.pNavMeshInfo,edge.usTriangle);
                     BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&startLoc,filter);
                     BSPathingLocation_operator_assign(&static_cast<BSPathingNode*>(aRetPath.Nodes.data)[aRetPath.Nodes.size-1].Location,startLoc);
-                    aRetPath.eResult = Success;
+                    aRetPath.eResult = RCP_SUCCESS;
                     break;
                 } else {
                     BSRayCastPathRequest::ClearEdges(aRequest.Edges, true);
-                    aRetPath.eResult = Failure;
+                    aRetPath.eResult = RCP_FAILED;
                 }
                 break;
             }
             BSRayCastPathRequest::RemoveFirst(aRequest.Edges);
             if (aRequest.Edges.size == 0) {
-                aRetPath.eResult = Failure;
+                aRetPath.eResult = RCP_FAILED;
                 break;
             }
             aRetPath.eResult = RCP_NONE;
         }
         CleanUpRayCasts();
-    } else aRetPath.eResult = Failure;
+    } else aRetPath.eResult = RCP_FAILED;
     return aRetPath.eResult;
 }
 }   // namespace ns_BSPathingSearchRayCast_BuildPath

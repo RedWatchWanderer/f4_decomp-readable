@@ -126,7 +126,7 @@ struct CombatHandlePtr_Actor {
   }
 };
 class TaskQueueInterface;
-enum PROCESS_TYPE { PROCESS_HIGH };
+enum PROCESS_TYPE { PROCESS_TYPE_HIGH };
 class CombatController {
 public:
   char controllerState[0x40];
@@ -163,15 +163,15 @@ void CombatController::ChangeProcessLevel(PROCESS_TYPE aeOldLevel,
   Actor *attacker = spattacker.pObject;
   CombatState_ChangeProcessLevel(pCombatState, aeOldLevel, aeNewLevel);
   CombatGroup_ChangeMemberProcessLevel(pCombatGroup, attacker, aeOldLevel, aeNewLevel);
-  if (aeOldLevel == PROCESS_HIGH || aeNewLevel == PROCESS_HIGH) {
+  if (aeOldLevel == PROCESS_TYPE_HIGH || aeNewLevel == PROCESS_TYPE_HIGH) {
     CombatBehaviorController_Abort(pBehaviorController);
     CombatController_StartBehaviorController(this);
     fLowMovementDelta = -1.0f;
   }
   CombatHandlePtr_Actor sptarget(ActorSource(spCachedTarget, hTarget));
   Actor *target = sptarget.pObject;
-  if (aeNewLevel == PROCESS_HIGH && target &&
-      Actor_GetProcessLevel(target) == PROCESS_HIGH) {
+  if (aeNewLevel == PROCESS_TYPE_HIGH && target &&
+      Actor_GetProcessLevel(target) == PROCESS_TYPE_HIGH) {
     __m128 delta = _mm_sub_ps(target->position, attacker->position);
     NiPoint3 targetVec = {delta.m128_f32[0], delta.m128_f32[1],
                           delta.m128_f32[2]};

@@ -2226,10 +2226,10 @@ __forceinline void timerMark(hkMonitorStreamLite* ms, const char* name)
 
 struct hknpCollisionQueryType {
     enum Enum {
-        QUERY_AABB = 0,
+        UNDEFINED = 0,
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        GET_CLOSEST_POINTS = 3
+        POINT_QUERY = 3
     };
 };
 
@@ -4594,7 +4594,7 @@ struct hknpCollisionQueryType
     {
         RAY_CAST = 1,
         SHAPE_CAST = 2,
-        CLOSEST_POINTS = 4
+        GET_CLOSEST_POINTS = 4
     };
 };
 struct hkcdRayQueryFlags { enum Enum {}; };

@@ -1008,7 +1008,7 @@ class SlotInfo {
 public:
     enum BindingType {
         BT_Unknown = 0,
-        BT_Object = 4
+        BT_ObjectCpp = 4
     };
 };
 
@@ -1109,7 +1109,7 @@ void Scaleform::GFx::AS3::InstanceTraits::Function::RegisterSlots()
         ASString(GetVM().GetStringManager().pStringManager->CreateConstStringNode("prototype", 9, 0)),
         ns,
         tr,
-        SlotInfo::BT_Object,
+        SlotInfo::BT_ObjectCpp,
         AbsoluteIndex(0x40),
         false);
 
@@ -1380,10 +1380,10 @@ namespace Scaleform {
 namespace GFx { namespace AS3 {
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
     ~Value() { Release(); }
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void Release() {
         if (IsRefCounted()) {
@@ -10442,7 +10442,7 @@ namespace fl {
 class Date
 {
 public:
-    enum DateEntry { Date_FullYear, Date_Month, Date_Day };
+    enum DateEntry { Date_Year, Date_Month, Date_Day };
 
     void applyDateArg(DateEntry entry, double value, double timeZoneOffset);
 
@@ -12059,7 +12059,7 @@ struct ThunkInfo {
 
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, k6, k7, k8, kNamespace };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits };
     union VU {
         int32_t VInt;
         uint32_t VUInt;
@@ -12087,7 +12087,7 @@ public:
     void Release()
     {
         const unsigned long f = Flags;
-        if ((KindType)(f & 0x1f) > kNamespace) {
+        if ((KindType)(f & 0x1f) > kClassTraits) {
             if (IsWeakRef(f))
                 ReleaseWeakRef();
             else
@@ -16451,10 +16451,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -16483,7 +16483,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
             private:
@@ -16829,10 +16829,10 @@ namespace Scaleform
                     kUInt,
                     kNumber,
                     kThunk,
+                    kMethodInd,
                     kVTableInd,
                     kInstanceTraits,
                     kClassTraits,
-                    kNamespaceSet,
                     kString,
                     kNamespace,
                     kObject,
@@ -16861,7 +16861,7 @@ namespace Scaleform
                 }
 
                 KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-                bool IsRefCounted() const { return GetKind() > kNamespaceSet; }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
                 bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
                 struct HashFunctor

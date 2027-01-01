@@ -348,7 +348,7 @@ struct BIPOBJECT {
   TESModel *pPart;
   char tail[0x58 - 0x28];
 };
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
+enum BIPED_OBJECT { BO_NONE = -1 };
 struct ExtraDataFinder {
   NiExtraData **pparentextra;
 };
@@ -457,7 +457,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
       apBiped.pPtr->object[aeBipedObject].pParent->cFormType == 0x22) {
     pFound = BSUtilities_GetObjectByName(apSkeleton, FixedStrings_strWeapon, true, true);
   } else if (pactor) {
-    if (aeBipedObject != BIPED_OBJECT_NONE && aeBipedObject == TESObjectREFR_GetShieldObject(pactor) && apBiped.pPtr->object[aeBipedObject].pParent &&
+    if (aeBipedObject != BO_NONE && aeBipedObject == TESObjectREFR_GetShieldObject(pactor) && apBiped.pPtr->object[aeBipedObject].pParent &&
         apBiped.pPtr->object[aeBipedObject].pParent->cFormType == 0x2b) {
       pFound = BSUtilities_GetObjectByName(apSkeleton, FixedStrings_strWeaponLeft, true, true);
       apNode->SetAppCulled(static_cast<WEAPON_STATE>(pactor->nWeaponState) < 3);
@@ -486,7 +486,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
   if (pFound) {
     pParent = pFound;
     UncullParents(pFound, apSkeleton);
-  } else if (aeBipedObject != BIPED_OBJECT_NONE) {
+  } else if (aeBipedObject != BO_NONE) {
     if (apBiped.pPtr && apBiped.pPtr->object[aeBipedObject].pPart) {
       BIPOBJECT *pbipObj = &apBiped.pPtr->object[aeBipedObject];
       if (pbipObj && pbipObj->pPart && pbipObj->pPart->cModel.QLength() != 0 && pbipObj->pParent)

@@ -1334,7 +1334,7 @@ namespace ns_TES_ForEachLoadedCell_CullCellNodeFunctor {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct CullCellNodeFunctor
@@ -1378,7 +1378,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_CullCellNodeFunctor(const 
     else
     {
         result = GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->IsAttached())

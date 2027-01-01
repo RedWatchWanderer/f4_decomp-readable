@@ -551,7 +551,7 @@ class hkaAnimationBinding : public hkReferencedObject {
 public:
     enum BlendHint {
         NORMAL = 0,
-        ADDITIVE = 1,
+        ADDITIVE_DEPRECATED = 1,
     };
     unsigned char pad10[0x08];
     hkRefPtr<hkaAnimation> m_animation; // +0x18

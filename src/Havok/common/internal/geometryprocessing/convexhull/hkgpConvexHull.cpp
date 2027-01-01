@@ -2645,7 +2645,7 @@ public:
         hkBool m_setSourceIndices, m_buildIndices, m_buildMassProperties, m_sortInputs;
         hkBool m_internalInputs, m_checkForDegeneratedMassProperties, m_ensurePlaneEnclosing;
     };
-    enum Side { COPLANAR, POSITIVE, NEGATIVE, CROSSING };
+    enum Side { ZERO, POSITIVE, NEGATIVE, CROSSING };
     hkgpConvexHullImpl* m_data;
     void* m_userData;
     class IUserObject* m_userObject;
@@ -2692,7 +2692,7 @@ hkgpConvexHullImpl::HullVertex* vertex = m_data->m_mesh.m_vertices.m_first;
     if (positive && negative) side = CROSSING;
     else if (negative > positive) side = NEGATIVE;
     else if (positive) side = POSITIVE;
-    else side = COPLANAR;
+    else side = ZERO;
     minimum.store<1>(boundsR); maximum.store<1>(boundsR + 1);
     return side;
 }
@@ -3807,9 +3807,9 @@ public:
     // Names reasoned from the classification logic below.
     enum Side
     {
-        INPLANE  = 0,
-        ABOVE    = 1,
-        BELOW    = 2,
+        ZERO  = 0,
+        POSITIVE    = 1,
+        NEGATIVE    = 2,
         CROSSING = 3
     };
 };
@@ -3893,8 +3893,8 @@ hkgpConvexHull::Side hkgpConvexHullImpl::classify<hkgpConvexHullImpl::PositionAs
     if (counts[0] && counts[1])
         return hkgpConvexHull::CROSSING;
     if (counts[1] > counts[0])
-        return hkgpConvexHull::BELOW;
-    return counts[0] ? hkgpConvexHull::ABOVE : hkgpConvexHull::INPLANE;
+        return hkgpConvexHull::NEGATIVE;
+    return counts[0] ? hkgpConvexHull::POSITIVE : hkgpConvexHull::ZERO;
 }
 }   // namespace ns_hkgpConvexHullImpl_classify_hkgpConvexHullImpl_PositionAsSource
 

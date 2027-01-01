@@ -801,12 +801,12 @@ struct UpdateChannelsFromLipFile {
   const float fBlendInTime, fBlendOutTime;
   SEX eSex;
 };
-enum UpdateFromLipResult { Unavailable = -1, Playing, Finished };
+enum UpdateFromLipResult { LipFileNotAvailable = -1, ChannelsChanged, ChannelsUnchanged };
 // src: PC_PDB_2019 0x140669050
 UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
     float afDeltaTime, const FaceEmotionalIdles::InstanceData &arEmotionalData) {
   if (!arData.hLip.IsReady())
-    return Unavailable;
+    return LipFileNotAvailable;
   LipSynchAnim *pdata = arData.hLip.entry->Data;
   float duration = pdata ? pdata->Duration() : 0.0f;
   float ftotalTime = 0.0f, fstartingDelay = 0.0f;
@@ -835,7 +835,7 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
         for (unsigned i = 0; i < arData.uiNumChannels; ++i)
           arData.pEmotionalData[i] *= weight;
       }
-      result = static_cast<unsigned char>(bchanged) ? Playing : Finished;
+      result = static_cast<unsigned char>(bchanged) ? ChannelsChanged : ChannelsUnchanged;
     } else {
       unsigned active = pdata->GetPhonemesForTime(ftotalTime, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
       if (!(ftotalTime >= fblendInTime + fstartingDelay) && pdata->Duration() > fblendInTime + arData.fBlendOutTime) {
@@ -852,11 +852,11 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
         }
       } else if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str)
         memset(arData.pEmotionalData, 0, arData.uiNumChannels * sizeof(float));
-      result = static_cast<unsigned char>(active) ? Playing : Finished;
+      result = static_cast<unsigned char>(active) ? ChannelsChanged : ChannelsUnchanged;
     }
   } else {
     memset(arData.pSpeechChannelData, 0, arData.uiNumChannels * sizeof(float));
-    result = ftotalTime - afDeltaTime > duration ? Finished : Playing;
+    result = ftotalTime - afDeltaTime > duration ? ChannelsUnchanged : ChannelsChanged;
   }
   arData.fCurrentTime = ftotalTime;
   return result;

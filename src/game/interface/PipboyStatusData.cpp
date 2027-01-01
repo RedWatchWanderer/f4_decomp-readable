@@ -1103,8 +1103,8 @@ bool PipboyStatusData::IsReadOnly() const
 namespace ns_PipboyStatusData_ProcessEvent_PlayerLifeStateChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1286,7 +1286,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const PlayerLifeStateChanged
     if (arEvent.eLifeState == ACTOR_LIFE_STATE_DYING || arEvent.eLifeState == ACTOR_LIFE_STATE_DEAD) {
         *rStatusObject.GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerDeadKeySC) = true;
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_PlayerLifeStateChanged
 
@@ -1294,8 +1294,8 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const PlayerLifeStateChanged
 namespace ns_PipboyStatusData_ProcessEvent_PlayerInDialogueChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1468,7 +1468,7 @@ private:
 BSEventNotifyControl PipboyStatusData::ProcessEvent(const PlayerInDialogueChanged::Event& arEvent, BSTEventSource<PlayerInDialogueChanged::Event>*)
 {
     *rStatusObject.GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerInDialogueKeySC) = arEvent.bIsPlayerInDialogue;
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_PlayerInDialogueChanged
 
@@ -1511,8 +1511,8 @@ extern "C" int PipboyStatusData_ProcessEvent_MenuOpenCloseEvent(PipboyStatusData
 namespace ns_PipboyStatusData_ProcessEvent_BGSInventoryListEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1680,7 +1680,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent:
             UpdatePipboyNotEquipped();
         }
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_BGSInventoryListEvent
 
@@ -1688,8 +1688,8 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent:
 namespace ns_PipboyStatusData_ProcessEvent_LoadingStatusChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1868,7 +1868,7 @@ private:
 BSEventNotifyControl PipboyStatusData::ProcessEvent(const LoadingStatusChanged::Event& arEvent, BSTEventSource<LoadingStatusChanged::Event>*)
 {
     rStatusObject.SetPrimitiveMember<bool>(PipboyStatusData_IsLoadingKeySC, arEvent.bisLoading);
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_LoadingStatusChanged
 
@@ -3124,8 +3124,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3202,9 +3202,9 @@ struct FindAvailableItemFunctor
         if (IsOtherAvailableObject(pObject, *pValue))
         {
             *pFound = true;
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     void* pOwner;
@@ -3238,15 +3238,15 @@ public:
 // TESContainer::ForEachContainerObject for the functor above.
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const ContainerObjectFunctor& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
         ContainerObject* pObject = pContainerObjectsA[i];
-        BSContainer::ForEachResult eObjectResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eObjectResult = BSContainer::Continue;
         if (pObject)
             eObjectResult = arFunc(*pObject);
         eResult = eObjectResult;
-        if (eObjectResult != BSContainer::kContinue)
+        if (eObjectResult != BSContainer::Continue)
             i = uiNumContainerObjects;
     }
     return eResult;

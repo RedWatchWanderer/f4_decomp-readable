@@ -2462,8 +2462,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2661,7 +2661,7 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
                 BGSListForm* pList = static_cast<BGSListForm*>(pcreatedItem);
                 for (TESForm* pForm : pList->arrayOfForms)
                 {
-                    if (kFunctor.Workshop_lambda_2d05d3c4_operator_call(pForm) == BSContainer::kStop)
+                    if (kFunctor.Workshop_lambda_2d05d3c4_operator_call(pForm) == BSContainer::Stop)
                         break;
                 }
             }
@@ -2679,7 +2679,7 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_9f4fa36a_operator_call
 

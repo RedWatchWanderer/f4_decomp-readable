@@ -2402,8 +2402,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2445,7 +2445,7 @@ struct Unknown_Lambda {
 BSContainer::ForEachResult Unknown_Lambda::CombatArea_lambda_7ac1b119_operator_call(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& data) const
 {
     CombatBlackboardUtilities::SaveObject(rpBuffer, data);
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatArea_lambda_7ac1b119_operator_call
 

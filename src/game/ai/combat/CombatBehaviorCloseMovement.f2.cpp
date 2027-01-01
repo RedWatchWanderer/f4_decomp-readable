@@ -417,9 +417,9 @@ class CombatPath : public CombatObject
 public:
     enum SPEED  // value names are guesses
     {
+        SPEED_NONE,
         SPEED_WALK,
-        SPEED_RUN,
-        SPEED_SPRINT
+        SPEED_FAST_WALK
     };
     enum DIRECTION
     {
@@ -518,7 +518,7 @@ void CombatBehaviorFallbackToRanged::Enter()
             }
             const Private::NiPoint3A step(direction.x, direction.y, direction.z);
             NiPoint3 destination = Private::Loc(spattacker.pObject) + step;
-            float fspeed = CombatPath::CalculateSpeed(spattacker.pObject, CombatPath::SPEED_SPRINT, CombatPath::DIRECTION_BACKWARD);
+            float fspeed = CombatPath::CalculateSpeed(spattacker.pObject, CombatPath::SPEED_FAST_WALK, CombatPath::DIRECTION_BACKWARD);
             if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(destination, fspeed, -1.0f, 1))
             {
                 NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateStraightPath(spattacker.pObject, destination, CombatPath_DEFAULT_RADIUS, 2));

@@ -1013,8 +1013,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1036,7 +1036,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
         **ppTotal += arItem.pObject->fData284;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     float** ppTotal;
@@ -1060,12 +1060,12 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
             if (rItem.pObject->ucFormType == aeFormType) {
-                if (arFunctor(rItem) != BSContainer::kContinue)
+                if (arFunctor(rItem) != BSContainer::Continue)
                     break;
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_ee49d3d5
 

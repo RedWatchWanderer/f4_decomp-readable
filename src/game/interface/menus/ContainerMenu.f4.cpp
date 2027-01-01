@@ -1045,7 +1045,7 @@ public:
 };
 class ContainerMenu : public ContainerMenuBase {
 public:
-  enum TRANSFER_RESULT { TRANSFER_0, TRANSFER_1, TRANSFER_2, TRANSFER_3, TRANSFER_4 };
+  enum TRANSFER_RESULT { INVALID_CONTAINER, INVALID_ITEM, PICKPOCKET_ALARM, QUEST_OBJECT, SUCCESS };
   TRANSFER_RESULT TransferItem(const InventoryUserUIInterfaceEntry &arEntry, unsigned int auiAmount,
                                bool abFromContainer);
   BSGFxShaderFXTarget* pPickpocketInfo_mc;
@@ -1064,7 +1064,7 @@ inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == ACHR_ID
 // src: PC_PDB_2019 0x141264300
 ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUIInterfaceEntry &arEntry,
                                                            unsigned int auiAmount, bool abFromContainer) {
-  TRANSFER_RESULT eresult = TRANSFER_1;
+  TRANSFER_RESULT eresult = INVALID_ITEM;
   const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle);
   TESBoundObject *pobj = 0;
   NiPointer<TESObjectREFR> spcontainer;
@@ -1075,8 +1075,8 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
     TBO_InstanceData *pinst = BGSInventoryItem_GetInstanceData(pitem, arEntry.usStackIndexA[0]);
     pobj = pitem->pObject;
     bwasEquipped &= BGSInventoryItem_IsEquipped_uint(pitem, arEntry.usStackIndexA[0]);
-    eresult = (pobj && spcontainer) ? TRANSFER_4 : TRANSFER_0;
-    if (!abFromContainer && eresult == TRANSFER_4) {
+    eresult = (pobj && spcontainer) ? SUCCESS : INVALID_CONTAINER;
+    if (!abFromContainer && eresult == SUCCESS) {
       TESBoundObject *pcontainerObject = spcontainer->pObjectReference;
       TESObjectCONT *pcont = pcontainerObject && pcontainerObject->cFormType == CONT_ID ? static_cast<TESObjectCONT *>(pcontainerObject) : 0;
       if (pcont && pcont->pContentFilter) {
@@ -1084,20 +1084,20 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
         BGSListForm_ForEachInList_lambda_d94bfea7(pcont->pContentFilter, CanContainFunc(pobj, canContain, pinst));
         if (!canContain)
           SendHUDMessage_ShowHUDMessage(sCantPlaceItemInContainer_uValue_str, 0, true, true);
-        eresult = canContain ? TRANSFER_4 : TRANSFER_0;
+        eresult = canContain ? SUCCESS : INVALID_CONTAINER;
       }
     }
-    if (eresult == TRANSFER_4) {
+    if (eresult == SUCCESS) {
       const bool bplantExplosive = !abFromContainer && ContainerMenu_ShouldPlantExplosiveWeapon(this, *pitem);
       BSTSmartPointer<ExtraDataList> spextra;
       if (spcontainer->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0) && BGSInventoryItem_GetStackAt(pitem, arEntry.usStackIndexA[0])) {
         spextra = BGSInventoryItem_GetStackAt(pitem, arEntry.usStackIndexA[0])->spExtra;
         if (!abFromContainer && ExtraDataList_IsBroken(spextra.pPtr)) {
           SendHUDMessage_ShowHUDMessage(sCantEquipBrokenItem_uValue_str, 0, true, true);
-          eresult = TRANSFER_1;
+          eresult = INVALID_ITEM;
         }
       }
-      if (eresult == TRANSFER_4) {
+      if (eresult == SUCCESS) {
         NiPointer<TESObjectREFR> spdroppedItem;
         ExtraAliasInstanceArray *pitemAliasExtra = 0;
         unsigned int uistackCount = 0;
@@ -1125,7 +1125,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
         } else {
           Actor *pactor = AsActor(spcontainer);
           if (eMode == 2 && !PlayerCharacter_AttemptPickpocket(pPlayer_2, spcontainer, arEntry, *pitem, uicount, abFromContainer)) {
-            eresult = TRANSFER_2;
+            eresult = PICKPOCKET_ALARM;
           } else if (abFromContainer) {
             TESForm *powner = pactor ? spcontainer->pObjectReference : TESObjectREFR_GetOwner(spcontainer);
             if (eMode == 2) {
@@ -1186,7 +1186,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
             }
             if (!bsharedQuest && BGSInventoryItem_IsQuestObject(pitem, arEntry.usStackIndexA[0])) {
               SendHUDMessage_ShowHUDMessage(sDropQuestItemWarning_uValue_str, 0, true, true);
-              eresult = TRANSFER_3;
+              eresult = QUEST_OBJECT;
             } else {
               if (spcontainer->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0) && PowerArmor_IsPowerArmorBattery(pobj)) {
                 ContainerMenu_RemovePowerArmorBatteries(this);
@@ -1206,7 +1206,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
             }
             pobj->HandleRemoveItemFromContainer(pPlayer_2);
           }
-          if (eresult == TRANSFER_4) {
+          if (eresult == SUCCESS) {
             if (spcontainer->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
               PowerArmor_HandleItemTransfer(*spcontainer, *pobj, abFromContainer, spextra);
             if (pactor && pactor->pCurrentProcess) {
@@ -1220,7 +1220,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
       }
     }
   }
-  if (bwasEquipped && eresult == TRANSFER_4 && eMode == TEAMMATE) {
+  if (bwasEquipped && eresult == SUCCESS && eMode == TEAMMATE) {
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = ResolveRef(hContainerRef);
     if (spref) {
@@ -1282,9 +1282,9 @@ extern Actor* pPlayer_2;
 
 // How the container menu opens.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum ContainerMenuMode {
-    kLoot = 0,
-    kSteal = 1,
-    kPickpocket = 2,
+    LOOT = 0,
+    STEALING_FROM_CONTAINER = 1,
+    PICKPOCKET = 2,
 };
 
 // Sent when the container menu opens.  src: PC_PDB_2019 (struct name); layout src: reasoned
@@ -1347,9 +1347,9 @@ public:
 void ContainerMenu::OpenContainerMenu(TESObjectREFR& arContainer, ContainerMenuMode aeMode, bool aContainerAnimatingOpen)
 {
     OpenContainerMenuEventData data = { arContainer.GetHandle(), aeMode, aContainerAnimatingOpen };
-    if (aeMode == kLoot && !arContainer.AsActor() && !arContainer.IsAnOwner(pPlayer_2, true, false) &&
+    if (aeMode == LOOT && !arContainer.AsActor() && !arContainer.IsAnOwner(pPlayer_2, true, false) &&
         !arContainer.spExtraList->GetOwnedNoCrime()) {
-        data.eMode = kSteal;
+        data.eMode = STEALING_FROM_CONTAINER;
     }
     GetOpenContainerMenuEventSource()->source.Notify(data);
 }
@@ -2399,13 +2399,13 @@ public:
     {
         VT_Undefined = 0x00,
         VT_Boolean = 0x02,
-        VT_Integer = 0x04,
+        VT_UInt = 0x04,
         VT_DisplayObject = 0x0a
     };
 
     Value() : pObjectInterface(0), Type(VT_Undefined) {}
     Value(bool abVal) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = abVal; }
-    Value(int aiVal) : pObjectInterface(0), Type(VT_Integer) { mValue.IValue = aiVal; }
+    Value(int aiVal) : pObjectInterface(0), Type(VT_UInt) { mValue.IValue = aiVal; }
     ~Value()
     {
         if (IsManagedValue()) ReleaseManagedValue();
@@ -3443,12 +3443,12 @@ extern SettingT<GameSettingCollection> sTeammateOverencumbered;
 
 // The modes of the container menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum ContainerMenuMode {
-    kLoot = 0,
-    kSteal = 1,
-    kPickpocket = 2,
-    kTeammate = 3,
-    kPowerArmor = 4,
-    kStealingPowerArmor = 8,
+    LOOT = 0,
+    STEALING_FROM_CONTAINER = 1,
+    PICKPOCKET = 2,
+    TEAMMATE = 3,
+    POWER_ARMOR = 4,
+    STEALING_FROM_POWER_ARMOR = 8,
 };
 
 // A menu.  src: PC_PDB_2019 (class name)
@@ -3480,10 +3480,10 @@ class ContainerMenu : public ContainerMenuBase {
 public:
     // The results of moving an item.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum TRANSFER_RESULT {
-        kTransferFailed = 0,
-        kTransferDone = 1,
+        INVALID_CONTAINER = 0,
+        INVALID_ITEM = 1,
         PICKPOCKET_ALARM = 2,
-        kTransferStolen = 4,
+        SUCCESS = 4,
     };
     // src: PC_PDB_2019 (bound name)
     TRANSFER_RESULT TransferItem(const InventoryUserUIInterfaceEntry& entry, unsigned int count, bool fromContainer);
@@ -3507,12 +3507,12 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
     if (apItem && !IsPlantedExplosiveWeapon(*apItem, entry.GetFirstStack())) {
         unsigned int uiamount = auiAmount;
         ClampItemAmountByWeight(*apItem, entry.GetFirstStack(), auiAmount, uiamount, abFromContainer);
-        if (eMode == kPowerArmor) {
+        if (eMode == POWER_ARMOR) {
             if (uiamount) {
                 uiamount = 1;
             }
         }
-        if (eMode == kTeammate && uiamount == 0 && auiAmount != 0) {
+        if (eMode == TEAMMATE && uiamount == 0 && auiAmount != 0) {
             NiPointer<TESObjectREFR> spcontainer;
             {
                 NiPointer<TESObjectREFR> found;
@@ -3527,10 +3527,10 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
             TRANSFER_RESULT transResult = TransferItem(entry, uiamount, abFromContainer);
             if (transResult == PICKPOCKET_ALARM) {
                 UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QContainerMenu(), kHide);
-            } else if (transResult == kTransferStolen) {
+            } else if (transResult == SUCCESS) {
                 PlayerInv.QueueListUpdate();
                 ContainerInv.QueueListUpdate();
-                if (eMode == kSteal || eMode == kPickpocket || eMode == kStealingPowerArmor) {
+                if (eMode == STEALING_FROM_CONTAINER || eMode == PICKPOCKET || eMode == STEALING_FROM_POWER_ARMOR) {
                     ItemSteal::NotifyOfItemSteal(uiamount);
                 }
             }
@@ -5113,7 +5113,7 @@ public:
     int RequestDetectionLevel(Actor*, DETECTION_PRIORITY);
 };
 inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == ACHR_ID ? static_cast<Actor*>(reference) : 0; }
-extern Actor* pPlayer_2;enum ContainerMenuMode { CONTAINER_NORMAL=0 };
+extern Actor* pPlayer_2;enum ContainerMenuMode { LOOT=0 };
 class ContainerMenuBase {
 public:
     class IValidFunc {

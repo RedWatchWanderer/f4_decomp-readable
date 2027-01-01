@@ -3779,7 +3779,7 @@ void GetCellListForObstacle(const NiPointer_BSNavmeshObstacleData& apData, Unkno
 namespace ns_NavMeshObstacleManager_lambda_ba8eb634_operator_call {
 // <lambda_ba8eb63499612935aea6af78ca4414e6>::operator()
 // src: PC_PDB_2019 0x14075d910
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class CFilter
 {
@@ -3844,9 +3844,9 @@ BSContainer::ForEachResult Lambda::operator()(bhkNPCollisionObject* apObject) co
         arRetObstacle->SourceScale = 1.0f;
         arRetObstacle->pColObj = apObject;
         NavMeshObstacleManager::UpdateObstacleData(arRetObstacle);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
-    return BSContainer::kStop;
+    return BSContainer::Stop;
 }
 }   // namespace ns_NavMeshObstacleManager_lambda_ba8eb634_operator_call
 
@@ -5250,8 +5250,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5260,7 +5260,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5329,7 +5329,7 @@ struct GatherObstacles8bb11850 {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
         NavMeshObstacleManager::NavMeshObstacleManager_GatherObstaclesFor3DRecursive(child, flag, obstacles);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     bool& flag;
@@ -5340,8 +5340,8 @@ struct GatherObstacles8bb11850 {
 template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObstacles8bb11850>(GatherObstacles8bb11850& aFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
         if (pchild) {
             result = aFunctor(pchild);
@@ -5377,8 +5377,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5387,7 +5387,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5456,7 +5456,7 @@ struct GatherObstacles8bb11850 {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
         NavMeshObstacleManager::NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(child, flag, obstacles);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     bool& flag;
@@ -5467,8 +5467,8 @@ struct GatherObstacles8bb11850 {
 template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObstacles8bb11850>(GatherObstacles8bb11850& aFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
         if (pchild) {
             result = aFunctor(pchild);
@@ -5504,8 +5504,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5514,7 +5514,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5562,8 +5562,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObst
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -5680,8 +5680,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5690,7 +5690,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5764,8 +5764,8 @@ void ObstacleTable::BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleAr
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -5833,8 +5833,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5843,7 +5843,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5912,8 +5912,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_bhkNPCollisionObject<B
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

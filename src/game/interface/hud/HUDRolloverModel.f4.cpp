@@ -2245,8 +2245,8 @@ struct BSTValueEventValue<HUDRolloverStateEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -3498,8 +3498,8 @@ struct BSTValueEventValue<HUDRolloverStateEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3631,8 +3631,8 @@ struct BSTValueEventValue<HUDRolloverStateEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3827,8 +3827,8 @@ void BSTValueEventSink<AutoLoadDoorRolloverEvent>::OnEventReceived(const BSTOpti
 namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -3945,7 +3945,7 @@ BSEventNotifyControl BSTValueEventSource_HUDRolloverStateEvent::BSTValueEventSou
     } else {
         rSink.ProcessEvent(HUDRolloverStateEvent(), nullptr);
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ProcessEvent
 
@@ -4018,8 +4018,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -4062,7 +4062,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerActivatePickRefEvent>::ProcessEve
     } else {
         requester->ProcessEvent(BSTValueEvent<PlayerActivatePickRefEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_ProcessEvent
 
@@ -4138,8 +4138,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class Event>
@@ -4182,7 +4182,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerCrosshairModeEvent>::ProcessEvent
     } else {
         requester->ProcessEvent(BSTValueEvent<PlayerCrosshairModeEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_ProcessEvent
 

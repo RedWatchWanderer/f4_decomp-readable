@@ -8764,9 +8764,9 @@ public:
 
 enum BREADCRUMB_STATE
 {
-    BREADCRUMB_STATE_NONE = 0,
-    BREADCRUMB_STATE_ONE = 1,
-    BREADCRUMB_STATE_TWO = 2
+    BREADCRUMB_STATE_INVALID = 0,
+    BREADCRUMB_STATE_ON_GROUND = 1,
+    BREADCRUMB_STATE_IN_WATER = 2
 };
 
 struct ExtraFollowerSwimBreadcrumb
@@ -8814,16 +8814,16 @@ public:
 bool ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(BREADCRUMB_STATE aeLeaderState, NiPoint3 aLeaderLocation, unsigned int aLeaderNavMeshID)
 {
     ScopedMemoryContext scope(0x5e);
-    if (aeLeaderState == BREADCRUMB_STATE_NONE)
+    if (aeLeaderState == BREADCRUMB_STATE_INVALID)
         return false;
     bool bAdded = false;
-    if (aeLeaderState != eLeaderState && eLeaderState != BREADCRUMB_STATE_NONE) {
+    if (aeLeaderState != eLeaderState && eLeaderState != BREADCRUMB_STATE_INVALID) {
         ExtraFollowerSwimBreadcrumb* pCrumb = (ExtraFollowerSwimBreadcrumb*)HeapAllocate(sizeof(ExtraFollowerSwimBreadcrumb));
         pCrumb->StartLocation = LeaderLocation;
         pCrumb->StartNavMeshID = LeaderNavMeshID;
         pCrumb->EndLocation = aLeaderLocation;
         pCrumb->EndNavMeshID = aLeaderNavMeshID;
-        pCrumb->bEnteringWater = aeLeaderState == BREADCRUMB_STATE_TWO;
+        pCrumb->bEnteringWater = aeLeaderState == BREADCRUMB_STATE_IN_WATER;
         AddTail(&CrumbList, pCrumb);
         bAdded = true;
     }

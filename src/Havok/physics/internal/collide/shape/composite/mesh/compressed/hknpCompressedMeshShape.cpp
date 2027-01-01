@@ -12893,7 +12893,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };
@@ -13489,7 +13489,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };
@@ -14362,7 +14362,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };
@@ -15235,7 +15235,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };
@@ -16180,7 +16180,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };
@@ -17064,7 +17064,7 @@ struct hknpCollisionQueryType
         RAY_CAST,
         GET_CLOSEST_POINTS,
         SHAPE_CAST,
-        UNDEFINED3,
+        POINT_QUERY,
         UNDEFINED4,
         QUERY_AABB
     };
@@ -28598,7 +28598,7 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 class hknpShape;
@@ -29473,7 +29473,7 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 class hknpShape;
@@ -30384,7 +30384,7 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 class hknpShape;
@@ -31256,7 +31256,7 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 class hknpShape;
@@ -57930,7 +57930,7 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hknpCollisionQueryType
 {
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
+	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
 class hknpShape;

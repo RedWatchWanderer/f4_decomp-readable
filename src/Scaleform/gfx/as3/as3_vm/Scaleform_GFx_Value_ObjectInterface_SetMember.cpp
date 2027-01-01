@@ -457,7 +457,7 @@ namespace Scaleform
                     kString = 10,
                     kObject = 12,
                     kThunkFunction = 15,
-                    kLastClosure = 17,
+                    kVTableIndClosure = 17,
                     kKindMask = 0x1f,
                     kWeakRef = 0x200
                 };
@@ -563,7 +563,7 @@ namespace Scaleform
                             value.VS._1.VObj->AddRef();
                         break;
                     case 16:
-                    case kLastClosure:
+                    case kVTableIndClosure:
                         if (value.VS._2.VObj)
                             value.VS._2.VObj->AddRef();
                         break;
@@ -666,7 +666,7 @@ namespace Scaleform
             class FlashUI
             {
             public:
-                enum OutputMessageType { Output_Message = 0, Output_Warning = 1 };
+                enum OutputMessageType { Output_Message = 0, Output_Error = 1 };
 
                 virtual ~FlashUI();
                 virtual void Output(OutputMessageType type, const char* msg);
@@ -756,7 +756,7 @@ bool Scaleform::GFx::Value::ObjectInterface::SetMember(void* pdata, const char* 
             {
                 String errMsg;
                 Format(MsgFormat::Sink(errMsg), "Property '{0}' already exists as a DisplayObject. SetMember aborted.", memberName);
-                root->Output(AS3::FlashUI::Output_Warning, errMsg.ToCStr());
+                root->Output(AS3::FlashUI::Output_Error, errMsg.ToCStr());
                 return false;
             }
         }
@@ -804,7 +804,7 @@ void AS3::Value::ReleaseInternal()
         if (value.VS._2.VObj)
             value.VS._2.VObj->Release();
         break;
-    case kLastClosure:
+    case kVTableIndClosure:
         if (value.VS._2.VObj)
             value.VS._2.VObj->Release();
         break;

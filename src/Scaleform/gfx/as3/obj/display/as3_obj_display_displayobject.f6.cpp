@@ -549,8 +549,8 @@ namespace Scaleform
             public:
                 enum ErrorID
                 {
-                    eNullArgumentError = 2007,
-                    eInvalidBitmapData = 2015,
+                    eNullPointerError = 2007,
+                    eArgumentError = 2015,
                     eEOFError = 2030
                 };
 
@@ -652,7 +652,7 @@ namespace Scaleform
                         if (!otherBitmapData)
                         {
                             VM& vm = GetVM();
-                            return vm.ThrowArgumentError(VM::Error(VM::eNullArgumentError, vm));
+                            return vm.ThrowArgumentError(VM::Error(VM::eNullPointerError, vm));
                         }
                         unsigned ow = otherBitmapData->getWidth();
                         unsigned oh = otherBitmapData->getHeight();
@@ -673,7 +673,7 @@ namespace Scaleform
                         Render::DrawableImage* resultImage = getDrawableImageFromBitmapData(bd);
                         Render::DrawableImage* thisImage = getDrawableImageFromBitmapData(this);
                         if (!otherImage || !resultImage || !thisImage)
-                            return GetVM().ThrowArgumentError(VM::Error(VM::eInvalidBitmapData, GetVM()));
+                            return GetVM().ThrowArgumentError(VM::Error(VM::eArgumentError, GetVM()));
                         resultImage->Compare(thisImage, otherImage);
                         result = bd;
                     }
@@ -755,7 +755,7 @@ public:
     enum ErrorID
     {
         eNullPointerError    = 2007,
-        eInvalidBitmapData   = 2015
+        eArgumentError   = 2015
     };
 
     class Error
@@ -884,7 +884,7 @@ void BitmapData::copyPixels(const Value& result, BitmapData* sourceBitmapData, f
     if (!source || !dest)
     {
         VM& vm = GetVM();
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(&vm, VM::Error(VM::eInvalidBitmapData, vm));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(&vm, VM::Error(VM::eArgumentError, vm));
         return;
     }
 
@@ -1287,7 +1287,7 @@ namespace Scaleform
             {
                 enum MultinameKind
                 {
-                    MN_Invalid = 0
+                    MN_QName = 0
                 };
             }
 

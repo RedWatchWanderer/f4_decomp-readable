@@ -2423,7 +2423,7 @@ private:
 
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 struct ReceiverData;
@@ -2514,8 +2514,8 @@ void Update()
 
     ReceiverTable::const_iterator entry = ReceiverMap_at_8.begin();
     const ReceiverTable::const_iterator end = ReceiverMap_at_8.end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (; entry != end && result == BSContainer::kContinue; ++entry)
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (; entry != end && result == BSContainer::Continue; ++entry)
         result = receiverUpdate.RadioManager_lambda_d5b93287_operator_call(transmitterUpdate, entry->value);
 
     TransmitterMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_298336ac(transmitterUpdate);
@@ -2874,7 +2874,7 @@ float QPipboyRadioMaxFrequency(); // QPipboyRadioMaxFrequency
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 
@@ -3000,7 +3000,7 @@ BSContainer::ForEachResult RangeVisitor::RadioManager_lambda_2b1b7881_operator_c
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 }
@@ -3241,7 +3241,7 @@ float QPipboyRadioMaxFrequency(); // QPipboyRadioMaxFrequency
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 namespace A0xa30a2e76 {
@@ -3311,7 +3311,7 @@ BSContainer::ForEachResult TransmitterVisitor::RadioManager_lambda_a048067f_oper
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 }
@@ -3879,8 +3879,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4000,8 +4000,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey);
     }
 
@@ -4093,7 +4093,7 @@ struct RegisterTransmitterFunctor
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spRef);
         if (spRef)
             RegisterRadioTransmitterImpl(*spRef, 0, pRadio, false);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     TESObjectREFR* pRadio;
 };

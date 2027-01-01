@@ -196,7 +196,7 @@ class BSSystemFile
 {
 public:
     enum ErrorCode { ERR_NONE = 0 };
-    enum SeekMode { SM_SET = 0, FROM_CURRENT = 1, FROM_END = 2 };
+    enum SeekMode { SM_SET = 0, SM_CUR = 1, FROM_END = 2 };
 
     ErrorCode Seek(__int64 aOffset, SeekMode aMode, unsigned __int64& arNewPosition) const throw()
     {
@@ -233,7 +233,7 @@ BSStorageDefs::ErrorCode BSSystemFileStorage::Seek(__int64 aOffset, BSStorageDef
         translatedSeekMode = BSSystemFile::SM_SET;
         break;
     case BSStorageDefs::SEEK_CURRENT:
-        translatedSeekMode = BSSystemFile::FROM_CURRENT;
+        translatedSeekMode = BSSystemFile::SM_CUR;
         break;
     case BSStorageDefs::SEEK_END:
         translatedSeekMode = BSSystemFile::FROM_END;

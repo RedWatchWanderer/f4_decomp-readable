@@ -2594,8 +2594,8 @@ namespace ns_BSTArray_ForEach_SubGraphData {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2627,10 +2627,10 @@ BSContainer::ForEachResult BSTArray<SubGraphData, BSTArrayHeapAllocator>::ForEac
         it = static_cast<SubGraphData*>(data);
         last = it + size;
     }
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

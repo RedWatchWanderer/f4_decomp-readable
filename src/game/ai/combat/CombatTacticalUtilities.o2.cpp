@@ -1306,8 +1306,8 @@ namespace ns_BSTArray_ForEach_lambda_295c099c {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1362,7 +1362,7 @@ struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const Unknown_Tuple& item) const
     {
         pArray->Add(item.first);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -1410,10 +1410,10 @@ public:
 
 BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_295c099c(const Unknown_Lambda& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (Unknown_Tuple& item : *this) {
-        if (functor(item) == BSContainer::kStop) {
-            result = BSContainer::kStop;
+        if (functor(item) == BSContainer::Stop) {
+            result = BSContainer::Stop;
             break;
         }
     }

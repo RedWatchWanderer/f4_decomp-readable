@@ -129,10 +129,10 @@ class MultiActivateManager
   public:
     enum BUTTON_INDEX
     {
-        kCommand,
+        BTN_A,
         kCancel,
-        kTrade,
-        kTalk
+        BTN_X,
+        BTN_Y
     };
     struct ButtonInfo
     {
@@ -186,7 +186,7 @@ void CompanionListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIndex,
         aData.spCallbackObj = this;
         switch (aIndex)
         {
-        case MultiActivateManager::kCommand:
+        case MultiActivateManager::BTN_A:
             aData.TextStr.Set(pCommandText, 0);
             aData.IsEnabled = IsAvailable(spref.m_pObject, CompanionDisableMenuCommandDO_SC_pForm);
             break;
@@ -194,11 +194,11 @@ void CompanionListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIndex,
             aData.TextStr.Set("$CANCEL", 0);
             aData.IsEnabled = true;
             break;
-        case MultiActivateManager::kTrade:
+        case MultiActivateManager::BTN_X:
             aData.TextStr.Set("$TRADE", 0);
             aData.IsEnabled = IsAvailable(spref.m_pObject, CompanionDisableMenuTradeDO_SC_pForm);
             break;
-        case MultiActivateManager::kTalk:
+        case MultiActivateManager::BTN_Y:
             aData.TextStr.Set("$TALK", 0);
             aData.IsEnabled = IsAvailable(spref.m_pObject, CompanionDisableMenuDialogueDO_SC_pForm);
             break;

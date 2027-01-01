@@ -3024,7 +3024,7 @@ extern "C" uint32_t bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl(NiAVObjec
 namespace ns_bhkUtilFunctions_lambda_352b0f28_operator_call {
 // <lambda_352b0f28734a2e5dbd1d1a1d8945e53e>::operator()
 // src: PC_PDB_2019 0x141d905c0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
@@ -3049,7 +3049,7 @@ BSContainer::ForEachResult Lambda::operator()(unsigned int auiSystemBodyIdx) con
         if (arConstrainedBodiesA.indexOf(bodyId) == -1)
             arConstrainedBodiesA.pushBack(bodyId);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_352b0f28_operator_call
 
@@ -4564,9 +4564,9 @@ namespace BSVisit
 {
 enum BSVisitControl
 {
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
+    Continue = 0,
+    Stop = 1,
+    SkipChildren = 2
 };
 }
 
@@ -4643,14 +4643,14 @@ struct FindNPCollisionVisitor
     BSVisit::BSVisitControl operator()(NiCollisionObject* apCollisionObject) const
     {
         *pfirstColObj = apCollisionObject;
-        return *pfirstColObj != 0 ? BSVisit::kStop : BSVisit::kContinue;
+        return *pfirstColObj != 0 ? BSVisit::Stop : BSVisit::Continue;
     }
 };
 
 // src: PC_PDB_2019 0x141d92a50
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(NiAVObject* apAVObject, const FindNPCollisionVisitor& visitor)
 {
-    BSVisit::BSVisitControl econtrol = BSVisit::kContinue;
+    BSVisit::BSVisitControl econtrol = BSVisit::Continue;
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
@@ -4658,9 +4658,9 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(Ni
         {
             econtrol = visitor(pcolObj);
         }
-        if (econtrol == BSVisit::kSkipChildren)
+        if (econtrol == BSVisit::SkipChildren)
         {
-            econtrol = BSVisit::kContinue;
+            econtrol = BSVisit::Continue;
         }
         else
         {
@@ -4668,7 +4668,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(Ni
             if (pnode)
             {
                 uint32_t icount = pnode->m_children.GetSize();
-                for (uint32_t i = 0; i < icount && econtrol != BSVisit::kStop; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != BSVisit::Stop; ++i)
                 {
                     econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(pnode->m_children.GetAt(i), visitor);
                 }

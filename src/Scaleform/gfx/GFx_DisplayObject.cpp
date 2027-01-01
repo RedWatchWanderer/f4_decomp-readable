@@ -1784,9 +1784,9 @@ namespace Render {
 // The blend modes a display object can be given.
 enum BlendMode
 {
-    BlendMode_None = 0,
-    BlendMode_Normal,
-    BlendMode_Add
+    Blend_None = 0,
+    Blend_Normal,
+    Blend_Layer
 };
 
 } // namespace Render
@@ -1848,12 +1848,12 @@ public:
 // simple modes are inherited from the nearest ancestor that has one.
 Render::BlendMode DisplayObjectBase::GetActiveBlendMode() const
 {
-    Render::BlendMode mode = Render::BlendMode_None;
+    Render::BlendMode mode = Render::Blend_None;
     const DisplayObjectBase* pobj = this;
     while (pobj)
     {
         mode = pobj->GetBlendMode();
-        if (mode > Render::BlendMode_Add)
+        if (mode > Render::Blend_Layer)
             return mode;
         pobj = pobj->pParent;
     }

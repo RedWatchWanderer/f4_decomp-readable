@@ -653,7 +653,7 @@ namespace Scaleform
             public:
                 enum HandleState
                 {
-                    State_Valid
+                    State_PreCapture
                 };
 
                 // stand-in for RefCountBase<HandleData,69>: its destructor is out of line and unnamed
@@ -5354,8 +5354,8 @@ namespace Scaleform
         public:
             enum HandleState
             {
+                State_PreCapture,
                 State_Valid,
-                State_Captured,
                 State_Dead
             };
 

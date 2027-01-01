@@ -647,9 +647,9 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& manifest, BSScrapArra
 
 namespace ModManager {
 enum ASYNC_REQUEST_TYPE : unsigned {
-    NoRequest, Login, CreateAccount, LinkedLogin, StandardLogin, Subscribe, Unsubscribe, Follow, Unfollow, Rate,
-    Report, Download, Link, Unlink, QuickAccount, SearchCategory, ART_GET_DOWNLOADED_MOD_INFO, FetchDetails,
-    FetchDependency, Thumbnail, DetailedImage, GetEULA, FetchLegalDocument, FetchBlacklist, FetchEmail
+    ART_NONE, ART_DEV_LOGIN, ART_LINKED_LOGIN, ART_LINK_1ST_PARTY_TO_BNET, ART_STANDARD_LOGIN, ART_SUBSCRIBE, ART_UNSUBSCRIBE, ART_FOLLOW, ART_UNFOLLOW, ART_RATE,
+    ART_REPORT, ART_DOWNLOAD, ART_SEARCH, ART_RETRIEVE_EULA, ART_CREATE_QUICK_ACCT, ART_CATEGORY_REFRESH, ART_GET_DOWNLOADED_MOD_INFO, ART_GET_DETAILS,
+    ART_GET_DEPENDENCIES, ART_DOWNLOAD_THUMBNAIL, ART_DOWNLOAD_DETAILED_IMAGE, ART_GET_LEGAL_DOCS, ART_ACCEPT_LEGAL_DOC, ART_GET_BLACKLIST, ART_GET_EMAIL
 };
 struct AsyncModRequest {
     virtual ~AsyncModRequest();
@@ -702,7 +702,7 @@ void ReturnToLoginAfterFailure(BNetResult result, ASYNC_REQUEST_TYPE type);
 void ShowSpinnerText(const char* text);
 void PopulateEmail(const char* email);
 void PopulateEULA(bool accepted);
-void ShowDetailsPageError(const char* text, ASYNC_REQUEST_TYPE type = NoRequest, BNetResult result = InProgress);
+void ShowDetailsPageError(const char* text, ASYNC_REQUEST_TYPE type = ART_NONE, BNetResult result = InProgress);
 void StartCategoryRefresh(unsigned category);
 void StartModDownload(Value&);
 bool InstallMod_NoUpdate(Value&);
@@ -771,7 +771,7 @@ void ModManager::HandleAsyncCallbackResults() {
                 ModManager_BlacklistedMods.GetMember(request->contentId, &dataObj);
             }
 
-            if (request->_Type == Download && !dataObj.IsUndefined()) {
+            if (request->_Type == ART_DOWNLOAD && !dataObj.IsUndefined()) {
                 auto* download = static_cast<DownloadModRequest*>(request);
                 if (request->_Result == InProgress) {
                     ++calculatedEffectiveDownloads;
@@ -839,7 +839,7 @@ void ModManager::HandleAsyncCallbackResults() {
                         ShowDetailsPageError("$DetailsPageError_ModDownloadFail");
                         break;
                     default:
-                        ShowDetailsPageError("$DetailsPageError_Generic", Download, request->_Result);
+                        ShowDetailsPageError("$DetailsPageError_Generic", ART_DOWNLOAD, request->_Result);
                         break;
                     }
                     BSSystemFile::DeleteFileA(download->GetArchivePath());
@@ -850,11 +850,11 @@ void ModManager::HandleAsyncCallbackResults() {
                     returnToLogin = false;
                     removeRequest = true;
                 }
-            } else if ((request->_Type == Thumbnail || request->_Type == DetailedImage)
+            } else if ((request->_Type == ART_DOWNLOAD_THUMBNAIL || request->_Type == ART_DOWNLOAD_DETAILED_IMAGE)
                     && static_cast<DownloadImageRequest*>(request)->loadState == 4) {
-                if (request->_Type == Thumbnail && dataObj.IsObject()) {
+                if (request->_Type == ART_DOWNLOAD_THUMBNAIL && dataObj.IsObject()) {
                     dataObj.SetMember("imageLoadState", Value(0u));
-                } else if (request->_Type == DetailedImage) {
+                } else if (request->_Type == ART_DOWNLOAD_DETAILED_IMAGE) {
                     Value detailImagesArray;
                     Value detailImagesData;
                     dataObj.GetMember("detailedImages", &detailImagesArray);
@@ -873,8 +873,8 @@ void ModManager::HandleAsyncCallbackResults() {
             } else if (request->_Result != InProgress && (!request->contentId || !dataObj.IsUndefined())) {
                 removeRequest = true;
                 switch (request->_Type) {
-                case Login:
-                case StandardLogin:
+                case ART_DEV_LOGIN:
+                case ART_STANDARD_LOGIN:
                     if (request->_Result == Ok) {
                         if (!ModManager_IsAccountLinked && ModManager_bLoginNeedsLink) {
                             ModManager_bLoginNeedsLink = false;
@@ -889,7 +889,7 @@ void ModManager::HandleAsyncCallbackResults() {
                         returnToLogin = false;
                     }
                     break;
-                case CreateAccount:
+                case ART_LINKED_LOGIN:
                     if (request->_Result == Ok) {
                         ModManager_IsAccountLinked = true;
                         ShowSpinnerText("$Waiting for data...");
@@ -906,7 +906,7 @@ void ModManager::HandleAsyncCallbackResults() {
                         PopulateEULA(false);
                     }
                     break;
-                case LinkedLogin:
+                case ART_LINK_1ST_PARTY_TO_BNET:
                     if (request->_Result == Ok) {
                         ModManager_IsAccountLinked = true;
                         if (ModManager_bNeedEula) {
@@ -926,12 +926,12 @@ void ModManager::HandleAsyncCallbackResults() {
                         }
                     }
                     break;
-                case GetEULA:
+                case ART_GET_LEGAL_DOCS:
                     if (request->_Result == Ok) {
                         PopulateEULA(true);
                     }
                     break;
-                case Subscribe: {
+                case ART_SUBSCRIBE: {
                     Value undefinedVal;
                     dataObj.SetMember("subscribeSyncing", undefinedVal);
                     if (request->_Result == Ok) {
@@ -945,7 +945,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     ModManager_ManagerObj.Invoke("onDataObjectChange", nullptr, &dataObj, 1);
                     break;
                 }
-                case Unsubscribe: {
+                case ART_UNSUBSCRIBE: {
                     Value undefinedVal;
                     dataObj.SetMember("subscribeSyncing", undefinedVal);
                     if (request->_Result == Ok || request->_Result == ModRequestFailed) {
@@ -960,10 +960,10 @@ void ModManager::HandleAsyncCallbackResults() {
                     ModManager_ManagerObj.Invoke("onDataObjectChange", nullptr, &dataObj, 1);
                     break;
                 }
-                case Follow:
-                case Unfollow:
+                case ART_FOLLOW:
+                case ART_UNFOLLOW:
                     if (request->_Result == Ok) {
-                        dataObj.SetMember("followed", Value(request->_Type == Follow));
+                        dataObj.SetMember("followed", Value(request->_Type == ART_FOLLOW));
                         StartCategoryRefresh(4);
                     } else if (request->_Result == ModRequestFailed || request->_Result == ModNotFound) {
                         ShowDetailsPageError("$DetailsPageError_Generic", request->_Type, request->_Result);
@@ -972,7 +972,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     dataObj.SetMember("followSyncing", Value(false));
                     ModManager_ManagerObj.Invoke("onDataObjectChange", nullptr, &dataObj, 1);
                     break;
-                case Rate:
+                case ART_RATE:
                     if (request->_Result == Ok) {
                         Value newRatingVal;
                         dataObj.GetMember("tempRating", &newRatingVal);
@@ -983,7 +983,7 @@ void ModManager::HandleAsyncCallbackResults() {
                         returnToLogin = false;
                     }
                     break;
-                case Report:
+                case ART_REPORT:
                     if (request->_Result == Ok) {
                         dataObj.SetMember("reported", Value(true));
                     } else if (request->_Result == ModRequestFailed || request->_Result == ModNotFound) {
@@ -993,7 +993,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     dataObj.SetMember("reportSyncing", Value(false));
                     ModManager_ManagerObj.Invoke("onDataObjectChange", nullptr, &dataObj, 1);
                     break;
-                case QuickAccount:
+                case ART_CREATE_QUICK_ACCT:
                     if (request->_Result == Ok) {
                         LinkAccount();
                     } else if (request->_Result == AccountAlreadyExists) {
@@ -1015,7 +1015,7 @@ void ModManager::HandleAsyncCallbackResults() {
                         ModManager_LoginObj.Invoke("ShowNewAccountPage", nullptr, args, 2);
                     }
                     break;
-                case SearchCategory: {
+                case ART_CATEGORY_REFRESH: {
                     if (request->_Result != Ok) {
                         break;
                     }
@@ -1120,7 +1120,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     }
                     break;
                 }
-                case FetchDetails: {
+                case ART_GET_DETAILS: {
                     if (request->_Result == Ok) {
                         GetDetailsRequest* details = static_cast<GetDetailsRequest*>(request);
                         const BSUserContent& content = details->content;
@@ -1150,7 +1150,7 @@ void ModManager::HandleAsyncCallbackResults() {
                                 modDataObj.GetMember("text", &titleVal);
                                 requiredModNameArray.PushBack(titleVal);
                             } else {
-                                GetDependencyRequest* pnewRequest = new GetDependencyRequest(FetchDependency,
+                                GetDependencyRequest* pnewRequest = new GetDependencyRequest(ART_GET_DEPENDENCIES,
                                     BSBethesdaPlatform::QInstance()->GetUGCAsync(modId.GetString(), GetUGCCallbackFn), content, modId.GetString());
                                 AddAsyncRequest_NoCreate(pnewRequest);
                             }
@@ -1204,7 +1204,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     }
                     break;
                 }
-                case FetchDependency: {
+                case ART_GET_DEPENDENCIES: {
                     if (request->_Result == Ok) {
                         auto* dependency = static_cast<GetDependencyRequest*>(request);
                         Value dependentDataObj;
@@ -1229,7 +1229,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     }
                     break;
                 }
-                case Thumbnail: {
+                case ART_DOWNLOAD_THUMBNAIL: {
                     if (request->_Result == Ok) {
                         retryImageAfterError_MainMenu_ModManager = true;
                         DownloadImageRequest* pdlReq = static_cast<DownloadImageRequest*>(request);
@@ -1255,7 +1255,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     }
                     break;
                 }
-                case DetailedImage: {
+                case ART_DOWNLOAD_DETAILED_IMAGE: {
                     if (request->_Result == Ok) {
                         retryImageAfterError_MainMenu_ModManager_ModManager_HandleAsyncCallbackResults = true;
                         DownloadImageRequest* pdlReq = static_cast<DownloadImageRequest*>(request);
@@ -1307,7 +1307,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     }
                     break;
                 }
-                case FetchLegalDocument: {
+                case ART_ACCEPT_LEGAL_DOC: {
                     if (request->_Result == Ok) {
                         bool accepted = true;
                         for (unsigned i = 0; i < ModManager_LegalDocsA.GetSize(); ++i) {
@@ -1334,14 +1334,14 @@ void ModManager::HandleAsyncCallbackResults() {
                             }
                         }
                     } else {
-                        ReturnToLoginAfterFailure(request->_Result, FetchLegalDocument);
+                        ReturnToLoginAfterFailure(request->_Result, ART_ACCEPT_LEGAL_DOC);
                     }
                     break;
                 }
-                case FetchBlacklist:
+                case ART_GET_BLACKLIST:
                     returnToLogin = false;
                     break;
-                case FetchEmail:
+                case ART_GET_EMAIL:
                     if (request->_Result == Ok) {
                         PopulateEmail(OptionalString(static_cast<StringStringRequest*>(request)->first));
                     }
@@ -1354,10 +1354,10 @@ void ModManager::HandleAsyncCallbackResults() {
             removeRequest = true;
         }
 
-        if (returnToLogin && request->_Type == FetchDependency && request->_Result == InProgress) {
+        if (returnToLogin && request->_Type == ART_GET_DEPENDENCIES && request->_Result == InProgress) {
             removeRequest = true;
         }
-        if (returnToLogin && request->_Type != FetchDependency && request->_Result != Ok && request->_Result != InProgress) {
+        if (returnToLogin && request->_Type != ART_GET_DEPENDENCIES && request->_Result != Ok && request->_Result != InProgress) {
             ReturnToLoginAfterFailure(request->_Result, request->_Type);
             it = ModManager_AsyncRequestLog.end();
         } else if (removeRequest) {
@@ -1373,8 +1373,8 @@ void ModManager::HandleAsyncCallbackResults() {
     }
     ModManager_PendingRequests.Clear();
 
-    if (ModManager_ModDataInitState == 1 && !WaitingOnAsyncTask(ART_GET_DOWNLOADED_MOD_INFO) && !WaitingOnAsyncTask(SearchCategory)
-            && !WaitingOnAsyncTask(FetchBlacklist)) {
+    if (ModManager_ModDataInitState == 1 && !WaitingOnAsyncTask(ART_GET_DOWNLOADED_MOD_INFO) && !WaitingOnAsyncTask(ART_CATEGORY_REFRESH)
+            && !WaitingOnAsyncTask(ART_GET_BLACKLIST)) {
         PopulateLibraryPluginList();
         Value minimalModeVal;
         ModManager_ManagerObj.GetMember("minimalMode", &minimalModeVal);

@@ -419,7 +419,7 @@ public:
     // How two materials' values combine.  src: PC_PDB_2019 (type name); values src: modding community (Havok
     // headers)
     enum CombinePolicy {
-        COMBINE_GEOMETRIC_MEAN,
+        COMBINE_AVG,
         COMBINE_MIN,
         COMBINE_MAX,
         COMBINE_ARITHMETIC_MEAN
@@ -467,10 +467,10 @@ struct hknpMaterial::FreeListArrayOperations {
 struct hknpMaterialId {
     // The materials every library starts with.  src: reasoned (from the preset names)
     enum Preset {
-        DEFAULT,
-        TRIGGER_BROAD_PHASE,
-        TRIGGER_NARROW_PHASE,
-        TRIGGER_CONTACT_SOLVER,
+        PRESET_DEFAULT,
+        PRESET_BROAD_PHASE_TRIGGER,
+        PRESET_NARROW_PHASE_TRIGGER,
+        PRESET_CONTACT_SOLVER_TRIGGER,
         NUM_PRESETS
     };
     HK_FORCE_INLINE hknpMaterialId() {}
@@ -503,15 +503,15 @@ hknpMaterialLibrary::hknpMaterialLibrary(int initialCapacity)
     for (int i = 0; i < hknpMaterialId::NUM_PRESETS; i++) {
         hknpMaterial material;
         material.m_isExclusive = 1;
-        if (i == hknpMaterialId::TRIGGER_BROAD_PHASE) {
+        if (i == hknpMaterialId::PRESET_BROAD_PHASE_TRIGGER) {
             material.m_name = "[Preset] Trigger (broad phase)";
             material.m_triggerType = hknpMaterial::TRIGGER_TYPE_BROAD_PHASE;
             material.m_triggerManifoldTolerance = 3.40282e+38f;
-        } else if (i == hknpMaterialId::TRIGGER_NARROW_PHASE) {
+        } else if (i == hknpMaterialId::PRESET_NARROW_PHASE_TRIGGER) {
             material.m_name = "[Preset] Trigger (narrow phase)";
             material.m_triggerType = hknpMaterial::TRIGGER_TYPE_NARROW_PHASE;
             material.m_triggerManifoldTolerance = 3.40282e+38f;
-        } else if (i == hknpMaterialId::TRIGGER_CONTACT_SOLVER) {
+        } else if (i == hknpMaterialId::PRESET_CONTACT_SOLVER_TRIGGER) {
             material.m_name = "[Preset] Trigger (contact solver)";
             material.m_triggerType = hknpMaterial::TRIGGER_TYPE_CONTACT_SOLVER;
             material.m_triggerManifoldTolerance = 0.0f;

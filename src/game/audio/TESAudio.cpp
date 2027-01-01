@@ -1979,7 +1979,7 @@ TESAudio::ScriptedMusicState::ScriptedMusicState()
 }   // namespace ns_TESAudio_ScriptedMusicState_ctor
 
 // @f4 0x140c8ef70  game/audio/TESAudio.cpp:1736
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { kContinue = 0, Stop = 1 };
 
 
 
@@ -3755,8 +3755,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3867,8 +3867,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -4269,8 +4269,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4384,8 +4384,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -6247,8 +6247,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -6320,8 +6320,8 @@ public:
     {
         iterator it = begin();
         iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = arFunctor(it->eKey);
     }
 
@@ -6384,20 +6384,20 @@ static BSContainer::ForEachResult TESAudio_lambda_1472f570_operator_call(const R
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_DialogueAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_DialogueAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_DialogueAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     case 1:
         RaiseTo(apClosure->attenBGFX, TESAudio_DuckingMgmt_InterestingAttenSettings_BGFXAttenII_CachedVal);
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_InterestingAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_InterestingAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_InterestingAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     case 2:
     case 4:
         RaiseTo(apClosure->attenBGFX, TESAudio_DuckingMgmt_HolotapeAttenSettings_BGFXAttenII_CachedVal);
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_HolotapeAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_HolotapeAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_HolotapeAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     case 3:
     case 5:
     case 6:
@@ -6405,9 +6405,9 @@ static BSContainer::ForEachResult TESAudio_lambda_1472f570_operator_call(const R
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_HighlightAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_HighlightAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_HighlightAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 BSContainer::ForEachResult RaiseToMinimums::operator()(TESAudio::CategoryDuckingType aeType) const
@@ -6808,8 +6808,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -6922,8 +6922,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -7008,7 +7008,7 @@ namespace TESAudio
             BSContainer::ForEachResult operator()(BGSSoundCategory* const& arpCategory, const SnapTransitionData& arData) const
             {
                 arpCategory->fCurrentVolume = arData.fTargetVolume;
-                return BSContainer::kContinue;
+                return BSContainer::Continue;
             }
         };
     }
@@ -7157,8 +7157,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -7230,8 +7230,8 @@ public:
     {
         iterator it = begin();
         iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = arFunctor(it->eKey);
     }
 
@@ -7294,20 +7294,20 @@ static BSContainer::ForEachResult TESAudio_lambda_1472f570_operator_call(const R
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_DialogueAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_DialogueAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_DialogueAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     case 1:
         RaiseTo(apClosure->attenBGFX, TESAudio_DuckingMgmt_InterestingAttenSettings_BGFXAttenII_CachedVal);
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_InterestingAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_InterestingAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_InterestingAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     case 2:
     case 4:
         RaiseTo(apClosure->attenBGFX, TESAudio_DuckingMgmt_HolotapeAttenSettings_BGFXAttenII_CachedVal);
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_HolotapeAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_HolotapeAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_HolotapeAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     case 3:
     case 5:
     case 6:
@@ -7315,9 +7315,9 @@ static BSContainer::ForEachResult TESAudio_lambda_1472f570_operator_call(const R
         RaiseTo(apClosure->attenHolo, TESAudio_DuckingMgmt_HighlightAttenSettings_HoloAttenII_CachedVal);
         RaiseTo(apClosure->attenNHLVoices, TESAudio_DuckingMgmt_HighlightAttenSettings_NHLVAttenII_CachedVal);
         RaiseTo(apClosure->attenHLVoices, TESAudio_DuckingMgmt_HighlightAttenSettings_HLVAttenII_CachedVal);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 BSContainer::ForEachResult RaiseToMinimums::operator()(TESAudio::CategoryDuckingType aeType) const
@@ -11700,8 +11700,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -11760,7 +11760,7 @@ BSContainer::ForEachResult LocalNotInRegionFinder::NotInRegionFinder_operator_ca
                 new ((unsigned int*)SoundIDArray.data + uiIndex) unsigned int(auiID);
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NotInRegionFinder_operator_call
 

@@ -4,7 +4,7 @@
 enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
-enum _NV_StereoRegistryProfileType { _NV_StereoRegistryProfileType_zero = 0 };
+enum _NV_StereoRegistryProfileType { NVAPI_STEREO_DEFAULT_REGISTRY_PROFILE = 0 };
 
 extern int g_module_numApiInUse[];
 extern void* nvapi_vtbl_457;

@@ -1447,8 +1447,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1483,7 +1483,7 @@ BSContainer::ForEachResult DecalRemoveFunctor::BGSDecalManager_lambda_b048149b_o
                 abRemove = true;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSDecalManager_lambda_b048149b_operator_call
 
@@ -1495,8 +1495,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1570,8 +1570,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);
@@ -1714,7 +1714,7 @@ struct RemoveTempDecalNodeFunctor
                 abShouldDelete = true;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 }
@@ -2046,8 +2046,8 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -2067,7 +2067,7 @@ struct DecalEmitterCellTest {
                 abRemove = true;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     TESObjectCELL*& pCell;
@@ -2161,11 +2161,11 @@ public:
 template <class T, class Allocator>
 void BSTArray<T, Allocator>::ConditionalRemove(const DecalEmitterCellTest& aFunctor, bool abRemoveFast)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     typename BSTArray<T, Allocator>::Cur curr(QBegin());
     typename BSTArray<T, Allocator>::Next kNext;
     bool bRemove = false;
-    while (curr.it != QEnd() && eResult == BSContainer::kContinue) {
+    while (curr.it != QEnd() && eResult == BSContainer::Continue) {
         bRemove = false;
         eResult = aFunctor(*curr.it, bRemove);
         if (bRemove) {

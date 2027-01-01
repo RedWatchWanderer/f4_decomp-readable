@@ -1588,18 +1588,18 @@ inline void PrepareTextForDisplay(BSString& text)
 class TerminalMenu {
 public:
     enum Mode {
-        kDefault = 0,
-        kHacking = 1,
-        kLogin = 2,
-        kMenu = 3,
-        kText = 4,
-        kImage = 5,
-        kHolotape = 6,
-        kWaitingForResponse = 7,
-        kModeCount = 8
+        TMM_INIT = 0,
+        TMM_HACK = 1,
+        TMM_LOGIN = 2,
+        TMM_LIST = 3,
+        TMM_TEXT = 4,
+        TMM_IMAGE = 5,
+        TMM_HOLOTAPE = 6,
+        TMM_WAITING_FOR_PAPYRUS = 7,
+        TMM_NUM_MODES = 8
     };
 
-    enum Element { kHeader = 0, kWelcome = 1, TME_DISPLAY_TEXT = 2 };
+    enum Element { TME_HEADER_TEXT = 0, TME_WELCOME_TEXT = 1, TME_DISPLAY_TEXT = 2 };
 
     void SetMode(Mode nextMode);
     unsigned int GetSelectedIndex() const;
@@ -1635,10 +1635,10 @@ private:
 void TerminalMenu::SetMode(Mode nextMode)
 {
     switch (nextMode) {
-    case kMenu:
+    case TMM_LIST:
         switch (eMode) {
-        case kMenu:
-        case kWaitingForResponse: {
+        case TMM_LIST:
+        case TMM_WAITING_FOR_PAPYRUS: {
             const unsigned int itemCount = MenuItemList.QSize();
             if (GetSelectedIndex() < itemCount) {
                 const BGSTerminal::MenuItem* ritem = MenuItemList[GetSelectedIndex()].item;
@@ -1662,20 +1662,20 @@ void TerminalMenu::SetMode(Mode nextMode)
             }
             break;
         }
-        case kDefault:
-        case kHacking:
-        case kLogin:
-        case kHolotape:
+        case TMM_INIT:
+        case TMM_HACK:
+        case TMM_LOGIN:
+        case TMM_HOLOTAPE:
             switch (eMode) {
-            case kHacking: {
+            case TMM_HACK: {
                 Scaleform::GFx::Value displayMode(false);
                 MenuObj.Invoke("SetDisplayMode", 0, &displayMode, 1);
                 break;
             }
-            case kLogin:
+            case TMM_LOGIN:
                 SetResponseText(0, 5000);
                 break;
-            case kHolotape:
+            case TMM_HOLOTAPE:
                 SetHeaderText();
                 break;
             }
@@ -1689,7 +1689,7 @@ void TerminalMenu::SetMode(Mode nextMode)
             break;
         }
         break;
-    case kText: {
+    case TMM_TEXT: {
         const unsigned int itemCount = MenuItemList.QSize();
         if (GetSelectedIndex() < itemCount) {
             const BGSTerminal::MenuItem* item = MenuItemList[GetSelectedIndex()].item;
@@ -1705,7 +1705,7 @@ void TerminalMenu::SetMode(Mode nextMode)
         }
         break;
     }
-    case kImage: {
+    case TMM_IMAGE: {
         const unsigned int itemCount = MenuItemList.QSize();
         if (GetSelectedIndex() < itemCount) {
             const BGSTerminal::MenuItem* item = MenuItemList[GetSelectedIndex()].item;
@@ -1716,10 +1716,10 @@ void TerminalMenu::SetMode(Mode nextMode)
         }
         break;
     }
-    case kWaitingForResponse:
+    case TMM_WAITING_FOR_PAPYRUS:
         ActivateList(false);
         break;
-    case kHacking:
+    case TMM_HACK:
         MenuObj.SetMember("welcomeText", sTerminalPasswordRequired_uValue_str);
         ActivateList(false);
         HackingGame_pmenu = this;
@@ -1731,7 +1731,7 @@ void TerminalMenu::SetMode(Mode nextMode)
         }
         SetDisplayText(HackingGame_strGameBoard.c_str());
         break;
-    case kHolotape: {
+    case TMM_HOLOTAPE: {
         ObjectRefHandle hcurrentHolotapeOriginalRef;
         unsigned int uicurrentHolotapeBaseID = 0;
         unsigned short uniqueID = 0;
@@ -1739,13 +1739,13 @@ void TerminalMenu::SetMode(Mode nextMode)
         if (tape) {
             if (tape->cType == BGSNote::kAudio && pPlayer_2->IsHolotapePlaying(tape)) {
                 TerminalMenuUtils_holotapeMenuItemHandler.SetString(pPlayer_2->PauseHolotape(tape) ? sStopTape_uValue_str : sPlayTape_uValue_str);
-                nextMode = kMenu;
+                nextMode = TMM_LIST;
             } else {
                 if (tape->cType == BGSNote::kProgram && TerminalMenuUtils_pTerminalObj)
                     HistoryA.Add(TerminalMenuUtils_pTerminalObj);
                 UIUtils::PlayMenuSound("UITerminalHolotapeProgramLoad");
-                SetElementVisibility(kHeader, false);
-                SetElementVisibility(kWelcome, false);
+                SetElementVisibility(TME_HEADER_TEXT, false);
+                SetElementVisibility(TME_WELCOME_TEXT, false);
                 SetElementVisibility(TME_DISPLAY_TEXT, false);
                 ActivateList(false);
                 SetResponseText(sPleaseWaitHolotape_uValue_str, AutoLoadHolotape ? 0 : 2000);
@@ -1755,18 +1755,18 @@ void TerminalMenu::SetMode(Mode nextMode)
                     tapeRef->DecRefCount();
             }
         }
-        if (nextMode == kMenu)
+        if (nextMode == TMM_LIST)
             PopulateList();
         break;
     }
-    case kLogin:
-        SetElementVisibility(kWelcome, false);
+    case TMM_LOGIN:
+        SetElementVisibility(TME_WELCOME_TEXT, false);
         ActivateList(false);
         SetDisplayText(TerminalMenuUtils::GetLoginScreenText());
         break;
     }
 
-    if (nextMode < kModeCount) {
+    if (nextMode < TMM_NUM_MODES) {
         eMode = nextMode;
         UpdateBackButtonText();
     }

@@ -2250,7 +2250,7 @@ public:
 
 namespace JobListManager
 {
-    enum RUNNING_STATE { RS_NONE = 0, RS_RUNNING = 1 };
+    enum RUNNING_STATE { RS_NONE = 0, RS_JOBS = 1 };
     bool CheckState(RUNNING_STATE aeState);
 }
 
@@ -2350,7 +2350,7 @@ void Main::DrawWorld_And_UI(bool abBackground)
             }
             if (bFreezeFrameTargetCopied)
                 ImageSpaceManager::Copy(15, 1);
-            if (JobListManager::CheckState(JobListManager::RS_RUNNING))
+            if (JobListManager::CheckState(JobListManager::RS_JOBS))
             {
                 BSGraphics_gRenderer.BSGraphics_Renderer_Unlock();
                 BSThreadStagesManager::WaitOnThreadStage(0, 1);
@@ -3515,7 +3515,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct Main_lambda_ac06c835_operator_call_lambda {
@@ -3528,7 +3528,7 @@ BSContainer::ForEachResult Main_lambda_ac06c835_operator_call_lambda::Main_lambd
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aActor, spactor);
     *anyActorsVisible = spactor.m_pObject && spactor.m_pObject->Get3D() && !spactor.m_pObject->Get3D()->IsFlagSet();
-    return *anyActorsVisible ? BSContainer::kStop : BSContainer::kContinue;
+    return *anyActorsVisible ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_Main_lambda_ac06c835_operator_call
 
@@ -3617,7 +3617,7 @@ void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool remov
 namespace ns_TESDataHandler_ForEachFormOfType_FindStartingWorld {
 // TESDataHandler::ForEachFormOfType<`anonymous namespace'::FindStartingWorld>
 // src: PC_PDB_2019 0x140d43940
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class BSFixedString
 {
@@ -3644,13 +3644,13 @@ struct FindStartingWorld
     BSFixedString kName;
     BSContainer::ForEachResult operator()(TESForm* apForm)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BSFixedString kEditorID;
         kEditorID = apForm->GetFormEditorID();
         if (kEditorID == kName)
         {
             pWorld = apForm;
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         }
         return eResult;
     }
@@ -3672,7 +3672,7 @@ template <class F> void TESDataHandler::ForEachFormOfType(int aeType, F& arFunc)
     {
         if (*it)
         {
-            if (arFunc(*it) == BSContainer::kStop)
+            if (arFunc(*it) == BSContainer::Stop)
                 break;
         }
     }
@@ -3994,8 +3994,8 @@ struct BSTValueEventValue<HUDSubtitleDisplayEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -4138,8 +4138,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -4182,14 +4182,14 @@ BSEventNotifyControl BSTValueEventSource<HUDSubtitleDisplayEvent>::ProcessEvent(
     } else {
         rsink->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ProcessEvent
 
 // @f4 0x140d51870  game/misc/Main.cpp:1878
 namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_PositionPlayerEvent {
 
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 
 
 // Only the first of its five sink bases is needed here.
@@ -4253,7 +4253,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(
         BSPathManager::QInstance()->CompleteAllBackgroundPaths();
         BSPathManager::QInstance()->bUnknown19 = false;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_PositionPlayerEvent
 

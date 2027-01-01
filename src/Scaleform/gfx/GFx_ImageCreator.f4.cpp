@@ -135,11 +135,11 @@ namespace Scaleform
         public:
             enum InitType
             {
-                InitNone,
-                InitDefault
+                NoInit,
+                AddDefaultHandlers
             };
 
-            ImageFileHandlerRegistry(InitType init = InitDefault);
+            ImageFileHandlerRegistry(InitType init = AddDefaultHandlers);
         };
 
         // src: PC_PDB_2019 0x1422fcc80
@@ -149,7 +149,7 @@ namespace Scaleform
             *reinterpret_cast<const void* const**>(static_cast<Render::ImageFileHandlerRegistry*>(this)) = Scaleform_GFx_ImageFileHandlerRegistry_vftable_Render;
             switch (init)
             {
-            case InitDefault:
+            case AddDefaultHandlers:
                 AddHandler(&Scaleform_Render_SIF_FileReader_Instance);
                 AddHandler(&Scaleform_Render_TGA_FileReader_Instance);
                 AddHandler(&Scaleform_Render_PNG_FileReader_Instance);

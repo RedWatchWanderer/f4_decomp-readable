@@ -539,15 +539,15 @@ void Camera::ActivateState<LookAtCameraState, LookAtCameraState::Data>(const Loo
 
 namespace VATSMenuPrivate {
 enum MenuStateIndex {
-  MS_NONE = 0,
-  MS_WAIT_WEAPON_SIGHTED = 1,
+  STATE_INTRO_DELAY = 0,
+  STATE_SIGHTED_RELEASE = 1,
   STATE_TO_TARGET_SELECT = 2,
-  MS_TARGET_SELECT = 3,
-  MS_FREE_LOOK = 4,
-  MS_PLAYBACK = 5,
-  MS_EXIT_TO_PLAYBACK_END = 6,
-  MS_RESTORE = 7,
-  MS_EXIT = 8
+  STATE_TARGET_SELECT = 3,
+  STATE_FREE_LOOK = 4,
+  STATE_PLAYBACK = 5,
+  STATE_TO_EXIT = 6,
+  STATE_TO_EXIT_FROM_PLAYBACK = 7,
+  STATE_EXIT = 8
 };
 // Each menu state occupies 24 bytes in the transition table.
 struct MenuStateData {
@@ -738,14 +738,14 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
   MemoryContextScope context(0x42);
   switch (GetMenuState()) {
   case STATE_TO_TARGET_SELECT:
-    GetGameState().ChangeState(MS_TARGET_SELECT);
+    GetGameState().ChangeState(STATE_TARGET_SELECT);
     break;
-  case MS_FREE_LOOK:
+  case STATE_FREE_LOOK:
     VANS::SetShowEffect(false);
     // fall through
-  case MS_TARGET_SELECT:
+  case STATE_TARGET_SELECT:
     bWantFreeLook = false;
-    if (aeState != MS_TARGET_SELECT && aeState != MS_FREE_LOOK) {
+    if (aeState != STATE_TARGET_SELECT && aeState != STATE_FREE_LOOK) {
       BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(FXPartsA, 0.0f);
       TaskQueueInterface::GetSingleton()->QueueSetTimeSlowdown(0.0f, 0.0f);
       ImageSpaceModifierInstance::Stop(spMenuImagespace);
@@ -762,7 +762,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
   SetTransitionDuration(rstateData.GetDuration());
   fTransitionElapsedSec = 0.0f;
   bCameraFocusedOnPart = false;
-  if (static_cast<unsigned>(aeState - STATE_TO_TARGET_SELECT) > MS_FREE_LOOK - STATE_TO_TARGET_SELECT) {
+  if (static_cast<unsigned>(aeState - STATE_TO_TARGET_SELECT) > STATE_FREE_LOOK - STATE_TO_TARGET_SELECT) {
     TESObjectREFR_Events_UnregisterForContainerChanged(this);
     TESObjectWEAP_UnregisterWeaponFiredEvent(this);
   } else {
@@ -770,7 +770,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     TESObjectWEAP_RegisterWeaponFiredEvent(this);
   }
   switch (GetMenuState()) {
-  case MS_WAIT_WEAPON_SIGHTED:
+  case STATE_SIGHTED_RELEASE:
     bPlayerCoverPeeking = PlayerCharacter::GetSingleton()->GetCoverData().IsPeeking();
     if ((PlayerCharacter::GetSingleton()->GetGunState() == 6 ||
          PlayerCharacter::GetSingleton()->GetGunState() == 8) &&
@@ -813,7 +813,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     UIUtils::PlayMenuSound("UIVATSEnter");
     break;
   }
-  case MS_TARGET_SELECT: {
+  case STATE_TARGET_SELECT: {
     PlayerCamera::GetSingleton()->Get1stPersonCameraPosition(GetSavedCameraState().GetPosition());
     const NiPoint3& playerPosition = PlayerCharacter::GetSingleton()->GetPosition();
     GetSavedCameraState().GetPosition() += playerPosition;
@@ -823,7 +823,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
           VATSCamera::LookAtCameraState::Data(sptarget, GetSavedCameraState()), fVATSTargetSelectSec.uValue.f);
     break;
   }
-  case MS_FREE_LOOK: {
+  case STATE_FREE_LOOK: {
     VATSCamera::StateOutput freeLookState;
     freeLookState.Rotation = GetSavedCameraState().Rotation;
     freeLookState.Translation = GetSavedCameraState().GetPosition();
@@ -837,7 +837,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
       CollectPotentialTargets(false);
     break;
   }
-  case MS_PLAYBACK: {
+  case STATE_PLAYBACK: {
     VATS::GetSingleton()->ClearCommandList();
     for (unsigned i = 0; i < GetQueuedActions().QSize(); ++i) {
       unsigned uiattack = 0xffffffff;
@@ -886,8 +886,8 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
       PlayerCamera::GetSingleton()->StartVATSMode();
     break;
   }
-  case MS_EXIT_TO_PLAYBACK_END:
-  case MS_RESTORE:
+  case STATE_TO_EXIT:
+  case STATE_TO_EXIT_FROM_PLAYBACK:
     spPrevPlaybackCommand.Reset();
     RefreshActions(false);
     RefreshActionPointMeter();
@@ -895,9 +895,9 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     TaskQueueInterface::GetSingleton()->QueueShow1stPerson(!GetGameState().bCullFirstPerson);
     UIUtils::PlayMenuSound("UIVATSExitSD");
     break;
-  case MS_EXIT:
+  case STATE_EXIT:
     GetCamera().SetCurrentState(0, 0.0f);
-    GetGameState().ChangeState(MS_EXIT);
+    GetGameState().ChangeState(STATE_EXIT);
     BSTEventSource_VATSCommandTargetEvent_Notify(GetVATSCommandTargetEventSource()->GetSource(), VATSCommandTargetEvent());
     BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(GetVATSForcedEnemyHealthPercentEventSource()->GetSource(),
                   VATSForcedEnemyHealthPercentEvent());

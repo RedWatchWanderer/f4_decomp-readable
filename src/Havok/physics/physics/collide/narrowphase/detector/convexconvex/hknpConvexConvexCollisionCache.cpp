@@ -224,7 +224,7 @@ namespace ns_hknpManifoldCollisionCache_setFrictionAndRestitution {
 class hknpMaterial {
 public:
     enum CombinePolicy {
-        COMBINE_GEOMETRIC_MEAN = 0,
+        COMBINE_AVG = 0,
         COMBINE_MIN = 1,
         COMBINE_MAX = 2,
     };
@@ -257,7 +257,7 @@ static inline hkSimdReal combineMaterialValues(
     hknpMaterial::CombinePolicy policy, hkSimdRealParameter valueA, hkSimdRealParameter valueB)
 {
     hkSimdReal result;
-    if (policy == hknpMaterial::COMBINE_GEOMETRIC_MEAN) {
+    if (policy == hknpMaterial::COMBINE_AVG) {
         result = (valueA * valueB).sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
     } else if (policy == hknpMaterial::COMBINE_MIN) {
         result.setMin(valueA, valueB);
@@ -548,7 +548,7 @@ private:
     // src: reasoned from the restitution operations
     enum CombinePolicy
     {
-        COMBINE_GEOMETRIC_MEAN,
+        COMBINE_AVG,
         COMBINE_MIN,
         COMBINE_MAX
     };
@@ -589,7 +589,7 @@ hkSimdFloat32 hknpMaterial::getCombinedRestitution(const hknpMaterial& matA, con
     restitutionB.load<1>(&matB.m_restitution);
 
     hkSimdFloat32 result;
-    if (policy == COMBINE_GEOMETRIC_MEAN)
+    if (policy == COMBINE_AVG)
     {
         result = (restitutionA * restitutionB).sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
     }

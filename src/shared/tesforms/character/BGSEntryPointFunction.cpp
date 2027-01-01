@@ -514,7 +514,7 @@ class BGSEntryPointFunction
 public:
     enum ENTRY_POINT_FUNCTION_TYPE
     {
-        ENTRY_POINT_FUNCTION_TYPE_INVALID = 0
+        VALUE_FUNCTION = 0
     };
 
 protected:
@@ -524,7 +524,7 @@ protected:
 // src: PC_PDB_2019 0x140561910
 void BGSEntryPointFunction::MultiplyActorValueMultFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (aeFunctionType != ENTRY_POINT_FUNCTION_TYPE_INVALID)
+    if (aeFunctionType != VALUE_FUNCTION)
         return;
     if (BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != acArgumentCount)
         return;

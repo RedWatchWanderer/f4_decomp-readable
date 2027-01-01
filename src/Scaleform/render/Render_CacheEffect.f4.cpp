@@ -1009,7 +1009,7 @@ namespace Scaleform
         {
             MES_None,
             MES_Clipped,
-            MES_Culled
+            MES_Combinable
         };
 
         class SF_NOVTABLE MaskEffect : public CacheEffect

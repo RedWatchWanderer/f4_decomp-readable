@@ -282,7 +282,7 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-enum BS_TASK_STATE { BS_TASK_STATE_DUMMY };
+enum BS_TASK_STATE { BS_TASK_STATE_PENDING };
 
 class IOTask
 {

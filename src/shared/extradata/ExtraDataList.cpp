@@ -853,7 +853,7 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 namespace ns_ExtraDataList_ShouldClearFor {
 enum EXTRA_DATA_TYPE
 {
-    EXTRA_DATA_TYPE_FIRST = 0
+    EXTRA_NONE = 0
 };
 
 class ExtraDataList
@@ -7758,7 +7758,7 @@ public:
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE
 {
-    kOpenCloseActivateRef = 0x68
+    EXTRA_OPENCLOSEACTIVATE_REF = 0x68
 };
 
 // src: PC_PDB_2019 (BSExtraData)
@@ -7779,7 +7779,7 @@ public:
 class ExtraOpenCloseActivateRef : public BSExtraData
 {
 public:
-    ExtraOpenCloseActivateRef() : BSExtraData(kOpenCloseActivateRef) {}
+    ExtraOpenCloseActivateRef() : BSExtraData(EXTRA_OPENCLOSEACTIVATE_REF) {}
     virtual ~ExtraOpenCloseActivateRef();
 
     BSPointerHandle<TESObjectREFR> hActivateRef;   // 18
@@ -7810,7 +7810,7 @@ void ExtraDataList::SetOpenCloseActivateRef(BSPointerHandle<TESObjectREFR> ahRef
     }
     if (pRef)
     {
-        ExtraOpenCloseActivateRef* pextra = (ExtraOpenCloseActivateRef*)ExtraDataList_GetExtraData(this, kOpenCloseActivateRef);
+        ExtraOpenCloseActivateRef* pextra = (ExtraOpenCloseActivateRef*)ExtraDataList_GetExtraData(this, EXTRA_OPENCLOSEACTIVATE_REF);
         if (!pextra)
         {
             pextra = new ExtraOpenCloseActivateRef();
@@ -7820,7 +7820,7 @@ void ExtraDataList::SetOpenCloseActivateRef(BSPointerHandle<TESObjectREFR> ahRef
     }
     else
     {
-        RemoveExtra(kOpenCloseActivateRef);
+        RemoveExtra(EXTRA_OPENCLOSEACTIVATE_REF);
     }
 }
 }   // namespace ns_ExtraDataList_SetOpenCloseActivateRef
@@ -12469,7 +12469,7 @@ public:
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE
 {
-    kIgnoredBySandbox = 0x7c
+    EXTRA_IGNORED_BY_SANDBOX = 0x7c
 };
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -12492,10 +12492,10 @@ void ExtraDataList::SetIgnoredBySandbox(bool abVal)
 {
     MemoryContextScope scope(0x5e);
     if (abVal) {
-        if (!ExtraDataList_GetExtraData(this, kIgnoredBySandbox))
+        if (!ExtraDataList_GetExtraData(this, EXTRA_IGNORED_BY_SANDBOX))
             AddExtra(new ExtraIgnoredBySandbox);
     } else {
-        RemoveExtra(kIgnoredBySandbox);
+        RemoveExtra(EXTRA_IGNORED_BY_SANDBOX);
     }
 }
 }   // namespace ns_ExtraDataList_SetIgnoredBySandbox

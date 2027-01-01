@@ -249,7 +249,7 @@ public:
 
     enum LockMode
     {
-        DO_NOT_LOCK,
+        DONT_LOCK,
         LOCK
     };
 

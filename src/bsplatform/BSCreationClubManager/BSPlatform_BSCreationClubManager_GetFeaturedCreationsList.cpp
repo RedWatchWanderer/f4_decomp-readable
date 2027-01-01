@@ -31,9 +31,9 @@ namespace BSPlatform
 
     enum BNetResult
     {
-        RequestRejected = 2,
-        RequestIncomplete = 4,
-        LoginRequired = 7
+        BNET_INVALID_REQUEST_ID = 2,
+        BNET_UNKNOWN_ERROR = 4,
+        BNET_NOT_LOGGED_IN = 7
     };
 
     class BSBethesdaPlatform
@@ -110,7 +110,7 @@ namespace std
 BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetFeaturedCreationsList(CreationArray& arCreationsOut)
 {
     static const size_t creationSize = 0x108;
-    BNetResult eresult = RequestIncomplete;
+    BNetResult eresult = BNET_UNKNOWN_ERROR;
 
     auto* creation = static_cast<unsigned char*>(arCreationsOut.data);
     if (creation)
@@ -138,8 +138,8 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetFeaturedCreationsLi
             BSPlatform_BSBethesdaPlatform_FlushRequest(pParent, uirequestId);
             return eresult;
         }
-        return RequestRejected;
+        return BNET_INVALID_REQUEST_ID;
     }
 
-    return LoginRequired;
+    return BNET_NOT_LOGGED_IN;
 }

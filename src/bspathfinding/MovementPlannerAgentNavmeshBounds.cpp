@@ -1003,8 +1003,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1041,9 +1041,9 @@ struct CheckPathAgainstPolygonFunctor
     // src: PC_PDB_2019 0x14254a8b0
     BSContainer::ForEachResult operator()(const NiPoint3A& aStart, const NiPoint3A& aEnd)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (unsigned int i = 0; i < kPath.size - 1; ++i) {
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
 
             const NiPoint3A* pPoints = static_cast<const NiPoint3A*>(kPath.QBuffer());
@@ -1052,7 +1052,7 @@ struct CheckPathAgainstPolygonFunctor
             bIntersects = BSNavmeshMath::Find2DIntersection(NiPoint2(kCurrent.x, kCurrent.y), NiPoint2(kNext.x, kNext.y),
                                                             NiPoint2(aStart.x, aStart.y), NiPoint2(aEnd.x, aEnd.y));
             if (bIntersects)
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
         }
         return eResult;
     }
@@ -1094,8 +1094,8 @@ public:
 template <>
 void ObstaclePolygon::ForEachEdge<CheckPathAgainstPolygonFunctor>(CheckPathAgainstPolygonFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; i < PolygonData.Vertices.QSize() - 1 && eResult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; i < PolygonData.Vertices.QSize() - 1 && eResult == BSContainer::Continue; ++i)
     {
         const NiPoint3& kEndPoint = PolygonData.Vertices[i + 1];
         NiPoint3A kEnd;
@@ -1110,7 +1110,7 @@ void ObstaclePolygon::ForEachEdge<CheckPathAgainstPolygonFunctor>(CheckPathAgain
         eResult = arFunctor(kStart, kEnd);
     }
 
-    if (eType == VO_CLOSED && eResult == BSContainer::kContinue)
+    if (eType == VO_CLOSED && eResult == BSContainer::Continue)
     {
         const NiPoint3& kFirstPoint = PolygonData.Vertices[0];
         NiPoint3A kFirst;
@@ -1598,8 +1598,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -1632,16 +1632,16 @@ struct CheckPathAgainstPolygonFunctor
 // src: PC_PDB_2019 0x14254a8b0
 BSContainer::ForEachResult CheckPathAgainstPolygonFunctor::operator()(const NiPoint3A& arEdgeVert0, const NiPoint3A& arEdgeVert1)
 {
-    BSContainer::ForEachResult eres = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eres = BSContainer::Continue;
     for (uint32_t i = 0; i < kPoints.size - 1; ++i)
     {
-        if (eres != BSContainer::FER_CONTINUE)
+        if (eres != BSContainer::Continue)
             break;
         const NiPoint3A& pNext = static_cast<const NiPoint3A*>(kPoints.QBuffer())[i + 1];
         const NiPoint3A& pCur = static_cast<const NiPoint3A*>(kPoints.QBuffer())[i];
         bIntersects = BSNavmeshMath::Find2DIntersection(NiPoint2(pCur), NiPoint2(pNext), NiPoint2(arEdgeVert0), NiPoint2(arEdgeVert1));
         if (bIntersects)
-            eres = BSContainer::FER_STOP;
+            eres = BSContainer::Stop;
     }
     return eres;
 }

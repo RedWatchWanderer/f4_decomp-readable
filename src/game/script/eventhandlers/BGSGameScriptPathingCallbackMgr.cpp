@@ -308,8 +308,8 @@ public:
 // src: Reasoned traversal results for the scatter table.
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -360,8 +360,8 @@ public:
         Entry* pLast;
         GetBegin(pEntry, pLast);
         const Entry* pEnd = pEntries ? pEntries + uiSize : nullptr;
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (pEntry != pEnd && eResult == BSContainer::kContinue) {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (pEntry != pEnd && eResult == BSContainer::Continue) {
             eResult = arFunctor(pEntry->first, pEntry->second);
             do {
                 ++pEntry;
@@ -428,7 +428,7 @@ struct SaveCallFunctor {
     __forceinline BSContainer::ForEachResult operator()(const unsigned int& auiID, const Internal::LatentPathingCallback& arCallback)
     {
         bResult = bResult && rkStorage.WriteInPlace(auiID) == BSStorageDefs::kSuccess && arCallback.Save(rkStorage);
-        return bResult ? BSContainer::kContinue : BSContainer::kStop;
+        return bResult ? BSContainer::Continue : BSContainer::Stop;
     }
 
     bool bResult;
@@ -541,8 +541,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -551,7 +551,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -617,8 +617,8 @@ void PathingTable::BSTScatterTableBase_ForEachImpl_LatentPathingCallback<GameScr
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -1051,7 +1051,7 @@ public:
     bool UseStreamBuffer;                 // +0x18
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 namespace GameScript { namespace Internal {
 class LatentPathingCallback
@@ -1074,7 +1074,7 @@ BSContainer::ForEachResult LocalSavePathingCallbackFunctor::GameScript_SavePathi
 {
     bSuccess = bSuccess && rkStorage->Save(auiPathingID);
     bSuccess = bSuccess && akCallback.Save(*rkStorage);
-    return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+    return bSuccess ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_GameScript_SavePathingCallbackFunctor_operator_call
 

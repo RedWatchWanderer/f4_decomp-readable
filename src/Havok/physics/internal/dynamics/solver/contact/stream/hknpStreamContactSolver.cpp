@@ -12889,7 +12889,7 @@ struct hkCommand
 {
     enum PrimaryType
     {
-        TYPE_PHYSICS_EVENTS = 2
+        TYPE_PHYSICS_INTERNAL = 2
     };
 
     hkCommand(PrimaryType type, hkUint16 subType, int sizeInBytes)
@@ -12916,7 +12916,7 @@ struct hknpEventType
 
 struct hknpEvent : public hkCommand
 {
-    hknpEvent(hkUint16 subType, int sizeInBytes) : hkCommand(TYPE_PHYSICS_EVENTS, subType, sizeInBytes) {}
+    hknpEvent(hkUint16 subType, int sizeInBytes) : hkCommand(TYPE_PHYSICS_INTERNAL, subType, sizeInBytes) {}
 };
 
 struct hknpBinaryBodyEvent : public hknpEvent
@@ -13477,7 +13477,7 @@ public:
 class hknpModifierManager
 {
 public:
-	enum FunctionType { FUNCTION_POST_CONTACT_JACOBIAN_SETUP = 1 };
+	enum FunctionType { FUNCTION_MANIFOLD_PROCESS = 1 };
 
 	struct ModifierEntry
 	{
@@ -13520,9 +13520,9 @@ void StreamContactSolver::firePostBuildModifiers(const hknpSimulationThreadConte
 	const hknpManifold* manifold, const hknpCdBodyBase& bodyA, const hknpCdBodyBase& bodyB, hknpStreamContactJacobian* jh,
 	hknpManifoldCollisionCache* cache, unsigned int bodyFlags)
 {
-	if (modMan->isFunctionRegistered(hknpModifierManager::FUNCTION_POST_CONTACT_JACOBIAN_SETUP, bodyFlags))
+	if (modMan->isFunctionRegistered(hknpModifierManager::FUNCTION_MANIFOLD_PROCESS, bodyFlags))
 	{
-		const hknpModifierManager::ModifierEntries& modifiersPerFunction = tc->m_modifierManager->m_modifiersPerFunction[hknpModifierManager::FUNCTION_POST_CONTACT_JACOBIAN_SETUP];
+		const hknpModifierManager::ModifierEntries& modifiersPerFunction = tc->m_modifierManager->m_modifiersPerFunction[hknpModifierManager::FUNCTION_MANIFOLD_PROCESS];
 		int uniqueIterator = 0;
 		do
 		{

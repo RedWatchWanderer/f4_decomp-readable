@@ -481,7 +481,7 @@ bool MovementPathManagerAgentAvoidBox::DoMinimalDoorUpdate()
 // @f4 0x14254cce0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:263
 namespace ns_SkipJumpNode_operator_call {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BSPathingLocation {
@@ -538,17 +538,17 @@ public:
 // src: PC_PDB_2019 0x14254cce0
 BSContainer::ForEachResult SkipJumpNode::operator()(const BSPathingNode& arNode, float, float afDistance)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     if (skipJump) {
         if (afDistance > threshold) {
             location = arNode.Location;
             tangent = arNode.Tangent;
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
         } else {
             skipJump = false;
         }
     } else if (afDistance > threshold) {
-        result = BSContainer::kStop;
+        result = BSContainer::Stop;
     } else {
         BSTSmartPointer<MovementMessage> spactionAtNode;
         skipJump = arNode.GetActionAtNode(spactionAtNode) &&

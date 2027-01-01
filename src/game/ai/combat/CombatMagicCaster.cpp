@@ -138,7 +138,7 @@ CombatMagicItemData::CombatMagicItemData(const MagicItem* apMagic,CombatControll
 // @f4 0x141053d70  game/ai/combat/CombatMagicCaster.cpp:411
 namespace ns_CombatMagicItemData_operator_call {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 namespace EffectArchetypes {
 enum ArchetypeID {};
@@ -278,7 +278,7 @@ BSContainer::ForEachResult CombatMagicItemData::operator()(EffectItem *apEffect)
       AddEffect(apEffect, pEffectData,
                 psetting->data.pSecondaryAV ? psetting->data.fSecondaryAVWeight : 0.0f);
   }
-  return BSContainer::kContinue;
+  return BSContainer::Continue;
 }
 }   // namespace ns_CombatMagicItemData_operator_call
 
@@ -907,7 +907,7 @@ namespace ns_CombatMagicItemSkillChecker_operator_call {
 // src: PC_PDB_2019 0x141054460
 
 struct BSContainer {
-    enum ForEachResult { kContinue = 0, kStop = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 };
 
 class ActorValueInfo;
@@ -5099,7 +5099,7 @@ struct EffectItem {
 
 class CombatInventoryItem {
 public:
-    enum CATEGORY { LongRangeMagic = 4, ShortRangeMagic = 5 };
+    enum CATEGORY { TACTICAL = 4, SUPPORT = 5 };
 };
 
 class CombatInventoryItemMagic : public CombatInventoryItem {
@@ -5130,8 +5130,8 @@ public:
 
 // src: PC_PDB_2019 0x141058c40
 CombatInventoryItem::CATEGORY CombatMagicCasterReanimate::GetCategory() const {
-    return item->GetReanimateRange() >= fCombatMagicTacticalDuration_uValue_str ? CombatInventoryItem::LongRangeMagic
-                                                   : CombatInventoryItem::ShortRangeMagic;
+    return item->GetReanimateRange() >= fCombatMagicTacticalDuration_uValue_str ? CombatInventoryItem::TACTICAL
+                                                   : CombatInventoryItem::SUPPORT;
 }
 }   // namespace ns_CombatMagicCasterReanimate_GetCategory
 

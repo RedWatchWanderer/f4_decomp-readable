@@ -11,8 +11,8 @@ struct hkTypeManager
 {
     enum SubType
     {
-        SUB_TYPE_VOID,
         SUB_TYPE_INVALID,
+        SUB_TYPE_VOID,
         SUB_TYPE_BYTE,
         SUB_TYPE_REAL,
         SUB_TYPE_INT,

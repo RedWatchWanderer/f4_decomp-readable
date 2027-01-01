@@ -403,7 +403,7 @@ public:
 };
 class PrimitiveBatch {
 public:
-    enum BatchType { DP_Batch, DP_Virtual, DP_Instanced };
+    enum BatchType { DP_Single, DP_Batch, DP_Instanced };
     StrideArray<MeshBase*> GetMeshes_InstanceAdjusted() const;
     uint64_t unk00;
     uint64_t unk08;

@@ -121,7 +121,7 @@ struct BGSActorEvent {
 struct BGSFootstepEvent : BGSActorEvent {
   BSFixedString Tag;
 };
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 class BGSImpactManager {
 public:
   struct ImpactSoundData {
@@ -159,7 +159,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
   NiPointer<Actor> spstepper;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(aEvt.hActor, spstepper);
   if (!spstepper.m_pObject)
-    return kContinue;
+    return Continue;
   if (TES_IsCellLoaded(tes_2, spstepper.m_pObject->pParentCell, true)) {
     BipedAnim *biped = (*reinterpret_cast<ActorMethods **>(spstepper.m_pObject))->GetBiped(spstepper.m_pObject, false);
     if (biped)
@@ -221,5 +221,5 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
       delete biped;
     }
   }
-  return kContinue;
+  return Continue;
 }

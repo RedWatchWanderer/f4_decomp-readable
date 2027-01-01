@@ -202,7 +202,7 @@ public:
     // How two materials' values combine.  src: PC_PDB_2019 (type name); values src: modding community (Havok
     // headers)
     enum CombinePolicy {
-        COMBINE_GEOMETRIC_MEAN,
+        COMBINE_AVG,
         COMBINE_MIN,
         COMBINE_MAX,
         COMBINE_ARITHMETIC_MEAN

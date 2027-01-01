@@ -42,12 +42,12 @@ class TweenMenuCameraState : public TESCameraState
 public:
     enum TWEEN_CAMERA_POSITION
     {
-        kTween_None = 0,
-        kTween_Left = 1,
-        kTween_Right = 2,
-        kTween_Up = 3,
+        TCP_CENTER = 0,
+        TCP_UP = 1,
+        TCP_LEFT = 2,
+        TCP_RIGHT = 3,
         kTween_Down = 4,
-        kTween_Initial = 5
+        TCP_UP_SELECTED = 5
     };
 
     void SetCameraPosition(TWEEN_CAMERA_POSITION aeNewPosition);
@@ -65,11 +65,11 @@ void TweenMenuCameraState::SetCameraPosition(TWEEN_CAMERA_POSITION aeNewPosition
 {
     switch (aeNewPosition)
     {
-    case kTween_None:
+    case TCP_CENTER:
         TargetAddedRot.x = 0.0f;
         TargetAddedRot.y = 0.0f;
         break;
-    case kTween_Left:
+    case TCP_UP:
         TargetAddedRot.x = -fTweenCamRotAngle_uValue_str;
         TargetAddedRot.y = 0.0f;
         break;
@@ -77,15 +77,15 @@ void TweenMenuCameraState::SetCameraPosition(TWEEN_CAMERA_POSITION aeNewPosition
         TargetAddedRot.x = fTweenCamRotAngle_uValue_str;
         TargetAddedRot.y = 0.0f;
         break;
-    case kTween_Right:
+    case TCP_LEFT:
         TargetAddedRot.x = 0.0f;
         TargetAddedRot.y = -fTweenCamRotAngle_uValue_str;
         break;
-    case kTween_Up:
+    case TCP_RIGHT:
         TargetAddedRot.x = 0.0f;
         TargetAddedRot.y = fTweenCamRotAngle_uValue_str;
         break;
-    case kTween_Initial:
+    case TCP_UP_SELECTED:
     {
         NiMatrix3 initialRot;
         InitialRotation.ToRotation(initialRot);

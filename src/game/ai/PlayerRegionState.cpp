@@ -376,8 +376,8 @@ namespace ns_BSTArray_ForEach_TESRegion {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -458,14 +458,14 @@ BSContainer::ForEachResult BSTArray_ForEach_TESRegion(BSTArray_TESRegion_ptr* ar
                     } while (!functor->bInsideARegion);
                 }
             }
-            result = (functor->bInsideARegion == false) ? BSContainer::kContinue : BSContainer::kStop;
-            if (result != BSContainer::kContinue)
+            result = (functor->bInsideARegion == false) ? BSContainer::Continue : BSContainer::Stop;
+            if (result != BSContainer::Continue)
                 break;
             ++it;
         } while (it.p != end);
         return result;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_TESRegion
 

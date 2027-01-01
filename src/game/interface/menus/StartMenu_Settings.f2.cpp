@@ -14,11 +14,11 @@ struct MovieObjectInterface;
 struct Value {
     MovieObjectInterface* pObjectInterface;
     enum ValueType {
-        Undefined = 0,
+        Object = 0,
         Boolean = 2,
-        UInt = 4,
-        Number = 5,
-        String = 6,
+        UInt32 = 4,
+        Int64 = 5,
+        UInt64 = 6,
         DisplayObject = 10,
         ManagedBit = 0x40,
         TypeMask = 0x8f
@@ -60,7 +60,7 @@ struct OptionList {
     void Set(const char* name, const char* text)
     {
         property.pObjectInterface = nullptr;
-        property.Type = Value::String;
+        property.Type = Value::UInt64;
         property.mValue.text = text;
         SetProperty(name);
     }
@@ -74,7 +74,7 @@ struct OptionList {
     void Set(const char* name, uint32_t number)
     {
         property.pObjectInterface = nullptr;
-        property.Type = Value::UInt;
+        property.Type = Value::UInt32;
         property.mValue.integer = number;
         SetProperty(name);
     }
@@ -82,7 +82,7 @@ struct OptionList {
     void Set(const char* name, double number)
     {
         property.pObjectInterface = nullptr;
-        property.Type = Value::Number;
+        property.Type = Value::Int64;
         property.mValue.number = number;
         SetProperty(name);
     }
@@ -130,7 +130,7 @@ void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* arOptio
 {
     OptionList optionObj;
     optionObj.option.pObjectInterface = nullptr;
-    optionObj.option.Type = Value::Undefined;
+    optionObj.option.Type = Value::Object;
     uint32_t curDifficulty = StartMenuBase_GetMenuDifficultyLevel(menu);
     optionObj.Get(arOptionArray, 0, 0);
     optionObj.Set("value", curDifficulty);
@@ -201,10 +201,10 @@ struct PipboySettings;
 struct Scaleform_GFx_Value {
     MovieObjectInterface* pObjectInterface;
     enum ValueType {
-        Undefined = 0,
+        Object = 0,
         Boolean = 2,
-        UInt = 4,
-        Number = 5,
+        UInt32 = 4,
+        Int64 = 5,
         DisplayObject = 10,
         ManagedBit = 0x40,
         TypeMask = 0x8f
@@ -246,7 +246,7 @@ struct OptionList {
     void Set(const char* name, uint32_t number)
     {
         property.pObjectInterface = nullptr;
-        property.Type = Scaleform_GFx_Value::UInt;
+        property.Type = Scaleform_GFx_Value::UInt32;
         property.mValue.integer = number;
         SetProperty(name);
     }
@@ -254,7 +254,7 @@ struct OptionList {
     void Set(const char* name, double number)
     {
         property.pObjectInterface = nullptr;
-        property.Type = Scaleform_GFx_Value::Number;
+        property.Type = Scaleform_GFx_Value::Int64;
         property.mValue.number = number;
         SetProperty(name);
     }
@@ -307,7 +307,7 @@ void StartMenuBase_SendDisplayOptions(void*, const Scaleform_GFx_Value* arOption
 {
     OptionList optionObj;
     optionObj.option.pObjectInterface = nullptr;
-    optionObj.option.Type = Scaleform_GFx_Value::Undefined;
+    optionObj.option.Type = Scaleform_GFx_Value::Object;
 
     optionObj.Get(arOptionArray, 0, 10);
     optionObj.Set("value", static_cast<double>(Normalize(fLODFadeOutMultActors_uValue_str, fActorLODMin_uValue_str, fActorLODMax_uValue_str)));

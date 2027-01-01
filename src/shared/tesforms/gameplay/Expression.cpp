@@ -93,8 +93,8 @@ void CExpression_dtor()
 // @f4 0x1404c4a30  shared/tesforms/gameplay/expression.cpp:203
 namespace ns_CExpression_InfixToPostfix {
 enum EXPRESSION_OPERATORS {
-  OpenGroup, CloseGroup, LogicalAnd, LogicalOr, LessEqual, Less, GreaterEqual,
-  Greater, Equal, NotEqual, Subtract, Add, Multiply, Divide, Modulo, Negate,
+  EXP_LEFTPAREN, EXP_RIGHTPAREN, EXP_AND, EXP_OR, EXP_LESSEQUAL, EXP_LESS, EXP_GREATEREQUAL,
+  EXP_GREATER, EXP_EQUAL, EXP_NOTEQUAL, EXP_SUBTRACT, EXP_ADD, EXP_MULTIPLY, EXP_DIVIDE, EXP_MODULUS, EXP_UNARYMINUS,
   Operand
 };
 
@@ -117,7 +117,7 @@ template <class T, unsigned Capacity> struct Stack {
   void push(T value) { items[++top] = value; }
 };
 
-enum EXPRESSION_ERROR { ERROR_EXPRESSION_NOERROR = 0, StackOverflow = 2, ERROR_EXPRESSION_SYNTAX = 5 };
+enum EXPRESSION_ERROR { ERROR_EXPRESSION_NOERROR = 0, ERROR_EXPRESSION_STACKOVERFLOW = 2, ERROR_EXPRESSION_SYNTAX = 5 };
 
 class CExpression {
 public:
@@ -159,20 +159,20 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
       current = eNewOperator;
       if (current < Operand) {
         switch (current) {
-        case OpenGroup:
+        case EXP_LEFTPAREN:
           if (m_charStack.full()) {
-            m_ExpressionError = StackOverflow;
+            m_ExpressionError = ERROR_EXPRESSION_STACKOVERFLOW;
             return 0;
           }
-          m_charStack.push(OpenGroup);
+          m_charStack.push(EXP_LEFTPAREN);
           break;
-        case CloseGroup: {
+        case EXP_RIGHTPAREN: {
           if (m_charStack.empty()) {
             m_ExpressionError = ERROR_EXPRESSION_SYNTAX;
             return 0;
           }
           EXPRESSION_OPERATORS eOperator = m_charStack.pop();
-          while (eOperator != OpenGroup) {
+          while (eOperator != EXP_LEFTPAREN) {
             *pfptr++ = ' ';
             const char *op = scriptOperators[eOperator].spelling;
             size_t iLen = strlen(op);
@@ -182,9 +182,9 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
           }
           break;
         }
-        case Subtract:
+        case EXP_SUBTRACT:
           if (!bPrevWasValue)
-            current = Negate;
+            current = EXP_UNARYMINUS;
           // Fall through to place the operator on the stack.
         default:
           if (!m_charStack.empty()) {
@@ -204,7 +204,7 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
             }
           }
           if (m_charStack.full()) {
-            m_ExpressionError = StackOverflow;
+            m_ExpressionError = ERROR_EXPRESSION_STACKOVERFLOW;
             return 0;
           }
           m_charStack.push(current);
@@ -220,7 +220,7 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
     }
     if (current == Operand)
       bPrevWasValue = true;
-    else if (current >= LogicalAnd && current <= Negate)
+    else if (current >= EXP_AND && current <= EXP_UNARYMINUS)
       bPrevWasValue = false;
   } while (count);
   *pfptr = 0;
@@ -237,22 +237,22 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
 namespace ns_CExpression_GetNextToken {
 enum EXPRESSION_OPERATORS : int
 {
-    EO_OPEN_GROUP,
-    EO_CLOSE_GROUP,
-    EO_LOGICAL_AND,
-    EO_LOGICAL_OR,
-    EO_LESS_EQUAL,
-    EO_LESS,
-    EO_GREATER_EQUAL,
-    EO_GREATER,
-    EO_EQUAL,
-    EO_NOT_EQUAL,
-    EO_SUBTRACT,
-    EO_ADD,
-    EO_MULTIPLY,
-    EO_DIVIDE,
-    EO_MODULO,
-    EO_NEGATE,
+    EXP_LEFTPAREN,
+    EXP_RIGHTPAREN,
+    EXP_AND,
+    EXP_OR,
+    EXP_LESSEQUAL,
+    EXP_LESS,
+    EXP_GREATEREQUAL,
+    EXP_GREATER,
+    EXP_EQUAL,
+    EXP_NOTEQUAL,
+    EXP_SUBTRACT,
+    EXP_ADD,
+    EXP_MULTIPLY,
+    EXP_DIVIDE,
+    EXP_MODULUS,
+    EXP_UNARYMINUS,
     EO_OPERAND,
     EO_COUNT = EO_OPERAND
 };

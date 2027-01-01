@@ -289,9 +289,9 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2,
 };
 
 
@@ -465,7 +465,7 @@ namespace VATSMenuPrivate {
     enum MenuStateIndex {
         STATE_INTRO_DELAY = 0,      // src: reasoned
         STATE_TO_EXIT = 6,     // src: reasoned
-        kState_CloseFromTarget = 7,  // src: reasoned
+        STATE_TO_EXIT_FROM_PLAYBACK = 7,  // src: reasoned
     };
 
     // The VATS menu's movie object.  src: PC_PDB_2019 (class name); layout src: reasoned
@@ -528,7 +528,7 @@ __forceinline bool IsTargetMessage(UIMessage& message)
 // src: PC_PDB_2019 0x140bd3fe0
 UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = kMessageResult_Handled;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Update:
     case kMessage_ScaleformEvent:
@@ -541,11 +541,11 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
     case kMessage_Hide: {
         int state = pVatsMenuObj->currentState;
         if (MenuStates[state].kind != 8) {
-            pVatsMenuObj->SetMenuState(state == 5 ? VATSMenuPrivate::kState_CloseFromTarget
+            pVatsMenuObj->SetMenuState(state == 5 ? VATSMenuPrivate::STATE_TO_EXIT_FROM_PLAYBACK
                                                   : VATSMenuPrivate::STATE_TO_EXIT);
-            result = kMessageResult_Ignore;
+            result = UIMR_IGNORE;
         } else if (state != 8) {
-            result = kMessageResult_Ignore;
+            result = UIMR_IGNORE;
         } else {
             VATSMenuPrivate_PotentialTargets.Clear(true);
             pPlayer_2->PerformAction(0x6f, 0);
@@ -566,7 +566,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
             || GetUI()->GetMenuOpen(InterfaceStrings::QFavoritesMenu())
             || GetUI()->GetMenuOpen(InterfaceStrings::QPipboyMenu())
             || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->eLoweringReason) {
-            result = kMessageResult_Ignore;
+            result = UIMR_IGNORE;
             VATSMenuPrivate_PotentialTargets.Clear(true);
         } else {
             pVatsMenuObj->unknown15CC = IsTargetMessage(arMessage);
@@ -928,10 +928,10 @@ void SetForceShowMeter(HUDMeterType, bool);
 }
 namespace VATSMenuPrivate {
 enum MenuStateIndex {
-  EnterTargeting = 2,
-  CommitTargets = 3,
-  RestoreFirstPerson = 6,
-  ExitTargeting = 8
+  STATE_TO_TARGET_SELECT = 2,
+  STATE_TARGET_SELECT = 3,
+  STATE_TO_EXIT = 6,
+  STATE_EXIT = 8
 };
 class GameState {
   float fWorldFOV, fActionPointRestoreMult;
@@ -944,7 +944,7 @@ public:
 // src: PC_PDB_2019 0x140bd5860
 void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
   switch (aeNewState) {
-  case EnterTargeting:
+  case STATE_TO_TARGET_SELECT:
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->bAdjustFOV = false;
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(false);
     TaskQueueInterface_pInstance->QueueShow1stPerson(true);
@@ -966,7 +966,7 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
     if (((pPlayer_2->state.weaponFlags >> 1) & 7) != 3)
       pPlayer_2->Draw(true);
     break;
-  case CommitTargets: {
+  case STATE_TARGET_SELECT: {
     BSTSingletonSDMBase_pinstanceS_PlayerControls->ForceReleaseHeldStateHandlers();
     pPlayer_2->StopAttack(BGSEquipIndex_INVALID);
     ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -979,10 +979,10 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
     UIUtils::KillScreenEffects();
     break;
   }
-  case RestoreFirstPerson:
+  case STATE_TO_EXIT:
     TaskQueueInterface_pInstance->QueueShow1stPerson(!bCullFirstPerson);
     break;
-  case ExitTargeting:
+  case STATE_EXIT:
     if (ScreenSplatter_spRoot)
       ScreenSplatter_spRoot->methods->SetAppCulled(ScreenSplatter_spRoot, bCullBloodSplatter);
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(true);
@@ -1529,7 +1529,7 @@ namespace VATSMenuPrivate {
 
 class VatsMenuObj {
 public:
-    enum ArrayIterDirection { kForward = 0, kBackward = 1 };
+    enum ArrayIterDirection { ITER_NEXT_ITEM = 0, ITER_PREV_ITEM = 1 };
 
     unsigned int FindNewPartSelection(ArrayIterDirection aeIterDir);
 
@@ -1561,7 +1561,7 @@ unsigned int VatsMenuObj::FindNewPartSelection(ArrayIterDirection aeIterDir)
     NiPointer<TESObjectREFR> sptarget;
     GetCurrentTarget(sptarget);
     if (sptarget && TargetBodyPartsA_iSize) {
-        int iStep = aeIterDir == kForward ? 1 : -1;
+        int iStep = aeIterDir == ITER_NEXT_ITEM ? 1 : -1;
         for (unsigned int uioffset = 1; uioffset < TargetBodyPartsA_iSize && uiNewPart == 0xffffffff; ++uioffset)
             uiNewPart = WrapIndex(uiSelectedPartIndex + iStep * (int)uioffset, (int)TargetBodyPartsA_iSize);
         return uiNewPart;
@@ -1825,7 +1825,7 @@ bool ActionPoints_IsAttackAction(unsigned int auiAction);   // ActionPoints::IsM
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct lambda_d574a3c9249452263a2d7de9a7e87a4f
@@ -1850,7 +1850,7 @@ BSContainer::ForEachResult lambda_d574a3c9249452263a2d7de9a7e87a4f::operator()(c
             ++*uivalidAttacks;
     }
     ++*uinumCommands;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATSMenu_lambda_d574a3c9_operator_call
 
@@ -4011,8 +4011,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -4175,7 +4175,7 @@ void VATSMenuPrivate::CollectPotentialTargets(bool abOnlyAccumulated)
             if (pActor.get())
                 addPotentialTarget(pActor.get());
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     };
     BSTArray_ForEach_lambda_08706dcb(&BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles, &addActor);
 
@@ -4187,7 +4187,7 @@ void VATSMenuPrivate::CollectPotentialTargets(bool abOnlyAccumulated)
             if (pProjectile && pProjectile->UnknownVirtual638() && IsValidVATSTarget(pProjectile->GetHandle(), abOnlyAccumulated))
                 addPotentialTarget(pProjectile);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     };
     BSAutoLock<BSSpinLock> lock(pManager->lock);
     auto visitProjectile = [&addProjectile](const ProjectileSmartPointer& apProjectile) -> BSContainer::ForEachResult {

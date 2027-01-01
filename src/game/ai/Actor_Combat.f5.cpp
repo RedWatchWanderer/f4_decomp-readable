@@ -1686,8 +1686,8 @@ class BGSEntryPoint {
 public:
     enum ENTRY_POINT {
         APPLY_COMBAT_HIT_SPELL = 0x33,
-        APPLY_BASHING_SPELL = 0x34,
-        MOD_VATS_CRITICAL_CHARGE_ON_RICOCHET = 0x59
+        APPLY_BASH_SPELL = 0x34,
+        MOD_RICOCHET_CRITICAL_CHARGE_MULT = 0x59
     };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apActor, ...);
 };
@@ -1788,7 +1788,7 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
         hitData.fHealthDamage > 0.0f) {
         float mult = 0.0f;
         BGSObjectInstance targetInstance(apTarget, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_CHARGE_ON_RICOCHET, pPlayer_2,
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_RICOCHET_CRITICAL_CHARGE_MULT, pPlayer_2,
                                         &targetInstance, &mult);
         if (mult != 0.0f) {
             PlayerCharacter *pPlayer = pPlayer_2;
@@ -1814,7 +1814,7 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
             MagicItem *pspell = 0;
             BGSObjectInstance targetInstance(apTarget, 0);
             if (nMeleeAttackState == 6)
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::APPLY_BASHING_SPELL, this, &targetInstance, &pspell);
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::APPLY_BASH_SPELL, this, &targetInstance, &pspell);
             else
                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::APPLY_COMBAT_HIT_SPELL, this, &currentWeapon,
                                                 &targetInstance, &pspell);
@@ -1873,8 +1873,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2003,7 +2003,7 @@ BSContainer::ForEachResult GetCurrentWeaponHealthPctFunctor::operator()(const BG
         if (arStack.usFlags & (1 << static_cast<unsigned int>(uiSlot)))
         {
             fHealth = arStack.spExtra->HasExtraLocked(0x25) ? ClampHealth(arStack.spExtra->GetHealthPerc(), 0.0f, 1.0f) : 1.0f;
-            eResult = BSContainer::FER_STOP;
+            eResult = BSContainer::Stop;
         }
     }
     return eResult;

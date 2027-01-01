@@ -315,7 +315,7 @@ public:
     OBJ_REFR data;                // 0xc0
 };
 
-enum GUN_STATE { GUN_STATE_SIGHTED = 6, GUN_STATE_FIRE_SIGHTED = 8 };
+enum GUN_STATE { GUN_STATE_SIGHTED = 6, GUN_STATE_FIRING_SIGHTED = 8 };
 
 class PlayerCharacter {
 public:

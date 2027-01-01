@@ -453,7 +453,7 @@ class TESObjectCELL
 public:
     enum QUAD_HIDE_STATE
     {
-        QUAD_HIDE_NONE = 0
+        QUAD_NORMAL = 0
     };
 
     QUAD_HIDE_STATE GetHideLand(unsigned int aiQuad) const;

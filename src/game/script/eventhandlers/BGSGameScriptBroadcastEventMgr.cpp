@@ -698,8 +698,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -839,7 +839,7 @@ struct lambda_54439b4d1d3f6dc4c3608b3e9e7cfa5a
     __forceinline BSContainer::ForEachResult operator()(const ScriptObjectPointer& arObject) const
     {
         *pbSuccess = (pStorage->Write(pSaveLoad->GetSaveHandleForObject(arObject.pObject)) == BSStorageDefs::kSuccess);
-        return *pbSuccess ? BSContainer::kContinue : BSContainer::kStop;
+        return *pbSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -882,10 +882,10 @@ template <>
 BSContainer::ForEachResult ScriptObjectArray::ForEach<lambda_54439b4d1d3f6dc4c3608b3e9e7cfa5a>(
     const lambda_54439b4d1d3f6dc4c3608b3e9e7cfa5a& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

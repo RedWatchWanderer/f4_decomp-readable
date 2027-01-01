@@ -12,7 +12,7 @@
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESQuest;
@@ -327,7 +327,7 @@ namespace GuardUtils
 
 BSContainer::ForEachResult GuardUtils::FindActorToWarn::operator()(unsigned int, const NiPointer<ActorKnowledge>& arspKnowledge)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     NiPointer<Actor> spActor;
     BSPointerHandle<Actor> hTarget = arspKnowledge->hTarget;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hTarget, spActor);
@@ -361,7 +361,7 @@ BSContainer::ForEachResult GuardUtils::FindActorToWarn::operator()(unsigned int,
                         && (!bOwned || !pGuardedRef->IsAnOwner(pActor, true, false))
                         && rActor.GetShouldAttackActor(pActor, true)) {
                         pActorToWarn = pActor;
-                        eResult = BSContainer::kStop;
+                        eResult = BSContainer::Stop;
                     }
                 }
             }

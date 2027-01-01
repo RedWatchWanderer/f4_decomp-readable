@@ -199,9 +199,9 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2,
 };
 
 
@@ -325,7 +325,7 @@ public:
 // src: PC_PDB_2019 0x1412b5300
 UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = kMessageResult_Handled;
+    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show:
         if (arMessage.QData() && menuObj.IsDisplayObject()) {
@@ -348,7 +348,7 @@ UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
                 menuObj.Invoke("ApplyButtonArt", 0, 0, 0);
             }
         } else {
-            result = kMessageResult_Ignore;
+            result = UIMR_IGNORE;
         }
         break;
     default:

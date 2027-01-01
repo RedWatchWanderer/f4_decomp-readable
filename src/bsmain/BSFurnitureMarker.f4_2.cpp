@@ -27,7 +27,7 @@ private:
 
 enum FurnitureAnimationFilterTypes : unsigned int
 {
-    FirstFurnitureAnimationFilter = 1
+    ANIMATION_FILTER_FRONT = 1
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -43,7 +43,7 @@ const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTyp
 {
     const unsigned int filterCount = 5;
     unsigned int index = 0;
-    unsigned int filter = FirstFurnitureAnimationFilter;
+    unsigned int filter = ANIMATION_FILTER_FRONT;
     do
     {
         if (filter == aeFilterType)

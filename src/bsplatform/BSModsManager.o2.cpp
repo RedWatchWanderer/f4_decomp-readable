@@ -5235,11 +5235,11 @@ enum Platform
     kAndroid,
     kXboxOne,
     kPlayStation4,
-    kWindows,
+    WINDOWS,
     kIOS,
-    kLinux,
-    kBethesdaNet,
-    kNintendoNetwork,
+    LINUX,
+    BNET,
+    NINTENDONETWORK,
     kUnspecified
 };
 
@@ -5250,11 +5250,11 @@ const char* bnet_PlatformEnumToString(Platform platform)
         case kAndroid: return "ANDROID";
         case kXboxOne: return "XB1";
         case kPlayStation4: return "PS4";
-        case kWindows: return "WINDOWS";
+        case WINDOWS: return "WINDOWS";
         case kIOS: return "iOS";
-        case kLinux: return "LINUX";
-        case kBethesdaNet: return "BNET";
-        case kNintendoNetwork: return "NINTENDONETWORK";
+        case LINUX: return "LINUX";
+        case BNET: return "BNET";
+        case NINTENDONETWORK: return "NINTENDONETWORK";
         case kUnspecified: break;
         default:
             if (bnet_impl_OnAssertFail("false", "Invalid platform specified",

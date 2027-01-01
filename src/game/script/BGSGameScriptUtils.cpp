@@ -448,9 +448,9 @@ struct IVirtualMachine
 // BSScript::ErrorLogger::Severity: error severity level.  // src: PDB 1.10.155
 enum class Severity : int
 {
-    kWarning = 0,
-    kError = 1,
-    kFatal = 2,
+    ERR_INFO = 0,
+    ERR_WARNING = 1,
+    ERR_ERROR = 2,
 };
 
 // BSScript::ICachedErrorMessage: cached error message for lambda-based formatting.  // src: PDB 1.10.155
@@ -609,7 +609,7 @@ class TESObjectREFR;
 namespace BSScript {
 class IVirtualMachine;
 namespace ErrorLogger {
-enum Severity { kInfo, kWarning, kError, kFatal };
+enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL };
 }
 }
 
@@ -656,9 +656,9 @@ struct IVirtualMachine
 // BSScript::ErrorLogger::Severity: error severity level.  // src: PDB 1.10.155
 enum class Severity : int
 {
-    kWarning = 0,
-    kError = 1,
-    kFatal = 2,
+    ERR_INFO = 0,
+    ERR_WARNING = 1,
+    ERR_ERROR = 2,
 };
 
 // BSScript::ICachedErrorMessage: cached error message for lambda-based formatting.  // src: PDB 1.10.155

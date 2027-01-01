@@ -522,7 +522,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -542,7 +542,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -841,7 +841,7 @@ public:
         kInt,
         kUInt,
         kNumber,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -884,7 +884,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
     void* GetObject() const { return value2.VObj; }
 
@@ -2199,7 +2199,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -2219,7 +2219,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -2398,7 +2398,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -2418,7 +2418,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -2818,7 +2818,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -2838,7 +2838,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -5003,7 +5003,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -5023,7 +5023,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kBoolean = 1, kInt = 2, kUInt = 3, kNumber = 4, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -5542,7 +5542,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -5564,7 +5564,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -5734,7 +5734,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -5756,7 +5756,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -5926,7 +5926,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -5950,7 +5950,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -6126,7 +6126,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -6148,7 +6148,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -6318,7 +6318,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -6340,7 +6340,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -6515,7 +6515,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -6537,7 +6537,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -6712,7 +6712,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -6734,7 +6734,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -6904,7 +6904,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -6926,7 +6926,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -7096,7 +7096,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -7118,7 +7118,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -7288,7 +7288,7 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
@@ -7312,7 +7312,7 @@ public:
     // The value's kind: the low five bits of flags.  src: reasoned (int is kind 2)
     enum { kKindMask = 0x1F, kWeakRef = 0x200 };
     // src: reasoned (9 is the last kind without a counted object)
-    enum KindType { kThunkClosure = 9 };
+    enum KindType { kClassTraits = 9 };
 
     // The value itself.  src: reasoned (copied as 16 bytes)
     union VU {
@@ -7537,9 +7537,9 @@ namespace Scaleform
 				enum KindType
 				{
 					kUndefined = 0,
-					kObject = 10,
-					kThunk = 9,
-					kNumber = 12,
+					kString = 10,
+					kClassTraits = 9,
+					kObject = 12,
 				};
 
 				unsigned int Flags;     // 00
@@ -7555,7 +7555,7 @@ namespace Scaleform
 				}
 
 				KindType GetKind() const { return (KindType)(Flags & 0x1f); }
-				bool IsRefCounted() const { return GetKind() > kThunk; }
+				bool IsRefCounted() const { return GetKind() > kClassTraits; }
 				bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 				void Release()
 				{
@@ -8313,7 +8313,7 @@ namespace AS3 {
 class VM {
 public:
     enum ErrorID {
-        eNullArgumentError = 0x3f1
+        eConvertNullToObjectError = 0x3f1
     };
 
     class Error {
@@ -8348,7 +8348,7 @@ struct Vector3D {
 void Vector3D::equals(bool& result, const Vector3D* toCompare, bool allFour) {
     if (!toCompare) {
         VM& vm = *pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eNullArgumentError, vm));
+        vm.ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, vm));
         return;
     }
     result = (x == toCompare->x && y == toCompare->y && z == toCompare->z);
@@ -8567,7 +8567,7 @@ class VM
 public:
     enum ErrorID
     {
-        eNullPointerError = 1009
+        eConvertNullToObjectError = 1009
     };
 
     // src: Scaleform SDK (VM::Error)
@@ -8651,7 +8651,7 @@ public:
 void Rectangle::intersects(bool& result, Rectangle* toIntersect)
 {
     if (!toIntersect)
-        return GetVM().ThrowUninitializedError(VM::Error(VM::eNullPointerError, GetVM()));
+        return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
 
     if (toIntersect->width <= 0 || toIntersect->height <= 0 || width <= 0 || height <= 0)
     {

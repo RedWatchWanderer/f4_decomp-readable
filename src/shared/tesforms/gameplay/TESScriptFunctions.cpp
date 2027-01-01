@@ -1891,7 +1891,7 @@ namespace ns_Script_GetINISettingFunction {
 struct SettingCollection;
 
 struct Setting {
-    enum Type { Boolean, Character, UnsignedCharacter, Integer, UnsignedInteger, Float, String, RGB, RGBA };
+    enum Type { Boolean, Character, UnsignedCharacter, String, UnsignedInteger, Float, Bool, RGB, RGBA };
     void* vtable;
     union {
         bool boolean;
@@ -1935,7 +1935,7 @@ bool GetINISetting(const ScriptParameter* apParameters, const void* apCompiledPa
     }
 
     switch (Setting_DataType(setting->pKey)) {
-    case Setting::Integer:
+    case Setting::String:
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %i", settingName, setting->uValue.integer);
         *afReturnValue = static_cast<float>(setting->uValue.integer);
         break;
@@ -1943,7 +1943,7 @@ bool GetINISetting(const ScriptParameter* apParameters, const void* apCompiledPa
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %.2f", settingName, setting->uValue.number);
         *afReturnValue = setting->uValue.number;
         break;
-    case Setting::String:
+    case Setting::Bool:
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> '%s'", settingName, setting->uValue.string);
         break;
     case Setting_SETTING_TYPE::ST_BINARY:

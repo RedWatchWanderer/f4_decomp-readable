@@ -2783,7 +2783,7 @@ public:
     static TESObjectWEAP* FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attachment::Mod* apMod, BGSEquipSlot* apSlot, BSScrapArray<TESObjectWEAP*>* apAllMatchingA);
 };
 
-enum ForEachResult { FOREACH_STOP = 0, FOREACH_CONTINUE = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct WeaponArray {
     TESObjectWEAP** data;
@@ -2802,7 +2802,7 @@ struct TESDataHandler {
     template <class F>
     void ForEachWeapon(F& func) {
         for (TESObjectWEAP* w : Weapons) {
-            if (w && func.TESObjectWEAP_lambda_17f8f1b3_operator_call(w) == FOREACH_STOP)
+            if (w && func.TESObjectWEAP_lambda_17f8f1b3_operator_call(w) == Stop)
                 break;
         }
     }
@@ -3971,7 +3971,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 
 enum MELEE_ATTACK_SPEED
 {
-    MELEE_ATTACK_SPEED_MEDIUM = 2
+    MAS_MEDIUM = 2
 };
 
 
@@ -3986,7 +3986,7 @@ extern BSTHashMap<unsigned int, MELEE_ATTACK_SPEED, BSTDefaultScatterTable> Mele
 
 MELEE_ATTACK_SPEED TESObjectWEAP::GetMeleeAttackSpeed() const
 {
-    MELEE_ATTACK_SPEED eSpeed = MELEE_ATTACK_SPEED_MEDIUM;
+    MELEE_ATTACK_SPEED eSpeed = MAS_MEDIUM;
     MeleeAttackSpeedMap.GetValue(GetFormID(), eSpeed);
     return eSpeed;
 }
@@ -6217,7 +6217,7 @@ struct BGSMod_Filter_Value
     enum Type
     {
         Float,
-        Integer
+        Object
     };
 
     Type eOP;
@@ -6230,7 +6230,7 @@ struct BGSMod_Filter_Value
 
     void SetInteger(uint32_t value)
     {
-        eOP = Integer;
+        eOP = Object;
         integer = value;
     }
 };
@@ -14995,8 +14995,8 @@ namespace ns_BSTArray_ForEach_lambda_6f217846 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }  // namespace BSContainer
 
@@ -15041,18 +15041,18 @@ void BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(void* container, void
 // BSTArray<BGSMod::Template::Item *,BSTArrayHeapAllocator>::ForEach<<lambda_6f21784653a1b39cf7874370a81a1852> >  // src: PC_PDB_2019 0x140355210
 BSContainer::ForEachResult BSTArray_ForEach_lambda_6f217846(ModItemArray* array, const HasObjectFunctor* functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BGSModTemplateItem** it = array->begin(), **itEnd = array->end(); it != itEnd; ++it)
     {
         HasObjectFunctor arFunctor = *functor;
         char* container = reinterpret_cast<char*>(*it) + 0x10;
-        if (BGSMod_Container_ForEachPropertyMod_lambda_fb832080(container, &arFunctor) == BSContainer::kContinue)
+        if (BGSMod_Container_ForEachPropertyMod_lambda_fb832080(container, &arFunctor) == BSContainer::Continue)
         {
             void* arFunctorPtr = &arFunctor;
             BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(container, &arFunctorPtr);
         }
-        result = *functor->bresult ? BSContainer::kStop : BSContainer::kContinue;
-        if (result != BSContainer::kContinue)
+        result = *functor->bresult ? BSContainer::Stop : BSContainer::Continue;
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -15541,8 +15541,8 @@ VisitResult NiNode_ForEachChild_lambda_de1f74cc(NiNode* collection, const ValueS
 namespace ns_TESContainer_ForEachContainerObject_lambda_9cf8ae9f {
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -15585,8 +15585,8 @@ struct FindObjectFunc {
         return (form->iFormID == *formID
                 || (form->cFormType == 0x38
                     && static_cast<TESLevItem*>(form)->leveledList.HasObject(*formID)))
-                   ? BSContainer::kStop
-                   : BSContainer::kContinue;
+                   ? BSContainer::Stop
+                   : BSContainer::Continue;
     }
 };
 
@@ -15594,10 +15594,10 @@ struct FindObjectFunc {
 template <class Func>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(Func const& arFunc)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         result = arFunc(pContainerObjectsA[i]->pObj);
-        if (result == BSContainer::kStop)
+        if (result == BSContainer::Stop)
             i = uiNumContainerObjects;
     }
     return result;
@@ -15691,7 +15691,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_f4cfbecd {
 // TESDataHandler::ForEachFormOfType<<lambda_f4cfbecd6b50c89926aaa3e725d0cecb> >
 // src: PC_PDB_2019 0x140355a60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class TESForm
 {
@@ -15727,7 +15727,7 @@ struct Lambda
             rpResult = WeaponUtils::HasObject(*pNPC, rWeapon.formID) ? pNPC : 0;
             return (BSContainer::ForEachResult)(rpResult == 0);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -15745,7 +15745,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const Lambda& arFunc
     FormArray& kArray = formArrays[aeType];
     for (TESForm** it = kArray.begin(), **last = kArray.end(); it != last; ++it)
     {
-        if (arFunc(*it) == BSContainer::kStop)
+        if (arFunc(*it) == BSContainer::Stop)
             break;
     }
 }
@@ -16187,8 +16187,8 @@ scanLoop:
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_fb832080 {
 namespace BSContainer {
     enum ForEachResult {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -16263,7 +16263,7 @@ struct WeaponModHasFormFunctor {
         bFound = pForm &&
             (pForm->GetFormID() == uiFormID ||
              (pForm->cFormType == 0x38 && static_cast<TESLevItem*>(pForm)->kLeveledList.HasObject(uiFormID)));
-        return bFound ? BSContainer::FER_STOP : BSContainer::FER_CONTINUE;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -16273,9 +16273,9 @@ BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod<WeaponModHasFor
     const WeaponModHasFormFunctor& arFunctor) {
     BGSMod::Property::Mod* pMods;
     unsigned int uicount = GetBuffer<BGSMod::Property::Mod>(1, pMods);
-    BSContainer::ForEachResult eres = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eres = BSContainer::Continue;
     unsigned int i = 0;
-    while (eres == BSContainer::FER_CONTINUE) {
+    while (eres == BSContainer::Continue) {
         if (i >= uicount) {
             break;
         }
@@ -17214,7 +17214,7 @@ public:
 
 enum WEAPON_RUMBLE_PATTERN
 {
-    WEAPON_RUMBLE_PATTERN_CONSTANT = 0
+    RUMBLE_CONSTANT = 0
 };
 
 // src: PC_PDB_2019 (TESObjectWEAP::InstanceData, only the field used here)

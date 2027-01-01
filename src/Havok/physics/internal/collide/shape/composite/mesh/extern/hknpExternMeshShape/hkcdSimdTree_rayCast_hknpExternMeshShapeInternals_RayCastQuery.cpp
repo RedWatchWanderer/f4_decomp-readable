@@ -202,7 +202,7 @@ struct hknpCollisionQueryType
         UNDEFINED,
         RAY_CAST,
         SHAPE_CAST,
-        GET_CLOSEST_POINTS
+        POINT_QUERY
     };
 };
 

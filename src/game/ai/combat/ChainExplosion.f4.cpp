@@ -282,8 +282,8 @@ void ChainExplosion::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
 // @f4 0x140d20990  game/ai/combat/ChainExplosion.cpp:276
 namespace ns_ChainExplosion_ProcessEvent {
 enum BSEventNotifyControl {
-  BSEventNotifyControl_Continue = 0,
-  BSEventNotifyControl_Stop = 1
+  Continue = 0,
+  Stop = 1
 };
 
 
@@ -395,7 +395,7 @@ ChainExplosion::ProcessEvent(const BeamProjectileImpactEvent &arEvt,
   if (sptarget) {
     ChainToNextTarget();
   }
-  return BSEventNotifyControl_Continue;
+  return Continue;
 }
 }   // namespace ns_ChainExplosion_ProcessEvent
 

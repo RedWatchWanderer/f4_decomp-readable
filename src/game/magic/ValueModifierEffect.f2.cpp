@@ -76,7 +76,7 @@ class ActorValueInfo;
 
 enum ACTOR_VALUE_MODIFIER {
     AVM_PERMANENT = 0,
-    AVM_TEMP = 1,
+    AVM_TEMPORARY = 1,
     AVM_DAMAGE = 2
 };
 

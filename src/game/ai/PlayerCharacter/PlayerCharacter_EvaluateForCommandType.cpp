@@ -13,18 +13,18 @@ static inline bool HasFlag(const Actor *actor, unsigned bit) {
 }
 
 enum COMMAND_TYPE {
-    NoCommand = 0,
-    CommandActor = 1,
-    CommandWait = 2,
-    CommandMove = 3,
-    CommandAttack = 4,
-    CommandActivate = 5,
-    CommandTake = 6,
-    CommandFollow = 7,
-    CommandHeal = 9,
-    CommandWorkshop = 10,
-    CommandMount = 11,
-    CommandArmor = 12
+    COMMAND_NONE = 0,
+    COMMAND_CALL = 1,
+    COMMAND_FOLLOW = 2,
+    COMMAND_MOVE = 3,
+    COMMAND_ATTACK = 4,
+    COMMAND_INSPECT = 5,
+    COMMAND_RETRIEVE = 6,
+    COMMAND_STAY = 7,
+    COMMAND_HEAL = 9,
+    COMMAND_ASSIGN = 10,
+    COMMAND_RIDE = 11,
+    COMMAND_ENTER = 12
 };
 class PlayerCharacter : public Actor {
   public:
@@ -82,7 +82,7 @@ enum BaseFormType {
 COMMAND_TYPE
 PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget) const {
     COMMAND_TYPE selected;
-    COMMAND_TYPE result = CommandMove;
+    COMMAND_TYPE result = COMMAND_MOVE;
     bool workshop =
         apActor && apActor->pCurrentProcess && GetCommandWorkShopState(apActor->pCurrentProcess);
     bool playerShouldActivate = CloseEnoughForPlayerToActivate(apTarget);
@@ -91,10 +91,10 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
         case Activator:
         case Flora:
             if (!workshop) {
-                result = playerShouldActivate ? NoCommand : CommandActivate;
+                result = playerShouldActivate ? COMMAND_NONE : COMMAND_INSPECT;
                 break;
             }
-            result = apTarget->HasKeyword(workshopKeyword, 0) ? CommandWorkshop : NoCommand;
+            result = apTarget->HasKeyword(workshopKeyword, 0) ? COMMAND_ASSIGN : COMMAND_NONE;
             break;
         case Armor:
         case Book:
@@ -108,73 +108,73 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
         case Note:
         case Projectile:
             if (workshop)
-                result = CommandWorkshop;
+                result = COMMAND_ASSIGN;
             else
-                result = CommandTake;
+                result = COMMAND_RETRIEVE;
             break;
         case Door:
         case Furniture:
         case Terminal:
             if (workshop) {
                 if (apTarget->HasKeyword(workshopKeyword, 0))
-                    result = CommandWorkshop;
+                    result = COMMAND_ASSIGN;
             } else if (playerShouldActivate)
-                result = NoCommand;
+                result = COMMAND_NONE;
             else {
                 BGSKeyword *keyword = GetPipboyLightOverrideKeyword();
-                result = apTarget->HasKeyword(keyword, 0) ? CommandArmor : CommandActivate;
+                result = apTarget->HasKeyword(keyword, 0) ? COMMAND_ENTER : COMMAND_INSPECT;
             }
             break;
         case NPC: {
             Actor *pact = apTarget->cFormType == ACHR_ID ? static_cast<Actor *>(apTarget) : 0;
             if (workshop)
-                result = NoCommand;
+                result = COMMAND_NONE;
             else if (pact) {
                 bool targetDown = IsDown(pact);
                 bool actorDown = apActor && IsDown(apActor);
                 if (targetDown || actorDown) {
                     if ((apActor == apTarget || !apActor) && PlayerCanCommandHealTarget(*pact)) {
-                        selected = CommandHeal;
+                        selected = COMMAND_HEAL;
                         // Healing bypasses both command restrictions.
                         goto done;
                     }
-                    result = NoCommand;
+                    result = COMMAND_NONE;
                 } else if (!apActor && GetCanDoFavor(pact, false))
-                    result = CommandActor;
+                    result = COMMAND_CALL;
                 else if (apTarget == apActor) {
                     if (!GetActorCommandWorkshopState(pact))
-                        result = CommandActor;
+                        result = COMMAND_CALL;
                     else {
                         ActorValueInfo *waiting = ActorValue::QInstance().pWAITING_FOR_PLAYER;
                         if (pact->GetActorValue(*waiting) < 1.0f &&
                             (IsFollowing(pact, playerCharacter) ||
                              GetPackageSetAsPcurrent(pact) ==
                                  ComputePlayerOnElevatorOverridePackage(GetNPC(pact), pact)))
-                            result = CommandFollow;
+                            result = COMMAND_STAY;
                         else
-                            result = CommandWait;
+                            result = COMMAND_FOLLOW;
                     }
                 } else if (!apActor || playerShouldActivate)
-                    result = NoCommand;
+                    result = COMMAND_NONE;
                 else if (pact->IsDead(false))
-                    result = CommandTake;
+                    result = COMMAND_RETRIEVE;
                 else if (GetShouldAttackActor(pact, playerCharacter, -1))
-                    result = CommandAttack;
+                    result = COMMAND_ATTACK;
                 else if (HasFlag(pact, 1) && SeatAvailableOnMount(this, pact))
-                    result = CommandMount;
+                    result = COMMAND_RIDE;
                 else
-                    result = CommandActivate;
+                    result = COMMAND_INSPECT;
             }
             break;
         }
         default:
             if (workshop)
-                result = apTarget->HasKeyword(workshopKeyword, 0) ? CommandWorkshop : NoCommand;
+                result = apTarget->HasKeyword(workshopKeyword, 0) ? COMMAND_ASSIGN : COMMAND_NONE;
             break;
         }
     }
     if (!workshop && (HasFlag(playerCharacter, 31) || (apActor && HasFlag(apActor, 31))))
-        selected = NoCommand;
+        selected = COMMAND_NONE;
     else
         selected = result;
 done:

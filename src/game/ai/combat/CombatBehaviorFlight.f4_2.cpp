@@ -42,7 +42,7 @@ public:
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-enum FLY_STATE { FLY_STATE_0, FLY_STATE_1, FLY_STATE_CRUISING, FLY_STATE_3, FLY_STATE_4, FLY_STATE_PERCHING };
+enum FLY_STATE { FLY_STATE_NONE, FLY_STATE_TAKEOFF, FLY_STATE_CRUISING, FLY_STATE_HOVERING, FLY_STATE_LANDING, FLY_STATE_PERCHING };
 
 class ActorState {
 public:

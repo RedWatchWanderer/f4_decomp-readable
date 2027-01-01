@@ -12,7 +12,7 @@ class IAIWorldLocation;
 // src: reasoned (a container walk continues on 0 and stops on 1)
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 0, kStop = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <unsigned Bit>
@@ -130,7 +130,7 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
 
     Actor* pTalkActor = sptalkactor.m_pObject;
     Actor* pstartactor = this->pStartActor;
-    BSContainer::ForEachResult eresult = BSContainer::kStop;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     if (pTalkActor == nullptr)
         return eresult;
     if (pstartactor != nullptr)
@@ -202,7 +202,7 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
                             Actor_GetActorHandle(this->pStartActor, &hStartHandle);
                         if (ptalkprocess->pHigh != nullptr)
                             ptalkprocess->pHigh->hDialogTarget.iBits = pActorHandle->iBits;
-                        eresult = BSContainer::kContinue;
+                        eresult = BSContainer::Stop;
                     }
                 }
             }

@@ -539,8 +539,8 @@ struct BSTValueEventValue<DirectionalHitIndicatorResultEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -576,7 +576,7 @@ namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ProcessEvent
 void BSTArrayBase_dtor(BSTArrayBase* apThis);              // BSTArrayBase::~BSTArrayBase
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apThis);     // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0, BSEventNotifyControl_Stop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 
 template <class T, class Allocator>
@@ -662,7 +662,7 @@ BSEventNotifyControl BSTValueEventSource<DirectionalHitIndicatorResultEvent>::Pr
         BSTValueEvent<DirectionalHitIndicatorResultEvent> kEvent;
         rsink.ProcessEvent(kEvent, 0);
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ProcessEvent
 

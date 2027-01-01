@@ -2433,13 +2433,13 @@ public:
     {
         SPEED_NONE = 0,
         SPEED_WALK = 1,
-        SPEED_JOG = 2
+        SPEED_FAST_WALK = 2
     };
 
     enum DIRECTION
     {
         FORWARD = 0,
-        DIRECTION_BACK = 1
+        BACKWARD = 1
     };
 
     virtual unsigned int GetClassType() const;
@@ -2833,8 +2833,8 @@ void CombatBehaviorAdjustRange::Enter()
                                                     : targetVec * fmove + rattackerLocation;
 
                     const float fspeed = CombatPath::CalculateSpeed(
-                        spattacker, CombatPath::SPEED_JOG,
-                        bforward ? CombatPath::FORWARD : CombatPath::DIRECTION_BACK);
+                        spattacker, CombatPath::SPEED_FAST_WALK,
+                        bforward ? CombatPath::FORWARD : CombatPath::BACKWARD);
 
                     const int iflags = bhasTargetLOS ? 0x2b : 0x23;
 

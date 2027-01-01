@@ -420,7 +420,7 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kContinue = 1
+        Continue = 1
     };
 }
 
@@ -450,7 +450,7 @@ BSContainer::ForEachResult BSTArray::ForEach(SoundIDReleaseFunc& functor)
         BSSoundHandle_Stop(current);
         current->Release(true);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_ForEach_SoundIDReleaseFunc
 

@@ -88,7 +88,7 @@ public:
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:
-    enum Type { CUSTOM = 4 };
+    enum Type { NUM_TYPES = 4 };
     hknpCollisionFilter(Type filterType) : m_type(filterType) {}
     hkEnum<Type, uint8_t> m_type;
 };
@@ -96,10 +96,10 @@ public:
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
 public:
     // Q14: Separate default and layer constructors. Initialize the mask before CustomFilter.
-    hknpBSCustomCollisionFilter() : hknpCollisionFilter(CUSTOM), CollideAgainstLayers(0) {
+    hknpBSCustomCollisionFilter() : hknpCollisionFilter(NUM_TYPES), CollideAgainstLayers(0) {
         IgnoreNoCollisionFlag = false;
     }
-    explicit hknpBSCustomCollisionFilter(uint64_t layers) : hknpCollisionFilter(CUSTOM), CollideAgainstLayers(layers) {
+    explicit hknpBSCustomCollisionFilter(uint64_t layers) : hknpCollisionFilter(NUM_TYPES), CollideAgainstLayers(layers) {
         IgnoreNoCollisionFlag = false;
     }
     uint64_t CollideAgainstLayers;

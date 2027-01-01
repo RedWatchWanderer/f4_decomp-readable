@@ -3948,7 +3948,7 @@ struct RenderTargetData {
     UPInt CacheID;
 };
 
-enum RenderTargetStatus { RTS_Available, RTS_InUse, RTS_Unresolved, RTS_Lost };
+enum RenderTargetStatus { RTS_InUse, RTS_Available, RTS_Unresolved, RTS_Lost };
 enum RenderTargetUse { RTUse_Unused, RTUse_InUse };
 
 class RenderTarget {

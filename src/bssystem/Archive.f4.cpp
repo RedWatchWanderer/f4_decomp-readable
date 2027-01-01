@@ -258,7 +258,7 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
 
 // @f4 0x141b5aea0  bssystem/Archive.cpp:814
 namespace ns_ArchiveManager_GetFile {
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
+enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
 class ArchiveFile;
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -360,7 +360,7 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
   unsigned __int64 uidirectoryIndex = 0;
   unsigned __int64 uifileIndex = 0;
   apFileName = ArchiveManager_TrimFileName(apFileName);
-  if (aeArchiveType == ARCHIVE_ALL)
+  if (aeArchiveType == ARCHIVE_TYPE_ALL)
     aeArchiveType = ArchiveManager_GetArchiveTypeFromFileExtension(apFileName + strlen(apFileName) - 3);
   BSHash directoryHash, filenameHash;
   BSHash_MakeDirAndFile(apFileName, directoryHash, filenameHash);
@@ -404,7 +404,7 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
 
 // @f4 0x141b5b130  bssystem/Archive.cpp:865
 namespace ns_ArchiveManager_GetArchiveForFile {
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
+enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void DeleteThis();
@@ -500,7 +500,7 @@ Archive *ArchiveManager::GetArchiveForFile(const char *apFileName,
   unsigned __int64 uidirectoryIndex;
   unsigned __int64 uifileIndex;
   apFileName = ArchiveManager_TrimFileName(apFileName);
-  if (aeArchiveType == ARCHIVE_ALL)
+  if (aeArchiveType == ARCHIVE_TYPE_ALL)
     {
       const char *ext = apFileName + strlen(apFileName) - 3;
       aeArchiveType = ArchiveManager_GetArchiveTypeFromFileExtension(ext);
@@ -543,7 +543,7 @@ Archive *ArchiveManager::GetArchiveForFile(const char *apFileName,
 
 // @f4 0x141b5b6a0  bssystem/Archive.cpp:1025
 namespace ns_ArchiveManager_AddToFileList {
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
+enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
 class BSHash {
 public:
   unsigned char cLast, cLast2, cLength, cFirst;
@@ -645,7 +645,7 @@ void ArchiveManager::AddToFileList(BSSimpleList<char const *> *apFileNameList,
     char *pslash = strrchr(path, '\\');
     if (pslash)
       pslash[1] = 0;
-    if (aeArchiveType == ARCHIVE_ALL)
+    if (aeArchiveType == ARCHIVE_TYPE_ALL)
       aeArchiveType = GetArchiveTypeFromFileExtension(
           pbaseFileName + strlen(pbaseFileName) - 3);
     BSHash **hashArray = 0;
@@ -688,7 +688,7 @@ EnterCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) void __stdcall
 LeaveCriticalSection(BSCriticalSection *);
 
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
+enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
 class BSHash {
 public:
   enum HASHPROCESS { DIRECTORY = 1 };
@@ -785,7 +785,7 @@ bool ArchiveManager::GetRandomFileNameForDirectory(
   BSDirectoryEntry *directory = 0;
   size_t uidirectoryIndex = 0;
   apDirectory = TrimFileName(apDirectory);
-  if (aeArchiveType == ARCHIVE_ALL && apDirectory[strlen(apDirectory) - 1] != '\\')
+  if (aeArchiveType == ARCHIVE_TYPE_ALL && apDirectory[strlen(apDirectory) - 1] != '\\')
     aeArchiveType = GetArchiveTypeFromFileExtension(apDirectory + strlen(apDirectory) - 3);
 
   BSHash directoryHash(apDirectory, BSHash::DIRECTORY);

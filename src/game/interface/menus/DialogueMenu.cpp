@@ -408,7 +408,7 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
+    UIMR_HANDLED = 0,
 };
 
 
@@ -500,7 +500,7 @@ public:
 // src: PC_PDB_2019 0x14126b510
 UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS eresult = kMessageResult_Handled;
+    UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
     if (arMessage.eType != kMessage_UserEvent) {
         eresult = IMenu::ProcessMessage(arMessage);
     } else if (arMessage.QData() && arMessage.Menu == InterfaceStrings::QDialogueMenu()) {

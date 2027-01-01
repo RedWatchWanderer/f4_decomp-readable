@@ -6,7 +6,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 
-enum MEM_CONTEXT { MC_LOD_LAND = 0x20 };
+enum MEM_CONTEXT { MC_RENDER_GRASS = 0x20 };
 class AutoMemContext {
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine) { Enter(memContext, overridable, apFile, aiLine); }
@@ -256,7 +256,7 @@ BGSGrassManager::BGSGrassManager()
     pQueue->Base.InitialReserve(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&pQueue->Allocator), 64, sizeof(NiPointer<BSInstanceTriShape>));
     spGrassNode.m_pObject = 0;
 
-    AutoMemContext memContext(MC_LOD_LAND, true, "", 0);
+    AutoMemContext memContext(MC_RENDER_GRASS, true, "", 0);
     bEnabled = bDrawShaderGrass_uValue_str && fGrassStartFadeDistance_uValue_str >= 0.5f + fGrassMinStartFadeDistance_uValue_str;
     BGSGrassManager_iGrassCellRadius = iGrassCellRadiusINI_uValue_str;
 

@@ -985,8 +985,8 @@ template<class T, class Owner> struct NiTFlags
 template<class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {};
 class TESQuest;
-enum SCENE_PROGRESSION_TYPE { Progression1 = 1, Progression2 = 2 };
-enum ACTOR_ACTION_TYPE { Action1 = 1, Action2, Action3 };
+enum SCENE_PROGRESSION_TYPE { SCENE_PROGRESSION_PAUSE = 1, Progression2 = 2 };
+enum ACTOR_ACTION_TYPE { ACTOR_ACTION_COMBAT = 1, ACTOR_ACTION_PLAYER_DIALOGUE, ACTOR_ACTION_OBSERVE_COMBAT };
 
 class BGSScene;
 extern bool BGSScene_QPlayerDialogueScene(BGSScene*); // Out-of-line copy of the template-scene flag lookup.
@@ -1039,12 +1039,12 @@ extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // Men
 void BGSScene::EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abActionDone, ACTOR_ACTION_TYPE aeAction)
 {
     switch (aeType) {
-    case Progression1:
+    case SCENE_PROGRESSION_PAUSE:
         if (abActionDone && m_uFlags.GetBit(0)) {
             switch (aeAction) {
-            case Action1: m_uFlags.flags &= ~0x40u; break;
-            case Action2: m_uFlags.flags &= ~0x80u; break;
-            case Action3: m_uFlags.flags &= ~0x100u; break;
+            case ACTOR_ACTION_COMBAT: m_uFlags.flags &= ~0x40u; break;
+            case ACTOR_ACTION_PLAYER_DIALOGUE: m_uFlags.flags &= ~0x80u; break;
+            case ACTOR_ACTION_OBSERVE_COMBAT: m_uFlags.flags &= ~0x100u; break;
             }
             if (!m_uFlags.GetBit(6) && !m_uFlags.GetBit(7) && !m_uFlags.GetBit(8) && !m_uFlags.GetBit(5)) {
                 m_uFlags.flags &= ~4u;
@@ -1055,9 +1055,9 @@ void BGSScene::EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abAct
         } else {
             m_uFlags.flags |= 4;
             switch (aeAction) {
-            case Action1: m_uFlags.flags |= 0x40; break;
-            case Action2: m_uFlags.flags |= 0x80; break;
-            case Action3: m_uFlags.flags |= 0x100; break;
+            case ACTOR_ACTION_COMBAT: m_uFlags.flags |= 0x40; break;
+            case ACTOR_ACTION_PLAYER_DIALOGUE: m_uFlags.flags |= 0x80; break;
+            case ACTOR_ACTION_OBSERVE_COMBAT: m_uFlags.flags |= 0x100; break;
             }
             NiPointer<TESObjectREFR> spspeaker;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
@@ -2807,7 +2807,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 template <class T>
@@ -2854,14 +2854,14 @@ public:
     template <class Visitor>
     BSContainer::ForEachResult ForEach(Visitor& visit)
     {
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         auto&& cursor = begin();
         const BSTArrayConstIterator<T> finish = end();
         if (cursor == finish)
             return result;
         do {
             result = visit(*cursor);
-            if (result != BSContainer::kContinue)
+            if (result != BSContainer::Continue)
                 break;
         } while (++cursor != finish);
         return result;
@@ -2935,7 +2935,7 @@ inline BSContainer::ForEachResult BGSScene::StopAllActionsFunctor::operator()(BG
         action->EndAction(scene);
     }
     action->ResetActionData(scene);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x14058fb70
@@ -2954,8 +2954,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -3141,7 +3141,7 @@ BSContainer::ForEachResult BGSScene::SetCurrentActionCompleteFunctor::operator()
             }
         }
     }
-    return bContinue ? BSContainer::kContinue : BSContainer::kStop;
+    return bContinue ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSScene_SetCurrentActionCompleteFunctor_operator_call
 
@@ -3357,8 +3357,8 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
 namespace ns_BGSScene_StopAllActionsFunctor_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3469,7 +3469,7 @@ BSContainer::ForEachResult BGSScene::StopAllActionsFunctor::operator()(BGSSceneA
     if (apAction) {
         apAction->ResetActionData(pParentScene);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_StopAllActionsFunctor_operator_call
 
@@ -3999,8 +3999,8 @@ public:
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4062,7 +4062,7 @@ BSContainer::ForEachResult BGSScene::IsDialogueWaitFunctor::operator()(unsigned 
             }
         }
     }
-    return bResult ? BSContainer::FOR_EACH_CONTINUE : BSContainer::FOR_EACH_STOP;
+    return bResult ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSScene_IsDialogueWaitFunctor_operator_call
 

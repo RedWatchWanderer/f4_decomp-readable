@@ -49,14 +49,14 @@ public:
 class BSFadeNode : public NiNode
 {
 public:
-    enum AppFrustrumResult { kNotActive = 0, kActive = 1 };
+    enum AppFrustrumResult { TestFrustrum = 0, DontTestFrustrum = 1 };
 };
 bhkNPCollisionObject* FindbhkNiCollisionObject(NiAVObject* apObject);
 namespace ScenegraphUtils {
 // src: PC_PDB_2019 0x140d56250
 BSFadeNode::AppFrustrumResult IsRigidBodyActive(BSFadeNode* apScene)
 {
-    BSFadeNode::AppFrustrumResult eResult = BSFadeNode::kNotActive;
+    BSFadeNode::AppFrustrumResult eResult = BSFadeNode::TestFrustrum;
     bhkNPCollisionObject* pcol = bhkNPCollisionObject::GetbhkNPCollisionObject((NiAVObject*)apScene);
     if (!pcol)
     {
@@ -75,7 +75,7 @@ BSFadeNode::AppFrustrumResult IsRigidBodyActive(BSFadeNode* apScene)
     {
         const hknpBody* pbody = pcol->GetBody();
         if (pbody && (pbody->m_flags & 8))
-            eResult = BSFadeNode::kActive;
+            eResult = BSFadeNode::DontTestFrustrum;
     }
     return eResult;
 }
@@ -406,9 +406,9 @@ namespace BSVisit
 {
     enum BSVisitControl
     {
-        kContinue = 0,
-        kStop = 1,
-        kSkipChildren = 2
+        Continue = 0,
+        Stop = 1,
+        SkipChildren = 2
     };
 }
 
@@ -421,7 +421,7 @@ namespace
         BSVisit::BSVisitControl operator()(NiAVObject* apObject)
         {
             pCollisionObject = bhkNPCollisionObject::GetbhkNPCollisionObject(apObject);
-            return pCollisionObject ? BSVisit::kStop : BSVisit::kContinue;
+            return pCollisionObject ? BSVisit::Stop : BSVisit::Continue;
         }
     };
 }
@@ -432,19 +432,19 @@ namespace BSVisit
     template <class T>
     BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apAVObject, T& visitor)
     {
-        BSVisitControl econtrol = kContinue;
+        BSVisitControl econtrol = Continue;
         if (apAVObject)
         {
             econtrol = visitor(apAVObject);
-            if (econtrol == kSkipChildren)
-                econtrol = kContinue;
+            if (econtrol == SkipChildren)
+                econtrol = Continue;
             else
             {
                 NiNode* pnode = apAVObject->IsNode();
                 if (pnode)
                 {
                     const unsigned int icount = pnode->GetArrayCount();
-                    for (unsigned int i = 0; i < icount && econtrol != kStop; ++i)
+                    for (unsigned int i = 0; i < icount && econtrol != Stop; ++i)
                         econtrol = TraverseScenegraphAVObjects(pnode->GetAt(i), visitor);
                 }
             }

@@ -25,7 +25,7 @@ public:
 class ErrorLogger {
 public:
     enum Severity {
-        kSeverity_0 = 0
+        ERR_INFO = 0
     };
 private:
     friend class ::LocalObjectBindPolicy;

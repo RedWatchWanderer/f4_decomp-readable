@@ -2949,7 +2949,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -2978,7 +2978,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3035,7 +3035,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3064,7 +3064,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3121,7 +3121,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3150,7 +3150,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3207,7 +3207,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3236,7 +3236,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3293,7 +3293,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3322,7 +3322,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3379,7 +3379,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3408,7 +3408,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3465,7 +3465,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3494,7 +3494,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3551,7 +3551,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3580,7 +3580,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -3637,7 +3637,7 @@ public:
     enum KindType
     {
         kUndefined,
-        kNamespace = 9,
+        kClassTraits = 9,
         kKindMask = 0x1f
     };
 
@@ -3666,7 +3666,7 @@ public:
     static const Value& GetUndefined();
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kNamespace; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const
@@ -7630,7 +7630,7 @@ namespace Scaleform
             class ByteArray : public fl::Object
             {
             public:
-                enum EncodingType { encDefault };
+                enum EncodingType { encAMF0 };
                 enum EndianType { endianBig, endianLittle };
 
             protected:
@@ -9076,7 +9076,7 @@ namespace Scaleform
             class ByteArray : public fl::Object
             {
             public:
-                enum EncodingType { encDefault };
+                enum EncodingType { encAMF0 };
                 enum EndianType { endianBig, endianLittle };
 
             protected:
@@ -9223,7 +9223,7 @@ namespace Scaleform
             class ByteArray : public fl::Object
             {
             public:
-                enum EncodingType { encDefault };
+                enum EncodingType { encAMF0 };
                 enum EndianType { endianBig, endianLittle };
 
             protected:
@@ -9724,7 +9724,7 @@ namespace Scaleform
             class ByteArray : public fl::Object
             {
             public:
-                enum EncodingType { encDefault };
+                enum EncodingType { encAMF0 };
                 enum EndianType { endianBig, endianLittle };
 
             protected:
@@ -9837,7 +9837,7 @@ namespace Scaleform
             class ByteArray : public fl::Object
             {
             public:
-                enum EncodingType { encDefault };
+                enum EncodingType { encAMF0 };
                 enum EndianType { endianBig, endianLittle };
 
             protected:
@@ -9928,7 +9928,7 @@ namespace Scaleform
             public:
                 enum EncodingType
                 {
-                    encDefault
+                    encAMF0
                 };
 
                 enum EndianType
@@ -10146,7 +10146,7 @@ namespace Scaleform
             class ByteArray : public fl::Object
             {
             public:
-                enum EncodingType { encDefault };
+                enum EncodingType { encAMF0 };
                 enum EndianType { endianBig, endianLittle };
 
             protected:
@@ -13806,7 +13806,7 @@ namespace AS3 {
 class VM
 {
 public:
-    enum ErrorID { eOutOfRangeError = 0x3e9 };
+    enum ErrorID { eNotImplementedError = 0x3e9 };
 
     class Error
     {
@@ -13863,7 +13863,7 @@ void ByteArray::writeUTF(const Value& result, const ASString& value)
     if (value.pNode->Size > 0xffff)
     {
         VM& vm = *pTraits->pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowSecurityError(VM::Error(VM::eNotImplementedError, vm));
         return;
     }
     unsigned short length = (unsigned short)value.pNode->Size;

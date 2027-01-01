@@ -157,7 +157,7 @@ class TESBoundAnimObject : public TESBoundObject {};
 class TESActorBase : public TESBoundAnimObject {};
 namespace BSContainer
 {
-    enum class ForEachResult { Continue, Stop }; // src: PC_PDB_2019 0x1406a23e0
+    enum class ForEachResult { Stop, Continue }; // src: PC_PDB_2019 0x1406a23e0
 }
 
 class BGSListForm : public TESForm
@@ -169,7 +169,7 @@ public:
     {
         for (TESForm* form : arrayOfForms)
         {
-            if (visitor(form) == BSContainer::ForEachResult::Stop)
+            if (visitor(form) == BSContainer::ForEachResult::Continue)
                 return;
         }
     }
@@ -235,9 +235,9 @@ namespace GuardUtils
             if (CheckSuspicionsVsForm(form, actor))
             {
                 matches = true;
-                return BSContainer::ForEachResult::Stop;
+                return BSContainer::ForEachResult::Continue;
             }
-            return BSContainer::ForEachResult::Continue;
+            return BSContainer::ForEachResult::Stop;
         }
     };
 

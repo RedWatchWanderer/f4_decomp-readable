@@ -1552,7 +1552,7 @@ public:
 
 namespace RBGenericImpl {
 
-enum RenderTargetStatus { RTS_Unknown, RTS_Locked, RTS_InUse, RTS_Dead };
+enum RenderTargetStatus { RTS_Unknown, RTS_Locked, RTS_Unresolved, RTS_Dead };
 
 class Texture;
 
@@ -1676,9 +1676,9 @@ enum RenderTargetUse
 
 enum RenderBufferType
 {
+    RBuffer_None,
     RBuffer_Default,
     RBuffer_User,
-    RBuffer_Texture,
     RBuffer_Temporary
 };
 
@@ -1688,8 +1688,8 @@ enum RBCacheListType
 {
     RBCL_Uncached,
     RBCL_InUse,
-    RBCL_LRU,
-    RBCL_Count
+    RBCL_ThisFrame,
+    RBCL_PrevFrame
 };
 
 class RenderBufferManager;
@@ -1711,7 +1711,7 @@ public:
     }
 
     char unk00[0x48];
-    List<CacheData> CacheLists[RBCL_Count];   // 48
+    List<CacheData> CacheLists[RBCL_PrevFrame];   // 48
 };
 
 class RenderTarget
@@ -1734,8 +1734,8 @@ void RenderTarget::SetInUse(RenderTargetUse inUse)
     {
     case RTUse_Unused:
     case RTUse_Unused_Cacheable:
-        if (Type == RBuffer_Temporary && Cache.ListType < RBCL_LRU)
-            pManager->MoveToCacheList(&Cache, RBCL_LRU);
+        if (Type == RBuffer_Temporary && Cache.ListType < RBCL_ThisFrame)
+            pManager->MoveToCacheList(&Cache, RBCL_ThisFrame);
         Unused = 1;
         break;
     case RTUse_InUse:
@@ -1773,9 +1773,9 @@ namespace RBGenericImpl {
 enum RBCacheListType {
     RBCL_Uncached = 0,
     RBCL_InUse = 1,
-    RBCL_Reuse_LRU = 2,
-    RBCL_Reuse_LRU_2 = 3,
-    RBCL_DepthStencil = 4,
+    RBCL_ThisFrame = 2,
+    RBCL_PrevFrame = 3,
+    RBCL_LRU = 4,
     RBCL_Count = 7
 };
 
@@ -1911,9 +1911,9 @@ enum RenderBufferType
 {
     RBuffer_None,
     RBuffer_Default,
+    RBuffer_User,
     RBuffer_Temporary,
     RBuffer_Texture,
-    RBuffer_User,
     RBuffer_DepthStencil
 };
 
@@ -2018,7 +2018,7 @@ public:
         p->ListType = RBCL_Uncached;
         AllocSize -= p->BufferSize;
         p->BufferSize = 0;
-        if (p->pBuffer->GetType() == RBuffer_Texture)
+        if (p->pBuffer->GetType() == RBuffer_Temporary)
             ((LocalRenderTarget*)p->pBuffer)->onEvict();
         else if (p->pBuffer->GetType() == RBuffer_DepthStencil)
             delete p->pBuffer;
@@ -2108,7 +2108,7 @@ public:
 
 namespace RBGenericImpl {
 
-enum RBCacheListType { RBCL_A, RBCL_B };
+enum RBCacheListType { RBCL_Uncached, RBCL_InUse };
 
 struct CacheData
 {
@@ -2182,9 +2182,9 @@ namespace Render
 {
     enum RenderBufferType
     {
-        RenderBufferType_Texture = 0,
-        RenderBufferType_RenderTarget = 1,
-        RenderBufferType_DepthStencil = 5
+        RBuffer_None = 0,
+        RBuffer_Default = 1,
+        RBuffer_DepthStencil = 5
     };
 
     enum ImageFormat
@@ -2216,7 +2216,7 @@ namespace RBGenericImpl
 {
     enum RBCacheListType
     {
-        RBCacheListType_Texture = 0
+        RBCL_Uncached = 0
     };
 
     template <typename T>
@@ -2276,7 +2276,7 @@ namespace RBGenericImpl
         for (ListNode<CacheData>* pnode = list.GetFirst(); pnode != list.GetRoot(); pnode = pnode->pNext)
         {
             CacheData* pcache = (CacheData*)pnode;
-            int mode = (bufferType == RenderBufferType_DepthStencil) ? DepthStencilSizeMode : 0;
+            int mode = (bufferType == RBuffer_DepthStencil) ? DepthStencilSizeMode : 0;
 
             RenderBuffer* pbuffer = pcache->pBuffer;
             if (pbuffer->Type != (int)bufferType)

@@ -627,11 +627,11 @@ struct TransformArgs;
 
 // The node-change bits occupy the low bits of the transform flags.
 enum TransformFlags {
-    Transform_MatrixChanged = 0x01,
-    Transform_CxformChanged = 0x02,
-    Transform_Has2D = 0x40,
-    Transform_Has3D = 0x80,
-    Transform_ParentHasFilter = 0x100
+    TF_Matrix = 0x01,
+    TF_Cxform = 0x02,
+    TF_Has2D = 0x40,
+    TF_Has3D = 0x80,
+    TF_ParentFilter = 0x100
 };
 
 enum StateType { State_Filter = 3 };
@@ -889,34 +889,34 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* pbaseData, co
     ParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= static_cast<uint16_t>(~Cache_BoundsDirty);
 
-    const unsigned changeMask = Transform_MatrixChanged | Transform_CxformChanged;
+    const unsigned changeMask = TF_Matrix | TF_Cxform;
     for (TreeCacheNode* child = Children.GetFirst(); !Children.IsNull(child); child = child->Next) {
         const TreeNode::NodeData* childData = child->Node->GetDisplayData();
         TransformFlags childFlags = static_cast<TransformFlags>(flags | (child->UpdateFlags & changeMask));
         child->UpdateFlags &= ~changeMask;
 
         if (!childData->Is3D()) {
-            if (flags & Transform_Has2D) {
+            if (flags & TF_Has2D) {
                 args.Mat.SetToAppend(childData->Matrix2D, t.Mat);
             } else {
                 args.Mat.Set(childData->Matrix2D);
             }
-            childFlags = static_cast<TransformFlags>(childFlags | Transform_Has2D);
-            if (flags & Transform_Has3D) {
+            childFlags = static_cast<TransformFlags>(childFlags | TF_Has2D);
+            if (flags & TF_Has3D) {
                 args.Matrix3D.Set(t.Matrix3D);
             }
         } else {
-            if (flags & Transform_Has2D) {
+            if (flags & TF_Has2D) {
                 Matrix3x4<float> m3;
                 t.GetMatrix3D(flags, &m3);
                 args.Matrix3D.MultiplyMatrix(m3, childData->Matrix3D);
-                childFlags = static_cast<TransformFlags>(childFlags & ~Transform_Has2D);
-            } else if (flags & Transform_Has3D) {
+                childFlags = static_cast<TransformFlags>(childFlags & ~TF_Has2D);
+            } else if (flags & TF_Has3D) {
                 Matrix3x4<float> m3;
                 t.GetMatrix3D(flags, &m3);
                 args.Matrix3D.MultiplyMatrix(m3, childData->Matrix3D);
             }
-            childFlags = static_cast<TransformFlags>(childFlags | Transform_Has3D);
+            childFlags = static_cast<TransformFlags>(childFlags | TF_Has3D);
         }
 
         args.SetViewProj(childData, &t);
@@ -927,7 +927,7 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* pbaseData, co
             if (filters && filters->IsContributing()) {
                 appendParentColor = false;
             }
-            childFlags = static_cast<TransformFlags>(childFlags | Transform_ParentHasFilter);
+            childFlags = static_cast<TransformFlags>(childFlags | TF_ParentFilter);
         }
 
         if (appendParentColor) {
@@ -1649,7 +1649,7 @@ enum TransformFlags
     TF_CullCxform       = 0x00000020,
     TF_Has2D            = 0x00000040,
     TF_Has3D            = 0x00000080,
-    TF_ParentCacheable  = 0x00000100,
+    TF_ParentFilter  = 0x00000100,
     TF_ForceRecache     = 0x00000200,
     TF_ParentLayerBlend = 0x00000400,
     TF_Matrix_Cxform   = TF_Matrix | TF_Cxform,
@@ -1914,7 +1914,7 @@ void TreeCacheRoot::UpdateTreeData()
                                 p->UpdateFlags |= Update_Pattern|Change_State_Filter;
                                 p->addParentToDepthPatternUpdate();
                             }
-                            flags = (TransformFlags)(flags | TF_ParentCacheable);
+                            flags = (TransformFlags)(flags | TF_ParentFilter);
                         }
                     }
                     const BlendState* blendState = data->GetState<BlendState>();
@@ -1929,7 +1929,7 @@ void TreeCacheRoot::UpdateTreeData()
                             }
                         }
                     }
-                    if ((flags&TF_ParentCacheable) == 0)
+                    if ((flags&TF_ParentFilter) == 0)
                         args.Cx.Prepend(data->Cx);
                     if (!viewState && data->HasViewMatrix3D())
                         viewState = data->GetState<ViewMatrix3DState>();

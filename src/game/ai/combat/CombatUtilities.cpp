@@ -798,7 +798,7 @@ public:
     NiPoint3 pos;
 };
 
-enum ACTOR_LOS_LOCATION { kDefault = 0 };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE = 0 };
 
 class CombatUtilities {
 public:
@@ -5118,8 +5118,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8245,8 +8245,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8289,9 +8289,9 @@ struct lambda_2f4071ce1e7aa93fe795c979d4586da5
                 bMatch = true;
             }
             *pOuter->pbFound = bMatch;
-            return *pOuter->pbFound ? BSContainer::kStop : BSContainer::kContinue;
+            return *pOuter->pbFound ? BSContainer::Stop : BSContainer::Continue;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8319,13 +8319,13 @@ template <>
 BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach<lambda_2f4071ce1e7aa93fe795c979d4586da5>(
     const lambda_2f4071ce1e7aa93fe795c979d4586da5& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const EquippedItem* pIter = begin();
     const EquippedItem* pEnd = end();
     for (; pIter != pEnd; ++pIter)
     {
         result = functor(*pIter);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
         {
             break;
         }
@@ -8686,7 +8686,7 @@ struct ActorHolder {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 extern bool CombatUtilities_lambda_275958fa_operator_call(void* ctx, const EquippedItem& item);
@@ -8710,7 +8710,7 @@ struct CalcRangeFunctor {
             const float fRange = GetItemMaxRange((*holder)->actor, inst);
             *maxRange = (*maxRange > fRange) ? *maxRange : fRange;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8728,7 +8728,7 @@ BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_l
     for (; it != last; ++it) {
         functor(*it);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a33a0595
 
@@ -8795,7 +8795,7 @@ struct ActorHolder {
     Actor* actor;
 };
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 inline float GetItemMaxRange(Actor* apActor, const BGSObjectInstance& arItem)
 {
@@ -8817,7 +8817,7 @@ struct RangeScanLambda {
             const float fRange = GetItemMaxRange((*holder)->actor, inst);
             *maxRange = (*maxRange > fRange) ? *maxRange : fRange;
         }
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -8848,7 +8848,7 @@ ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc03734
     const EquippedItem* end = array->end();
     for (; it != end; ++it)
         functor(*it);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346
 
@@ -8858,8 +8858,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -8919,7 +8919,7 @@ struct FindMinimumItemRange
             fMin = fRange;
         }
         fMinimumRange = fMin;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -8956,12 +8956,12 @@ BSContainer::ForEachResult EquippedItemArray::ForEach(const FindMinimumItemRange
     const EquippedItem* last = end();
     for (; it != last; ++it)
     {
-        if (functor(*it) != BSContainer::kContinue)
+        if (functor(*it) != BSContainer::Continue)
         {
-            return BSContainer::kStop;
+            return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d
 
@@ -9783,7 +9783,7 @@ namespace ns_CheckMagicFunctor_operator_call {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class TESForm
@@ -9873,7 +9873,7 @@ BSContainer::ForEachResult CheckMagicFunctor::operator()(const EquippedItem& arI
             break;
         }
     }
-    return Flags.IsSet(kFound) ? BSContainer::kStop : BSContainer::kContinue;
+    return Flags.IsSet(kFound) ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_CheckMagicFunctor_operator_call
 

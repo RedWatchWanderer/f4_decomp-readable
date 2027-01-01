@@ -22,9 +22,9 @@ bool operator!=(const BSFixedString& lhs, const char* rhs);
 
 enum SEX
 {
-    kSexNone = -1,
-    kSexMale = 0,
-    kSexFemale = 1
+    SEX_NONE = -1,
+    SEX_MALE = 0,
+    SEX_FEMALE = 1
 };
 
 struct BGSBehaviorGraphModel
@@ -79,7 +79,7 @@ bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& a
     bool result = false;
     bool useFemale = ((arRace.Data_uiFlags2 >> 9) & 1) == 0;
 
-    int count = (useFemale && aeSex == kSexNone) ? 2 : 1;
+    int count = (useFemale && aeSex == SEX_NONE) ? 2 : 1;
     uint32_t required = arRootA.size + count;
     uint32_t capacity = arRootA.capacity;
     if (required > capacity)
@@ -94,8 +94,8 @@ bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& a
     SubgraphIdentifier identifier;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
 
-    if ((aeSex == kSexMale || aeSex == kSexNone) &&
-        TESNPC_GetRootBehaviorGraphName_TESRace(arRace, kSexMale, raceRootBehavior, false) &&
+    if ((aeSex == SEX_MALE || aeSex == SEX_NONE) &&
+        TESNPC_GetRootBehaviorGraphName_TESRace(arRace, SEX_MALE, raceRootBehavior, false) &&
         BSSubBehaviorUtils_CreateID(BSFixedString(arRace.m0.GetName()).QString(), identifier))
     {
         LocalAllocatorFunctor functor;
@@ -114,11 +114,11 @@ bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& a
         result = true;
     }
 
-    if (useFemale && (aeSex == kSexNone || aeSex == kSexFemale) &&
-        TESNPC_GetRootBehaviorGraphName_TESRace(arRace, kSexFemale, raceRootBehavior, false))
+    if (useFemale && (aeSex == SEX_NONE || aeSex == SEX_FEMALE) &&
+        TESNPC_GetRootBehaviorGraphName_TESRace(arRace, SEX_FEMALE, raceRootBehavior, false))
     {
         BSFixedString femaleBehaviorProject(arRace.m1.GetName());
-        if (aeSex == kSexFemale || femaleBehaviorProject != arRace.m0.GetName())
+        if (aeSex == SEX_FEMALE || femaleBehaviorProject != arRace.m0.GetName())
         {
             if (BSSubBehaviorUtils_CreateID(femaleBehaviorProject.QString(), identifier))
             {

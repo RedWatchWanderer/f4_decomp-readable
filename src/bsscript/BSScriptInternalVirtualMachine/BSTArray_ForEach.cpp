@@ -4,8 +4,8 @@
 
 namespace BSContainer {
 enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -98,7 +98,7 @@ struct DumpVarsFunctor {
         if (arObject) {
             arObject->DumpVarsPointingAtObjToLog(pTarget->name.c_str(), handle, *pVM->pErrorLogger);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -109,8 +109,8 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::Object, BSTSmartPo
     const DumpVarsFunctor& functor) const
 {
     for (const auto& item : *this) {
-        if (functor(item) == BSContainer::kAbort)
-            return BSContainer::kAbort;
+        if (functor(item) == BSContainer::Stop)
+            return BSContainer::Stop;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

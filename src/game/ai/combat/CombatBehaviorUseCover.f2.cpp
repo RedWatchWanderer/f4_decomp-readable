@@ -454,7 +454,7 @@ public:
     enum ANIM
     {
         MELEE_ATTACK = 0x0,
-        COVER_SHUFFLE = 0x1d
+        SHUFFLE = 0x1d
     };
 
     // The game's own copies are non-throwing, so a scope that holds one needs no exception state.
@@ -670,7 +670,7 @@ void CombatBehaviorContextCover::Update()
                            > fCombatCoverShuffleDistanceMin_uValue_str * fCombatCoverShuffleDistanceMin_uValue_str)
                 {
                     bool bdirection = fcoverAttackOffset >= fcurrentCoverOffset;
-                    CombatAnimation anim(pAttacker, CombatAnimation::COVER_SHUFFLE,
+                    CombatAnimation anim(pAttacker, CombatAnimation::SHUFFLE,
                                          ActionInput::Data::Make(static_cast<unsigned int>(bdirection != stance.bMirrored)));
                     bool bAnimOk;
                     if (fcurrentCoverOffset == fcoverAttackOffset) { if (fcurrentCoverOffset == fdistance) bAnimOk = anim.Check(); else bAnimOk = anim.Check(); } else bAnimOk = anim.Check();
@@ -2047,7 +2047,7 @@ class ActorState : public IMovementState
 public:
     enum GUN_STATE
     {
-        GUN_STATE_FIRING = 4
+        GUN_STATE_RELOADING = 4
     };
 
     bool IsHidingBehindCover() const;        // 0x1408986d0
@@ -2681,7 +2681,7 @@ void CombatBehaviorAttackFromCover::Update()
                 }
             }
         }
-        else if (pattacker->nGunState == ActorState::GUN_STATE_FIRING ||
+        else if (pattacker->nGunState == ActorState::GUN_STATE_RELOADING ||
                  pattacker->IsHidingBehindCover())
         {
             if ((reinterpret_cast<uintptr_t>(this) & 1) != 0)

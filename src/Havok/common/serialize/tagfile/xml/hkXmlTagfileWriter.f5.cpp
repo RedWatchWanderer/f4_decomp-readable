@@ -19,8 +19,8 @@ public:
         SUB_TYPE_REAL,
         SUB_TYPE_INT,
         SUB_TYPE_CSTRING,
-        SUB_TYPE_POINTER,
         SUB_TYPE_CLASS,
+        SUB_TYPE_POINTER,
         SUB_TYPE_ARRAY,
         SUB_TYPE_TUPLE,
     };
@@ -201,8 +201,8 @@ hkBool32 worthPrinting<hkDataObject_Value>(const hkDataObject_Value& value)
         return value.asInt() != 0;
     case hkTypeManager::SUB_TYPE_REAL:
         return value.asReal() != 0.0f;
-    case hkTypeManager::SUB_TYPE_POINTER:
-    case hkTypeManager::SUB_TYPE_CLASS: {
+    case hkTypeManager::SUB_TYPE_CLASS:
+    case hkTypeManager::SUB_TYPE_POINTER: {
         hkDataObject o = value.asObject();
         return !o.isNull();
     }
@@ -232,8 +232,8 @@ public:
         SUB_TYPE_REAL,
         SUB_TYPE_INT,
         SUB_TYPE_CSTRING,
-        SUB_TYPE_POINTER,
         SUB_TYPE_CLASS,
+        SUB_TYPE_POINTER,
         SUB_TYPE_ARRAY,
         SUB_TYPE_TUPLE,
     };
@@ -437,8 +437,8 @@ hkBool32 worthPrinting(const Value& value)
         return value.asInt() != 0;
     case hkTypeManager::SUB_TYPE_REAL:
         return value.asReal() != 0.0f;
-    case hkTypeManager::SUB_TYPE_POINTER:
-    case hkTypeManager::SUB_TYPE_CLASS: {
+    case hkTypeManager::SUB_TYPE_CLASS:
+    case hkTypeManager::SUB_TYPE_POINTER: {
         hkDataObject o = value.asObject();
         return !o.isNull();
     }

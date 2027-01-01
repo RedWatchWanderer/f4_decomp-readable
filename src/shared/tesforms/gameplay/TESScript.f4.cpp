@@ -21,7 +21,7 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-enum COMPILER_NAME { COMPILER_A = 0, COMPILER_B = 1 };
+enum COMPILER_NAME { DEFAULT_COMPILER = 0, SYSTEM_WINDOW_COMPILER = 1 };
 class ScriptCompiler;
 class TESObjectREFR;
 class ScriptLocals;
@@ -40,7 +40,7 @@ bool Script::CompileAndRun(ScriptCompiler* apCompiler, COMPILER_NAME aeCompilerI
     ScopedMemoryContext scope(0x12);
     if (!CompilePartialScript(apCompiler, aeCompilerIndex, apOwnerObject))
         return false;
-    if (aeCompilerIndex == COMPILER_B)
+    if (aeCompilerIndex == SYSTEM_WINDOW_COMPILER)
         Script_m_bSystemOutput = (uint8_t)aeCompilerIndex;
     Run(apOwnerObject, 0, 0, true);
     Script_m_bSystemOutput = 0;

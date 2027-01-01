@@ -1000,9 +1000,9 @@ namespace BSResource
 enum ErrorCode
 {
     EC_NONE = 0,
-    EC_QUEUE = 1,
-    EC_PENDING = 6,
-    EC_INVALID = 8
+    EC_NOT_EXIST = 1,
+    EC_BUSY = 6,
+    EC_UNSUPPORTED = 8
 };
 
 struct FileID
@@ -1557,7 +1557,7 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
         args.IndexCount = rdr.E.IndexCount;
         args.bCreateSRV = abCreateSRV;
         args.Offset = uiOffset;
-        BSResource::ErrorCode eResult = BSResource::EC_INVALID;
+        BSResource::ErrorCode eResult = BSResource::EC_UNSUPPORTED;
         EntryDBBase* pDB = &BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->Base;
         const uint8_t ucQueuePriority = ucPriority;   // Q14: the queue priority read before the cache lookup
         Entry* pEntry = pDB->Cache.Acquire(id, BSResource_REntryCache_NoOpFunctor_BSStaticTriShapeDB);
@@ -1566,7 +1566,7 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
             if (handle.pEntry == pEntry)
                 handle.Reset();
             eResult = BSResource::EntryDBBaseUtil::RequestUserCreateAction(pEntry, rdr.E.Stream);
-            if (eResult == BSResource::EC_QUEUE)
+            if (eResult == BSResource::EC_NOT_EXIST)
             {
                 _InterlockedIncrement(&pEntry->Ctrl);
                 eResult = pDB->QueueToStreamer(0, pEntry, ucQueuePriority, args);
@@ -1574,7 +1574,7 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
         }
         handle = pEntry;
 
-        if (eResult == BSResource::EC_PENDING)
+        if (eResult == BSResource::EC_BUSY)
         {
             if (uiEnd + uiStart)   // Q14: end first, as the original adds them
             {

@@ -420,7 +420,7 @@ namespace ns_BGSSaveLoadInitialData_GetInitialDataType_uint {
 // Picks which initial-data payload type a form/change-flags pair needs.
 
 enum ENUM_FORM_ID {
-	FORM_CELL = 0x3f
+	CELL_ID = 0x3f
 };
 
 enum INITIAL_DATA_TYPE {
@@ -481,7 +481,7 @@ INITIAL_DATA_TYPE BGSSaveLoadInitialData::GetInitialDataType(
 		} else if (aiChangeFlags.CheckFlags(6)) {
 			return INITIAL_DATA_REFERENCE_LOCATION;
 		}
-	} else if (aeFormType == FORM_CELL && aiChangeFlags.TestBit(30)) {
+	} else if (aeFormType == CELL_ID && aiChangeFlags.TestBit(30)) {
 		if (aiChangeFlags.TestBit(29)) {
 			return INITIAL_DATA_EXTERIOR_CELL_CHAR;
 		} else if (aiChangeFlags.TestBit(28)) {
@@ -823,13 +823,13 @@ public:
   }
 };
 enum INITIAL_DATA_TYPE {
-  NoData,
-  ExteriorChar,
-  ExteriorShort,
-  Interior,
-  Location,
-  Created,
-  Moved
+  INITIAL_DATA_NONE,
+  INITIAL_DATA_EXTERIOR_CELL_CHAR,
+  INITIAL_DATA_EXTERIOR_CELL_SHORT,
+  INITIAL_DATA_INTERIOR_CELL,
+  INITIAL_DATA_REFERENCE_LOCATION,
+  INITIAL_DATA_CREATED_REFERENCE,
+  INITIAL_DATA_MOVED_REFERENCE
 };
 class TESFileArray;
 class TESForm {
@@ -1007,7 +1007,7 @@ public:
   char referenceData[0xa0];
   NiPoint3 Angle;
   unsigned angleAlignment;
-  NiPoint3 Location;
+  NiPoint3 INITIAL_DATA_REFERENCE_LOCATION;
   unsigned locAlignment;
   TESForm *data_pObjectReference;
   void *renderState;
@@ -1081,7 +1081,7 @@ template <class T> struct ExteriorCellData {
 };
 struct ReferenceLocationInitialData {
   BGSNumericIDIndex LocationIDIndex;
-  NiPoint3 Location, Angle;
+  NiPoint3 INITIAL_DATA_REFERENCE_LOCATION, Angle;
 };
 struct CreatedReferenceInitialData : ReferenceLocationInitialData {
   unsigned char cCreatedReferenceFlags;
@@ -1120,7 +1120,7 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
       apForm->GetFormID(), apForm->GetFormType(), aiChangeFlags);
 
   switch (eType) {
-  case ExteriorChar: {
+  case INITIAL_DATA_EXTERIOR_CELL_CHAR: {
     TESObjectCELL *cell = static_cast<TESObjectCELL *>(apForm);
     ExteriorCellData<signed char> exteriorCellDataChar;
     exteriorCellDataChar.world =
@@ -1134,7 +1134,7 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
         sizeof(exteriorCellDataChar));
     break;
   }
-  case ExteriorShort: {
+  case INITIAL_DATA_EXTERIOR_CELL_SHORT: {
     TESObjectCELL *cell = static_cast<TESObjectCELL *>(apForm);
     ExteriorCellData<short> exteriorCellDataShort;
     exteriorCellDataShort.world =
@@ -1148,7 +1148,7 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
         sizeof(exteriorCellDataShort));
     break;
   }
-  case Interior: {
+  case INITIAL_DATA_INTERIOR_CELL: {
     TESObjectCELL *cell = static_cast<TESObjectCELL *>(apForm);
     unsigned interiorCellData = TESObjectCELL_GetDetachTime(cell);
     apSaveGameBuffer->SaveData(
@@ -1156,24 +1156,24 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
         sizeof(interiorCellData));
     break;
   }
-  case Location: {
+  case INITIAL_DATA_REFERENCE_LOCATION: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
     TESForm *plocation = GetSaveLocationFormForRef_TESObjectREFR(ref);
     ReferenceLocationInitialData refLocationData;
     refLocationData.LocationIDIndex.SetNumericID(plocation->iFormID);
-    refLocationData.Location = ref->Location;
+    refLocationData.INITIAL_DATA_REFERENCE_LOCATION = ref->INITIAL_DATA_REFERENCE_LOCATION;
     refLocationData.Angle = ref->Angle;
     apSaveGameBuffer->SaveData(
         reinterpret_cast<const unsigned char *>(&refLocationData),
         sizeof(refLocationData));
     break;
   }
-  case Created: {
+  case INITIAL_DATA_CREATED_REFERENCE: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
     TESForm *plocation = GetSaveLocationFormForRef_TESObjectREFR(ref);
     CreatedReferenceInitialData createdRefData;
     createdRefData.LocationIDIndex.SetNumericID(plocation->iFormID);
-    createdRefData.Location = ref->Location;
+    createdRefData.INITIAL_DATA_REFERENCE_LOCATION = ref->INITIAL_DATA_REFERENCE_LOCATION;
     createdRefData.Angle = ref->Angle;
     createdRefData.BoundIDIndex.SetNumericID(TESObjectREFR_GetOriginalObjectReference(ref)->iFormID);
     createdRefData.cCreatedReferenceFlags = 1;
@@ -1187,12 +1187,12 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
         sizeof(createdRefData));
     break;
   }
-  case Moved: {
+  case INITIAL_DATA_MOVED_REFERENCE: {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(apForm);
     TESForm *plocation = GetSaveLocationFormForRef_TESObjectREFR(ref);
     MovedReferenceInitialData movedRefData;
     movedRefData.LocationIDIndex.SetNumericID(plocation->iFormID);
-    movedRefData.Location = ref->Location;
+    movedRefData.INITIAL_DATA_REFERENCE_LOCATION = ref->INITIAL_DATA_REFERENCE_LOCATION;
     movedRefData.Angle = ref->Angle;
     NiPoint3 editorLoc, editorAngle;
     TESForm *peditorLocationForm = 0;

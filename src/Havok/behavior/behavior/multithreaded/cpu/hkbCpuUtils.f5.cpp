@@ -85,7 +85,7 @@ public:
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 extern unsigned long hkMonitorStream_m_instance;
-enum hkbNodeType { NODE_MODIFIER = 6, NODE_SCRIPT = 9 };
+enum hkbNodeType { HKB_NODE_TYPE_MODIFIER_GENERATOR = 6, HKB_NODE_TYPE_SCRIPT_GENERATOR = 9 };
 class hkbCpuUtils {
 public:
     static bool canGenerateOnSpu(hkbGenerator* gen, hkbNodeType gt, hkbBehaviorGraph& rootBehavior);
@@ -104,7 +104,7 @@ bool hkbCpuUtils::canGenerateOnSpu(hkbGenerator* gen, hkbNodeType gt, hkbBehavio
     if (static_cast<unsigned int>(gt - 0x30) <= 1)
         return static_cast<hkbBehaviorReferenceGenerator*>(gen)->m_behavior == 0 ? true : false;
     if (gt >= 0xb) return false;
-    if (gt == NODE_MODIFIER) {
+    if (gt == HKB_NODE_TYPE_MODIFIER_GENERATOR) {
         {
             hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
             if (stream.m_end < stream.m_capacityMinus16)
@@ -136,7 +136,7 @@ bool hkbCpuUtils::canGenerateOnSpu(hkbGenerator* gen, hkbNodeType gt, hkbBehavio
         }
         return canGenerate;
     }
-    if (gt != NODE_SCRIPT)
+    if (gt != HKB_NODE_TYPE_SCRIPT_GENERATOR)
         return true;
     hkbScriptGenerator* script = static_cast<hkbScriptGenerator*>(gen);
     float hasScript = script->m_onGenerateScript.getLength() != 0;

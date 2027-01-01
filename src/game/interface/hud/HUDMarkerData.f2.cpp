@@ -76,23 +76,23 @@ public:
 };
 
 enum MarkerIconTypes {
-    kMarkerIconQuestDoor = 3,
-    kMarkerIconMapMarker = 5,
-    kMarkerIconPowerArmor = 7,
-    kMarkerIconDogmeat = 8,
-    kMarkerIconCompanion = 9
+    MIT_MARKER_PLAYERSET = 3,
+    MIT_MARKER_LOCATIONS = 5,
+    MIT_MARKER_POWER_ARMOR = 7,
+    MIT_MARKER_DOGMEAT = 8,
+    MIT_MARKER_TEAMMATE = 9
 };
 
 enum RelativeMarkerHeight {
-    kRelativeHeightBelow = 1,
+    BELOW_PLAYER = 1,
     LEVEL_WITH_PLAYER = 2,
-    kRelativeHeightAbove = 3
+    ABOVE_PLAYER = 3
 };
 
 enum MapMarkerSubCategories {
     ENUM_INVALID = 0,
-    kMapMarkerSubCatUndiscovered = 1,
-    kMapMarkerSubCatDiscovered = 2
+    UNDISCOVERED = 1,
+    DISCOVERED = 2
 };
 
 enum MARKER_TYPE {
@@ -266,7 +266,7 @@ HUDMarkerData::HUDMarkerData(
     NiPoint3 TargetDisplacementToPlayer =
         arTargetREFR.data.Location - pPlayer_2->data.Location;
 
-    fDistanceToPlayerSqr = (eMarkerIconType == kMarkerIconQuestDoor)
+    fDistanceToPlayerSqr = (eMarkerIconType == MIT_MARKER_PLAYERSET)
         ? (TargetDisplacementToPlayer.x * TargetDisplacementToPlayer.x
            + TargetDisplacementToPlayer.y * TargetDisplacementToPlayer.y)
         : (TargetDisplacementToPlayer.x * TargetDisplacementToPlayer.x
@@ -281,30 +281,30 @@ HUDMarkerData::HUDMarkerData(
         }
     }
 
-    if (eMarkerIconType != kMarkerIconQuestDoor) {
+    if (eMarkerIconType != MIT_MARKER_PLAYERSET) {
         float fZThreshold = fQuestMarkerZDiffThreshold.uValue.f;
         bool bBelowPlayer = (TargetDisplacementToPlayer.z < -fZThreshold);
         if (TargetDisplacementToPlayer.z > fZThreshold) {
-            eRelativeMarkerHeight = kRelativeHeightAbove;
+            eRelativeMarkerHeight = ABOVE_PLAYER;
         }
         if (!(TargetDisplacementToPlayer.z > fZThreshold) && bBelowPlayer) {
-            eRelativeMarkerHeight = kRelativeHeightBelow;
+            eRelativeMarkerHeight = BELOW_PLAYER;
         }
     }
 
-    if (eMarkerIconType == kMarkerIconMapMarker) {
+    if (eMarkerIconType == MIT_MARKER_LOCATIONS) {
         MapMarkerData* pMapMarker = arTargetREFR.GetMapMarkerData();
         if (pMapMarker) {
             eMapMarkerType = pMapMarker->GetMarkerType();
             eMapMarkerSubCategories = pMapMarker->GetTravelLoc()
-                ? kMapMarkerSubCatDiscovered
-                : kMapMarkerSubCatUndiscovered;
+                ? DISCOVERED
+                : UNDISCOVERED;
         }
-    } else if (eMarkerIconType == kMarkerIconPowerArmor) {
+    } else if (eMarkerIconType == MIT_MARKER_POWER_ARMOR) {
         eMapMarkerType = kMarkerTypePowerArmor;
-    } else if (eMarkerIconType == kMarkerIconDogmeat) {
+    } else if (eMarkerIconType == MIT_MARKER_DOGMEAT) {
         eMapMarkerType = kMarkerTypeDogmeat;
-    } else if (eMarkerIconType == kMarkerIconCompanion) {
+    } else if (eMarkerIconType == MIT_MARKER_TEAMMATE) {
         eMapMarkerType = kMarkerTypeCompanion;
     }
 }
@@ -495,7 +495,7 @@ void WorldPtToScreenPt3(const NiPoint3& arWorldPt, NiPoint3& arScreenPt);
 class TESObjectREFR;
 
 extern float fFloatQuestMarkerMaxDistance_uValue_str;
-enum MarkerIconTypes { kMarkerIcon_None, kMarkerIcon_Quest, kMarkerIcon_QuestDoor };
+enum MarkerIconTypes { MIT_MARKER_INVALID, MIT_MARKER_QUEST, MIT_MARKER_QUEST_DOOR };
 enum RelativeMarkerHeight : int;
 enum MapMarkerSubCategories : int;
 enum MARKER_TYPE : int;
@@ -519,7 +519,7 @@ bool HUDMarkerData::CalculateFloatingMarkerPositionAndVisiblity(const Scaleform:
     bool result = false;
     const float distance = sqrtf(fDistanceToPlayerSqr);
     bool visible = true;
-    if (eMarkerIconType == kMarkerIcon_Quest || eMarkerIconType == kMarkerIcon_QuestDoor)
+    if (eMarkerIconType == MIT_MARKER_QUEST || eMarkerIconType == MIT_MARKER_QUEST_DOOR)
         visible = distance <= fFloatQuestMarkerMaxDistance_uValue_str;
     if (visible) {
         NiPoint3 screenCoord(0.0f, 0.0f, 0.0f);
@@ -551,8 +551,8 @@ public:
 
 private:
     enum MarkerIconTypes {
-        kQuestMarker = 1,
-        kDoorQuestMarker = 2,
+        MIT_MARKER_QUEST = 1,
+        MIT_MARKER_QUEST_DOOR = 2,
     };
 
     unsigned int hMarkerTarget;
@@ -567,7 +567,7 @@ private:
 // src: PC_PDB_2019 0x140a392c0
 float HUDMarkerData::CalculateFloatingQuestMarkerAlpha() const {
     const float fullAlpha = 100.0f;
-    if (eMarkerIconType == kQuestMarker || eMarkerIconType == kDoorQuestMarker) {
+    if (eMarkerIconType == MIT_MARKER_QUEST || eMarkerIconType == MIT_MARKER_QUEST_DOOR) {
         const float alpha = (std::sqrt(fDistanceToPlayerSqr) - fFloatQuestMarkerMaxDistance_uValue_str) /
                             (fFloatQuestMarkerMinDistance_uValue_str - fFloatQuestMarkerMaxDistance_uValue_str) * fullAlpha;
         if (!(alpha > fullAlpha)) {

@@ -19810,8 +19810,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -19888,7 +19888,7 @@ BSContainer::ForEachResult TESObjectCELL_lambda_47e2fdd8_operator_call(const Cel
 		if (icellx == captures->__this->GetDataX() && icelly == captures->__this->GetDataY())
 			TESObjectCELL_lambda_40eac6fc_operator_call(captures->collectrefsfunc, apRef);
 	}
-	return BSContainer::kContinue;
+	return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_47e2fdd8_operator_call
 
@@ -19898,8 +19898,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -19942,7 +19942,7 @@ BSContainer::ForEachResult CollectRefLambda::operator()(AttachData* apAttach, TE
         InsertFormID(addedset, apRef->iFormID);
         return TESObjectCELL_lambda_d9f67374_operator_call(processarrayfunc, apRef->iFormID, *pobjdata, apAttach);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_dd194855_operator_call
 
@@ -21848,8 +21848,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -21970,8 +21970,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey);
     }
 
@@ -22071,7 +22071,7 @@ struct AddToParentCellFunctor
     {
         if (arpRef && arpRef->pParentCell)
             arpRef->pParentCell->AddReference(arpRef, false);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -22193,8 +22193,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }
 
@@ -22212,7 +22212,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_6544b12f(AlwaysRenderChildren
             pRef->BSHandleRefObject.DecRefCount();
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6544b12f
 
@@ -22351,8 +22351,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -22396,7 +22396,7 @@ BSContainer::ForEachResult NodeArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllo
     LocalNiPointer* pEnd = end();
     for (; pIt != pEnd; ++pIt)
         functor(*pIt);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_bda5cc1b
 

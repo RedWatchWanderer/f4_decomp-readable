@@ -55,7 +55,7 @@ public:
 enum GUN_STATE
 {
     GUN_STATE_SIGHTED = 6,
-    GUN_STATE_FIRE_SIGHTED = 8
+    GUN_STATE_FIRING_SIGHTED = 8
 };
 
 // src: PC_PDB_2019 IMovementState (bspathfinding/imovementstate.h, size 0x8); DoGetSprinting is slot 31 and the
@@ -196,7 +196,7 @@ void AimModel::Update(float afDeltaSec)
 
     if (&rActor == TESObjectREFR_pPlayerRefr)
     {
-        if (rActor.GetGunState() == GUN_STATE_SIGHTED || rActor.GetGunState() == GUN_STATE_FIRE_SIGHTED)
+        if (rActor.GetGunState() == GUN_STATE_SIGHTED || rActor.GetGunState() == GUN_STATE_FIRING_SIGHTED)
             fnormalizedSpeed *= fAimModelPlayerMovementIronSightsConeMult.uValue.f;
     }
 
@@ -208,7 +208,7 @@ void AimModel::Update(float afDeltaSec)
     if (fLastShotDeltaMs > static_cast<float>(uAimModelRecoilDecreaseDelayMs.uValue.u))
     {
         float fSightsMult = 1.0f;
-        if (rActor.GetGunState() == GUN_STATE_SIGHTED || rActor.GetGunState() == GUN_STATE_FIRE_SIGHTED)
+        if (rActor.GetGunState() == GUN_STATE_SIGHTED || rActor.GetGunState() == GUN_STATE_FIRING_SIGHTED)
             fSightsMult = AimModelData.fAimModelRecoilDiminishSightsMult;
         RecoilDiminishSpring.fSpringConstant = AimModelData.fAimModelRecoilDiminishSpringForce * fSightsMult;
         RecoilDiminishSpring.Position = TargetRecoilRad;

@@ -228,8 +228,8 @@ struct bhkCollisionQueryResult {
 
 namespace bhkCollisionQuery {
 enum ResultsState {
-    kResultsPending,
-    kResultsReady,
+    RS_INVALID,
+    RS_READY,
     RS_PENDING,
     RS_EXPIRED
 };
@@ -244,10 +244,10 @@ public:
 
 private:
     enum TraceResult {
-        kTraceWaiting = -1,
-        kTraceNone,
-        kTraceClear,
-        kTraceBlocked
+        TR_TraceInvalid = -1,
+        TR_TracePending,
+        TR_TracePassed,
+        TR_TraceFailed
     };
 
     TraceResult CheckTraceResults();
@@ -258,20 +258,20 @@ private:
 // src: PC_PDB_2019 0x142569df0
 PathFollowerStateShortcut::TraceResult PathFollowerStateShortcut::CheckTraceResults()
 {
-    TraceResult eResult = kTraceWaiting;
+    TraceResult eResult = TR_TraceInvalid;
     if (hCastResult.ullData != 0xFFFFFFFFFFFFFFFF) {
         bhkCollisionQueryResult result;
         switch (bhkCollisionQuery::GetResults(hCastResult, result, 0)) {
-        case bhkCollisionQuery::kResultsReady:
-            eResult = result.HasHit() ? kTraceBlocked : kTraceClear;
+        case bhkCollisionQuery::RS_READY:
+            eResult = result.HasHit() ? TR_TraceFailed : TR_TracePassed;
             hCastResult.ullData = 0xFFFFFFFFFFFFFFFF;
             break;
         case bhkCollisionQuery::RS_PENDING:
-            eResult = kTraceNone;
+            eResult = TR_TracePending;
             break;
         case bhkCollisionQuery::RS_EXPIRED:
             hCastResult.ullData = 0xFFFFFFFFFFFFFFFF;
-            eResult = kTraceNone;
+            eResult = TR_TracePending;
             break;
         }
     }

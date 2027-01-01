@@ -177,18 +177,18 @@ struct UserEventMapping {
 
 namespace UserEvents {
     enum INPUT_CONTEXT_ID {
-        ICID_MAIN_GAMEPLAY
+        ICI_MAIN_GAMEPLAY
     };
     enum INPUT_DEVICE {
-        INPUT_DEVICE_KEYBOARD,
-        INPUT_DEVICE_MOUSE,
-        INPUT_DEVICE_GAMEPAD,
-        INPUT_DEVICE_TOTAL
+        ID_KEYBOARD,
+        ID_MOUSE,
+        ID_GAMEPAD,
+        ID_KINECT
     };
 }
 
 enum PC_GAMEPAD_TYPE {
-    PC_GAMEPAD_TYPE_DIRECT_X
+    PCPAD_DIRECTX
 };
 
 extern char BSUtilities_pPersonalPath[];
@@ -197,7 +197,7 @@ extern const char* sControlsRemapFile_uValue_str;
 class ControlMap : public BSTSingletonSDM<ControlMap, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct InputContext {
-        BSTArray<UserEventMapping> DeviceMappings[UserEvents::INPUT_DEVICE_TOTAL];
+        BSTArray<UserEventMapping> DeviceMappings[UserEvents::ID_KINECT];
     };
     struct LinkedMapping {
         uint8_t aData[0x20];
@@ -226,10 +226,10 @@ void ControlMap::SaveRemappings()
         DeleteFileA(customMappingFile);
     BSFile remapFile(customMappingFile, NiFile::WRITE_ONLY, 0x2800, false);
     if (remapFile.Open(false, false)) {
-        for (uint32_t i = 0; i < UserEvents::INPUT_DEVICE_TOTAL; ++i) {
+        for (uint32_t i = 0; i < UserEvents::ID_KINECT; ++i) {
             dataArr[0] = 5;
             uint16_t uiIndex = 3;
-            const BSTArray<UserEventMapping>& mappings = pControlMapA[UserEvents::ICID_MAIN_GAMEPLAY]->DeviceMappings[i];
+            const BSTArray<UserEventMapping>& mappings = pControlMapA[UserEvents::ICI_MAIN_GAMEPLAY]->DeviceMappings[i];
             for (UserEventMapping* pMapping = mappings.begin(), *pEnd = mappings.end(); pMapping != pEnd && uiIndex < 512; ++pMapping) {
                 if (pMapping->remappable) {
                     dataArr[uiIndex++] = pMapping->modifier;

@@ -34,7 +34,7 @@ public:
 template <class T> class BSScrapArray;
 
 namespace BTar {
-enum Result { kSuccess = 0, kBadFormat = 1, NO_FILES = 2, kReadError = 3 };
+enum Result { SUCCESS = 0, BAD_HEADER = 1, NO_FILES = 2, CANT_READ = 3 };
 Result Extract(const BSStorage &aSource, const char *apDestinationFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest);
 }
 extern int ExtractFile(const BSStorage &aBTarFile, const BSFixedString &aFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest);
@@ -44,32 +44,32 @@ template <class T> static inline BTar::Result ReadValue(const BSStorage &aSource
   BSStorageDefs::ErrorCode error = aSource.Read(sizeof(T), &value);
   if (error == BSStorageDefs::kNone)
     aValue = value;
-  return error == BSStorageDefs::kNone ? BTar::kSuccess : BTar::kReadError;
+  return error == BSStorageDefs::kNone ? BTar::SUCCESS : BTar::CANT_READ;
 }
 template <class T> static inline BTar::Result ReadValue2(const BSStorage &aSource, T &aValue) {
   T value;
   if (aSource.Read(sizeof(T), &value) == BSStorageDefs::kNone) {
     aValue = value;
-    return BTar::kSuccess;
+    return BTar::SUCCESS;
   }
-  return BTar::kReadError;
+  return BTar::CANT_READ;
 
 }
 
 static inline BTar::Result ReadHeader(const BSStorage &aSource, unsigned short &arFileCount) {
   unsigned int magic = 0;
   BTar::Result result = ReadValue(aSource, magic);
-  if (result == BTar::kSuccess) {
+  if (result == BTar::SUCCESS) {
     if (magic != 0x52415442)
-      result = BTar::kBadFormat;
+      result = BTar::BAD_HEADER;
     else {
       unsigned short version;
-      if (ReadValue2(aSource, version) != BTar::kSuccess)
-        result = BTar::kReadError;
+      if (ReadValue2(aSource, version) != BTar::SUCCESS)
+        result = BTar::CANT_READ;
       else if (version != 1)
-        result = BTar::kBadFormat;
-      else if (ReadValue2(aSource, arFileCount) != BTar::kSuccess)
-        result = BTar::kReadError;
+        result = BTar::BAD_HEADER;
+      else if (ReadValue2(aSource, arFileCount) != BTar::SUCCESS)
+        result = BTar::CANT_READ;
     }
   }
   return result;
@@ -79,7 +79,7 @@ static inline BTar::Result ReadHeader(const BSStorage &aSource, unsigned short &
 BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest) {
   unsigned short fileCount;
   Result continueReading = ReadHeader(aSource, fileCount);
-  if (continueReading == kSuccess) {
+  if (continueReading == SUCCESS) {
     if (fileCount == 0)
       return NO_FILES;
     BSFixedString folderWithSlash;
@@ -93,7 +93,7 @@ BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFo
       folderWithSlash = folderBuffer.c_str();
     }
   }
-  for (int curFileIndex = 0; curFileIndex < fileCount && continueReading == kSuccess; ++curFileIndex)
+  for (int curFileIndex = 0; curFileIndex < fileCount && continueReading == SUCCESS; ++curFileIndex)
     continueReading = (Result)ExtractFile(aSource, folderWithSlash, apExtensionBlacklist, apFileManifest);
   }
   return continueReading;

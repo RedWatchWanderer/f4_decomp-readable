@@ -254,9 +254,9 @@ class BSBehaviorGraphSwapSingleton
 public:
     enum SubGraphLoadedResponse
     {
-        SGLR_NOT_FOUND,   // the names are reasoned
-        SGLR_LOADING,
-        SGLR_LOADED
+        SGEC_NOTFOUND,   // the names are reasoned
+        SGEC_NOTLOADED,
+        SGEC_LOADED
     };
 
     SubGraphLoadedResponse IsSubGraphLoaded(BShkbAnimationGraph& arAnimationGraphC, const SubgraphHandle& arHandleC, const IO_TASK_PRIORITY& arePriorityC) const;
@@ -265,7 +265,7 @@ public:
 // src: PC_PDB_2019 0x1416f3a80
 BSBehaviorGraphSwapSingleton::SubGraphLoadedResponse BSBehaviorGraphSwapSingleton::IsSubGraphLoaded(BShkbAnimationGraph& arAnimationGraphC, const SubgraphHandle& arHandleC, const IO_TASK_PRIORITY& arePriorityC) const
 {
-    SubGraphLoadedResponse eResult = SGLR_NOT_FOUND;
+    SubGraphLoadedResponse eResult = SGEC_NOTFOUND;
     BShkbAnimationGraphSwapData* pSwapData = arAnimationGraphC.pSwapData;
     if (pSwapData)
     {
@@ -278,7 +278,7 @@ BSBehaviorGraphSwapSingleton::SubGraphLoadedResponse BSBehaviorGraphSwapSingleto
                 if (RetrieveAndSetupSharedData(arAnimationGraphC, uiIndex + 1, ItemAt(pSwapData->SubBehaviorA, uiIndex), pSwapData->spSwapStateMachineClone, pSwapData->spLocalBehavior, arePriorityC))
                     RelinkGlobalTransitions(arAnimationGraphC, pSwapData->SubBehaviorA, pSwapData->spSwapStateMachineClone);
             }
-            eResult = ItemAt(pSwapData->SubBehaviorA, uiIndex).pSharedData ? SGLR_LOADED : SGLR_LOADING;
+            eResult = ItemAt(pSwapData->SubBehaviorA, uiIndex).pSharedData ? SGEC_LOADED : SGEC_NOTLOADED;
         }
     }
     return eResult;

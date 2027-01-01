@@ -993,7 +993,7 @@ struct ScopedMemoryContext {
 
 extern void operator_delete_BGSAIWorldLocation(void *apPtr) throw();
 
-enum BSEventNotifyControl { BSEVENT_CONTINUE, BSEVENT_STOP };
+enum BSEventNotifyControl { Continue, Stop };
 template <class Event> class BSTEventSink {
 public:
   virtual ~BSTEventSink() throw();
@@ -1069,7 +1069,7 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const AttachRef
       }
     }
   }
-  return BSEVENT_CONTINUE;
+  return Continue;
 }
 }   // namespace ns_BGSProcedureActivateExecState_ProcessEvent_AttachReference
 #pragma pop_macro("V1")
@@ -1163,8 +1163,8 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
 // src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl
 {
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
+    Continue = 0,
+    Stop = 1
 };
 
 // src: PC_PDB_2019 (TESFurnitureEvent; 0x18 bytes)
@@ -1256,7 +1256,7 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const TESFurnit
             }
         }
     }
-    return BSEVENT_CONTINUE;
+    return Continue;
 }
 }   // namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent
 

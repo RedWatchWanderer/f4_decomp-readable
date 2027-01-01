@@ -45,7 +45,7 @@ public:
     }
   };
   struct Location {
-    enum eType { INSIDE, ON_EDGE, ON_VERTEX, DEGENERATE, FAILED };
+    enum eType { IN_TRIANGLE, ON_EDGE, ON_VERTEX, NOT_FOUND, CYCLE };
     hkEnum<eType, int> m_type;
     Edge m_edge;
     Location(eType type, const Edge &edge) : m_type(type), m_edge(edge) {}
@@ -114,7 +114,7 @@ Triangulator::Location Triangulator::locateVertex(const Edge &rootArg, int x,
             ((side == 0) + (dir[0] == 0 ? 2 : 0) + (dir[1] == 0 ? 4 : 0)) & 7;
         switch (mask) {
         case 0:
-          return Location(Location::INSIDE, root);
+          return Location(Location::IN_TRIANGLE, root);
         case 1:
           return Location(Location::ON_EDGE, root);
         case 2:
@@ -128,7 +128,7 @@ Triangulator::Location Triangulator::locateVertex(const Edge &rootArg, int x,
         case 5:
           return Location(Location::ON_VERTEX, root);
         default:
-          return Location(Location::DEGENERATE, nullEdge());
+          return Location(Location::NOT_FOUND, nullEdge());
         }
       }
     }
@@ -141,5 +141,5 @@ Triangulator::Location Triangulator::locateVertex(const Edge &rootArg, int x,
     if (hkError::messageError(0xb8c66b5f, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3, 938))
       __debugbreak();
   }
-  return Location(Location::FAILED, nullEdge());
+  return Location(Location::CYCLE, nullEdge());
 }

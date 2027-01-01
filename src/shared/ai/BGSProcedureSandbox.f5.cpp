@@ -69,7 +69,7 @@ public:
 namespace BGSSandbox
 {
     enum STATE { STATE_START = 0, STATE_CHOOSE = 1, STATE_APPROACH = 2, STATE_ACTIVE = 3, STATE_FIND_FURNITURE = 4 };
-    enum PROCEDURE { PROCEDURE_SIT = 0, PROCEDURE_SLEEP = 1, PROCEDURE_EAT = 2, PROCEDURE_IDLE = 3, PROCEDURE_WANDER = 4, PROCEDURE_IDLE_MARKER = 5, PROCEDURE_DIALOGUE = 6 };
+    enum PROCEDURE { PROCEDURE_SIT = 0, PROCEDURE_SLEEP = 1, PROCEDURE_EAT = 2, PROCEDURE_EAT_SITTING = 3, PROCEDURE_WANDER = 4, PROCEDURE_USE_IDLE_MARKER = 5, PROCEDURE_OTHER_FURNITURE = 6 };
 }
 
 extern float fSandBoxRadiusHysteresis_uValue_str;
@@ -1114,7 +1114,7 @@ inline bool UsesFurniture(BGSSandbox::PROCEDURE aeProcedure)   // Q14: the furni
     {
     case BGSSandbox::PROCEDURE_EAT:
     case BGSSandbox::PROCEDURE_WANDER:
-    case BGSSandbox::PROCEDURE_IDLE_MARKER:
+    case BGSSandbox::PROCEDURE_USE_IDLE_MARKER:
         return true;
     default:
         return false;
@@ -1315,7 +1315,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
 
             case ::BGSSandbox::STATE_GETTING_UP:
                 fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
-                if ((eProcedure == BGSSandbox::PROCEDURE_EAT || eProcedure == BGSSandbox::PROCEDURE_IDLE) && eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
+                if ((eProcedure == BGSSandbox::PROCEDURE_EAT || eProcedure == BGSSandbox::PROCEDURE_EAT_SITTING) && eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                 {
                     eState = BGSSandbox::STATE_ACTIVE;
                 }
@@ -1330,8 +1330,8 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                 switch (eProcedure)
                 {
                 case BGSSandbox::PROCEDURE_SIT:
-                case BGSSandbox::PROCEDURE_IDLE:
-                case BGSSandbox::PROCEDURE_DIALOGUE:
+                case BGSSandbox::PROCEDURE_EAT_SITTING:
+                case BGSSandbox::PROCEDURE_OTHER_FURNITURE:
                     fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
                     if (eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                     {
@@ -1360,13 +1360,13 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                 case BGSSandbox::PROCEDURE_WANDER:
                     eState = BGSSandbox::STATE_ACTIVE;
                     break;
-                case BGSSandbox::PROCEDURE_IDLE_MARKER:
+                case BGSSandbox::PROCEDURE_USE_IDLE_MARKER:
                     fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
                     break;
                 }
                 // fall through: the active state runs at once
             case ::BGSSandbox::STATE_DOINGSTUFF:
-                if (eProcedure == BGSSandbox::PROCEDURE_IDLE && eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
+                if (eProcedure == BGSSandbox::PROCEDURE_EAT_SITTING && eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                 {
                     SetProcedureAndTarget(arContext, BGSSandbox::PROCEDURE_EAT, hCurrentTargetObject);
                 }
@@ -1402,8 +1402,8 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                         switch (eProcedure)
                         {
                         case BGSSandbox::PROCEDURE_SIT:
-                        case BGSSandbox::PROCEDURE_IDLE:
-                        case BGSSandbox::PROCEDURE_DIALOGUE:
+                        case BGSSandbox::PROCEDURE_EAT_SITTING:
+                        case BGSSandbox::PROCEDURE_OTHER_FURNITURE:
                         {
                             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spactorRequest;
                             pActor->GetCurrentPathingRequest(spactorRequest);
@@ -1462,7 +1462,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                             }
                             break;
                         }
-                        case BGSSandbox::PROCEDURE_IDLE_MARKER:
+                        case BGSSandbox::PROCEDURE_USE_IDLE_MARKER:
                         {
                             BGSProcedureUseIdleMarkerExecState* puseIdleMarkerExec = static_cast<BGSProcedureUseIdleMarkerExecState*>(pProcedureExecState);
                             BGSProcessContext useIdleMarkerContext(arContext.rParams, *puseIdleMarkerExec, false);

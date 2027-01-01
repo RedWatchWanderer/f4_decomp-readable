@@ -165,7 +165,7 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kContinue = 1
+    Continue = 1
 };
 }
 
@@ -1188,5 +1188,5 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
         pdata->EntriesA.Add(entry);
     }
 
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }

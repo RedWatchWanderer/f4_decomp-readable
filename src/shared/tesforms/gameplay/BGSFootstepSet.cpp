@@ -260,8 +260,8 @@ class TESFile;
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -319,8 +319,8 @@ public:
 // src: PC_PDB_2019 0x1404aaee0
 BSContainer::ForEachResult Unknown_Array::BSTArray_BGSFootstep_BSTArrayHeapAllocator_ForEach_lambda_37a9c433(const Unknown_Lambda& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (BGSFootstep** it = begin(), **last = end(); it != last && result == BSContainer::kContinue; ++it) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (BGSFootstep** it = begin(), **last = end(); it != last && result == BSContainer::Continue; ++it) {
         BGSFootstep* pFootstep = *it;
         TESForm* pOwner = functor.__this;
         uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pFootstep));
@@ -332,7 +332,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_BGSFootstep_BSTArrayHeapAlloc
             }
         }
         functor.initArray->Add(pFootstep);
-        result = BSContainer::kContinue;
+        result = BSContainer::Continue;
     }
     return result;
 }

@@ -1077,7 +1077,7 @@ namespace bhkCollisionQuery
 {
     enum ResultsState
     {
-        RS_PENDING,
+        RS_INVALID,
         RS_DONE,
         RS_FAILED
     };
@@ -1424,8 +1424,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1447,7 +1447,7 @@ BSContainer::ForEachResult OpenPathDoorsLambda::operator()(const BSTSmartPointer
     BGSOpenCloseForm::OPEN_STATE estate = BGSOpenCloseForm::GetOpenState(spdoor);
     bresult = estate == BGSOpenCloseForm::OPEN_STATE_CLOSED ? spdoor->ActivateRef(apActor, 0, 1, false, false, false)
                                                          : estate != BGSOpenCloseForm::OPEN_STATE_CLOSING;
-    return bresult ? BSContainer::kContinue : BSContainer::kStop;
+    return bresult ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_CombatCoverUtilities_lambda_48f9435a_operator_call
 

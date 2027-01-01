@@ -17,9 +17,9 @@ namespace BGSBodyPartDefs
     enum LIMB_ENUM
     {
         LIMB_TORSO = 0,
-        LIMB_HEAD1 = 1,
-        LIMB_LEFTLEG1 = 10,
-        LIMB_RIGHTLEG1 = 13
+        LIMB_HEAD_1 = 1,
+        LIMB_LEFT_LEG_1 = 10,
+        LIMB_RIGHT_LEG_1 = 13
     };
 }
 
@@ -227,9 +227,9 @@ bool MagicUtilities::CanBeReanimated(Actor& arActor)
     // Only a dead body that is not merely downed and still has its head and both legs can be raised again,
     // and only when it has not been turned to ash.
     if (arActor.IsDead(false) && arActor.GetLifeState() != ACTOR_LIFE_STATE_ESSENTIAL_DOWN
-        && !arActor.GetDismembered(BGSBodyPartDefs::LIMB_HEAD1)
-        && !arActor.GetDismembered(BGSBodyPartDefs::LIMB_LEFTLEG1)
-        && !arActor.GetDismembered(BGSBodyPartDefs::LIMB_RIGHTLEG1)) {
+        && !arActor.GetDismembered(BGSBodyPartDefs::LIMB_HEAD_1)
+        && !arActor.GetDismembered(BGSBodyPartDefs::LIMB_LEFT_LEG_1)
+        && !arActor.GetDismembered(BGSBodyPartDefs::LIMB_RIGHT_LEG_1)) {
         // Q14: the ash pile test returns true on its own path; return !spashpileref; compiles to a set on the
         // comparison instead of the separate true block.
         if (!spashpileref)

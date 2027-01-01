@@ -120,9 +120,9 @@ class SyncQueueObj
 public:
     enum SYNC_STATUS
     {
-        SYNC_STATUS_0 = 0,   // names unknown
-        SYNC_STATUS_1 = 1,
-        SYNC_STATUS_2 = 2
+        SYNC_OK = 0,   // names unknown
+        SYNC_WAIT = 1,
+        SYNC_FAIL = 2
     };
 
     virtual ~SyncQueueObj();
@@ -170,7 +170,7 @@ private:
 // src: PC_PDB_2019 0x140e93ae0
 SyncQueueObj::SYNC_STATUS MountInteraction::BeginInteractionImpl(TESActionData& arActionData, bool abInstant)
 {
-    SyncQueueObj::SYNC_STATUS eStatus = SYNC_STATUS_2;
+    SyncQueueObj::SYNC_STATUS eStatus = SYNC_FAIL;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
     NiPointer<Actor> spmount;
@@ -182,11 +182,11 @@ SyncQueueObj::SYNC_STATUS MountInteraction::BeginInteractionImpl(TESActionData& 
             if (!GetTargetHas3D())
             {
                 BSTSingletonSDMBase_pinstanceS_ProcessLists->AddToSyncQueue(BSTSmartPointer<SyncQueueObj>(this));
-                eStatus = SYNC_STATUS_1;
+                eStatus = SYNC_WAIT;
             }
             else
             {
-                eStatus = SYNC_STATUS_0;
+                eStatus = SYNC_OK;
             }
             if (abInstant)
             {
@@ -697,7 +697,7 @@ public:
 
 class SyncQueueObj {
 public:
-    enum SYNC_STATUS { kSyncFailed = 2 };
+    enum SYNC_STATUS { SYNC_FAIL = 2 };
 
     virtual ~SyncQueueObj();
 
@@ -764,7 +764,7 @@ private:
 // src: PC_PDB_2019 0x140e941d0
 SyncQueueObj::SYNC_STATUS MountInteraction::QueuedSync()
 {
-    SYNC_STATUS eresult = kSyncFailed;
+    SYNC_STATUS eresult = SYNC_FAIL;
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(GetActorHandle(), spactor);
     NiPointer<Actor> spmount;
@@ -1441,7 +1441,7 @@ namespace TESObjectREFRSync {
 
 class SyncQueueObj {
 public:
-    enum SYNC_STATUS { SYNC_DONE = 0, SYNC_NOT_READY = 1, SYNC_FAILED = 2 };
+    enum SYNC_STATUS { SYNC_OK = 0, SYNC_WAIT = 1, SYNC_FAIL = 2 };
 };
 
 class RefrInteraction {
@@ -1460,12 +1460,12 @@ class MountInteraction : public RefrInteraction {
 
 SyncQueueObj::SYNC_STATUS MountInteraction::SyncWithMount(const NiPointer<Actor>& arspActor, const NiPointer<Actor>& arspMount)
 {
-    SyncQueueObj::SYNC_STATUS eStatus = SyncQueueObj::SYNC_FAILED;
+    SyncQueueObj::SYNC_STATUS eStatus = SyncQueueObj::SYNC_FAIL;
     if (arspActor && arspMount) {
         NiAVObject* pMount3D = arspMount->Get3D();
         NiAVObject* pActor3D = arspActor->Get3D();
         if (!pMount3D || !pActor3D) {
-            eStatus = SyncQueueObj::SYNC_NOT_READY;
+            eStatus = SyncQueueObj::SYNC_WAIT;
         } else {
             unsigned int uiGroup = arspMount->GetCollisionFilter().usGroup;
             arspMount->pExtraList->SetInteraction(BSTSmartPointer<RefrInteraction>(this));
@@ -1490,7 +1490,7 @@ __forceinline SyncQueueObj::SYNC_STATUS MountInteraction::CopyGraphs(const NiPoi
         spmountGraphManager->AddDependentManager(spmyGraphManager, rChannels);
     }
     bSynced = true;
-    return SyncQueueObj::SYNC_DONE;
+    return SyncQueueObj::SYNC_OK;
 }
 }   // namespace ns_MountInteraction_SyncWithMount
 

@@ -63,8 +63,8 @@ public:
 
 enum COMMAND_REFUSAL_TYPE
 {
-    kRefusal_None = 0,
-    kRefusal_Impossible = 2
+    COMMAND_REFUSAL_NONE = 0,
+    COMMAND_REFUSAL_IMPOSSIBLE = 2
 };
 
 enum DIALOGUE_TYPE
@@ -257,7 +257,7 @@ extern TESObjectREFR* pPlayer_2;
 // src: PC_PDB_2019 0x140315e50
 COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apItemActivated, float) const
 {
-    COMMAND_REFUSAL_TYPE eResult = kRefusal_None;
+    COMMAND_REFUSAL_TYPE eResult = COMMAND_REFUSAL_NONE;
     bool brefuse = true;
 
     if (abOwned && (iFurnFlags & 0x80000000u) > 0)
@@ -293,7 +293,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
         apActor->pCurrentProcess->ProcessGreet(
             apActor, DT_FAVORS, kSubtype_Refuse, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
-        eResult = kRefusal_Impossible;
+        eResult = COMMAND_REFUSAL_IMPOSSIBLE;
     }
 
     return eResult;

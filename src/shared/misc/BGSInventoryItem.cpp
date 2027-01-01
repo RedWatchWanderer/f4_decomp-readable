@@ -1212,14 +1212,14 @@ public:
 
     float GetTotalWeight() const;
 
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 
     template <class F>
     ForEachResult ForEachStack(F& arFunctor) const
     {
-        ForEachResult eResult = kContinue;
+        ForEachResult eResult = Continue;
         const Stack* pStack = spStackData;
-        while (eResult == kContinue) {
+        while (eResult == Continue) {
             if (!pStack)
                 break;
             eResult = arFunctor(*pStack);
@@ -1241,7 +1241,7 @@ struct StackWeightFunctor {
     {
         const unsigned int uiCount = arStack.uiCount;
         fTotal += TESWeightForm::GetFormWeight(pForm, arStack.spExtra->GetInstanceData()) * uiCount;
-        return BGSInventoryItem::kContinue;
+        return BGSInventoryItem::Continue;
     }
 };
 
@@ -4794,8 +4794,8 @@ public:
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -4838,7 +4838,7 @@ BSContainer::ForEachResult BGSInventoryEquipSlots::ForEachEquipSlotIndex(const U
             arFunctor.arEquipSlotArray->Add(BGSEquipType::GetEquipSlot(*arFunctor.object, i));
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_2f6af06e
 
@@ -4892,8 +4892,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -4963,7 +4963,7 @@ struct BGSInventoryItem
 template <class Functor>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(Functor& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData.pPtr;
     do
     {
@@ -4971,7 +4971,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(Functor& arFunctor
             break;
 
         ExtraDataList* pExtra = pstack->spExtra.pPtr;
-        result = BSContainer::kContinue;
+        result = BSContainer::Continue;
 
         unsigned char cExtra = arFunctor.cExtra;
         bool bHasExtra;
@@ -4983,11 +4983,11 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(Functor& arFunctor
         if (bHasExtra)
         {
             arFunctor.bFound = true;
-            result = BSContainer::kStop;
+            result = BSContainer::Stop;
         }
 
         pstack = pstack->spNextStack.pPtr;
-    } while (result == BSContainer::kContinue);
+    } while (result == BSContainer::Continue);
 
     return result;
 }
@@ -5021,8 +5021,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5031,7 +5031,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5078,7 +5078,7 @@ struct GetItemOwnershipFunctor {
     BSContainer::ForEachResult operator()(ExtraDataList* extra)
     {
         owner = extra->ExtraDataList_GetOwner();
-        return owner == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return owner == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 
     TESForm* owner;
@@ -5088,9 +5088,9 @@ struct GetItemOwnershipFunctor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GetItemOwnershipFunctor>(GetItemOwnershipFunctor& functor)
 {
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (eresult == BSContainer::kContinue && pstack) {
+    while (eresult == BSContainer::Continue && pstack) {
         eresult = functor(pstack->spExtra);
         pstack = pstack->spNextStack;
     }
@@ -5235,8 +5235,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -5245,7 +5245,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -5300,7 +5300,7 @@ struct GetValueFunctor {
     {
         int32_t count = stack.uiCount;
         value += TESValueForm::GetFormValue(object, stack.spExtra->ExtraDataList_GetInstanceData()) * count;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     TESForm* object;
@@ -5312,9 +5312,9 @@ struct GetValueFunctor {
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<GetValueFunctor>(GetValueFunctor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
-    while (result == BSContainer::kContinue && pstack) {
+    while (result == BSContainer::Continue && pstack) {
         result = functor(*pstack);
         pstack = pstack->spNextStack;
     }

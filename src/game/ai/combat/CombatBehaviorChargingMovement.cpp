@@ -2708,7 +2708,7 @@ class CombatPath : public CombatObject
 public:
     enum SPEED : int
     {
-        SPEED_5 = 5
+        SPEED_RUN = 5
     };
 
     virtual void UnknownVirtual10();
@@ -2834,7 +2834,7 @@ bool CombatBehaviorChargePast::BuildPath()
         float fattackerRadius = Actor_GetWidth(spattacker.pObject);
         __declspec(align(16)) NiPoint3A destination = CalculateDestination();
         spPath = CombatPathUtilities::CreatePath(spattacker.pObject, destination, fattackerRadius, Sprint ? 7 : 5);
-        spPath->GetPathingRequest()->fSpeed = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_5);
+        spPath->GetPathingRequest()->fSpeed = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN);
         spPath->Start();
         SavedTargetPos.NiPoint3::operator=(sptarget.pObject->GetLocationOnActor());
         if (!spAimController)
@@ -7371,7 +7371,7 @@ class CombatAnimation
 public:
     enum ANIM
     {
-        ANIM_NONE = 0
+        MELEE_ATTACK = 0
     };
 };
 
@@ -7928,7 +7928,7 @@ CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorWithdr
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorWithdraw_CombatPath {
 struct CombatPath
 {
-    enum SPEED { SPEED_WALK };
+    enum SPEED { SPEED_NONE };
 };
 
 struct CombatBehaviorEventSink_ctor_CombatBehaviorWithdraw_
@@ -11516,8 +11516,8 @@ namespace ns_BSTArray_ForEach_lambda_d6403082 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -11566,13 +11566,13 @@ struct ShapeTestd6403082ec5ce8cffc88897a6d88ebe1 {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (!shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit == shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -11597,12 +11597,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_d6403082<ShapeTestd6403082ec5ce8cffc88897a6d88ebe1>(ShapeTestd6403082ec5ce8cffc88897a6d88ebe1& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -11615,8 +11615,8 @@ namespace ns_BSTArray_ForEach_lambda_d7f30910 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -11665,13 +11665,13 @@ struct ShapeTestd7f309108005e42297cc784045c26c59 {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit != shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -11696,12 +11696,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_d7f30910<ShapeTestd7f309108005e42297cc784045c26c59>(ShapeTestd7f309108005e42297cc784045c26c59& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -17859,7 +17859,7 @@ public:
 class CombatPath {
 public:
     enum SPEED {
-        SPEED_CHARGE = 5
+        SPEED_RUN = 5
     };
     static float GetNormalizedSpeed(SPEED aeSpeed);
 };
@@ -17898,7 +17898,7 @@ public:
         CombatPathingGoalPolicyFindTargetLocation::Setup(apSearch);
         search->request->Goal_Location_uiClientData &= 0xf3;
         CombatPathingRequest* pRequest = search->request;
-        pRequest->SetSpeed(CombatPath::GetNormalizedSpeed(CombatPath::SPEED_CHARGE));
+        pRequest->SetSpeed(CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN));
     }
 
     CombatNavmeshSearch* search;

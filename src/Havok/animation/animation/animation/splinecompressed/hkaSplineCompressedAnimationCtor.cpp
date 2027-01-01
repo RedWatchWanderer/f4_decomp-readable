@@ -532,8 +532,8 @@ public:
         // Enumerator names are guesses (not in symbols); 0 selects the 8-bit packing.
         enum ScalarQuantization
         {
-            kQuantize8,
-            kQuantize16
+            BITS8,
+            BITS16
         };
     };
 
@@ -593,7 +593,7 @@ void hkaSplineCompressedAnimation::writePoints(unsigned char mask, TrackCompress
             {
                 if (mask & (1 << (i + 4)))
                 {
-                    if (type == TrackCompressionParams::kQuantize8)
+                    if (type == TrackCompressionParams::BITS8)
                     {
                         write8(pack8(minp(i), maxp(i), P[point](i)), m_data);
                     }
@@ -663,12 +663,12 @@ public:
     {
         enum ScalarQuantization
         {
-            SCALAR_QUANTIZATION_8 = 0
+            BITS8 = 0
         };
 
         enum RotationQuantization
         {
-            ROTATION_QUANTIZATION_32 = 0
+            POLAR32 = 0
         };
     };
 
@@ -1085,12 +1085,12 @@ void hkaSplineCompressedAnimation::handleEndianScalarControlPoints(
 // @f4 0x141ec9f00  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:1119
 namespace ns_hkaSplineCompressedAnimation_handleEndianRotationControlPoints {
 enum RotationQuantization {
-    RQ_POLAR_BITS8,
-    RQ_POLAR_BITS16,
-    RQ_SINGLE_FLOAT,
-    RQ_DOUBLE_FLOAT,
-    RQ_QUATERNION8,
-    RQ_QUATERNION16
+    POLAR32,
+    THREECOMP40,
+    THREECOMP48,
+    THREECOMP24,
+    STRAIGHT16,
+    UNCOMPRESSED
 };
 
 static inline void KeepCase(int) {}
@@ -1103,18 +1103,18 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t mask
         return;
 
     switch (type) {
-    case RQ_QUATERNION8:
-    case RQ_SINGLE_FLOAT:
+    case STRAIGHT16:
+    case THREECOMP48:
         (&dataInOut)[0] = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(dataInOut) + 1) & ~static_cast<uintptr_t>(1));
         break;
-    case RQ_POLAR_BITS8:
-    case RQ_QUATERNION16:
+    case POLAR32:
+    case UNCOMPRESSED:
         (&dataInOut)[0] = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(dataInOut) + 3) & ~static_cast<uintptr_t>(3));
         break;
-    case RQ_POLAR_BITS16:
+    case THREECOMP40:
         KeepCase(1);
         break;
-    case RQ_DOUBLE_FLOAT:
+    case THREECOMP24:
         KeepCase(3);
         break;
     default:
@@ -1128,12 +1128,12 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t mask
                 hkaSplineCompressedAnimation_handleEndianQuaternion(type, dataInOut);
                 int advance;
                 switch (type) {
-                case RQ_POLAR_BITS8: advance = 4; break;
-                case RQ_POLAR_BITS16: advance = 5; break;
-                case RQ_SINGLE_FLOAT: advance = 6; break;
-                case RQ_DOUBLE_FLOAT: advance = 3; break;
-                case RQ_QUATERNION8: advance = 2; break;
-                case RQ_QUATERNION16: advance = 16; break;
+                case POLAR32: advance = 4; break;
+                case THREECOMP40: advance = 5; break;
+                case THREECOMP48: advance = 6; break;
+                case THREECOMP24: advance = 3; break;
+                case STRAIGHT16: advance = 2; break;
+                case UNCOMPRESSED: advance = 16; break;
                 default: advance = 0; break;
                 }
                 dataInOut += advance;
@@ -1143,12 +1143,12 @@ void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t mask
         hkaSplineCompressedAnimation_handleEndianQuaternion(type, dataInOut);
         int advance;
         switch (type) {
-        case RQ_POLAR_BITS8: advance = 4; break;
-        case RQ_POLAR_BITS16: advance = 5; break;
-        case RQ_SINGLE_FLOAT: advance = 6; break;
-        case RQ_DOUBLE_FLOAT: advance = 3; break;
-        case RQ_QUATERNION8: advance = 2; break;
-        case RQ_QUATERNION16: advance = 16; break;
+        case POLAR32: advance = 4; break;
+        case THREECOMP40: advance = 5; break;
+        case THREECOMP48: advance = 6; break;
+        case THREECOMP24: advance = 3; break;
+        case STRAIGHT16: advance = 2; break;
+        case UNCOMPRESSED: advance = 16; break;
         default: advance = 0; break;
         }
         dataInOut += advance;

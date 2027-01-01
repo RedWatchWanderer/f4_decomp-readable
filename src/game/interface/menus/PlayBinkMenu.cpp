@@ -1004,8 +1004,8 @@ void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::MoveItems(uint32_t aiDest
 namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1047,7 +1047,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >:
         BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global->~EventSource();
         BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global = nullptr;
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ProcessEvent
 

@@ -42,7 +42,7 @@ class hkpRackAndPinionConstraintData : public hkpConstraintData
 {
 public:
     struct Atoms;
-    enum Type { TYPE_PINION = 0, TYPE_SCREW = 1 };
+    enum Type { TYPE_RACK_AND_PINION = 0, TYPE_SCREW = 1 };
     // Havok/physics/constraint/data/rackandpinion/hkprackandpinionconstraintdata.h:65  (size 0xa0)
     struct Atoms
     {

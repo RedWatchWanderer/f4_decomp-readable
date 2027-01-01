@@ -991,8 +991,8 @@ public:
 
 enum BSEventNotifyControl
 {
-    BSEVENT_CONTINUE,
-    BSEVENT_STOP
+    Continue,
+    Stop
 };
 
 
@@ -1033,7 +1033,7 @@ namespace GameScript
             AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
             LatentCalls.RemoveAt(arEvent.iEventId);
         }
-        return BSEVENT_CONTINUE;
+        return Continue;
     }
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_ProcessEvent

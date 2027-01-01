@@ -566,7 +566,7 @@ class BSSoundMessage;
 struct RenderCommand;
 
 enum SOUND_MSG {
-    SOUND_MSG_PLAY_FILE = 0x16
+    MADD_SOUND_TO_LIST = 0x16
 };
 
 class BSGameSound {
@@ -645,7 +645,7 @@ void BSAudioManager::GetSoundHandleByFile(BSSoundHandle& arHandle, const BSResou
     uint32_t soundID = sound->uiSoundID;
     if (uiStateFlags & 1) {
         MessageSpinLock.Lock();
-        BSSoundMessage* msg = AcquireMessage(SOUND_MSG_PLAY_FILE, soundID, 0, sound, 0, NiPoint3_ZERO);
+        BSSoundMessage* msg = AcquireMessage(MADD_SOUND_TO_LIST, soundID, 0, sound, 0, NiPoint3_ZERO);
         pMessages[iMessageListIndex]->PushBack(reinterpret_cast<RenderCommand*>(msg));
         MessageSpinLock.Unlock();
     }
@@ -668,7 +668,7 @@ class BSSoundMessage;
 struct RenderCommand;
 
 enum SOUND_MSG {
-    SOUND_MSG_SYNCED = 0x17
+    MADD_SYNCED_PLAYBACK_SOUND = 0x17
 };
 
 class BSGameSound {
@@ -745,7 +745,7 @@ void BSAudioManager::GetSyncedPlaybackSoundHandle(BSSoundHandle& arOutHandle, co
     uint32_t srcID = arSourceHandle.iSoundID;
     if (uiStateFlags & 1) {
         MessageSpinLock.Lock();
-        BSSoundMessage* msg = AcquireMessage(SOUND_MSG_SYNCED, srcID, 0, sound, 0, NiPoint3_ZERO);
+        BSSoundMessage* msg = AcquireMessage(MADD_SYNCED_PLAYBACK_SOUND, srcID, 0, sound, 0, NiPoint3_ZERO);
         pMessages[iMessageListIndex]->PushBack(reinterpret_cast<RenderCommand*>(msg));
         MessageSpinLock.Unlock();
     }
@@ -859,7 +859,7 @@ private:
     MEM_CONTEXT previous;
 };
 
-enum SOUND_MSG { kOutputModelFrequency = 0x31 };
+enum SOUND_MSG { MSET_OPM_FREQUENCY_OVERRIDE = 0x31 };
 
 class BSSoundMessage {
 public:
@@ -870,7 +870,7 @@ public:
         pNext = nullptr;
         pPrev = nullptr;
         uiID = 0;
-        message = kOutputModelFrequency;
+        message = MSET_OPM_FREQUENCY_OVERRIDE;
         vector[1] = vector[2] = 0.0f;
     }
 
@@ -1184,7 +1184,7 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-enum SOUND_MSG { kFadeVolume = 0xe };
+enum SOUND_MSG { MFADE_VOLUME = 0xe };
 
 class BSSoundMessage {
 public:
@@ -1262,7 +1262,7 @@ void BSAudioManager::FadeVolume(unsigned int auiSoundID, float afTargetVolume, u
     position.z = static_cast<float>(ausReturnDurMS);
     if (state & 1) {
         BSAutoLock<BSSpinLock> lock(MessageSpinLock);
-        pMessages[iMessageListIndex]->AddTail(AcquireMessage(kFadeVolume, auiSoundID, ausFadeDurMS, 0, 0, position));
+        pMessages[iMessageListIndex]->AddTail(AcquireMessage(MFADE_VOLUME, auiSoundID, ausFadeDurMS, 0, 0, position));
     }
 }
 }   // namespace ns_BSAudioManager_FadeVolume
@@ -1346,7 +1346,7 @@ void BSAudioManager::Fn() {
 // @f4 0x141acc0a0  bsaudio/BSAudioManager.cpp:1505
 namespace ns_BSAudioManager_SetFrequency {
 class BSSoundMessage;
-enum SOUND_MSG { SOUND_MSG_DUMMY };
+enum SOUND_MSG { MINVALID_MSG };
 
 extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 extern BSSpinLock MessageSpinLock;    // MessageSpinLock
@@ -2391,7 +2391,7 @@ struct SoundMemoryScope {
   SoundMemoryScope() : previous(etMemContextS) { etMemContextS = 46; }
   ~SoundMemoryScope() { etMemContextS = previous; }
 };
-enum SOUND_MSG { SetPosition = 19, SetOutput = 43 };
+enum SOUND_MSG { MSET_POS = 19, MSET_OUTPUT_MODEL = 43 };
 class BSAudioManager {
   int iMessageListIndex, iMessageProcessingListIndex;
   void *pMessages[2];
@@ -2434,7 +2434,7 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
         for (unsigned i = 0; i < 5; ++i)
           msg->payload[i] = 0;
         msg->uiID = soundID;
-        msg->type = SetPosition;
+        msg->type = MSET_POS;
         msg->position = loc;
       }
       psound->QueueMessage(msg);
@@ -2453,7 +2453,7 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
         } else {
           soundID = auiSoundID;
           BSSoundMessage *msg = AcquireMessage(
-              SetOutput, soundID, 0, const_cast<BSISoundOutputModel *>(poverrideModel), 0, NiPoint3::ZERO);
+              MSET_OUTPUT_MODEL, soundID, 0, const_cast<BSISoundOutputModel *>(poverrideModel), 0, NiPoint3::ZERO);
           psound->QueueMessage(msg);
         }
       } else
@@ -2518,7 +2518,7 @@ BSSoundMessage* BSAudioManager::GetFreeMessage(BSSoundMessage* apInitializer)
 namespace ns_BSAudioManager_AcquireMessage {
 enum SOUND_MSG
 {
-    SOUND_MSG_NONE = 0
+    MINVALID_MSG = 0
 };
 
 template <class T>
@@ -2646,7 +2646,7 @@ private:
 };
 
 
-enum SOUND_MSG { kStopAudioThread = 2 };
+enum SOUND_MSG { MTERMINATE_THREAD = 2 };
 
 class BSSoundMessage {
 public:
@@ -2734,7 +2734,7 @@ void BSAudioManager::StopAudioThread()
             message = pFreeMessages->Pop();
         }
         if (message)
-            new (message) BSSoundMessage(kStopAudioThread, NiPoint3_ZERO);
+            new (message) BSSoundMessage(MTERMINATE_THREAD, NiPoint3_ZERO);
         pMessages[iMessageListIndex]->AddTail(message);
     }
     WaitForSingleObject(pUpdateThread->SuspendedSema, INFINITE);
@@ -3691,7 +3691,7 @@ class BSSoundMessage;
 
 enum SOUND_MSG
 {
-    SOUND_MSG_LOAD_TO_CACHE = 0x1b
+    MRELEASE_GAMESOUND = 0x1b
 };
 
 // src: PC_PDB_2019 (SoundMessageList)
@@ -3762,7 +3762,7 @@ void AudioLoadToCacheTask::Run()
     if (pManager->ucFlags & 1)
     {
         MessageSpinLock.Lock();
-        BSSoundMessage* pMessage = pManager->AcquireMessage(SOUND_MSG_LOAD_TO_CACHE, 0, 0, pLoaded, 0, NiPoint3_ZERO);
+        BSSoundMessage* pMessage = pManager->AcquireMessage(MRELEASE_GAMESOUND, 0, 0, pLoaded, 0, NiPoint3_ZERO);
         pManager->pMessages[pManager->iMessageListIndex]->AddTail(pMessage);
         MessageSpinLock.Unlock();
     }
@@ -3982,7 +3982,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BSAudioManager {
@@ -4023,9 +4023,9 @@ BSContainer::ForEachResult lambda_1c3be51a521af226b955b19dcd9141ec::operator()(
         bRemove = 1;
     }
     if (!static_cast<uint8_t>(bRemove)) // Q14: low-byte test matches test dil, dil and restores r8 for the table pointer
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     arbRemove = true;
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_BSAudioManager_lambda_1c3be51a_operator_call
 

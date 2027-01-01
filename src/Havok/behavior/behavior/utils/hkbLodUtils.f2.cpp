@@ -431,10 +431,10 @@ public:
 
     enum TrackFlags {
         TRACK_FLAG_ADDITIVE_POSE = 1,
-        TRACK_FLAG_PALETTE = 2,
-        TRACK_FLAG_SPARSE = 4,
-        TRACK_FLAG_TRANSFORM = 8,
-        TRACK_FLAG_INVALID = 0x10
+        TRACK_FLAG_ADDITIVE_DEPRECATED_POSE = 2,
+        TRACK_FLAG_PALETTE = 4,
+        TRACK_FLAG_SPARSE = 8,
+        TRACK_FLAG_DISABLED = 0x10
     };
 
     struct TrackElementCounts {
@@ -465,7 +465,7 @@ public:
 
     bool isValid(int trackId) const {
         return (m_tracks->m_masterHeader.m_numTracks > trackId) &&
-               !(m_tracks->m_trackHeaders[trackId].m_flags & TRACK_FLAG_INVALID);
+               !(m_tracks->m_trackHeaders[trackId].m_flags & TRACK_FLAG_DISABLED);
     }
 
     // src: PC_PDB_2019 name and inferred track view layout

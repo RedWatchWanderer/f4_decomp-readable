@@ -33,7 +33,7 @@ namespace ns_FindExplosionFunctor_operator_call {
 // src: PC_PDB_2019 0x140c7f760
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -88,13 +88,13 @@ public:
 
 BSContainer::ForEachResult FindExplosionFunctor::operator()(BSPointerHandle<Explosion> ahExplosion)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     NiPointer<Explosion> spexplosion;
     BSPointerHandleManagerInterface<Explosion, HandleManager>::GetSmartPointer(ahExplosion, spexplosion);
     if (spexplosion && spexplosion->GetExplosionBase() == pExplosionBase
         && GetOwnerRef(spexplosion->GetOwnerHandle()) == spOwner) {
         spFoundExplosion = spexplosion;
-        eResult = BSContainer::kStop;
+        eResult = BSContainer::Stop;
     }
     return eResult;
 }

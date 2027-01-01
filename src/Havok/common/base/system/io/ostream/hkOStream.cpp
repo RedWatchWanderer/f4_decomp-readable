@@ -994,8 +994,8 @@ class hkArrayStreamWriter : public hkStreamWriter
 public:
     enum ArrayOwnership
     {
-        ARRAY_OWNERSHIP_NONE,
-        ARRAY_OWNERSHIP_OWNS
+        ARRAY_TAKE,
+        ARRAY_BORROW
     };
 
     hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator>* arr, ArrayOwnership o);

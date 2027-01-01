@@ -405,8 +405,8 @@ void PipboyPlayerInfoData::Populate(bool) {
 namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerActiveEffectChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 template <class T>
@@ -560,7 +560,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const PlayerActiveEffect
         Unknown_UnregisterSink(this);
     }
     UnlockDataGroup();
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerActiveEffectChanged
 

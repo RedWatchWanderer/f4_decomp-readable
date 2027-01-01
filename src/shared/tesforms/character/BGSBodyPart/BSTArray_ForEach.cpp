@@ -9,8 +9,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -170,11 +170,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::kContinue)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -198,7 +198,7 @@ struct lambda_7b2d1e90f687dd7bbe7a895c7cb2640f
             if (pEffect->GetTargetActor() == rpActor && pEffect->pArtObject == rBodyPart.pArtObject)
                 rEffects.AddFront(pEffect);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

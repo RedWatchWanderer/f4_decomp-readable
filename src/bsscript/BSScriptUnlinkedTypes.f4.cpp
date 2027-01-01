@@ -2642,7 +2642,7 @@ struct FunctionDebugInfo
 
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1, kStop = 0 };
+    enum ForEachResult { Continue = 1, Stop = 0 };
 
     template <class T>
     struct ArrayElementDeleter
@@ -2656,6 +2656,6 @@ template <>
 BSContainer::ForEachResult BSContainer::ArrayElementDeleter<FunctionDebugInfo>::operator()(FunctionDebugInfo* apThing)
 {
     delete apThing;
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_FunctionDebugInfo

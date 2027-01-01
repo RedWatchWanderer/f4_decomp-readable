@@ -166,15 +166,15 @@ class CombatPath : public NiRefObject
 public:
     enum STATE
     {
-        STATE_NONE = 0,
-        STATE_RUNNING,
+        STATE_IDLE = 0,
+        STATE_PLAYING,
         STATE_DONE
     };
     enum SPEED
     {
         SPEED_NONE = 0,
         SPEED_WALK,
-        SPEED_RUN
+        SPEED_FAST_WALK
     };
 
     // the virtual table slots after NiRefObject's two, in the game's order

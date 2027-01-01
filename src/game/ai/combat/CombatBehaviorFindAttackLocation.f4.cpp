@@ -687,7 +687,7 @@ extern float AITimer_fTimer;
 class CombatController;
 class CombatAimController : public NiRefObject {
 public:
-  enum PRIORITY { kPriority0, kPriority1, LOW };
+  enum PRIORITY { NONE, VERY_LOW, LOW };
   CombatAimController(CombatController *apCombatController, PRIORITY aePriority,
                       const NiPoint3 &arAimLocation);
   virtual void GetObjectType();

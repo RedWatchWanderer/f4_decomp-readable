@@ -446,8 +446,8 @@ void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int aui
 class CombatPositionMap {
 public:
     enum POSITION {
-        POSITION_0,  // value names are guesses
-        POSITION_1,
+        PRIMARY,  // value names are guesses
+        SECONDARY,
         POSITION_COUNT
     };
 
@@ -703,8 +703,8 @@ void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int aui
 class CombatPositionMap {
 public:
     enum POSITION {
-        POSITION_0,  // value names are guesses
-        POSITION_1,
+        PRIMARY,  // value names are guesses
+        SECONDARY,
         POSITION_COUNT
     };
 
@@ -1139,7 +1139,7 @@ class CombatPositionMap
 public:
     enum POSITION
     {
-        POSITION_CURRENT
+        PRIMARY
     };
 
     void ReservePosition(Actor* apActor, const NiPoint3& arPosition, POSITION aePosition);
@@ -1235,7 +1235,7 @@ CombatPositionTracker::CombatPositionTracker(CombatController* apCombatControlle
     apCombatController->Register(CombatEventT_CombatMovementEvent_uiEventID, movementDelegate);
 
     ActorReferenceLock actorLock(hActor);
-    BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(actorLock.pActor, actorLock.pActor->location, CombatPositionMap::POSITION_CURRENT);
+    BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(actorLock.pActor, actorLock.pActor->location, CombatPositionMap::PRIMARY);
 }
 }   // namespace ns_CombatPositionTracker_ctor
 
@@ -1438,8 +1438,8 @@ public:
     // src: reasoned names (the kinds of position an actor can hold reserved)
     enum POSITION
     {
-        POSITION_MOVE = 0,
-        POSITION_LOF = 1,
+        PRIMARY = 0,
+        SECONDARY = 1,
         POSITION_ANY = 2
     };
 

@@ -401,7 +401,7 @@ struct ThreadEvent {
   unsigned eInstance; // 0: a thread started, 1: a thread ended
 };
 } // namespace BSThreadEvent
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
+enum BSEventNotifyControl { Continue = 0 };
 class HavokThreadMemorySink : public BSTEventSink<BSThreadEvent::ThreadEvent> {
 public:
   virtual BSEventNotifyControl ProcessEvent(const BSThreadEvent::ThreadEvent &aEvent,
@@ -468,6 +468,6 @@ HavokThreadMemorySink::ProcessEvent(const BSThreadEvent::ThreadEvent &aEvent,
     break;
   }
   }
-  return BSEventNotifyControl_Continue;
+  return Continue;
 }
 }   // namespace ns_HavokThreadMemorySink_ProcessEvent

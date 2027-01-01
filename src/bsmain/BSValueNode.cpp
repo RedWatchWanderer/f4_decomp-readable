@@ -852,7 +852,7 @@ namespace BSContainer
 {
     enum ForEachResult : uint32_t
     {
-        CONTINUE = 1
+        Continue = 1
     };
 }
 
@@ -909,7 +909,7 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(NiNode* self,
             pchild->vtable->SetAppCulled(pchild, *aFunctor.bAppCulled);
         ++uicurChild;
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_314b56da
 

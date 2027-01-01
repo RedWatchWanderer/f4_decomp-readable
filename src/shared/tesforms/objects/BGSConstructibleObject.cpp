@@ -1511,8 +1511,8 @@ class BGSArtObject;
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1538,7 +1538,7 @@ public:
     template <class Func>
     void ForEach(Func& aFunc) const {
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
-            if (aFunc(*it) == BSContainer::kStop) {
+            if (aFunc(*it) == BSContainer::Stop) {
                 break;
             }
         }
@@ -1589,7 +1589,7 @@ struct FindRecipeFunctor {
 
     BSContainer::ForEachResult operator()(TESForm* apEntry) {
         if (!apEntry) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         if (apEntry->cFormType == 0x8f) {
             BGSConstructibleObject* pRecipe = static_cast<BGSConstructibleObject*>(apEntry);
@@ -1601,7 +1601,7 @@ struct FindRecipeFunctor {
                 }
             }
         }
-        return pResult ? BSContainer::kStop : BSContainer::kContinue;
+        return pResult ? BSContainer::Stop : BSContainer::Continue;
     }
 };
 
@@ -2714,7 +2714,7 @@ struct OwnedItemArray : BSScrapArrayAllocator, BSTArrayBase {
   }
 };
 
-namespace BSContainer { enum ForEachResult : int { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult : int { Stop, Continue }; }
 
 class ComponentFinder {
   BGSComponent *pSearchComp;

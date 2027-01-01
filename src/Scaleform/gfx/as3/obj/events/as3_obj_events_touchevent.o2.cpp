@@ -2147,11 +2147,11 @@ public:
     {
         kString = 10,
         kObject = 12,
-        kThunkClosure = 15
+        kThunkFunction = 15
     };
 
     unsigned GetKind() const { return Flags & 0x1F; }
-    bool IsObject() const { return static_cast<unsigned>(GetKind() - kObject) <= static_cast<unsigned>(kThunkClosure - kObject); }
+    bool IsObject() const { return static_cast<unsigned>(GetKind() - kObject) <= static_cast<unsigned>(kThunkFunction - kObject); }
     bool IsString() const { return GetKind() == kString; }
     bool IsNull() const { return (IsObject() || IsString()) && pObject == NULL; }
 
@@ -10578,7 +10578,7 @@ public:
     enum KindType
     {
         kUndefined = 0,
-        kThunk = 9
+        kClassTraits = 9
     };
     enum
     {
@@ -10606,7 +10606,7 @@ public:
     }
 
     KindType GetKind() const { return static_cast<KindType>(Flags & kKindMask); }
-    bool IsRefCounted() const { return GetKind() > kThunk; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void AddRef() const

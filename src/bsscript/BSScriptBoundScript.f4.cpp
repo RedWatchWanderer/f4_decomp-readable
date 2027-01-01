@@ -33,7 +33,7 @@ public:
         String = 2, Struct = 7,
         ObjectArray = 11, StringArray, IntegerArray, FloatArray, BoolArray, VariableArray, StructArray
     };
-    enum DiffType { Unchanged, Modified, Inherited, Added };
+    enum DiffType { DIFF_ADD, DIFF_EDIT, DIFF_INHERITED, DIFF_DELETE };
     class SimpleValue {
     public:
         unsigned eType : 16;
@@ -779,7 +779,7 @@ public:
 // src: PC_PDB_2019 (class name)
 class BoundScript : public BSIntrusiveRefCounted {
 public:
-    enum DiffType { kNone };
+    enum DiffType { DIFF_ADD };
     struct Property {
         __forceinline Property() : usA(0), usB(1) {}
         BSFixedString sName;

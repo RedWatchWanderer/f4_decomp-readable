@@ -11,8 +11,8 @@
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -50,7 +50,7 @@ struct ClearChildFunctor {
     BSContainer::ForEachResult operator()(KeywordStringSearchNode* node) const {
         KeywordStringSearchNode_ClearAllChildren(node);
         delete node;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -58,10 +58,10 @@ struct ClearChildFunctor {
 template<> template<>
 BSContainer::ForEachResult BSTArray<KeywordStringSearchNode*>::ForEach(const ClearChildFunctor& functor) {
     for (auto& element : *this) {
-        if (functor(element) == BSContainer::kStop) {
-            return BSContainer::kStop;
+        if (functor(element) == BSContainer::Stop) {
+            return BSContainer::Stop;
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

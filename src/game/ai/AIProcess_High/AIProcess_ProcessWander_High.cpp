@@ -47,9 +47,9 @@ template <class T> class NiPointer {
 };
 
 enum SIT_SLEEP_STATE {
-    SIT_SLEEP_NONE = 0,
+    SIT_SLEEP_NORMAL = 0,
     SIT_SLEEP_SITTING = 3,
-    SIT_SLEEP_WAITING_FOR_GETUP = 7,
+    SIT_SLEEP_IS_SLEEPING = 7,
     SIT_SLEEP_COUNT = 9
 };
 struct HandleEntry {
@@ -340,7 +340,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -2);
                 return;
             }
-            if (iSitSleepState == SIT_SLEEP_WAITING_FOR_GETUP) {
+            if (iSitSleepState == SIT_SLEEP_IS_SLEEPING) {
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                 return;
             }
@@ -400,8 +400,8 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
     }
 
     if (ActorMover_IsPathingComplete(apActor->pActorMover) &&
-        (iSitSleepState == SIT_SLEEP_NONE || iSitSleepState == SIT_SLEEP_SITTING ||
-         iSitSleepState == SIT_SLEEP_WAITING_FOR_GETUP)) {
+        (iSitSleepState == SIT_SLEEP_NORMAL || iSitSleepState == SIT_SLEEP_SITTING ||
+         iSitSleepState == SIT_SLEEP_IS_SLEEPING)) {
         TESObjectCELL *pCell = apActor->pParentCell;
         NiPoint3 pointB = apActor->data.Location;
         float fDistance = GetDistance(pPackPoint, pointB);
@@ -447,7 +447,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
             }
             // The exterior branch goes straight to the goal for a standing actor.
             // The interior branch always checks the sitting or sleeping state.
-            if (iSitSleepState == SIT_SLEEP_NONE)
+            if (iSitSleepState == SIT_SLEEP_NORMAL)
                 goto setGoal;
         }
         if (!Actor_IsInSittingSleepingState(apActor, false))

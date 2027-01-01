@@ -363,9 +363,9 @@ public:
 // src: reasoned name (the enumerators: only the values 2, 3 and 5 are used here)
 enum ACTOR_STANCE
 {
-    ACTOR_STANCE_2 = 2,
-    ACTOR_STANCE_3 = 3,
-    ACTOR_STANCE_5 = 5
+    STANCE_COVER_VERY_LOW = 2,
+    STANCE_COVER_LOW = 3,
+    STANCE_COVER_HIGH = 5
 };
 
 
@@ -673,7 +673,7 @@ void CombatBehaviorContextCover::ChangeCoverStance(ACTOR_STANCE aeNewStance, boo
     ActorStance stance = pAttacker->GetFullStance();
     // Only the stance changes when neither stance is stance 5 and the side stays the same; otherwise the actor
     // enters the cover again in the new stance.
-    if (stance.ucStance != ACTOR_STANCE_5 && aeNewStance != ACTOR_STANCE_5 && abDirection == stance.bMirrored)
+    if (stance.ucStance != STANCE_COVER_HIGH && aeNewStance != STANCE_COVER_HIGH && abDirection == stance.bMirrored)
         pAttacker->SetStance(aeNewStance);
     else
         pAttacker->EnterCover(aeNewStance, abDirection, NiPoint3_ZERO, -FLT_MAX);
@@ -683,7 +683,7 @@ void CombatBehaviorContextCover::ChangeCoverStance(ACTOR_STANCE aeNewStance, boo
         bAttackLocationThreatened = false;
         fAttackedFromCoverTimeStamp = AITimeStamp();
         // Stances 2 and 3 use the cover point itself and the cover's own height.
-        if (aeNewStance == ACTOR_STANCE_2 || aeNewStance == ACTOR_STANCE_3) {
+        if (aeNewStance == STANCE_COVER_VERY_LOW || aeNewStance == STANCE_COVER_LOW) {
             CombatCoverLocation* pCoverLocation = spCoverLocation;
             // Q14: the height goes through the select of SetStanceLocation; copied straight from fHeight it is
             // moved through an integer register and the function is 4 bytes shorter.
@@ -1057,7 +1057,7 @@ typedef BSPointerHandle<Actor> ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 
-enum ACTOR_STANCE { ACTOR_STANCE_2 = 2, ACTOR_STANCE_3 = 3 };
+enum ACTOR_STANCE { STANCE_COVER_VERY_LOW = 2, STANCE_COVER_LOW = 3 };
 
 class Actor {
 public:
@@ -1211,13 +1211,13 @@ bool CombatBehaviorContextCover::StartAttackFromCover()
         float fBase = pLoc->kEdge.fEdgeZ * 0.0f + pLoc->fZ;
         uint8_t ucHeight = pLoc->kEdge.GetCoverHeight(pLoc->fOffset);
         if (ucHeight + fBase > pTarget->fZ) {
-            pAttacker->SetStance(ACTOR_STANCE_3);
+            pAttacker->SetStance(STANCE_COVER_LOW);
             goto start;
         }
     }
     if (pAttacker->GetStance() == 0x1800 && spCoverLocation->eType == 2 && pTarget &&
         !(spCoverLocation->GetCoverWorldHeight() >= pTarget->fZ)) {
-        pAttacker->SetStance(ACTOR_STANCE_2);
+        pAttacker->SetStance(STANCE_COVER_VERY_LOW);
     }
 start:
     bool bresult = CombatCoverActorUtilities::StartAttackFromCover(pAttacker);
@@ -8009,8 +8009,8 @@ namespace ns_BSTArray_ForEach_lambda_0d7a2012 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -8059,13 +8059,13 @@ struct ShapeTest0d7a2012b669a1efeae486b1d1347a0b {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit != shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -8090,12 +8090,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_0d7a2012<ShapeTest0d7a2012b669a1efeae486b1d1347a0b>(ShapeTest0d7a2012b669a1efeae486b1d1347a0b& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }
@@ -8240,8 +8240,8 @@ namespace ns_BSTArray_ForEach_lambda_5e06a287 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -8290,13 +8290,13 @@ struct ShapeTest5e06a2874019c318780fa75d56356dd9 {
     BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
     {
         if (!shape.disabled) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
         if (hit == shape.inverted) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 };
 
@@ -8321,12 +8321,12 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_5e06a287<ShapeTest5e06a2874019c318780fa75d56356dd9>(ShapeTest5e06a2874019c318780fa75d56356dd9& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     iterator it = begin();
     iterator last = end();
     for (; it != last; ++it) {
         result = functor(*it);
-        if (result != BSContainer::kContinue) {
+        if (result != BSContainer::Continue) {
             break;
         }
     }

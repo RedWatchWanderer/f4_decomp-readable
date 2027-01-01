@@ -19,7 +19,7 @@ class ActorValue
 public:
     enum AVType
     {
-        AVTYPE_SKILL = 5,
+        CONDITION = 5,
         AVTYPE_ANY = 10
     };
 
@@ -65,7 +65,7 @@ struct RestoreNegativeModifiers
 // src: PC_PDB_2019 0x140dd4a20
 void ActorValue_ForEachActorValue_lambda_e91425d5(const RestoreNegativeModifiers& arFunctor, ActorValue::AVType aeType)
 {
-    if (aeType == ActorValue::AVTYPE_SKILL)
+    if (aeType == ActorValue::CONDITION)
     {
         BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>& values = BSTSingletonImplicit_ActorValue_QInstance().ConditionActorValuesA;
         ActorValueInfo** first = 0;

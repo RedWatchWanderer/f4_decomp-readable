@@ -155,7 +155,7 @@ struct OpenContainerMenuEventData {
     bool ContainerAnimatingOpen;
 };
 
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 
 template <class Event>
 class BSTEventSink {
@@ -248,7 +248,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(
     const OpenContainerMenuEventData& arEvent, BSTEventSource<OpenContainerMenuEventData>*)
 {
     if (GetPipboyActive() || GetContainerMenuSuppressed(arEvent.hContainerRef))
-        return kContinue;
+        return Continue;
 
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings::QContainerMenu();
@@ -266,13 +266,13 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(
             queue->AddMessage(menu, kShow, pdata);
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_OpenContainerMenuEventData
 
 // @f4 0x140a91760  game/interface/hud/HUDQuickContainerDataModel.cpp:900
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_TESContainerChangedEvent {
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 template<class T> class BSTEventSource;
 template<class T> class BSTEventSink {
 public:
@@ -509,7 +509,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const TESContainer
                 InvInterface.QueueListUpdate();
         }
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_TESContainerChangedEvent
 
@@ -3488,8 +3488,8 @@ public:
 };
 
 enum CopyEventDataAction {
-    kCopyEventData_ClearChanged = 1,
-    kCopyEventData_ClearEvent = 2
+    CLEAR_EVENT_RECEIVED_FLAG = 1,
+    CLEAR_EVENT_VALUE = 2
 };
 
 
@@ -3516,9 +3516,9 @@ BSTValueEventSink<ViewCasterUpdateEvent>::BSTEventValueData BSTValueEventSink<Vi
 {
     BSAutoLock<BSSpinLock> kAutoLock(DataLock);
     BSTEventValueData kData(EventDataStruct);
-    if (0 != (eActionFlag & kCopyEventData_ClearChanged))
+    if (0 != (eActionFlag & CLEAR_EVENT_RECEIVED_FLAG))
         EventDataStruct.EventReceived = false;
-    if (0 != (eActionFlag & kCopyEventData_ClearEvent) && EventDataStruct.OptionalValue.bHasValue)
+    if (0 != (eActionFlag & CLEAR_EVENT_VALUE) && EventDataStruct.OptionalValue.bHasValue)
         EventDataStruct.OptionalValue.Reset();
     return kData;
 }

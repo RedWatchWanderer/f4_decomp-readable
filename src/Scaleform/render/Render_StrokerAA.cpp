@@ -3397,10 +3397,10 @@ namespace StrokerTypes {
 
 enum LineJoinType : unsigned int
 {
-    LineJoin_None,
+    MiterJoin,
     LineJoin_Miter,
-    LineJoin_Bevel,
-    LineJoin_Round
+    RoundJoin,
+    BevelJoin
 };
 
 } // namespace StrokerTypes

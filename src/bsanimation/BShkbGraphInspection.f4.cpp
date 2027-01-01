@@ -7,7 +7,7 @@
 // @f4 0x14172b3e0  bsanimation/BShkbGraphInspection.cpp:119
 // src: PC_PDB_2019 0x14172b3e0
 
-enum hkbNodeType { HKB_NODE_TYPE_DUMMY };
+enum hkbNodeType { HKB_NODE_TYPE_INVALID };
 
 class hkbNodeChildInfo
 {

@@ -853,8 +853,8 @@ struct BSTDefaultScatterTable;
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -1274,8 +1274,8 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
         }
     }
     apText->Print(static_cast<DEBUGTEXT_LOCATION>(1), 3, "Current Obstacles:");
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable>::iterator it = FormIDMap.begin(), itEnd = FormIDMap.end(); it != itEnd && result == BSContainer::kContinue; ++it)
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable>::iterator it = FormIDMap.begin(), itEnd = FormIDMap.end(); it != itEnd && result == BSContainer::Continue; ++it)
         result = ftor.DebugTextPrinterFunctor_operator_call_NiPointer(it->first, it->second);
 }
 }   // namespace ns_NavMeshObstacleManager_PrintDebugText
@@ -1671,7 +1671,7 @@ class NavMeshObstacleManager {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // src: PC_PDB_2019 0x14075de00 (ProcessNewReferences lambda)
@@ -1683,8 +1683,8 @@ void NavMeshObstacleManager::ProcessNewReferences()
     NavMeshObstacleManager* manager = this;
     // Q14: initialize the iterator before the loop result.
     BSTArray<TESObjectREFR*>::iterator it = QueuedRefsToAddA.begin();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (it != QueuedRefsToAddA.end() && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (it != QueuedRefsToAddA.end() && result == BSContainer::Continue) {
         bool remove = false;
         result = NavMeshObstacleManager_lambda_700f89ad_operator_call(&manager, *it, remove);
         if (remove)
@@ -5455,8 +5455,8 @@ public:
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue,
+    Stop,
+    Continue,
 };
 }
 
@@ -5732,7 +5732,7 @@ add:
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshObstacleManager_lambda_700f89ad_operator_call
 
@@ -6404,8 +6404,8 @@ inline bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRe
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -6441,7 +6441,7 @@ BSContainer::ForEachResult ClosedDoorFunctor::NavMeshObstacleManager_lambda_3e74
         }
         abRemove = true;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_NavMeshObstacleManager_lambda_3e7442e0_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -6536,7 +6536,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { STOP = 0, CONTINUE = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class DebugTextPrinterFunctor {
@@ -6555,7 +6555,7 @@ BSContainer::ForEachResult DebugTextPrinterFunctor::DebugTextPrinterFunctor_oper
         for (uint32_t j = 0; j < arspArray->ObstacleArray[p]->NavMeshArray.GetSize(); ++j)
             pText->Print(1, 3, "Navmesh %08x", arspArray->ObstacleArray[p]->NavMeshArray[j]->uiNavMeshID);
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_DebugTextPrinterFunctor_operator_call_NiPointer
 

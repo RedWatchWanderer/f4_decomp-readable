@@ -914,7 +914,7 @@ public:
     enum ValueType
     {
         VT_Undefined = 0,
-        VT_Int = 4,
+        VT_UInt = 4,
         VT_DisplayObject = 10,
         VTF_Managed = 0x40,
         VTF_TypeMask = 0x8F
@@ -943,7 +943,7 @@ public:
     {
         if (IsManagedValue())
             pObjectInterface->ObjectRelease(this, mValue.pObject);
-        Type = VT_Int;
+        Type = VT_UInt;
         mValue.IValue = value;
     }
 
@@ -1286,7 +1286,7 @@ extern "C" void* InterfaceStrings_QTerminalMenu();
 extern "C" void IMenu_SetMenuCanBeVisible(void*, bool);
 extern "C" int atexit(void (*)());
 
-enum BSEventNotifyControl { kContinue = 0 };
+enum BSEventNotifyControl { Continue = 0 };
 class PipboyMenu {
 public:
     virtual BSEventNotifyControl ProcessEvent(MenuOpenCloseEvent const& arEvent, BSTEventSource<MenuOpenCloseEvent>*);
@@ -1325,7 +1325,7 @@ BSEventNotifyControl PipboyMenu::ProcessEvent(MenuOpenCloseEvent const& arEvent,
                     rcx = *(void**)InterfaceStrings_QPipboyHolotapeMenu();
                     if (*(void**)pEvent != rcx) {
                         rcx = *(void**)InterfaceStrings_QTerminalMenu();
-                        if (*(void**)pEvent != rcx) return kContinue;
+                        if (*(void**)pEvent != rcx) return Continue;
                     }
                 }
             }
@@ -1340,7 +1340,7 @@ BSEventNotifyControl PipboyMenu::ProcessEvent(MenuOpenCloseEvent const& arEvent,
 
     if (*(void**)pEvent != *(void**)InterfaceStrings_QExamineMenu() &&
         *(void**)pEvent != *(void**)InterfaceStrings_QPipboyHolotapeMenu())
-        return kContinue;
+        return Continue;
 
     if (!(S20_PipboyMenu & 1)) {
         S20_PipboyMenu |= 1;
@@ -1358,7 +1358,7 @@ BSEventNotifyControl PipboyMenu::ProcessEvent(MenuOpenCloseEvent const& arEvent,
         pView->bPipboyHidden = 0;
         IMenu_SetMenuCanBeVisible(pMenu, !pMenu->bPipboyHiddenByAnotherMenu && PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager));
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_PipboyMenu_ProcessEvent_MenuOpenCloseEvent
 

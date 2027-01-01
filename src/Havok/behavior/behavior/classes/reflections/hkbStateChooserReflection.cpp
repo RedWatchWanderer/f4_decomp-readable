@@ -252,10 +252,10 @@ void* hkbStateChooserWrapper_scalar_deleting_dtor(hkbStateChooserWrapper* self, 
 
 // @f4 0x141ddfb00  Havok/behavior/behavior/statemachine/hkbStateChooser.h:62
 namespace ns_hkbStateChooserWrapper_canSelect {
-enum hkbNodeType { StateChooserNode = 8 };
+enum hkbNodeType { HKB_NODE_TYPE_STATE_MACHINE = 8 };
 class hkbStateChooserWrapper { public: virtual bool canSelect(hkbNodeType nodeType); };
 // src: PC_PDB_2019 0x141ddfb00
-bool hkbStateChooserWrapper::canSelect(hkbNodeType nodeType) { return nodeType == StateChooserNode; }
+bool hkbStateChooserWrapper::canSelect(hkbNodeType nodeType) { return nodeType == HKB_NODE_TYPE_STATE_MACHINE; }
 }   // namespace ns_hkbStateChooserWrapper_canSelect
 
 // @f4 0x141ddfb10  Havok/behavior/behavior/statemachine/hkbStateChooser.h:72

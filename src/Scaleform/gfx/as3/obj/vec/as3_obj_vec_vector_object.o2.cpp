@@ -711,7 +711,7 @@ namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetDefaultValu
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
 public:
-    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
+    enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kThunk, kMethodInd, kVTableInd, kInstanceTraits, kClassTraits, kString };
     Value(const Value& o) : Flags(o.Flags), Bonus(o.Bonus) {
         value = o.value;
         if (o.IsRefCounted())
@@ -719,7 +719,7 @@ public:
     }
     static const Value& GetNull();
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-    bool IsRefCounted() const { return GetKind() > kFunction; }
+    bool IsRefCounted() const { return GetKind() > kClassTraits; }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
     void AddRef() const {
         if (IsWeakRef())

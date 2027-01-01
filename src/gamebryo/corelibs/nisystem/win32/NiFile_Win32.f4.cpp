@@ -51,7 +51,7 @@ public:
         READ_ONLY = 0,
         WRITE_ONLY = 1,
         APPEND_ONLY = 2,
-        READ_WRITE = 3
+        READWRITE = 3
     };
 
     NiFile(const char* pcName, OpenMode eMode, size_t auiBufferSize);
@@ -85,7 +85,7 @@ NiFile::NiFile(const char* pcName, OpenMode eMode, size_t auiBufferSize)
         access = BSSystemFile::ACCESS_READ_WRITE;
         open = BSSystemFile::OPEN_CREATE;
         break;
-    case READ_WRITE:
+    case READWRITE:
         access = BSSystemFile::ACCESS_WRITE;
         open = BSSystemFile::OPEN_EXISTING;
         break;

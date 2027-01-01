@@ -15,7 +15,7 @@ class BGSStoryManagerQuestNode;
 // The story manager tree visitor.  src: PC_PDB_2019
 class BGSStoryManagerTreeVisitor {
 public:
-    enum VisitControl { kStop = 0, kAbort = 1, kContinue = 2 };
+    enum VisitControl { Stop = 0, TimedOut = 1, Continue = 2 };
     virtual ~BGSStoryManagerTreeVisitor();
     virtual VisitControl VisitBranchNode(BGSStoryManagerBranchNode& aNode) = 0;
     virtual VisitControl VisitQuestNode(BGSStoryManagerQuestNode& aNode, bool abCanReset) = 0;
@@ -237,7 +237,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
     // Q14: shared value slot for all three CountMap inserts
     uint32_t mapValue;
     NumQuestsStarted.Find(node, uinumQuestsStarted);
-    VisitControl eret = kContinue;
+    VisitControl eret = Continue;
     pLastQuestParent = node;
     if (iCurrentCursorDepth >= 0) {
         eret = CursorAncestry_pBuffer[(uint32_t)iCurrentCursorDepth]->AcceptVisitor(*this);
@@ -265,7 +265,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                           BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(counts);
                 }
                 if (uinumQuestsStarted < node->uiNumQuestsToStart)
-                    eret = kContinue;
+                    eret = Continue;
             }
         }
         if (eret != 1)
@@ -315,7 +315,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                                               BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(counts);
                                       }
                                       if (uinumQuestsStarted < node->uiNumQuestsToStart) {
-                                          eret = kContinue;
+                                          eret = Continue;
                                           done = false;
                                       }
                                   }
@@ -448,7 +448,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                                           BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(&NumQuestsStarted);
                                   }
                                   if (uinumQuestsStarted < node->uiNumQuestsToStart) {
-                                      eret = kContinue;
+                                      eret = Continue;
                                       done = false;
                                   }
                               }
@@ -475,10 +475,10 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
     if ((bool)((node->nodeFlags >> 17) & 1)) {
         bSharedEvent = 1;
         if (eret == 0)
-            eret = kContinue;
+            eret = Continue;
     } else if (eret == 2) {
         if (uinumQuestsStarted != 0)
-            eret = kStop;
+            eret = Stop;
     }
     return eret;
 }

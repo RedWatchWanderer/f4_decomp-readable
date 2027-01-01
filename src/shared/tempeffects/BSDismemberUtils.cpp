@@ -2463,7 +2463,7 @@ int BSTArray_NiTransform_BSTArrayHeapAllocator_ForEach_lambda_2964c14f(ElementLi
 namespace ns_BSTObjectArena_ForEach_lambda_58e31d7c {
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 class BSGeometrySegmentData
@@ -2518,10 +2518,10 @@ struct lambda_58e31d7c1dd6056d2cf2741969a949de
                         ruiSegment, rpDismembermentData->uiSubSegment, uiEntry, rfCutOffset);
                 else
                     rbNoFreeCutOffset = true;
-                return BSContainer::kStop;
+                return BSContainer::Stop;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -2563,9 +2563,9 @@ BSContainer::ForEachResult BSTObjectArena<unsigned int, BSTObjectArenaScrapAlign
     unsigned int uiRemaining = Size;
     const unsigned int* pItem = reinterpret_cast<const unsigned int*>(pCurrHeadPos);
     const unsigned int* pEnd = pPage->aItems + 32;
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     while (uiRemaining--) {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         eResult = aFunctor(*pItem);
         ++pItem;
@@ -2838,7 +2838,7 @@ int32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_db6fec29(BSTArr
 namespace ns_BSFlattenedBoneTree_ForEachChild {
 namespace BSContainer
 {
-    enum ForEachResult { kAbort = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class BSFlattenedBoneTree
@@ -2864,7 +2864,7 @@ public:
 template <class F>
 BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, const F& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     const FlattenedBone& rbone = pBoneA[aBoneIndex];
     int childCount = rbone.uiChildCount;
     if (childCount)
@@ -2874,7 +2874,7 @@ BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, con
         {
             const FlattenedBone& current = pBoneA[(int16_t)child];
             result = arFunctor(*this, (int16_t)child);
-            if (result == BSContainer::kAbort)
+            if (result == BSContainer::Stop)
                 break;
             child = current.iNextSibling;
         }

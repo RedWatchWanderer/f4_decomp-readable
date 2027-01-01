@@ -477,7 +477,7 @@ namespace ns_TES_ForEachLoadedCell_lambda_0ac9e295 {
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct LoadedCellLambda
@@ -521,7 +521,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_0ac9e295(const Load
     else
     {
         result = GridCellArray_ForEachAttachedCell_lambda_0ac9e295(pGridCellA, arFunc);
-        if (result == BSContainer::kContinue)
+        if (result == BSContainer::Continue)
         {
             cell = TES_GetSkyCell(this);
             if (cell && cell->IsAttached())

@@ -605,7 +605,7 @@ enum TransformFlags
     TF_CullCxform       = 0x00000020,
     TF_Has2D            = 0x00000040,
     TF_Has3D            = 0x00000080,
-    TF_ParentCacheable  = 0x00000100,
+    TF_ParentFilter  = 0x00000100,
     TF_ForceRecache     = 0x00000200,
     TF_ParentLayerBlend = 0x00000400,
     TF_Matrix_Cxform   = TF_Matrix | TF_Cxform,

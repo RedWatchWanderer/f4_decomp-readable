@@ -356,7 +356,7 @@ public:
 
 enum LIMB_ENUM
 {
-    kLimb_None = -1
+    LIMB_NONE = -1
 };
 
 class BSDismembermentExtraData : public NiExtraData
@@ -6656,7 +6656,7 @@ int BSTArray_ForEach_lambda_b9bbc979(ElementList* list, void* functor)
 namespace ns_BSTArray_ForEach_lambda_c90618e4 {
 // BSTArray<BSDismember::DismemberCSData*,BSTArrayHeapAllocator>::ForEach<<lambda_c90618e4b80914671ef5f5fa35f54d2d> >
 // src: PC_PDB_2019 0x1402b8b60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 namespace BSGraphics {
 class StructuredBuffer;
@@ -6702,11 +6702,11 @@ struct DataArray
 
 BSContainer::ForEachResult DataArray::BSTArray_ForEach_lambda_c90618e4(const Lambda& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (BSDismember::DismemberCSData* const* it = begin(), *const* last = end(); it != last; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -6775,8 +6775,8 @@ namespace ns_BSTArray_ForEach_SeveredLimbData {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 }  // namespace BSContainer
 
@@ -6824,10 +6824,10 @@ BSContainer::ForEachResult BSDismember_lambda_ee2718ad_operator_call(CutVisitor*
 // BSTArray<SeveredLimbData, ...>::ForEach<cut lambda>  src: PDB 1.10.155
 BSContainer::ForEachResult BSTArray_ForEach_SeveredLimbData(SeveredLimbArray* limbs, CutVisitor* functor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (SeveredLimbData*it = limbs->begin(), *itEnd = limbs->end(); it != itEnd; ++it) {
         result = BSDismember_lambda_ee2718ad_operator_call(functor, it);
-        if (result != BSContainer::kContinue)
+        if (result != BSContainer::Continue)
             break;
     }
     return result;
@@ -6870,8 +6870,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6911,7 +6911,7 @@ struct lambda_1047db3c21be5c664b63f20e9170f61d
             if (rpActor->IsSkinnedToLimb(apChild, ucLimb))
                 BSVisit_TraverseScenegraphGeometries_lambda_e74b430e(apChild, lambda_e74b430e2a980466f22f9ed28213d61e());
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BSDismember* pThis;
@@ -6933,9 +6933,9 @@ public:
 template <class F>
 BSContainer::ForEachResult NiNode::ForEachChild(const F& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     unsigned int uicurChild = 0;
-    while (eResult == BSContainer::kContinue && uicurChild < m_kChildren.GetSize())
+    while (eResult == BSContainer::Continue && uicurChild < m_kChildren.GetSize())
     {
         NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
         if (pchild)
@@ -6976,8 +6976,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -6986,7 +6986,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -7051,7 +7051,7 @@ struct RemovePhysicsBa8e1b11 {
             bhkUtilFunctions::RemovePhysicsSubSystemFromWorld(*child);
             removed = true;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     bool& removed;
@@ -7061,8 +7061,8 @@ struct RemovePhysicsBa8e1b11 {
 template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_ccbfbb41<RemovePhysicsBa8e1b11>(RemovePhysicsBa8e1b11& aFunctor)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
         if (pchild) {
             result = aFunctor(pchild);
@@ -7192,8 +7192,8 @@ public:
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -7242,7 +7242,7 @@ namespace BSDismember {
             if (pClone) {
                 pClones->Add(pClone);
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 }
@@ -7295,7 +7295,7 @@ public:
 // src: PC_PDB_2019 0x1402b8fa0
 // NiNode::ForEachChild<<lambda_cca81bb2faf6195e0aeb7312a7cff533> >
 BSContainer::ForEachResult NiNode::ForEachChild(const BSDismember::CloneChildren& aFunctor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     uint32_t uicurChild = 0;
     do {
         if (uicurChild >= m_kChildren.GetSize()) break;
@@ -7307,7 +7307,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(const BSDismember::CloneChildren
             }
         }
         ++uicurChild;
-    } while (eResult == BSContainer::kContinue);
+    } while (eResult == BSContainer::Continue);
     return eResult;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_cca81bb2

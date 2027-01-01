@@ -111,7 +111,7 @@ class BSTEventSource;
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_kContinue = 0
+    Continue = 0
 };
 
 template <class T>
@@ -437,5 +437,5 @@ BSEventNotifyControl GameScript::FragmentEventHandler::ProcessEvent(const TESTop
     }
     rGameVM.DispatchFragment(aEvt.uiTopicInfoFormID, objectName, funcName, SingleObjectRefrHandleArgument(aEvt.hSpeakerRef, *spVM.pObject), eventName,
                              TopicInfoEventArguments(aEvt.hSpeakerRef, bFlag, *spVM.pObject), pQuest, aEvt.usStage, aEvt.pCallback, TopicInfoNameLambda(aEvt));
-    return BSEventNotifyControl_kContinue;
+    return Continue;
 }

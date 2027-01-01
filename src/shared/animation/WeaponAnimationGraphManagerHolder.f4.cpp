@@ -137,7 +137,7 @@ struct BGSAnimSoundEvent
     BGSAnimSoundEvent(ObjectRefHandle owner, const BSAnimationGraphEvent& event)
         : uiHolderIDC(owner.uiHandle), Tag(event.TagC), SoundName(event.PayloadC), hOwner(owner) {}
 };
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 namespace BGSAnimSoundStateManager
 {
     bool IsAnimSoundTag(const BSFixedString&, unsigned int);
@@ -190,6 +190,6 @@ BSEventNotifyControl WeaponAnimationGraphManagerHolder::ProcessEvent(
         if (spownerRef)
             spownerRef->SetBoneCulled(arEvtC.PayloadC, false);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_ProcessEvent

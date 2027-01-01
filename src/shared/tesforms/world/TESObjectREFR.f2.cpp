@@ -2457,7 +2457,7 @@ class TESObjectREFR;
 class TESNPC;
 class ActorValueInfo;
 
-enum COMMAND_REFUSAL_TYPE { AllowCommand, RefuseCommand };
+enum COMMAND_REFUSAL_TYPE { COMMAND_REFUSAL_NONE, COMMAND_REFUSAL_ANY };
 class ActorValue {
 public:
     char precedingValues[0x80];
@@ -2529,7 +2529,7 @@ extern BGSKeyword* DogmeatKeyword_pForm;
 
 // src: PC_PDB_2019 0x14040cf00
 COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
-    COMMAND_REFUSAL_TYPE result = AllowCommand;
+    COMMAND_REFUSAL_TYPE result = COMMAND_REFUSAL_NONE;
     bool ownedByOther = !IsAnOwner(apActor, true, false);
     if (ownedByOther && IsAnOwner(pPlayer_2, true, false))
         ownedByOther = false;
@@ -2543,7 +2543,7 @@ COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
         int reaction = apActor->GetFactionFightReaction(pact);
         if (reaction > 1) {
             apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
-            result = RefuseCommand;
+            result = COMMAND_REFUSAL_ANY;
             apActor->pCurrentProcess->SetPCapLineFired(false);
             goto checkCarry;
         } else if (fmorality == 1.0f) {
@@ -2552,7 +2552,7 @@ COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
                 fmorality = 0.0f;
         }
     } else if (spExtraList->HasQuestObjectAlias() || HasQuestObject()) {
-        result = RefuseCommand;
+        result = COMMAND_REFUSAL_ANY;
         goto done;
     }
     result = pObjectReference->methods->CalculateDoFavor(pObjectReference, apActor, ownedByOther, this, fmorality);
@@ -2564,7 +2564,7 @@ checkCarry:
         if (keywords.HasKeyword(keyword, instance)) goto done;
         const ActorValueInfo& carryWeight = *BSTSingletonImplicit<ActorValue>::QInstance().pCARRY_WEIGHT;
         float capacity = pact->actorValues.GetActorValue(carryWeight);
-        result = pact->GetWeightInContainer() >= capacity ? AllowCommand : result;
+        result = pact->GetWeightInContainer() >= capacity ? COMMAND_REFUSAL_NONE : result;
     }
 done:
     return result;

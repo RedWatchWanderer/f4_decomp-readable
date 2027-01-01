@@ -1415,8 +1415,8 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(lambda_5eb
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call {
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1509,7 +1509,7 @@ BSContainer::ForEachResult lambda_131d4fd078bb4d82eb8320ba562fe43d::operator()(v
     } else {
         bretVal = bretVal && GameScript::Internal::InventoryFilter::SaveEmpty(rStorage);
     }
-    return bretVal ? BSContainer::kContinue : BSContainer::kStop;
+    return bretVal ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call
 
@@ -3106,8 +3106,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -3116,7 +3116,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -3153,7 +3153,7 @@ struct WriteFormIDs {
     BSContainer::ForEachResult operator()(const uint32_t& formID)
     {
         ok = ok && GameScript::WriteFormIDToSave(storage, formID);
-        return ok ? BSContainer::kContinue : BSContainer::kStop;
+        return ok ? BSContainer::Continue : BSContainer::Stop;
     }
 
     bool& ok;
@@ -3190,8 +3190,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_1db04ca2<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Item);
         do {
             ++entry;

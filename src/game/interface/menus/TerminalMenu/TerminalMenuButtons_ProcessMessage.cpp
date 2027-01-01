@@ -142,15 +142,15 @@ namespace TerminalMenuUtils
 
 enum UI_MESSAGE_RESULTS
 {
-    UI_MESSAGE_RESULT_HANDLED = 0,
-    UI_MESSAGE_RESULT_IGNORE = 1,
-    UI_MESSAGE_RESULT_PASS = 2
+    UIMR_HANDLED = 0,
+    UIMR_IGNORE = 1,
+    UIMR_PASS_ON = 2
 };
 
 enum UI_MESSAGE_TYPE
 {
     UIMT_USER_EVENT = 6,
-    UI_MESSAGE_TYPE_UPDATE_CONTROLS = 11
+    UIMT_UPDATE_CONTROLLER = 11
 };
 
 class IUIMessageData
@@ -205,8 +205,8 @@ extern bool TerminalMenuUtils_bHolotapeButtonEnabled;
 // src: PC_PDB_2019 0x140bcb230
 UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS eResult = UI_MESSAGE_RESULT_PASS;
-    if (arMessage.eType == UI_MESSAGE_TYPE_UPDATE_CONTROLS)
+    UI_MESSAGE_RESULTS eResult = UIMR_PASS_ON;
+    if (arMessage.eType == UIMT_UPDATE_CONTROLLER)
     {
         eResult = GameMenuBase::ProcessMessage(arMessage);
     }
@@ -220,7 +220,7 @@ UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
                 BSString strbuttonText(pmessage->bData ? sBack.uValue.str : sExit.uValue.str);
                 Scaleform::GFx::Value buttonText(strbuttonText.c_str());
                 MenuObj.Invoke("SetExitButtonText", 0, &buttonText, 1);
-                eResult = UI_MESSAGE_RESULT_HANDLED;
+                eResult = UIMR_HANDLED;
             }
             else if (pmessage->FixedString == "SetHolotapeButtonText")
             {
@@ -241,14 +241,14 @@ UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
                 }
                 buttonText = strbuttonText.c_str();
                 MenuObj.Invoke("SetHolotapeButtonText", 0, &buttonText, 1);
-                eResult = UI_MESSAGE_RESULT_HANDLED;
+                eResult = UIMR_HANDLED;
             }
             else if (pmessage->FixedString == "ToggleHolotapeButtonState")
             {
                 MenuObj.Invoke("ToggleHolotapeButtonState");
                 TerminalMenuUtils_bHolotapeButtonVisible = true;
                 TerminalMenuUtils_bHolotapeButtonEnabled = !TerminalMenuUtils_bHolotapeButtonEnabled;
-                eResult = UI_MESSAGE_RESULT_HANDLED;
+                eResult = UIMR_HANDLED;
             }
         }
     }

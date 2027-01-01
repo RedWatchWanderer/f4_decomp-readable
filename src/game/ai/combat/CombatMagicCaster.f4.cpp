@@ -5367,8 +5367,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5394,7 +5394,7 @@ BSContainer::ForEachResult LocalUnknown_Lambda::CombatMagicCaster_lambda_edb3efb
     if (spactor) {
         return rFunctor.CombatMagicCaster_lambda_3e443665_operator_call(*spactor);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatMagicCaster_lambda_edb3efbe_operator_call
 
@@ -5520,8 +5520,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
 enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -5547,7 +5547,7 @@ BSContainer::ForEachResult LocalUnknown_Lambda::CombatMagicCaster_lambda_ac43a50
     if (spactor) {
         return rFunctor.CombatMagicCaster_lambda_046db60e_operator_call(*spactor);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::Continue;
 }
 }   // namespace ns_CombatMagicCaster_lambda_ac43a502_operator_call
 
@@ -5653,8 +5653,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5678,7 +5678,7 @@ struct lambda_ac43a5024e63dc020ebdd3c33b873008
         BSScopedHandleRef<Actor> spref(LookupActorByHandle(ahActor));
         if (spref)
             return CombatMagicCaster_lambda_046db60e_operator_call(&rfunctor, spref);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -5724,7 +5724,7 @@ template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
     // Call the functor for every element until it asks to stop; the answer of the last call is returned.
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const_iterator it = cbegin();
     const_iterator itEnd = cend();
     for (; it != itEnd; ++it) {
@@ -5732,7 +5732,7 @@ BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
         // and testing eResult duplicates the test of the answer behind the release of the actor.
         BSContainer::ForEachResult eItemResult = functor(*it);
         eResult = eItemResult;
-        if (eItemResult != BSContainer::kContinue)
+        if (eItemResult != BSContainer::Continue)
             break;
     }
     return eResult;
@@ -5826,8 +5826,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5848,7 +5848,7 @@ struct lambda_edb3efbee7942f7c0519ee4c31165bbd
     {
         BSScopedHandleRef<Actor> spactor(LookupActorByHandle(ahActor));
         // A handle whose actor is gone is skipped; otherwise the actor callback decides.
-        return spactor ? CombatMagicCaster_lambda_3e443665_operator_call(actorFunctor, spactor) : BSContainer::kContinue;
+        return spactor ? CombatMagicCaster_lambda_3e443665_operator_call(actorFunctor, spactor) : BSContainer::Continue;
     }
 };
 
@@ -5904,7 +5904,7 @@ BSContainer::ForEachResult
 BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach<lambda_edb3efbee7942f7c0519ee4c31165bbd>(
     const lambda_edb3efbee7942f7c0519ee4c31165bbd& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const_iterator it = begin();
     const_iterator itEnd = end();
     for (; it != itEnd; ++it)
@@ -5912,7 +5912,7 @@ BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach<lambda_edb3efbe
         // Q14: the answer is kept in one local and the loop is left with break; returning the answer from inside
         // the loop and continue after it compiles to different, 12 bytes shorter code.
         eResult = functor(*it);
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
     }
     return eResult;

@@ -8,7 +8,7 @@ struct ID {
     unsigned uiFile, uiExt, uiDir;
     ID(const char *);
 };
-enum ErrorCode { Success, NotExist, InvalidPath, FileError };
+enum ErrorCode { Success, ErrorAlreadyInitialized, ErrorNoServersActivated, FileError };
 }
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer;
@@ -249,7 +249,7 @@ void BSTextureDB_DBTraits_Create(StreamPtr &arpStream, const char *apNameText, c
 // src: PC_PDB_2019 0x141c96bf0
 ErrorCode Reload(const char *apNameText) {
     if (!apNameText || !*apNameText)
-        return NotExist;
+        return ErrorAlreadyInitialized;
     struct {
         char buffer[260];
         const char *pName;
@@ -266,8 +266,8 @@ ErrorCode Reload(const char *apNameText) {
         GetLocationRoot(proot, false);
         if (proot) {
             Location *location = 0;
-            if (ctx.pName && proot->DoCreateStream(ctx.pName, spstream, location, false, 0) == NotExist)
-                result = NotExist;
+            if (ctx.pName && proot->DoCreateStream(ctx.pName, spstream, location, false, 0) == ErrorAlreadyInitialized)
+                result = ErrorAlreadyInitialized;
             else {
                 bool environment = strstr(ctx.pName, "_e.dd") != 0;
                 bool bisSRGB = porginialTexture->m_bIsSRGB;
@@ -295,9 +295,9 @@ ErrorCode Reload(const char *apNameText) {
                     result = FileError;
             }
         } else
-            result = NotExist;
+            result = ErrorAlreadyInitialized;
     } else
-        result = NotExist;
+        result = ErrorAlreadyInitialized;
     return result;
 }
 }

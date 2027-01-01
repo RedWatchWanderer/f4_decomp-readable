@@ -230,8 +230,8 @@ namespace ns_HUDMessagesModel_ProcessEvent_ShowHUDMessageEvent {
 // src: PC_PDB_2019 0x140a49090
 
 enum BSEventNotifyControl {
-    kBSEventNotifyContinue = 0,
-    kBSEventNotifyStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 class BSFixedString {
@@ -286,7 +286,7 @@ extern bool bShowHUDMessages_uValue_str;
 
 BSEventNotifyControl HUDMessagesModel_ProcessEvent_ShowHUDMessageEvent(HUDModelView* pThis, ShowHUDMessageEvent const& arEvent, BSTEventSource<ShowHUDMessageEvent>* apSource)
 {
-    BSEventNotifyControl result = kBSEventNotifyContinue;
+    BSEventNotifyControl result = Continue;
     if (bShowHUDMessages_uValue_str && arEvent.MessageText.QLength() != 0) {
         if (!(arEvent.CanBeThrottled && reinterpret_cast<HUDMessagesModel*>(reinterpret_cast<char*>(pThis) - 8)->IsThrottled(arEvent.MessageText))) {
             if (arEvent.CanBeThrottled) {
@@ -879,8 +879,8 @@ struct BSTValueEventValue<HUDMessageDisplayDataEvent> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -915,8 +915,8 @@ void BSTValueEventSource<HUDMessageDisplayDataEvent>::ClearValue()
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -1020,7 +1020,7 @@ BSEventNotifyControl BSTValueEventSource_HUDMessageDisplayDataEvent::BSTValueEve
     } else {
         rSink.ProcessEvent(HUDMessageDisplayDataEvent(), nullptr);
     }
-    return BSEventNotify_Continue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_ProcessEvent
 

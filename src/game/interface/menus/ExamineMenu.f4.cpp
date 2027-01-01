@@ -2291,7 +2291,7 @@ enum UI_MESSAGE_TYPE {
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
-    kMessageResult_PassOn = 2,
+    UIMR_PASS_ON = 2,
 };
 
 
@@ -2457,7 +2457,7 @@ UI_MESSAGE_RESULTS ExamineMenu::ProcessMessage(UIMessage& arMessage)
         ModStack = pparams ? pparams->modStack : 0;
         menuObj.SetMember("language", Scaleform::GFx::Value(sLanguage.uValue.str));
     }
-    return kMessageResult_PassOn;
+    return UIMR_PASS_ON;
 }
 }   // namespace ns_ExamineMenu_ProcessMessage
 
@@ -3720,8 +3720,8 @@ public:
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -3813,7 +3813,7 @@ void ExamineMenu::FindMiscItemComponents(TESBoundObject* apObj)
             BSTTuple<BGSComponent*, unsigned char>* it = ComponentFunctor.Components.begin();
             BSTTuple<BGSComponent*, unsigned char>* end = ComponentFunctor.Components.end();
             for (; it != end; ++it) {
-                if (lambda(*it) != BSContainer::kContinue) {
+                if (lambda(*it) != BSContainer::Continue) {
                     break;
                 }
             }
@@ -4842,7 +4842,7 @@ struct Unknown_SlotArray {
 class BSShaderProperty {
 public:
     enum EShaderPropertyFlag {
-        kVATSTargetDrawAll = 0x3b,
+        BSSP_FLAG_VATS_TARGET_DRAW_ALL = 0x3b,
         BSSP_FLAG_COUNT = 0x40
     };
 
@@ -5072,7 +5072,7 @@ void ExamineMenu::HighlightWeaponPart()
     if (spWorkbenchRef.m_pObject) {
         Scaleform::GFx::Value shouldHighlight;
         if (MenuObj.GetMember("shouldHighlight", &shouldHighlight) && shouldHighlight.IsBool() && shouldHighlight.GetBool()) {
-            BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::kVATSTargetDrawAll, true, true, BSShaderProperty::BSSP_FLAG_COUNT);
+            BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, true, true, BSShaderProperty::BSSP_FLAG_COUNT);
             VatsEffectControl::ClearTargets();
             VatsEffectControl::Disable(true);
             NiNode* pSelected;
@@ -5763,8 +5763,8 @@ public:
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -5861,12 +5861,12 @@ void ExamineMenu::UpdateItemSelectList()
             if (modChoiceIndex < modChoiceArray.size) {
                 BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* items = modChoiceArray.data[modChoiceIndex].pRequiredItems;
                 if (items) {
-                    BSContainer::ForEachResult result = BSContainer::kContinue;
+                    BSContainer::ForEachResult result = BSContainer::Continue;
                     BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal::value_type* it = items->begin();
                     BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal::value_type* end = items->end();
                     for (; it != end; ++it) {
                         result = lambda(it->First, it->Second);
-                        if (result == BSContainer::kStop) {
+                        if (result == BSContainer::Stop) {
                             break;
                         }
                     }
@@ -7879,8 +7879,8 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -7954,11 +7954,11 @@ public:
         T* it = begin();
         T* last = end();
         for (; it != last; ++it) {
-            if (functor(it->first, it->second) == BSContainer::kStop) {
-                return BSContainer::kStop;
+            if (functor(it->first, it->second) == BSContainer::Stop) {
+                return BSContainer::Stop;
             }
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -9017,8 +9017,8 @@ namespace BSContainer
 {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -9204,7 +9204,7 @@ BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned
         obj.SetMember("text", Scaleform::GFx::Value(atuple.Second->GetDisplayName()));
         entryList.PushBack(obj);
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_a26b14a3_operator_call
 #pragma pop_macro("VSLOT")
@@ -11754,8 +11754,8 @@ namespace ns_ExamineMenu_lambda_ee5c3f3a_operator_call {
 
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -11801,10 +11801,10 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunc) {
         for (T& rItem : *this) {
-            if (arFunc(rItem) != BSContainer::kContinue)
-                return BSContainer::kAbort;
+            if (arFunc(rItem) != BSContainer::Continue)
+                return BSContainer::Stop;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -12008,7 +12008,7 @@ BSContainer::ForEachResult ExamineComponentVisitor::operator()(TESBoundObject* a
             }
         }
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_ee5c3f3a_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -12470,7 +12470,7 @@ struct lambda_0f881832d1ec985b3fd5319fc03fb414
     const InventoryUserUIUtils::ItemSorter& sorting;
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }  // enumerator names are guesses
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }  // enumerator names are guesses
 BSContainer::ForEachResult ExamineMenu_lambda_0f881832_operator_call(const lambda_0f881832d1ec985b3fd5319fc03fb414&, BGSInventoryItem&);
 
 // src: PC_PDB_2019 0x140b29c00
@@ -12489,7 +12489,7 @@ void InventoryUserUIInterface::AddEntries(
             BSTArray<BGSInventoryItem>::iterator item = list->DataA.begin();
             BSTArray<BGSInventoryItem>::iterator end = list->DataA.end();
             for (; item != end; ++item) {
-                if (ExamineMenu_lambda_0f881832_operator_call(visitor, *item) != BSContainer::kContinue)
+                if (ExamineMenu_lambda_0f881832_operator_call(visitor, *item) != BSContainer::Continue)
                     break;
             }
         }
@@ -13361,8 +13361,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -13600,7 +13600,7 @@ struct lambda_14f0d974ff2cefe4bb17e6eb6a976d0d
         }
 
         ++rStackIndex;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -13609,9 +13609,9 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_14f0d974ff2cefe4bb17e6eb6a976d0d>(
     const lambda_14f0d974ff2cefe4bb17e6eb6a976d0d& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     const Stack* pStack = spStackData.pPtr;
-    while (eResult == BSContainer::kContinue)
+    while (eResult == BSContainer::Continue)
     {
         if (!pStack)
         {

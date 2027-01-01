@@ -20,7 +20,7 @@ public:
 };
 class NiFloatKey;
 struct NiAnimationKey {
-    enum KeyType { NoInterp, Linear, Bezier, TCB, Euler, Step };
+    enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY };
 };
 typedef NiAnimationKey::KeyType KeyType;
 typedef NiFloatKey* (*CreateKeys)(NiStream&, unsigned);
@@ -60,7 +60,7 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
     unsigned uiNumEmitterActiveKeys;
     kStream.Read(uiNumEmitterActiveKeys);
     if (uiNumEmitterActiveKeys > 0) {
-        KeyType eEmitterActiveKeyType = NiAnimationKey::Step;
+        KeyType eEmitterActiveKeyType = NiAnimationKey::STEPKEY;
         if (kStream.m_uiNifFileVersion >= 0x0a010068)
             kStream.Read(eEmitterActiveKeyType);
         unsigned char ucSize = NiAnimationKey_ms_keysizes_30[eEmitterActiveKeyType];
@@ -334,11 +334,11 @@ public:
     enum KeyType
     {
         NOINTERP = 0,
-        LINEAR,
-        BEZIER,
-        HERMITE,
-        SPLINE,
-        CONSTANT
+        LINKEY,
+        BEZKEY,
+        TCBKEY,
+        EULERKEY,
+        STEPKEY
     };
 };
 

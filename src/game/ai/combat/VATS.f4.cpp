@@ -464,7 +464,7 @@ public:
 };
 class VATS {
 public:
-  enum VATS_MODE_ENUM { Inactive, Playback };
+  enum VATS_MODE_ENUM { VATS_MODE_NONE, VATS_PLAYBACK };
   void SetMode(VATS_MODE_ENUM aeMode);
   static void
   SetupSightedCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> &aspSightCommand,
@@ -576,7 +576,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
   if (aeMode == eMode)
     return;
   switch (aeMode) {
-  case Playback: {
+  case VATS_PLAYBACK: {
     spVATSAttacker = pPlayer_2;
     iKillCount = 0;
     fVATSPlaybackTimer = fVATSCommandTimer = 0;
@@ -625,7 +625,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
     }
     break;
   }
-  case Inactive:
+  case VATS_MODE_NONE:
     VATS_ClearCommandList(this);
     if (spStranger) {
       if (bWantsStranger)
@@ -657,7 +657,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
   ModeChange event = {eMode, aeMode};
   eMode = aeMode;
   BSTEventSource_VATSEvents_ModeChange_Notify(QModeChangeSource(), &event);
-  if (aeMode == Inactive)
+  if (aeMode == VATS_MODE_NONE)
     spVATSAttacker = 0;
 }
 }   // namespace ns_VATS_SetMode
@@ -1783,7 +1783,7 @@ public:
     // src: reasoned name (mode 1 plays the queued commands back)
     enum VATS_MODE_ENUM
     {
-        VATS_MODE_PLAYBACK = 1
+        VATS_PLAYBACK = 1
     };
 
     // src: PC_PDB_2019 0x140fe0780
@@ -1811,7 +1811,7 @@ void VATS::DoVATSPlayback(VATSCommand& arCommand, bool abForce)
     if (abForce || pCameraPathManager->GetCameraPathToPlay(pPlayer_2, sptarget, fmaxtime)) {
         // Queue the command and start playback.
         CommandsA.push_back(&arCommand);
-        SetMode(VATS_MODE_PLAYBACK);
+        SetMode(VATS_PLAYBACK);
     }
 }
 }   // namespace ns_VATS_DoVATSPlayback
@@ -2760,8 +2760,8 @@ public:
 
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_Continue = 0,   // names are guesses
-    BSEventNotifyControl_Stop = 1
+    Continue = 0,   // names are guesses
+    Stop = 1
 };
 
 template <class Event> class BSTEventSource;
@@ -2804,7 +2804,7 @@ class VATS : public BSTSingletonSDM<VATS, BSTSingletonSDMOpStaticBuffer>,
 public:
     enum VATS_MODE_ENUM
     {
-        kModeUnknown0 = 0   // values unknown
+        VATS_MODE_NONE = 0   // values unknown
     };
 
     virtual BSEventNotifyControl ProcessEvent(const TESHitEvent& arEvent, BSTEventSource<TESHitEvent>*);
@@ -2897,7 +2897,7 @@ BSEventNotifyControl VATS::ProcessEvent(const TESHitEvent& arEvent, BSTEventSour
         spcommand->bShotFired = true;
         DoVATSPlayback(*spcommand, true);
     }
-    return BSEventNotifyControl_Continue;
+    return Continue;
 }
 }   // namespace ns_VATS_ProcessEvent_TESHitEvent
 
@@ -3566,7 +3566,7 @@ public:
 };
 
 class MagicItem;
-namespace MagicSystem { enum CastingSource { kLeftHand = 0 }; }
+namespace MagicSystem { enum CastingSource { LEFT_HAND = 0 }; }
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -4701,8 +4701,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -4724,7 +4724,7 @@ inline Actor* AsActor(TESObjectREFR* apRef)
 // Plays back in VATS the first impact that hit an actor; the walk over the impacts stops there.
 BSContainer::ForEachResult lambda_bea43af5cffa8f74d423a1e8cbae9f91::operator()(const Projectile::ImpactData& arImpact) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     // Look up the reference the impact hit.
     // Q14: the looked-up pointer is copied into a second holder that owns the release; one owning holder handed
     // straight to the lookup re-reads the pointer from the stack and tests it again before the release.
@@ -4737,7 +4737,7 @@ BSContainer::ForEachResult lambda_bea43af5cffa8f74d423a1e8cbae9f91::operator()(c
             BSTSmartPointer<VATSCommand> spCommand(new VATSCommand);
             VATS::InitializeCommand(*spCommand, arImpact.hCollidee, ActionPoints::kAction12);
             __this->DoVATSPlayback(*spCommand, false);
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         }
     }
     return eResult;
@@ -5024,8 +5024,8 @@ namespace BSContainer
     // src: PC_PDB_2019
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -5053,7 +5053,7 @@ BSContainer::ForEachResult RemoveInvalidMeleeCommands::VATS_lambda_e0e0cb45_oper
         arbRemove = !spTarget || spTarget->IsDead(false) ||
                    ((arpCommand->ucFlags & 1) && IsAboveHealthThreshold(spTarget));
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_VATS_lambda_e0e0cb45_operator_call
 
@@ -5631,7 +5631,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
 namespace ns_WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call {
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -5744,7 +5744,7 @@ public:
 // src: PC_PDB_2019 0x140feb400
 BSContainer::ForEachResult WouldKillAllCombatantsAlreadyHaveTargetFunctor::operator()(CombatGroup* apGroup)
 {
-    BSContainer::ForEachResult result = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t i = 0; i < apGroup->MemberArray.size; ++i)
     {
         NiPointer<Actor> spactor;
@@ -5758,7 +5758,7 @@ BSContainer::ForEachResult WouldKillAllCombatantsAlreadyHaveTargetFunctor::opera
             {
                 bResult = false;
                 i = apGroup->MemberArray.size;
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
             }
         }
     }

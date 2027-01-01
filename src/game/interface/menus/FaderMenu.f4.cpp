@@ -64,9 +64,9 @@ namespace Scaleform
 
 enum HUDColorTypes
 {
-    HUDCT_NONE,
-    HUDCT_1,
-    HUDCT_2,
+    NO_COLOR_MULTIPLIER,
+    MENU_NO_COLOR_BACKGROUND,
+    GAMEPLAY_HUD_COLOR,
     PLAYER_SET_COLOR
 };
 
@@ -738,8 +738,8 @@ struct BSTValueEventValue<FaderMenuDisplayState> {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -923,8 +923,8 @@ struct BSTValueEvent {
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -965,7 +965,7 @@ BSEventNotifyControl BSTValueEventSource<FaderMenuDisplayState>::ProcessEvent(co
     } else {
         requester->ProcessEvent(BSTValueEvent<FaderMenuDisplayState>(), 0);
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_ProcessEvent
 

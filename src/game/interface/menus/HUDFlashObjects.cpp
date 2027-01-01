@@ -249,7 +249,7 @@ public:
     void BSGFxDisplayObjectScopedUpdate_SetVisible(bool abVisible) throw();
     char pad[0x1d0];
 };
-enum ExplosiveIndicatorType { EIT_NONE };
+enum ExplosiveIndicatorType { GRENADE };
 struct HUDExplosiveIndicatorData { ExplosiveIndicatorType IndicatorType; int pad; float AngleToPlayer; };
 struct HUDExplosiveIndicatorDataArray { HUDExplosiveIndicatorData* ActiveExplosivesA_pBuffer; uint32_t ActiveExplosivesA_iAllocSize; uint32_t pad; uint32_t ActiveExplosivesA_iSize; };
 struct FlashExplosiveIndicators {
@@ -317,7 +317,7 @@ extern void BSGFxDisplayObjectScopedUpdate_SetRotation(BSGFxDisplayObjectScopedU
 extern float DEG_TO_RAD_HUDFlashObjects;
 extern float fExplosiveIndicatorScreenRadius_uValue_str;
 
-enum ExplosiveIndicatorType { EIT_GRENADE, EIT_CAR, EIT_MINE };
+enum ExplosiveIndicatorType { GRENADE, DESTRUCTIBLEOBJECT, MINE };
 
 class FlashExplosiveIndicators {
 public:
@@ -341,15 +341,15 @@ void FlashExplosiveIndicators::SingleExplosiveIndicator::OnExplosiveIndicatorAct
   BSGFxDisplayObjectScopedUpdate DisplayInfoUpdaterMineIcon(MineIcon_mc);
   BSGFxDisplayObjectScopedUpdate DisplayInfoUpdaterCarIcon(CarIcon_mc);
   BSGFxDisplayObjectScopedUpdate *pactiveIcon = 0;
-  if (aType == EIT_GRENADE)
+  if (aType == GRENADE)
     pactiveIcon = &DisplayInfoUpdaterGrenadeIcon;
-  else if (aType == EIT_CAR)
+  else if (aType == DESTRUCTIBLEOBJECT)
     pactiveIcon = &DisplayInfoUpdaterCarIcon;
-  else if (aType == EIT_MINE)
+  else if (aType == MINE)
     pactiveIcon = &DisplayInfoUpdaterMineIcon;
-  DisplayInfoUpdaterGrenadeIcon.SetAlpha(aType == EIT_GRENADE ? 100.0f : 0.0f);
-  DisplayInfoUpdaterCarIcon.SetAlpha(aType == EIT_CAR ? 100.0f : 0.0f);
-  DisplayInfoUpdaterMineIcon.SetAlpha(aType == EIT_MINE ? 100.0f : 0.0f);
+  DisplayInfoUpdaterGrenadeIcon.SetAlpha(aType == GRENADE ? 100.0f : 0.0f);
+  DisplayInfoUpdaterCarIcon.SetAlpha(aType == DESTRUCTIBLEOBJECT ? 100.0f : 0.0f);
+  DisplayInfoUpdaterMineIcon.SetAlpha(aType == MINE ? 100.0f : 0.0f);
   if (pactiveIcon) {
     BSGFxDisplayObjectScopedUpdate_SetX(pactiveIcon, -(sinf(DEG_TO_RAD_HUDFlashObjects * afTheta) * fExplosiveIndicatorScreenRadius_uValue_str));
     BSGFxDisplayObjectScopedUpdate_SetY(pactiveIcon, cosf(DEG_TO_RAD_HUDFlashObjects * afTheta) * fExplosiveIndicatorScreenRadius_uValue_str);
@@ -1878,7 +1878,7 @@ namespace ns_BSTValueEventSink_ConditionBoyEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
 
-enum CopyEventDataAction { kCopyOnly = 0, kClearEventReceived = 1, kClearValue = 2 };
+enum CopyEventDataAction { DO_NOT_CLEAR = 0, CLEAR_EVENT_RECEIVED_FLAG = 1, CLEAR_EVENT_VALUE = 2 };
 
 // True when the masked action still carries the flag's bit.
 inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFlag)
@@ -1944,10 +1944,10 @@ BSTValueEventSink<ConditionBoyEvent>::CopyEventData(CopyEventDataAction eActionF
 {
     BSAutoLock<BSSpinLock> lock(DataLock);
     BSTEventValueData result(EventDataStruct);
-    if (IsActionSet(eActionFlag, kClearEventReceived)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_RECEIVED_FLAG)) {
         EventDataStruct.EventReceived = false;
     }
-    if (IsActionSet(eActionFlag, kClearValue)) {
+    if (IsActionSet(eActionFlag, CLEAR_EVENT_VALUE)) {
         EventDataStruct.OptionalValue.Reset();
     }
     return result;

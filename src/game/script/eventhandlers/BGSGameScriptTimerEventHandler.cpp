@@ -1476,8 +1476,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -1687,7 +1687,7 @@ BSContainer::ForEachResult SaveTimerLambda::BGSGameScriptTimerEventHandler_lambd
         bretVal = bretVal && arStorage.Write(apScript->uiTimerID) == BSStorageDefs::kSuccess;
         bretVal = bretVal && arStorage.Write(aSaveLoadInterface.GetSaveHandle(apScript->QHandle())) == BSStorageDefs::kSuccess;
     }
-    return bretVal ? BSContainer::kContinue : BSContainer::kStop;
+    return bretVal ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_90e93878_operator_call
 

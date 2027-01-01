@@ -81,7 +81,7 @@ namespace bnet
     class UgcType
     {
     public:
-        enum UploadStatus { UploadStatus_None = 0 };
+        enum UploadStatus { Initiated = 0 };
     };
 
     template <typename Sig, typename Arg>

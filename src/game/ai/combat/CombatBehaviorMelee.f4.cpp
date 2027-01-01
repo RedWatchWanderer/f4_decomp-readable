@@ -2224,7 +2224,7 @@ class CombatAnimation
 public:
 	enum ANIM
 	{
-		ANIM_4 = 4,
+		STOP_ATTACK = 4,
 		INTERRUPT_ATTACK = 5
 	};
 	static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
@@ -2299,7 +2299,7 @@ void CombatBehaviorAttack::Update()
 		{
 			Timer.SetEndTime(AITimer_fTimer + fCombatContinuousAttackUpdateTime_uValue_str);
 			if (!CombatBehaviorContextChild_GetContext_CombatBehaviorContextMelee()->CheckAttack(*GetAttackerPtr(), *GetTargetPtr(), *pAttackData))
-				CombatAnimation::Execute(spattacker.pObject, CombatAnimation::ANIM_4, ActionInput::Data());
+				CombatAnimation::Execute(spattacker.pObject, CombatAnimation::STOP_ATTACK, ActionInput::Data());
 		}
 		else
 		{

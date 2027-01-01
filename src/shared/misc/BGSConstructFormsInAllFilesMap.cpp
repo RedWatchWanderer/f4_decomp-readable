@@ -1218,7 +1218,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(const UnloadedRefData* apUnloa
 namespace ns_BGSConstructFormsInAllFilesMap_ConstructForms {
 
 namespace BSContainer {
-enum ForEachResult { CONTINUE, STOP };
+enum ForEachResult { Stop, Continue };
 }
 
 // The array type with its iteration helpers.
@@ -1750,7 +1750,7 @@ struct BSTArray_ForEach : BSTArrayHeapAllocator {
     T* end() { return base.size == 0 ? 0 : (T*)data + base.size; }
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class BGSConstructedForms {
 public:
@@ -1767,7 +1767,7 @@ void BGSConstructedForms::ForEach<BSContainer::ForEachResult (const ConstructFor
         ConstructFormData* it = arr.begin();
         ConstructFormData* last = arr.end();
         for (; it != last; ++it) {
-            if (arFunctor(*it) != BSContainer::kContinue)
+            if (arFunctor(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -1889,8 +1889,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1899,7 +1899,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1949,7 +1949,7 @@ struct ConstructFormsFunctor {
     {
         BGSConstructFormsInFileMap* fileMap = map;
         fileMap->ConstructForms(file->GetThreadSafeFile(0x4000), forms);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSConstructedForms* forms;
@@ -1975,8 +1975,8 @@ void FileMapTable::BSTScatterTableBase_ForEachImpl_TESFile<ConstructFormsFunctor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2011,8 +2011,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2021,7 +2021,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2077,7 +2077,7 @@ struct GetFlagFunctor {
     BSContainer::ForEachResult operator()(uint32_t& id, BGSConstructCellSubBlocksMap*& subBlocks)
     {
         subBlocks->cells.BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap(*this);
-        return bFound ? BSContainer::kStop : BSContainer::kContinue;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     uint32_t uiFlags;
@@ -2104,8 +2104,8 @@ void SubBlockTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult eresult = BSContainer::kContinue;
-    while (entry != stop && eresult == BSContainer::kContinue) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    while (entry != stop && eresult == BSContainer::Continue) {
         eresult = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2140,8 +2140,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2150,7 +2150,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2194,8 +2194,8 @@ public:
             }
         }
         Entry* stop = entries ? entries + capacity : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        while (entry != stop && result == BSContainer::kContinue) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        while (entry != stop && result == BSContainer::Continue) {
             result = functor(entry->key, entry->value);
             do {
                 ++entry;
@@ -2243,13 +2243,13 @@ struct GetFlagFunctor {
     BSContainer::ForEachResult operator()(uint32_t id, BGSConstructCellsMap* cells)
     {
         cells->forms.ForEachImpl(*this);
-        return found ? BSContainer::kStop : BSContainer::kContinue;
+        return found ? BSContainer::Stop : BSContainer::Continue;
     }
 
     BSContainer::ForEachResult operator()(uint32_t id, BGSConstructFormsMap* forms)
     {
         found = (flag & forms->flags) != 0;
-        return found ? BSContainer::kStop : BSContainer::kContinue;
+        return found ? BSContainer::Stop : BSContainer::Continue;
     }
 
     uint32_t flag;
@@ -2276,8 +2276,8 @@ void CellsTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap<GetFlagFun
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2312,8 +2312,8 @@ inline MemoryManager& GetMemoryManager()
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2322,7 +2322,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2361,7 +2361,7 @@ struct GetFlagFunctor {
     BSContainer::ForEachResult operator()(uint32_t& fileIndex, BGSConstructFormsMap*& map)
     {
         found = (map->iFlags & mask) != 0;
-        return found ? BSContainer::kStop : BSContainer::kContinue;
+        return found ? BSContainer::Stop : BSContainer::Continue;
     }
 
     uint32_t mask;
@@ -2388,8 +2388,8 @@ void ConstructFormsTable::BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap<G
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;

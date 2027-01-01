@@ -4864,7 +4864,7 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueNodeDetach(TaskQueueInterface*, NiAVObject*);
 
 namespace BSVisit {
-    enum BSVisitControl { Continue = 0, Stop = 1, Skip = 2 };
+    enum BSVisitControl { Continue = 0, Stop = 1, SkipChildren = 2 };
 
     template <class T>
     BSVisitControl TraverseScenegraphNodes(NiAVObject* ap3D, const T& visitor);
@@ -4893,7 +4893,7 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphNodes<lambda_81b9bb6342bd67f5
         NiNode* pnode = ap3D->IsNode();
         if (pnode) {
             result = visitor(pnode);
-            if (result == Skip) {
+            if (result == SkipChildren) {
                 result = Continue;
             } else {
                 unsigned int icount = pnode->m_kChildren_m_usSize;

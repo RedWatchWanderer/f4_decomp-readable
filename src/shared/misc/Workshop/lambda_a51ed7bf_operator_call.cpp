@@ -356,16 +356,16 @@ namespace Workshop
     enum AssignmentCategory : char
     {
         UNASSIGNED = 0,
-        FAMILY = 1,
-        FOOD = 2,
-        SAFETY = 3,
-        PROVISIONER = 4,
-        SCAVENGER = 5,
-        VENDOR_GENERAL = 6,
-        VENDOR_CLINIC = 7,
-        VENDOR_CLOTHING = 8,
-        VENDOR_ARMOR = 9,
-        VENDOR_WEAPONS = 10,
+        FOOD = 1,
+        SAFETY = 2,
+        PROVISIONER = 3,
+        SCAVENGER = 4,
+        VENDOR_GENERAL = 5,
+        VENDOR_CLINIC = 6,
+        VENDOR_CLOTHING = 7,
+        VENDOR_ARMOR = 8,
+        VENDOR_WEAPONS = 9,
+        VENDOR_BAR = 10,
         MISCELLANEOUS = 11,
         COUNT = 12
     };

@@ -89,7 +89,7 @@ public:
 
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -213,7 +213,7 @@ Actor::ProcessEvent(const bhkNonSupportContactEvent &arEventC,
   TESActionData actionData(ActionInput::Normal, this, defaults.objects[137], 0,
                            ActionInput::Data(0));
   actionData.DoIt();
-  return kContinue;
+  return Continue;
 }
 }   // namespace ns_Actor_ProcessEvent_bhkNonSupportContactEvent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

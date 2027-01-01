@@ -856,9 +856,9 @@ namespace BSRandom
 enum TIMER
 {
     TIMER_NONE = 0,
-    TIMER_CONTROLLER = 1,             // the combat controller's own blackboard
+    TIMER_PERSONAL = 1,             // the combat controller's own blackboard
     TIMER_GROUP = 2,                  // its combat group's blackboard
-    TIMER_CONTROLLER_AND_GROUP = 3
+    TIMER_BOTH = 3
 };
 
 // src: one entry of a combat blackboard (the key of CombatBlackboard::Set, 0x1409bb070)
@@ -962,12 +962,12 @@ void CombatDialogueManager::SetDialogueTimer(CombatController* apCombatControlle
             // a time that is not positive asks for a random one between the topic's limits
             const float ftime = !(afTime >= 0.0f) ? BSRandom::Float(apTopicData->pTimeMinSetting->uValue.f, apTopicData->pTimeMaxSetting->uValue.f) : afTime;
 
-            if (etimer == TIMER_CONTROLLER || etimer == TIMER_CONTROLLER_AND_GROUP)
+            if (etimer == TIMER_PERSONAL || etimer == TIMER_BOTH)
             {
                 StartBlackboardTimer(apCombatController->pCombatBlackboard, *apTopicData->pTimerKey, ftime);
             }
 
-            if (etimer == TIMER_GROUP || etimer == TIMER_CONTROLLER_AND_GROUP)
+            if (etimer == TIMER_GROUP || etimer == TIMER_BOTH)
             {
                 StartBlackboardTimer(apCombatController->pCombatGroup->pCombatBlackboard, *apTopicData->pTimerKey, ftime);
             }

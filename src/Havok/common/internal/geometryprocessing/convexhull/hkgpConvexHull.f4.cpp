@@ -581,8 +581,8 @@ class hkgpConvexHull : public hkReferencedObject
 public:
     enum Inputs
     {
-        SOURCE,
-        INTERNAL
+        SOURCE_VERTICES,
+        INTERNAL_VERTICES
     };
 
     struct HullVertex
@@ -638,7 +638,7 @@ __forceinline hkVector4 hkgpConvexHull::getPosition(const HullVertex* vertex) co
 // src: PC_PDB_2019 0x14181b350
 void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int material, bool planarTwoSided) const
 {
-    const bool useSource = inputs == SOURCE;
+    const bool useSource = inputs == SOURCE_VERTICES;
     switch (m_data->m_dimensions) {
     case 3: {
         const int firstVertex = geometry.m_vertices.getSize();

@@ -1784,7 +1784,7 @@ BSResource::ErrorCode Manager::LoadChunks(NiTexture *apTexure,
 namespace ns_BSTextureStreamer_Manager_ProcessEvent_RegisteredEvent {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-enum BSEventNotifyControl { kContinue };
+enum BSEventNotifyControl { Continue };
 namespace BSResource {
 class Stream;
 }
@@ -2024,7 +2024,7 @@ BSEventNotifyControl Manager::ProcessEvent(const RegisteredEvent &arEvt, BSTEven
             BSTextureIndex_Index_AddDataFile(&index, arEvt.Reader.spStream, arEvt.NameID, static_cast<unsigned char>(file));
         arEvt.Reader.Reset();
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_BSTextureStreamer_Manager_ProcessEvent_RegisteredEvent
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

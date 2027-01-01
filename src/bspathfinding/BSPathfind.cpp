@@ -1130,14 +1130,14 @@ struct BSFastNavmeshEdgeHandle;
 // extra information of a navmesh edge
 enum EDGE_EXTRA_INFO_TYPE
 {
-    EDGE_EXTRA_INFO_UNKNOWN_M1 = -1,
-    EDGE_EXTRA_INFO_UNKNOWN_0 = 0
+    EIT_INVALID = -1,
+    EIT_PORTAL = 0
 };
 
 // tells the ray cast of BSPathing::CheckTangents whether it may cross an edge: only edges of type -1 or 0
 bool TangentScalerEdgeTraversalFunctor(BSFastNavmeshEdgeLocation& location, BSFastNavmeshEdgeHandle& handle, EDGE_EXTRA_INFO_TYPE aEdgeType)
 {
-    return aEdgeType == EDGE_EXTRA_INFO_UNKNOWN_M1 || aEdgeType == EDGE_EXTRA_INFO_UNKNOWN_0;
+    return aEdgeType == EIT_INVALID || aEdgeType == EIT_PORTAL;
 }
 }   // namespace ns_TangentScalerEdgeTraversalFunctor
 
@@ -1660,7 +1660,7 @@ struct BSFastNavmeshEdgeHandle;
 
 // The kind of extra information an edge carries; -1 when it has none.  src: modding community (Buffout 4 PDB)
 enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1
+    EIT_INVALID = -1
 };
 
 // A navmesh of one cell.  src: RTTI
@@ -1764,7 +1764,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (!bres) {
                 break;
             }
-            if (edgeType != EDGE_EXTRA_INFO_NONE) {
+            if (edgeType != EIT_INVALID) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
                 bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);
@@ -1844,7 +1844,7 @@ struct BSFastNavmeshEdgeHandle;
 
 // The kind of extra information an edge carries; -1 when it has none.  src: modding community (Buffout 4 PDB)
 enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1
+    EIT_INVALID = -1
 };
 
 // A navmesh of one cell.  src: RTTI
@@ -1974,7 +1974,7 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& arFindMatchingEdgeFunctor, Travers
             if (!bres) {
                 break;
             }
-            if (edgeType != EDGE_EXTRA_INFO_NONE) {
+            if (edgeType != EIT_INVALID) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
                 bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);
@@ -2045,8 +2045,8 @@ static const float fEdgeNudge = 0.01f;
 enum EDGE_EXTRA_INFO_TYPE
 {
     EDGE_EXTRA_INFO_NONE = -1,
-    EDGE_EXTRA_INFO_PORTAL = 0,
-    EDGE_EXTRA_INFO_LEDGE = 1
+    EIT_PORTAL = 0,
+    EIT_LEDGE_UP = 1
 };
 
 struct BSNavmeshTriangle
@@ -2130,7 +2130,7 @@ struct EdgeFilterFunctor_NoLedgesNoWater
         bool bAllowBit0 = ((ucFlags >> 4) & 1) == 0;
         bool bAllowBit4 = ((ucFlags >> 3) & 1) != 0;
 
-        if (aeType != EDGE_EXTRA_INFO_NONE && aeType != EDGE_EXTRA_INFO_PORTAL)
+        if (aeType != EDGE_EXTRA_INFO_NONE && aeType != EIT_PORTAL)
             return false;
         if (bFromBlocked || bToBlocked)
             return false;
@@ -2170,7 +2170,7 @@ struct EdgeTraversal3FunctorWrapper
     {
         bool bResult = (*pFilter)(arEdge, arMatch, aeType) && (*pAddNode)(arEdge, arMatch, aeType) && (*pLineOfSight)(arEdge, arMatch);
         if (bResult)
-            bResult = aeType != EDGE_EXTRA_INFO_LEDGE;
+            bResult = aeType != EIT_LEDGE_UP;
         return bResult;
     }
 };
@@ -4337,9 +4337,9 @@ struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle {
 };
 
 enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1,            // reasoned names
-    EDGE_EXTRA_INFO_PORTAL = 0,
-    EDGE_EXTRA_INFO_LEDGE_UP = 1
+    EIT_INVALID = -1,            // reasoned names
+    EIT_PORTAL = 0,
+    EIT_LEDGE_UP = 1
 };
 
 namespace {
@@ -4373,7 +4373,7 @@ bool EdgeFilterFunctor_NoLedgesNoWater::operator()(const BSFastNavmeshEdgeLocati
     const bool bDestWater = pDestTri->bWater;
     const bool bAllowsWater = bAllowWater;
 
-    if (aEdgeType != EDGE_EXTRA_INFO_NONE && aEdgeType != EDGE_EXTRA_INFO_PORTAL)
+    if (aEdgeType != EIT_INVALID && aEdgeType != EIT_PORTAL)
         return false;
     if (bSourceLedge || bDestLedge)
         return false;

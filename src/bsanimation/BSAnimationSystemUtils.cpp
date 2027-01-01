@@ -769,8 +769,8 @@ namespace ns_AnimationFileListener_ProcessEvent {
 // src: PDB 1.10.155 - the sink's answer to an event: carry on, or stop the notification.
 enum BSEventNotifyControl
 {
-    BSEventNotifyControl_kContinue = 0,
-    BSEventNotifyControl_kStop = 1
+    Continue = 0,
+    Stop = 1
 };
 
 
@@ -917,7 +917,7 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
             bcheckArchive = _stricmp(&arEvt.pNameText[archiveNameLength - suffixLength], DLCArchiveNameSuffixS_uValue_str) == 0;
     }
     if (!bcheckArchive)
-        return BSEventNotifyControl_kContinue;
+        return Continue;
 
     for (const char* pEntry = arEvt.Reader.QCurrentString();
          arEvt.Reader.QCurrentStringLength() != 0;
@@ -961,7 +961,7 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
         arEvt.Reader.NextString();
     }
 
-    return BSEventNotifyControl_kContinue;
+    return Continue;
 }
 }   // namespace ns_AnimationFileListener_ProcessEvent
 

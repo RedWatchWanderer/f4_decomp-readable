@@ -271,7 +271,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -908,7 +908,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -1042,7 +1042,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 struct AsyncOp {
@@ -1396,7 +1396,7 @@ bnet_AsyncOperationProxy bnet_Account_UnlinkAccount(void* apAccount, const int& 
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -1609,7 +1609,7 @@ bnet_AsyncOperationProxy bnet_Account_UnlinkAccount(void* apAccount, const int& 
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -1822,7 +1822,7 @@ bnet_AsyncOperationProxy bnet_Account_UnlinkAccount(void* apAccount, const int& 
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSAsyncRequestBase {
 public:
@@ -1937,7 +1937,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -2090,7 +2090,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -2236,7 +2236,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -2750,7 +2750,7 @@ extern void bnet_impl_Observer_Release(void* op);
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+enum BNetResult : int32_t { BNET_SUCCESS = 0 };
 typedef std::function<void(BNetResult, uint64_t)> Func;
 
 struct AsyncOp {
@@ -2887,7 +2887,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+enum BNetResult { BNET_SUCCESS = 0 };
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -3302,7 +3302,7 @@ namespace BSPlatform
 {
     enum BNetResult
     {
-        BNET_RESULT_OK = 0
+        BNET_SUCCESS = 0
     };
 
     BNetResult GetBNetResult(bnet::BNetError aeError);
@@ -3382,7 +3382,7 @@ namespace BSPlatform
                 BNetResult eresult = GetBNetResult(aeErrorCode);
                 const char* pEmailAddress = "";
                 const char* pCountryCode = "";
-                if (eresult == BNET_RESULT_OK && aupResult) {
+                if (eresult == BNET_SUCCESS && aupResult) {
                     pEmailAddress = aupResult->m_email.c_str();
                     bnet::Optional<bnet::Country, true> country = aupResult->GetCountry();
                     if (country.m_hasData)
@@ -3439,7 +3439,7 @@ namespace BSPlatform
 // src: PC_PDB_2019 0x1425b6890
 enum BNetResult
 {
-    kBNetResultNone = 0
+    BNET_SUCCESS = 0
 };
 
 // src: PC_PDB_2019 0x1425b6890
@@ -3517,7 +3517,7 @@ class HttpResponseInfo;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResultNone };
+enum BNetResult { BNET_SUCCESS };
 
 class BSAsyncRequestBase
 {
@@ -3658,7 +3658,7 @@ void BSBNetAccountManager::OnLinkAccount(uint64_t aOperationId, void* aspResult,
 namespace ns_BSPlatform_BSBNetAccountManager_OnUnlinkAccount {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -3722,7 +3722,7 @@ namespace BSPlatform
 {
     enum BNetResult
     {
-        kSuccess = 0
+        BNET_SUCCESS = 0
     };
 
     // src: RTTI
@@ -3774,7 +3774,7 @@ void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyLink(unsigned
     {
         BSPlatform::BNetResult eresult;
         if (!aeErrorCode)
-            eresult = abResult ? BSPlatform::kSuccess : static_cast<BSPlatform::BNetResult>(::BSPlatform::BNET_ACCOUNT_NOT_LINKED);
+            eresult = abResult ? BSPlatform::BNET_SUCCESS : static_cast<BSPlatform::BNetResult>(::BSPlatform::BNET_ACCOUNT_NOT_LINKED);
         else
             eresult = BSPlatform_GetBNetResult(aeErrorCode);
         if (prequest->callback)
@@ -3788,7 +3788,7 @@ void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyLink(unsigned
 namespace ns_BSPlatform_BSBNetAccountManager_OnAddFingerprint {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    enum BNetResult { BNET_SUCCESS = 0 };
 }
 
 // A request object the game's network layer holds until its callback runs.
