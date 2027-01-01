@@ -484,7 +484,7 @@ void init_autoRegisterPathingRequestRotate()
 
 // @f4 0x142bbe5c0
 namespace ns_atexit_autoRegisterPathingRequestRotate {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestRotate'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestRotate;

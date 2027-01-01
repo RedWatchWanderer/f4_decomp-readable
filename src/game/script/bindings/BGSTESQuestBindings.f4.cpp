@@ -1354,7 +1354,11 @@ struct Self_14144bf30;
 struct Return_14144bf30;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14144bf30;
-struct VirtualMachine_14144bf30;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1404,7 +1408,7 @@ typedef void* (*CreateVariable_14144bf30)(void* apResult, void* apValue, void* a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(BSScript_Variable& arSelf,
 	Return_14144bf30* (*apStub)(IVirtualMachine_14144bf30*, unsigned int, Self_14144bf30*, unsigned int), unsigned int p1,
-	VirtualMachine_14144bf30* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14144bf30* self = reinterpret_cast<Self_14144bf30*>(BSScript_TypeTraits_TESQuest_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;

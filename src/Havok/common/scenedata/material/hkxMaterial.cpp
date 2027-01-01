@@ -115,7 +115,7 @@ hkBool hkxMaterial::hasProperty(int key) const
 
 // @f4 0x141ab6630
 struct Object;
-struct Object2;
+struct hkxMaterial_TextureStage;
 
 struct Object
 {
@@ -124,7 +124,7 @@ struct Object
     int m_tcoordChannel; // +0xc
 };
 
-struct Object2
+struct hkxMaterial_TextureStage
 {
     void* m_texture; // +0x0
     int m_usageHint; // +0x8
@@ -165,7 +165,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkxMaterial_TextureStage_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkxMaterial_TextureStage_operator_assign(hkxMaterial_TextureStage* apArg1, Object* apArg2)
 {
     if (apArg1 != (void*)apArg2)
     {

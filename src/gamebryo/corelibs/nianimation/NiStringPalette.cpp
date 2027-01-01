@@ -213,7 +213,7 @@ NiStringPalette* NiStringPalette_CreateObject()
 }   // namespace ns_NiStringPalette_CreateObject
 
 // @f4 0x141c466a0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:27
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiStringPalette::Create
 void NiStringPalette_CreateObject();
 
 void CreateNS_NiStringPalette_Create(void)

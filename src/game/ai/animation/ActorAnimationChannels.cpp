@@ -2357,7 +2357,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142be6ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels()
 {
@@ -2366,7 +2366,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimat
 
 // @f4 0x142be6eb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels()
 {
@@ -2375,7 +2375,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimati
 
 // @f4 0x142be6ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels()
 {
@@ -2384,7 +2384,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationCha
 
 // @f4 0x142be6ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels()
 {

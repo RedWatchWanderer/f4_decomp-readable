@@ -429,7 +429,7 @@ void init_autoRegisterMovementMessageBlocked()
 
 // @f4 0x142c03190
 namespace ns_atexit_autoRegisterMovementMessageBlocked {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageBlocked'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageBlocked;

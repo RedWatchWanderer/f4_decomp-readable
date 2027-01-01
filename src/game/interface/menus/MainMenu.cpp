@@ -1170,7 +1170,7 @@ void MainMenu::ShowEngagementPrompt()
 
 // @f4 0x1412a2d30  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1181,7 +1181,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int MainMenu_lambda_27ab0f2e_operator_call(void* self, Closable21e* apAlias)
+int MainMenu_lambda_27ab0f2e_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -3630,7 +3630,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct MainMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: MainMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MainMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4952,7 +4952,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142acdb20  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5286,7 +5286,7 @@ void init_bhkConvert_vHk2BSScaleSC_MainMenu()
 // @f4 0x142bf47c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5301,7 +5301,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf4820
 namespace ns_atexit_MainMenu_LaunchDurangoUserSignIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::LaunchDurangoUserSignIn'
 
 extern char MainMenu_LaunchDurangoUserSignIn;
 void BSFixedString_dtor(void *object);
@@ -5311,7 +5311,7 @@ void atexit_MainMenu_LaunchDurangoUserSignIn() { BSFixedString_dtor(&MainMenu_La
 
 // @f4 0x142bf4830
 namespace ns_atexit_MainMenu_LoadSaveListFinishedFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::LoadSaveListFinishedFS'
 
 extern char MainMenu_LoadSaveListFinishedFS;
 void BSFixedString_dtor(void *object);
@@ -5321,7 +5321,7 @@ void atexit_MainMenu_LoadSaveListFinishedFS() { BSFixedString_dtor(&MainMenu_Loa
 
 // @f4 0x142bf4870
 namespace ns_atexit_MainMenu_RefreshUserNameAndIconFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::RefreshUserNameAndIconFS'
 
 extern char MainMenu_RefreshUserNameAndIconFS;
 void BSFixedString_dtor(void *object);
@@ -5331,7 +5331,7 @@ void atexit_MainMenu_RefreshUserNameAndIconFS() { BSFixedString_dtor(&MainMenu_R
 
 // @f4 0x142bf4880
 namespace ns_atexit_MainMenu_UserSignEventFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::UserSignEventFS'
 
 extern char MainMenu_UserSignEventFS;
 void BSFixedString_dtor(void *object);
@@ -5341,7 +5341,7 @@ void atexit_MainMenu_UserSignEventFS() { BSFixedString_dtor(&MainMenu_UserSignEv
 
 // @f4 0x142bf4890
 namespace ns_atexit_MainMenu_ValidateUserFinishedFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::ValidateUserFinishedFS'
 
 extern char MainMenu_ValidateUserFinishedFS;
 void BSFixedString_dtor(void *object);
@@ -5536,7 +5536,7 @@ void atexit_LoginFunctions_strLastUsername()
 }   // namespace ns_atexit_LoginFunctions_strLastUsername
 
 // @f4 0x142bf4e10
-// Same code as 0x142b43e00 (matched). Original name unknown.
+// Same code as 0x142b43e00 (matched). Original: dynamic atexit destructor for 'nsMainMenu::strMainMenuMusicFilename'
 
 extern uint64_t nsMainMenu_strMainMenuMusicFilename_pString;
 

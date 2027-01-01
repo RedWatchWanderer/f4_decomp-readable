@@ -16,9 +16,6 @@
 #include <cstdint>
 #include <stdint.h>
 #include "shared/ArrayCount.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/ScatterTable.h"
 #include "NiPointer.h"
 #include "types/BSNavmeshObstacleData.h"
@@ -32,6 +29,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x14255b100  bspathfinding/BSNavmeshObstacleCutter.cpp:117
 namespace ns_BSNavmeshObstacleCutter_ctor {
@@ -1014,6 +1012,7 @@ void BSNavmeshObstacleCutter::AddCoverToEdge(BSNavmesh& arNavmesh, unsigned shor
 
 // @f4 0x14255e680  bspathfinding/BSNavmeshObstacleCutter.cpp:579
 namespace ns_BSNavmeshObstacleCutter_SetEdge {
+struct BSTScatterTableDefaultKVStorage {};
 class BSNavmesh;
 struct BSNavmeshVertex;
 
@@ -1527,6 +1526,7 @@ int BSNavmeshObstacleCutter_lambda_20d549fb_operator_call(Object* apArg1, unsign
 
 // @f4 0x142560070  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x142560070
 
 class BSNavmeshObstacleData {
@@ -1816,6 +1816,8 @@ unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSor
 
 // @f4 0x142560300  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_20d549fb {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 
 namespace BSCRC32 {
@@ -2230,100 +2232,15 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ad760492<Update
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ad760492
 
 // @f4 0x1425605e0  bscore/BSTScatterTable.h:342
-unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
-{
-    __int64 v1003;
-    __int64 v1004;
-    unsigned int v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1001;
-    __int64 v1010;
-    unsigned int v1011;
-    unsigned int v1012;
-    __int64 t2;
-    __int64 t3;
-    v1003 = (unsigned int)((unsigned int)0);
-    v1004 = (__int64)((__int64)(self));
-    if ((__int64)(apTable) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
-        v1006 = (unsigned int)((unsigned int)(auiHashValue));
-        v1007 = (unsigned int)(v1005 - (unsigned int)1);
-        v1008 = (__int64)(v1007 & v1006);
-        t2 = (__int64)(v1008 << (int)2);
-        v1009 = (__int64)(v1008 + t2);
-        t3 = (__int64)(v1009 << (int)3);
-        v1001 = (__int64)((__int64)(apTable) + t3);
-        if (v1001 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
-                while (true) {
-                    if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
-                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(aKey)) + 8));
-                        if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
-                            if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
-                                v1003 = v1001;
-                                break;
-                            }
-                        }
-                    }
-                    v1001 = (__int64)(*(__int64*)((char*)(v1001) + 32));
-                    if (v1001 == (__int64)0) break;
-                    if (v1001 == (__int64)*(__int64*)((char*)(v1004) + 16)) break;
-                }
-            }
-        }
-    }
-    return (unsigned char)(v1003 != (__int64)0);
-}
+template bool BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableKernel::GetAt(const BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableEntry*, unsigned int, const BSNavmeshEdgeHandle&, BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x142560660  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (uisize != 0) {
-            --uisize;
-            if (*reinterpret_cast<void* const*>(table + 32) != nullptr) {
-                aFunctor(table, table + 24);
-                *reinterpret_cast<void**>(table + 32) = nullptr;
-            }
-            table += 40;
-        }
-        if (abFreeMemory) {
-            HeapFree(*reinterpret_cast<void**>(self + 0x20));
-            *reinterpret_cast<uint32_t*>(self + 4) = 0;
-            *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        }
-    } else {
-        *reinterpret_cast<uint32_t*>(self + 4) = 0;
-    }
-    uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-    *reinterpret_cast<uint32_t*>(self + 8) = cap;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle
+template void BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableBase::KillTable(void (&)(const BSNavmeshEdgeHandle&, const unsigned short&), bool);
 
 // @f4 0x142560720  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 struct BSNavmeshInfo {
     unsigned int NavMeshID;
 };
@@ -2441,6 +2358,8 @@ bool Kernel::SetAt<Kernel::NoOpPreviousValueFunctor>(Entry *apTable, unsigned in
 
 // @f4 0x1425608e0  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 struct BSNavmeshInfo {
     unsigned int NavMeshID;
 };
@@ -2972,55 +2891,7 @@ void PortalEdgeSwapArray::BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_dtor
 
 // @f4 0x142561190  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSNavmeshEdgeHandle {
-struct BSTScatterTableEntry_BSNavmeshEdgeHandle;
-struct BSTScatterTableBase   // the members used here
-{
-    char pad00[0x4];
-    unsigned int uiSize;   // 0x04
-    unsigned int uiFree;   // 0x08
-    unsigned int uiLastFree;   // 0x0c
-    char pad10[0x10];
-    BSTScatterTableEntry_BSNavmeshEdgeHandle* pTable;   // 0x20
-};
-
-extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle(void* entry, void* val);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
-}
-
-void BSTScatterTableBase_dtor_BSNavmeshEdgeHandle(BSTScatterTableBase* self)
-{
-    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
-    if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
-            if (*reinterpret_cast<void**>(entries + 32)) {
-                BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle(entries, entries + 24);
-                *reinterpret_cast<void**>(entries + 32) = nullptr;
-            }
-            entries += 40;
-        }
-        void* buf = self->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->pTable = nullptr;
-        self->uiLastFree = 0;
-    } else {
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSNavmeshEdgeHandle
+template BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x142561290
 namespace ns_BSNavmeshObstacleUndoData_dtor {
@@ -3169,25 +3040,7 @@ void* BSNavmeshObstacleUndoData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSNavmeshObstacleUndoData_scalar_deleting_dtor
 
 // @f4 0x142561540  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshEdgeHandle {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshEdgeHandle(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 40;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshEdgeHandle
+template BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1425615d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear {
@@ -3207,20 +3060,11 @@ template void BSTArray<ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_Clear::P
 
 // @f4 0x142561660  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142561700  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
@@ -3294,45 +3138,7 @@ template class BSTScatterTableKernel<BSNavmeshEdgeHandle, unsigned short>;
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x142561770  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle {
-// Scatter-table free slot search: walks the free offset backwards around the power-of-two table until it finds an
-// entry with no chain link, and takes it from the free count.
-
-struct BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short
-{
-	uint64_t Key_pNavMeshInfo;                   // 00
-	uint64_t value0;                // 08
-	uint64_t value1;                // 10
-	uint64_t value2;                // 18
-	BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* pNext;    // 20
-};
-
-struct BSTScatterTableKernel
-{
-	BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle(BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* a_entries);
-
-	uint32_t unk00;       // 00
-	uint32_t uiSize;    // 04
-	uint32_t uiFree;   // 08
-	uint32_t uiLastFree;  // 0C
-};
-
-BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle(BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* apTable)
-{
-	BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* presult = 0;
-	if (uiFree) {
-		uint32_t mask = uiSize - 1;
-		do {
-			uiLastFree = (uiLastFree - 1) & mask;
-			BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short* pentry = apTable + uiLastFree;
-			if (!pentry->pNext)
-				presult = pentry;
-		} while (!presult);
-		--uiFree;
-	}
-	return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle
+template BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableEntry* BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableEntry*);
 
 // @f4 0x142561860  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve {
@@ -3390,15 +3196,18 @@ struct ObstacleCoverEdgeSegment {
 template bool BSTArray<ns_BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment::ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1425619c0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle
+template void BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableKernel::NoOpFunctor(const BSNavmeshEdgeHandle&, const unsigned short&);
 
 // @f4 0x1425619d0  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_BSNavmeshEdgeHandle {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 struct BSNavmeshTriHandle {
     uint32_t* pNavmesh;
     uint16_t iTriIndex;
@@ -3465,55 +3274,7 @@ bool BSTHashMapBase<BSTHashMapTraits<BSNavmeshEdgeHandle, unsigned short,
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSNavmeshEdgeHandle
 
 // @f4 0x142561a00  bscore/BSTScatterTable.h:360
-unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
-{
-    __int64 v1003;
-    __int64 v1004;
-    unsigned int v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1001;
-    __int64 v1010;
-    unsigned int v1011;
-    unsigned int v1012;
-    __int64 t2;
-    __int64 t3;
-    v1003 = (unsigned int)((unsigned int)0);
-    v1004 = (__int64)((__int64)(self));
-    if ((__int64)(apTable) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
-        v1006 = (unsigned int)((unsigned int)(auiHashValue));
-        v1007 = (unsigned int)(v1005 - (unsigned int)1);
-        v1008 = (__int64)(v1007 & v1006);
-        t2 = (__int64)(v1008 << (int)2);
-        v1009 = (__int64)(v1008 + t2);
-        t3 = (__int64)(v1009 << (int)3);
-        v1001 = (__int64)((__int64)(apTable) + t3);
-        if (v1001 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
-                while (true) {
-                    if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
-                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(aKey)) + 8));
-                        if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
-                            if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
-                                v1003 = v1001;
-                                break;
-                            }
-                        }
-                    }
-                    v1001 = (__int64)(*(__int64*)((char*)(v1001) + 32));
-                    if (v1001 == (__int64)0) break;
-                    if (v1001 == (__int64)*(__int64*)((char*)(v1004) + 16)) break;
-                }
-            }
-        }
-    }
-    return (unsigned char)(v1003 != (__int64)0);
-}
+template bool BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableKernel::QContainsKey(const BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>::TableEntry*, unsigned int, const BSNavmeshEdgeHandle&) const;
 
 // @f4 0x142561b40  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle {

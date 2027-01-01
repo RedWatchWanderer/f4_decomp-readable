@@ -83,7 +83,7 @@ int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, BGSBaseAlias
 
 // @f4 0x1404da6d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -94,7 +94,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* apAlias)
+int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -270,21 +270,21 @@ bool CompareRefFilteredEditorLocations(TESObjectREFR* apRef, TESObjectREFR* apCo
 // @f4 0x1404db0e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:7936
 namespace ns_CompareRefFilteredCurrentLocations {
 struct ActorBase;
-struct ActorData;
+struct BGSLocation;
 struct Group;
 
-ActorData* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
-Group* BGSLocation_FindLocationWithKeyword(ActorData* a_data, void* a_key);   // the group for a key
+BGSLocation* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
+Group* BGSLocation_FindLocationWithKeyword(BGSLocation* a_data, void* a_key);   // the group for a key
 
 // src: reasoned - true when both actors resolve to the same group for a_key.
 bool CompareRefFilteredCurrentLocations(ActorBase* apRef, ActorBase* apCompRef, void* apFilter)
 {
 	if (apRef && apCompRef) {
-		ActorData* firstData = TESObjectREFR_GetCurrentLocation(apRef);
+		BGSLocation* firstData = TESObjectREFR_GetCurrentLocation(apRef);
 		if (firstData) {
 			Group* group = BGSLocation_FindLocationWithKeyword(firstData, apFilter);
 			if (group) {
-				ActorData* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
+				BGSLocation* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
 				if (secondData)
 					return group == BGSLocation_FindLocationWithKeyword(secondData, apFilter);
 			}
@@ -1211,7 +1211,7 @@ void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* arFu
 
 // @f4 0x1404dc7a0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b1f4adc9 {
-struct EntryOwner;
+struct AIProcess;
 struct EntryArray;
 struct ConditionContext;
 
@@ -1242,12 +1242,12 @@ struct BSSpinLock
     }
 };
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner);
-EntryArray* AIProcess_GetEquippedItemArray(EntryOwner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+EntryArray* AIProcess_GetEquippedItemArray(AIProcess* owner);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 int32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(EntryArray* entries, const EntryCondition& condition);
 
-int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t aeFormType, ConditionContext& arFunctor)
+int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(AIProcess* owner, uint8_t aeFormType, ConditionContext& arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock)
@@ -2962,7 +2962,7 @@ unsigned ActorState::GetFlyState() const
 
 // @f4 0x1404ddfa0  game/ai/ActorState.h:45
 namespace ns_ActorState_GetFlying {
-// Same code as 0x140dc3af0 (matched). Original name unknown.
+// Same code as 0x140dc3af0 (matched). Original: ActorState::GetFlying
 
 
 extern "C" bool ActorState_GetFlying(TargetStruct* self)
@@ -4228,12 +4228,14 @@ public:
   virtual ~NiRefObject();
   long refCount;
 };
-struct CapturedNiPointer {
+namespace BSScript {
+struct Object {
   uint64_t unknown00;
   NiRefObject *value;
 };
+}
 // src: reasoned assignment of a captured intrusive reference.
-void AssignCapturedNiPointer(const CapturedNiPointer *capture,
+void AssignCapturedNiPointer(const BSScript::Object *capture,
                              NiRefObject **arType) {
   NiRefObject *value = capture->value;
   NiRefObject *previous = *arType;
@@ -5265,7 +5267,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5274,7 +5276,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions
 
@@ -5291,7 +5293,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESConditionFunctions {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5519,10 +5521,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions {
 extern float fHk2BSScaleSC_TESConditionFunctions;
 extern float fBS2HkScaleSC_TESConditionFunctions;
 
-float init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions()
+void init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions()
 {
     fBS2HkScaleSC_TESConditionFunctions = 1.0f / fHk2BSScaleSC_TESConditionFunctions;
-    return 1.0f / fHk2BSScaleSC_TESConditionFunctions;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions
 
@@ -5667,7 +5668,7 @@ extern "C" float vBS2HkScaleSC_TESConditionFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESConditionFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESConditionFunctions;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESConditionFunctions()
 {
     float v = fBS2HkScaleSC_TESConditionFunctions;
@@ -5684,7 +5685,7 @@ extern "C" float vHk2BSScaleSC_TESConditionFunctions;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESConditionFunctions;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESConditionFunctions;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESConditionFunctions()
 {
     float v = fHk2BSScaleSC_TESConditionFunctions;
@@ -5718,7 +5719,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b6c220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionFunctions()
 {
@@ -5727,7 +5728,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditio
 
 // @f4 0x142b6c230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionFunctions()
 {
@@ -5736,7 +5737,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCo
 
 // @f4 0x142b6c240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESConditionFunctions()
 {
@@ -5745,7 +5746,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition
 
 // @f4 0x142b6c250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESConditionFunctions()
 {
@@ -5754,7 +5755,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESConditionFunct
 
 // @f4 0x142b6c260
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunctions()
 {
@@ -5763,7 +5764,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunct
 
 // @f4 0x142b6c270
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions()
 {
@@ -5771,7 +5772,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions
 
 // @f4 0x142b6c280
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionFunctions()
 {
@@ -5779,7 +5780,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionF
 
 // @f4 0x142b6c290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESConditionFunctions()
 {
@@ -5788,7 +5789,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESConditi
 
 // @f4 0x142b6c2a0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_TESConditionFunctions;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -5798,7 +5799,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_TESConditionFunctions() { BSTSca
 
 // @f4 0x142b6c2f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5808,7 +5809,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESConditionFunctions() { BSFixe
 
 // @f4 0x142b6c300
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5818,7 +5819,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions() { BSFixe
 
 // @f4 0x142b6c310
 namespace ns_atexit_anonymous_namespace_FindPapyrusObjectOnRef_sObjRefTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FindPapyrusObjectOnRef::sObjRefTypeC'
 
 extern char sObjRefTypeC;
 void BSFixedString_dtor(void *object);
@@ -5828,7 +5829,7 @@ void atexit_anonymous_namespace_FindPapyrusObjectOnRef_sObjRefTypeC() { BSFixedS
 
 // @f4 0x142b6c320
 namespace ns_atexit_anonymous_namespace_FindPapyrusObjectOnRef_sRefAliasTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FindPapyrusObjectOnRef::sRefAliasTypeC'
 
 extern char sRefAliasTypeC;
 void BSFixedString_dtor(void *object);
@@ -5838,7 +5839,7 @@ void atexit_anonymous_namespace_FindPapyrusObjectOnRef_sRefAliasTypeC() { BSFixe
 
 // @f4 0x142b6c330
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5848,7 +5849,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESConditionFunctions() { BSFixedSt
 
 // @f4 0x142b6c340
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5858,7 +5859,7 @@ void atexit_BSScript_Constants_sStateVarNameC_TESConditionFunctions() { BSFixedS
 
 // @f4 0x142b6c350
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5868,7 +5869,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunction
 
 // @f4 0x142b6c360
 namespace ns_atexit_ScriptShared_sUserFlagConditional_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_TESConditionFunctions;
 void BSFixedString_dtor(void *object);

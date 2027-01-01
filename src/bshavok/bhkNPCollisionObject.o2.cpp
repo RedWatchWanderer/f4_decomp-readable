@@ -328,7 +328,7 @@ namespace ns_bhkNPCollisionObject_RemoveFromWorld {
 struct Part;
 void bhkPhysicsSystem_RemoveFromWorld(Part* part);
 
-// An object with an optional part at +0x20.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char unknown000[0x20];
     Part* spSystem;
@@ -571,7 +571,7 @@ void* bhkPhysicsSystem_getWorld(Part* part)
 int bhkPhysicsSystem_getWorld(Part* part);
 #endif
 
-// An object with an optional part at +0x20.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char unknown000[0x20];
     Part* spSystem;
@@ -610,7 +610,7 @@ void* bhkPhysicsSystem_accessWorld(Part* part)
 int bhkPhysicsSystem_accessWorld(Part* part);
 #endif
 
-// An object with an optional part at +0x20.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     char unknown000[0x20];
     Part* spSystem;

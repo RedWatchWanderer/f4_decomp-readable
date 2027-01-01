@@ -2142,7 +2142,7 @@ struct Target {
 } // namespace
 
 extern "C" {
-extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint8_t bSleepInterruptedS;
 extern uint8_t bsleep;
 float Calendar_GetDaysPassedExact(void* p);
@@ -6670,7 +6670,7 @@ public:
 
 extern uint32_t iSecondsToSleepPerUpdate_uValue_str;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_Calendar;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint8_t * appMain;
 extern layout::TES* tes;
 extern uint32_t isecondsToSleepLow;
@@ -17716,16 +17716,16 @@ void PlayerCharacter::SetStolenItemValueCrime(TESFaction* apFaction, uint32_t ai
 }   // namespace ns_PlayerCharacter_SetStolenItemValueCrime
 
 // @f4 0x140eb4b80  game/ai/PlayerCharacter.cpp:13073
-struct QueueItem;
+struct TESFaction;
 
 struct ItemQueue {
-    void PlayerCharacter_ModStolenItemValueCrime(QueueItem* apFaction, uint32_t aiValue);
-    uint32_t PlayerCharacter_GetStolenItemValueCrime(QueueItem* item);
-    void PlayerCharacter_SetStolenItemValueCrime(QueueItem* item, uint32_t total);
+    void PlayerCharacter_ModStolenItemValueCrime(TESFaction* apFaction, uint32_t aiValue);
+    uint32_t PlayerCharacter_GetStolenItemValueCrime(TESFaction* item);
+    void PlayerCharacter_SetStolenItemValueCrime(TESFaction* item, uint32_t total);
 };
 
 // Re-queues item with extra added to its current count.
-void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(QueueItem* apFaction, uint32_t aiValue) {
+void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(TESFaction* apFaction, uint32_t aiValue) {
     if (apFaction) {
         PlayerCharacter_SetStolenItemValueCrime(apFaction, aiValue + PlayerCharacter_GetStolenItemValueCrime(apFaction));
     }
@@ -20852,7 +20852,7 @@ struct SayOnceTimeStampStruct
 };
 
 extern float AIProcess_fCurrentGameHour;
-extern int CurrentSayOnceInfosMapLock;
+extern BSSpinLock CurrentSayOnceInfosMapLock;
 int AIProcess_GetPackedDate();
 unsigned char BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(BSTScatterTableBase*, void*, int, void*, void*, void*);
 void* BSTScatterTableBase_Rehash_SayOnceTimeStampStruct(BSTScatterTableBase*);
@@ -20865,7 +20865,7 @@ void PlayerCharacter::AddSayOnceTopicInfo(const TESTopicInfo* apTopicInfo)
     char tmp4;
     if (apTopicInfo != 0)
     {
-        BSSpinLock* __restrict lock = (BSSpinLock*)&CurrentSayOnceInfosMapLock;
+        BSSpinLock* __restrict lock = &CurrentSayOnceInfosMapLock;
         lock->Lock();
         int result2 = AIProcess_GetPackedDate();
         int value3 = apTopicInfo->iFormID;
@@ -25723,7 +25723,7 @@ extern "C" void Actor_CreateMovementController(void* self);
 extern "C" void* Actor_QMovementControllerNPC(void* self);
 extern "C" void MovementControllerNPC_OnMoveToHigh(void* state);
 extern "C" void MovementControllerNPC_SetControlsDriven(void* state);
-extern "C" void* IMovementPlayerControlsFilter_TypeString;
+extern "C" BSFixedString IMovementPlayerControlsFilter_TypeString;
 
 extern "C" void PlayerCharacter_CreateMovementController(PlayerCharacter* self)
 {
@@ -25739,7 +25739,7 @@ extern "C" void PlayerCharacter_CreateMovementController(PlayerCharacter* self)
             rdi = nullptr;
         }
         void* obj = *reinterpret_cast<void**>(Actor_QMovementControllerNPC(self));
-        reinterpret_cast<MovementControllerNPC*>(obj)->RegisterInterface(*reinterpret_cast<const BSFixedString*>(&IMovementPlayerControlsFilter_TypeString), *reinterpret_cast<IMovementInterface*>(rdi));
+        reinterpret_cast<MovementControllerNPC*>(obj)->RegisterInterface(IMovementPlayerControlsFilter_TypeString, *reinterpret_cast<IMovementInterface*>(rdi));
     }
 }
 }   // namespace ns_PlayerCharacter_CreateMovementController

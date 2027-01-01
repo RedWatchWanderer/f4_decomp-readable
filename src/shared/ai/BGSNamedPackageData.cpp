@@ -2260,7 +2260,7 @@ void Array::BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t aiAllocSize)
 }   // namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap
 
 // @f4 0x142bb8420
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IPackageData>,256,BSTSingletonImplicit> >::QInstance...'
 
 extern char instance_at_8_BGSNamedPackageData;
 void BSTScatterTableBase_dtor_IPackageData(void *object);

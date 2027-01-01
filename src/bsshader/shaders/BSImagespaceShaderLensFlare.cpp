@@ -933,10 +933,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderLensFlareVisibility;
 
 // Describes the "VISIBILITY" entry.  src: STRING "VISIBILITY"
-Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(BSImagespaceShaderLensFlareVisibility* describer, Descriptor* apMacros)
 {
     apMacros->name = "VISIBILITY";
     apMacros->table = &str_empty;

@@ -131,7 +131,7 @@ bool BGSGameScriptUtils_lambda_4b841932_operator_call(void* context, ManagedObje
 
 // @f4 0x141358ce0  shared/tesforms/character/BGSBaseAlias.h:166
 // An object visited by BGSGameScriptUtils_lambda_54585f80_operator_call; slot 6 is the action applied to it.
-struct VisitedObject {
+struct BGSBaseAlias {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -142,7 +142,7 @@ struct VisitedObject {
 };
 
 // Visitor callback: apply slot 6 to `apAlias` when there is one; always continue (returns 1).
-int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, VisitedObject* apAlias)
+int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL)
     {
@@ -7533,10 +7533,10 @@ KeywordStoryEventArgConverter* GameScript_KeywordStoryEventArgConverter_ctor(Key
 
 // @f4 0x141367850  game/script/BGSGameScriptUtils.cpp:145
 namespace ns_GameScript_LocationStoryEventArgConverter_ctor {
-struct LookupTable;
+struct BGSStoryEventManager;
 
-LookupTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-int32_t BGSStoryEventManager_GetEventMemberIndex(LookupTable* table, uint32_t category, int32_t key);
+BGSStoryEventManager* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
+int32_t BGSStoryEventManager_GetEventMemberIndex(BGSStoryEventManager* table, uint32_t category, int32_t key);
 
 struct LocationStoryEventArgConverter
 {
@@ -7546,7 +7546,7 @@ struct LocationStoryEventArgConverter
 LocationStoryEventArgConverter* GameScript_LocationStoryEventArgConverter_ctor(LocationStoryEventArgConverter* result, uint32_t auiEventIndex, const int8_t* asArgName)
 {
     int32_t key = asArgName[1] * 256 + asArgName[0];
-    LookupTable* table = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
+    BGSStoryEventManager* table = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(table, auiEventIndex, key);
     return result;
 }
@@ -10776,16 +10776,18 @@ struct Variable
     void* uiValue;
 };
 
-struct LocalVM;
+namespace BSScript {
+struct IVirtualMachine;
+}
 
 struct FormStoryEventArgConverter
 {
     uint32_t uiVarIndex;
-    void ConvertVariable(void* object, LocalVM* vm, Variable* result);
+    void ConvertVariable(void* object, BSScript::IVirtualMachine* vm, Variable* result);
 };
 
 void* BGSStoryEvent_QForm(void* object, uint32_t type);
-Variable* BindScriptObject(Variable* variable, void* object, LocalVM* vm);
+Variable* BindScriptObject(Variable* variable, void* object, BSScript::IVirtualMachine* vm);
 void BSScript_Variable_Cleanup(Variable* variable);
 
 // Exchanges the two words of each variable.
@@ -10800,7 +10802,7 @@ static inline void SwapVariable(Variable& left, Variable& right)
     left.uiValue = second;
 }
 
-void FormStoryEventArgConverter::ConvertVariable(void* aEvent, LocalVM* arVM, Variable* arVariable)
+void FormStoryEventArgConverter::ConvertVariable(void* aEvent, BSScript::IVirtualMachine* arVM, Variable* arVariable)
 {
     Variable value;
     BindScriptObject(&value, BGSStoryEvent_QForm(aEvent, uiVarIndex), arVM);
@@ -10863,11 +10865,11 @@ void LocationStoryEventArgConverter::GameScript_LocationStoryEventArgConverter_C
 }   // namespace ns_GameScript_LocationStoryEventArgConverter_ConvertVariable
 
 // @f4 0x14136c0a0  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_BGSKeyword(void* apThis);
+void BSScript_Internal_CreateVarFromValue_BGSKeyword(void* apThis, const BGSKeyword*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis, const BGSKeyword* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_BGSKeyword(apThis);
+	BSScript_Internal_CreateVarFromValue_BGSKeyword(apThis, akValue, arVM);
 	return apThis;
 }
 

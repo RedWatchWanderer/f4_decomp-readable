@@ -130,7 +130,7 @@ namespace BSResource {
 typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
 typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
 typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
-extern TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 template<> inline TextureHandle::~RHandleType() {
     if (entry) {

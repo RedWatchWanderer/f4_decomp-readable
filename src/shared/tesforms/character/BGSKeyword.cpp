@@ -1304,11 +1304,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BGSAttractionRule(void*);
+void BSTScatterTableBase_GetAtImpl_BGSAttractionRule(void*, const BGSKeyword* const&, BGSAttractionRule*&);
 
-void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1)
+void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1, const BGSKeyword* const& aKey, BGSAttractionRule*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BGSAttractionRule(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BGSAttractionRule(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSAttractionRule
 
@@ -1907,7 +1907,7 @@ extern "C" void atexit_BGSKeyword_pTypedKeywordsA()
 
 // @f4 0x142b6d410
 namespace ns_atexit_KeywordToRuleMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordToRuleMap'
 
 extern char KeywordToRuleMap_at_8;
 void BSTScatterTableBase_dtor_BGSAttractionRule(void *object);

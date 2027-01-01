@@ -6,6 +6,8 @@
 #include "layout/Lock.h"
 #include "layout/MemoryHeapMH.h"
 
+namespace Scaleform { struct AllocInfo; }
+
 // @f4 0x1420390e0  Scaleform/kernel/SF_Atomic.h:1082
 namespace ns_Scaleform_Lock_Locker_ctor {
 struct Locker { layout::Lock* pLock; };   // the members used here
@@ -978,13 +980,13 @@ void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap(const layout::MemoryHeapM
 
 // @f4 0x14203a670  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:360
 namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2 {
-void Scaleform_HeapMH_AllocEngineMH_Alloc_2(void* target, void* argument, void* scratch);
+void Scaleform_HeapMH_AllocEngineMH_Alloc_2(void* target, void* argument, void* scratch, bool);
 
 // Calls Scaleform_HeapMH_AllocEngineMH_Alloc_2 on the object's target (+0xC8) with the argument and a scratch buffer on the stack.
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2(const char* object, void* size)
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2(const char* object, void* size, const Scaleform::AllocInfo* info, bool globalLocked)
 {
     char pageInfo[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc_2(*reinterpret_cast<void* const*>(object + 0xC8), size, pageInfo);
+    Scaleform_HeapMH_AllocEngineMH_Alloc_2(*reinterpret_cast<void* const*>(object + 0xC8), size, pageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2
 

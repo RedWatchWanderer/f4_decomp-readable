@@ -14,6 +14,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c78850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_OpenEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -52,11 +56,11 @@ bool OpenEffect_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 // @f4 0x140c788f0  game/magic/OpenEffect.cpp:52
 namespace ns_OpenEffect_ctor {
 extern const char OpenEffect_vftable[];
-void ActiveEffect_ctor(DispatchObject* self);
+void ActiveEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* OpenEffect_ctor(DispatchObject* self)
+DispatchObject* OpenEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(self);
+    ActiveEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = OpenEffect_vftable;
     return self;
 }
@@ -113,20 +117,20 @@ public:
 };
 
 // src: RTTI (.?AVOpenEffect@@, an ActiveEffect); fields from this function
-struct OpenEffectView {
+struct OpenEffect {
     uint8_t unk00[0x58];
     OpenEffectTarget* pTarget;   // 58
 };
 
 void* TESObjectREFR_GetLock(OpenEffectReference* reference);       // the reference's lock data
-float ActiveEffect_GetMagnitude(OpenEffectView* effect);               // the effect's magnitude
+float ActiveEffect_GetMagnitude(OpenEffect* effect);               // the effect's magnitude
 int32_t REFR_LOCK_NumericValueToEnum(int32_t level);                      // the lock level's rank
 int32_t TESObjectREFR_GetLockLevel(OpenEffectReference* reference);     // the reference's lock level
 void TESObjectREFR_UnLock(OpenEffectReference* reference);        // unlocks the reference
 
 // src: RTTI (slot 22 of OpenEffect's vtable). Unlocks the target reference when it
 // is locked and the effect's magnitude ranks at least as high as the lock.
-void OpenEffect_Start(OpenEffectView* effect)
+void OpenEffect_Start(OpenEffect* effect)
 {
     OpenEffectReference* ptarget = effect->pTarget->GetTargetStatsObject();
     if (ptarget && !effect->pTarget->MagicTargetIsActor()) {
@@ -568,7 +572,7 @@ void init_bhkConvert_vHk2BSScaleSC_OpenEffect()
 // @f4 0x142bd5a70
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -583,7 +587,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect()
 {
@@ -592,7 +596,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_OpenEffect(
 
 // @f4 0x142bd5ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect()
 {
@@ -601,7 +605,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect()
 
 // @f4 0x142bd5af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect()
 {
@@ -609,7 +613,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect
 
 // @f4 0x142bd5b00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_OpenEffect()
 {

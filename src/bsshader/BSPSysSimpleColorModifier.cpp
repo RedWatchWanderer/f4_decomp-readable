@@ -644,7 +644,7 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 }   // namespace ns_BSPSysSimpleColorModifier_EnsureUniqueMaterials
 
 // @f4 0x1428c7960  bsshader/BSPSysSimpleColorModifier.cpp:282
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysSimpleColorModifier::Create
 void BSPSysSimpleColorModifier_CreateObject();
 
 void CreateNS_BSPSysSimpleColorModifier_Create(void)

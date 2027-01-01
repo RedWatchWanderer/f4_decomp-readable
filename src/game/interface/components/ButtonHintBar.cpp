@@ -589,13 +589,13 @@ uint32_t Value::Scaleform_GFx_Value_IsManagedValue() const
 
 // @f4 0x140a01cc0  game/interface/components/ButtonHintBar.h:38
 // src: reasoned name. An object with a uint8_t field at +0xd1.
-struct FieldHolder_u8_d1 {
+struct ButtonHintBar {
     char unk00[0xd1];
     uint8_t bIsTopButtonBar;  // d1
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t ButtonHintBar_QIsTopButtonBar(const FieldHolder_u8_d1* holder)
+uint8_t ButtonHintBar_QIsTopButtonBar(const ButtonHintBar* holder)
 {
     return holder->bIsTopButtonBar;
 }
@@ -652,7 +652,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142a777d0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -697,7 +697,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar()
 // @f4 0x142bc7af0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -712,7 +712,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc7b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar()
 {
@@ -721,7 +721,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintB
 
 // @f4 0x142bc7b60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar()
 {

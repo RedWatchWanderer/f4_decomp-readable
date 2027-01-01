@@ -2931,7 +2931,7 @@ void CombatMagicCasterRestore_SaveGame(CombatMagicCasterRestore* caster, BGSSave
 
 // @f4 0x141056610  game/ai/combat/CombatMagicCaster.cpp:1318
 namespace ns_CombatMagicCasterRestore_LoadGame {
-class CasterRestoreLoadBuffer;
+class BGSLoadFormBuffer;
 
 class ActorValueInfo : public TESForm {
 };
@@ -2968,9 +2968,9 @@ struct NiPointer_CombatInventoryItemMagic {
     }
 };
 
-CombatInventoryItemMagic* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(CasterRestoreLoadBuffer* buffer);                                     // reads a caster
-void BGSLoadGameBuffer_LoadFormID(CasterRestoreLoadBuffer* buffer, uint32_t* formID);                                   // reads a form ID
-void BGSLoadGameBuffer_LoadDataEndian(CasterRestoreLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);    // reads raw bytes
+CombatInventoryItemMagic* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(BGSLoadFormBuffer* buffer);                                     // reads a caster
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                                   // reads a form ID
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);    // reads raw bytes
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                                                 // TESForm::GetFormByID (modding-community name)
 
 // src: RTTI (.?AVCombatMagicCasterRestore@@, a CombatMagicCaster); fields from this function
@@ -2984,13 +2984,13 @@ struct CombatMagicCasterRestore {
     ActorValueInfo* pActorValue;        // 28
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatMagicCasterRestore* caster, CasterRestoreLoadBuffer* buffer);  // the base class's load
-void AITimeStamp_LoadGame(void* value, CasterRestoreLoadBuffer* buffer);                    // loads the member at +0x20
+void CombatObjectT_LoadGame_CombatFormObject(CombatMagicCasterRestore* caster, BGSLoadFormBuffer* buffer);  // the base class's load
+void AITimeStamp_LoadGame(void* value, BGSLoadFormBuffer* buffer);                    // loads the member at +0x20
 
 // src: RTTI (slot 4 of CombatMagicCasterRestore's vtable). Loads the base, the
 // caster at +0x10 (and the value its slot 22 gives, at +0x18), the member at +0x20, the field at +0x24 and the
 // actor value at +0x28 (read as a form ID).
-void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, CasterRestoreLoadBuffer* apLoadGameBuffer)
+void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(restore, apLoadGameBuffer);
     restore->spMagicItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
@@ -3046,10 +3046,10 @@ int CombatMagicCasterSummon_GetCategory(const CombatMagicCasterSummon* apObject)
 
 // @f4 0x141056c10  game/ai/combat/CombatMagicCaster.cpp:1393
 namespace ns_CombatMagicCasterSummon_NotifyStopCast {
-struct Arg1;
+struct CombatController;
 struct AITimer;
 
-struct Arg1
+struct CombatController
 {
 	char pad00[0x58];
 	unsigned __int64 pCombatBlackboard;
@@ -3065,7 +3065,7 @@ extern float AITimer_fTimer;
 extern char MagicSummonRestrictionTimerKey[];
 void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 
-void CombatMagicCasterSummon_NotifyStopCast(void*, Arg1* apArg1)
+void CombatMagicCasterSummon_NotifyStopCast(void*, CombatController* apArg1)
 {
 	AITimer kLocal10;
 	unsigned __int64 u582 = apArg1->pCombatBlackboard;

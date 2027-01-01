@@ -203,12 +203,12 @@ bool NiGeometryData::IsEqual(NiObject* pkObject)
 
 // @f4 0x141bb03b0  gamebryo/corelibs/nimain/NiBound.inl:66
 // A four-float vector.  src: reasoned name
-struct Vec4 {
+struct NiBound {
     float m_kCenter_x, m_kCenter_y, m_kCenter_z, m_fW;
 };
 
 // Tells whether the two vectors differ.  src: reasoned name
-bool NiBound_operator_ne(const Vec4* a, const Vec4* kBound)
+bool NiBound_operator_ne(const NiBound* a, const NiBound* kBound)
 {
     int nEqual = a->m_kCenter_x == kBound->m_kCenter_x && a->m_kCenter_y == kBound->m_kCenter_y &&
                  a->m_kCenter_z == kBound->m_kCenter_z && a->m_fW == kBound->m_fW;

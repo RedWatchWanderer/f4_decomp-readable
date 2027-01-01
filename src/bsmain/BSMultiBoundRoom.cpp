@@ -1253,12 +1253,12 @@ void NiTPointerListBase_NewItem_BSOcclusionShape(NiTPointerListBase* apArg1)
 }   // namespace ns_NiTPointerListBase_NewItem_BSOcclusionShape
 
 // @f4 0x141cab6c0  bsmain/BSCullingProcess.h:425
-struct Obj {
+struct BSCullingProcess {
     char m_pad_0x0[0x188];
     void* pCompoundFrustum;
 };
 
-void* BSCullingProcess_QCompoundFrustum(Obj* self) { return self->pCompoundFrustum; }
+void* BSCullingProcess_QCompoundFrustum(BSCullingProcess* self) { return self->pCompoundFrustum; }
 
 // @f4 0x141cab6d0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:323
 namespace ns_NiTPointerListBase_Remove_BSOcclusionShape {

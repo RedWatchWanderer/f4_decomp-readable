@@ -404,7 +404,7 @@ struct CloneEntry
     CloneEntry* pNext;         // 0x10
 };
 
-struct CloningProcess
+struct NiCloningProcess
 {
     char pad00[0xc];
     uint32_t m_kCloneMap_uiSize;                  // 0x0C
@@ -416,7 +416,7 @@ struct CloningProcess
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 
-static inline CloneEntry* Find(CloningProcess* map, CloneEntry* entries, uint32_t hash, void* key)
+static inline CloneEntry* Find(NiCloningProcess* map, CloneEntry* entries, uint32_t hash, void* key)
 {
     CloneEntry* result = 0;
     if (entries)
@@ -438,7 +438,7 @@ static inline CloneEntry* Find(CloningProcess* map, CloneEntry* entries, uint32_
     return result;
 }
 
-static inline bool GetAt(CloningProcess* map, void* key, LocalNiObject*& value)
+static inline bool GetAt(NiCloningProcess* map, void* key, LocalNiObject*& value)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key, 0);
@@ -456,13 +456,13 @@ public:
     char pad00[0x20];
     LocalNiObject* m_pkTarget;  // 0x20
 
-    void NiPSysModifier_ProcessClone(CloningProcess* cloning);
+    void NiPSysModifier_ProcessClone(NiCloningProcess* cloning);
 };
 
-void NiObject_ProcessClone(NiPSysEmitter* emitter, CloningProcess* cloning);
+void NiObject_ProcessClone(NiPSysEmitter* emitter, NiCloningProcess* cloning);
 
 // ProcessClone: after the base step, points the clone at the clone of the emitter object.
-void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
+void NiPSysEmitter::NiPSysModifier_ProcessClone(NiCloningProcess* cloning)
 {
     NiObject_ProcessClone(this, cloning);
     LocalNiObject* pkClone = 0;

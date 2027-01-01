@@ -483,22 +483,22 @@ void CombatTargetSelectorStandard_ClearCombatController(CombatTargetSelectorStan
 
 // @f4 0x1410a3020  game/ai/combat/CombatTargetSelector.cpp:501
 namespace ns_CombatTargetSelectorStandard_SaveGame {
-struct Arg;
+struct BGSSaveGameBuffer;
 
 
-// An object with a member at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatTargetSelectorStandard {
     char unknown000[0x28];
     AITimer UpdateTimer;
 
-    void CombatTargetSelectorStandard_SaveGame(Arg* arg);
+    void CombatTargetSelectorStandard_SaveGame(BGSSaveGameBuffer* arg);
 };
 
-void CombatTargetSelector_SaveGame(CombatTargetSelectorStandard* owner, Arg* arg);
-void AITimer_SaveGame(AITimer* member, Arg* arg);
+void CombatTargetSelector_SaveGame(CombatTargetSelectorStandard* owner, BGSSaveGameBuffer* arg);
+void AITimer_SaveGame(AITimer* member, BGSSaveGameBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void CombatTargetSelectorStandard::CombatTargetSelectorStandard_SaveGame(Arg* apSaveGameBuffer)
+void CombatTargetSelectorStandard::CombatTargetSelectorStandard_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatTargetSelector_SaveGame(this, apSaveGameBuffer);
     AITimer_SaveGame(&UpdateTimer, apSaveGameBuffer);
@@ -814,10 +814,10 @@ struct BSPointerHandle_Actor {
     BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
 };
 
-class PreferredSaveBuffer;
+class BGSSaveGameBuffer;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const BSPointerHandle_Actor& handle, NiPointer_Actor& reference) throw();  // looks the handle up
-void BGSSaveGameBuffer_SaveFormID_TESForm(PreferredSaveBuffer* buffer, PreferrededReference* reference, int unk) throw();      // writes a reference
-void AITimer_SaveGame(void* value, PreferredSaveBuffer* buffer);  // saves the member at +0x28
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, PreferrededReference* reference, int unk) throw();      // writes a reference
+void AITimer_SaveGame(void* value, BGSSaveGameBuffer* buffer);  // saves the member at +0x28
 // src: RTTI (.?AVCombatTargetSelectorPreferred@@, a CombatTargetSelector); fields from this function
 struct CombatTargetSelectorPreferred {
     uint8_t unk00[0x28];
@@ -825,11 +825,11 @@ struct CombatTargetSelectorPreferred {
     BSPointerHandle_Actor hPreferredTarget; // 30
 };
 
-void CombatTargetSelector_SaveGame(CombatTargetSelectorPreferred* selector, PreferredSaveBuffer* buffer);  // the base selector's save
+void CombatTargetSelector_SaveGame(CombatTargetSelectorPreferred* selector, BGSSaveGameBuffer* buffer);  // the base selector's save
 
 // src: RTTI (slot 3 of CombatTargetSelectorPreferred's vtable). Saves the base
 // selector, the member at +0x28, then the preferred target (looked up from its handle).
-void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* object, PreferredSaveBuffer* apSaveGameBuffer)
+void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* object, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatTargetSelector_SaveGame(object, apSaveGameBuffer);
     AITimer_SaveGame(object->unk28, apSaveGameBuffer);
@@ -850,11 +850,11 @@ void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* objec
 
 // @f4 0x1410a3e90  game/ai/combat/CombatTargetSelector.cpp:602
 namespace ns_CombatTargetSelectorPreferred_LoadGame {
-class SelectorLoadBuffer;
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SelectorLoadBuffer* buffer, uint32_t* formID);                            // reads a form ID
-void BGSLoadGameBuffer_LoadDataEndian(SelectorLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void CombatFlagsT_int_LoadGame(void* value, SelectorLoadBuffer* buffer);                                 // loads the member at +0x20
-void AITimer_LoadGame(void* value, SelectorLoadBuffer* buffer);                                 // loads the member at +0x28
+class BGSLoadGameBuffer;
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* formID);                            // reads a form ID
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadGameBuffer* buffer);                                 // loads the member at +0x20
+void AITimer_LoadGame(void* value, BGSLoadGameBuffer* buffer);                                 // loads the member at +0x28
 
 // src: RTTI (.?AVCombatTargetSelectorPreferred@@, a CombatTargetSelector); fields from this function
 class CombatController;
@@ -869,12 +869,12 @@ struct CombatTargetSelectorPreferred {
     uint32_t hPreferredTarget;       // 30 (a form ID)
 };
 
-void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorPreferred* selector, BGSLoadGameBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatTargetSelectorPreferred's vtable). Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the members at +0x20 and +0x28 and the form ID
 // at +0x30.
-void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* apLoadGameBuffer)
+void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selector, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(selector, apLoadGameBuffer);
     selector->pCombatController = 0;
@@ -1089,10 +1089,10 @@ void CombatTargetSelectorRandom_SaveGame(CombatTargetSelectorRandom* selector, B
 
 // @f4 0x1410a43c0  game/ai/combat/CombatTargetSelector.cpp:724
 namespace ns_CombatTargetSelectorRandom_LoadGame {
-class SelectorLoadBuffer;
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SelectorLoadBuffer* buffer, uint32_t* formID);                            // reads a form ID
-void BGSLoadGameBuffer_LoadDataEndian(SelectorLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void CombatFlagsT_int_LoadGame(void* value, SelectorLoadBuffer* buffer);                                 // loads the member at +0x20
+class BGSLoadGameBuffer;
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* formID);                            // reads a form ID
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadGameBuffer* buffer);                                 // loads the member at +0x20
 
 // src: RTTI (.?AVCombatTargetSelectorRandom@@, a CombatTargetSelector); fields from this function
 class CombatController;
@@ -1107,11 +1107,11 @@ struct CombatTargetSelectorRandom {
     float Interval;          // 34
 };
 
-void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorRandom* selector, BGSLoadGameBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatTargetSelectorRandom's vtable). Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the member at +0x20 and the floats at +0x30/+0x34.
-void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* apLoadGameBuffer)
+void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(selector, apLoadGameBuffer);
     selector->pCombatController = 0;
@@ -3095,13 +3095,13 @@ void* CombatTargetSelectorStandard::CombatTargetSelectorStandard_scalar_deleting
 }   // namespace ns_CombatTargetSelectorStandard_scalar_deleting_dtor
 
 // @f4 0x1410a5d50  game/ai/combat/CombatTargetSelector.h:65
-struct Self {
+struct CombatTargetSelector {
     void* f0;
     void* f1;
     void* pCombatController;
 };
 
-void CombatTargetSelector_ClearCombatController(Self* self)
+void CombatTargetSelector_ClearCombatController(CombatTargetSelector* self)
 {
     self->pCombatController = nullptr;
 }
@@ -3798,7 +3798,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector()
 // @f4 0x142beadf0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3813,7 +3813,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beae50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector()
 {
@@ -3822,7 +3822,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTarge
 
 // @f4 0x142beae60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector()
 {
@@ -3830,7 +3830,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTarget
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector
 
 // @f4 0x142beae70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector()
 {
@@ -3838,7 +3838,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector
 
 // @f4 0x142beaec0
 namespace ns_atexit_registerCombatTargetSelectorFixed {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorFixed'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorFixed;
@@ -3851,7 +3851,7 @@ void atexit_registerCombatTargetSelectorFixed()
 
 // @f4 0x142beaed0
 namespace ns_atexit_registerCombatTargetSelectorPreferred {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorPreferred'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorPreferred;
@@ -3864,7 +3864,7 @@ void atexit_registerCombatTargetSelectorPreferred()
 
 // @f4 0x142beaee0
 namespace ns_atexit_registerCombatTargetSelectorRandom {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorRandom'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorRandom;
@@ -3877,7 +3877,7 @@ void atexit_registerCombatTargetSelectorRandom()
 
 // @f4 0x142beaef0
 namespace ns_atexit_registerCombatTargetSelectorStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorStandard'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorStandard;

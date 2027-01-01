@@ -931,7 +931,7 @@ extern BSFixedString ManualGraphChange;   // ManualGraphChange
 extern float appTimer_fDelta;           // the frame's time delta
 extern bool NiBlendTransformInterpolator_bsAlwaysBlend;            // whether the next animation update blends everything
 }
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern PlayerCharacter* pPlayer;
 
 // BGSSynchronizedAnimationManager::QInstance
@@ -1072,7 +1072,7 @@ void Actor::Update(float afDelta)
             if (this != pPlayer)
             {
                 NiPoint3 cameraPos;
-                PlayerCamera_GetCameraPosition(reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera), &cameraPos, true);
+                PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &cameraPos, true);
                 bhkCharacterController_UpdateLODDistance(pcontroller, &cameraPos, p3d);
             }
             if (Actor_IsStartingMeleeAttack(this) && Actor_IsMovementAnimationDriven(this))
@@ -1160,7 +1160,7 @@ void Actor::Update(float afDelta)
     NiBlendTransformInterpolator_bsAlwaysBlend = false;
     if (pcontroller && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsMenuMode()
         && !((bool (__fastcall*)(Actor*, bool))GetVtable(this)[0x600 / 8])(this, true)
-        && (this != TESObjectREFR_pPlayerRefr || !PlayerCamera_IsInFurnitureMode(reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera))))
+        && (this != TESObjectREFR_pPlayerRefr || !PlayerCamera_IsInFurnitureMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)))
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcollidedWater;
         __declspec(align(16)) NiPoint3A arPoint;   // NiPoint3A is 16-byte aligned in the engine (the shared header omits it)

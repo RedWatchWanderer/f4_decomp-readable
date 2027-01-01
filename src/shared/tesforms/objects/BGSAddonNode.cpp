@@ -10,9 +10,6 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "shared/ArrayCount.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/SortList.h"
 #include "shared/TableEntry.h"
 #include "shared/HashEntry.h"
@@ -30,6 +27,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1402e11d0  shared/tesforms/objects/BGSAddonNode.cpp:37
 namespace ns_BGSAddonNode_ctor {
@@ -980,6 +978,14 @@ int BSTArray_ForEach_AddonLoopingSoundEntry(EntryArray* arr) {
 
 // @f4 0x1402e2ab0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0abae05c {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -2790,25 +2796,7 @@ const NiRTTI* BGSAddonNodeSoundHandleExtra::GetRTTI() const
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_GetRTTI
 
 // @f4 0x1402e4140  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSAddonNodeSoundHandleExtra_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSAddonNodeSoundHandleExtra_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSAddonNodeSoundHandleExtra_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSAddonNodeSoundHandleExtra*>::Hash(BGSAddonNodeSoundHandleExtra* const&) const;
 
 // @f4 0x1402e41b0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_InitialReserve {
@@ -2846,7 +2834,7 @@ void BSTArray_InitialReserve_BGSAddonNodeSoundHandleExtra(void* self, uint32_t a
 
 // @f4 0x1402e4250  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BGSAddonNodeSoundHandleExtra *,BSTSmartPointer<(anonymous namespace)::Add...
 
 void BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra()
 {
@@ -3290,7 +3278,7 @@ void SwapElements16(Array16* self, uint32_t aiIndex1, uint32_t aiIndex2) {
 
 // @f4 0x1402e48c0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra {
-struct Arg;
+struct BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry;
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -3298,10 +3286,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* a, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* apItem1, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);

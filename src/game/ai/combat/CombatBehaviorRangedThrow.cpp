@@ -375,7 +375,7 @@ void CombatBehaviorContextThrow::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x14089a310  game/ai/combat/CombatBehaviorRangedThrow.cpp:45
 namespace ns_CombatBehaviorTreeThrow_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeThrow;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -407,7 +407,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeThrow*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -439,7 +439,7 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSel
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextThrow;
 
-void CombatBehaviorTreeThrow_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeThrow_Initialize(CombatBehaviorTreeThrow* tree)
 {
     IdleNode* idle;
     if (IdleNode* storage = AllocateNode<IdleNode>()) {
@@ -2839,7 +2839,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedThrow()
 // @f4 0x142bc5590
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2853,7 +2853,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc55f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow()
 {
@@ -2861,7 +2861,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bc5600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedThrow {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedThrow()
 {
@@ -2870,7 +2870,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bc5610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedThrow {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedThrow()
 {
@@ -2879,7 +2879,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 
 // @f4 0x142bc5620
 namespace ns_atexit_ThrowTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ThrowTree'
 
 extern char ThrowTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -2916,7 +2916,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextThrow()
 
 // @f4 0x142bc5690
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow;
 void BSFixedString_dtor(void *object);
@@ -2926,7 +2926,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow() 
 
 // @f4 0x142bc56a0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorThrow {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_GetClassType_type;
 void BSFixedString_dtor(void *object);

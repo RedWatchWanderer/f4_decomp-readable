@@ -412,7 +412,7 @@ int CombatBehaviorUsePotion_lambda_47e16576_operator_call(Target** slot)
 
 // @f4 0x1411d76a0  game/ai/combat/CombatBehaviorUsePotion.cpp:35
 namespace ns_CombatBehaviorTreeUsePotion_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeUsePotion;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -420,12 +420,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -439,12 +441,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeUsePotion*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -471,7 +473,7 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSel
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextUsePotion;
 
-void CombatBehaviorTreeUsePotion_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeUsePotion_Initialize(CombatBehaviorTreeUsePotion* tree)
 {
     float waitDuration = fCombatMagicUsePotionWaitTime_uValue_str;
     IdleNode* idle;
@@ -533,26 +535,26 @@ void CombatBehaviorTreeUsePotion_Initialize(BehaviorTree* tree)
     } else {
         context = 0;
     }
-    TreeBranch idleBranch;
-    TreeBranch* idleResult = CombatBehaviorTree_AddNode(&idleBranch, "Use Potion Idle", idle);
-    TreeBranch waitBranch;
-    TreeBranch* waitResult = CombatBehaviorTree_AddNode(&waitBranch, "Use Potion Wait", wait);
-    TreeBranch usePotionBranch;
-    TreeBranch* usePotionResult = CombatBehaviorTree_AddNode(&usePotionBranch, "Use Potion", usePotion);
-    TreeBranch* children1 = CombatBehaviorTree_TreeBuilder_operator_comma(usePotionResult, waitResult);
-    TreeBranch sequenceBranch;
-    TreeBranch* sequenceResult = CombatBehaviorTree_AddNode(&sequenceBranch, "Use Potion Sequence", sequence);
-    TreeBranch* subtree2 = CombatBehaviorTree_TreeBuilder_operator_index(sequenceResult, children1);
-    TreeBranch* children3 = CombatBehaviorTree_TreeBuilder_operator_comma(subtree2, idleResult);
-    TreeBranch selectorBranch;
-    TreeBranch* selectorResult = CombatBehaviorTree_AddNode(&selectorBranch, "Use Potion Selector", selector);
-    TreeBranch* subtree4 = CombatBehaviorTree_TreeBuilder_operator_index(selectorResult, children3);
-    TreeBranch repeatBranch;
-    TreeBranch* repeatResult = CombatBehaviorTree_AddNode(&repeatBranch, "Use Potion Repeat", repeat);
-    TreeBranch* subtree5 = CombatBehaviorTree_TreeBuilder_operator_index(repeatResult, subtree4);
-    TreeBranch contextBranch;
-    TreeBranch* contextResult = CombatBehaviorTree_AddNode(&contextBranch, "Use Potion Context", context);
-    TreeBranch* subtree6 = CombatBehaviorTree_TreeBuilder_operator_index(contextResult, subtree5);
+    CombatBehaviorTree::TreeBuilder idleBranch;
+    CombatBehaviorTree::TreeBuilder* idleResult = CombatBehaviorTree_AddNode(&idleBranch, "Use Potion Idle", idle);
+    CombatBehaviorTree::TreeBuilder waitBranch;
+    CombatBehaviorTree::TreeBuilder* waitResult = CombatBehaviorTree_AddNode(&waitBranch, "Use Potion Wait", wait);
+    CombatBehaviorTree::TreeBuilder usePotionBranch;
+    CombatBehaviorTree::TreeBuilder* usePotionResult = CombatBehaviorTree_AddNode(&usePotionBranch, "Use Potion", usePotion);
+    CombatBehaviorTree::TreeBuilder* children1 = CombatBehaviorTree_TreeBuilder_operator_comma(usePotionResult, waitResult);
+    CombatBehaviorTree::TreeBuilder sequenceBranch;
+    CombatBehaviorTree::TreeBuilder* sequenceResult = CombatBehaviorTree_AddNode(&sequenceBranch, "Use Potion Sequence", sequence);
+    CombatBehaviorTree::TreeBuilder* subtree2 = CombatBehaviorTree_TreeBuilder_operator_index(sequenceResult, children1);
+    CombatBehaviorTree::TreeBuilder* children3 = CombatBehaviorTree_TreeBuilder_operator_comma(subtree2, idleResult);
+    CombatBehaviorTree::TreeBuilder selectorBranch;
+    CombatBehaviorTree::TreeBuilder* selectorResult = CombatBehaviorTree_AddNode(&selectorBranch, "Use Potion Selector", selector);
+    CombatBehaviorTree::TreeBuilder* subtree4 = CombatBehaviorTree_TreeBuilder_operator_index(selectorResult, children3);
+    CombatBehaviorTree::TreeBuilder repeatBranch;
+    CombatBehaviorTree::TreeBuilder* repeatResult = CombatBehaviorTree_AddNode(&repeatBranch, "Use Potion Repeat", repeat);
+    CombatBehaviorTree::TreeBuilder* subtree5 = CombatBehaviorTree_TreeBuilder_operator_index(repeatResult, subtree4);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextResult = CombatBehaviorTree_AddNode(&contextBranch, "Use Potion Context", context);
+    CombatBehaviorTree::TreeBuilder* subtree6 = CombatBehaviorTree_TreeBuilder_operator_index(contextResult, subtree5);
     TreeNode* root = CombatBehaviorTree_TreeBuilder_GetNode(subtree6);
     CombatBehaviorTree_CreateTree(tree, root);
     contextBranch.Release();
@@ -1977,7 +1979,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bed730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUsePotion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUsePotion()
 {
@@ -1986,7 +1988,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bed740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion()
 {
@@ -1995,7 +1997,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bed750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion()
 {
@@ -2003,7 +2005,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUse
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion
 
 // @f4 0x142bed760
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion()
 {
@@ -2011,7 +2013,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePot
 
 // @f4 0x142bed770
 namespace ns_atexit_UsePotionTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UsePotionTree'
 
 extern char UsePotionTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -2021,7 +2023,7 @@ void atexit_UsePotionTree() { CombatBehaviorTree_dtor(&UsePotionTree); }
 
 // @f4 0x142bed780
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUsePotion {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUsePotion;
 void BSFixedString_dtor(void *object);

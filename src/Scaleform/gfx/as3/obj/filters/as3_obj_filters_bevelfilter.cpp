@@ -27,6 +27,8 @@
 #include "types/Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 // @f4 0x1423d7320  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_filters::GlowFilter, 2, double>; }}}
 
@@ -2423,11 +2425,11 @@ struct BitmapFilterType {
 
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_vftable[];   // the class vtable
 
-void Scaleform_GFx_AS3_Class_ctor(BitmapFilterType* object);   // base constructor
+void Scaleform_GFx_AS3_Class_ctor(BitmapFilterType* object, Scaleform::GFx::AS3::ClassTraits::Traits&);   // base constructor
 
-BitmapFilterType* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_ctor(BitmapFilterType* object)
+BitmapFilterType* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_ctor(BitmapFilterType* object, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(object);
+    Scaleform_GFx_AS3_Class_ctor(object, t);
     object->vtable = Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_vftable;
     object->FULL = "full";
     object->INNER = "inner";
@@ -3040,15 +3042,16 @@ struct DisplacementMapFilterMode
 	void** WRAP;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(DisplacementMapFilterMode* apThis);
+void Scaleform_GFx_AS3_Class_ctor(DisplacementMapFilterMode* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_clamp[];
 extern void* str_color[];
 extern void* str_ignore[];
 extern void* str_wrap[];
 
-DisplacementMapFilterMode* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor(DisplacementMapFilterMode* apThis)
+DisplacementMapFilterMode* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor(DisplacementMapFilterMode* apThis,
+    Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_vftable;
 	apThis->CLAMP = str_clamp;
 	apThis->COLOR = str_color;
@@ -4444,7 +4447,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BevelFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4559,7 +4562,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4838,7 +4841,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4978,7 +4981,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5179,7 +5182,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5400,7 +5403,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::DropShadowFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5539,7 +5542,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::GlowFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();

@@ -26,6 +26,10 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 
+template <class T0, class T1> class BSPointerHandle;
+template <int V0, int V1> class BSUntypedPointerHandle;
+class BSTempEffect;
+
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
 namespace DeferredDeleter { class QueueStatusEvent; }
 template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -725,14 +729,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace DeferredDeleter {
+class QueueStatusEvent;
+}
 class BSTEventSource_DeferredDeleter_QueueStatusEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DeferredDeleter_QueueStatusEvent* source) = 0;
+    virtual int ProcessEvent(const DeferredDeleter::QueueStatusEvent* event, BSTEventSource_DeferredDeleter_QueueStatusEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -745,12 +751,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const DeferredDeleter::QueueStatusEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_DeferredDeleter_QueueStatusEvent::BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DeferredDeleter_QueueStatusEvent::BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const DeferredDeleter::QueueStatusEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1344,22 +1350,22 @@ uint8_t CleanupQueue_PumpQueue_ReferenceQueuePolicy(Queue* queue)
 
 struct Subobject;
 
-void QueueWithOverflow_Push_BSPointerHandle_2048(Subobject* object);
+void QueueWithOverflow_Push_BSPointerHandle_2048(Subobject* object, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >&);
 
-bool ProcessQueuePolicyBase_ReferenceQueuePolicy_Push(Subobject* object)
+bool ProcessQueuePolicyBase_ReferenceQueuePolicy_Push(Subobject* object, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >& aItem)
 {
-    QueueWithOverflow_Push_BSPointerHandle_2048(reinterpret_cast<Subobject*>(reinterpret_cast<char*>(object) + 0x80));
+    QueueWithOverflow_Push_BSPointerHandle_2048(reinterpret_cast<Subobject*>(reinterpret_cast<char*>(object) + 0x80), aItem);
     return true;
 }
 
 // @f4 0x140d33860  game/misc/DeferredDeleter.cpp:51
 namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push {
-void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(char*);
+void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(char*, const NiPointer<BSTempEffect>&);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* self)
+uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* self, const NiPointer<BSTempEffect>& aItem)
 {
-    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((self + 0x80));
+    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((self + 0x80), aItem);
     return 1;
 }
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push
@@ -3244,7 +3250,7 @@ void init_bhkConvert_vHk2BSScaleSC_DeferredDeleter()
 // @f4 0x142bd95b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3259,7 +3265,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd9610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter()
 {
@@ -3268,7 +3274,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDel
 
 // @f4 0x142bd9620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter()
 {
@@ -3277,7 +3283,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Defer
 
 // @f4 0x142bd9630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter()
 {
@@ -3286,7 +3292,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDele
 
 // @f4 0x142bd9640
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter()
 {
@@ -3295,7 +3301,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter()
 
 // @f4 0x142bd9650
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter()
 {
@@ -3304,7 +3310,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDelete
 
 // @f4 0x142bd9660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter()
 {

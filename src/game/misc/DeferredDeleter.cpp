@@ -449,15 +449,15 @@ void DeferredDeleter_Add_BSCloneReserver(layout::NiPointer_BSCloneReserver* aspC
 
 // @f4 0x140d24430  game/misc/DeferredDeleter.cpp:827
 namespace ns_DeferredDeleter_Add_MuzzleFlash {
-struct DeferredDeleter_Add_MuzzleFlash_Target;
+struct MuzzleFlash;
 struct DeferredDeleter_Add_MuzzleFlash_Manager;
 
-void DDQueueCollection_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Manager* manager, DeferredDeleter_Add_MuzzleFlash_Target* target);
+void DDQueueCollection_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Manager* manager, MuzzleFlash* target);
 
 extern DeferredDeleter_Add_MuzzleFlash_Manager* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 
 // Forwards the target to the global manager.
-void DeferredDeleter_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Target* apFlash)
+void DeferredDeleter_Add_MuzzleFlash(MuzzleFlash* apFlash)
 {
     DDQueueCollection_Add_MuzzleFlash(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, apFlash);
 }
@@ -5438,7 +5438,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy[];
 
 __int64 BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(__int64);
 unsigned char QueueWithOverflow_NiPointer_NiAVObject_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
 {
@@ -5586,7 +5586,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy[];
 
 __int64 BSTObjectArena_dtor_BSCloneReserver(__int64);
 unsigned char QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 {
@@ -5652,7 +5652,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy[];
 
 __int64 BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(__int64) throw();
 unsigned char QueueWithOverflow_NiPointer_QueuedFile_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 {

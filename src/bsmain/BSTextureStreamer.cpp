@@ -2039,9 +2039,11 @@ namespace ns_BSTextureStreamer_lambda_b4ccce7b_operator_call {
 struct BPTree;
 struct PagerCursor;
 struct NativeDesc;
-struct BSResourceID;
+namespace BSResource {
+struct ID;
+}
 
-extern "C" bool BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(BPTree* tree, PagerCursor* cursor, const BSResourceID* id);
+extern "C" bool BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(BPTree* tree, PagerCursor* cursor, const BSResource::ID* id);
 extern "C" void BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer(BPTree* tree, PagerCursor* cursor, NativeDesc* desc);
 
 // State captured by the pager's remove-through-cursor callback.  // src: PDB 1.10.155
@@ -2053,7 +2055,7 @@ struct PagerRemoveContext
 };
 
 // Removes the given resource id from the pager's B+ tree.  // src: PDB 1.10.155
-__int64 BSTextureStreamer_lambda_b4ccce7b_operator_call(PagerRemoveContext* self, const BSResourceID* arID)
+__int64 BSTextureStreamer_lambda_b4ccce7b_operator_call(PagerRemoveContext* self, const BSResource::ID* arID)
 {
     if (BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer((BPTree*)((char*)self->__this + 0x999f8), self->wrtr, arID))
         BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer((BPTree*)((char*)self->__this + 0x999f8), self->wrtr, self->escratch);
@@ -3748,7 +3750,9 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource_ID_BSTSetKeyValuePolic
 // @f4 0x141cb1d80  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_BSTextureStreamer {
 // src: reasoned name
-struct Owner;
+namespace BSTextureStreamer {
+struct Pager;
+}
 
 // A 0x1000-byte block whose last dword holds flags.  src: reasoned name
 struct Block {
@@ -3756,7 +3760,7 @@ struct Block {
     uint32_t flags;
 };
 
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
+bool BSBTreeFile_MemoryPager_AcquireRoot(BSTextureStreamer::Pager* owner, Block** block, void** cursor, uint32_t* isNew);
 
 // The walk position.  src: reasoned name
 struct WalkState {
@@ -3767,15 +3771,15 @@ struct WalkState {
 
 // Walks an owner's blocks.  src: reasoned name
 struct BSBTreeFile_BPTree {
-    Owner* pFPol;
+    BSTextureStreamer::Pager* pFPol;
     WalkState state;
     uint32_t uiActive;
     uint32_t uiDepth;
 
-    BSBTreeFile_BPTree(Owner* owner);
+    BSBTreeFile_BPTree(BSTextureStreamer::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureStreamer::Pager* owner)
     : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
@@ -10554,13 +10558,15 @@ struct TextureRequest
     uint32_t eType;
 };
 
-struct Handler;
-void BSTextureStreamer_Manager_LoadChunks_NiTexture(Handler* handler, void* unk0C8, TextureRequest* request, uint64_t* unk080,
+namespace BSTextureStreamer {
+struct Manager;
+}
+void BSTextureStreamer_Manager_LoadChunks_NiTexture(BSTextureStreamer::Manager* handler, void* unk0C8, TextureRequest* request, uint64_t* unk080,
                    uint32_t unk00D, uint32_t unk00C, uint32_t unk100, uint32_t unk102, bool unk104IsOne,
                    uint32_t unk0E8);
 
 // Unpacks the request's fields and forwards them to the handler's worker function.
-void BSTextureStreamer_Manager_LoadChunks_TextureRequest(Handler* handler, TextureRequest* apReq)
+void BSTextureStreamer_Manager_LoadChunks_TextureRequest(BSTextureStreamer::Manager* handler, TextureRequest* apReq)
 {
     BSTextureStreamer_Manager_LoadChunks_NiTexture(handler, apReq->spTexture, apReq, &apReq->unk080, apReq->Desc_ucChunkCount, apReq->Desc_ucDataFileIndex,
                   apReq->usFirstDesiredChunk, apReq->usLastDesiredChunk, apReq->eType == 1, apReq->uiMinLODOrSlice);
@@ -10584,14 +10590,14 @@ extern "C" void BSBTreeFile_PGFSEDL_MoveToNode_BSTextureStreamer(void* apDest, u
 
 // @f4 0x141cb8090  bssystem/BSTBTreeFile.h:1619
 namespace ns_BSBTreeFile_BPTree_NewPage_BSTextureStreamer {
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
+uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int64&);
 
-uint64_t BSBTreeFile_BPTree_NewPage_BSTextureStreamer(uint64_t self, uint64_t arResult)
+uint64_t BSBTreeFile_BPTree_NewPage_BSTextureStreamer(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;
@@ -10951,7 +10957,9 @@ extern "C" void BSTextureStreamer_Manager_PostLoadChunks(void* rcx, void* arHand
 
 // @f4 0x141cb84d0  bsmain/BSTextureStreamer.cpp:1562
 namespace ns_BSTextureStreamer_Manager_ProcessEvent_ClearRegistryEvent {
-struct ResourceRepository;
+namespace BSTextureStreamer {
+struct Manager;
+}
 struct CriticalSection;
 struct PendingResources;
 
@@ -10978,7 +10986,7 @@ struct ResourceLockScope
     }
 };
 
-int BSTextureStreamer_Manager_ProcessEvent_Archive2(ResourceRepository* repository)
+int BSTextureStreamer_Manager_ProcessEvent_Archive2(BSTextureStreamer::Manager* repository)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(repository);
     const size_t lockOffset = 0x98d50;
@@ -11093,11 +11101,13 @@ struct TextureModifyBatch
     TextureRequest** ppTail;                // 0x10
 };
 
-struct Processor;
+namespace BSTextureStreamer {
+struct Manager;
+}
 
-void BSTextureStreamer_Manager_ReleaseRequest(Processor* self, TextureRequest** node);
+void BSTextureStreamer_Manager_ReleaseRequest(BSTextureStreamer::Manager* self, TextureRequest** node);
 
-static void DoCreateAsyncStream(Processor* self, TextureModifyBatch* list)
+static void DoCreateAsyncStream(BSTextureStreamer::Manager* self, TextureModifyBatch* list)
 {
     TextureRequest* node = list->pHead;
     list->ppTail = &list->pHead;
@@ -11111,7 +11121,7 @@ static void DoCreateAsyncStream(Processor* self, TextureModifyBatch* list)
     }
 }
 
-void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch* arBatch)
+void BSTextureStreamer_Manager_ReleaseBatch(BSTextureStreamer::Manager* self, TextureModifyBatch* arBatch)
 {
     DoCreateAsyncStream(self, arBatch);
     arBatch->Cleanup();
@@ -12162,13 +12172,17 @@ void BSTextureStreamer_zlibStreamDetail_SetAvailableOut(zlibStreamDetail* record
 
 // @f4 0x141cba100  bsmain/BSTextureStreamer.cpp:722
 // Sets or clears the low bit of the object's flag word.
-struct FlagOwner
+namespace BSTextureStreamer {
+struct LocalHeap {
+struct FreeBlock
 {
     char padding[0x38];
     unsigned __int64 uiParentAndBlack;
 };
+};
+}
 
-void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(FlagOwner* apBlock, bool abBlack)
+void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(BSTextureStreamer::LocalHeap::FreeBlock* apBlock, bool abBlack)
 {
     if (abBlack)
         apBlock->uiParentAndBlack |= 1ULL;
@@ -12421,13 +12435,13 @@ void BSTextureStreamer_Stream_SetStreamDetail(__int64* destination, __int64 apDe
 }
 
 // @f4 0x141cba270  bscore/bstintrusiverbtree.h:29
-struct ObjectWithWritablePointer10 {
+struct BSTextureStreamer_LocalHeap_FreeBlock {
   uint64_t  uiSizeFlags;
   void *pPrev;
   void *pLeft;
 };
 
-void BSTIntrusiveRBTree_LeftRight_SetThisSide_LocalHeap(ObjectWithWritablePointer10 *apParent, void *apChild) {
+void BSTIntrusiveRBTree_LeftRight_SetThisSide_LocalHeap(BSTextureStreamer_LocalHeap_FreeBlock *apParent, void *apChild) {
   apParent->pLeft = apChild;
 }
 
@@ -13734,7 +13748,7 @@ void init_BSTextureStreamer_TDXEXT()
 
 // @f4 0x142bfe500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTextureStreamer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTextureStreamer()
 {

@@ -10126,7 +10126,7 @@ void HashSetBase::add(void* pmemAddr, const Scaleform_GFx_AS3_Value& key, uintpt
 
 // @f4 0x142162920  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_utils {
-struct Machine;
+struct Scaleform_GFx_AS3_VM;
 struct Target;
 
 // A tagged value: the low five bits of flags hold the kind, bit 9 marks a weak reference.
@@ -10146,7 +10146,7 @@ struct Coerce
     uint8_t unk00;
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Machine* machine, const void* typeInfo, Value* result, const Value* from);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_VM* machine, const void* typeInfo, Value* result, const Value* from);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(uint32_t*);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(uint32_t*);
 extern const char Scaleform_GFx_AS3_fl_utils_ByteArrayTI;
@@ -10163,7 +10163,7 @@ inline Value::~Value()
 }
 
 // Coerces a value to the wanted object type and stores the resulting object pointer.
-Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_utils(Coerce* self, Machine* vm, Target** to, const Value* from)
+Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_utils(Coerce* self, Scaleform_GFx_AS3_VM* vm, Target** to, const Value* from)
 {
     Value r;
     Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_utils_ByteArrayTI, &r, from);
@@ -10299,7 +10299,7 @@ namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_URLRequest {
 struct Machine;
 struct Value;
 
-struct LocalMachine;
+struct Scaleform_GFx_AS3_VM;
 struct Target;
 
 // A tagged value: the low five bits of flags hold the kind, bit 9 marks a weak reference.
@@ -10335,7 +10335,7 @@ inline Value::~Value()
 }
 
 // Coerces a value to the wanted object type and stores the resulting object pointer.
-Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_net(Coerce* self, LocalMachine* vm, Target** to, const Value* from)
+Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_net(Coerce* self, Scaleform_GFx_AS3_VM* vm, Target** to, const Value* from)
 {
     Value r;
     Scaleform_GFx_AS3_Impl_CoerceInternal(reinterpret_cast<Machine*>(vm), &Scaleform_GFx_AS3_fl_net_URLRequestTI, &r, from);

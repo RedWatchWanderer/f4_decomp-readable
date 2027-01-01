@@ -263,7 +263,7 @@ BSWArray* BSWArray_Find(NiObjectNET* apObject)
 
 // @f4 0x141cfcfb0  bsmain/BSWArray.cpp:120
 namespace ns_CreateNS_BSWArray_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSWArray::Create
 void BSWArray_CreateObject();
 
 void CreateNS_BSWArray_Create(void)
@@ -362,7 +362,7 @@ void init_BSWArray_ms_RTTI()
 
 // @f4 0x142bfec40
 namespace ns_atexit_BSWArray_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSWArray::TagS'
 
 extern char BSWArray_TagS;
 void BSFixedString_dtor(void *object);

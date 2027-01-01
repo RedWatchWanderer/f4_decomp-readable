@@ -38,7 +38,7 @@
 class hkaAnimation;
 
 // @f4 0x1418aa030  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1864
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkbClipTrigger::hkbClipTrigger
 void* hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
@@ -3266,7 +3266,7 @@ void target(hkbClipTrigger* self) {
 
 // @f4 0x1418af4c0  Havok/animation/animation/animation/hkaAnimationBinding.h:28
 namespace ns_hkaAnimationBinding_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3296,7 +3296,7 @@ void hkaAnimationBinding_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af4f0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:221
 namespace ns_hkaDefaultAnimationControlMapperData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3326,7 +3326,7 @@ void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long nbytes
 
 // @f4 0x1418af520  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.h:20
 namespace ns_hkaReferencePoseAnimation_operator_new_hkbClipGenerator {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3356,7 +3356,7 @@ void hkaReferencePoseAnimation_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af550  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
 namespace ns_hkbClipGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3386,7 +3386,7 @@ void hkbClipGenerator_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418af580  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:90
 namespace ns_hkbClipTriggerArray_operator_new_hkbClipGenerator {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3616,7 +3616,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 // @f4 0x1418afaf0
 namespace ns_hkbClipTrigger_operator_assign {
 struct hkbClipTrigger;
-struct Object2;
 
 struct hkbClipTrigger
 {
@@ -3630,17 +3629,6 @@ struct hkbClipTrigger
     unsigned char m_isAnnotation; // +0x1a
 };
 
-struct Object2
-{
-    float m_localTime; // +0x0
-    uint8_t pad4[0x4];
-    int m_event_m_id; // +0x8
-    uint8_t padc[0x4];
-    void* m_event_m_payload; // +0x10
-    unsigned char m_relativeToEndOfClip; // +0x18
-    unsigned char m_acyclic; // +0x19
-    unsigned char m_isAnnotation; // +0x1a
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -3676,7 +3664,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbClipTrigger_operator_assign(Object2* apArg1, hkbClipTrigger* apArg2)
+void* hkbClipTrigger_operator_assign(hkbClipTrigger* apArg1, hkbClipTrigger* apArg2)
 {
     apArg1->m_localTime = apArg2->m_localTime;
     apArg1->m_event_m_id = apArg2->m_event_m_id;

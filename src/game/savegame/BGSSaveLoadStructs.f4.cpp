@@ -3,6 +3,7 @@
 #include <string.h>
 #include <new>
 #include "types/BGSSaveLoadBaseObjectStats.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140d02e60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
@@ -97,70 +98,4 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChang
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor
 
 // @f4 0x140d03010  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor {
-
-struct BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats {
-    uint64_t Key;
-    BGSSaveLoadBaseObjectStats Value;
-    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* pNext;
-    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(const uint64_t& newKey, const BGSSaveLoadBaseObjectStats& newValue, BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(ScatterTable* table, BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* sentinel;
-    bool SetAt(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries, uint32_t hash, const uint64_t* key, const BGSSaveLoadBaseObjectStats* value);
-};
-
-// src: PC_PDB_2019 0x140d03010
-bool ScatterTable::SetAt(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSSaveLoadBaseObjectStats* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats), phead, sizeof(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<TESForm*, BGSSaveLoadBaseObjectStats>::TableKernel::SetAt(BSTDefaultScatterTable<TESForm*, BGSSaveLoadBaseObjectStats>::TableEntry*, unsigned int, TESForm* const&, const BGSSaveLoadBaseObjectStats&, BSTDefaultScatterTable<TESForm*, BGSSaveLoadBaseObjectStats>::TableKernel::NoOpPreviousValueFunctor&);

@@ -1401,14 +1401,14 @@ extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& ahT
 
 // @f4 0x1406308c0  shared/havok/BGSZoneTargetListener.h:143
 // Reasoned: a singly linked list of entries keyed by id.
-struct ZoneEntry_GetZoneEntry_hknpBodyId_Node
+struct ZoneEntry
 {
     uint8_t             unk00[0x10];
-    ZoneEntry_GetZoneEntry_hknpBodyId_Node* pNext; // 0x10
+    ZoneEntry* pNext; // 0x10
     int32_t             BodyId;   // 0x18
 };
 
-ZoneEntry_GetZoneEntry_hknpBodyId_Node* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEntry_GetZoneEntry_hknpBodyId_Node* node, int32_t aZoneBodyId)
+ZoneEntry* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEntry* node, int32_t aZoneBodyId)
 {
     for (; node; node = node->pNext)
     {
@@ -1647,13 +1647,13 @@ void UpdateFlagMask(bhkTTNode* record, unsigned int auiFlags, bool abTF)
 
 // @f4 0x140630a40  shared/havok/BGSZoneTargetListener.h:92
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TargetEntry {
     uint8_t unknown0[64];
     int eMaterialAtHit;
 };
 
 // Stores the incoming value into the object's field.
-void TargetEntry_SetMaterialAtHit(Owner* p, int aeMat) { p->eMaterialAtHit = aeMat; }
+void TargetEntry_SetMaterialAtHit(TargetEntry* p, int aeMat) { p->eMaterialAtHit = aeMat; }
 
 // @f4 0x140630a50  bshavok/bhkttnode.h:45
 namespace ns_bhkTTNode_SetNext {
@@ -1800,7 +1800,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSZoneTargetListener()
 
 // @f4 0x142b700a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener()
 {
@@ -1808,7 +1808,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTarg
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener
 
 // @f4 0x142b700b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener()
 {

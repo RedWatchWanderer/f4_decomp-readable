@@ -271,7 +271,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -279,14 +279,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -324,11 +324,11 @@ struct BSStripPSysDataStreamView {
     uint8_t bDoZPrePass;  // C6
 };
 
-void NiPSysData_SaveBinary(BSStripPSysDataStreamView* object, PairStream& stream);  // the base class's SaveBinary
+void NiPSysData_SaveBinary(BSStripPSysDataStreamView* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSStripPSysData) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them.
-void SaveBinary(BSStripPSysDataStreamView* object, PairStream& kStream)
+void SaveBinary(BSStripPSysDataStreamView* object, NiStream& kStream)
 {
     NiPSysData_SaveBinary(object, kStream);
     PairSaveBinary(kStream, object->usMaxPointCount);
@@ -494,13 +494,13 @@ struct SubBound {
 };
 
 // An owner holding the record array at +0xb0.  src: reasoned name
-struct BoundOwner {
+struct BSStripPSysData {
     uint8_t pad00[0xb0];
     SubBound* pStripList;  // +0xb0
 };
 
 // Maps a record's integer value to a 0..1 ratio.  src: reasoned name
-float BSStripPSysData_GetTexCoordDelta(BoundOwner* self, uint16_t ausParticle)
+float BSStripPSysData_GetTexCoordDelta(BSStripPSysData* self, uint16_t ausParticle)
 {
     float scale = 1.0f;
     return scale / ((float)self->pStripList[ausParticle].usHighestPointCount - scale);
@@ -750,7 +750,7 @@ extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7
 }
 
 // @f4 0x141c7e110  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:203
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSStripPSysData::Create
 void BSStripPSysData_CreateObject();
 
 void CreateNS_BSStripPSysData_Create(void)
@@ -853,7 +853,7 @@ void BSStripPSysData_StripData_IncFirstIndex_Ring::BSStripPSysData_StripData_Inc
 }
 
 // @f4 0x141c7ea70  gamebryo/corelibs/niparticle/BSStripPSysData.h:155
-struct Ring_141c7ea70 {
+struct BSStripPSysData_StripData {
     char unk00[0x10];
     int usMaxPointCount;    // 10
     int iFirstIndex;    // 14
@@ -861,7 +861,7 @@ struct Ring_141c7ea70 {
 };
 
 // src: reasoned; advances the ring position by one, wrapping at the count. Name unknown.
-void BSStripPSysData_StripData_IncLastIndex(Ring_141c7ea70* ring)
+void BSStripPSysData_StripData_IncLastIndex(BSStripPSysData_StripData* ring)
 {
     int next = (ring->iLastIndex + 1) % ring->usMaxPointCount;
     if (next < 0) {

@@ -441,7 +441,6 @@ hkbSequence::hkbSequence(hkFinishLoadedObjectFlag flag)
 // @f4 0x1419ce340  Havok/behavior/behavior/modifier/hkbModifier.h:33
 namespace ns_hkbModifier_ctor_hkbSequence {
 struct hkbModifier;
-struct Object2;
 
 struct hkbModifier
 {
@@ -450,16 +449,11 @@ struct hkbModifier
     unsigned char m_enable; // +0x50
 };
 
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m_enable; // +0x50
-};
 
 extern unsigned char hkbModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbModifier_ctor_hkbSequence(hkbModifier* apArg1, Object2* mod)
+void* hkbModifier_ctor_hkbSequence(hkbModifier* apArg1, hkbModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
@@ -621,7 +615,7 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1419ce610  Havok/behavior/behavior/sequence/hkbSequence.h:37
 namespace ns_hkbSequence_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

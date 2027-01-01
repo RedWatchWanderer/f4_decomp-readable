@@ -2541,13 +2541,13 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 
 // @f4 0x1403a3ce0  shared/tesforms/world/TESLand.cpp:5351
 struct Target;
-struct Arg;
+struct NiColorA;
 
 
-void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
+void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, NiColorA* arg);
 
 // Passes the source's two values on; always succeeds.
-bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& cdata, Arg* color)
+bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& cdata, NiColorA* color)
 {
     TESObjectLAND_GetColorA(target, cdata.iBlock, cdata.iVertidx, color);
     return true;
@@ -2925,7 +2925,7 @@ void TESObjectLAND::RunGeometryEnum(const NiPoint3& epicenter, float affectradiu
 
 // @f4 0x1403a5fd0  shared/tesforms/world/TESLand.cpp:5561
 namespace ns_TESObjectLAND_RunGeometryEnum_NiBound {
-extern float NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 struct NiBound
 {
@@ -2984,7 +2984,7 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
             blockbound.radius = geometryBound->radius;
             blockbound.radiusBits = geometryBound->radiusBits;
 
-            const NiPoint3& offset = *(const NiPoint3*)&NiPoint3_ZERO;
+            const NiPoint3& offset = NiPoint3_ZERO;
             if (NiBound_TestIntersect(0.0f, affectbound, offset, blockbound, offset))
             {
                 TESObjectLAND_RunGeometryEnumBlock(this, i, affectbound, EnumFunc, param);
@@ -4658,7 +4658,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpShape const >::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -5063,13 +5063,13 @@ void* BSMultiBoundAABB::QHalfExtents() {
 }   // namespace ns_BSMultiBoundAABB_QHalfExtents
 
 // @f4 0x1403aa8c0  gamebryo/corelibs/nimain/nismartpointer.h:82
-class SharedReferencedObject {
+class BGSQueuedGrassModelHandles {
 public:
-  virtual ~SharedReferencedObject();
+  virtual ~BGSQueuedGrassModelHandles();
 };
 // src: reasoned — releases an intrusive reference and deletes the last owner.
 void ReleaseSharedObjectReference(void *context,
-                                  SharedReferencedObject *object) {
+                                  BGSQueuedGrassModelHandles *object) {
   (void)context;
   if (object && _InterlockedDecrement(reinterpret_cast<long *>(
                     reinterpret_cast<uint8_t *>(object) + 0x30)) == 0) {
@@ -5235,7 +5235,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_TESObjectLAND_sDefaultLandDiffuseTexture();                    // atexit destructor for the setting
 
 
-__int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
+void init_TESObjectLAND_sDefaultLandDiffuseTexture()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -5247,7 +5247,7 @@ __int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_TESObjectLAND_sDefaultLandDiffuseTexture);
+    atexit_atonexit((__int64)atexit_TESObjectLAND_sDefaultLandDiffuseTexture);
 }
 }   // namespace ns_init_TESObjectLAND_sDefaultLandDiffuseTexture
 
@@ -5321,10 +5321,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand {
 extern float fHk2BSScaleSC_TESLand;
 extern float fBS2HkScaleSC_TESLand;
 
-float init_bhkConvert_fBS2HkScaleSC_TESLand()
+void init_bhkConvert_fBS2HkScaleSC_TESLand()
 {
     fBS2HkScaleSC_TESLand = 1.0f / fHk2BSScaleSC_TESLand;
-    return 1.0f / fHk2BSScaleSC_TESLand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand
 
@@ -5349,7 +5348,7 @@ extern "C" float vBS2HkScaleSC_TESLand;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLand;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLand;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLand()
 {
     float v = fBS2HkScaleSC_TESLand;
@@ -5366,7 +5365,7 @@ extern "C" float vHk2BSScaleSC_TESLand;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLand;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLand;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLand()
 {
     float v = fHk2BSScaleSC_TESLand;

@@ -3175,7 +3175,13 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& arArra
 // @f4 0x141b73980  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_Archive2 {
 // src: reasoned name
-struct Owner;
+namespace BSResource {
+namespace Archive2 {
+struct Index {
+struct Pager;
+};
+}
+}
 
 // A 0x1000-byte block whose last dword holds flags.  src: reasoned name
 struct Block {
@@ -3183,7 +3189,7 @@ struct Block {
     uint32_t flags;
 };
 
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
+bool BSBTreeFile_MemoryPager_AcquireRoot(BSResource::Archive2::Index::Pager* owner, Block** block, void** cursor, uint32_t* isNew);
 
 // The walk position.  src: reasoned name
 struct WalkState {
@@ -3194,15 +3200,15 @@ struct WalkState {
 
 // Walks an owner's blocks.  src: reasoned name
 struct BSBTreeFile_BPTree {
-    Owner* pFPol;
+    BSResource::Archive2::Index::Pager* pFPol;
     WalkState state;
     uint32_t uiActive;
     uint32_t uiDepth;
 
-    BSBTreeFile_BPTree(Owner* owner);
+    BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner)
     : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
@@ -8030,7 +8036,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_BSResource(BSTSmallIndexScatterTable* 
 void BSTSmallIndexScatterTable_Resize_BSResource(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -8039,12 +8045,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_BSResource(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_BSResource
 
@@ -8597,14 +8603,14 @@ void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDes
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode
 
 // @f4 0x141b79620  bssystem/BSTBTreeFile.h:1619
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
+uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int64&);
 
-uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
+uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;

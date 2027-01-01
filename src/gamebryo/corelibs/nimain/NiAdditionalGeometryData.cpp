@@ -741,13 +741,15 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 
 // @f4 0x141bda090  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:554
 // src: PDB 1.10.155 name NiAdditionalGeometryData::NiAGDDataBlock::IsEqual.
-struct SizedData {
+struct NiAdditionalGeometryData {
+struct NiAGDDataBlock {
   uint32_t m_uiDataBlockSize;
   const void *m_pucDataBlock;
 };
+};
 
 // description (ours): compares byte buffers with 32-bit lengths.
-bool NiAdditionalGeometryData_NiAGDDataBlock_IsEqual(const SizedData *left, const SizedData *pkOther) {
+bool NiAdditionalGeometryData_NiAGDDataBlock_IsEqual(const NiAdditionalGeometryData::NiAGDDataBlock *left, const NiAdditionalGeometryData::NiAGDDataBlock *pkOther) {
   if (left->m_uiDataBlockSize != pkOther->m_uiDataBlockSize) {
     return false;
   }
@@ -833,7 +835,7 @@ void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigne
 
 // @f4 0x141bda170  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -851,7 +853,7 @@ void NiStream::NiStreamLoadBinary(void* value)
 
 // @f4 0x141bda1b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();

@@ -1951,14 +1951,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class InvInterfaceStateChangeEvent;
 class BSTEventSource_InvInterfaceStateChangeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InvInterfaceStateChangeEvent* source) = 0;
+    virtual int ProcessEvent(const InvInterfaceStateChangeEvent* event, BSTEventSource_InvInterfaceStateChangeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1971,12 +1971,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InvInterfaceStateChangeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_InvInterfaceStateChangeEvent_Notify(const InvInterfaceStateChangeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InvInterfaceStateChangeEvent::BSTEventSource_InvInterfaceStateChangeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InvInterfaceStateChangeEvent::BSTEventSource_InvInterfaceStateChangeEvent_Notify(const InvInterfaceStateChangeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2377,14 +2377,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BlockPipboyOpeningEvent;
 class BSTEventSource_BlockPipboyOpeningEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BlockPipboyOpeningEvent* source) = 0;
+    virtual int ProcessEvent(const BlockPipboyOpeningEvent* event, BSTEventSource_BlockPipboyOpeningEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2397,12 +2397,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BlockPipboyOpeningEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BlockPipboyOpeningEvent_Notify(const BlockPipboyOpeningEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BlockPipboyOpeningEvent::BSTEventSource_BlockPipboyOpeningEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BlockPipboyOpeningEvent::BSTEventSource_BlockPipboyOpeningEvent_Notify(const BlockPipboyOpeningEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2519,14 +2519,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class QuickContainerStateEvent;
 class BSTEventSource_QuickContainerStateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_QuickContainerStateEvent* source) = 0;
+    virtual int ProcessEvent(const QuickContainerStateEvent* event, BSTEventSource_QuickContainerStateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2539,12 +2539,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_QuickContainerStateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_QuickContainerStateEvent_Notify(const QuickContainerStateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_QuickContainerStateEvent::BSTEventSource_QuickContainerStateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_QuickContainerStateEvent::BSTEventSource_QuickContainerStateEvent_Notify(const QuickContainerStateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2661,14 +2661,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class QuickContainerStateRequiresUpdate;
 class BSTEventSource_QuickContainerStateRequiresUpdate;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_QuickContainerStateRequiresUpdate* source) = 0;
+    virtual int ProcessEvent(const QuickContainerStateRequiresUpdate* event, BSTEventSource_QuickContainerStateRequiresUpdate* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2681,12 +2681,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const UnknownEvent* event);
+    void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const QuickContainerStateRequiresUpdate* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_QuickContainerStateRequiresUpdate::BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_QuickContainerStateRequiresUpdate::BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const QuickContainerStateRequiresUpdate* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2803,14 +2803,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class RolloverSuppressedEvent;
 class BSTEventSource_RolloverSuppressedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_RolloverSuppressedEvent* source) = 0;
+    virtual int ProcessEvent(const RolloverSuppressedEvent* event, BSTEventSource_RolloverSuppressedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2823,12 +2823,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_RolloverSuppressedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_RolloverSuppressedEvent_Notify(const RolloverSuppressedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_RolloverSuppressedEvent::BSTEventSource_RolloverSuppressedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_RolloverSuppressedEvent::BSTEventSource_RolloverSuppressedEvent_Notify(const RolloverSuppressedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4304,7 +4304,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a80ac0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4587,7 +4587,7 @@ void init_workshop_SC()
 // @f4 0x142bcaa90
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4602,7 +4602,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcaaf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel()
 {
@@ -4610,7 +4610,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickCon
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel
 
 // @f4 0x142bcab00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainerDataModel()
 {
@@ -4618,7 +4618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickCont
 
 // @f4 0x142bcab10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDQuickContainerDataModel()
 {
@@ -4627,7 +4627,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDQuickContainer
 
 // @f4 0x142bcab20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDQuickContainerDataModel()
 {
@@ -4636,7 +4636,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDQuickContainer
 
 // @f4 0x142bcab30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDQuickContainerDataModel()
 {
@@ -4645,7 +4645,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDQuickConta
 
 // @f4 0x142bcab40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDQuickContainerDataModel()
 {
@@ -4654,7 +4654,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDQuickCo
 
 // @f4 0x142bcab50
 namespace ns_atexit_UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQCOpenTransferMenu::QCOpenTransferMenuStr'
 
 extern char UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr;
 void BSFixedString_dtor(void *object);
@@ -4664,7 +4664,7 @@ void atexit_UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr() { BSFixedStri
 
 // @f4 0x142bcab60
 namespace ns_atexit_UserEvents_QQCTakeItem_QCTakeItemStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQCTakeItem::QCTakeItemStr'
 
 extern char UserEvents_QQCTakeItem_QCTakeItemStr;
 void BSFixedString_dtor(void *object);
@@ -4674,7 +4674,7 @@ void atexit_UserEvents_QQCTakeItem_QCTakeItemStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bcab70
 namespace ns_atexit_UserEvents_QQuickContainerDown_QuickContainerDownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickContainerDown::QuickContainerDownStr'
 
 extern char UserEvents_QQuickContainerDown_QuickContainerDownStr;
 void BSFixedString_dtor(void *object);
@@ -4684,7 +4684,7 @@ void atexit_UserEvents_QQuickContainerDown_QuickContainerDownStr() { BSFixedStri
 
 // @f4 0x142bcab80
 namespace ns_atexit_UserEvents_QQuickContainerPerk_QuickContainerPerkStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickContainerPerk::QuickContainerPerkStr'
 
 extern char UserEvents_QQuickContainerPerk_QuickContainerPerkStr;
 void BSFixedString_dtor(void *object);
@@ -4694,7 +4694,7 @@ void atexit_UserEvents_QQuickContainerPerk_QuickContainerPerkStr() { BSFixedStri
 
 // @f4 0x142bcab90
 namespace ns_atexit_UserEvents_QQuickContainerUp_QuickContainerUpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickContainerUp::QuickContainerUpStr'
 
 extern char UserEvents_QQuickContainerUp_QuickContainerUpStr;
 void BSFixedString_dtor(void *object);
@@ -4704,7 +4704,7 @@ void atexit_UserEvents_QQuickContainerUp_QuickContainerUpStr() { BSFixedString_d
 
 // @f4 0x142bcaba0
 namespace ns_atexit_craft_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::craft_SC'
 
 extern char craft_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4714,7 +4714,7 @@ void atexit_craft_SC() { BSFixedStringCS_dtor(&craft_SC); }
 
 // @f4 0x142bcabb0
 namespace ns_atexit_enter_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::enter_SC'
 
 extern char enter_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4724,7 +4724,7 @@ void atexit_enter_SC() { BSFixedStringCS_dtor(&enter_SC); }
 
 // @f4 0x142bcabc0
 namespace ns_atexit_steal_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::steal_SC'
 
 extern char steal_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4734,7 +4734,7 @@ void atexit_steal_SC() { BSFixedStringCS_dtor(&steal_SC); }
 
 // @f4 0x142bcabd0
 namespace ns_atexit_take_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::take_SC'
 
 extern char take_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4744,7 +4744,7 @@ void atexit_take_SC() { BSFixedStringCS_dtor(&take_SC); }
 
 // @f4 0x142bcabe0
 namespace ns_atexit_talk_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::talk_SC'
 
 extern char talk_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4754,7 +4754,7 @@ void atexit_talk_SC() { BSFixedStringCS_dtor(&talk_SC); }
 
 // @f4 0x142bcac30
 namespace ns_atexit_workshop_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::workshop_SC'
 
 extern char workshop_SC;
 void BSFixedStringCS_dtor(void *object);

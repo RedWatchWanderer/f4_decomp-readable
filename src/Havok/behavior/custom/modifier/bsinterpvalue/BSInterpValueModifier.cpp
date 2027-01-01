@@ -192,7 +192,6 @@ void BSInterpValueModifier::update(const hkbContext&, hkReal timestep)
 // @f4 0x141f68950  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:50
 namespace ns_BSInterpValueModifier_ctor_2 {
 struct BSInterpValueModifier;
-struct Arg1;
 
 struct BSInterpValueModifier
 {
@@ -209,23 +208,12 @@ struct BSInterpValueModifier
 	unsigned int m_timeStep;
 };
 
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char m_enable;
-	char pad51[0x7];
-	unsigned int m_source;
-	unsigned int m_target;
-	unsigned int m_result;
-	unsigned int m_gain;
-	unsigned int m_timeStep;
-};
 
 extern void* hkbModifier_vftable[];
 extern void* BSInterpValueModifier_vftable[];
 void hkbNode_ctor();
 
-BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThis, Arg1* mod)
+BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThis, BSInterpValueModifier* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;

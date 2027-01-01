@@ -871,7 +871,7 @@ public:
     virtual uint64_t NewItem() = 0;
 };
 
-uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEffectDebris_ptr* self, uint64_t element)
+void BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEffectDebris_ptr* self, uint64_t element)
 {
     const uint64_t pkNode = reinterpret_cast<DispatchInterface_13*>(self)->NewItem();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(element);
@@ -884,12 +884,11 @@ uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEf
         value8->m_pkPrev = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
         self->m_uiCount = (self->m_uiCount + 1);
         self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
-        return pkNode;
+        return;
     }
     self->m_uiCount = (self->m_uiCount + 1);
     self->m_pkTail = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
     self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
-    return pkNode;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead
 
@@ -1168,9 +1167,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object BSTempEffectDebris_DebrisLimitList is statically initialised with the BSList<BSTempEffectDebris*> vtable)
 // Registers the exit-time destructor of that BSList<BSTempEffectDebris*> object.
-int RegisterExitDestructor_BSList_BSTempEffectDebris()
+void RegisterExitDestructor_BSList_BSTempEffectDebris()
 {
-    return atexit_atonexit(atexit_BSTempEffectDebris_DebrisLimitList);
+    atexit_atonexit(atexit_BSTempEffectDebris_DebrisLimitList);
 }
 }   // namespace ns_init_BSTempEffectDebris_DebrisLimitList
 
@@ -1181,7 +1180,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BST
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1190,7 +1189,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTemp
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris
 
@@ -1442,7 +1441,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BST
 
 // @f4 0x142bbd390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris()
 {
@@ -1450,7 +1449,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris
 
 // @f4 0x142bbd3a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris()
 {
@@ -1458,7 +1457,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTem
 
 // @f4 0x142bbd3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris()
 {
@@ -1467,7 +1466,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffect
 
 // @f4 0x142bbd3c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris()
 {
@@ -1476,7 +1475,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDe
 
 // @f4 0x142bbd3d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris()
 {

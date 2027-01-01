@@ -5289,11 +5289,11 @@ struct ObjectExtra {
     BSMultiBoundRoom* object;
 };
 
-struct ExtraList;
-ObjectExtra* ExtraDataList_GetExtraData(ExtraList* list, uint8_t type) throw();
+struct ExtraDataList;
+ObjectExtra* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type) throw();
 
 // The object of the list's extra of type 0x75, or null when the list has no such extra.
-BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraList* list)
+BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraDataList* list)
 {
     ObjectExtra* pextra = ExtraDataList_GetExtraData(list, EXTRA_ROOM);
     return pextra ? CountedPointer(pextra->object) : CountedPointer();

@@ -802,7 +802,7 @@ float CombatBehaviorContextMagic::CalcDualCastMagicChance()
 
 // @f4 0x14115f890  game/ai/combat/CombatBehaviorMagic.cpp:347
 namespace ns_CombatBehaviorContextMagic_SaveGame {
-struct SaveStream;
+struct BGSSaveFormBuffer;
 struct SavedReference;
 struct SavedPathA;
 struct SavedPathB;
@@ -836,10 +836,10 @@ public:
     virtual uint32_t GetCastingSource();
 };
 
-void BGSSaveGameBuffer_SaveDataEndian(SaveStream* stream, void* data, uint32_t size, uint32_t count, uint32_t flags);
-void BGSSaveGameBuffer_SaveFormID_TESForm(SaveStream* stream, SavedReference* reference, uint32_t flags);
-void CombatObjectT_Save_CombatFormObject(SaveStream* stream, SavedPathA* path);
-void CombatObjectT_Save_CombatObject(SaveStream* stream, SavedPathB* path);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* stream, void* data, uint32_t size, uint32_t count, uint32_t flags);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* stream, SavedReference* reference, uint32_t flags);
+void CombatObjectT_Save_CombatFormObject(BGSSaveFormBuffer* stream, SavedPathA* path);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, SavedPathB* path);
 
 struct CombatBehaviorContextMagic
 {
@@ -848,13 +848,13 @@ struct CombatBehaviorContextMagic
     SavedPathA* spCaster;      // 0x10
     SavedPathB* spAimController;     // 0x18
 
-    void CombatBehaviorContextMagic_SaveGame(SaveStream* stream);
+    void CombatBehaviorContextMagic_SaveGame(BGSSaveFormBuffer* stream);
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(CombatBehaviorContextMagic* state, SaveStream* stream);
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(CombatBehaviorContextMagic* state, BGSSaveFormBuffer* stream);
 
 // Writes the base state, the owner ID, the reference and both paths.
-void CombatBehaviorContextMagic::CombatBehaviorContextMagic_SaveGame(SaveStream* apSaveGameBuffer)
+void CombatBehaviorContextMagic::CombatBehaviorContextMagic_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(this, apSaveGameBuffer);
     uint32_t esource = pMagicCaster->GetCastingSource();
@@ -2096,12 +2096,14 @@ template CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<MagicFloa
 
 // @f4 0x1411619f0  game/ai/combat/CombatBehaviorTree.h:72
 namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextMagic {
-struct CombatBehaviorTree_AddValueNode_CombatBehaviorContextMagic_Object;
+struct CombatBehaviorTree {
+struct TreeBuilder;
+};
 
-void CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic(CombatBehaviorTree_AddValueNode_CombatBehaviorContextMagic_Object* object);
+void CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic(CombatBehaviorTree::TreeBuilder* object);
 
 // Constructor wrapper: runs the base initialisation and returns the object.
-CombatBehaviorTree_AddValueNode_CombatBehaviorContextMagic_Object* CombatBehaviorTree_AddValueNode_CombatBehaviorContextMagic(CombatBehaviorTree_AddValueNode_CombatBehaviorContextMagic_Object* object)
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddValueNode_CombatBehaviorContextMagic(CombatBehaviorTree::TreeBuilder* object)
 {
     CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic(object);
     return object;
@@ -5471,16 +5473,16 @@ struct CombatBehaviorThread {
 };
 
 struct StackFrame;
-struct ScriptArgs;
-void AITimer_LoadGame(StackFrame* frame, ScriptArgs* args);
-void BGSLoadGameBuffer_LoadDataEndian(ScriptArgs* args, void* data, uint32_t a, uint32_t b);
+struct BGSLoadFormBuffer;
+void AITimer_LoadGame(StackFrame* frame, BGSLoadFormBuffer* args);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* args, void* data, uint32_t a, uint32_t b);
 
 struct BoundsPusher {
-    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(CombatBehaviorThread* stack, ScriptArgs* args);
+    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(CombatBehaviorThread* stack, BGSLoadFormBuffer* args);
 };
 
 // Pushes empty bounds and binds the arguments to the current frame.
-void BoundsPusher::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(CombatBehaviorThread* apThread, ScriptArgs* apLoadGameBuffer) {
+void BoundsPusher::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) {
     uint32_t newTop = apThread->Stack_uiSize + sizeof(StackBounds);
     CombatBehaviorStack_CheckBuffer(apThread, newTop);
     uint32_t offset = apThread->Stack_uiSize;
@@ -6201,7 +6203,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bec970
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMagic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMagic()
 {
@@ -6210,7 +6212,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bec980
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic()
 {
@@ -6219,7 +6221,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bec990
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMagic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMagic()
 {
@@ -6228,7 +6230,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMagic(
 
 // @f4 0x142bec9a0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_CombatBehaviorMagic;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -6237,7 +6239,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic() { BSTScatt
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic
 
 // @f4 0x142bec9b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicTree'
 
 extern char MagicTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -6273,7 +6275,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMagic()
 
 // @f4 0x142beca20
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic;
 void BSFixedString_dtor(void *object);
@@ -6283,7 +6285,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic() 
 
 // @f4 0x142beca30
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell;
 void BSFixedString_dtor(void *object);
@@ -6293,7 +6295,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentratio
 
 // @f4 0x142beca40
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell;
 void BSFixedString_dtor(void *object);
@@ -6303,7 +6305,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpe
 
 // @f4 0x142beca50
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast;
 void BSFixedString_dtor(void *object);

@@ -6508,11 +6508,11 @@ Variable* BSScript_TypeTraits_CreateVarFromValue_BSTSmartPointer(Variable* out, 
 
 // @f4 0x1413e3160  bsscript/bsscripttypetraitsarray.inl:36
 namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper {
-void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis);
+void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis, const BSScript::Variable&, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis)
+void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis, const BSScript::Variable& akVar, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis);
+	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis, akVar, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper
@@ -9670,7 +9670,7 @@ extern "C" float vBS2HkScaleSC_BGSScriptObjectBindings;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSScriptObjectBindings;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSScriptObjectBindings;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void CopyFloatToComponents()
 {
     float v = fBS2HkScaleSC_BGSScriptObjectBindings;
@@ -9699,7 +9699,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScriptObjectBindings()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScriptObjectBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9715,7 +9715,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf99e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9725,7 +9725,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSScriptObjectBindings() { BSFi
 
 // @f4 0x142bf99f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9735,7 +9735,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSScriptObjectBindings() { BSFi
 
 // @f4 0x142bf9a00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9745,7 +9745,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSScriptObjectBindings() { BSFixed
 
 // @f4 0x142bf9a10
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9755,7 +9755,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSScriptObjectBindings() { BSFixe
 
 // @f4 0x142bf9a20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9765,7 +9765,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScriptObjectBindi
 
 // @f4 0x142bf9a30
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);

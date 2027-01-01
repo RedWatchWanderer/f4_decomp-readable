@@ -488,12 +488,12 @@ const NiRTTI* BSPortalSharedNode::GetRTTI() const
 }   // namespace ns_BSPortalSharedNode_GetRTTI
 
 // @f4 0x141ccb520  bsmain/BSMultiBound.h:58
-struct Obj {
+struct BSMultiBound {
     char m_pad_0x0[0x18];
     char* spShape;
 };
 
-int BSMultiBound_QCullResult(Obj* self) { return self->spShape ? *(int*)(self->spShape + 0x10) : BSMultiBoundShape::BS_CULL_UNTESTED; }
+int BSMultiBound_QCullResult(BSMultiBound* self) { return self->spShape ? *(int*)(self->spShape + 0x10) : BSMultiBoundShape::BS_CULL_UNTESTED; }
 
 // @f4 0x141ccb530  bsmain/BSMultiBoundNode.h:77
 struct InnerData

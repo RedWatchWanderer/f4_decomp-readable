@@ -969,7 +969,7 @@ int* CombatCoverSearchData_QActor(CombatCoverSearchData* src, int* out) { *out =
 }   // namespace ns_CombatCoverSearchData_QActor
 
 // @f4 0x1410205f0  game/ai/combat/CombatCoverUtilities.h:267
-struct CoverSearchWeights
+struct CombatCoverSearchData
 {
     float distanceWeight;
     float directionWeight;
@@ -982,7 +982,7 @@ struct CoverSearchWeights
     float partialCoverWeight;
 };
 
-float CombatCoverSearchData_QActorAttackOffset(const CoverSearchWeights* weights, uint32_t aeCoverType)
+float CombatCoverSearchData_QActorAttackOffset(const CombatCoverSearchData* weights, uint32_t aeCoverType)
 {
     if (aeCoverType == COVER_HIGH)
         return weights->fullCoverWeight;
@@ -2667,14 +2667,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
@@ -4464,7 +4464,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bea090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverUtilities()
 {
@@ -4473,7 +4473,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCover
 
 // @f4 0x142bea0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverUtilities()
 {
@@ -4482,7 +4482,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverU
 
 // @f4 0x142bea0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilities()
 {
@@ -4491,7 +4491,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilit
 
 // @f4 0x142bea0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities()
 {
@@ -4499,7 +4499,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 
 // @f4 0x142bea0d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatCurrentCoverLocationKey'
 
 extern char CombatCurrentCoverLocationKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -4563,7 +4563,7 @@ void atexit_registerCombatCoverLocation()
 
 // @f4 0x142bea130
 namespace ns_atexit_registerCombatCoverSearch {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearch'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearch;
@@ -4576,7 +4576,7 @@ void atexit_registerCombatCoverSearch()
 
 // @f4 0x142bea140
 namespace ns_atexit_registerCombatCoverSearchDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearchDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearchDebugData;
@@ -4589,7 +4589,7 @@ void atexit_registerCombatCoverSearchDebugData()
 
 // @f4 0x142bea150
 namespace ns_atexit_registerCombatCoverSearchResult {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearchResult'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearchResult;
@@ -4602,7 +4602,7 @@ void atexit_registerCombatCoverSearchResult()
 
 // @f4 0x142bea160
 namespace ns_atexit_registerCombatEnterCoverPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatEnterCoverPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatEnterCoverPathController;
@@ -4615,7 +4615,7 @@ void atexit_registerCombatEnterCoverPathController()
 
 // @f4 0x142bea170
 namespace ns_atexit_registerCombatMantlePathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMantlePathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMantlePathController;

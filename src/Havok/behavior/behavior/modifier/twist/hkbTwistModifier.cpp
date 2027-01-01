@@ -353,14 +353,14 @@ void hkbTwistModifier_predictiveModify(hkbTwistModifier* apArg1)
 }   // namespace ns_hkbTwistModifier_predictiveModify
 
 // @f4 0x141ef6b10  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:155
-struct RangeSource
+struct hkbTwistModifier
 {
     char pad00[0x74];
     uint16_t m_startBoneIndex;
     uint16_t m_endBoneIndex;
 };
 
-void hkbTwistModifier_getBonesForChain(RangeSource* source, uint16_t* outLow, uint16_t* outHigh)
+void hkbTwistModifier_getBonesForChain(hkbTwistModifier* source, uint16_t* outLow, uint16_t* outHigh)
 {
     *outLow = source->m_startBoneIndex;
     *outHigh = source->m_endBoneIndex;
@@ -492,7 +492,7 @@ void hkbTwistModifier_dtor(hkbTwistModifier* object)
 
 // @f4 0x141ef6ca0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.h:25
 namespace ns_hkbTwistModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

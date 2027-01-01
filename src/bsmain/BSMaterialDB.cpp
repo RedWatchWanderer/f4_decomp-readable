@@ -31,6 +31,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
 extern "C" {
@@ -1594,7 +1596,7 @@ void* BSTSmallArray_ctor_BSMaterialDB_2(Object* obj)
 
 // @f4 0x141c9e6b0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSShaderData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -1604,9 +1606,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSShaderData(void* apArg1)
+void* BSResource_Entry_ctor_BSShaderData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -2693,7 +2695,7 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSMaterialDB_48(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
-// The engine's heap.  src: reasoned name
+// The engine's heap.  Original: BSMaterialDB::QueuedHandles::scalar deleting destructor. src: reasoned name
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -4178,7 +4180,7 @@ void BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase::KillSDM()
 
 // @f4 0x141ca0a70  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,...
 
 void BSResource_REntryCache_NoOpFunctor_BSShaderData()
 {
@@ -4833,15 +4835,17 @@ int BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(Container* 
 // @f4 0x141ca17a0  bsresource/BSResourceEntryDB.h:1001
 namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType {
 struct ResourceManager;
-struct ResourceRequest;
+namespace BSResource {
+struct ID;
+}
 struct ResourceHandle;
 struct ResourceContext;
 
 uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(ResourceManager* manager, ResourceContext* context,
-                      const ResourceRequest* request, ResourceHandle* handle,
+                      const BSResource::ID* request, ResourceHandle* handle,
                       bool createIfMissing, uint32_t flags, void* callbackContext);
 
-uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(ResourceManager* manager, const ResourceRequest* arNameID,
+uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(ResourceManager* manager, const BSResource::ID* arNameID,
                       ResourceHandle* arResult, bool abCreateIfNotExist,
                       uint32_t aPriority, void* arUserArgs)
 {

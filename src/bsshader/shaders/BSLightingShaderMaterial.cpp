@@ -8807,20 +8807,20 @@ void BSLightingShaderMaterialSnow_SaveBinary(BSLightingShaderMaterialSnow* mater
 }   // namespace ns_BSLightingShaderMaterialSnow_SaveBinary
 
 // @f4 0x14282aae0  bsshader/shaders/BSLightingShaderMaterial.cpp:3725
-struct SnowMaterialStream;
+struct NiStream;
 
 
 struct BSLightingShaderMaterialSnow {
     char unknown[0xc0];
     NiColorA kSparkleParams;
 
-    void LoadBinary(SnowMaterialStream* kStream);
+    void LoadBinary(NiStream* kStream);
 };
 
-void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialSnow* material, SnowMaterialStream* stream);
-void NiColorA_LoadBinary(NiColorA* color, SnowMaterialStream* stream);
+void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialSnow* material, NiStream* stream);
+void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 
-void BSLightingShaderMaterialSnow::LoadBinary(SnowMaterialStream* kStream)
+void BSLightingShaderMaterialSnow::LoadBinary(NiStream* kStream)
 {
     BSLightingShaderMaterialBase_LoadBinary(this, kStream);
     NiColorA_LoadBinary(&kSparkleParams, kStream);
@@ -10872,7 +10872,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLightingShaderMateri
 
 // @f4 0x142c091b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderMaterial {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderMaterial()
 {
@@ -10881,7 +10881,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderM
 
 // @f4 0x142c091c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLightingShaderMaterial {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLightingShaderMaterial()
 {

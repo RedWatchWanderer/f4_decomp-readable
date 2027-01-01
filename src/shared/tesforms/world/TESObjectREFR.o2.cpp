@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -81,9 +83,6 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "OBJ_REFR.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/HandleManager.h"
 #include "fields/NiNode.h"
 #include "fields/NiAVObject.h"
@@ -137,6 +136,8 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
 #include "Actor.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -14885,6 +14886,14 @@ template void TESObjectREFR::ForEachEquippedItem<TESObjectREFR::IsObjectStackEqu
 
 // @f4 0x14041fa30  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int aData, unsigned int aSeed);
@@ -17818,89 +17827,11 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(G
 }   // namespace ns_BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor
 
 // @f4 0x140421c00  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR {
-// One 24-byte slot of the hash table's bucket array.
-struct BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr {
-    uint64_t Key;             // +0x00
-    uint64_t Value;           // +0x08
-    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pNext;    // +0x10
-};
-
-// Stand-in for the hash table head (Q5 flagged until include/ has the class).
-struct BSTScatterTableKernel {
-    uint32_t unk00;             // +0x00
-    uint32_t uiSize;     // +0x04
-    void* unk08;                // +0x08
-    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pTerminator;     // +0x10
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR(BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* buckets, uint32_t hash, const uint64_t* key, uint64_t* out);
-};
-
-// Looks up key in the bucket chain of the bucket array and copies the
-// matched entry's value into out. Returns whether an entry was found.
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR(BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* apTable, uint32_t auiHashValue,
-                                     const uint64_t* aKey, uint64_t* aValue)
-{
-    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* found = 0;
-    if (apTable != 0) {
-        BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* e = &apTable[auiHashValue & (uiSize - 1)];
-        if (e != 0 && e->pNext != 0) {
-            uint64_t k = *aKey;
-            for (;;) {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-                if (e != 0 && e != pTerminator)
-                    continue;
-                break;
-            }
-        }
-    }
-    bool ok = (found != 0);
-    if (ok)
-        *aValue = found->Value;
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR
+template bool BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableEntry*, unsigned int, const TESTopic* const&, BGSScene*&) const;
 
 // @f4 0x140421c70  bscore/BSTScatterTable.h:342
-struct HashEntry
-{
-    unsigned int key;
-    unsigned int pad04;
-    void* value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int pad0C;
-    HashEntry* sentinel;
-};
-
-bool BSTScatterTableKernel_GetAt_RefrAudioUtils_RefrLoopingSoundEntry_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
-{
-    HashEntry* found = 0;
-    HashEntry* entry;
-    if (entries) {
-        entry = &entries[hash & (table->capacity - 1)];
-        if (entry && entry->next != 0) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
+namespace RefrAudioUtils { class RefrLoopingSoundEntry; }
+template bool BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x140421d40  shared/animation/animationsystemmanagerutils.h:92
 // AnimationSystemUtils::GetEventSourcePointersFromGraph<BSAnimationGraphEvent> // src: PDB 1.10.155
@@ -18331,46 +18262,8 @@ bool SegmentedPointerArray_Contains(BSTObjectArena_NiPointer_NiAVObject_BSTObjec
 
 // @f4 0x1404226e0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_TESObjectREFR {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_TESObjectREFR(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
-            void*& next = *reinterpret_cast<void**>(entry + 8);
-            if (next) {
-                aFunctor(entry, entry + 2);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TESObjectREFR
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<unsigned short, bool>::TableBase::KillTable(void (&)(const unsigned short&, const bool&), bool);
 
 // @f4 0x1404227a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry {
@@ -18403,7 +18296,7 @@ struct BSTScatterTableBase {
 
 typedef void (*ReleaseCallback)(uint32_t* key, RefrLoopingSoundEntry** shared);
 
-int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatterTableBase* self, ReleaseCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatterTableBase* self, ReleaseCallback aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -18448,7 +18341,6 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry
 
@@ -18464,7 +18356,7 @@ struct BGSSaveGameBuffer
 	unsigned __int64 Buffer;
 	unsigned int iBufferSize;
 	unsigned int iBufferPosition;
-    unsigned int SaveSimpleData(Arg1* apArg1);
+    void SaveSimpleData(Arg1* apArg1);
 };
 
 struct Arg1
@@ -18485,7 +18377,7 @@ struct Blob2
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
 
-unsigned int BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
+void BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
 {
 	unsigned int v0 = iBufferPosition + 0x10;
 	if ((v0) > iBufferSize)
@@ -18499,7 +18391,6 @@ unsigned int BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
 	unsigned int v2 = aData->m_fZ;
 	u142->uc = v2;
 	iBufferPosition = v0;
-	return v2;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion
 
@@ -18714,70 +18605,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntr
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR
 
 // @f4 0x140422db0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel {
-// BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel: inserts a key and its value into a scatter table keyed by 16-bit values, growing the table until the
-// insertion succeeds; the caller's out flag is passed on to each attempt.
-
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint16_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-class TableValue;  // the value type, passed through by reference only
-
-// A BSTScatterTable keyed by 16-bit values; a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry;
-
-    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag.
-    bool BSTScatterTableKernel_SetAt_ushort_bool_NoOpPreviousValueFunctor(Entry* table, uint32_t hash, const uint16_t& key, const TableValue& value, bool& flag);
-    void BSTScatterTableBase_Rehash_ushort_bool();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel(const uint16_t& key, const TableValue& value, bool& flag);
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel(const uint16_t& aKey, const TableValue& aValue, bool& arPreviousValue)
-{
-    uint32_t hash = HashKey(aKey);
-    while (!BSTScatterTableKernel_SetAt_ushort_bool_NoOpPreviousValueFunctor(pTable, hash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_ushort_bool();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned short, bool>::TableBase::SetAtImpl(const unsigned short&, const bool&, BSTDefaultScatterTable<unsigned short, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140422e40  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableBase* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_RefrAudioUtils(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_TESObjectREFR(BSTScatterTableBase* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_TESObjectREFR(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_RefrAudioUtils(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR
+namespace RefrAudioUtils { class RefrLoopingSoundEntry; }
+template bool BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, const BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140422fc0  shared/tesforms/world/TESObjectREFR.cpp:2726
 namespace ns_TraverseAttachReferences_lambda_df62b8da {
@@ -22210,12 +22042,12 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, TESEffectShader* apSha
 // @f4 0x140426010  shared/tesforms/world/TESObjectREFR.cpp:16689
 extern char RemoveOutfitItemsFunctor_vftable;
 
-void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object);
+void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object, unsigned int, TESObjectREFR&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object)
+VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object, unsigned int auiOutfitID, TESObjectREFR& arInventoryOwner)
 {
-    TESObjectREFR_HandleOutfitItemsFunctor_ctor(object);
+    TESObjectREFR_HandleOutfitItemsFunctor_ctor(object, auiOutfitID, arInventoryOwner);
     object->vtable = &RemoveOutfitItemsFunctor_vftable;
     return object;
 }

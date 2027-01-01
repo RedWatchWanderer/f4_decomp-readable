@@ -470,15 +470,17 @@ NiObject* BSSkin::BoneData::CreateObject()
 }
 }   // namespace ns_BSSkin_BoneData_CreateObject
 
-// @f4 0x141bb2840  gamebryo/corelibs/nimain/BSSkinInstance.cpp:555
+// @f4 0x141bb2840  gamebryo/corelibs/nimain/BSSkin::Instance.cpp:555
 namespace ns_BSSkin_Instance_CreateClone {
-class BSSkinInstance;
+namespace BSSkin {
+class Instance;
+}
 
-bool BSSkin_Instance_NeedClone(BSSkinInstance* instance, void* description);
-BSSkinInstance* BSSkin_Instance_MakeClone(BSSkinInstance* instance, void* description);
+bool BSSkin_Instance_NeedClone(BSSkin::Instance* instance, void* description);
+BSSkin::Instance* BSSkin_Instance_MakeClone(BSSkin::Instance* instance, void* description);
 
 // BSSkin::Instance, virtual function slot 26.
-BSSkinInstance* BSSkin_Instance_CreateClone(BSSkinInstance* instance, void* arProcess)
+BSSkin::Instance* BSSkin_Instance_CreateClone(BSSkin::Instance* instance, void* arProcess)
 {
     if (BSSkin_Instance_NeedClone(instance, arProcess))
         return BSSkin_Instance_MakeClone(instance, arProcess);
@@ -1389,13 +1391,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 struct Created;
-struct Owner;
+namespace BSSkin {
+struct Instance;
+}
 
 Created* BSSkin_Instance_ctor(void* a_memory);
-void BSSkin_Instance_CopyMembers(Owner* a_owner, Created* a_created, void* a_context);
-void BSSkin_Instance_PostCopy(Owner* a_owner, Created* a_created, void* a_context);
+void BSSkin_Instance_CopyMembers(BSSkin::Instance* a_owner, Created* a_created, void* a_context);
+void BSSkin_Instance_PostCopy(BSSkin::Instance* a_owner, Created* a_created, void* a_context);
 
-Created* BSSkin_Instance_MakeClone(Owner* a_owner, void* arProcess)
+Created* BSSkin_Instance_MakeClone(BSSkin::Instance* a_owner, void* arProcess)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

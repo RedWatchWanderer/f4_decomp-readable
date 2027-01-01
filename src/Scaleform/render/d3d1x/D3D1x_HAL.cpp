@@ -5889,20 +5889,28 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_RenderTargetEntry(Scaleform_ArrayDa
 // @f4 0x14214c700  Scaleform/render/render_profiler.h:81
 namespace ns_Scaleform_Render_ProfileModifier_GetClearColor {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+struct Color;
+}
+}
 
 struct Object
 {
     int m0; // +0x0
 };
 
-struct Object2
+namespace Scaleform {
+namespace Render {
+struct Color
 {
     int m0; // +0x0
 };
+}
+}
 
 
-Object2* Scaleform_Render_ProfileModifier_GetClearColor(void* apArg1, Object2* apArg2, void* apArg3, Object* c)
+Scaleform::Render::Color* Scaleform_Render_ProfileModifier_GetClearColor(void* apArg1, Scaleform::Render::Color* apArg2, void* apArg3, Object* c)
 {
     apArg2->m0 = c->m0;
     return apArg2;
@@ -5912,20 +5920,28 @@ Object2* Scaleform_Render_ProfileModifier_GetClearColor(void* apArg1, Object2* a
 // @f4 0x14214c710  Scaleform/render/render_profiler.h:253
 namespace ns_Scaleform_Render_ProfileViews_GetClearColor {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+struct Color;
+}
+}
 
 struct Object
 {
     int m0; // +0x0
 };
 
-struct Object2
+namespace Scaleform {
+namespace Render {
+struct Color
 {
     int m0; // +0x0
 };
+}
+}
 
 
-Object2* Scaleform_Render_ProfileViews_GetClearColor(void* apArg1, Object2* apArg2, Object* c)
+Scaleform::Render::Color* Scaleform_Render_ProfileViews_GetClearColor(void* apArg1, Scaleform::Render::Color* apArg2, Object* c)
 {
     apArg2->m0 = c->m0;
     return apArg2;
@@ -5935,20 +5951,28 @@ Object2* Scaleform_Render_ProfileViews_GetClearColor(void* apArg1, Object2* apAr
 // @f4 0x14214c720  Scaleform/render/render_profiler.h:84
 namespace ns_Scaleform_Render_ProfileModifier_GetColor {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+struct Color;
+}
+}
 
 struct Object
 {
     int m0; // +0x0
 };
 
-struct Object2
+namespace Scaleform {
+namespace Render {
+struct Color
 {
     int m0; // +0x0
 };
+}
+}
 
 
-Object2* Scaleform_Render_ProfileModifier_GetColor(void* apArg1, Object2* apArg2, void* apArg3, Object* color)
+Scaleform::Render::Color* Scaleform_Render_ProfileModifier_GetColor(void* apArg1, Scaleform::Render::Color* apArg2, void* apArg3, Object* color)
 {
     apArg2->m0 = color->m0;
     return apArg2;
@@ -5958,20 +5982,28 @@ Object2* Scaleform_Render_ProfileModifier_GetColor(void* apArg1, Object2* apArg2
 // @f4 0x14214c730  Scaleform/render/render_profiler.h:256
 namespace ns_Scaleform_Render_ProfileViews_GetColor {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+struct Color;
+}
+}
 
 struct Object
 {
     int m0; // +0x0
 };
 
-struct Object2
+namespace Scaleform {
+namespace Render {
+struct Color
 {
     int m0; // +0x0
 };
+}
+}
 
 
-Object2* Scaleform_Render_ProfileViews_GetColor(void* apArg1, Object2* apArg2, Object* color)
+Scaleform::Render::Color* Scaleform_Render_ProfileViews_GetColor(void* apArg1, Scaleform::Render::Color* apArg2, Object* color)
 {
     apArg2->m0 = color->m0;
     return apArg2;
@@ -7824,7 +7856,11 @@ int * Scaleform_Render_RenderTarget_GetSize(RenderTarget* argument1,int *argumen
 // @f4 0x14214d250  Scaleform/render/Render_Primitive.h:678
 namespace ns_Scaleform_Render_PrimitiveFill_GetSolidColor {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+struct Color;
+}
+}
 
 struct Object
 {
@@ -7832,13 +7868,17 @@ struct Object
     int Data_SolidColor; // +0x14
 };
 
-struct Object2
+namespace Scaleform {
+namespace Render {
+struct Color
 {
     int m0; // +0x0
 };
+}
+}
 
 
-Object2* Scaleform_Render_PrimitiveFill_GetSolidColor(Object* apArg1, Object2* apArg2)
+Scaleform::Render::Color* Scaleform_Render_PrimitiveFill_GetSolidColor(Object* apArg1, Scaleform::Render::Color* apArg2)
 {
     apArg2->m0 = apArg1->Data_SolidColor;
     return apArg2;
@@ -12679,16 +12719,20 @@ void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
 }
 
 // @f4 0x142152b50  Scaleform/render/Render_HAL.h:753
-struct FlagsHolder
+namespace Scaleform {
+namespace Render {
+struct HAL
 {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t flags;
 };
+}
+}
 
 void Scaleform_Render_HAL_checkState_EmitWarnings(void* object);
 
-bool Scaleform_Render_HAL_checkState(FlagsHolder* object, uint32_t mask)
+bool Scaleform_Render_HAL_checkState(Scaleform::Render::HAL* object, uint32_t mask)
 {
     if ((object->flags & mask) != mask)
     {

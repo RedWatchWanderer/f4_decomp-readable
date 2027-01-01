@@ -4911,11 +4911,11 @@ BhkPhysicsSystemPtrScrapArray* BhkPhysicsSystemPtrScrapArray::BSScrapArray(uint3
 }   // namespace ns_BSScrapArray_bhkPhysicsSystem_ctor
 
 // @f4 0x141d93060  bscore/BSScrapArray.inl:48
-void BSTArray_AVLevel_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_AVLevel_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_AVLevel_ctor(void* apThis)
+void* BSScrapArray_AVLevel_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_AVLevel_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_AVLevel_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -7147,7 +7147,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkUtilFunctions()
 
 // @f4 0x142bfff10
 namespace ns_atexit_bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'bhkUtilFunctions::RagdollSkeletonData::sBonePrefixSC'
 
 extern char bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC;
 void BSFixedString_dtor(void *object);

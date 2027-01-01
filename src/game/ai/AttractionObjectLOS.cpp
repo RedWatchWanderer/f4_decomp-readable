@@ -971,7 +971,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: NiPointer<AttractionObjectLOSUtils::CacheEntry>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
@@ -1925,7 +1925,7 @@ void init_bhkConvert_vHk2BSScaleSC_AttractionObjectLOS()
 // @f4 0x142bc36a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1939,7 +1939,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc3700
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS()
 {
@@ -1947,7 +1947,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionO
 
 // @f4 0x142bc3710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS()
 {
@@ -1956,7 +1956,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Attra
 
 // @f4 0x142bc3720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS()
 {
@@ -1965,7 +1965,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionOb
 
 // @f4 0x142bc3730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS()
 {
@@ -1974,7 +1974,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObje
 
 // @f4 0x142bc3740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS()
 {

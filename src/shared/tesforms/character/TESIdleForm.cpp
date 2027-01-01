@@ -482,11 +482,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -568,7 +572,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -743,7 +747,7 @@ bool TESIdleForm::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1098,14 +1102,14 @@ extern "C" bool TESIdleForm_CheckIdleEvent(void* self)
 // @f4 0x1405a92b0  shared/tesforms/character/TESIdleForm.cpp:720
 namespace ns_TESIdleForm_GetIdleToPlay {
 struct TESIdleForm;
-struct EvaluationContext;
+struct ConditionCheckParams;
 struct ConditionList
 {
     void* Conditions;
     uint16_t conditionFlags;
     uint8_t data_cFlags;
 
-    bool TESCondition_IsTrue_ConditionCheckParams(const EvaluationContext& context) const;
+    bool TESCondition_IsTrue_ConditionCheckParams(const ConditionCheckParams& context) const;
 
     bool UsesSelection() const { return (data_cFlags & 8) ? true : false; }
     bool IsContainerOnly() const { return (data_cFlags & 2) ? true : false; }
@@ -1188,11 +1192,11 @@ struct TESIdleForm
 
     bool IsDisabled() const { return (iFormFlags & (1u << 5)) ? true : false; }
 
-    TESIdleForm* TESIdleForm_GetChildIdleToPlay(const EvaluationContext& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
-    TESIdleForm* TESIdleForm_GetIdleToPlay(const EvaluationContext& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
+    TESIdleForm* TESIdleForm_GetChildIdleToPlay(const ConditionCheckParams& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
+    TESIdleForm* TESIdleForm_GetIdleToPlay(const ConditionCheckParams& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
 };
 
-TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& arParamData, const BSTSmallArray_IDLE_REPLAY_DELAY_1* apReplayDelayA)
+TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const ConditionCheckParams& arParamData, const BSTSmallArray_IDLE_REPLAY_DELAY_1* apReplayDelayA)
 {
     TESIdleForm* result = 0;
     if (!IsDisabled() && conditions.TESCondition_IsTrue_ConditionCheckParams(arParamData))
@@ -2248,8 +2252,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm
 
@@ -2269,7 +2273,7 @@ void init_sIdleFactory()
 
 // @f4 0x142b6e380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm()
 {

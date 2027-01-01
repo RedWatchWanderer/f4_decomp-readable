@@ -1786,12 +1786,12 @@ public:
     virtual MagicCaster_GetMagicCasterByNumericID_Target* IsReference(); // 0x198
 };
 
-MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(); // the current holder
+MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(unsigned int); // the current holder
 
 // Reasoned: value 4 of the current holder's target, or NULL.
-void* MagicCaster_GetMagicCasterByNumericID()
+void* MagicCaster_GetMagicCasterByNumericID(unsigned int aiFormID)
 {
-    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
+    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID(aiFormID);
     if (pform)
     {
         MagicCaster_GetMagicCasterByNumericID_Target* pref = pform->IsReference();
@@ -4028,7 +4028,7 @@ extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uin
 // @f4 0x140c694d0  bscore/BSTArray.h:676
 class Item;
 
-class ItemVisitor
+class MagicCaster_FindTargetsInAreaFunctor
 {
 public:
     uint32_t MagicCaster_FindTargetsInAreaFunctor_operator_call(Item* item);
@@ -4041,7 +4041,7 @@ public:
     Item** begin() const { return empty() ? 0 : pBuffer; }
     Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
-    uint32_t BSTArray_ForEach_MagicCaster(ItemVisitor* visitor);
+    uint32_t BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor);
 
     uint8_t unknown000[0x8];
     Item** pBuffer;
@@ -4049,7 +4049,7 @@ public:
     uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_MagicCaster(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor)
 {
     uint32_t result = 1;
     for (Item* item : *this)

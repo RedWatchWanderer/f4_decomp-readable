@@ -42,7 +42,7 @@ void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
 void TESContainer_ForEachContainerObject_lambda_3e19872c(void* target, void** owner);
 
-struct Holder_1401ab350 {
+struct BGSInventoryList {
     char unk00[0x78];
     void* RWLock;
 };
@@ -62,7 +62,7 @@ struct ScopedWriteLock_1401ab350 {
     }
 };
 
-void BGSInventoryList_BuildFromContainer(Holder_1401ab350* holder, void* target)
+void BGSInventoryList_BuildFromContainer(BGSInventoryList* holder, void* target)
 {
     ScopedWriteLock_1401ab350 guard(&holder->RWLock);
     void* owner = holder;

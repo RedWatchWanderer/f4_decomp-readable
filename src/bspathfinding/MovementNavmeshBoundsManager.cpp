@@ -257,7 +257,7 @@ struct First {
 };
 
 
-// An object with members at +0x8 and +0x2c0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NavmeshBoundsBuildObstacleOperation {
     char unknown000[0x8];
     First Polygons;
@@ -281,7 +281,7 @@ void NavmeshBoundsBuildObstacleOperation::NavmeshBoundsBuildObstacleOperation_dt
 // @f4 0x142532400
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_NavmeshBoundsBuildObstacleOperation {
 // A reference-counted engine object.  The count lives at +0; two subobjects at +0x08 and +0x2c0 are
-// torn down when the count reaches zero.  src: reasoned name (layout from the call sites).
+// torn down when the count reaches zero.  Original: BSTSmartPointer<NavmeshBoundsBuildObstacleOperation,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (layout from the call sites).
 struct NavmeshBoundsBuildObstacleOperation {
     long uiRefCount;                 // +0x00
     char pad04[4];                 // +0x04

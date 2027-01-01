@@ -265,7 +265,7 @@ namespace ns_MovementStateFollowPath_DoGetLocation {
 
 class IMovementState;
 
-extern unsigned char IMovementQueryPathFollowing_TypeString[];  // IMovementQueryPathFollowing::TypeString, src: PDB 1.10.155
+extern BSFixedString IMovementQueryPathFollowing_TypeString; // IMovementQueryPathFollowing::TypeString, src: PDB 1.10.155
 
 
 class IMovementState : public IMovementInterface
@@ -343,7 +343,7 @@ void MovementStateFollowPath::DoGetLocation(NiPoint3* arRetLocation)
 
     if (pRegisterInterface != nullptr &&
         ((pqueryFollowPath = reinterpret_cast<IMovementQueryPathFollowing*>(pRegisterInterface->GetInterface(
-              (const BSFixedString*)IMovementQueryPathFollowing_TypeString))) != nullptr) &&
+              &IMovementQueryPathFollowing_TypeString))) != nullptr) &&
         pqueryFollowPath->FindClosestPointOnPath(&actorLoc, 0.0f, &tempLocation, &ignoreTangent)) {
         arRetLocation->x = tempLocation.x;
         arRetLocation->y = tempLocation.y;
@@ -499,12 +499,12 @@ struct MovementStateFollowPath_DoGetAnimationSpeed_Outer
 
 struct MovementStateFollowPath_DoGetAnimationSpeed_Inner
 {
-    void MovementStateFollowPath_DoGetAnimationSpeed();
+    float MovementStateFollowPath_DoGetAnimationSpeed();
 };
 
-void MovementStateFollowPath_DoGetAnimationSpeed_Inner::MovementStateFollowPath_DoGetAnimationSpeed()
+float MovementStateFollowPath_DoGetAnimationSpeed_Inner::MovementStateFollowPath_DoGetAnimationSpeed()
 {
-    reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetAnimationSpeed();
+    return reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetAnimationSpeed();
 }
 
 // @f4 0x14254ee30  bspathfinding/MovementStateFollowPath.cpp:200
@@ -528,12 +528,12 @@ struct MovementStateFollowPath_DoGetCurrentSpeed_Outer
 
 struct MovementStateFollowPath_DoGetCurrentSpeed_Inner
 {
-    void MovementStateFollowPath_DoGetCurrentSpeed();
+    float MovementStateFollowPath_DoGetCurrentSpeed();
 };
 
-void MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_DoGetCurrentSpeed()
+float MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_DoGetCurrentSpeed()
 {
-    reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetCurrentSpeed();
+    return reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetCurrentSpeed();
 }
 
 // @f4 0x14254ee50  bspathfinding/MovementStateFollowPath.cpp:208
@@ -1115,7 +1115,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath
 
 // @f4 0x142c03c40
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementStateFollowPath'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementStateFollowPath;
@@ -1127,7 +1127,7 @@ void atexit_autoRegisterMovementStateFollowPath()
 
 // @f4 0x142c03c50
 namespace ns_atexit_MovementStateFollowPath_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementStateFollowPath::QClassAgentType::typeString'
 
 extern char typeString_MovementStateFollowPath;
 void BSFixedString_dtor(void *object);

@@ -753,7 +753,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
 }
 
 // @f4 0x141c47c00  gamebryo/corelibs/nianimation/NiUVData.cpp:260
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiUVData::Create
 void NiUVData_CreateObject();
 
 void CreateNS_NiUVData_Create(void)

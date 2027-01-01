@@ -448,7 +448,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentSpeedPassThro
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142c039e0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentSpeedPassThrough'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentSpeedPassThrough;
@@ -460,7 +460,7 @@ void atexit_autoRegisterMovementHandlerAgentSpeedPassThrough()
 
 // @f4 0x142c039f0
 namespace ns_atexit_MovementHandlerAgentSpeedPassThrough_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentSpeedPassThrough::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentSpeedPassThrough;
 void BSFixedString_dtor(void *object);

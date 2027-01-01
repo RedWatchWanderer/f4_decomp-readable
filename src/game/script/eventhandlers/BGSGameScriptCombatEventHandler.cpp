@@ -61,6 +61,8 @@
 #include "layout/BSTSmartPointer_HitRegistrationList.h"
 #include "layout/BSTSmartPointer_Object.h"
 
+class BGSProjectile;
+
 // @f4 0x1412ea370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -105,7 +107,7 @@ bool BGSGameScriptCombatEventHandler_lambda_4b841932_operator_call(void* context
 
 // @f4 0x1412ea410  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -116,7 +118,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -13165,7 +13167,9 @@ bool GameScript_LoadSet_lambda_85f69012(ScriptObjectSet& aSetToLoad, const Scrip
 
 // @f4 0x1412fb240  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_466dd68b {
-struct ScriptErrorLog;
+namespace BSScript {
+struct ErrorLogger;
+}
 struct ScriptErrorContext;
 struct ErrorText
 {
@@ -13178,7 +13182,7 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(ErrorText* text);
 void BSFixedString_dtor(ErrorText* text);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptErrorLog* log, CachedErrorMessage* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* log, CachedErrorMessage* message, uint32_t severity);
 
 struct CachedErrorMessage
 {
@@ -13201,7 +13205,7 @@ struct CachedErrorMessage
     }
 };
 
-void BSScript_ErrorLogger_PostError_lambda_466dd68b(ScriptErrorLog* log, const ScriptErrorContext* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_466dd68b(BSScript::ErrorLogger* log, const ScriptErrorContext* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage message(aFunctorOrString);
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(log, &message, aSeverity);
@@ -18914,22 +18918,23 @@ void BSTScatterTableKernel_ConstructEntry_MagicEffectApplyFilterSet(ResourceCall
 
 // @f4 0x141301f70  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue {
-void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis);
+void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis, const BGSProjectile*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis, const BGSProjectile* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis);
+	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue
 
 // @f4 0x141301f90  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler {
-void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis);
+void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis)
+void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting* akValue,
+    BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis);
+	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler

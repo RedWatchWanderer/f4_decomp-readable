@@ -1,4 +1,6 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -65,6 +67,8 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "shared/BSTTuple.h"
+#include "BSPointerHandle.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140d4aed0  bscore/BSTArray.inl:731
 namespace MainStatus { struct StageEvent; }
@@ -7001,20 +7005,10 @@ namespace MainStatus { struct StageEvent; }
 template void BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d50920  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::NoOpFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo* const&);
 
 // @f4 0x140d50930  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::NoOpFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo* const&);
 
 // @f4 0x140d50940  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify {
@@ -7101,14 +7095,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class DoBeforeNewOrLoadCompletedEvent;
 class BSTEventSource_DoBeforeNewOrLoadCompletedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DoBeforeNewOrLoadCompletedEvent* source) = 0;
+    virtual int ProcessEvent(const DoBeforeNewOrLoadCompletedEvent* event, BSTEventSource_DoBeforeNewOrLoadCompletedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7121,12 +7115,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const DoBeforeNewOrLoadCompletedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_DoBeforeNewOrLoadCompletedEvent::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DoBeforeNewOrLoadCompletedEvent::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const DoBeforeNewOrLoadCompletedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7243,14 +7237,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PlayerUpdateEvent;
 class BSTEventSource_PlayerUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerUpdateEvent* source) = 0;
+    virtual int ProcessEvent(const PlayerUpdateEvent* event, BSTEventSource_PlayerUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7263,12 +7257,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerUpdateEvent_Notify(const PlayerUpdateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerUpdateEvent::BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerUpdateEvent::BSTEventSource_PlayerUpdateEvent_Notify(const PlayerUpdateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7385,14 +7379,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MainStatus {
+class StageEvent;
+}
 class BSTEventSource_MainStatus_StageEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MainStatus_StageEvent* source) = 0;
+    virtual int ProcessEvent(const MainStatus::StageEvent* event, BSTEventSource_MainStatus_StageEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7405,12 +7401,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MainStatus_StageEvent_Notify(const MainStatus::StageEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MainStatus_StageEvent::BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MainStatus_StageEvent::BSTEventSource_MainStatus_StageEvent_Notify(const MainStatus::StageEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7527,14 +7523,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDSubtitleDisplayEvent;
 class BSTEventSource_HUDSubtitleDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDSubtitleDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDSubtitleDisplayEvent* event, BSTEventSource_HUDSubtitleDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7547,12 +7543,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDSubtitleDisplayEvent_Notify(const HUDSubtitleDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDSubtitleDisplayEvent::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDSubtitleDisplayEvent::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const HUDSubtitleDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9194,7 +9190,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Main {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

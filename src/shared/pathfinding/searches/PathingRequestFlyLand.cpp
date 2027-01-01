@@ -84,14 +84,14 @@ extern "C" PathingRequestFlyLand* PathingRequestFlyLand_ctor_2(PathingRequestFly
 }   // namespace ns_PathingRequestFlyLand_ctor_2
 
 // @f4 0x140795060  shared/pathfinding/searches/PathingRequestFlyLand.cpp:50
-struct Virtual3
+struct PathingRequestFlyLand
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlyLand_operator_assign(void* apOut, Virtual3* arRequest)
+void* PathingRequestFlyLand_operator_assign(void* apOut, PathingRequestFlyLand* arRequest)
 {
 	arRequest->CopyTo(apOut);
 	return apOut;
@@ -173,7 +173,7 @@ int PathingRequestFlyLand_GetClassType()
 }   // namespace ns_PathingRequestFlyLand_GetClassType
 
 // @f4 0x140795180  shared/pathfinding/searches/PathingRequestFlyLand.cpp:88
-class SaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -192,8 +192,8 @@ public:
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** result);
 
 struct PackageData {
-    void PathingRequestFlyLand_Write(SaveStream* stream);
-    void PathingRequestFly_Write(SaveStream* stream);
+    void PathingRequestFlyLand_Write(BSPathingStreamWrite* stream);
+    void PathingRequestFly_Write(BSPathingStreamWrite* stream);
 
     uint8_t unk00[0x160];
     uint32_t targetHandle;
@@ -208,7 +208,7 @@ struct PackageData {
 };
 
 // Saves the package data including the target's form ID.
-void PackageData::PathingRequestFlyLand_Write(SaveStream* stream) {
+void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     PathingRequestFly_Write(stream);
     stream->WriteFloat(x);
     stream->WriteFloat(y);
@@ -780,7 +780,7 @@ void init_autoRegisterPathingRequestFlyLand()
 // @f4 0x142bbe4e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -794,7 +794,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bbe560
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyLand'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyLand;

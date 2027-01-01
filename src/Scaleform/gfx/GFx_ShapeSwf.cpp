@@ -1746,12 +1746,16 @@ int Scaleform_GFx_ShapeSwfReader_GetStrokeStyleCount(const Record* record)
 }
 
 // @f4 0x14231a9e0  Scaleform/gfx/GFx_LoadProcess.h:505
-struct Obj {
+namespace Scaleform {
+namespace GFx {
+struct LoadProcess {
     char m_pad_0x0[0x370];
     void* pTempBindData;
 };
+}
+}
 
-void* Scaleform_GFx_LoadProcess_GetTempBindData(Obj* self) { return self->pTempBindData; }
+void* Scaleform_GFx_LoadProcess_GetTempBindData(Scaleform::GFx::LoadProcess* self) { return self->pTempBindData; }
 
 // @f4 0x14231a9f0  Scaleform/gfx/GFx_Shape.h:118
 int Scaleform_GFx_ShapeBaseCharacterDef_GetType(void* self) { return Scaleform::GFx::CharacterDef::Shape; }
@@ -4206,7 +4210,7 @@ void ArrayDataBase<Render::FillStyleType, AllocatorGH<Render::FillStyleType, 259
 
 // @f4 0x14231dd50  Scaleform/gfx/GFx_ShapeSwf.h:245
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal {
-// Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls virtual function 14 of the object held at +0x28.
+// Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls SetRectBoundsLocal of the object held at +0x28.
 // src: reasoned (name unknown)
 class ShapeDataBase {
 public:

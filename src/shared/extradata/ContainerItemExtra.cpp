@@ -492,7 +492,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra
 
 // @f4 0x142b54310
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra()
 {

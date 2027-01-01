@@ -73,11 +73,11 @@ uint32_t GetSizeTypeSize(int32_t aeSizeType)
 
 // @f4 0x140cd9e60  game/savegame/BGSSaveLoadDefines.cpp:102
 namespace ns_SaveGameSizeToFile {
-struct ByteWriter;
-void BGSSaveLoadFile_Write(ByteWriter* writer, const void* data, uint32_t size);
+struct BGSSaveLoadFile;
+void BGSSaveLoadFile_Write(BGSSaveLoadFile* writer, const void* data, uint32_t size);
 
 // Writes value as 1, 2 or 4 bytes for size codes 0, 1 and 2.
-void SaveGameSizeToFile(ByteWriter* apFile, uint32_t aiSize, uint32_t sizeCode) {
+void SaveGameSizeToFile(BGSSaveLoadFile* apFile, uint32_t aiSize, uint32_t sizeCode) {
     switch (sizeCode) {
     case 0: {
         uint8_t byteValue = static_cast<uint8_t>(aiSize);
@@ -374,7 +374,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefin
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefines
 
 // @f4 0x142bd7ed0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines()
 {
@@ -382,7 +382,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoad
 
 // @f4 0x142bd7ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadDefines {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadDefines()
 {
@@ -391,7 +391,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSa
 
 // @f4 0x142bd7ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefines {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefines()
 {

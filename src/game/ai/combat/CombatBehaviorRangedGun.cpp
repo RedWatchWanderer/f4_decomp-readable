@@ -2991,7 +2991,7 @@ uint32_t CombatBehaviorRangedGun_lambda_7324678f_operator_call(CollisionPairQuer
 
 // @f4 0x140892930  game/ai/combat/CombatBehaviorRangedGun.cpp:80
 namespace ns_CombatBehaviorTreeGun_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeGun;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -2999,12 +2999,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -3018,12 +3020,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeGun*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -3073,7 +3075,7 @@ bool CombatBehaviorContextGun_CheckShouldReload(const GunContext*);
 float CombatAIFormulas_CalcRangedGunReloadBehindCoverChance(Actor*);
 float CombatAIFormulas_CalcRangedGunAttackChance(Actor*);
 
-void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeGun_Initialize(CombatBehaviorTreeGun* tree) {
     IdleNode* idle;
     if (IdleNode* storage=AllocateNode<IdleNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -3118,7 +3120,7 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomReload->name,BSFixedString_ctor_char(&randomReloadName,randomReloadLabel));
     BSFixedString_dtor(&randomReloadName);
     CombatBehaviorTreeNode_AddChild(randomReload,coveredReload);
-    TreeBranch coveredReloadBranch;
+    CombatBehaviorTree::TreeBuilder coveredReloadBranch;
     CombatBehaviorTree_AddNode(&coveredReloadBranch,"Reload Behind Cover",coveredReload);
     TreeNode* reloadSelector;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -3144,7 +3146,7 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&checkReload->name,BSFixedString_ctor_char(&checkReloadName,checkReloadLabel));
     BSFixedString_dtor(&checkReloadName);
     CombatBehaviorTreeNode_AddChild(checkReload,reloadSelector);
-    TreeBranch reloadSelectorBranch;
+    CombatBehaviorTree::TreeBuilder reloadSelectorBranch;
     CombatBehaviorTree_AddNode(&reloadSelectorBranch,"Reload Selector",reloadSelector);
     TreeNode* suppressCharge;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -3189,7 +3191,7 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomCharge->name,BSFixedString_ctor_char(&randomChargeName,randomChargeLabel));
     BSFixedString_dtor(&randomChargeName);
     CombatBehaviorTreeNode_AddChild(randomCharge,chargeSelector);
-    TreeBranch chargeSelectorBranch;
+    CombatBehaviorTree::TreeBuilder chargeSelectorBranch;
     CombatBehaviorTree_AddNode(&chargeSelectorBranch,"Fire Charge Selector",chargeSelector);
     TreeNode* suppressBurst;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -3234,7 +3236,7 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomBurst->name,BSFixedString_ctor_char(&randomBurstName,randomBurstLabel));
     BSFixedString_dtor(&randomBurstName);
     CombatBehaviorTreeNode_AddChild(randomBurst,burstSelector);
-    TreeBranch burstSelectorBranch;
+    CombatBehaviorTree::TreeBuilder burstSelectorBranch;
     CombatBehaviorTree_AddNode(&burstSelectorBranch,"Burst Fire Selector",burstSelector);
     TreeNode* suppressFire;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -3279,7 +3281,7 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomFire->name,BSFixedString_ctor_char(&randomFireName,randomFireLabel));
     BSFixedString_dtor(&randomFireName);
     CombatBehaviorTreeNode_AddChild(randomFire,fireSelector);
-    TreeBranch fireSelectorBranch;
+    CombatBehaviorTree::TreeBuilder fireSelectorBranch;
     CombatBehaviorTree_AddNode(&fireSelectorBranch,"Fire Selector",fireSelector);
     TreeNode* selector;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -3304,7 +3306,7 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
     BSFixedString_dtor(&modeName);
     char modeLabel[260];
     FormatTextBuffer(modeLabel,sizeof(modeLabel),"ValueNode - %s","Gun Attack Type Selector");
-    TreeBranch modeBranch;
+    CombatBehaviorTree::TreeBuilder modeBranch;
     CombatBehaviorTree_AddNode(&modeBranch,modeLabel,mode);
     TreeNode* attackSelector;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -3331,44 +3333,44 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
     } else {
         context=0;
     }
-    TreeBranch idleBranch;
-    TreeBranch* idleBranchLink=CombatBehaviorTree_AddNode(&idleBranch,"Gun Attack Idle",idle);
-    TreeBranch reloadBranch;
-    TreeBranch* reloadBranchLink=CombatBehaviorTree_AddNode(&reloadBranch,"Reload",reload);
-    TreeBranch* coveredReloadChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&coveredReloadBranch,reloadBranchLink);
-    TreeBranch* reloadSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&reloadSelectorBranch,coveredReloadChildren);
-    TreeBranch suppressChargeBranch;
-    TreeBranch* suppressChargeBranchLink=CombatBehaviorTree_AddNode(&suppressChargeBranch,"Suppressive Fire Charge",suppressCharge);
-    TreeBranch fireChargeBranch;
-    TreeBranch* fireChargeBranchLink=CombatBehaviorTree_AddNode(&fireChargeBranch,"Fire Charge",fireCharge);
-    TreeBranch* fireChargeChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireChargeBranchLink,suppressChargeBranchLink);
-    TreeBranch* chargeSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&chargeSelectorBranch,fireChargeChildren);
-    TreeBranch suppressBurstBranch;
-    TreeBranch* suppressBurstBranchLink=CombatBehaviorTree_AddNode(&suppressBurstBranch,"Suppressive Burst Fire",suppressBurst);
-    TreeBranch fireBurstBranch;
-    TreeBranch* fireBurstBranchLink=CombatBehaviorTree_AddNode(&fireBurstBranch,"Burst Fire",fireBurst);
-    TreeBranch* fireBurstChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireBurstBranchLink,suppressBurstBranchLink);
-    TreeBranch* burstSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&burstSelectorBranch,fireBurstChildren);
-    TreeBranch suppressFireBranch;
-    TreeBranch* suppressFireBranchLink=CombatBehaviorTree_AddNode(&suppressFireBranch,"Suppressive Fire",suppressFire);
-    TreeBranch fireBranch;
-    TreeBranch* fireBranchLink=CombatBehaviorTree_AddNode(&fireBranch,"Fire",fire);
-    TreeBranch* fireChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireBranchLink,suppressFireBranchLink);
-    TreeBranch* fireSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&fireSelectorBranch,fireChildren);
+    CombatBehaviorTree::TreeBuilder idleBranch;
+    CombatBehaviorTree::TreeBuilder* idleBranchLink=CombatBehaviorTree_AddNode(&idleBranch,"Gun Attack Idle",idle);
+    CombatBehaviorTree::TreeBuilder reloadBranch;
+    CombatBehaviorTree::TreeBuilder* reloadBranchLink=CombatBehaviorTree_AddNode(&reloadBranch,"Reload",reload);
+    CombatBehaviorTree::TreeBuilder* coveredReloadChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&coveredReloadBranch,reloadBranchLink);
+    CombatBehaviorTree::TreeBuilder* reloadSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&reloadSelectorBranch,coveredReloadChildren);
+    CombatBehaviorTree::TreeBuilder suppressChargeBranch;
+    CombatBehaviorTree::TreeBuilder* suppressChargeBranchLink=CombatBehaviorTree_AddNode(&suppressChargeBranch,"Suppressive Fire Charge",suppressCharge);
+    CombatBehaviorTree::TreeBuilder fireChargeBranch;
+    CombatBehaviorTree::TreeBuilder* fireChargeBranchLink=CombatBehaviorTree_AddNode(&fireChargeBranch,"Fire Charge",fireCharge);
+    CombatBehaviorTree::TreeBuilder* fireChargeChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireChargeBranchLink,suppressChargeBranchLink);
+    CombatBehaviorTree::TreeBuilder* chargeSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&chargeSelectorBranch,fireChargeChildren);
+    CombatBehaviorTree::TreeBuilder suppressBurstBranch;
+    CombatBehaviorTree::TreeBuilder* suppressBurstBranchLink=CombatBehaviorTree_AddNode(&suppressBurstBranch,"Suppressive Burst Fire",suppressBurst);
+    CombatBehaviorTree::TreeBuilder fireBurstBranch;
+    CombatBehaviorTree::TreeBuilder* fireBurstBranchLink=CombatBehaviorTree_AddNode(&fireBurstBranch,"Burst Fire",fireBurst);
+    CombatBehaviorTree::TreeBuilder* fireBurstChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireBurstBranchLink,suppressBurstBranchLink);
+    CombatBehaviorTree::TreeBuilder* burstSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&burstSelectorBranch,fireBurstChildren);
+    CombatBehaviorTree::TreeBuilder suppressFireBranch;
+    CombatBehaviorTree::TreeBuilder* suppressFireBranchLink=CombatBehaviorTree_AddNode(&suppressFireBranch,"Suppressive Fire",suppressFire);
+    CombatBehaviorTree::TreeBuilder fireBranch;
+    CombatBehaviorTree::TreeBuilder* fireBranchLink=CombatBehaviorTree_AddNode(&fireBranch,"Fire",fire);
+    CombatBehaviorTree::TreeBuilder* fireChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireBranchLink,suppressFireBranchLink);
+    CombatBehaviorTree::TreeBuilder* fireSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&fireSelectorBranch,fireChildren);
     fireSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireSelectorChildren,burstSelectorChildren);
     fireSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_comma(fireSelectorChildren,chargeSelectorChildren);
-    TreeBranch* modeChildren=CombatBehaviorTree_TreeBuilder_operator_index(&modeBranch,fireSelectorChildren);
+    CombatBehaviorTree::TreeBuilder* modeChildren=CombatBehaviorTree_TreeBuilder_operator_index(&modeBranch,fireSelectorChildren);
     modeChildren=CombatBehaviorTree_TreeBuilder_operator_comma(modeChildren,reloadSelectorChildren);
     modeChildren=CombatBehaviorTree_TreeBuilder_operator_comma(modeChildren,idleBranchLink);
-    TreeBranch attackSelectorBranch;
-    TreeBranch* attackSelectorBranchLink=CombatBehaviorTree_AddNode(&attackSelectorBranch,"Gun Attack Selector",attackSelector);
-    TreeBranch* attackSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(attackSelectorBranchLink,modeChildren);
-    TreeBranch repeatBranch;
-    TreeBranch* repeatBranchLink=CombatBehaviorTree_AddNode(&repeatBranch,"Gun Attack Repeat",repeat);
-    TreeBranch* repeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchLink,attackSelectorChildren);
-    TreeBranch contextBranch;
-    TreeBranch* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Gun Context",context);
-    TreeBranch* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,repeatChildren);
+    CombatBehaviorTree::TreeBuilder attackSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* attackSelectorBranchLink=CombatBehaviorTree_AddNode(&attackSelectorBranch,"Gun Attack Selector",attackSelector);
+    CombatBehaviorTree::TreeBuilder* attackSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(attackSelectorBranchLink,modeChildren);
+    CombatBehaviorTree::TreeBuilder repeatBranch;
+    CombatBehaviorTree::TreeBuilder* repeatBranchLink=CombatBehaviorTree_AddNode(&repeatBranch,"Gun Attack Repeat",repeat);
+    CombatBehaviorTree::TreeBuilder* repeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchLink,attackSelectorChildren);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Gun Context",context);
+    CombatBehaviorTree::TreeBuilder* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,repeatChildren);
     CombatBehaviorTree_CreateTree(tree,CombatBehaviorTree_TreeBuilder_GetNode(contextChildren));
     contextBranch.Release();
     repeatBranch.Release();
@@ -4910,13 +4912,13 @@ uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextGun(Siz
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextGun
 
 // @f4 0x140895090  game/ai/combat/CombatObject.h:46
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *arpCombatObject.
-void CombatObjectT_Load_CombatObject_CombatProjectileAimController(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatObject_CombatProjectileAimController(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
@@ -9526,12 +9528,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_SaveGame(void* 
 // @f4 0x1408991a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void AITimer_SaveGame(char* data, Arg* arg);
+void AITimer_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     AITimer_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -9566,12 +9568,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_SaveGame()
 // @f4 0x140899210  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunReloadBehindCover {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorGunReloadBehindCover_SaveGame(char* data, Arg* arg);
+void CombatBehaviorGunReloadBehindCover_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunReloadBehindCover(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunReloadBehindCover(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorGunReloadBehindCover_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -9605,12 +9607,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveBurst
 // @f4 0x140899280  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void AITimer_SaveGame(char* data, Arg* arg);
+void AITimer_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     AITimer_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -9913,17 +9915,17 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGun
 
 // @f4 0x140899560  game/ai/combat/CombatBehaviorTreeNode.inl:271
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
+struct CombatBehaviorThread;
 
-extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
 void CombatBehaviorContextGun_Update(void* argument);  // the call made with the state installed
 
 // src: reasoned name (one instance of a template; the first parameter is unused). Installs the given state object
 // for this thread, calls 0x14088e990 with the argument and puts the previous state back.
-void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun(void* owner, ThreadState* state, void* argument)
+void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun(void* owner, CombatBehaviorThread* state, void* argument)
 {
-    ThreadState* saved = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* saved = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_pCurrentThread = state;
     CombatBehaviorContextGun_Update(argument);
     CombatBehaviorController_pCurrentThread = saved;
@@ -9993,17 +9995,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector {
 // CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and IndexChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool IndexChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool IndexChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!IndexChildSelector_Validate(apNode))
@@ -10336,7 +10338,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun()
 // @f4 0x142bc53c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -10351,7 +10353,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun()
 {
@@ -10360,7 +10362,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bc5430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun()
 {
@@ -10369,7 +10371,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bc5440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun()
 {
@@ -10377,7 +10379,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun
 
 // @f4 0x142bc5450
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GunTree'
 
 extern char GunTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -10412,7 +10414,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextGun()
 
 // @f4 0x142bc54c0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor;
 void BSFixedString_dtor(void *object);
@@ -10422,7 +10424,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_floa
 
 // @f4 0x142bc54d0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextGun,bool (__...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun;
 void BSFixedString_dtor(void *object);
@@ -10432,7 +10434,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun() { 
 
 // @f4 0x142bc54e0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<IndexChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector;
 void BSFixedString_dtor(void *object);
@@ -10442,7 +10444,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector() { BSFixed
 
 // @f4 0x142bc54f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoopFallbackSelector<NextChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector;
 void BSFixedString_dtor(void *object);
@@ -10452,7 +10454,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSele
 
 // @f4 0x142bc5500
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire;
 void BSFixedString_dtor(void *object);
@@ -10462,7 +10464,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire() {
 
 // @f4 0x142bc5510
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType_type;
 void BSFixedString_dtor(void *object);
@@ -10472,7 +10474,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFire() { BSFi
 
 // @f4 0x142bc5520
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFireCharge>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge;
 void BSFixedString_dtor(void *object);
@@ -10482,7 +10484,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge() 
 
 // @f4 0x142bc5530
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReload>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload;
 void BSFixedString_dtor(void *object);
@@ -10492,7 +10494,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload() { BS
 
 // @f4 0x142bc5540
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReloadBehindCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover;
 void BSFixedString_dtor(void *object);
@@ -10502,7 +10504,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindC
 
 // @f4 0x142bc5550
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveBurstFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire;
 void BSFixedString_dtor(void *object);
@@ -10512,7 +10514,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBu
 
 // @f4 0x142bc5560
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire;
 void BSFixedString_dtor(void *object);
@@ -10522,7 +10524,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFi
 
 // @f4 0x142bc5570
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFireCharge>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge;
 void BSFixedString_dtor(void *object);

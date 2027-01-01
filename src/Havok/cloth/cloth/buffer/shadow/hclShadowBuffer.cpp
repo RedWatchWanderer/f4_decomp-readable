@@ -169,8 +169,8 @@ struct Layout {
     char pad24[0x34];
     uint8_t m_shadowPositions; uint8_t m_shadowNormals; uint8_t m_shadowTangents; uint8_t m_shadowBiTangents;
 };
-struct Owner { char pad00[0x110]; Layout* m_definition; };
-int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
+struct hclShadowBuffer { char pad00[0x110]; Layout* m_definition; };
+int32_t hclShadowBuffer_getRuntimeBufferSize(hclShadowBuffer* self)
 {
     Layout* layout = self->m_definition;
     uint8_t selected = (layout->m_shadowBiTangents != 0) + (layout->m_shadowTangents != 0) + (layout->m_shadowNormals != 0) + (layout->m_shadowPositions != 0);

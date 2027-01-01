@@ -965,17 +965,17 @@ struct BSTSmartPointer_BGSInventoryItem_Stack
 
 void BGSInventoryItem_Stack_MakeDeepCopy(const Stack* source, BSTSmartPointer_BGSInventoryItem_Stack* result);
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     InventoryForm* pObject;
     BSTSmartPointer_BGSInventoryItem_Stack spStackData;
 
-    InventoryItem& BGSInventoryItem_operator_assign(const InventoryItem& source);
+    BGSInventoryItem& BGSInventoryItem_operator_assign(const BGSInventoryItem& source);
 };
 
-InventoryItem& InventoryItem::BGSInventoryItem_operator_assign(const InventoryItem& arRhs)
+BGSInventoryItem& BGSInventoryItem::BGSInventoryItem_operator_assign(const BGSInventoryItem& arRhs)
 {
-    InventoryItem copy = {arRhs.pObject, {nullptr}};
+    BGSInventoryItem copy = {arRhs.pObject, {nullptr}};
     BGSInventoryItem_Stack_MakeDeepCopy(arRhs.spStackData.pPtr, &copy.spStackData);
 
     Stack* replacement = copy.spStackData.pPtr;
@@ -3575,7 +3575,7 @@ bool CheckStackIDFunctor::BGSInventoryItem_CheckStackIDFunctor_CompareData()
 }   // namespace ns_BGSInventoryItem_CheckStackIDFunctor_CompareData
 
 // @f4 0x1401a7fa0  shared/misc/BGSInventoryItem.cpp:1497
-struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other
+struct BGSInventoryItem_Stack
 {
     uint8_t unk00[0x18];
     void*   spExtra; // 0x18
@@ -3584,13 +3584,13 @@ struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other
 // Reasoned: whether the other object has this one's key.
 struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object
 {
-    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other* other) const;
+    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const;
 
     uint64_t unk00;
     void*    key; // 0x08
 };
 
-bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other* other) const
+bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const
 {
     return key == other->spExtra;
 }
@@ -5638,11 +5638,11 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* ot
 namespace ns_GetItemOwnershipFunctor_operator_call {
 struct GetItemOwnershipFunctor { TESForm* pOwnershipForm; };   // the members used here
 
-struct GetItemOwnershipFunctor_operator_call_Key;
-void* ExtraDataList_GetOwner(GetItemOwnershipFunctor_operator_call_Key* key);
+struct ExtraDataList;
+void* ExtraDataList_GetOwner(ExtraDataList* key);
 
 // Reasoned: looks the key up into the result; returns whether nothing was found.
-int32_t GetItemOwnershipFunctor_operator_call(GetItemOwnershipFunctor* result, GetItemOwnershipFunctor_operator_call_Key* arExtra)
+int32_t GetItemOwnershipFunctor_operator_call(GetItemOwnershipFunctor* result, ExtraDataList* arExtra)
 {
     void* found = ExtraDataList_GetOwner(arExtra);
     result->pOwnershipForm = reinterpret_cast<TESForm*>(found);
@@ -6078,7 +6078,9 @@ void SetEnchantmentFunctor_WriteDataImpl(SetEnchantmentFunctor* apThis, void*, A
 // @f4 0x1401aaf10  shared/misc/BGSInventoryItem.cpp:1044
 namespace ns_SetFavoriteFunctor_WriteDataImpl {
 struct SetFavoriteFunctor;
-struct Arg2;
+struct BGSInventoryItem {
+struct Stack;
+};
 
 struct SetFavoriteFunctor
 {
@@ -6086,7 +6088,7 @@ struct SetFavoriteFunctor
 	unsigned char cIndex;
 };
 
-struct Arg2
+struct BGSInventoryItem::Stack
 {
 	char pad00[0x18];
 	unsigned __int64 spExtra;
@@ -6094,7 +6096,7 @@ struct Arg2
 
 void ExtraDataList_SetFavorite(unsigned __int64, unsigned int);
 
-void SetFavoriteFunctor_WriteDataImpl(SetFavoriteFunctor* apThis, void*, Arg2* arStack)
+void SetFavoriteFunctor_WriteDataImpl(SetFavoriteFunctor* apThis, void*, BGSInventoryItem::Stack* arStack)
 {
 	ExtraDataList_SetFavorite(arStack->spExtra, apThis->cIndex);
 }
@@ -6246,7 +6248,7 @@ extern "C" float vBS2HkScaleSC_BGSInventoryItem;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSInventoryItem;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSInventoryItem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSInventoryItem()
 {
     float v = fBS2HkScaleSC_BGSInventoryItem;
@@ -6263,7 +6265,7 @@ extern "C" float vHk2BSScaleSC_BGSInventoryItem;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSInventoryItem;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSInventoryItem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSInventoryItem()
 {
     float v = fHk2BSScaleSC_BGSInventoryItem;
@@ -6291,7 +6293,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

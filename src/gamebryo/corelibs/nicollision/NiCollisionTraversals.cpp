@@ -2771,9 +2771,9 @@ void NiCollisionTraversals_Test_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, A
 
 // @f4 0x141bde6f0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1791
 namespace ns_NiCollisionTraversals_Test_TRIvsABV {
-uint8_t NiCollisionUtils_TriToBndVolTestIntersect();
+uint8_t NiCollisionUtils_TriToBndVolTestIntersect(float, NiAVObject*, NiAVObject*, bool&);
 
-int NiCollisionTraversals_Test_TRIvsABV() { return NiCollisionUtils_TriToBndVolTestIntersect(); }
+int NiCollisionTraversals_Test_TRIvsABV(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, bool& bCollision) { return NiCollisionUtils_TriToBndVolTestIntersect(fDeltaTime, pkObj1, pkObj2, bCollision); }
 }   // namespace ns_NiCollisionTraversals_Test_TRIvsABV
 
 // @f4 0x141bde710  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1798
@@ -4108,7 +4108,7 @@ void init_NiCollisionTraversals_gInstalledIntersectionTests()
 }   // namespace ns_init_NiCollisionTraversals_gInstalledIntersectionTests
 
 // @f4 0x142bfe1a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NiCollisionTraversals::(anonymous namespace)::gInstalledIntersectionTests'
 
 extern char NiCollisionTraversals_gInstalledIntersectionTests;
 void BSTArray_dtor_NiCollisionTraversals(void *object);

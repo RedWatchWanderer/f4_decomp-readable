@@ -355,15 +355,19 @@ bool Scaleform_Render_GradientRecord_operator_eq(const Scaleform_Render_Gradient
 }   // namespace ns_Scaleform_Render_GradientRecord_operator_eq
 
 // @f4 0x1423670d0  Scaleform/render/Render_Gradients.h:55
-struct ActionKey {
-    bool operator==(const ActionKey& other) const { return Ratio == other.Ratio && ColorV == other.ColorV; }
-    bool operator!=(const ActionKey& other) const;
+namespace Scaleform {
+namespace Render {
+struct GradientRecord {
+    bool operator==(const GradientRecord& other) const { return Ratio == other.Ratio && ColorV == other.ColorV; }
+    bool operator!=(const GradientRecord& other) const;
 
     uint8_t Ratio;
     uint32_t ColorV;
 };
+}
+}
 
-bool ActionKey::operator!=(const ActionKey& other) const {
+bool Scaleform::Render::GradientRecord::operator!=(const Scaleform::Render::GradientRecord& other) const {
     return !(*this == other);
 }
 
@@ -690,12 +694,16 @@ void* Scaleform_Render_GradientImage_GetAsImage(void* value)
 }
 
 // @f4 0x142367d00  Scaleform/render/Render_Gradients.h:89
-struct Obj {
+namespace Scaleform {
+namespace Render {
+struct GradientData {
     char m_pad[0x20];
     float FocalRatio;
 };
+}
+}
 
-float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->FocalRatio; }
+float Scaleform_Render_GradientData_GetFocalRatio(Scaleform::Render::GradientData* self) { return self->FocalRatio; }
 
 // @f4 0x142367d10  Scaleform/render/Render_Gradients.h:160
 // Returns the fixed value 0x1; what the value means is not known yet.
@@ -1867,7 +1875,7 @@ void Scaleform_Render_GradientRamp_blendColors(char *c,ColorType* c1,ColorType* 
 // @f4 0x142b317c0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

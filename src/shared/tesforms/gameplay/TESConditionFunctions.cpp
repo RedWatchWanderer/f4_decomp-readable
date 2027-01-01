@@ -496,7 +496,7 @@ bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict a
 // @f4 0x1404c73b0  shared/tesforms/gameplay/TESConditionFunctions.cpp:430
 namespace ns_Script_GetInZoneConditionFunction {
 struct EncounterZone;
-struct WorldSpace;
+struct TESWorldSpace;
 struct Location;
 struct ConsoleLog;
 
@@ -515,8 +515,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 EncounterZone* TESObjectCELL_GetEncounterZone(Location* location);
-WorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* reference);
-EncounterZone* TESWorldSpace_GetEncounterZone(WorldSpace* world);
+TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* reference);
+EncounterZone* TESWorldSpace_GetEncounterZone(TESWorldSpace* world);
 void ConsoleLog_PrintLine(ConsoleLog* console, const char* format, ...);
 
 bool Script_GetInZoneConditionFunction(const ConditionCheckParams& arData, const EncounterZone* apParam1,
@@ -535,7 +535,7 @@ bool Script_GetInZoneConditionFunction(const ConditionCheckParams& arData, const
         }
         if (!prefzone)
         {
-            WorldSpace* pworld = TESObjectREFR_GetWorldSpace(arData.pActionRef);
+            TESWorldSpace* pworld = TESObjectREFR_GetWorldSpace(arData.pActionRef);
             if (pworld)
             {
                 prefzone = TESWorldSpace_GetEncounterZone(pworld);
@@ -2400,11 +2400,11 @@ bool Cmd_SameSex_Eval(ConditionCheckParams& arData, void* apParam1, void* apPara
 namespace ns_Script_SameFactionAsPCConditionFunction {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void Script_SameFactionConditionFunction(void*, void*, int);
+void Script_SameFactionConditionFunction(void*, void*, int, float&);
 
-void Script_SameFactionAsPCConditionFunction(void* arData)
+void Script_SameFactionAsPCConditionFunction(void* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Script_SameFactionConditionFunction(arData, pPlayer, 0);
+    Script_SameFactionConditionFunction(arData, pPlayer, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameFactionAsPCConditionFunction
 
@@ -2412,11 +2412,11 @@ void Script_SameFactionAsPCConditionFunction(void* arData)
 namespace ns_Script_SameRaceAsPCConditionFunction {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void Script_SameRaceConditionFunction(void*, void*, int);
+void Script_SameRaceConditionFunction(void*, void*, int, float&);
 
-void Script_SameRaceAsPCConditionFunction(void* arData)
+void Script_SameRaceAsPCConditionFunction(void* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Script_SameRaceConditionFunction(arData, pPlayer, 0);
+    Script_SameRaceConditionFunction(arData, pPlayer, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameRaceAsPCConditionFunction
 
@@ -2424,11 +2424,11 @@ void Script_SameRaceAsPCConditionFunction(void* arData)
 namespace ns_Script_SameSexAsPCConditionFunction {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void Script_SameSexConditionFunction(void*, void*, int);
+void Script_SameSexConditionFunction(void*, void*, int, float&);
 
-void Script_SameSexAsPCConditionFunction(void* arData)
+void Script_SameSexAsPCConditionFunction(void* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Script_SameSexConditionFunction(arData, pPlayer, 0);
+    Script_SameSexConditionFunction(arData, pPlayer, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameSexAsPCConditionFunction
 
@@ -3500,7 +3500,7 @@ bool Script_GetQuestCompletedConditionFunction(ConditionCheckParams& arData, TES
 
 // @f4 0x1404c99e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:2065
 namespace ns_Script_GetStageConditionFunction {
-struct Condition;
+struct ConditionCheckParams;
 struct Quest;
 struct ConditionArguments;
 struct ScriptLogger;
@@ -3511,7 +3511,7 @@ extern ScriptLogger* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint32_t TESQuest_GetCurrentStage(const Quest* quest);
 void ConsoleLog_PrintLine(ScriptLogger* logger, const char* format, ...);
 
-bool Script_GetStageConditionFunction(const Condition* arData, const Quest* apParam1,
+bool Script_GetStageConditionFunction(const ConditionCheckParams* arData, const Quest* apParam1,
                    const ConditionArguments* apParam2, void* afReturnValue)
 {
     const float zero = 0.0f;
@@ -15001,7 +15001,7 @@ struct Actor : TESForm {
 };
 
 struct ActorBase;
-struct RelationshipHolder;
+struct BGSRelationship;
 
 // The value a condition function reports: a float that is cleared through its bits.
 union ConditionResult {
@@ -15015,8 +15015,8 @@ struct ConditionCheckParams {
 };
 
 ActorBase* Actor_GetActorBase(Actor* actor);
-RelationshipHolder* TESNPC_GetWorstRelationship(ActorBase* base);
-int32_t BGSRelationship_GetRelationshipLevel(RelationshipHolder* holder);
+BGSRelationship* TESNPC_GetWorstRelationship(ActorBase* base);
+int32_t BGSRelationship_GetRelationshipLevel(BGSRelationship* holder);
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
 
 // The value reported for each relationship rank.
@@ -15034,7 +15034,7 @@ bool GetLowestRelationshipRank(ConditionCheckParams* arData, void* apParam1, voi
     if (reference) {
         Actor* pactor = reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0;
         if (pactor) {
-            RelationshipHolder* pworst = TESNPC_GetWorstRelationship(Actor_GetActorBase(pactor));
+            BGSRelationship* pworst = TESNPC_GetWorstRelationship(Actor_GetActorBase(pactor));
             if (pworst) {
                 afReturnValue->value = static_cast<float>(BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel(pworst)]);
             }
@@ -15954,7 +15954,7 @@ extern "C" __declspec(thread) unsigned char Script_m_bSystemOutput;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The camera state object.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // Reports whether an event camera is being sought.  src: reasoned name
 extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(void* aState);
@@ -18886,7 +18886,7 @@ uint8_t Script_EPAlchemy_GetMakingPoisonConditionFunction(uint64_t arData, uint6
 
 // @f4 0x1404d6b10  shared/tesforms/gameplay/TESConditionFunctions.cpp:11340
 namespace ns_Script_EPAlchemy_GetEffectHasKeywordConditionFunction {
-struct ConditionContext;
+struct ConditionCheckParams;
 struct Form;
 
 class EffectSetting
@@ -18910,7 +18910,7 @@ struct ConditionState
 
 extern ConditionState* pPlayer;
 
-bool Script_EPAlchemy_GetEffectHasKeywordConditionFunction(ConditionContext* arData, Form* apParam1, uint32_t apParam2, float* afReturnValue)
+bool Script_EPAlchemy_GetEffectHasKeywordConditionFunction(ConditionCheckParams* arData, Form* apParam1, uint32_t apParam2, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
     if (apParam1)
@@ -20936,7 +20936,7 @@ union ConditionResult {
 };
 
 // What a condition function is run on.
-struct ConditionSubject {
+struct ConditionCheckParams {
     TESForm* reference;
 };
 
@@ -20952,7 +20952,7 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Condition function: how far the player's commanded actor is from the player; zero when nobody is commanded.
 // src: STRING "CommandDistance: %0.f" (reasoned name)
-bool GetCommandDistance(ConditionSubject* arData, void* apParam1, void* apParam2, ConditionResult* afReturnValue)
+bool GetCommandDistance(ConditionCheckParams* arData, void* apParam1, void* apParam2, ConditionResult* afReturnValue)
 {
     afReturnValue->bits = 0;
     Actor* pcommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
@@ -21457,7 +21457,7 @@ struct BSPointerHandle_TESObjectREFR {
 };
 
 // stand-in: the dialogue state of a reference
-class DialogueTarget {
+class BGSScene {
 public:
     BSPointerHandle_TESObjectREFR BGSScene_GetLastTarget();    // the handle of the reference spoken to
 };
@@ -21557,7 +21557,7 @@ public:
     virtual void GetAllowPromoteToPersistent();
     virtual void DoesFloat();
     virtual void CheckForCurrentAliasPackage();
-    virtual DialogueTarget* GetCurrentScene();    // 2e0: the reference's dialogue state
+    virtual BGSScene* GetCurrentScene();    // 2e0: the reference's dialogue state
 };
 
 extern BSPointerHandle_TESObjectREFR hPlayer;   // the player's handle
@@ -21574,7 +21574,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsMyDialogueTargetPlayer, condition function)
 bool Cmd_IsMyDialogueTargetPlayer_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    DialogueTarget* pscene = arData.pActionRef->GetCurrentScene();
+    BGSScene* pscene = arData.pActionRef->GetCurrentScene();
     if (pscene && pscene->BGSScene_GetLastTarget() == hPlayer)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)

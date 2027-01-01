@@ -59,6 +59,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_VatsEffectTarget.h"
 #include "layout/NiPointer_NiNode.h"
+#include "BSTSet.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -7607,11 +7608,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
 
 // @f4 0x140d64be0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void* apThis);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_NiNodeSetHashPolicy(void* apThis)
+void* BSTScatterTable_ctor_NiNodeSetHashPolicy(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiNodeSetHashPolicy(apThis);
+	BSTScatterTableBase_ctor_NiNodeSetHashPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy
@@ -7680,24 +7681,24 @@ HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32
 
 // @f4 0x140d64d60  bscore/bstset.h:192
 namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*, unsigned int);
 
-void* BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor(void* apArg1)
+void* BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr);
+    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor
 
 // @f4 0x140d64d80  bscore/bstset.h:60
 namespace ns_BSTSetBase_ctor_NiPointer {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*, unsigned int);
 
-void* BSTSetBase_ctor_NiPointer(void* apArg1)
+void* BSTSetBase_ctor_NiPointer(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr);
+    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSetBase_ctor_NiPointer
@@ -7816,33 +7817,7 @@ void BSTSetBase_dtor_NiPointer(Object* apArg1)
 }   // namespace ns_BSTSetBase_dtor_NiPointer
 
 // @f4 0x140d64f70  bscore/bstset.h:31
-namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor {
-// Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;  // 0x08
-};
-
-// Counted pointer (NiPointer).
-struct BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode
-{
-    NiRefObject* Item;
-
-    void BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor();
-};
-
-// Destructor: drops the reference, deleting the object on the last release.
-void BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode::BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor()
-{
-    NiRefObject* held = Item;
-    if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
-        held->DeleteThis();
-}
-}   // namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor
+template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::~BSTSetKeyValuePolicy();
 
 // @f4 0x140d64f90  bscore/BSTScatterTable.h:807
 // Does nothing (an empty override or callback).
@@ -7854,21 +7829,21 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSTextureSet {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSTextureSet* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, BSTextureSet* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSTextureSet* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -8006,44 +7981,10 @@ void* TaskQueueInterface_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 }   // namespace ns_TaskQueueInterface_scalar_deleting_dtor
 
 // @f4 0x140d651e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x140d652d0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x140d653d0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy {
@@ -8841,7 +8782,7 @@ void init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface()
 // @f4 0x142bdc6f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8856,7 +8797,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdc750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface()
 {
@@ -8865,7 +8806,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueIn
 
 // @f4 0x142bdc760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface()
 {
@@ -8874,7 +8815,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQ
 
 // @f4 0x142bdc770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface()
 {
@@ -8883,7 +8824,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInt
 
 // @f4 0x142bdc780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface()
 {
@@ -8891,7 +8832,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterfac
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface
 
 // @f4 0x142bdc790
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface()
 {
@@ -8899,7 +8840,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterfac
 
 // @f4 0x142bdc7a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface()
 {
@@ -8908,7 +8849,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInter
 
 // @f4 0x142bdc7b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface()
 {
@@ -8917,7 +8858,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInte
 
 // @f4 0x142bdc7c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface()
 {
@@ -8925,7 +8866,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueI
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface
 
 // @f4 0x142bdc7d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TaskQueueInterface::QueueCellTransformChildTask::DynamicNodeName'
 
 extern char DynamicNodeName;
 void BSFixedString_dtor(void *object);
@@ -8934,7 +8875,7 @@ void atexit_TaskQueueInterface_QueueCellTransformChildTask_DynamicNodeName() { B
 
 // @f4 0x142bdc7e0
 namespace ns_atexit_ForcedDeferredCellNodes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForcedDeferredCellNodes'
 
 extern char ForcedDeferredCellNodes_at_8;
 void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(void *object);

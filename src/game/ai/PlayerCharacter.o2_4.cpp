@@ -2107,7 +2107,7 @@ void atexit_PerkUtilities_spGrenadeTrajectoryPreload()
 }
 
 // @f4 0x142be3a30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerCharacter::UpdatePipboyRadNeedle::strRadLevelVar'
 
 extern char strRadLevelVar;
 void BSFixedString_dtor(void *object);

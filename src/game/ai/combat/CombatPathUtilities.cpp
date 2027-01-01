@@ -2110,7 +2110,7 @@ struct BSPathingSolution;
 struct CombatPathingSolution
 {
 	BSPathingSolution* spPath;
-    unsigned char CalculateLocation();
+    unsigned char CalculateLocation(float afPosition, NiPoint3A& arLocation);
 };
 
 struct BSPathingSolution
@@ -2119,16 +2119,16 @@ struct BSPathingSolution
 	unsigned int CurrentPathingNodes_iSize;
 };
 
-unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*);
+unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*, float, NiPoint3A&);
 
-unsigned char CombatPathingSolution::CalculateLocation()
+unsigned char CombatPathingSolution::CalculateLocation(float afPosition, NiPoint3A& arLocation)
 {
 	BSPathingSolution* v0 = spPath;
 	if (v0)
 	{
 	if (v0->CurrentPathingNodes_iSize >= 2)
 	{
-	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0);
+	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0, afPosition, arLocation);
 	unsigned __int64 v1 = computeLocationFromParameter;
 	if ((unsigned char)v1)
 	{
@@ -2366,11 +2366,11 @@ void CombatFollowTargetPathController_Shutdown(void*, void* apPath)
 namespace ns_CombatFollowTargetPathController_LoadGame {
 
 
-struct SaveGameBuffer;
+struct BGSLoadGameBuffer;
 
 // A record that is read back from a save buffer.  src: reasoned
 struct CombatFollowTargetPathController {
-    void CombatFollowTargetPathController_LoadGame(SaveGameBuffer* buffer);
+    void CombatFollowTargetPathController_LoadGame(BGSLoadGameBuffer* buffer);
 
     char base[0x18];
     uint32_t hTarget;
@@ -2380,15 +2380,15 @@ struct CombatFollowTargetPathController {
     char block30[8];
 };
 
-void CombatPathController_LoadGame(CombatFollowTargetPathController* record, SaveGameBuffer* buffer);
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SaveGameBuffer* buffer, uint32_t* value);
-void BGSLoadGameBuffer_LoadDataEndian(SaveGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
-void AITimer_LoadGame(void* block, SaveGameBuffer* buffer);
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(SaveGameBuffer* buffer);
-void CombatFlagsT_int_LoadGame(void* block, SaveGameBuffer* buffer);
+void CombatPathController_LoadGame(CombatFollowTargetPathController* record, BGSLoadGameBuffer* buffer);
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* value);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
+void AITimer_LoadGame(void* block, BGSLoadGameBuffer* buffer);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* buffer);
+void CombatFlagsT_int_LoadGame(void* block, BGSLoadGameBuffer* buffer);
 
 // Reads the record's fields back from the save buffer.
-void CombatFollowTargetPathController::CombatFollowTargetPathController_LoadGame(SaveGameBuffer* apLoadGameBuffer)
+void CombatFollowTargetPathController::CombatFollowTargetPathController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathController_LoadGame(this, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
@@ -21489,25 +21489,30 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicySta
 
 // @f4 0x141209190  game/ai/combat/CombatTunnelPath.inl:96
 // Base constructor of the object.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ConstructedObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 extern const char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(ConstructedObject* object)
+ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(ConstructedObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
     return object;
 }
 
 // @f4 0x1412091c0  game/ai/combat/CombatPathBuilder.h:175
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow[];
-void CombatPathBuilderStandard_ctor(DispatchObject* self);
+void CombatPathBuilderStandard_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(self);
+    CombatPathBuilderStandard_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow;
     return self;
 }

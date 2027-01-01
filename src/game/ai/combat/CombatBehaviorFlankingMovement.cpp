@@ -244,24 +244,24 @@ void CombatBehaviorContextFlankingMovement::SaveGame(BGSSaveFormBuffer* apSaveGa
 namespace ns_CombatBehaviorContextFlankingMovement_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 class CombatBehaviorContextFlankingMovement;
 
-void CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlankingMovement(CombatBehaviorContextFlankingMovement* a_object, LoadSource* a_source);
+void CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlankingMovement(CombatBehaviorContextFlankingMovement* a_object, BGSLoadFormBuffer* a_source);
 
 // Loads the first part through CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlankingMovement, then the object pointer at +0 from the source.
 class CombatBehaviorContextFlankingMovement
 {
 public:
-	void CombatBehaviorContextFlankingMovement_LoadGame(LoadSource* a_source);
+	void CombatBehaviorContextFlankingMovement_LoadGame(BGSLoadFormBuffer* a_source);
 
 	NiPointer<NiRefObject> m_object;  // 00
 };
 
-void CombatBehaviorContextFlankingMovement::CombatBehaviorContextFlankingMovement_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorContextFlankingMovement::CombatBehaviorContextFlankingMovement_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlankingMovement(this, apLoadGameBuffer);
 	m_object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -358,7 +358,7 @@ void CombatBehaviorFlank::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x141118ad0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:947
 namespace ns_CombatBehaviorChase_SaveGame {
 // The receiver of the collected values.  src: reasoned name
-struct Collector;
+struct BGSSaveFormBuffer;
 
 // A node with four collected pointers.  src: PDB 1.10.155 (name)
 struct CombatBehaviorChase {
@@ -369,10 +369,10 @@ struct CombatBehaviorChase {
 };
 
 // Forwards one value to the collector.  src: reasoned name
-extern "C" void CombatObjectT_Save_CombatObject(Collector* collector, void* value);
+extern "C" void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* collector, void* value);
 
 // Collects the node's four values in the engine's order.  src: reasoned name
-void CollectValues(CombatBehaviorChase* self, Collector* apSaveGameBuffer)
+void CollectValues(CombatBehaviorChase* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spPath);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spAimController);
@@ -961,7 +961,7 @@ int CombatBehaviorFlankingMovement_lambda_18cc1a62_operator_call(Node** a, Node*
 
 // @f4 0x14111a110  game/ai/combat/CombatBehaviorFlankingMovement.cpp:90
 namespace ns_CombatBehaviorTreeFlankingMovement_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeFlankingMovement;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -969,12 +969,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -988,12 +990,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeFlankingMovement*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -1023,7 +1025,7 @@ extern const char CombatBehaviorTreeNodeObject_CombatBehaviorSequence_vftable;
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode_vftable_CombatBehaviorContextFlankingMovement;
 
-void CombatBehaviorTreeFlankingMovement_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeFlankingMovement_Initialize(CombatBehaviorTreeFlankingMovement* tree)
 {
     WatchNode* watch;
     if (WatchNode* storage = AllocateNode<WatchNode>()) {
@@ -1090,7 +1092,7 @@ void CombatBehaviorTreeFlankingMovement_Initialize(BehaviorTree* tree)
     BSFixedString_operator_assign_2(&distractCondition->name, BSFixedString_ctor_char(&distractConditionText, distractConditionLabel));
     BSFixedString_dtor(&distractConditionText);
     CombatBehaviorTreeNode_AddChild(distractCondition, distract);
-    TreeBranch distractBranch;
+    CombatBehaviorTree::TreeBuilder distractBranch;
     CombatBehaviorTree_AddNode(&distractBranch, "Distract", distract);
     TreeNode* stalk;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1116,7 +1118,7 @@ void CombatBehaviorTreeFlankingMovement_Initialize(BehaviorTree* tree)
     BSFixedString_operator_assign_2(&stalkCondition->name, BSFixedString_ctor_char(&stalkConditionText, stalkConditionLabel));
     BSFixedString_dtor(&stalkConditionText);
     CombatBehaviorTreeNode_AddChild(stalkCondition, stalk);
-    TreeBranch stalkBranch;
+    CombatBehaviorTree::TreeBuilder stalkBranch;
     CombatBehaviorTree_AddNode(&stalkBranch, "Stalk", stalk);
     TreeNode* sequence;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1142,31 +1144,31 @@ void CombatBehaviorTreeFlankingMovement_Initialize(BehaviorTree* tree)
     } else {
         context = 0;
     }
-    TreeBranch watchBranch;
-    TreeBranch* watchBranchResult = CombatBehaviorTree_AddNode(&watchBranch, "Watch Target", watch);
-    TreeBranch distantBranch;
-    TreeBranch* distantBranchResult = CombatBehaviorTree_AddNode(&distantBranch, "Flank Distant", distant);
-    TreeBranch chaseBranch;
-    TreeBranch* chaseBranchResult = CombatBehaviorTree_AddNode(&chaseBranch, "Chase", chase);
-    TreeBranch flankBranch;
-    TreeBranch* flankBranchResult = CombatBehaviorTree_AddNode(&flankBranch, "Flank", flank);
-    TreeBranch* flankBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(flankBranchResult, chaseBranchResult);
+    CombatBehaviorTree::TreeBuilder watchBranch;
+    CombatBehaviorTree::TreeBuilder* watchBranchResult = CombatBehaviorTree_AddNode(&watchBranch, "Watch Target", watch);
+    CombatBehaviorTree::TreeBuilder distantBranch;
+    CombatBehaviorTree::TreeBuilder* distantBranchResult = CombatBehaviorTree_AddNode(&distantBranch, "Flank Distant", distant);
+    CombatBehaviorTree::TreeBuilder chaseBranch;
+    CombatBehaviorTree::TreeBuilder* chaseBranchResult = CombatBehaviorTree_AddNode(&chaseBranch, "Chase", chase);
+    CombatBehaviorTree::TreeBuilder flankBranch;
+    CombatBehaviorTree::TreeBuilder* flankBranchResult = CombatBehaviorTree_AddNode(&flankBranch, "Flank", flank);
+    CombatBehaviorTree::TreeBuilder* flankBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(flankBranchResult, chaseBranchResult);
     flankBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(flankBranchChildren, distantBranchResult);
     flankBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(flankBranchChildren, watchBranchResult);
-    TreeBranch selectorBranch;
-    TreeBranch* selectorBranchResult = CombatBehaviorTree_AddNode(&selectorBranch, "Flank Selector", selector);
-    TreeBranch* selectorBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(selectorBranchResult, flankBranchChildren);
-    TreeBranch* stalkBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(&stalkBranch, &distractBranch);
+    CombatBehaviorTree::TreeBuilder selectorBranch;
+    CombatBehaviorTree::TreeBuilder* selectorBranchResult = CombatBehaviorTree_AddNode(&selectorBranch, "Flank Selector", selector);
+    CombatBehaviorTree::TreeBuilder* selectorBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(selectorBranchResult, flankBranchChildren);
+    CombatBehaviorTree::TreeBuilder* stalkBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(&stalkBranch, &distractBranch);
     stalkBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(stalkBranchChildren, selectorBranchChildren);
-    TreeBranch sequenceBranch;
-    TreeBranch* sequenceBranchResult = CombatBehaviorTree_AddNode(&sequenceBranch, "Flank Sequence", sequence);
-    TreeBranch* sequenceBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchResult, stalkBranchChildren);
-    TreeBranch repeatBranch;
-    TreeBranch* repeatBranchResult = CombatBehaviorTree_AddNode(&repeatBranch, "Flank Repeat", repeat);
-    TreeBranch* repeatBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchResult, sequenceBranchChildren);
-    TreeBranch contextBranch;
-    TreeBranch* contextBranchResult = CombatBehaviorTree_AddNode(&contextBranch, "Flanking Movement Context", context);
-    TreeBranch* contextBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(contextBranchResult, repeatBranchChildren);
+    CombatBehaviorTree::TreeBuilder sequenceBranch;
+    CombatBehaviorTree::TreeBuilder* sequenceBranchResult = CombatBehaviorTree_AddNode(&sequenceBranch, "Flank Sequence", sequence);
+    CombatBehaviorTree::TreeBuilder* sequenceBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchResult, stalkBranchChildren);
+    CombatBehaviorTree::TreeBuilder repeatBranch;
+    CombatBehaviorTree::TreeBuilder* repeatBranchResult = CombatBehaviorTree_AddNode(&repeatBranch, "Flank Repeat", repeat);
+    CombatBehaviorTree::TreeBuilder* repeatBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchResult, sequenceBranchChildren);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextBranchResult = CombatBehaviorTree_AddNode(&contextBranch, "Flanking Movement Context", context);
+    CombatBehaviorTree::TreeBuilder* contextBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(contextBranchResult, repeatBranchChildren);
     TreeNode* root = CombatBehaviorTree_TreeBuilder_GetNode(contextBranchChildren);
     CombatBehaviorTree_CreateTree(tree, root);
     contextBranch.Release();
@@ -1316,9 +1318,9 @@ void CombatFlankingSearchData::Save(BGSSaveGameBuffer& apSaveGameBuffer) const {
 
 // @f4 0x14111ad20  game/ai/combat/CombatBehaviorFlankingMovement.cpp:309
 namespace ns_CombatFlankingSearchData_LoadGame {
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
 
 // Four points and seven floats, read from the source one after another (each point as three 4-byte elements).
 struct CombatFlankingSearchData
@@ -1337,10 +1339,10 @@ struct CombatFlankingSearchData
 	float    fRange;  // 54
 	float    uiDirection;  // 58
 
-	void CombatFlankingSearchData_LoadGame(LoadSource* a_source);
+	void CombatFlankingSearchData_LoadGame(BGSLoadGameBuffer* a_source);
 };
 
-void CombatFlankingSearchData::CombatFlankingSearchData_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatFlankingSearchData::CombatFlankingSearchData_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &StartLocation, 12, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &GoalLocation, 12, 4);
@@ -1381,13 +1383,13 @@ void CombatPathingGoalPolicyFlank_SaveGame(TargetObject* self, void* apSaveGameB
 namespace ns_CombatPathingGoalPolicyFlank_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
 
 class CombatPathingGoalPolicyFlank;
 
-void CombatPathingGoalPolicyFindTargetLocation_LoadGame(CombatPathingGoalPolicyFlank* a_object, LoadSource* a_source);
+void CombatPathingGoalPolicyFindTargetLocation_LoadGame(CombatPathingGoalPolicyFlank* a_object, BGSLoadGameBuffer* a_source);
 
 // Loads the first part through CombatPathingGoalPolicyFindTargetLocation_LoadGame, then the object pointer at +0x30 from the source.
 class CombatNavmeshSearch;
@@ -1396,7 +1398,7 @@ class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFlank
 {
 public:
-	void CombatPathingGoalPolicyFlank_LoadGame(LoadSource* a_source);
+	void CombatPathingGoalPolicyFlank_LoadGame(BGSLoadGameBuffer* a_source);
 
 	CombatNavmeshSearch*                  pSearch;     // 00
 	BSNavmesh*                  Goal_pNavMesh;     // 08
@@ -1407,7 +1409,7 @@ public:
 	NiPointer<NiRefObject> spSearchData;  // 30
 };
 
-void CombatPathingGoalPolicyFlank::CombatPathingGoalPolicyFlank_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatPathingGoalPolicyFlank::CombatPathingGoalPolicyFlank_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	CombatPathingGoalPolicyFindTargetLocation_LoadGame(this, apLoadGameBuffer);
 	spSearchData = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1847,9 +1849,9 @@ void CombatPathingGoalPolicyFlankDistant::CombatPathingGoalPolicyFlankDistant_Sa
 
 // @f4 0x14111ca80  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1147
 namespace ns_CombatPathingGoalPolicyFlankDistant_LoadGame {
-struct RecordWriter;
+struct BGSLoadGameBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(RecordWriter* writer, const void* value, uint32_t bytes, uint32_t elementSize);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* writer, const void* value, uint32_t bytes, uint32_t elementSize);
 
 class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFlankDistant
@@ -1859,10 +1861,10 @@ struct CombatPathingGoalPolicyFlankDistant
     Point3 GoalLocation;
     float fFlankDistance;
 
-    void CombatPathingGoalPolicyFlankDistant_LoadGame(RecordWriter* writer) const;
+    void CombatPathingGoalPolicyFlankDistant_LoadGame(BGSLoadGameBuffer* writer) const;
 };
 
-void CombatPathingGoalPolicyFlankDistant::CombatPathingGoalPolicyFlankDistant_LoadGame(RecordWriter* apLoadGameBuffer) const
+void CombatPathingGoalPolicyFlankDistant::CombatPathingGoalPolicyFlankDistant_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) const
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &StartLocation, sizeof(StartLocation), sizeof(StartLocation.x));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &GoalLocation, sizeof(GoalLocation), sizeof(GoalLocation.x));
@@ -2134,7 +2136,9 @@ int CombatBehaviorFlankingMovement_lambda_5e0c3832_operator_call(Filter* self, c
 
 // @f4 0x14111dac0  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorContextFlankingMovement {
-struct GraphContext;
+struct CombatBehaviorTree {
+struct TreeBuilder;
+};
 struct GraphBuilder;
 
 struct CombatBehaviorTreeNode
@@ -2149,9 +2153,9 @@ FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void BSFixedString_operator_assign_2(FixedString* destination, FixedString* source);
 void BSFixedString_dtor(FixedString* string);
 void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode* conditional, CombatBehaviorTreeNode* child);
-void CombatBehaviorTree_AddNode(GraphContext* context, const char* name, CombatBehaviorTreeNode* child);
+void CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder* context, const char* name, CombatBehaviorTreeNode* child);
 
-GraphContext* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorContextFlankingMovement(GraphContext* context, const char* apName, GraphBuilder* arCondition, CombatBehaviorTreeNode* apNode)
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorContextFlankingMovement(CombatBehaviorTree::TreeBuilder* context, const char* apName, GraphBuilder* arCondition, CombatBehaviorTreeNode* apNode)
 {
     CombatBehaviorTreeNode* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextFlankingMovement(arCondition, false);
     char pname[260];
@@ -8674,15 +8678,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlank();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlank(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlank()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlank(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFlank;
     return this;
 }
@@ -8696,15 +8703,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlankDistant();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlankDistant(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlankDistant()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFlankDistant(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFlankDistant;
     return this;
 }
@@ -8718,15 +8728,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyDistr
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyDistract();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyDistract(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyDistract()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyDistract(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyDistract;
     return this;
 }
@@ -8740,15 +8755,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFlank
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlankDistant();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlankDistant(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlankDistant()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlankDistant(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFlankDistant;
     return this;
 }
@@ -8762,15 +8782,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFlank
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlank();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlank(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderStandard_ctor(CombatInventoryItem* item);
+void CombatPathBuilderStandard_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlank()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFlank(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(this);
+    CombatPathBuilderStandard_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFlank;
     return this;
 }
@@ -14179,21 +14204,21 @@ OwnedRef** NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlan
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct CombatFlankingSearchData {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    CombatFlankingSearchData* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement_2(RefCell42a* self, CombatFlankingSearchData* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    CombatFlankingSearchData* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -20329,16 +20354,16 @@ void* ScalarDeletingDestructor(CombatPathingRequestGeneric<CombatPathingGoalPoli
 
 // @f4 0x1411289d0
 namespace ns_CombatBehaviorChase_scalar_deleting_dtor {
-struct ReferenceBundle;
+struct CombatBehaviorChase;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-void CombatBehaviorChase_dtor(ReferenceBundle* bundle);
+void CombatBehaviorChase_dtor(CombatBehaviorChase* bundle);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-ReferenceBundle* CombatBehaviorChase_scalar_deleting_dtor(ReferenceBundle* bundle, uint32_t flags)
+CombatBehaviorChase* CombatBehaviorChase_scalar_deleting_dtor(CombatBehaviorChase* bundle, uint32_t flags)
 {
     CombatBehaviorChase_dtor(bundle);
     const uint32_t releaseStorage = 1;

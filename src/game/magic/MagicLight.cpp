@@ -133,7 +133,7 @@ MagicLight::MagicLight(unsigned int aiLightID, NiAVObject* apObj)
 
 // @f4 0x140c6a330  game/magic/MagicLight.cpp:96
 struct Object2;
-struct Object3;
+struct NiLight;
 struct Object4;
 
 class TESObjectLIGH;
@@ -141,7 +141,7 @@ struct MagicLight
 {
     Object2* pParent;
     TESObjectLIGH* pLightObject;
-    Object3* LightData;
+    NiLight* LightData;
     Object4* LightData_spBSLight_m_pObject;
 };
 
@@ -212,7 +212,7 @@ struct Object2
     int m_uiRefCount;
 };
 
-struct Object3
+struct NiLight
 {
     virtual void vf0();
     virtual void DeleteThis();
@@ -251,7 +251,7 @@ void MagicLight_dtor(MagicLight* apThis)
     }
     if (apThis->LightData != 0)
     {
-        Object3* lightData = apThis->LightData;
+        NiLight* lightData = apThis->LightData;
         (&apThis->LightData)[0] = 0;
         if (_InterlockedDecrement((long*)&lightData->m_uiRefCount) == 0)
         {
@@ -278,7 +278,7 @@ void MagicLight_dtor(MagicLight* apThis)
     }
     if (apThis->LightData != 0)
     {
-        Object3* lightData = apThis->LightData;
+        NiLight* lightData = apThis->LightData;
         if (_InterlockedDecrement((long*)&apThis->LightData->m_uiRefCount) == 0)
         {
             lightData->DeleteThis();
@@ -640,7 +640,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mag
 
 // @f4 0x142bd5650
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight()
 {
@@ -649,7 +649,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight(
 
 // @f4 0x142bd5660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight()
 {
@@ -658,7 +658,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight()
 
 // @f4 0x142bd5670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight()
 {

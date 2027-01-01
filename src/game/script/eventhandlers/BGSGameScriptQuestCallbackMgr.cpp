@@ -25,10 +25,13 @@
 #include "enums/BSStorageDefs.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x1413496c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -39,7 +42,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2684,30 +2687,8 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_4
 
 // @f4 0x14134ebe0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14134ec70  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_2 {
@@ -2740,70 +2721,12 @@ void Table::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPoi
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_2
 
 // @f4 0x14134ed00  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_3 {
-struct TableValue;
-struct InsertPolicy;
-
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct ScatterTable
-{
-    uint32_t used;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    ScatterEntry* end;
-    void* allocator;
-    ScatterEntry* buckets;
-
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_3(ScatterEntry* storage, uint32_t hash, const uint32_t& key,
-                       const InsertPolicy& policy, TableValue* const& value);
-    void BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts();
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_3(const uint32_t& key, const InsertPolicy& policy, TableValue* const& value);
-};
-
-bool ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_3(const uint32_t& aKey, const InsertPolicy& aValue, TableValue* const& arPreviousValue)
-{
-    uint32_t hashResult;
-    BSCRC32_GenerateCRC_2(&hashResult, aKey, 0);
-    const uint32_t hash = hashResult;
-
-    bool bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_3(buckets, hash, aKey, aValue, arPreviousValue);
-    while (!bresult)
-    {
-        BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts();
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_3(buckets, hash, aKey, aValue, arPreviousValue);
-    }
-    return bresult;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_3
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14134ed90  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_4 {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_4(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_4(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_4(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_4
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14134ee40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_ctor {
@@ -4093,7 +4016,7 @@ void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(SharedValueA
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-// src: reasoned name from releasing the shared array before optionally freeing its owner.
+// Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts,BSTSmart.... src: reasoned name from releasing the shared array before optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedValueArrayOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     GameScript_QuestMgrInternal_WaitingOnProcessEventScripts* control = owner->Value;
@@ -4193,7 +4116,7 @@ void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(SharedValueA
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-// src: reasoned name from releasing the shared array before optionally freeing its owner.
+// Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts,BSTSmartPo.... src: reasoned name from releasing the shared array before optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedValueArrayOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     GameScript_QuestMgrInternal_WaitingOnQuestStartScripts* control = owner->Value;
@@ -4878,25 +4801,8 @@ void GameScript::QuestMgrInternal::WaitingOnQuestStartScripts::AddWaitingScript(
 }   // namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_AddWaitingScript
 
 // @f4 0x141351530  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnProcessEventScripts {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_WaitingOnProcessEventScripts(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141351580  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageItemScripts {
@@ -4920,46 +4826,12 @@ void* BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageItemScripts(Array
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageItemScripts
 
 // @f4 0x1413515d0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageScripts {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageScripts(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141351620  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStartScripts {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStartScripts(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1413517b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Clear {
@@ -5063,23 +4935,8 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Clear(BSTArray_Ga
 }   // namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141351a00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnProcessEventScripts {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_WaitingOnProcessEventScripts(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141351a40  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageItemScripts {
@@ -5101,42 +4958,12 @@ void BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageItemScripts(void
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageItemScripts
 
 // @f4 0x141351a80  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageScripts {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageScripts(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141351ac0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStartScripts {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStartScripts(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141351b40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_DestructItems {
@@ -5203,41 +5030,8 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_DestructItems(BST
 }   // namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141351d20  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5 {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry* pTerminator;
-
-    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5(BSTScatterTableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x141351d80  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_6 {
@@ -5283,78 +5077,12 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartP
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_6
 
 // @f4 0x141351de0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7 {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry* pTerminator;
-
-    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7(BSTScatterTableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x141351e40  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8 {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry* pTerminator;
-
-    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8(BSTScatterTableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x141351ea0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_WaitingOnProcessEventScripts {
@@ -5570,42 +5298,8 @@ bool BSTScatterTableBase_GetAtImpl_WaitingOnQuestStartScripts(BSTScatterTableBas
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_WaitingOnQuestStartScripts
 
 // @f4 0x141352120  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnProcessEventScripts {
-// BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x141352180  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageItemScripts {
@@ -5646,80 +5340,12 @@ UintBSTSmartPointerGameScript_Anonymous_namespace_WaitingOnQuestStageItemScripts
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageItemScripts
 
 // @f4 0x1413521e0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageScripts {
-// BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x141352240  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStartScripts {
-// BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x141352510  bscore/BSTArray.inl:1478
 // src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
@@ -5728,12 +5354,8 @@ void BSTArray_SuspendedScript_BSTArrayHeapAllocator_MoveItems(uint8_t* array, ui
 }
 
 // @f4 0x141352540  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnProcessEventScripts {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_WaitingOnProcessEventScripts()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template void BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x141352550  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts {
@@ -5744,20 +5366,12 @@ void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts
 
 // @f4 0x141352560  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template void BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x141352570  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template void BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x141352580  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:120
 // src: reasoned - negated dword field test at 0x18
@@ -5826,10 +5440,8 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_QuestCa
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr
 
 // @f4 0x1413525d0  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnProcessEventScripts(void* value)
-{
-    return value;
-}
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::QKey() const;
 
 // @f4 0x1413525e0  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageItemScripts(void* value)
@@ -5838,22 +5450,16 @@ void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageItemScripts(void* 
 }
 
 // @f4 0x1413525f0  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStageScripts(void* value)
-{
-    return value;
-}
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::QKey() const;
 
 // @f4 0x141352600  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_QKey_WaitingOnQuestStartScripts(void* value)
-{
-    return value;
-}
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::QKey() const;
 
 // @f4 0x141352610  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_WaitingOnProcessEventScripts(void* value)
-{
-    return value;
-}
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141352620  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_WaitingOnQuestStageItemScripts(void* value)
@@ -5862,26 +5468,16 @@ void* BSTScatterTableEntry_QKey_WaitingOnQuestStageItemScripts(void* value)
 }
 
 // @f4 0x141352630  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_WaitingOnQuestStageScripts(void* value)
-{
-    return value;
-}
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141352640  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_WaitingOnQuestStartScripts(void* value)
-{
-    return value;
-}
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141352650  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_WaitingOnProcessEventScripts {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_WaitingOnProcessEventScripts(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template unsigned int BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x141352660  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_WaitingOnQuestStageItemScripts {
@@ -5894,48 +5490,19 @@ int BSTHashMapBase_QSize_WaitingOnQuestStageItemScripts(Obj* self) { return self
 }   // namespace ns_BSTHashMapBase_QSize_WaitingOnQuestStageItemScripts
 
 // @f4 0x141352670  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_WaitingOnQuestStageScripts {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_WaitingOnQuestStageScripts(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template unsigned int BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x141352680  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_WaitingOnQuestStartScripts {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_WaitingOnQuestStartScripts(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template unsigned int BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x141352690  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_uint_bool {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_uint_bool(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_uint_bool
+template unsigned int BSTHashMap<unsigned int, bool>::MapBase::QSize() const;
 
 // @f4 0x1413526a0  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnProcessEventScripts {
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_WaitingOnProcessEventScripts(const BSTScatterTableBase* record)
-{
-    return record->uiSize - record->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template unsigned int BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::QSizeImpl() const;
 
 // @f4 0x1413526b0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnQuestStageItemScripts {
@@ -5952,46 +5519,15 @@ unsigned int BSTScatterTableBase_QSizeImpl_WaitingOnQuestStageItemScripts(const 
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnQuestStageItemScripts
 
 // @f4 0x1413526c0  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnQuestStageScripts {
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_WaitingOnQuestStageScripts(const BSTScatterTableBase* record)
-{
-    return record->uiSize - record->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template unsigned int BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::QSizeImpl() const;
 
 // @f4 0x1413526d0  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnQuestStartScripts {
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_WaitingOnQuestStartScripts(const BSTScatterTableBase* record)
-{
-    return record->uiSize - record->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template unsigned int BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::QSizeImpl() const;
 
 // @f4 0x1413526e0  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_uint_bool {
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_uint_bool(const BSTScatterTableBase* record)
-{
-    return record->uiSize - record->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_uint_bool
+template unsigned int BSTDefaultScatterTable<unsigned int, bool>::TableBase::QSizeImpl() const;
 
 // @f4 0x1413526f0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:275
 unsigned char GameScript_WriteIntMapFunctor_QSuccess_WaitingOnProcessEventScripts(const unsigned char* value)
@@ -6030,20 +5566,8 @@ unsigned char GameScript_WriteScriptsWithStageFunctor_QSuccess(const unsigned ch
 }
 
 // @f4 0x141352750  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnProcessEventScripts {
-extern char BSTScatterTableKernel_deadbeef_WaitingOnProcessEventScripts;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_WaitingOnProcessEventScripts() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_WaitingOnProcessEventScripts() const
-{
-    return &BSTScatterTableKernel_deadbeef_WaitingOnProcessEventScripts;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141352760  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts {
@@ -6062,48 +5586,16 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Wa
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts
 
 // @f4 0x141352770  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageScripts {
-extern char BSTScatterTableKernel_deadbeef_WaitingOnQuestStageScripts;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageScripts() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageScripts() const
-{
-    return &BSTScatterTableKernel_deadbeef_WaitingOnQuestStageScripts;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141352780  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStartScripts {
-extern char BSTScatterTableKernel_deadbeef_WaitingOnQuestStartScripts;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStartScripts() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStartScripts() const
-{
-    return &BSTScatterTableKernel_deadbeef_WaitingOnQuestStartScripts;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141352790  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnProcessEventScripts {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_WaitingOnProcessEventScripts(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::QValue() const;
 
 // @f4 0x1413527a0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStageItemScripts {
@@ -6118,40 +5610,16 @@ void* BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStageItemScripts(UnkO
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStageItemScripts
 
 // @f4 0x1413527b0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStageScripts {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStageScripts(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::QValue() const;
 
 // @f4 0x1413527c0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStartScripts {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStartScripts(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::QValue() const;
 
 // @f4 0x1413527d0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_WaitingOnProcessEventScripts {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_WaitingOnProcessEventScripts(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1413527e0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_WaitingOnQuestStageItemScripts {
@@ -6166,107 +5634,16 @@ void* BSTScatterTableEntry_QValue_WaitingOnQuestStageItemScripts(UnkObject* self
 }   // namespace ns_BSTScatterTableEntry_QValue_WaitingOnQuestStageItemScripts
 
 // @f4 0x1413527f0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_WaitingOnQuestStageScripts {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_WaitingOnQuestStageScripts(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141352800  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_WaitingOnQuestStartScripts {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_WaitingOnQuestStartScripts(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141352810  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5(Table_BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
-
-void BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts(Table_BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template void BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x141352920  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts {
@@ -6348,156 +5725,12 @@ void BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts(Table_BSTScatterT
 }   // namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts
 
 // @f4 0x141352a30  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
-
-
-struct ScatterTable;
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7(ScatterTable* table, ScatterEntry* buckets, uint32_t hash, const ScatterEntry* entry);
-
-struct ScatterTable
-{
-    uint32_t allocationFlags;
-    uint32_t capacity;
-    uint32_t freeEntries;
-    uint32_t nextFree;
-    ScatterEntry* chainEnd;
-    void* allocator;
-    ScatterEntry* buckets;
-
-    __forceinline void Allocate(uint32_t newCapacity)
-    {
-        ScatterEntry* newBuckets = static_cast<ScatterEntry*>(
-            MemoryManager_Allocate(GetMemoryManager(), static_cast<size_t>(newCapacity) * sizeof(ScatterEntry), 0, false));
-        capacity = newCapacity;
-        freeEntries = newCapacity;
-        buckets = newBuckets;
-        nextFree = newCapacity;
-        if (newBuckets)
-        {
-            for (; newCapacity; --newCapacity, ++newBuckets)
-                newBuckets->next = 0;
-        }
-    }
-
-    void BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts();
-};
-
-void ScatterTable::BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts()
-{
-    uint32_t uioldsize = capacity;
-    ScatterEntry* poldTable = buckets;
-    Allocate(uioldsize ? uioldsize * 2 : 8);
-
-    if (poldTable)
-    {
-        ScatterEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->next)
-            {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7(this, buckets, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(GetMemoryManager(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template void BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x141352b40  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8(Table_BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
-
-void BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts(Table_BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template void BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x141352c50  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_WaitingOnProcessEventScripts {
@@ -6677,34 +5910,8 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Remove(BSTArray_G
 }   // namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Remove
 
 // @f4 0x141352ea0  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_WaitingOnProcessEventScripts {
-struct UnkMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkMap map;  // 08
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnProcessEventScripts(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTHashMapBase_Remove_WaitingOnProcessEventScripts(UnkOwner* a_this, const uint32_t* aKey)
-{
-    UnkMap* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnProcessEventScripts(map, map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template bool BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::MapBase::Remove(const unsigned int&);
 
 // @f4 0x141352ef0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_WaitingOnQuestStageItemScripts {
@@ -6737,78 +5944,16 @@ bool BSTHashMapBase_Remove_WaitingOnQuestStageItemScripts(UnkOwner* a_this, cons
 }   // namespace ns_BSTHashMapBase_Remove_WaitingOnQuestStageItemScripts
 
 // @f4 0x141352f40  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_WaitingOnQuestStageScripts {
-struct UnkMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkMap map;  // 08
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageScripts(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTHashMapBase_Remove_WaitingOnQuestStageScripts(UnkOwner* a_this, const uint32_t* aKey)
-{
-    UnkMap* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageScripts(map, map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template bool BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::MapBase::Remove(const unsigned int&);
 
 // @f4 0x141352f90  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_WaitingOnQuestStartScripts {
-// BSCRC32::GenerateCRC  // src: PDB 1.10.155
-void __cdecl BSCRC32_GenerateCRC_2(uint32_t* crcOut, uint32_t key, uint32_t init);
-
-
-// BSTScatterTableKernel<...>::ConditionalRemoveAt  // src: PDB 1.10.155
-bool __cdecl BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStartScripts(void* table, void* pTable, uint32_t crc,
-                           const uint32_t* key, AlwaysMatchFunctor* functor);
-
-// BSTDefaultScatterTable<...>  // src: PDB 1.10.155
-struct BSTDefaultScatterTable {
-    char pad0[0x20];
-    void* pTable;
-};
-
-// BSTHashMapBase<...>  // src: PDB 1.10.155
-struct HashMapBase {
-    void* base;
-    BSTDefaultScatterTable table;
-};
-
-// BSTHashMapBase<...>::Remove  // src: PDB 1.10.155
-bool BSTHashMapBase_Remove_WaitingOnQuestStartScripts(HashMapBase* self, uint32_t* aKey)
-{
-    BSTDefaultScatterTable* scatterTable = &self->table;
-    uint32_t aiCRC;
-    BSCRC32_GenerateCRC_2(&aiCRC, *aKey, 0);
-    AlwaysMatchFunctor functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStartScripts(scatterTable, scatterTable->pTable, aiCRC, aKey, &functor);
-}
-}   // namespace ns_BSTHashMapBase_Remove_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template bool BSTHashMap<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::MapBase::Remove(const unsigned int&);
 
 // @f4 0x141352fe0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_WaitingOnProcessEventScripts {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnProcessEventScripts(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_WaitingOnProcessEventScripts(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnProcessEventScripts(self, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::Remove(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x141353000  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_WaitingOnQuestStageItemScripts {
@@ -6822,49 +5967,16 @@ uintptr_t BSTScatterTableKernel_Remove_WaitingOnQuestStageItemScripts(void* self
 }   // namespace ns_BSTScatterTableKernel_Remove_WaitingOnQuestStageItemScripts
 
 // @f4 0x141353020  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_WaitingOnQuestStageScripts {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageScripts(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_WaitingOnQuestStageScripts(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageScripts(self, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::Remove(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x141353040  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_WaitingOnQuestStartScripts {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStartScripts(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_WaitingOnQuestStartScripts(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStartScripts(self, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::Remove(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x141353060  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnProcessEventScripts {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnProcessEventScripts(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_WaitingOnProcessEventScripts(BSTScatterTableBase* map, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnProcessEventScripts(map, map->pTable, hash, aKey, &found);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnProcessEventScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x1413530b0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnQuestStageItemScripts {
@@ -6890,101 +6002,16 @@ void* BSTScatterTableBase_RemoveImpl_WaitingOnQuestStageItemScripts(UnkMap* map,
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnQuestStageItemScripts
 
 // @f4 0x141353100  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnQuestStageScripts {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageScripts(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_WaitingOnQuestStageScripts(BSTScatterTableBase* map, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageScripts(map, map->pTable, hash, aKey, &found);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnQuestStageScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x141353150  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnQuestStartScripts {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStartScripts(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_WaitingOnQuestStartScripts(BSTScatterTableBase* map, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStartScripts(map, map->pTable, hash, aKey, &found);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_WaitingOnQuestStartScripts
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x1413531e0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5 {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_WaitingOnProcessEventScripts(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_WaitingOnProcessEventScripts(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x141353330  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_6 {
@@ -7038,130 +6065,16 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_6
 
 // @f4 0x141353480  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7 {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageScripts(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageScripts(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x1413535d0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8 {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStartScripts(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStartScripts(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x141353720  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_5 {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_5(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_5
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1413537b0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_6 {
@@ -7188,52 +6101,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_6
 
 // @f4 0x141353840  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_7 {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_7(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_3(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_7
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStageScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1413538d0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_8 {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_8(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_4(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_8
+namespace GameScript { namespace QuestMgrInternal { class WaitingOnQuestStartScripts; } }
+template bool BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const unsigned int&, const BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x142ad41c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSGameScriptQuestCallbackMgr[];

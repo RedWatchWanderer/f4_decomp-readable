@@ -433,7 +433,7 @@ namespace ns_MemoryManager_CleanPools {
 struct Part;
 void BSSmallBlockAllocator_RequestDecommit(Part* part);
 
-// An object with an optional part at +0x430.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MemoryManager {
     char unknown000[0x430];
     Part* pSmallBlockAllocator;
@@ -1831,14 +1831,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MemoryManagement {
+class PMPEvent;
+}
 class BSTEventSource_MemoryManagement_PMPEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
+    virtual int ProcessEvent(const MemoryManagement::PMPEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1851,12 +1853,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2000,7 +2002,7 @@ template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEven
 
 // @f4 0x142bfd390
 namespace ns_atexit_BSTSingletonImplicit_instance_MemoryManagement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance::instance'
 
 extern char BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance_instance;
 void BSTEventSource_MemoryManagement_PMPEvent_dtor(void *object);

@@ -27736,7 +27736,7 @@ struct Scope
     unsigned int saved;
 };
 
-struct AvoidArray
+struct BSPathingAvoidNodeArray
 {
     char Array[0x18];
     volatile long m_uiRefCount;
@@ -27745,7 +27745,7 @@ struct AvoidArray
 struct BSPathingRequest
 {
     char Unk00[0x98];
-    AvoidArray* Restrictions_spAvoidNodeArray;
+    BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray;
 };
 
 struct BSTSmartPointer_BSPathingRequest
@@ -27755,7 +27755,7 @@ struct BSTSmartPointer_BSPathingRequest
 
 struct Mover;
 struct BSTSmartPointer_BSPathingRequest;
-bool BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(AvoidArray* p);
+bool BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(BSPathingAvoidNodeArray* p);
 
 class AIProcess;
 struct Actor
@@ -27773,11 +27773,11 @@ bool Actor::SetPathfindingGoal(const BSTSmartPointer_BSPathingRequest& aspPathin
     Scope scope(0x4a);
     if (aspPathingRequest.pPtr && pCurrentProcess)
     {
-        AvoidArray* pavoidNodeArray = aspPathingRequest.pPtr->Restrictions_spAvoidNodeArray;
+        BSPathingAvoidNodeArray* pavoidNodeArray = aspPathingRequest.pPtr->Restrictions_spAvoidNodeArray;
         if (pavoidNodeArray)
             _InterlockedIncrement(&pavoidNodeArray->m_uiRefCount);
         BSPathingRequest* req = aspPathingRequest.pPtr;
-        AvoidArray* old = req->Restrictions_spAvoidNodeArray;
+        BSPathingAvoidNodeArray* old = req->Restrictions_spAvoidNodeArray;
         if (old != pavoidNodeArray)
         {
             if (pavoidNodeArray)
@@ -38441,16 +38441,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_41326815(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_41326815(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_41326815(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);

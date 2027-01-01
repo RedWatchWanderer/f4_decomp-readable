@@ -714,22 +714,22 @@ extern "C" void CombatViewControllerPath_ClearCombatController(CombatViewControl
 
 // @f4 0x1409bcb10  game/ai/combat/CombatViewController.cpp:382
 namespace ns_CombatViewControllerPath_SaveGame {
-struct Arg;
+struct BGSSaveGameBuffer;
 
 
-// An object with a member at +0x30.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatViewControllerPath {
     char unknown000[0x30];
     AITimer Timer;
 
-    void CombatViewControllerPath_SaveGame(Arg* arg);
+    void CombatViewControllerPath_SaveGame(BGSSaveGameBuffer* arg);
 };
 
-void CombatViewController_SaveGame(CombatViewControllerPath* owner, Arg* arg);
-void AITimer_SaveGame(AITimer* member, Arg* arg);
+void CombatViewController_SaveGame(CombatViewControllerPath* owner, BGSSaveGameBuffer* arg);
+void AITimer_SaveGame(AITimer* member, BGSSaveGameBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* apSaveGameBuffer)
+void CombatViewControllerPath::CombatViewControllerPath_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatViewController_SaveGame(this, apSaveGameBuffer);
     AITimer_SaveGame(&Timer, apSaveGameBuffer);
@@ -738,7 +738,7 @@ void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* apSaveGame
 
 // @f4 0x1409bcb50  game/ai/combat/CombatViewController.cpp:391
 namespace ns_CombatViewControllerPath_LoadGame {
-struct LoadBuffer;
+struct BGSLoadGameBuffer;
 
 struct SavedHandle
 {
@@ -757,16 +757,16 @@ struct CombatViewControllerPath
     SavedHandle Flags;  // 0x2c
     AITimer Timer;      // 0x30
 
-    void LoadGame(LoadBuffer* buffer);
+    void LoadGame(BGSLoadGameBuffer* buffer);
 };
 
-void CombatObjectT_LoadGame_CombatObject(CombatViewControllerPath* controller, LoadBuffer* buffer);
-void BGSLoadGameBuffer_LoadDataEndian(LoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
-void CombatFlagsT_int_LoadGame(SavedHandle* handle, LoadBuffer* buffer);
-void AITimer_LoadGame(AITimer* path, LoadBuffer* buffer);
+void CombatObjectT_LoadGame_CombatObject(CombatViewControllerPath* controller, BGSLoadGameBuffer* buffer);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
+void CombatFlagsT_int_LoadGame(SavedHandle* handle, BGSLoadGameBuffer* buffer);
+void AITimer_LoadGame(AITimer* path, BGSLoadGameBuffer* buffer);
 
 // Loads the controller from a save: base data, position, progress, target and path.
-void CombatViewControllerPath::LoadGame(LoadBuffer* apLoadGameBuffer)
+void CombatViewControllerPath::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     pCombatController = 0;
@@ -943,7 +943,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatViewCo
 
 // @f4 0x1409bced0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath {
-struct StateHandle;
+struct CombatPtr;
 
 struct TransitionState
 {
@@ -954,9 +954,9 @@ struct TransitionState
 };
 
 
-TransitionState* CombatPtr_GetObjectA(const StateHandle* handle);
+TransitionState* CombatPtr_GetObjectA(const CombatPtr* handle);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const StateHandle* arObjectPtr, const CombatPathStateChangeEvent& aArgument1)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const CombatPtr* arObjectPtr, const CombatPathStateChangeEvent& aArgument1)
 {
     TransitionState* state = CombatPtr_GetObjectA(arObjectPtr);
     const uint32_t phase = aArgument1.uiNewState;
@@ -2678,7 +2678,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatViewController()
 // @f4 0x142bc5f20
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2693,7 +2693,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController()
 {
@@ -2702,7 +2702,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewC
 
 // @f4 0x142bc5f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController()
 {
@@ -2711,7 +2711,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewCo
 
 // @f4 0x142bc5fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController()
 {
@@ -2719,7 +2719,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController
 
 // @f4 0x142bc5fb0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatViewControllerGlance'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatViewControllerGlance;
@@ -2731,7 +2731,7 @@ void atexit_registerCombatViewControllerGlance()
 
 // @f4 0x142bc5fc0
 namespace ns_atexit_registerCombatViewControllerPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatViewControllerPath'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatViewControllerPath;
@@ -2744,7 +2744,7 @@ void atexit_registerCombatViewControllerPath()
 
 // @f4 0x142bc5fd0
 namespace ns_atexit_registerCombatViewControllerStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatViewControllerStandard'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatViewControllerStandard;

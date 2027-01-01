@@ -152,7 +152,7 @@ void hkbModifierList::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }   // namespace ns_hkbModifierList_getChildren
 
 // @f4 0x141ef06b0  Havok/behavior/behavior/modifier/list/hkbModifierList.cpp:90
-struct ModifierList {
+struct hkbModifierList {
     uint8_t unk00[0x58];
     void** m_modifiers_m_data;
     int count;
@@ -160,7 +160,7 @@ struct ModifierList {
 
 void hkStringPtr_operator_assign_char(void* log, const char* message);
 
-bool hkbModifierList_isValid(ModifierList* list, void* unused, void* log)
+bool hkbModifierList_isValid(hkbModifierList* list, void* unused, void* log)
 {
     int64_t count = list->count;
     int64_t i = 0;
@@ -572,7 +572,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141ef0b40  Havok/behavior/behavior/modifier/list/hkbModifierList.h:26
 namespace ns_hkbModifierList_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

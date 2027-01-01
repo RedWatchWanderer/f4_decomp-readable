@@ -125,16 +125,22 @@ void Scaleform_Render_RenderQueueProcessor_dtor()
 
 // @f4 0x14232f830  Scaleform/render/Render_Queue.h:100
 // A 12-byte record: a pointer and a 32-bit value.
-struct PointerAndValue
+namespace Scaleform {
+namespace Render {
+struct RenderQueue {
+struct Iterator
 {
 	void* pQueue;       // 00
 	unsigned int QueuePos;  // 08
 
-	void Scaleform_Render_RenderQueue_Iterator_operator_assign(const PointerAndValue& a_other);
+	void Scaleform_Render_RenderQueue_Iterator_operator_assign(const Iterator& a_other);
 };
+};
+}
+}
 
 // Copies the pointer and the value from another record.
-void PointerAndValue::Scaleform_Render_RenderQueue_Iterator_operator_assign(const PointerAndValue& a_other)
+void Scaleform::Render::RenderQueue::Iterator::Scaleform_Render_RenderQueue_Iterator_operator_assign(const Scaleform::Render::RenderQueue::Iterator& a_other)
 {
 	pQueue = a_other.pQueue;
 	QueuePos = a_other.QueuePos;
@@ -142,16 +148,16 @@ void PointerAndValue::Scaleform_Render_RenderQueue_Iterator_operator_assign(cons
 
 // @f4 0x14232f840  Scaleform/render/Render_Queue.h:111
 // An object with a 32-bit value at +0x8.
-struct Keyed
+struct Scaleform_Render_RenderQueue_Iterator
 {
 	void* pQueue;  // 00
 	int QueuePos;    // 08
 
-	bool Scaleform_Render_RenderQueue_Iterator_operator_ne(const Keyed& a_other) const;
+	bool Scaleform_Render_RenderQueue_Iterator_operator_ne(const Scaleform_Render_RenderQueue_Iterator& a_other) const;
 };
 
 // True when the two objects carry different keys.
-bool Keyed::Scaleform_Render_RenderQueue_Iterator_operator_ne(const Keyed& a_other) const
+bool Scaleform_Render_RenderQueue_Iterator::Scaleform_Render_RenderQueue_Iterator_operator_ne(const Scaleform_Render_RenderQueue_Iterator& a_other) const
 {
 	return QueuePos != a_other.QueuePos;
 }
@@ -183,7 +189,7 @@ struct Entry
     uint64_t unknown008;
 };
 
-struct BufferList
+struct Scaleform_Render_RenderQueue
 {
     uint32_t QueueSize;
     uint8_t unknown004[4];
@@ -192,7 +198,7 @@ struct BufferList
     uint32_t QueueTail;
 };
 
-void Scaleform_Render_RenderQueue_AdvanceTail(BufferList* object)
+void Scaleform_Render_RenderQueue_AdvanceTail(Scaleform_Render_RenderQueue* object)
 {
     uint32_t index = object->QueueTail;
     Entry* entry = &object->pQueue[index];

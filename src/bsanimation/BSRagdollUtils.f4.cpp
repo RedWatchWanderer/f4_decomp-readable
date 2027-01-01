@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <string.h>
 #include <new>
+#include "BSTScatterTable.h"
 
 // @f4 0x141734b50  bsanimation/BSRagdollUtils.cpp:42
 namespace ns_hkbnpSerializedRagdollInterface_getSkeleton {
@@ -309,71 +310,4 @@ hkbnpRagdollSkeletonRemapData::hkbnpRagdollSkeletonRemapData(const BSTScrapHashM
 }   // namespace ns_hkbnpRagdollSkeletonRemapData_ctor
 
 // @f4 0x1417351e0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_short_short {
-    int16_t Key;
-    int16_t Value;
-    BSTScatterTableEntry_short_short* pNext;
-
-    BSTScatterTableEntry_short_short(const int16_t& newKey, const int16_t& newValue, BSTScatterTableEntry_short_short* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry_short_short* BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(ScatterTable* table, BSTScatterTableEntry_short_short* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_short_short* sentinel;
-
-    bool SetAt(BSTScatterTableEntry_short_short* entries, uint32_t hash, const int16_t* key, const int16_t* value);
-};
-
-// src: PC_PDB_2019 0x1417351e0
-bool ScatterTable::SetAt(BSTScatterTableEntry_short_short* entries, uint32_t auiHashValue, const int16_t* aKey, const int16_t* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_short_short* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_short_short* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                BSTScatterTableEntry_short_short* freeEntry = BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)phead->Key, 0);
-                    BSTScatterTableEntry_short_short* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_short_short(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), phead, sizeof(BSTScatterTableEntry_short_short));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_short_short(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<short, short>::TableKernel::SetAt(BSTDefaultScatterTable<short, short>::TableEntry*, unsigned int, const short&, const short&, BSTDefaultScatterTable<short, short>::TableKernel::NoOpPreviousValueFunctor&);

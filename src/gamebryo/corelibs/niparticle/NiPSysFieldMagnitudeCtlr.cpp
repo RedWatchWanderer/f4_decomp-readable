@@ -110,15 +110,15 @@ extern const void* const NiPSysFieldMagnitudeCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysFieldMagnitudeCtlr_ctor_char();
+    CombatInventoryItem* NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysFieldMagnitudeCtlr_vftable;
     return this;
 }
@@ -306,7 +306,7 @@ const NiRTTI* NiPSysFieldMagnitudeCtlr::GetRTTI() const
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_GetRTTI
 
 // @f4 0x141c72390  gamebryo/corelibs/niparticle/NiPSysFieldModifier.inl:31
-struct ObjectWithFloat38 {
+struct NiPSysFieldModifier {
   void *unk00;
   void *unk08;
   void *m_kName;
@@ -317,7 +317,7 @@ struct ObjectWithFloat38 {
   float m_fMagnitude;
 };
 
-void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float fMagnitude) {
+void NiPSysFieldModifier_SetMagnitude(NiPSysFieldModifier *object, float fMagnitude) {
   object->m_fMagnitude = fMagnitude;
 }
 

@@ -639,14 +639,14 @@ bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* aHandle)
 
 // @f4 0x140c83fd0  game/magic/SoulTrapEffect.h:37
 // Base constructor of the object.
-void ActiveEffect_ctor(ConstructedObject* object);
+void ActiveEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char SoulTrapEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object)
+ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(object);
+    ActiveEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &SoulTrapEffect_vftable;
     return object;
 }
@@ -853,7 +853,7 @@ void init_bhkConvert_vHk2BSScaleSC_SoulTrapEffect()
 // @f4 0x142bd6080
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -868,7 +868,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd60e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect()
 {
@@ -877,7 +877,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEff
 
 // @f4 0x142bd60f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect()
 {
@@ -885,7 +885,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect
 
 // @f4 0x142bd6100
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect()
 {

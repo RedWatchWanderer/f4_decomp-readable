@@ -63,9 +63,9 @@ struct SysAllocGranulator
 };
 
 extern unsigned char Scaleform_HeapPT_SysAllocGranulator_vftable[];
-void Scaleform_HeapPT_SysAllocGranulator_Init(SysAllocGranulator*);
+void Scaleform_HeapPT_SysAllocGranulator_Init(SysAllocGranulator*, Scaleform::SysAllocPaged*);
 
-void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1)
+void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1, Scaleform::SysAllocPaged* sysAlloc)
 {
     apArg1->m0 = Scaleform_HeapPT_SysAllocGranulator_vftable;
     apArg1->pGranulator = 0;
@@ -74,7 +74,7 @@ void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1)
     apArg1->MinAlign = 0;
     apArg1->MaxAlign = 0;
     apArg1->SysDirectFootprint = 0;
-    Scaleform_HeapPT_SysAllocGranulator_Init(apArg1);
+    Scaleform_HeapPT_SysAllocGranulator_Init(apArg1, sysAlloc);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_ctor
@@ -167,13 +167,17 @@ void Scaleform_HeapPT_SysAllocGranulator_Alloc(SysAllocGranulator* apArg1)
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_Alloc
 
 // @f4 0x1422f39a0  Scaleform/kernel/heappt/HeapPT_Root.cpp:210
-struct Counter
+namespace Scaleform {
+namespace HeapPT {
+struct SysAllocWrapper
 {
     uint8_t unk000[0x148];
     void* listener;
     uint8_t unk150[0x10];
     uint64_t counter;
 };
+}
+}
 
 struct Listener
 {
@@ -184,7 +188,7 @@ struct Listener
     virtual void Alloc();
 };
 
-void Scaleform_HeapPT_SysAllocWrapper_Alloc(Counter* self, uint64_t amount)
+void Scaleform_HeapPT_SysAllocWrapper_Alloc(Scaleform::HeapPT::SysAllocWrapper* self, uint64_t amount)
 {
     self->counter += amount;
     Listener* listener = (Listener*)self->listener;
@@ -665,9 +669,9 @@ struct SysAllocPaged
 };
 
 
-void Scaleform_HeapPT_SysAllocWrapper_GetFootprint(SysAllocWrapper* apArg1)
+unsigned __int64 Scaleform_HeapPT_SysAllocWrapper_GetFootprint(SysAllocWrapper* apArg1)
 {
-    apArg1->pSysAlloc->GetFootprint();
+    return apArg1->pSysAlloc->GetFootprint();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetFootprint
 
@@ -815,9 +819,9 @@ struct SysAllocPaged
 };
 
 
-void Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator* apArg1)
+unsigned __int64 Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator* apArg1)
 {
-    apArg1->pGranulator->pSysAlloc->GetSize();
+    return apArg1->pGranulator->pSysAlloc->GetSize();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 

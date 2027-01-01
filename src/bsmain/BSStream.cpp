@@ -1172,7 +1172,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, void* source, uint32_
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(BSTScatterTableBase* owner, void* unk20, uint32_t count, void* source, void* arg1, void* arg2);
 void BSTScatterTableBase_Rehash_NiObjectNET(BSTScatterTableBase* owner);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream(BSTScatterTableBase* owner, void* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream(BSTScatterTableBase* owner, void* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t count;
     uint32_t* out = &count;
@@ -1185,11 +1185,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
     for (;;)
     {
         if (bresult)
-            return;
+            return bresult;
 
         BSTScatterTableBase_Rehash_NiObjectNET(owner);
         bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, owner->pTable, total, aKey, aValue, arPreviousValue);
     }
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream
 

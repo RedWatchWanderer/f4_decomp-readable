@@ -1020,13 +1020,13 @@ int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, BSGeometry
 
 // @f4 0x14055d7d0  shared/tesforms/character/BGSBodyPart.cpp:905
 namespace ns_BGSBodyPart_lambda_74dd28ad_operator_call {
-struct WorkList;
+struct BSGeometrySegmentData;
 
-uint32_t BSGeometrySegmentData_GetNumSegments(WorkList* list);
-uint32_t BSGeometrySegmentData_GetSubSegmentCount(WorkList* list, uint32_t index);
-uint32_t BSGeometrySegmentData_GetUserIndex(WorkList* list, uint32_t index, uint32_t subIndex);
-void BSGeometrySegmentData_EnableSegment(WorkList* list, uint32_t index, uint32_t subIndex, bool flag);
-void BSGeometrySegmentData_DisableSegment(WorkList* list, uint32_t index, uint32_t subIndex, bool flag);
+uint32_t BSGeometrySegmentData_GetNumSegments(BSGeometrySegmentData* list);
+uint32_t BSGeometrySegmentData_GetSubSegmentCount(BSGeometrySegmentData* list, uint32_t index);
+uint32_t BSGeometrySegmentData_GetUserIndex(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex);
+void BSGeometrySegmentData_EnableSegment(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex, bool flag);
+void BSGeometrySegmentData_DisableSegment(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex, bool flag);
 
 struct BSGeometry {
     virtual void unk00();
@@ -1088,7 +1088,7 @@ struct BSGeometry {
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual WorkList* GetSegmentData();
+    virtual BSGeometrySegmentData* GetSegmentData();
 };
 
 struct Context {
@@ -1100,7 +1100,7 @@ struct Context {
 
 int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGeometry)
 {
-    WorkList* pseg = apGeometry->GetSegmentData();
+    BSGeometrySegmentData* pseg = apGeometry->GetSegmentData();
     if (pseg != 0) {
         for (uint32_t uisegmentIndex = 0; uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg); ++uisegmentIndex) {
             uint32_t uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, uisegmentIndex);
@@ -1552,16 +1552,18 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* apAVObject,
 extern "C" void BSFixedString_ctor(void* pString);
 
 // The object holding five strings.  src: reasoned name
-struct StringOwner {
+namespace BGSBodyPartDefs {
+struct HitReactionData {
     uint64_t ChainStart;   // +0x00
     uint64_t ChainEnd;   // +0x08
     uint64_t VariableX;   // +0x10
     uint64_t VariableY;   // +0x18
     uint64_t VariableZ;   // +0x20
 };
+}
 
 // Constructs the five strings.  src: reasoned name
-StringOwner* BGSBodyPartDefs_HitReactionData_ctor(StringOwner* self)
+BGSBodyPartDefs::HitReactionData* BGSBodyPartDefs_HitReactionData_ctor(BGSBodyPartDefs::HitReactionData* self)
 {
     BSFixedString_ctor(&self->ChainStart);
     BSFixedString_ctor(&self->ChainEnd);
@@ -1787,7 +1789,7 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(BSTList_ModelRefer
 // source flags, and only the id of that result is kept.
 
 // src: the field offsets come from the machine code; the record is not in include/ yet (Q5).
-struct DecalRecord
+struct OLD_PART_DATA
 {
     float    fDamageMult;         // 0x00
     char        unknown_04[4];
@@ -1872,7 +1874,7 @@ struct DecalForm
 
 DecalForm* ActorValue_RemapActorValueIndex(uint8_t formType);
 
-void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* arData)
+void OLD_PART_DATA_CopyTo(const OLD_PART_DATA* record, DecalState* arData)
 {
     arData->fDamageMult = record->fDamageMult;
     arData->pExplosionGenericDebris = record->pExplosionGenericDebris;
@@ -2175,10 +2177,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart {
 extern float fHk2BSScaleSC_BGSBodyPart;
 extern float fBS2HkScaleSC_BGSBodyPart;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
+void init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
 {
     fBS2HkScaleSC_BGSBodyPart = 1.0f / fHk2BSScaleSC_BGSBodyPart;
-    return 1.0f / fHk2BSScaleSC_BGSBodyPart;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart
 
@@ -2246,7 +2247,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBodyPart()
 // @f4 0x142b6d070
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2261,7 +2262,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d100
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBodyPart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BGSBodyPart;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

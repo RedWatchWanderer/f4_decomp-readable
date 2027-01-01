@@ -41,12 +41,12 @@ struct AnimationStreamLoadGame {
     uint64_t unk00;  // 00
     BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
-    void AnimationStreamLoadGame_DoGetVersion();
+    unsigned char AnimationStreamLoadGame_DoGetVersion();
 };
 
-void AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
+unsigned char AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
 {
-    apLoadGameBuffer->GetVersion();
+    return apLoadGameBuffer->GetVersion();
 }
 }   // namespace ns_AnimationStreamLoadGame_DoGetVersion
 

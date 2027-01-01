@@ -605,12 +605,12 @@ struct LocalHazard {
     LocalBSHandleRefObject handleRefObject; // 0x20
 };
 
-struct LocalBGSSaveGameBuffer;
+struct BGSSaveGameBuffer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(uint32_t* handle, LocalHazard** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
+void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
 {
     LocalHazard* hazard = 0;
     BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(handle, &hazard);
@@ -1057,7 +1057,7 @@ struct UniformFloatVector {
 extern float fBS2HkScaleSC_ChainExplosion;
 extern UniformFloatVector vBS2HkScaleSC_ChainExplosion;
 
-// src: reasoned name from initializing all three global vector components from one scale.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name from initializing all three global vector components from one scale.
 void InitializeUniformGlobalVector()
 {
     const float scale = fBS2HkScaleSC_ChainExplosion;
@@ -1085,7 +1085,7 @@ void init_bhkConvert_vHk2BSScaleSC_ChainExplosion()
 // @f4 0x142bd9410
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

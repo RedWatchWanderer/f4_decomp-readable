@@ -280,11 +280,15 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern const uint8_t ImageFileKeyInterface_Instance[];
 
 struct MovieDef;
-struct LoadContext;
+namespace Scaleform {
+namespace GFx {
+struct FileOpener;
+}
+}
 struct LoadOptions;
 
 struct MovieImpl {
-    MovieImpl* Scaleform_GFx_ImageFileInfoKeyData_ctor(MovieDef* def, LoadContext* context, LoadOptions* options, MemoryHeap* heap);
+    MovieImpl* Scaleform_GFx_ImageFileInfoKeyData_ctor(MovieDef* def, Scaleform::GFx::FileOpener* context, LoadOptions* options, MemoryHeap* heap);
     void Scaleform_RefCountImpl_Release();
 };
 
@@ -298,7 +302,7 @@ struct MoviePtr {
 };
 
 // Creates a movie instance on the given heap (or the global one).
-MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* pfileInfo, LoadContext* pfileOpener, LoadOptions* pimageCreator, MemoryHeap* pimageHeap) {
+MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* pfileInfo, Scaleform::GFx::FileOpener* pfileOpener, LoadOptions* pimageCreator, MemoryHeap* pimageHeap) {
     MemoryHeap* target = pimageHeap ? pimageHeap : Scaleform_Memory_pGlobalHeap;
     void* memory = target->Alloc(0x30, 0);
     MovieImpl* movie = memory ? static_cast<MovieImpl*>(memory)->Scaleform_GFx_ImageFileInfoKeyData_ctor(pfileInfo, pfileOpener, pimageCreator, pimageHeap) : 0;
@@ -528,7 +532,7 @@ void init_Scaleform_GFx_ImageFileKeyInterface_Instance()
 }
 
 // @f4 0x142c01b80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::ImageFileKeyInterface_Instance'
 
 extern char Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 extern void* ImageFileKeyInterface_Instance;

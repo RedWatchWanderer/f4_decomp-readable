@@ -12,5 +12,7 @@ namespace PowerUtils
     {
         unsigned int uiConnection;   // 0x0
         unsigned int uiConnector;   // 0x4
+
+        bool operator==(const GridConnection& arOther) const { return uiConnection == arOther.uiConnection && uiConnector == arOther.uiConnector; }   // 0x14023b760
     };
 }

@@ -19,12 +19,12 @@ extern "C" {
     void NiExtraDataController_CopyMembers(void* param_rcx, void* param_rdx);
 }
 
-struct UnkObject {
+struct NiFloatsExtraDataController {
     uint8_t unk00[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 };
 
-void NiFloatsExtraDataController_CopyMembers(UnkObject* self, UnkObject* pkDest) {
+void NiFloatsExtraDataController_CopyMembers(NiFloatsExtraDataController* self, NiFloatsExtraDataController* pkDest) {
     NiExtraDataController_CopyMembers(self, pkDest);
     uint32_t val = self->m_iFloatsExtraDataIndex;
     pkDest->m_iFloatsExtraDataIndex = val;
@@ -32,13 +32,13 @@ void NiFloatsExtraDataController_CopyMembers(UnkObject* self, UnkObject* pkDest)
 
 // @f4 0x141c3a3a0  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:154
 namespace ns_NiFloatsExtraDataController_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x60.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiFloatsExtraDataController {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
@@ -77,13 +77,13 @@ void NiFloatsExtraDataController_RegisterStreamables(void)
 
 // @f4 0x141c3a410  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:171
 namespace ns_NiFloatsExtraDataController_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x60.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiFloatsExtraDataController {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
@@ -432,7 +432,7 @@ extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor(NiFloat
 }   // namespace ns_NiFloatsExtraDataController_ctor
 
 // @f4 0x141c3a920  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:127
-// NiFloatsExtraDataController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
+// NiFloatsExtraDataController_InterpolatorIsCorrectType: calls IsFloatValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -489,12 +489,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiFloatsExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsFloatValueSupported();
+    return a_object->IsFloatValueSupported();
 }
 
 // @f4 0x141c3a940  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:151

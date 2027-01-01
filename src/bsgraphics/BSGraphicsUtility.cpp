@@ -6996,7 +6996,7 @@ void InitializeCustomizationRemapNewBonesDataFixedString()
 }   // namespace ns_init_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey
 
 // @f4 0x142bff6c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapExtraDataKey'
 
 extern char CustomizationRemapExtraDataKey;
 void BSFixedString_dtor(void *object);
@@ -7005,7 +7005,7 @@ void atexit_BSGraphics_Utility_CustomizationRemapExtraDataKey() { BSFixedString_
 
 // @f4 0x142bff6d0
 namespace ns_atexit_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapNewBonesExtraDataKey'
 
 extern char CustomizationRemapNewBonesExtraDataKey;
 void BSFixedString_dtor(void *object);

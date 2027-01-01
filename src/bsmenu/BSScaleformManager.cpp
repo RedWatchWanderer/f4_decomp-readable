@@ -17,6 +17,7 @@
 #include "types/BSStreamParserData.h"
 #include "types/BSFixedStringWCS.h"
 #include "BSTEventSource.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x142110970  bsmenu/BSScaleformManager.cpp:278
 namespace ns_BSScaleformManager_dtor {
@@ -1242,7 +1243,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct LoggingDisabler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: (anonymous namespace)::LoggingDisabler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LoggingDisabler_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1457,10 +1458,10 @@ struct BSStreamParser_char
 
 
 
-void BSStreamParser_char_BeginParse(BSStreamParser_char* apArg1)
+bool BSStreamParser_char_BeginParse(BSStreamParser_char* apArg1)
 {
     apArg1->pReadPosition = apArg1;
-    apArg1->pData->Begin();
+    return apArg1->pData->Begin();
 }
 }   // namespace ns_BSStreamParser_char_BeginParse
 
@@ -1587,21 +1588,7 @@ void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, bool initF
 }   // namespace ns_Scaleform_GFx_MovieDef_CreateInstance
 
 // @f4 0x142113090  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringWCS {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringWCS(void* apArg1, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringWCS
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1421130e0  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_BSFixedStringWCS {
@@ -2109,11 +2096,7 @@ void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
 }
 
 // @f4 0x1421135d0  bscore/BSTScatterTable.h:148
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS()
-{
-}
+template void BSTDefaultScatterTable<BSFixedStringWCS, BSFixedStringWCS>::TableKernel::NoOpFunctor(const BSFixedStringWCS&, const BSFixedStringWCS&);
 
 // @f4 0x142113670  bsmenu/BSScaleformManager.cpp:195
 namespace ns_BSScaleformAllocatorPaged_ReallocInPlace {

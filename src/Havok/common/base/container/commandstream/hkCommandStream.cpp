@@ -213,13 +213,13 @@ public:
 
 struct hkPrimaryCommandDispatcher {
     hkSecondaryCommandDispatcher* handlers[1];
-    void* exec(const hkCommand* message) const;
+    void exec(const hkCommand* message) const;
 };
 
 // src: reasoned; passes the message to slot 4 of the handler its kind selects.
-void* hkPrimaryCommandDispatcher::exec(const hkCommand* command) const
+void hkPrimaryCommandDispatcher::exec(const hkCommand* command) const
 {
-    return handlers[command->m_primaryType]->exec(command);
+    handlers[command->m_primaryType]->exec(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_exec
 
@@ -443,7 +443,7 @@ void RegisterExitDestructor_ErrorCommandDispatcher()
 }
 
 // @f4 0x142bfca80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'g_errorDispatcher'
 
 extern char hkBaseObject_vftable;
 extern void* g_errorDispatcher;

@@ -272,7 +272,7 @@ void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, N
 }   // namespace ns_NiPSysGravityFieldModifier_ProcessClone
 
 // @f4 0x141c733e0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:201
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysGravityFieldModifier::Create
 void NiPSysGravityFieldModifier_CreateObject();
 
 void CreateNS_NiPSysGravityFieldModifier_Create(void)

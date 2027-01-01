@@ -666,7 +666,7 @@ void init_ArrayA()
 
 // @f4 0x142b57bb0
 namespace ns_atexit_ArrayA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::ArrayA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10

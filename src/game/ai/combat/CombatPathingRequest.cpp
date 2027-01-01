@@ -581,7 +581,7 @@ void* CombatPathingRequest::AddAvoidNode(void* arAvoidNode)
 
 // @f4 0x1411edc50  game/ai/combat/CombatPathingRequest.cpp:174
 // src: PDB 1.10.155 name CombatPathingRequest::GetSpeed.
-class PathValueContext;
+class CombatPathingRequest;
 
 class PathValueSource {
 public:
@@ -591,7 +591,7 @@ public:
 
 
 // description (ours): from forwarding the value query or returning the default.
-float CombatPathingRequest_GetSpeed(const PathValueContext* context)
+float CombatPathingRequest_GetSpeed(const CombatPathingRequest* context)
 {
     PathValueSource* source = *reinterpret_cast<PathValueSource* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x100);
@@ -749,7 +749,7 @@ bool CombatPathingRequest::CheckLocationBlocked(const NiPoint3& arLocation, floa
 
 // @f4 0x1411ede10  game/ai/combat/CombatPathingRequest.cpp:253
 namespace ns_CombatPathingRequest_AddAlternatePathStart {
-struct EntryCollection;
+struct CombatPathingRequest;
 
 struct BSPathingStart
 {
@@ -761,10 +761,10 @@ struct BSPathingStart
     float Tangent;
 };
 
-void BSPathingRequest_AddOptionalStart(EntryCollection* collection, const BSPathingStart& entry,
+void BSPathingRequest_AddOptionalStart(CombatPathingRequest* collection, const BSPathingStart& entry,
                    bool useParameter, float parameter, bool optionEnabled);
 
-void CombatPathingRequest_AddAlternatePathStart(EntryCollection* collection, const BSPathingStart& arPathStart)
+void CombatPathingRequest_AddAlternatePathStart(CombatPathingRequest* collection, const BSPathingStart& arPathStart)
 {
     BSPathingRequest_AddOptionalStart(collection, arPathStart, arPathStart.mode == 1, arPathStart.Tangent, arPathStart.optionEnabled != 0);
 }
@@ -4310,11 +4310,14 @@ ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyMultiGo
 
 // @f4 0x1411f2130  game/ai/combat/CombatPathBuilder.h:175
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyMultiGoal[];
-void CombatPathBuilderOpen_ctor(DispatchObject* self);
+void CombatPathBuilderOpen_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(self);
+    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyMultiGoal;
     return self;
 }
@@ -4684,7 +4687,7 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1)
 
 // @f4 0x1411f27d0
 namespace ns_CombatPathingRequestAdapter_dtor {
-// An object holding a counted pointer at +0x168.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatPathingRequestAdapter {
     char unknown000[0x168];
     RefObject* spRequest;
@@ -7896,7 +7899,7 @@ void init_autoRegisterCombatPathingRequestMultiGoalBuilder()
 
 // @f4 0x142ac0930  game/ai/combat/CombatPathingRequest.cpp:78
 namespace ns_init_autoRegisterCombatPathingRequestStandard {
-// The cached name id and its one-time-init state.  src: reasoned name
+// The cached name id and its one-time-init state.  Original: dynamic initializer for '(anonymous namespace)::autoRegisterCombatPathingRequestStandard'. src: reasoned name
 extern "C" int CombatPathingRequestStandard_GetClassType_uiclassType;
 extern "C" unsigned int CombatPathingRequestStandard_GetClassType_local_static_guard;
 
@@ -8074,7 +8077,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingRequest()
 // @f4 0x142bed9a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8089,7 +8092,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beda00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingRequest()
 {
@@ -8098,7 +8101,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathi
 
 // @f4 0x142beda10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingRequest()
 {
@@ -8107,7 +8110,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathin
 
 // @f4 0x142beda20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest()
 {
@@ -8116,7 +8119,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest
 
 // @f4 0x142beda30
 namespace ns_atexit_autoRegisterCombatPathingRequestAdapter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestAdapter'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestAdapter;
@@ -8129,7 +8132,7 @@ void atexit_autoRegisterCombatPathingRequestAdapter()
 
 // @f4 0x142beda40
 namespace ns_atexit_autoRegisterCombatPathingRequestMultiGoal {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestMultiGoal'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestMultiGoal;
@@ -8142,7 +8145,7 @@ void atexit_autoRegisterCombatPathingRequestMultiGoal()
 
 // @f4 0x142beda50
 namespace ns_atexit_autoRegisterCombatPathingRequestMultiGoalBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestMultiGoalBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestMultiGoalBuilder;
@@ -8155,7 +8158,7 @@ void atexit_autoRegisterCombatPathingRequestMultiGoalBuilder()
 
 // @f4 0x142beda60
 namespace ns_atexit_autoRegisterCombatPathingRequestStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestStandard'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestStandard;
@@ -8168,7 +8171,7 @@ void atexit_autoRegisterCombatPathingRequestStandard()
 
 // @f4 0x142beda70
 namespace ns_atexit_autoRegisterCombatPathingRequestStandardBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestStandardBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestStandardBuilder;
@@ -8181,7 +8184,7 @@ void atexit_autoRegisterCombatPathingRequestStandardBuilder()
 
 // @f4 0x142beda80
 namespace ns_atexit_registerCombatPathingDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPathingDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPathingDebugData;
@@ -8194,7 +8197,7 @@ void atexit_registerCombatPathingDebugData()
 
 // @f4 0x142beda90
 namespace ns_atexit_registerCombatPathingSearchArea {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPathingSearchArea'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPathingSearchArea;

@@ -128,7 +128,7 @@ unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __i
 
 // @f4 0x1413e5c80  game/script/bindings/BGSScrollItemBindings.cpp:136
 namespace ns_GameScript_ScrollCastFunctor_LoadImpl {
-struct SaveReader;
+struct BSStorage;
 struct LoadContext;
 
 class TESFileArray;
@@ -160,8 +160,8 @@ struct ScriptSystem
 
 extern ScriptSystem* BSTSingletonSDMBase_pinstanceS_GameVM;
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
-bool GameScript_ReadFormIDFromSave(SaveReader* reader, uint32_t* formId);
-bool GameScript_LoadObjectReferenceHandle(SaveReader* reader, uint32_t* reference, bool* resolved);
+bool GameScript_ReadFormIDFromSave(BSStorage* reader, uint32_t* formId);
+bool GameScript_LoadObjectReferenceHandle(BSStorage* reader, uint32_t* reference, bool* resolved);
 
 struct ScrollCastFunctor
 {
@@ -172,11 +172,11 @@ struct ScrollCastFunctor
     uint32_t target;
     IVirtualMachine* pVM;
 
-    bool ReadPayload(SaveReader* reader, bool* resolved);
-    bool LoadImpl(SaveReader* reader, LoadContext* context, bool& resolved);
+    bool ReadPayload(BSStorage* reader, bool* resolved);
+    bool LoadImpl(BSStorage* reader, LoadContext* context, bool& resolved);
 };
 
-__forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* resolved)
+__forceinline bool ScrollCastFunctor::ReadPayload(BSStorage* reader, bool* resolved)
 {
     uint32_t formId = 0;
     if (!GameScript_ReadFormIDFromSave(reader, &formId))
@@ -200,7 +200,7 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
         && GameScript_LoadObjectReferenceHandle(reader, &target, resolved);
 }
 
-bool ScrollCastFunctor::LoadImpl(SaveReader* aStorage, LoadContext*, bool& arDataValid)
+bool ScrollCastFunctor::LoadImpl(BSStorage* aStorage, LoadContext*, bool& arDataValid)
 {
     const bool loaded = ReadPayload(aStorage, &arDataValid);
     IVirtualMachine* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();
@@ -1450,7 +1450,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScrollItemBindings()
 // @f4 0x142bf9a40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1465,7 +1465,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf9aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings()
 {
@@ -1474,7 +1474,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollIt
 
 // @f4 0x142bf9ab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings()
 {
@@ -1483,7 +1483,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollIte
 
 // @f4 0x142bf9ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings()
 {
@@ -1492,7 +1492,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBinding
 
 // @f4 0x142bf9ad0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSScrollItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1502,7 +1502,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings() { BSFixe
 
 // @f4 0x142bf9ae0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSScrollItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1535,7 +1535,7 @@ void ScrollCastFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bf9b20
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSScrollItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSScrollItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1544,7 +1544,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSScrollItemBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSScrollItemBindings
 
 // @f4 0x142bf9b30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSScrollItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1553,7 +1553,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSScrollItemBindings() { BSFixedS
 
 // @f4 0x142bf9b40
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSScrollItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1563,7 +1563,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBinding
 
 // @f4 0x142bf9b50
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSScrollItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSScrollItemBindings;
 void BSFixedString_dtor(void *object);

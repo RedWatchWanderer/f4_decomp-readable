@@ -60,14 +60,14 @@ PathingRequestFlee* PathingRequestFlee_ctor_2(PathingRequestFlee* apThis, Source
 }   // namespace ns_PathingRequestFlee_ctor_2
 
 // @f4 0x140791f60  shared/pathfinding/searches/PathingRequestFlee.cpp:40
-struct Virtual3
+struct PathingRequestFlee
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlee_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestFlee_operator_assign(void* apOut, PathingRequestFlee* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;
@@ -533,7 +533,7 @@ void init_autoRegisterPathingRequestFlee()
 
 // @f4 0x142bbe3a0
 namespace ns_atexit_autoRegisterPathingRequestFlee {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlee'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlee;

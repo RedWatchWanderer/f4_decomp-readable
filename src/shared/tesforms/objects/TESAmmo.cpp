@@ -1089,7 +1089,7 @@ void TESAmmo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14030d290  shared/tesforms/objects/TESAmmo.cpp:297
 namespace ns_TESAmmo_LoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 
 
 // An object with a member at +0xe0.  src: reasoned name
@@ -1097,14 +1097,14 @@ struct TESAmmo {
     char unknown000[0xe0];
     TESValueForm member;
 
-    void TESAmmo_LoadGame(Arg* arg);
+    void TESAmmo_LoadGame(BGSLoadFormBuffer* arg);
 };
 
-void TESForm_LoadGame(TESAmmo* owner, Arg* arg);
-void TESValueForm_LoadGame(TESValueForm* member, Arg* arg);
+void TESForm_LoadGame(TESAmmo* owner, BGSLoadFormBuffer* arg);
+void TESValueForm_LoadGame(TESValueForm* member, BGSLoadFormBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void TESAmmo::TESAmmo_LoadGame(Arg* apLoadGameBuffer)
+void TESAmmo::TESAmmo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm_LoadGame(this, apLoadGameBuffer);
     TESValueForm_LoadGame(&member, apLoadGameBuffer);
@@ -2820,7 +2820,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2829,7 +2829,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo
 
@@ -2837,8 +2837,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c3130  bsresource/bsresourcestreamer.h:162
@@ -2846,8 +2846,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAm
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo
 
@@ -2856,8 +2856,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmm
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo
 
@@ -2865,8 +2865,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void)
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
 }
 
 // @f4 0x1429c3160  shared/tesforms/objects/TESAmmo.cpp:49
@@ -2953,7 +2953,7 @@ void init_sAmmoFactory()
 // @f4 0x142b63ad0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2967,7 +2967,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b63b30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 {
@@ -2975,7 +2975,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 
 // @f4 0x142b63b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 {
@@ -2984,7 +2984,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 
 // @f4 0x142b63b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 {
@@ -2993,7 +2993,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 
 // @f4 0x142b63b60
 namespace ns_atexit_AmmoJunkJet_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoJunkJet_DO'
 
 extern char AmmoJunkJet_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3003,7 +3003,7 @@ void atexit_AmmoJunkJet_DO() { BGSDefaultObject_dtor(&AmmoJunkJet_DO); }
 
 // @f4 0x142b63b70
 namespace ns_atexit_AmmoSyringer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoSyringer_DO'
 
 extern char AmmoSyringer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3013,7 +3013,7 @@ void atexit_AmmoSyringer_DO() { BGSDefaultObject_dtor(&AmmoSyringer_DO); }
 
 // @f4 0x142b63b80
 namespace ns_atexit_NotJunkJetAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NotJunkJetAmmo_DO'
 
 extern char NotJunkJetAmmo_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3023,7 +3023,7 @@ void atexit_NotJunkJetAmmo_DO() { BGSDefaultObject_dtor(&NotJunkJetAmmo_DO); }
 
 // @f4 0x142b63b90
 namespace ns_atexit_ObjectTypeSyringerAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ObjectTypeSyringerAmmo_DO'
 
 extern char ObjectTypeSyringerAmmo_DO;
 void BGSDefaultObject_dtor(void *object);

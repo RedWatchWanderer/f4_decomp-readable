@@ -1,4 +1,5 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -25,10 +26,6 @@
 #include <type_traits>
 #include "MemoryManager.h"
 #include "shared/BSInputEventUser.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/Counts.h"
 #include "shared/DatabaseHandles.h"
 #include "shared/EntryManager.h"
@@ -90,6 +87,9 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTSet.h"
+#include "BSTScrapHashMap.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141289b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -1698,6 +1698,14 @@ void Inventory3DManager::EnableRendering(const BSFixedString& aUserID) {
 
 // @f4 0x14128b720  game/interface/Inventory3DManager.cpp:694
 namespace ns_Inventory3DManager_DisableRendering {
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+struct BSTSetKeyValuePolicy {};
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class KVP, class Hash, class Alloc, unsigned int N> struct BSTScatterTableTraits;
 
@@ -3928,54 +3936,8 @@ uint32_t BSCRC32_CRC_Inventory3DManager_BSIntToType(uint64_t* aData, uint32_t aI
 }   // namespace ns_BSCRC32_CRC_Inventory3DManager_BSIntToType
 
 // @f4 0x141290d50  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->Item == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager
+class Inventory3DManager;
+template bool BSTSet<Inventory3DManager*>::TableKernel::ConditionalRemoveAt(BSTSet<Inventory3DManager*>::TableEntry*, unsigned int, Inventory3DManager* const&, BSTSet<Inventory3DManager*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x141290e10  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy {
@@ -4579,6 +4541,14 @@ void TraverseEntries(Table* table) {
 
 // @f4 0x1412915a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_Inventory3DManager {
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+struct BSTSetKeyValuePolicy {};
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -5052,124 +5022,11 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(BGSObjectInstanc
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279
 
 // @f4 0x141291920  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_Inventory3DManager {
-struct BSTScatterTableEntry {
-    void* Item;
-    void* pNext;
-};
-
-struct EntryTable {
-    uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t EntryPages_Root_pVoidPrev;
-    uint64_t EntryPages_Root_pVoidNext;
-    BSTScatterTableEntry* entries;
-};
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->entries;
-    if (pentry) {
-        for (uint32_t uisize = table->count; uisize-- != 0;) {
-            if (pentry->pNext) {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = table->entries;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            table->count = 0;
-            table->entries = 0;
-        }
-    } else {
-        table->count = 0;
-    }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_Inventory3DManager
+class Inventory3DManager;
+template void BSTSet<Inventory3DManager*>::TableBase::KillTable(void (&)(Inventory3DManager* const&, Inventory3DManager* const&), bool);
 
 // @f4 0x1412919e0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_NiAVObject_NiNode {
-// Reference-counted payload held by an element.
-struct NiAVObject;
-struct PayloadVtbl {
-    char pad00[0x08];
-    void (*release)(NiAVObject* self);   // +0x08
-};
-struct NiAVObject {
-    PayloadVtbl*   vtbl;      // +0x00
-    volatile long  m_uiRefCount;  // +0x08
-};
-
-// One slot of the container: a refcounted pointer, a value and a payload.
-struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
-    NiAVObject*  Key;   // +0x00
-    uint64_t  Value;    // +0x08
-    void*     pNext;    // +0x10
-};
-
-// Container with a heap block of elements.  src: reasoned name
-struct BSTScatterTableBase {
-    char       pad00[0x04];
-    uint32_t   uiSize;      // +0x04
-    uint32_t   uiFree;    // +0x08
-    uint32_t   uiLastFree;    // +0x0c
-    char       pad10[0x08];
-    void*      pThreadScrapHeap;  // +0x18
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*   pTable;       // +0x20
-};
-
-void ScrapHeap_Deallocate(void* allocator, void* block);
-
-// Destroys the container's elements, running the visitor on each, and frees
-// the block when asked.  src: reasoned name
-void BSTScatterTableBase_KillTable_NiAVObject_NiNode(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*, uint64_t*),
-                   bool abFreeMemory)
-{
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pentry = self->pTable;
-    if (pentry) {
-        uint32_t remaining = self->uiSize;
-        while (remaining != 0) {
-            --remaining;
-            if (pentry->pNext) {
-                aFunctor(pentry, &pentry->Value);
-                NiAVObject* payload = pentry->Key;
-                pentry->pNext = NULL;
-                if (payload) {
-                    long remaining = _InterlockedDecrement(&payload->m_uiRefCount);
-                    if (remaining == 0)
-                        payload->vtbl->release(payload);
-                }
-            }
-            ++pentry;
-        }
-
-        if (abFreeMemory) {
-            ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
-            self->uiSize = 0;
-            self->pTable = NULL;
-        }
-    } else {
-        self->uiSize = 0;
-    }
-
-    self->uiFree = self->uiSize;
-    self->uiLastFree = self->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_NiAVObject_NiNode
+template void BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::KillTable(void (&)(const NiPointer<NiAVObject>&, NiNode* const&), bool);
 
 // @f4 0x141291b30  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824 {
@@ -5752,122 +5609,14 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
 }   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x141292470  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager {
-struct NiAVObject {
-    uint64_t unk00;
-    volatile long m_uiRefCount;
-};
-
-struct NiPointer_NiAVObject {
-    NiAVObject* m_pObject;
-    NiPointer_NiAVObject(const NiPointer_NiAVObject& other) : m_pObject(other.m_pObject) {
-        NiAVObject* p = other.m_pObject;
-        if (p) { _InterlockedIncrement(&p->m_uiRefCount); }
-        m_pObject = p;
-    }
-};
-
-struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
-    NiPointer_NiAVObject Key;
-    uint64_t Value;
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pNext;
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(const NiPointer_NiAVObject& newKey, const uint64_t& newValue, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(ScatterTable* table, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiAVObject* key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* sentinel;
-    bool SetAt(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entries, uint32_t hash, const NiPointer_NiAVObject* key, const uint64_t* value);
-};
-
-// src: PC_PDB_2019 0x141292470
-bool ScatterTable::SetAt(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entries, uint32_t auiHashValue, const NiPointer_NiAVObject* aKey, const uint64_t* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* cur = phead;
-            do {
-                if (cur->Key.m_pObject == aKey->m_pObject) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.m_pObject, 0);
-                    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), phead, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager
+template bool BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableKernel::SetAt(BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableEntry*, unsigned int, const NiPointer<NiAVObject>&, NiNode* const&, BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141292610  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_Inventory3DManager(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_Inventory3DManager(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableKernel
+class Inventory3DManager;
+template bool BSTSet<Inventory3DManager*>::TableBase::SetAtImpl(Inventory3DManager* const&, Inventory3DManager* const&, BSTSet<Inventory3DManager*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1412926a0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager {
-void BSTScatterTableBase_Rehash_NiAVObject_NiNode(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_NiAVObject_NiNode(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager
+template bool BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::SetAtImpl(const NiPointer<NiAVObject>&, NiNode* const&, BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141292730  bsmain/bsnodevisitation.h:431
 struct TraversalVisitor;
@@ -6162,120 +5911,16 @@ BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr* BSTDefaultScrapScat
 }   // namespace ns_BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ctor
 
 // @f4 0x141292c00  bscore/bsthashmap.h:151
-namespace ns_BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode {
-// src: RTTI (the referenced global sits beside the Inventory3DManager type descriptor)
-extern void* BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-extern int MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* init, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* global);
-
-// The trailing pair of words written by the constructor.
-struct Tail {
-    void* pThreadScrapHeap;
-    uint64_t pTable;
-};
-
-struct BSTHashMapBase {
-    uint64_t unk00;
-    uint32_t unk04;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    Tail tail;
-};
-
-BSTHashMapBase* BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode(BSTHashMapBase* self)
-{
-    uint64_t zero = 0;
-    self->pTerminator = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    self->uiSize = 0;
-    self->uiFree = 0;
-    self->uiLastFree = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Tail t = { MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), zero };
-    self->tail = t;
-    return self;
-}
-}   // namespace ns_BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode
+template BSTHashMapBase<BSTHashMapTraits<NiPointer<NiAVObject>, NiNode*, BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>>>::BSTHashMapBase();
 
 // @f4 0x141292cb0  bscore/BSTScatterTable.h:1004
-namespace ns_BSTScatterTableBase_ctor_NiAVObject_NiNode {
-extern const char BSTScatterTableKernel_deadbeef_NiAVObject_NiNode[];
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(char* storage, int* flag);
-uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
-
-struct Handle {
-    uint64_t pThreadScrapHeap;
-    uint64_t pTable;
-};
-
-struct BSTScatterTableBase {
-    int field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    const void* pTerminator;
-    Handle handle;
-};
-
-BSTScatterTableBase* BSTScatterTableBase_ctor_NiAVObject_NiNode(BSTScatterTableBase* entry)
-{
-    entry->pTerminator = BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    entry->uiSize = 0;
-    entry->uiFree = 0;
-    entry->uiLastFree = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handle handle = {MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), 0};
-    entry->handle = handle;
-    return entry;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_NiAVObject_NiNode
+template BSTScatterTableBase<BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableTraits>::BSTScatterTableBase();
 
 // @f4 0x141292dd0  bscore/bstscraphashmap.h:32
-namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer {
-struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
-
-void* BSTScatterTableScrapAllocator_ctor_NiPointer(BSTScatterTableScrapAllocator* apArg1)
-{
-    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode*, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 
 // @f4 0x141292e10  bscore/bstscraphashmap.h:81
-namespace ns_BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-
-void MemoryManager_UpdateInitState(void*, int*);
-uint64_t MemoryManager_GetThreadScrapHeap(void*);
-
-// Initializes the object and takes its database handle.
-InitObject* BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor(InitObject* self)
-{
-    self->vtable = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    self->unk0c = 0;
-    self->unk10 = 0;
-    self->uiLastFree = 0;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    DatabaseHandles handles;
-    handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    handles.unk08 = 0;
-    self->handles = handles;
-    return self;
-}
-}   // namespace ns_BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor
+template BSTScrapHashMap<NiPointer<NiAVObject>, NiNode*>::BSTScrapHashMap();
 
 // @f4 0x141292ec0  bscore/BSTSmallArray.inl:129
 void BSTArrayBase_ctor(void*);
@@ -6671,122 +6316,11 @@ void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_dtor(Array* apThis)
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1412934d0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_Inventory3DManager {
-struct Entry {
-    uint64_t field_00;
-    void* resource;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    Counts counts;
-    uint32_t uiLastFree;
-    uint8_t field_10[16];
-    Entry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(Entry* entry, Entry* source);
-void MemoryManager_UpdateInitState(void* heap, void* guard);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-// Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_Inventory3DManager(BSTScatterTableBase* container)
-{
-    Entry* entries = container->pTable;
-    if (entries) {
-        Entry* entry = entries;
-        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
-            if (entry->resource) {
-                BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(entry, entry);
-                entry->resource = 0;
-            }
-            ++entry;
-        }
-        void* block = container->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->pTable = 0;
-        container->uiLastFree = 0;
-    } else {
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_Inventory3DManager
+class Inventory3DManager;
+template BSTSet<Inventory3DManager*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141293590  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_NiAVObject_NiNode {
-// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
-inline long AtomicDecrement(volatile long* value)
-{
-    long count = _InterlockedDecrement(value);
-    return count;
-}
-
-
-struct NiAVObject {
-    virtual void Slot0();
-    virtual void Destroy();
-    volatile long refCount;
-};
-
-struct Entry {
-    NiAVObject* object;
-    uint64_t key;
-    Entry* next;
-};
-
-struct BSTScatterTableBase {
-    uint32_t pad0;
-    uint32_t uiSize;
-    uint32_t pad8;
-    uint32_t uiLastFree;
-    uint32_t pad10[2];
-    void* pThreadScrapHeap;
-    Entry* pTable;
-
-    void BSTScatterTableBase_dtor_NiAVObject_NiNode();
-};
-
-void BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode(Entry* e, void* key);
-void ScrapHeap_Deallocate(void* heap, void* block);
-
-void BSTScatterTableBase::BSTScatterTableBase_dtor_NiAVObject_NiNode()
-{
-    Entry* e = pTable;
-    if (e) {
-        uint32_t n = uiSize;
-        while (n) {
-            --n;
-            if (e->next) {
-                BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode(e, &e->key);
-                NiAVObject* o = e->object;
-                e->next = 0;
-                if (o) {
-                    if (AtomicDecrement(&o->refCount) == 0)
-                        o->Destroy();
-                }
-            }
-            ++e;
-        }
-        ScrapHeap_Deallocate(pThreadScrapHeap, pTable);
-        uiSize = 0;
-        pad8 = 0;
-        pTable = 0;
-        uiLastFree = 0;
-    } else {
-        uiSize = 0;
-        pad8 = 0;
-        uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_NiNode
+template BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141293720
 void BSTArray_Clear_BSMaterialDB_1(void*, unsigned char);
@@ -7696,25 +7230,8 @@ uint32_t Array::BSTArray_AddUninitialized_BSTextureDB_1()
 template unsigned int BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141294950  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_Inventory3DManager {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_Inventory3DManager(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Inventory3DManager
+class Inventory3DManager;
+template BSTScatterTableEntry<Inventory3DManager*, Inventory3DManager*, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<Inventory3DManager*, Inventory3DManager*, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x141294a40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_Clear {
@@ -7782,23 +7299,8 @@ void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Clear(BSTArray_LoadedIn
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141294ce0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_Inventory3DManager {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_Inventory3DManager(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Inventory3DManager
+class Inventory3DManager;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<Inventory3DManager*, Inventory3DManager*, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<Inventory3DManager*, Inventory3DManager*, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x141294d60  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_DestructItems {
@@ -8067,68 +7569,11 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSTextureDB_1(Object* object
 }   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSTextureDB_1
 
 // @f4 0x1412951b0  bscore/BSTScatterTable.h:1340
-struct SourceContainer
-{
-    uint8_t unk00[0x20];
-    uint64_t pTable;
-};
-
-struct ResultStruct
-{
-    uint64_t pCurr;
-    uint64_t pEnd;
-};
-
-extern "C" ResultStruct* BSTScatterTableBase_EndImpl_Inventory3DManager(SourceContainer* self, ResultStruct* out_result)
-{
-    uint64_t base_ptr = self->pTable;
-
-    if (base_ptr != 0)
-    {
-        uint32_t count = *(uint32_t*)&self->unk00[0x04];
-        uint64_t offset = static_cast<uint64_t>(count) << 4;
-        uint64_t element_ptr = base_ptr + offset;
-
-        out_result->pCurr = element_ptr;
-        out_result->pEnd = element_ptr;
-        return out_result;
-    }
-
-    out_result->pCurr = 0;
-    out_result->pEnd = 0;
-    return out_result;
-}
+class Inventory3DManager;
+template BSTSet<Inventory3DManager*>::TableBase::ConstIterator BSTSet<Inventory3DManager*>::TableBase::EndImpl() const;
 
 // @f4 0x1412951e0  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_NiAVObject {
-struct ScatterIterator
-{
-    ScatterEntry* entry;
-    ScatterEntry* end;
-
-    ScatterIterator(ScatterEntry* first, ScatterEntry* last) : entry(first), end(last) {}
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-    void* pThreadScrapHeap;
-    ScatterEntry* pTable;
-
-    ScatterIterator BSTScatterTableBase_EndImpl_NiAVObject();
-};
-
-// end(): an iterator positioned one past the last bucket.
-ScatterIterator BSTScatterTableBase::BSTScatterTableBase_EndImpl_NiAVObject()
-{
-    ScatterEntry* pend = pTable ? pTable + uiSize : 0;
-    return ScatterIterator(pend, pend);
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_NiAVObject
+template BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::ConstIterator BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::EndImpl() const;
 
 // @f4 0x141295210  bsmain/BSQueuedResourceCollection.h:249
 struct ClearVisitor {
@@ -8347,87 +7792,15 @@ float BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurren
 }   // namespace ns_BSTInterpolator_GetInterpolationValue_RotationPositionInfo
 
 // @f4 0x1412954c0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;     // 00
-    BSTScatterTableEntry* pNext;    // 08
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager
+class Inventory3DManager;
+template BSTSet<Inventory3DManager*>::TableEntry* BSTSet<Inventory3DManager*>::TableKernel::GetNewEntry(BSTSet<Inventory3DManager*>::TableEntry*);
 
 // @f4 0x141295510  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode*>: one slot of the hash table.
-struct NiPointerNiAVObjectNiNodeEntry {
-    void* Key;
-    void* Value;
-    NiPointerNiAVObjectNiNodeEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys NiPointer<NiAVObject> and values NiNode*: the counts of a hash table.
-struct NiPointerNiAVObjectNiNodeEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    NiPointerNiAVObjectNiNodeEntry* GetNewEntry(NiPointerNiAVObjectNiNodeEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-NiPointerNiAVObjectNiNodeEntry* NiPointerNiAVObjectNiNodeEntryKernel::GetNewEntry(NiPointerNiAVObjectNiNodeEntry* apTable)
-{
-    NiPointerNiAVObjectNiNodeEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableEntry* BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableEntry*);
 
 // @f4 0x141295620  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash
+class Inventory3DManager;
+template unsigned int BSTScatterTableDefaultHashPolicy<Inventory3DManager*>::Hash(Inventory3DManager* const&) const;
 
 // @f4 0x1412956a0  bscore/BSTArray.inl:1486
 template bool BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
@@ -8436,20 +7809,11 @@ template bool BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::InitialRese
 template void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141295770  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_Inventory3DManager()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager
+class Inventory3DManager;
+template void BSTSet<Inventory3DManager*>::TableKernel::NoOpFunctor(Inventory3DManager* const&, Inventory3DManager* const&);
 
 // @f4 0x141295780  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode
+template void BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableKernel::NoOpFunctor(const NiPointer<NiAVObject>&, NiNode* const&);
 
 // @f4 0x141295790  game/interface/Interface3DRenderer.h:167
 struct UnknownRecord
@@ -8564,29 +7928,18 @@ uint32_t Inventory3DManager_QInputEnabled(layout::Inventory3DManager* self)
 }
 
 // @f4 0x141295810  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QKey(void* value)
-{
-    return value;
-}
+template const NiPointer<NiAVObject>& BSTScatterTableDefaultKVStorage<NiPointer<NiAVObject>, NiNode*>::QKey() const;
 
 // @f4 0x141295820  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_Inventory3DManager(void* value)
-{
-    return value;
-}
+class Inventory3DManager;
+template Inventory3DManager* const& BSTScatterTableEntry<Inventory3DManager*, Inventory3DManager*, BSTSetKeyValuePolicy>::QKey() const;
 
 // @f4 0x141295830  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_NiAVObject_NiNode(void* value)
-{
-    return value;
-}
+template const NiPointer<NiAVObject>& BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141295840  bscore/bstset.h:32
-// Returns the pointer it is given (an identity accessor).
-void* BSTSetKeyValuePolicy_Inventory3DManager_Inventory3DManager_QKey(void* object)
-{
-    return object;
-}
+class Inventory3DManager;
+template Inventory3DManager* const& BSTSetKeyValuePolicy<Inventory3DManager*, Inventory3DManager*>::QKey() const;
 
 // @f4 0x141295850  game/interface/Inventory3DManager.h:268
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles {
@@ -8609,121 +7962,37 @@ Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) 
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager
 
 // @f4 0x141295880  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_NiNode {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_NiNode(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_NiNode
+template unsigned int BSTScrapHashMap<NiPointer<NiAVObject>, NiNode*>::MapBase::QSize() const;
 
 // @f4 0x141295890  bscore/bstset.h:91
-namespace ns_BSTSetBase_QSize_BSFixedString {
-struct BSTSetBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTSetBase_QSize_BSFixedString(BSTSetBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTSetBase_QSize_BSFixedString
+template unsigned int BSTSet<BSFixedString>::SetBase::QSize() const;
 
 // @f4 0x1412958a0  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_NiNode {
-struct BSTScatterTableBase {
-    int unk00;
-    int uiSize;
-    int uiFree;
-};
-
-// Difference between the two counters held by the object.
-int BSTScatterTableBase_QSizeImpl_NiNode(BSTScatterTableBase* obj)
-{
-    return obj->uiSize - obj->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_NiNode
+template unsigned int BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::QSizeImpl() const;
 
 // @f4 0x1412958b0  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy {
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy(const BSTScatterTableBase* record)
-{
-    return record->uiSize - record->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy
+template unsigned int BSTSet<BSFixedString>::TableBase::QSizeImpl() const;
 
 // @f4 0x1412958c0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager {
-extern char BSTScatterTableKernel_deadbeef_Inventory3DManager;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager() const
-{
-    return &BSTScatterTableKernel_deadbeef_Inventory3DManager;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager
+class Inventory3DManager;
+template BSTSet<Inventory3DManager*>::TableEntry* BSTSet<Inventory3DManager*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1412958d0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode {
-extern char BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode() const
-{
-    return &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode
+template BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableEntry* BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1412958e0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QValue
+template NiNode* const& BSTScatterTableDefaultKVStorage<NiPointer<NiAVObject>, NiNode*>::QValue() const;
 
 // @f4 0x1412958f0  bscore/BSTScatterTable.h:78
-void* BSTScatterTableEntry_QValue_Inventory3DManager(void* value)
-{
-    return value;
-}
+class Inventory3DManager;
+template Inventory3DManager* const& BSTScatterTableEntry<Inventory3DManager*, Inventory3DManager*, BSTSetKeyValuePolicy>::QValue() const;
 
 // @f4 0x141295900  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_NiAVObject_NiNode {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_NiAVObject_NiNode(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_NiAVObject_NiNode
+template NiNode* const& BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141295910  bscore/bstset.h:33
-void* BSTSetKeyValuePolicy_Inventory3DManager_Inventory3DManager_QValue(void* value)
-{
-    return value;
-}
+class Inventory3DManager;
+template Inventory3DManager* const& BSTSetKeyValuePolicy<Inventory3DManager*, Inventory3DManager*>::QValue() const;
 
 // @f4 0x141295920  bscore/BSTArray.inl:328
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_RBegin {
@@ -8755,144 +8024,11 @@ Arg1* BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_RBegin(BSTArray_Loaded
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_RBegin
 
 // @f4 0x141295950  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_Inventory3DManager {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
-
-struct BSTScatterTableEntry
-{
-    unsigned __int64 Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_Inventory3DManager
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
-
-void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->Item, 0);
-                BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_Inventory3DManager
+class Inventory3DManager;
+template void BSTSet<Inventory3DManager*>::TableBase::Rehash();
 
 // @f4 0x141295a60  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiNode {
-// Element of the hashed array (0x18 bytes).
-struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
-    void* Key;
-    void* Value;
-    void* pNext;
-};
-
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTScatterTableBase {
-public:
-    uint32_t unk00;         // +0x00
-    uint32_t uiSize;           // +0x04 count
-    uint32_t uiFree;           // +0x08
-    uint32_t uiLastFree;           // +0x0c
-    uint32_t unk10;         // +0x10
-    uint32_t unk14;         // +0x14
-    void* pThreadScrapHeap;              // +0x18 allocator context
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pTable;     // +0x20 data
-
-    void BSTScatterTableBase_Rehash_NiAVObject_NiNode();
-};
-
-extern void* ScrapHeap_Allocate(void*, uint64_t, int);
-extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(BSTScatterTableBase*, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*, int, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*);
-extern void ScrapHeap_Deallocate(void*, void*);
-
-void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_NiNode()
-{
-    uint32_t count = uiSize;
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* poldTable = pTable;
-    uint32_t uinewsize = count ? count * 2 : 8;
-    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* data = (BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), 16);
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = data;
-    uiLastFree = uinewsize;
-    if (data) {
-        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* q = data;
-        for (uint32_t i = uinewsize; i != 0; --i) {
-            q->pNext = 0;
-            ++q;
-        }
-    }
-    if (poldTable) {
-        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pentry = poldTable;
-        uint32_t uioldsize = count;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext) {
-                int h;
-                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(this, pTable, h, pentry);
-            }
-            ++pentry;
-        }
-        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiNode
+template void BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::Rehash();
 
 // @f4 0x141295b30  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Remove {
@@ -8917,273 +8053,41 @@ void DestroyAndEraseRangeOfItemSizeA0(uint8_t* fields, uint32_t aiIndex, uint32_
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Remove
 
 // @f4 0x141295bc0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_Inventory3DManager {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_Inventory3DManager(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_Inventory3DManager
+class Inventory3DManager;
+template bool BSTSet<Inventory3DManager*>::TableKernel::Remove(BSTSet<Inventory3DManager*>::TableEntry*, unsigned int, Inventory3DManager* const&);
 
 // @f4 0x141295be0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BSFixedString_BSTSetKeyValuePolicy {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BSFixedString_BSTSetKeyValuePolicy(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BSFixedString_BSTSetKeyValuePolicy
+template bool BSTSet<BSFixedString>::TableKernel::Remove(BSTSet<BSFixedString>::TableEntry*, unsigned int, const BSFixedString&);
 
 // @f4 0x141295c00  bscore/bstset.h:84
-namespace ns_BSTSetBase_RemoveElement_Inventory3DManager {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTSetBase_RemoveElement_Inventory3DManager(UnkOwner* owner, uint64_t* arElem)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(table, table->pTable, hash, arElem, &result);
-}
-}   // namespace ns_BSTSetBase_RemoveElement_Inventory3DManager
+class Inventory3DManager;
+template bool BSTSet<Inventory3DManager*>::SetBase::RemoveElement(Inventory3DManager* const&);
 
 // @f4 0x141295c50  bscore/bstset.h:84
-namespace ns_BSTSetBase_RemoveElement_BSFixedString {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTSetBase_RemoveElement_BSFixedString(UnkOwner* owner, uint64_t* arElem)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(table, table->unk20, hash, arElem, &result);
-}
-}   // namespace ns_BSTSetBase_RemoveElement_BSFixedString
+template bool BSTSet<BSFixedString>::SetBase::RemoveElement(const BSFixedString&);
 
 // @f4 0x141295ca0  bscore/BSTScatterTable.h:1159
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_Inventory3DManager(HashMap* a_map, void** a_key)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(a_map, a_map->entries, hash, a_key, &result);
-}
+class Inventory3DManager;
+template bool BSTSet<Inventory3DManager*>::TableBase::RemoveImpl(Inventory3DManager* const&);
 
 // @f4 0x141295cf0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_BSTSetKeyValuePolicy {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_BSFixedString_BSTSetKeyValuePolicy(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_BSTSetKeyValuePolicy
+template bool BSTSet<BSFixedString>::TableBase::RemoveImpl(const BSFixedString&);
 
 // @f4 0x141295d50  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
-{
-    BSTScatterTableEntry* result = 0;
-    if (table->uiFree) {
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
-            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
-            if (!entry->pNext) {
-                result = entry;
-            }
-        } while (!result);
-        --table->uiFree;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
-{
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-    if (!phead->pNext) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-        --table->uiFree;
-        return true;
-    }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->pNext = phead->pNext;
-        phead->pNext = freeEntry;
-    } else {
-        while (pcoll->pNext != phead) {
-            pcoll = pcoll->pNext;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->pNext = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+class Inventory3DManager;
+template bool BSTSet<Inventory3DManager*>::TableKernel::SetAt(BSTSet<Inventory3DManager*>::TableEntry*, unsigned int, BSTSet<Inventory3DManager*>::TableEntry*);
 
 // @f4 0x141295ef0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2 {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2
+template bool BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableKernel::SetAt(BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableEntry*, unsigned int, BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableEntry*);
 
 // @f4 0x141296040  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_Inventory3DManager(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_Inventory3DManager(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+class Inventory3DManager;
+template bool BSTSet<Inventory3DManager*>::TableBase::SetAtImpl(Inventory3DManager* const&, Inventory3DManager* const&);
 
 // @f4 0x1412960d0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_NiAVObject_NiNode(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_NiAVObject_NiNode(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2
+template bool BSTDefaultScrapScatterTable<NiPointer<NiAVObject>, NiNode*>::TableBase::SetAtImpl(const NiPointer<NiAVObject>&, NiNode* const&);
 
 // @f4 0x1412963e0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Swap {
@@ -9253,7 +8157,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 // @f4 0x142ac9e40  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -9442,7 +8346,7 @@ void init_bhkConvert_vHk2BSScaleSC_Inventory3DManager()
 // @f4 0x142bf2590
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9456,7 +8360,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf25f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager()
 {
@@ -9464,7 +8368,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3D
 
 // @f4 0x142bf2600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager()
 {
@@ -9473,7 +8377,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DM
 
 // @f4 0x142bf2610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager()
 {
@@ -9482,7 +8386,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManage
 
 // @f4 0x142bf2620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager()
 {
@@ -9491,7 +8395,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DMa
 
 // @f4 0x142bf2630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager()
 {
@@ -9500,7 +8404,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3
 
 // @f4 0x142bf2640
 namespace ns_atexit_nsInventory3DManager_Active3DManagers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsInventory3DManager::Active3DManagers'
 
 extern char nsInventory3DManager_Active3DManagers_at_8;
 void BSTScatterTableBase_dtor_Inventory3DManager(void *object);

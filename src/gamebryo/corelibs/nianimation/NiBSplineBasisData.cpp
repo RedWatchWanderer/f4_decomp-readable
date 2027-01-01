@@ -14,7 +14,7 @@
 
 // @f4 0x141c34d30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:64
 namespace ns_NiBSplineBasisData_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -59,7 +59,7 @@ void NiBSplineBasisData_RegisterStreamables(void)
 
 // @f4 0x141c34da0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:80
 namespace ns_NiBSplineBasisData_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

@@ -217,11 +217,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -304,7 +308,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void TESForm_LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -427,7 +431,7 @@ bool BGSExplosion::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -650,13 +654,13 @@ void Flags::BGSExplosion_SetFlag(uint32_t mask, bool on)
 }
 
 // @f4 0x1402edb40  shared/tesforms/objects/BGSExplosion.cpp:329
-uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
+uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
-uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
+uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf0);
     if (!(value1 == 0)) {
-        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1);
+        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1, aehkMatType);
         if (!(callResult1 == 0)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
             return value3;
@@ -950,7 +954,7 @@ bool BGSExplosion_lambda_e038d2d8_helper_func_cdecl(void** aHandle)
 // @f4 0x1402edfc0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSExplosionData {
 struct TESFile;
-struct RecordDestination;
+struct BGSExplosionData;
 
 struct ChunkView
 {
@@ -972,20 +976,20 @@ struct TESFile
     uint8_t chunkState[6];
     uint32_t m_actualChunkSize;
 
-    bool TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* destination);
+    bool TESFile_GetChunkDataStructStream_BGSExplosionData(BGSExplosionData* destination);
 };
 
 void BSStreamer_ScrapAllocator_Allocate(BSStreamer_ScrapStreamer* buffer);
 void BSStreamer_ScrapAllocator_Free(BSStreamer_ScrapStreamer* buffer);
 bool TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t bytes);
-void BGSExplosionData_LoadFrom(RecordDestination* destination, BSStreamer_ScrapStreamer* buffer);
+void BGSExplosionData_LoadFrom(BGSExplosionData* destination, BSStreamer_ScrapStreamer* buffer);
 
 inline bool ReadChunk(TESFile* reader, const ChunkView& view, uint32_t bytes)
 {
     return TESFile_GetChunkData_uint(reader, view.pLoc, bytes);
 }
 
-bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* aStruct)
+bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(BGSExplosionData* aStruct)
 {
     BSStreamer_ScrapStreamer buffer;
     buffer.uiSize = m_actualChunkSize;

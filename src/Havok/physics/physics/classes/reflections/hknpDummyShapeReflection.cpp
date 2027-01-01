@@ -57,7 +57,7 @@ void init_hknpDummyShapeClass()
 
 // @f4 0x142b107d0  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:104
 namespace ns_init_hknpDummyShapeTypeInfo {
-// The class information registered for the dummy shape.  src: reasoned name
+// The class information registered for the dummy shape.  Original: dynamic initializer for 'hknpDummyShapeTypeInfo'. src: reasoned name
 struct ClassInfo {
     const char* name;      // 0x00
     const char* typeName;  // 0x08

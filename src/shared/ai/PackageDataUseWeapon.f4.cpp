@@ -17,8 +17,8 @@ inline MemoryManager& GetMemoryManager() {
     return MemoryManager_Instance_cbuffer;
 }
 
-class UseWeaponData;
-void PackageTarget_dtor(UseWeaponData* data);
+class PackageTarget;
+void PackageTarget_dtor(PackageTarget* data);
 
 
 // Package data base.  src: RTTI
@@ -32,12 +32,12 @@ class TESUseWeaponPackageData : public TESPackageData {
 public:
     virtual ~TESUseWeaponPackageData();
 
-    UseWeaponData* pAttackTarget;
+    PackageTarget* pAttackTarget;
     PackageLocation* pTargetLocation;
 };
 
 TESUseWeaponPackageData::~TESUseWeaponPackageData() {
-    if (UseWeaponData* data = pAttackTarget) {
+    if (PackageTarget* data = pAttackTarget) {
         PackageTarget_dtor(data);
         GetMemoryManager().Deallocate(data, false);
     }

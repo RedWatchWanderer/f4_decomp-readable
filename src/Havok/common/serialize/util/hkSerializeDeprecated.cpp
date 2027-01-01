@@ -256,7 +256,7 @@ void init_hkSingletonRegisterhkSerializeDeprecated() {
 }
 
 // @f4 0x142bfcaa0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'createInstance::s_instance'
 
 extern char hkBaseObject_vftable;
 extern void* s_instance_hkSerializeDeprecated;

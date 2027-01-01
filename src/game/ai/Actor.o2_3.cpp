@@ -69,6 +69,9 @@
 #include "layout/NiPointer_Actor.h"
 #include "BSTArray.inl"
 
+template <class T> struct IBSTCreator;
+class BSPathingRequest;
+
 // @f4 0x140dde260  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
 struct Node;
@@ -2158,11 +2161,11 @@ ActorPtrScrapArray* ActorPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 
 // @f4 0x140ddfe20  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_TESBoundObject_ctor_Actor {
-void BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_TESBoundObject_ctor_uint(void* apThis)
+void* BSScrapArray_TESBoundObject_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_TESBoundObject_ctor_Actor
@@ -4883,15 +4886,15 @@ char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutAc
 }   // namespace ns_FindActorsToRespondToCrimeinHighListVisitor_ctor
 
 // @f4 0x140de24b0  shared/misc/BGSInventoryInterface.h:48
-void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*);
+void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*, unsigned int);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner)
+char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner, unsigned int auiInventoryIndex)
 {
     uint32_t out1;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     out1 = value1;
-    InventoryInterface_Handle_ConstructHandle(self, &out1);
+    InventoryInterface_Handle_ConstructHandle(self, &out1, auiInventoryIndex);
     return self;
 }
 
@@ -7405,21 +7408,21 @@ BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetration
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSShaderTextureSet {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSShaderTextureSet* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, BSShaderTextureSet* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSShaderTextureSet* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -13825,11 +13828,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(void*);
+void BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(void*, const unsigned int&, const IBSTCreator<BSPathingRequest>*&);
 
-void BSTHashMapBase_GetAt_BSPathingRequest(Object* apArg1)
+void BSTHashMapBase_GetAt_BSPathingRequest(Object* apArg1, const unsigned int& aKey, const IBSTCreator<BSPathingRequest>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSPathingRequest
 

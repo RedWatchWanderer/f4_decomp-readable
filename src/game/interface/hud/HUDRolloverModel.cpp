@@ -9956,7 +9956,7 @@ OptionalCopiedF8* BSTOptional_BGSLocalizedString_ctor(OptionalCopiedF8* optional
 // @f4 0x140ac1db0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -9977,9 +9977,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self) {
+TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self, const ShowRolloverParameters& arValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
@@ -9988,7 +9988,7 @@ TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObj
 // @f4 0x140ac2420  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_ShowRolloverParameters_ctor {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -10009,9 +10009,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* BSTValueEvent_ShowRolloverParameters_ctor(TargetObject* self) {
+TargetObject* BSTValueEvent_ShowRolloverParameters_ctor(TargetObject* self, const ShowRolloverParameters& arEventValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arEventValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
@@ -10818,7 +10818,7 @@ extern "C" BSTValueEventSink_AutoLoadDoorRolloverEvent_BSTEventValueData* BSTVal
 // @f4 0x140ac3720  game/interface/hud/HUDEvents.h:306
 namespace ns_HUDRolloverStateEvent_ctor {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -10839,9 +10839,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self) {
+TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self, const ShowRolloverParameters& arValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }

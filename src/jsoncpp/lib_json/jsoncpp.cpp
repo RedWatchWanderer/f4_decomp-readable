@@ -4406,7 +4406,7 @@ Json::Value::CZString* Json::Value::CZString::Json_Value_CZString_ctor(const Jso
 }   // namespace ns_Json_Value_CZString_ctor
 
 // @f4 0x141488a50  jsoncpp/src/lib_json/jsoncpp.cpp:2590
-// Same code as 0x14007f520 (matched). Original name unknown.
+// Same code as 0x14007f520 (matched). Original: Json::Value::CommentInfo::CommentInfo
 
 void* Json_Value_CommentInfo_ctor(void** self) { *self = NULL; return self; }
 
@@ -6400,12 +6400,16 @@ void operator_delete_jsoncpp()
 }
 
 // @f4 0x14148a9d0  jsoncpp/src/lib_json/jsoncpp.cpp:2653
-struct CZStringSwap {
+namespace Json {
+struct Value {
+struct CZString {
     char* cstr_;
     unsigned int storage_;
 };
+};
+}
 
-CZStringSwap* Json_Value_CZString_operator_assign(CZStringSwap* self, CZStringSwap* other)
+Json::Value::CZString* Json_Value_CZString_operator_assign(Json::Value::CZString* self, Json::Value::CZString* other)
 {
     std::swap(self->cstr_, other->cstr_);
     std::swap(self->storage_, other->storage_);
@@ -6554,15 +6558,15 @@ std::_Iterator_base12& std_Iterator_base12_operator_assign(std::_Iterator_base12
 // Json_Value_CZString_operator_eq: compares two packed buffers: without data only the packed lengths are
 // compared; otherwise the lengths (low 2 bits ignored) must agree and the bytes must match.
 
-struct PackedBuffer
+struct Json_Value_CZString
 {
-    bool Json_Value_CZString_operator_eq(const PackedBuffer& a_other) const;
+    bool Json_Value_CZString_operator_eq(const Json_Value_CZString& a_other) const;
 
     const void* data;
     unsigned int packedLength;
 };
 
-bool PackedBuffer::Json_Value_CZString_operator_eq(const PackedBuffer& a_other) const
+bool Json_Value_CZString::Json_Value_CZString_operator_eq(const Json_Value_CZString& a_other) const
 {
     if (!data) {
         return packedLength == a_other.packedLength;
@@ -8108,7 +8112,7 @@ void std_basic_ostringstream_vector_deleting_dtor(void* p)
 
 // @f4 0x14148c6e0
 namespace ns_Json_Value_CommentInfo_vector_deleting_dtor {
-// src: reasoned name from the owned buffer released during destruction
+// Original: Json::Value::CommentInfo::vector deleting destructor. src: reasoned name from the owned buffer released during destruction
 struct Json_Value_CommentInfo {
     void* comment_;
 };

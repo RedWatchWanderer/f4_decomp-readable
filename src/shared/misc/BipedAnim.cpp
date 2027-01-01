@@ -3022,7 +3022,7 @@ bool BipedAnim_lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& a
 
 // @f4 0x1401c5830  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl {
-// Same code as 0x141a02b80 (matched). Original name unknown.
+// Same code as 0x141a02b80 (matched). Original: <lambda>::<helper_func_cdecl>
 
 bool BipedAnim_lambda_7e5edb20_helper_func_cdecl()
 {
@@ -4708,7 +4708,7 @@ int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(NiAVObject* apAV
 // @f4 0x1401c7050  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor {
 struct Node;
-struct Leaf;
+struct BSGeometry;
 
 class NiAVObject {
 public:
@@ -4720,7 +4720,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* IsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 struct Node {
@@ -4732,13 +4732,13 @@ struct Node {
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
-void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, Leaf* leaf);
+void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, BSGeometry* leaf);
 
 int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->IsGeometry()) {
+        if (BSGeometry* leaf = apAVObject->IsGeometry()) {
             BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, leaf);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
@@ -6545,7 +6545,7 @@ extern "C" float vBS2HkScaleSC_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BipedAnim()
 {
     float v = fBS2HkScaleSC_BipedAnim;
@@ -6561,7 +6561,7 @@ extern "C" float vHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BipedAnim()
 {
     float v = fHk2BSScaleSC_BipedAnim;
@@ -6588,7 +6588,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -6605,7 +6605,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59a70
 namespace ns_atexit_AmmoWornKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoWornKeyword'
 
 extern char AmmoWornKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -6615,7 +6615,7 @@ void atexit_AmmoWornKeyword() { BGSDefaultObject_dtor(&AmmoWornKeyword); }
 
 // @f4 0x142b59a80
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BipedAnim;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -6625,7 +6625,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim() { BSTScatterTableBas
 
 // @f4 0x142b59a90
 namespace ns_atexit_SkipSegmentChecksKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SkipSegmentChecksKeyword'
 
 extern char SkipSegmentChecksKeyword;
 void BGSDefaultObject_dtor(void *object);

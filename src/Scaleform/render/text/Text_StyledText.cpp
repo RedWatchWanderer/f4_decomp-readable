@@ -7647,11 +7647,11 @@ void Paragraph::FreeText()
 }   // namespace ns_Scaleform_Render_Text_Paragraph_FreeText
 
 // @f4 0x14227a9b0  Scaleform/render/text/Text_StyledText.h:237
-void Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(void*, void*);
+void Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(void*, void*, unsigned __int64);
 
-void* Scaleform_Render_Text_Paragraph_GetCharactersIterator(void* apArg1, void* apArg2)
+void* Scaleform_Render_Text_Paragraph_GetCharactersIterator(void* apArg1, void* apArg2, unsigned __int64 index)
 {
-    Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(apArg2, apArg1);
+    Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(apArg2, apArg1, index);
     return apArg2;
 }
 
@@ -10524,12 +10524,18 @@ bool Scaleform_ConstructorMov_IsMovable_Text()
 }
 
 // @f4 0x14227ecd0  Scaleform/render/text/Text_StyledText.h:545
-struct UnkObject {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct StyledText {
     uint8_t unk00[0x40];
     uint8_t RTFlags;
 };
+}
+}
+}
 
-uint32_t Scaleform_Render_Text_StyledText_IsNewLine0D(const UnkObject* obj)
+uint32_t Scaleform_Render_Text_StyledText_IsNewLine0D(const Scaleform::Render::Text::StyledText* obj)
 {
     return (obj->RTFlags >> 1) & 1;
 }

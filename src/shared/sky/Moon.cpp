@@ -738,7 +738,7 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 }
 
 // @f4 0x140648a40  shared/sky/Sky.h:449
-struct UnkObject {
+struct Sky {
     uint64_t unk00;
     uint64_t spRoot;
     uint64_t spMoonsRoot;
@@ -757,7 +757,7 @@ struct UnkObject {
     void* pStars;
 };
 
-void* Sky_GetStars(UnkObject* self) {
+void* Sky_GetStars(Sky* self) {
     return self->pStars;
 }
 
@@ -893,7 +893,7 @@ uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t index) c
 // @f4 0x140648bb0  shared/sky/Stars.h:53
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
-struct UnkFloatSource
+struct Stars
 {
     void* vtable;      // 00
     uint64_t spRoot;    // 08
@@ -901,7 +901,7 @@ struct UnkFloatSource
     float fAlpha;       // 18
 };
 
-float Stars_GetVisibility(UnkFloatSource* self)
+float Stars_GetVisibility(Stars* self)
 {
     return self->fAlpha;
 }
@@ -988,11 +988,10 @@ BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask
 }
 
 // @f4 0x140648c50  gamebryo/corelibs/nimain/NiBillboardNode.h:37
-uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
+void NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x140);
     *reinterpret_cast<uint16_t*>(self + 0x140) = ((static_cast<uint16_t>(uVal) << static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(uPos)))) | ((~static_cast<uint16_t>(uMask)) & value1));
-    return self;
 }
 
 // @f4 0x140648c80  gamebryo/corelibs/nimain/NiBillboardNode.inl:25
@@ -1037,12 +1036,12 @@ void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool bNoSort)
 }
 
 // @f4 0x140648cc0  bsshader/shaders/BSSkyShaderProperty.h:79
-struct Obj {
+struct BSSkyShaderProperty {
     char m_pad[0xa8];
     int SkyObjectType;
 };
 
-void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int type) { self->SkyObjectType = type; }
+void BSSkyShaderProperty_SetSkyObjectType(BSSkyShaderProperty* self, int type) { self->SkyObjectType = type; }
 
 // @f4 0x1429da370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Moon[];
@@ -1056,7 +1055,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Moon()
 // @f4 0x142b70950
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

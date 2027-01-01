@@ -452,7 +452,9 @@ struct CollisionWorld;
 struct CollisionConfig;
 struct CollisionFilter;
 struct Query;
-struct QueryResult;
+namespace BShkbUtils {
+struct GraphInspectionFunctor;
+}
 
 struct WorldObject
 {
@@ -471,9 +473,9 @@ struct QueryContext
 
 QueryContext* hkbContext_ctor_hkbCharacter(QueryContext* context, WorldObject* object, CollisionFilter* filter, CollisionConfig* config);
 void hkbContext_dtor(QueryContext* context);
-bool BShkbUtils_GraphInspectionFromNode(const Query* query, QueryResult* result, QueryContext* context, CollisionWorld* world);
+bool BShkbUtils_GraphInspectionFromNode(const Query* query, BShkbUtils::GraphInspectionFunctor* result, QueryContext* context, CollisionWorld* world);
 
-bool BShkbUtils_GraphInspection(const Query* arConfig, WorldObject* arCharacter, QueryResult* arInspect)
+bool BShkbUtils_GraphInspection(const Query* arConfig, WorldObject* arCharacter, BShkbUtils::GraphInspectionFunctor* arInspect)
 {
     QueryContext context;
     hkbContext_ctor_hkbCharacter(&context, arCharacter, 0, 0);
@@ -897,7 +899,7 @@ struct StateRecursionData {
 template bool BSTArray<ns_BSTArray_InitialReserve_StateRecursionData::StateRecursionData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14172cdd0  Havok/behavior/behavior/utils/hkbUtils.h:168
-struct VirtualObject {
+struct hkbSymbolIdMap {
   virtual void U00();
   virtual void U08();
   virtual void U10();
@@ -906,7 +908,7 @@ struct VirtualObject {
   virtual uint32_t getInternal(uint32_t value);
 };
 
-uint32_t hkbUtils_convertInternalIdToInternalId(VirtualObject *first, VirtualObject *second,
+uint32_t hkbUtils_convertInternalIdToInternalId(hkbSymbolIdMap *first, hkbSymbolIdMap *second,
                        uint32_t value) {
   if (first == second) {
     return value;

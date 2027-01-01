@@ -29,11 +29,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_ushort();
+int64_t Scaleform_HashSetBase_findIndex_ushort(Object*, const unsigned short&);
 
-void* Scaleform_HashSetBase_Get_ushort(Object* object)
+void* Scaleform_HashSetBase_Get_ushort(Object* object, const unsigned short& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_ushort();
+    int64_t index = Scaleform_HashSetBase_findIndex_ushort(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;

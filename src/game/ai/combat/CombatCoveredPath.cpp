@@ -2264,14 +2264,14 @@ struct CombatPathingGoalPolicyCovered {
     NiRefObject* spCoverSearch;
 };
 
-struct PackageData;
-CombatPathingGoalPolicyCovered* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCovered(PackageData* data);
+struct CombatNavmeshSearch;
+CombatPathingGoalPolicyCovered* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCovered(CombatNavmeshSearch* data);
 
 struct CombatPathingRequestCovered {
     bool IsLocked() const { return ((Flags >> 1) & 1) != 0; }
 
-    bool CombatPathingRequestCovered_SetupSearch(PackageData* data);
-    bool CombatPathingRequest_SetupSearch(PackageData* data);
+    bool CombatPathingRequestCovered_SetupSearch(CombatNavmeshSearch* data);
+    bool CombatPathingRequest_SetupSearch(CombatNavmeshSearch* data);
 
     uint8_t unk000[0x144];
     union {
@@ -2283,7 +2283,7 @@ struct CombatPathingRequestCovered {
 };
 
 // Starts the package and hands it this owner's target unless locked and pinned.
-bool CombatPathingRequestCovered::CombatPathingRequestCovered_SetupSearch(PackageData* apSearch) {
+bool CombatPathingRequestCovered::CombatPathingRequestCovered_SetupSearch(CombatNavmeshSearch* apSearch) {
     bool bresult = CombatPathingRequest_SetupSearch(apSearch);
     if (bresult) {
         if (!IsLocked() || !(flagByte & 1)) {
@@ -2505,12 +2505,15 @@ uint32_t CombatPathingRequestCovered_GetType(const CombatPathingRequestCovered* 
 // @f4 0x1408ade30  game/ai/combat/CombatCoveredPath.cpp:1045
 extern char CombatPathBuilderCovered_vftable;
 
-void CombatPathBuilder_ctor(VtableObject* object);
+void CombatPathBuilder_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderCovered_ctor(VtableObject* object)
+VtableObject* CombatPathBuilderCovered_ctor(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilder_ctor(object);
+    CombatPathBuilder_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderCovered_vftable;
     return object;
 }
@@ -4788,15 +4791,14 @@ bool CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(B
 
 // @f4 0x1408b1ac0  game/ai/combat/CombatPathBuilder.h:187
 namespace ns_CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_CombatCoveredPath {
-class QuerySubject;
-class QueryKey;
+class BSFastNavmeshTriLocation;
 class QueryResult;
 
 // Looks the key up for the subject; writes the found index (or -1) through index.
-QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(QuerySubject* subject, QueryKey* key, int32_t* index, void* extra);
+QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(BSFastNavmeshTriLocation* subject, BSFastNavmeshTriLocation* key, int32_t* index, void* extra);
 
 // src: reasoned name. The same lookup when the caller does not need the index.
-QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_CombatCoveredPath(QuerySubject* arStart, QueryKey* arEnd, void* arFunctor)
+QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_CombatCoveredPath(BSFastNavmeshTriLocation* arStart, BSFastNavmeshTriLocation* arEnd, void* arFunctor)
 {
     int32_t ilastEdge = -1;
     return CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(arStart, arEnd, &ilastEdge, arFunctor);
@@ -6116,12 +6118,14 @@ template <> CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingS
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCovered;
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(VtableObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(VtableObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered(VtableObject* object)
+VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered(VtableObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCovered;
     return object;
 }
@@ -6131,12 +6135,14 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered(Vtab
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyStandard;
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(VtableObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(VtableObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard(VtableObject* object)
+VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard(VtableObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyStandard;
     return object;
 }
@@ -6145,12 +6151,15 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard(Vta
 // @f4 0x1408b2ab0  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCovered;
 
-void CombatPathBuilderOpen_ctor(VtableObject* object);
+void CombatPathBuilderOpen_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(object);
+    CombatPathBuilderOpen_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyCovered;
     return object;
 }
@@ -6158,12 +6167,15 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObjec
 // @f4 0x1408b2ae0  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyStandard;
 
-void CombatPathBuilderStandard_ctor(VtableObject* object);
+void CombatPathBuilderStandard_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyStandard(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyStandard(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(object);
+    CombatPathBuilderStandard_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyStandard;
     return object;
 }
@@ -8232,7 +8244,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestCovered(Polymor
 
 // @f4 0x1408b4440
 namespace ns_BSTTuple_scalar_deleting_dtor_CombatCoverSearchDebugData {
-// src: reasoned name. A heap object holding one counted reference at +8.
+// Original: BSTTuple<unsigned int,NiPointer<CombatCoverSearchDebugData> >::scalar deleting destructor. src: reasoned name. A heap object holding one counted reference at +8.
 struct BSTTuple_unsigned_int_NiPointer_CombatCoverSearchDebugData {
     void* unk00;               // 00
     CountedRefObject* Second;  // 08
@@ -8269,7 +8281,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard.... src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchT {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -8303,7 +8315,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyCovered>::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchT {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -8337,7 +8349,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyStandard>::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchT {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -8417,7 +8429,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchTunnel<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyStandard>::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchTunnel {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -12957,13 +12969,13 @@ bool CombatState::QTargetUnknown() const
 
 // @f4 0x1408bce40  game/ai/combat/CombatCoverUtilities.h:498
 // src: reasoned name. An owner with an embedded member at +0x98.
-struct MemberOwner98 {
+struct CombatCoverLocation {
     char unk00[0x98];
     char member[1];  // 98
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatCoverLocation_QThreatLocation(MemberOwner98* owner)
+void* CombatCoverLocation_QThreatLocation(CombatCoverLocation* owner)
 {
     return owner->member;
 }
@@ -12986,13 +12998,13 @@ void* CombatCoverSearchData::QThreatLocation()
 
 // @f4 0x1408bce60  game/ai/combat/CombatTacticalUtilities.h:53
 // src: reasoned name. An owner with an embedded member at +0x10.
-struct MemberOwner10 {
+struct CombatSuppressiveFireBehavior {
     char unk00[0x10];
     char member[1];  // 10
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatSuppressiveFireBehavior_QThreatLocation(MemberOwner10* owner)
+void* CombatSuppressiveFireBehavior_QThreatLocation(CombatSuppressiveFireBehavior* owner)
 {
     return owner->member;
 }
@@ -13263,14 +13275,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_CombatPathingRequestCovered_SaveGame(Holder* holder)
+void CombatPathRequest_CombatPathingRequestCovered_SaveGame(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
@@ -14800,7 +14812,7 @@ struct CombatPathingSearchArea {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x158.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     char unknown000[0x158];
     CombatPathingSearchArea* spSearchArea;
@@ -15237,11 +15249,11 @@ void CombatPathT::CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_C
 
 // @f4 0x1408bef30  game/ai/combat/CombatObject.h:45
 namespace ns_CombatObjectT_SkipLoad {
-void CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
+void CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer*);
 
-void CombatObjectT_SkipLoad(void)
+void CombatObjectT_SkipLoad(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
+    CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     return;
 }
 }   // namespace ns_CombatObjectT_SkipLoad
@@ -16045,7 +16057,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath()
 // @f4 0x142bc59d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -16060,7 +16072,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5a30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoveredPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoveredPath()
 {
@@ -16069,7 +16081,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCover
 
 // @f4 0x142bc5a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoveredPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoveredPath()
 {
@@ -16078,7 +16090,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCovere
 
 // @f4 0x142bc5a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoveredPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoveredPath()
 {
@@ -16087,7 +16099,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoveredPath()
 
 // @f4 0x142bc5a60
 namespace ns_atexit_autoRegisterCombatPathingRequestCovered {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestCovered'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestCovered;
@@ -16100,7 +16112,7 @@ void atexit_autoRegisterCombatPathingRequestCovered()
 
 // @f4 0x142bc5a70
 namespace ns_atexit_autoRegisterCombatPathingRequestCoveredBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestCoveredBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestCoveredBuilder;
@@ -16113,7 +16125,7 @@ void atexit_autoRegisterCombatPathingRequestCoveredBuilder()
 
 // @f4 0x142bc5a80
 namespace ns_atexit_registerCombatCoveredPathDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoveredPathDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoveredPathDebugData;
@@ -16126,7 +16138,7 @@ void atexit_registerCombatCoveredPathDebugData()
 
 // @f4 0x142bc5a90
 namespace ns_atexit_registerCombatPath_Covered_None {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPath_Covered_None'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPath_Covered_None;

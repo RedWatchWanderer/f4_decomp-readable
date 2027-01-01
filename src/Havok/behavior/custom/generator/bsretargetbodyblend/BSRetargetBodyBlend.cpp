@@ -261,7 +261,6 @@ void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 aui
 // @f4 0x141f72e50  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:49
 namespace ns_BSRetargetBodyBlend_ctor_2 {
 struct BSRetargetBodyBlend;
-struct Arg1;
 
 struct hkbGeneratorPartitionInfo
 {
@@ -282,20 +281,13 @@ struct BSRetargetBodyBlend
 	unsigned __int64 m_pTargetGenerator;
 };
 
-struct Arg1
-{
-	char pad00[0x90];
-	unsigned __int64 m_pDefaultGenerator;
-	char pad98[0x8];
-	unsigned __int64 m_pTargetGenerator;
-};
 
 extern void* hkbGenerator_vftable[];
 extern void* BSRetargetBodyBlend_vftable[];
 void hkbNode_ctor();
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-BSRetargetBodyBlend* BSRetargetBodyBlend_ctor(BSRetargetBodyBlend* apThis, Arg1* arToCopy)
+BSRetargetBodyBlend* BSRetargetBodyBlend_ctor(BSRetargetBodyBlend* apThis, BSRetargetBodyBlend* arToCopy)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbGenerator_vftable;

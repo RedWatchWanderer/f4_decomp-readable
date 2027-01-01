@@ -1,4 +1,6 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -18,6 +20,8 @@
 #include "shared/BSTMessageQueue.h"
 #include "enums/BSContainer.h"
 #include "layout/std_unique_ptr_BSTObjectArena_StringTableScrapPage.h"
+#include "BSFixedString.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1413838c0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_Object {
@@ -97,18 +101,8 @@ void PopFrontPage(BSTObjectArena* queue, bool abFreeMemory) {
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ReadableStringTable
 
 // @f4 0x1413839c0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_ErrorLogger {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_ErrorLogger(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_ErrorLogger(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_ErrorLogger(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_ErrorLogger
+namespace BSScript { class ErrorLogger; }
+template bool BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger*>::TableBase::RemoveImpl(const BSFixedString&);
 
 // @f4 0x141383a10  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_Object {
@@ -164,71 +158,12 @@ uint64_t* BSTObjectArena::BSTObjectArena_Reserve_Object()
 }   // namespace ns_BSTObjectArena_Reserve_Object
 
 // @f4 0x141383ab0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator
+namespace BSScript { class ErrorLogger; }
+template bool BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger*>::TableEntry*);
 
 // @f4 0x141383c00  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BSScript_ErrorLogger(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator
+namespace BSScript { class ErrorLogger; }
+template bool BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger*>::TableBase::SetAtImpl(const BSFixedString&, BSScript::ErrorLogger* const&);
 
 // @f4 0x141383cc0  game/script/BGSGameVM.cpp:246
 namespace ns_BaseCallbackAdapter_StartMultiDispatch {
@@ -1024,7 +959,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142ad5380  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1332,7 +1267,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameVM()
 
 // @f4 0x142bf7ec0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameVM {
-// An entry of the slot array released by this routine.  src: reasoned name from the
+// An entry of the slot array released by this routine.  Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from the
 // layout decoded at the call site (16-byte stride, leading object pointer).
 struct LockSlot {
     struct NiRefObject* object;   // +0
@@ -1368,7 +1303,7 @@ void ReleaseAllSlotLocks()
 
 // @f4 0x142bf7f20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameVM()
 {
@@ -1377,7 +1312,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameVM()
 
 // @f4 0x142bf7f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGameVM()
 {
@@ -1386,7 +1321,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGa
 
 // @f4 0x142bf7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameVM()
 {
@@ -1395,7 +1330,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameVM()
 
 // @f4 0x142bf7f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGameVM()
 {
@@ -1404,7 +1339,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGameVM()
 
 // @f4 0x142bf7f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameVM {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameVM()
 {
@@ -1429,7 +1364,7 @@ extern "C" void atexit_BSTSingletonImplicit_instance_ScriptFoundCallback()
 
 // @f4 0x142bf8230
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1439,7 +1374,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameVM() { BSFixedString_dtor
 
 // @f4 0x142bf8240
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1449,7 +1384,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameVM() { BSFixedString_dtor
 
 // @f4 0x142bf8250
 namespace ns_atexit_sQuestScriptC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sQuestScriptC'
 
 extern char sQuestScriptC;
 void BSFixedString_dtor(void *object);
@@ -1459,7 +1394,7 @@ void atexit_sQuestScriptC() { BSFixedString_dtor(&sQuestScriptC); }
 
 // @f4 0x142bf8260
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1469,7 +1404,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameVM() { BSFixedString_dtor(&s
 
 // @f4 0x142bf8270
 namespace ns_atexit_sSetStageFuncC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sSetStageFuncC'
 
 extern char sSetStageFuncC;
 void BSFixedString_dtor(void *object);
@@ -1479,7 +1414,7 @@ void atexit_sSetStageFuncC() { BSFixedString_dtor(&sSetStageFuncC); }
 
 // @f4 0x142bf8280
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1489,7 +1424,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameVM() { BSFixedString_dtor(&
 
 // @f4 0x142bf8290
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameVM;
 void BSFixedString_dtor(void *object);
@@ -1499,7 +1434,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameVM() { BSFixe
 
 // @f4 0x142bf82a0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameVM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameVM;
 void BSFixedString_dtor(void *object);

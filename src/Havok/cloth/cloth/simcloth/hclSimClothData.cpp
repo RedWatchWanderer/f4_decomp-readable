@@ -265,9 +265,11 @@ char* hclSimClothData_TransferMotionData_ctor(char* record)
 }
 
 // @f4 0x141ec2c10  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:319
-struct CopyData
+struct hclSimClothData {
+struct TransferMotionData
 {
 	int m_transformSetIndex, m_transformIndex, a2, m_minTranslationSpeed, m_maxTranslationSpeed, m_minTranslationBlend, m_maxTranslationBlend, a7, m_minRotationSpeed, m_maxRotationSpeed, m_minRotationBlend, m_maxRotationBlend;
+};
 };
 
 struct Target
@@ -275,10 +277,10 @@ struct Target
 	char pad0[0x2e];
 	bool m_simulationInfo_m_transferMotionEnabled;
 	char pad1[0x150 - 0x2f];
-	CopyData m_transferMotionData;
+	hclSimClothData::TransferMotionData m_transferMotionData;
 };
 
-void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
+void hclSimClothData_enableTransferMotion(Target* self, const hclSimClothData::TransferMotionData* src)
 {
 	self->m_simulationInfo_m_transferMotionEnabled = true;
 	self->m_transferMotionData = *src;

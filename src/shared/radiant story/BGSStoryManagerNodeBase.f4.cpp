@@ -10,7 +10,7 @@ public:
     unsigned m_actualChunkSize;
 };
 
-struct ChunkedForm {
+struct BGSStoryManagerNodeBase {
     void** vtable;
     char baseData[0x20];
     uint64_t pParent;
@@ -21,35 +21,35 @@ struct ChunkedForm {
 
     void LoadBounds(TESFile* file)
     {
-        typedef void (*Fn)(ChunkedForm*, TESFile*);
+        typedef void (*Fn)(BGSStoryManagerNodeBase*, TESFile*);
         reinterpret_cast<Fn>(vtable[43])(this, file);
     }
 
     void SetEditorID(const char* id)
     {
-        typedef void (*Fn)(ChunkedForm*, const char*);
+        typedef void (*Fn)(BGSStoryManagerNodeBase*, const char*);
         reinterpret_cast<Fn>(vtable[59])(this, id);
     }
 
     void LoadPattern(TESFile* file)
     {
-        typedef void (*Fn)(ChunkedForm*, TESFile*);
+        typedef void (*Fn)(BGSStoryManagerNodeBase*, TESFile*);
         reinterpret_cast<Fn>(vtable[45])(this, file);
     }
 
     void* FindTemplate()
     {
-        typedef void* (*Fn)(ChunkedForm*);
+        typedef void* (*Fn)(BGSStoryManagerNodeBase*);
         return reinterpret_cast<Fn>(vtable[68])(this);
     }
 };
 
 extern __declspec(thread) unsigned etMemContextS;
-extern "C" void TESForm_LoadForm(ChunkedForm*, TESFile*);
+extern "C" void TESForm_LoadForm(BGSStoryManagerNodeBase*, TESFile*);
 extern "C" int TESFile_GetTESChunk(TESFile*);
 extern "C" void TESFile_GetChunkData_uint(TESFile*, void*, unsigned);
-extern "C" void TESForm_LoadVMData(ChunkedForm*, TESFile*);
-extern "C" void TESForm_LoadSoundTagComponent(ChunkedForm*, TESFile*);
+extern "C" void TESForm_LoadVMData(BGSStoryManagerNodeBase*, TESFile*);
+extern "C" void TESForm_LoadSoundTagComponent(BGSStoryManagerNodeBase*, TESFile*);
 extern "C" void TESCondition_LoadCompact(void*, TESFile*);
 extern "C" void BGSMod_Template_Items_Load(void*, TESFile*);
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, unsigned, unsigned);
@@ -84,7 +84,7 @@ struct ScopedMemoryCategory {
 };
 
 // src: The subrecord tags and TESFile operations identify the form chunk loader.
-bool LoadFormChunks(ChunkedForm* form, TESFile* apFile)
+bool LoadFormChunks(BGSStoryManagerNodeBase* form, TESFile* apFile)
 {
     TESForm_LoadForm(form, apFile);
     int chunkid = TESFile_GetTESChunk(apFile);

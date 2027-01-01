@@ -2159,7 +2159,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerArbiter()
 
 // @f4 0x142c025b0
 namespace ns_atexit_IMovementTweenerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementTweenerAgent::StageString'
 
 extern char IMovementTweenerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -2169,7 +2169,7 @@ void atexit_IMovementTweenerAgent_StageString() { BSFixedString_dtor(&IMovementT
 
 // @f4 0x142c025c0
 namespace ns_atexit_IMovementQueryTweener_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryTweener::TypeString'
 
 extern char IMovementQueryTweener_TypeString;
 void BSFixedString_dtor(void *object);
@@ -2178,7 +2178,7 @@ void atexit_IMovementQueryTweener_TypeString() { BSFixedString_dtor(&IMovementQu
 }   // namespace ns_atexit_IMovementQueryTweener_TypeString
 
 // @f4 0x142c025d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementTweenerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementTweenerArbiter;
@@ -2209,7 +2209,7 @@ void DestroyINISetting_bUseTweenedAnimations_Pathfinding()
 }   // namespace ns_atexit_bUseTweenedAnimationsSC
 
 // @f4 0x142c02620
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementAgentNullTracker<IMovementTweenerAgent,MovementTweenerAgentOutputData> >::QInstance::ins...'
 
 extern char IMovementAgentDataTracker_vftable_IMovementTweenerAgent;
 extern void* BSTSingletonImplicit_instance_IMovementTweenerAgent;
@@ -2221,7 +2221,7 @@ void atexit_BSTSingletonImplicit_instance_IMovementTweenerAgent()
 
 // @f4 0x142c02630
 namespace ns_atexit_MovementTweenerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTweenerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementTweenerArbiter;
 void BSFixedString_dtor(void *object);

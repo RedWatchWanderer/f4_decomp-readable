@@ -203,7 +203,7 @@ uint32_t Callback::TESScriptFunctions_lambda_8070c6ed_operator_call(void* a_key,
 
 // @f4 0x1404eeb50  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -214,7 +214,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptFunctions_lambda_317c8dda_operator_call(void* self, Closable21e* apAlias)
+int TESScriptFunctions_lambda_317c8dda_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -374,7 +374,7 @@ bool Script_BuildMessageBoxButtonsFromParameters(const ScriptParameter *, const 
 
 // @f4 0x1404ef080  shared/tesforms/gameplay/TESScriptFunctions.cpp:593
 namespace ns_Script_HandleMessageMenu {
-// Same code as 0x1404e5100 (matched). Original name unknown.
+// Same code as 0x1404e5100 (matched). Original: Script::HandleMessageMenu
 extern unsigned char Script_m_cButtonValue;
 void Script_HandleMessageMenu(char acButtonPressed)
 {
@@ -899,12 +899,12 @@ struct ConditionParameters;
 struct ConditionSource;
 struct ConditionState;
 struct ObjectReference;
-struct ReferenceList;
+struct ScriptLocals;
 
-bool ScriptLocals_CheckActionFlag(ReferenceList* references, ObjectReference* target, uint32_t flags);
+bool ScriptLocals_CheckActionFlag(ScriptLocals* references, ObjectReference* target, uint32_t flags);
 
 bool Script_OnGrabFunction(const ConditionParameters*, const uint8_t*, ObjectReference* apRefObject,
-    ConditionSource*, ConditionState*, ReferenceList* apScriptLocals, float* afReturnValue, unsigned int& auiOffset)
+    ConditionSource*, ConditionState*, ScriptLocals* apScriptLocals, float* afReturnValue, unsigned int& auiOffset)
 {
     *afReturnValue = 0.0f;
     if (apRefObject && apScriptLocals && ScriptLocals_CheckActionFlag(apScriptLocals, 0, 0x80000))
@@ -1489,17 +1489,17 @@ bool Script_GetBaseActorValueFunction(void* apParameters, void* apCompiledParams
 
 // @f4 0x1404f10d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1881
 namespace ns_Script_SetSizeFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
-struct ActorProcess;
+struct bhkCharacterController;
 
-bool Script_ParseParameters(const ScriptParameter*, const uint8_t*, uint32_t*, TESObjectREFR*,
+bool Script_ParseParameters(const SCRIPT_PARAMETER*, const uint8_t*, uint32_t*, TESObjectREFR*,
                   TESObjectREFR*, Script*, ScriptLocals*, ...);
-ActorProcess* Actor_GetCharController(Actor*);
-void bhkCharacterController_SetSize(ActorProcess*, float);
+bhkCharacterController* Actor_GetCharController(Actor*);
+void bhkCharacterController_SetSize(bhkCharacterController*, float);
 
-bool Script_SetSizeFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetSizeFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float*, unsigned int& auiOffset)
 {
@@ -1511,7 +1511,7 @@ bool Script_SetSizeFunction(const ScriptParameter* apParameters, const uint8_t* 
     }
 
     if (Actor* pActor = dynamic_cast<Actor*>(apRefObject)) {
-        if (ActorProcess* process = Actor_GetCharController(pActor)) {
+        if (bhkCharacterController* process = Actor_GetCharController(pActor)) {
             bhkCharacterController_SetSize(process, fvalue);
         }
     }
@@ -1521,7 +1521,7 @@ bool Script_SetSizeFunction(const ScriptParameter* apParameters, const uint8_t* 
 
 // @f4 0x1404f1180  shared/tesforms/gameplay/TESScriptFunctions.cpp:1913
 namespace ns_Script_ModActorValueFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptState;
 struct ScriptLogger;
@@ -1560,10 +1560,10 @@ struct ObjectReference
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ScriptLogger* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(ScriptLogger* logger, const char* format, ...);
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
                    ObjectReference* subject, ObjectReference* caller, Script* script, ScriptState* state, ...);
 
-bool Script_ModActorValueFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_ModActorValueFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
                    ScriptState* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -2044,7 +2044,7 @@ public:
 };
 
 // stand-in: the race-like data returned by GetBodyPartData
-class ActorKillData {
+class BGSBodyPartData {
 public:
     EffectSetting* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint32_t index);   // an effect of this data
 };
@@ -2322,7 +2322,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
     void Kill(Actor* killer, float damage, bool sendEvent, bool ragdollInstant);  // kills the actor
-    ActorKillData* GetBodyPartData();
+    BGSBodyPartData* GetBodyPartData();
     bool IsDeferredKill();
     void DismemberLimbs(HitData& hit, BGSObjectInstance& weapon, uint32_t arg3, bool arg4, bool arg5, bool arg6);   // applies a hit
 
@@ -2354,7 +2354,7 @@ bool Cmd_KillActor_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         if ((pActor->m_lifeFlags & 0x1e0000) == 0xe0000)
             pActor->SetLifeState(false);
         pActor->Kill(pKiller, 0.0f, true, false);
-        ActorKillData* pbodyPartData = pActor->GetBodyPartData();
+        BGSBodyPartData* pbodyPartData = pActor->GetBodyPartData();
         if (pbodyPartData) {
             EffectSetting* effect = pbodyPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(BGSBodyPartDefs::LIMB_TORSO);
             if (effect && (effect->m_flags & 8) && (effect->m_flags & 0x40) && !pActor->IsDeferredKill()) {
@@ -3005,20 +3005,20 @@ void Script_GetActorStaggerMagnitudeFunction(void* apParameters, void* apCompile
 
 // @f4 0x1404f2df0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17106
 namespace ns_Script_WornCoversBipedSlotFunction {
-struct ConditionParameters;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct ConditionSource;
 struct ConditionState;
 
 
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, ObjectReference* subject);
-bool Script_ParseParameters(const ConditionParameters* parameters, const uint8_t* script,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* script,
     uint32_t* cursor, ObjectReference* subject, ConditionSource* source,
     ConditionState* state, ObjectReference** references, uint32_t* selector);
 bool Script_WornCoversBipedSlotConditionFunction(ConditionCheckParams* context, const void* selector,
     const void* conditionData, float* result);
 
-bool Script_WornCoversBipedSlotFunction(const ConditionParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_WornCoversBipedSlotFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ConditionSource* apContainer, ConditionState* apScript,
     ObjectReference** apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
@@ -3241,7 +3241,7 @@ bool Cmd_SetPos_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
 
 // @f4 0x1404f3290  shared/tesforms/gameplay/TESScriptFunctions.cpp:3002
 namespace ns_Script_ModPosFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct ReferenceCommandQueue;
 
 struct Position
@@ -3261,12 +3261,12 @@ struct TESObjectREFR
 
 extern ReferenceCommandQueue* TaskQueueInterface_pInstance;
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* offset, TESObjectREFR* subject, TESObjectREFR* container, Script* script,
     ScriptLocals* locals, ...);
 void TaskQueueInterface_QueueScriptFunctionCall(ReferenceCommandQueue* queue, uint32_t command, TESObjectREFR* subject, ...);
 
-bool Script_ModPosFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_ModPosFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
@@ -5361,7 +5361,7 @@ bool Cmd_Cast_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
 
 // @f4 0x1404f4cc0  shared/tesforms/gameplay/TESScriptFunctions.cpp:3926
 namespace ns_Script_CastImmediateOnSelfFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptState;
 struct Cell;
@@ -5396,12 +5396,12 @@ struct TESObjectREFR
 
 extern CellManager* tes;
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
     TESObjectREFR* subject, TESObjectREFR* caller, Script* script, ScriptState* state, ...);
 void MagicCaster_InterruptCast(AnimationChannel* channel, bool preserveState);
 bool TES_IsCellLoaded(CellManager* manager, Cell* cell, bool requireComplete);
 
-bool Script_CastImmediateOnSelfFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_CastImmediateOnSelfFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptState* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
     TESObjectREFR* pSpell = 0;
@@ -5583,17 +5583,17 @@ bool Script_GetCurrentCastingTypeFunction(void* apParameters, void* apCompiledPa
 
 // @f4 0x1404f5080  shared/tesforms/gameplay/TESScriptFunctions.cpp:19391
 namespace ns_Script_GetCurrentDeliveryTypeFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct ScriptState;
 struct ObjectReference;
 
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
                    ObjectReference* subject, ObjectReference* caller, Script* script, ScriptState* state, ...);
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, ObjectReference* subject);
 bool Script_GetCurrentDeliveryTypeConditionFunction(ConditionCheckParams* context, const void* deliverySlot, const void* conditionData, float* result);
 
-bool Script_GetCurrentDeliveryTypeFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
+bool Script_GetCurrentDeliveryTypeFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
                   ObjectReference* apContainer, Script* apScript, ScriptState* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     uint32_t uiCastingSource = UINT32_MAX;
@@ -6226,20 +6226,20 @@ bool Cmd_GetIsFormType_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x1404f6b30  shared/tesforms/gameplay/TESScriptFunctions.cpp:4742
 namespace ns_Script_GetIsVoiceTypeFunction {
-struct ConditionParameters;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct ConditionSource;
 struct ConditionState;
 
 
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, ObjectReference* subject);
-bool Script_ParseParameters(const ConditionParameters* parameters, const uint8_t* script,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* script,
     uint32_t* cursor, ObjectReference* subject, ConditionSource* source,
     ConditionState* state, ObjectReference** references, Form** target);
 bool Script_GetIsVoiceTypeConditionFunction(ConditionCheckParams* context, Form* target,
     uint32_t flags, float* result);
 
-bool Script_GetIsVoiceTypeFunction(const ConditionParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_GetIsVoiceTypeFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ConditionSource* apContainer, ConditionState* apScript,
     ObjectReference** apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
@@ -6255,7 +6255,7 @@ bool Script_GetIsVoiceTypeFunction(const ConditionParameters* apParameters, cons
 
 // @f4 0x1404f6bd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:4762
 namespace ns_Script_PlaceAtMeFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptState;
 struct BoundObject;
@@ -6288,14 +6288,14 @@ struct TESObjectREFR
 
 extern TESObjectREFR* pPlayer;
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
     TESObjectREFR* subject, TESObjectREFR* caller, Script* script, ScriptState* state, ...);
 ReferenceHandle* ScriptUtil_PlaceAtMeFunctionBase_int(ReferenceHandle* handle, TESObjectREFR* anchor, BoundObject* object,
     uint32_t count, uint32_t persist, uint32_t initiallyDisabled, float scale, bool preventActivation);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, TESObjectREFR** result);
 void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 
-bool Script_PlaceAtMeFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_PlaceAtMeFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptState* apScriptLocals, uint32_t* result, unsigned int& auiOffset)
 {
     *result = 0;
@@ -7067,18 +7067,18 @@ bool Script_GetItemCount(void* apParameters, void* apCompiledParams, void* apRef
 
 // @f4 0x1404f7d40  shared/tesforms/gameplay/TESScriptFunctions.cpp:5703
 namespace ns_Script_GetComponentCount {
-struct ScriptState;
+struct SCRIPT_PARAMETER;
 struct ScriptReference;
 
 // Decoder state for a script operand list; the first field is the owning script's cursor.
 class TESQuest;
 
-bool Script_ParseParameters(ScriptState* script, void* data, void* limit, int32_t* position, void* arg5, void* arg6, void* arg7, ScriptReference** reference);
+bool Script_ParseParameters(SCRIPT_PARAMETER* script, void* data, void* limit, int32_t* position, void* arg5, void* arg6, void* arg7, ScriptReference** reference);
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* cursor, int32_t* position);
 bool Script_GetComponentCountConditionFunction(ConditionCheckParams* cursor, ScriptReference* reference, void* container, int32_t* result);
 
 // Reads one reference operand from a script and, when it resolves, applies the operand cursor to it.
-bool Script_GetComponentCount(ScriptState* apParameters, void* apCompiledParams, int32_t* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, int32_t* afReturnValue, void* auiOffset)
+bool Script_GetComponentCount(SCRIPT_PARAMETER* apParameters, void* apCompiledParams, int32_t* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, int32_t* afReturnValue, void* auiOffset)
 {
     ScriptReference* pform = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pform))
@@ -7770,7 +7770,7 @@ unsigned char Script_StartQuestFunction(unsigned __int64 apParameters, unsigned 
 
 // @f4 0x1404f88c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:6262
 namespace ns_Script_StopQuestFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 
@@ -7784,12 +7784,12 @@ struct TESQuest
     }
 };
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const char* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* bytecode, uint32_t* offset,
                    TESQuest* subject, TESQuest* container, Script* script,
                    ScriptLocals* locals, TESQuest** target);
 void TESQuest_SetEnabled(TESQuest* target, bool needsUpdate);
 
-bool Script_StopQuestFunction(const ScriptParameter* apParameters, const char* apCompiledParams,
+bool Script_StopQuestFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                    TESQuest* apRefObject, TESQuest* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, double*, unsigned int& auiOffset)
 {
@@ -8368,20 +8368,20 @@ bool Script_GetShouldHelp(void* apParameters, void* apCompiledParams, void* apRe
 
 // @f4 0x1404f90f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:6598
 namespace ns_Script_IsHostileToActorFunction {
-struct QueryContext;
+struct SCRIPT_PARAMETER;
 struct QueryTarget;
 struct QuerySource;
 struct QueryResult;
 struct QueryFilter;
 
 
-bool Script_ParseParameters(QueryContext* context, QueryTarget* target, void* options, QuerySource* source, void* first,
+bool Script_ParseParameters(SCRIPT_PARAMETER* context, QueryTarget* target, void* options, QuerySource* source, void* first,
                    void* second, void* third, QueryResult** result);
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* request, QuerySource* source);
 bool Script_IsHostileToActorConditionFunction(ConditionCheckParams* request, QueryResult* result, void* reserved, QueryFilter* filter);
 
 // Resolves the query and, when it succeeds, runs a request for the resolved result.
-bool Script_IsHostileToActorFunction(QueryContext* apParameters, QueryTarget* apCompiledParams, QuerySource* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+bool Script_IsHostileToActorFunction(SCRIPT_PARAMETER* apParameters, QueryTarget* apCompiledParams, QuerySource* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, QueryFilter* afReturnValue, void* auiOffset)
 {
     QueryResult* pactor = 0;
@@ -8769,20 +8769,20 @@ bool Script_GetInFaction(void* apParameters, void* apCompiledParams, void* apRef
 
 // @f4 0x1404f97d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:6923
 namespace ns_Script_GetIsID {
-struct ConditionParameters;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct ConditionSource;
 struct ConditionState;
 
 
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, ObjectReference* subject);
-bool Script_ParseParameters(const ConditionParameters* parameters, const uint8_t* script,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* script,
     uint32_t* cursor, ObjectReference* subject, ConditionSource* source,
     ConditionState* state, ObjectReference** references, ObjectReference** target);
 bool Script_GetIsIDConditionFunction(ConditionCheckParams* context, ObjectReference* target,
     uint32_t flags, float* result);
 
-bool Script_GetIsID(const ConditionParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_GetIsID(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ConditionSource* apContainer, ConditionState* apScript,
     ObjectReference** apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
@@ -9120,7 +9120,7 @@ bool Script_SetFactionReaction(void* apParameters, void* apCompiledParams, void*
 
 // @f4 0x1404f9f30  shared/tesforms/gameplay/TESScriptFunctions.cpp:7314
 namespace ns_Script_ModFactionReaction {
-struct ScriptCommand;
+struct SCRIPT_PARAMETER;
 struct ScriptContext;
 struct ScriptObject;
 struct ScriptState;
@@ -9130,12 +9130,12 @@ struct ScriptRunner;
 struct Target;
 struct Source;
 
-bool Script_ParseParameters(ScriptCommand* command, ScriptContext* context, ScriptRunner* runner,
+bool Script_ParseParameters(SCRIPT_PARAMETER* command, ScriptContext* context, ScriptRunner* runner,
                    ScriptObject* object, ScriptState* state, ScriptLocals* locals,
                    ScriptArguments* arguments, Target** target, Source** source, uint32_t* count);
 void TESFaction_ModFactionReaction(Target* target, Source* source, uint32_t count);
 
-bool Script_ModFactionReaction(ScriptCommand* apParameters, ScriptContext* apCompiledParams, ScriptObject* apRefObject,
+bool Script_ModFactionReaction(SCRIPT_PARAMETER* apParameters, ScriptContext* apCompiledParams, ScriptObject* apRefObject,
                    ScriptState* apContainer, ScriptLocals* apScript, ScriptArguments* apScriptLocals,
                    uint32_t* afReturnValue, ScriptRunner* auiOffset)
 {
@@ -10707,7 +10707,7 @@ uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams,
 
 // @f4 0x1404faf70  shared/tesforms/gameplay/TESScriptFunctions.cpp:15939
 namespace ns_Script_SendAssaultAlarmFunction {
-struct ScriptParam;
+struct SCRIPT_PARAMETER;
 struct TESForm;
 struct TESObjectREFR;
 struct Actor;
@@ -10760,7 +10760,7 @@ struct ObjectRefHandle {
     uint32_t iBits;
 };
 
-extern "C" bool Script_ParseParameters(const ScriptParam* paramInfo,
+extern "C" bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo,
                               const char* scriptData,
                               uint32_t& opcodeOffsetPtr,
                               TESObjectREFR* thisObj,
@@ -10781,7 +10781,7 @@ extern "C" Actor* pPlayer;
 extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // Script command execute handler  // src: reasoned
-bool Script_SendAssaultAlarmFunction(const ScriptParam* apParameters,
+bool Script_SendAssaultAlarmFunction(const SCRIPT_PARAMETER* apParameters,
                    const char* apCompiledParams,
                    TESObjectREFR* thisObj,
                    TESObjectREFR* apContainer,
@@ -11056,21 +11056,20 @@ uint8_t Script_StopLookFunction(uint64_t apParameters, uint64_t apCompiledParams
 namespace ns_Script_CheckFlagFunction {
 uint64_t ScriptLocals_CheckActionFlag(uint64_t, uint64_t, uint32_t);
 
-uint64_t Script_CheckFlagFunction(uint64_t aiFlag, uint64_t apRefObject, uint64_t apActionForm, uint64_t apScriptLocals, uint64_t afReturnValue)
+void Script_CheckFlagFunction(uint64_t aiFlag, uint64_t apRefObject, uint64_t apActionForm, uint64_t apScriptLocals, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apRefObject == 0) {
-        return apActionForm;
+        return;
     }
     if (apScriptLocals == 0) {
-        return apActionForm;
+        return;
     }
     const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, apActionForm, static_cast<uint32_t>(aiFlag));
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
-    return callResult1;
 }
 }   // namespace ns_Script_CheckFlagFunction
 
@@ -11652,20 +11651,20 @@ char CheckRuntimeFlagAsFloat(void* apParameters, void* apCompiledParams, __int64
 
 // @f4 0x1404fc2f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:8132
 namespace ns_Script_ActorOnEquipFunction {
-struct ConditionParameters;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct ConditionSource;
 struct ConditionState;
-struct ReferenceList;
+struct ScriptLocals;
 
-bool Script_ParseParameters(const ConditionParameters* parameters, const uint8_t* script,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* script,
     uint32_t* cursor, ObjectReference* subject, ConditionSource* source,
-    ConditionState* state, ReferenceList* references, ObjectReference** target);
-bool ScriptLocals_CheckActionFlag(ReferenceList* references, ObjectReference* target, uint32_t flags);
+    ConditionState* state, ScriptLocals* references, ObjectReference** target);
+bool ScriptLocals_CheckActionFlag(ScriptLocals* references, ObjectReference* target, uint32_t flags);
 
-bool Script_ActorOnEquipFunction(const ConditionParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_ActorOnEquipFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ConditionSource* apContainer, ConditionState* apScript,
-    ReferenceList* apScriptLocals, float* afReturnValue, unsigned int& auiOffset)
+    ScriptLocals* apScriptLocals, float* afReturnValue, unsigned int& auiOffset)
 {
     ObjectReference* pObject = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pObject))
@@ -12408,7 +12407,7 @@ void Script_GetPlayerWalkawayFunction(void* apParameters, void* apCompiledParams
 // @f4 0x1404fd2b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:6290
 namespace ns_Script_CompleteQuestFunction {
 class ScriptLocals;
-struct ScriptVM;
+struct SCRIPT_PARAMETER;
 struct StackFrame;
 struct ScriptObject;
 struct CallTarget;
@@ -12416,12 +12415,12 @@ struct CallArgs;
 struct CallResult;
 struct CreatedObject;
 
-bool Script_ParseParameters(ScriptVM* vm, StackFrame* frame, CallTarget* target, ScriptObject* object, CallArgs* args,
+bool Script_ParseParameters(SCRIPT_PARAMETER* vm, StackFrame* frame, CallTarget* target, ScriptObject* object, CallArgs* args,
                    CallResult* result, void* callback, CreatedObject** created);
 void TESQuest_SetCompleted(CreatedObject* created, bool release);
 
 // Dispatches the call; on success releases the object it created, if any.
-bool Script_CompleteQuestFunction(ScriptVM* apParameters, StackFrame* apCompiledParams, ScriptObject* apRefObject, CallArgs* apContainer, CallResult* apScript, ScriptLocals* apScriptLocals,
+bool Script_CompleteQuestFunction(SCRIPT_PARAMETER* apParameters, StackFrame* apCompiledParams, ScriptObject* apRefObject, CallArgs* apContainer, CallResult* apScript, ScriptLocals* apScriptLocals,
                    uint32_t afReturnValue, CallTarget* auiOffset)
 {
     CreatedObject* pQuest = 0;
@@ -13690,7 +13689,7 @@ namespace ns_Script_SetPCExpelledFunction {
 
 
 // stand-in: the object TESObjectCELL_GetOwner runs on
-class FactionStateHolder {
+class TESObjectCELL {
 public:
     void TESObjectCELL_GetOwner();               // refreshes after a faction change
 };
@@ -13698,7 +13697,7 @@ public:
 // stand-in: the singleton at pPlayer
 struct FactionManager {
     uint8_t pad00[0xb8];
-    FactionStateHolder* m_b8;           // b8
+    TESObjectCELL* m_b8;           // b8
 };
 
 extern FactionManager* pPlayer;
@@ -13717,7 +13716,7 @@ bool Cmd_SetPCExpelled_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (pfaction) {
         if (ivalue) {
             pfaction->SetFlag(4, true);
-            FactionStateHolder* pcell = pPlayer->m_b8;
+            TESObjectCELL* pcell = pPlayer->m_b8;
             if (pcell) {
                 pcell->TESObjectCELL_GetOwner();
                 return true;
@@ -13830,17 +13829,17 @@ unsigned char Script_GetPlayerEnemyofFactionFunction(unsigned __int64 apParamete
 
 // @f4 0x1404ff100  shared/tesforms/gameplay/TESScriptFunctions.cpp:10474
 namespace ns_Script_SetPlayerEnemyofFactionFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct ObjectReference;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
                   uint32_t* offset, ObjectReference* reference, ObjectReference* owner,
                   Script* script, ScriptLocals* locals, ...);
 void TESFaction_SetPCAnEnemy(ObjectReference* reference, bool disabled, bool update);
 
-bool Script_SetPlayerEnemyofFactionFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetPlayerEnemyofFactionFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                   ObjectReference* apRefObject, ObjectReference* apContainer,
                   Script* apScript, ScriptLocals* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -13896,15 +13895,15 @@ bool Script_GetPCFactionAttackFunction(const ScriptParameter* apParameters, cons
 namespace ns_Script_SetPCFactionAttackFunction {
 struct Script;
 struct ScriptEventList;
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct WorldReference;
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const char* arguments,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* arguments,
                  uint32_t* offset, WorldReference* reference, WorldReference* callingReference,
                  Script* script, ScriptEventList* events, WorldReference** target, uint32_t* enabled);
 void TESFaction_SetFlag(WorldReference* target, uint32_t flags, bool enabled);
 
-bool Script_SetPCFactionAttackFunction(const ScriptParameters* apParameters, const char* apCompiledParams,
+bool Script_SetPCFactionAttackFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                   WorldReference* apRefObject, WorldReference* apContainer,
                   Script* apScript, ScriptEventList* apScriptLocals, double*, unsigned int& auiOffset)
 {
@@ -14008,7 +14007,7 @@ bool Cmd_GetActionRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 
 // @f4 0x1404ff430  shared/tesforms/gameplay/TESScriptFunctions.cpp:10618
 namespace ns_Script_GetSelfFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct ScriptBytecode;
 struct ScriptContext;
 struct ScriptExecutionState;
@@ -14043,7 +14042,7 @@ bool TESContainer_ContainerCanHoldType(uint8_t formType);
 void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 void ConsoleLog_PrintLine(ScriptLog* log, const char* format, ...);
 
-bool Script_GetSelfFunction(const ScriptParameters* apParameters, ScriptBytecode* apCompiledParams,
+bool Script_GetSelfFunction(const SCRIPT_PARAMETER* apParameters, ScriptBytecode* apCompiledParams,
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
                    ScriptContext* apScript, ScriptExecutionState* apScriptLocals, uint32_t* result,
                    unsigned int& auiOffset)
@@ -14902,7 +14901,7 @@ public:
     int32_t BGSOpenCloseForm_GetOpenState();            // the open state (1-2 opening or open, 3-4 closing or closed)
     void ActivateRef(TESObjectREFR* actionRef, TESForm* item, int32_t count, bool defaultProcessingOnly,
         bool fromScript, bool looping);  // activates the reference
-    bool SetLastFinishedSequence(const char* eventName);  // sends an animation graph event
+    void SetLastFinishedSequence(const char* eventName);  // sends an animation graph event
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x100 - 0x08];
@@ -14949,7 +14948,7 @@ bool Script_ShowClassMenu(const SCRIPT_PARAMETER* apParameters, const char* apCo
 
 // @f4 0x1405003e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:11281
 namespace ns_Script_ShowRaceMenu {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct TESForm;
 struct TESObjectREFR;
 struct PlayerCharacter;
@@ -14958,13 +14957,13 @@ struct ScriptLocals;
 
 extern PlayerCharacter* pPlayer;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
                   TESObjectREFR* subject, TESObjectREFR* containingReference, Script* script,
                   ScriptLocals* locals, ...);
 void LooksMenuUtils_ShowLooksMenu(TESObjectREFR* subject, uint32_t mode, TESObjectREFR* firstReference,
                   TESObjectREFR* secondReference, TESForm* appearancePreset);
 
-bool Script_ShowRaceMenu(const ScriptParameter* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_ShowRaceMenu(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
                    float*, unsigned int& auiOffset)
 {
@@ -14992,7 +14991,7 @@ bool Script_ShowNameMenu(const SCRIPT_PARAMETER* apParameters, const char* apCom
 
 // @f4 0x140500490  shared/tesforms/gameplay/TESScriptFunctions.cpp:11345
 namespace ns_Script_ShowBarterMenu {
-struct ParameterInfo;
+struct SCRIPT_PARAMETER;
 class Script;
 struct ScriptEventList;
 class TESBoundObject
@@ -15011,11 +15010,11 @@ struct TESObjectREFR
 struct Actor;
 
 extern TESObjectREFR* pPlayer;
-bool Script_ParseParameters(const ParameterInfo*, const void*, uint32_t*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptEventList*, uint32_t*);
+bool Script_ParseParameters(const SCRIPT_PARAMETER*, const void*, uint32_t*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptEventList*, uint32_t*);
 Actor* BGSTalkingActivator_GetTempRef(BGSTalkingActivator* activator);
 void BarterMenu_OpenBarterMenu(Actor* actor);
 
-bool Script_ShowBarterMenu(const ParameterInfo* apParameters, const void* apCompiledParams,
+bool Script_ShowBarterMenu(const SCRIPT_PARAMETER* apParameters, const void* apCompiledParams,
                    TESObjectREFR* subject, TESObjectREFR* apContainer,
                    Script* apScript, ScriptEventList* apScriptLocals, double*,
                    unsigned int& auiOffset)
@@ -15183,20 +15182,20 @@ bool Script_ShowSpellmakingMenu(const SCRIPT_PARAMETER* apParameters, const char
 
 // @f4 0x1405007b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:11667
 namespace ns_Script_SetGhostFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct ScriptLogger;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ScriptLogger* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-bool Script_ParseParameters(const ScriptParameter* parameters, const char* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* bytecode,
                    uint32_t* offset, TESObjectREFR* subject, TESObjectREFR* container,
                    Script* script, ScriptLocals* locals, int32_t* ghost);
 void Actor_SetGhost(Actor* actor, bool ghost);
 void ConsoleLog_PrintLine(ScriptLogger* logger, const char* format, ...);
 
-bool Script_SetGhostFunction(const ScriptParameter* apParameters, const char* apCompiledParams,
+bool Script_SetGhostFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float*, unsigned int& auiOffset)
 {

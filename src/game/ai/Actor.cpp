@@ -4785,7 +4785,7 @@ void* AIProcess_GetReplayDelayArray(Part* part)
 int AIProcess_GetReplayDelayArray(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7419,7 +7419,7 @@ void* AIProcess_GetCharController(Part* part)
 int AIProcess_GetCharController(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7789,7 +7789,7 @@ namespace ns_Actor_GetRagdollPenetrationUtil {
 struct Part;
 bool AIProcess_GetRagdollPenetrationUtil(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7860,7 +7860,7 @@ unsigned int Actor::CheckHighDetail()
 namespace ns_Actor_InitLastTimeProcessed {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7948,7 +7948,7 @@ extern "C" uint32_t Actor_GetCurrentProcessType(void* rcx)
 // @f4 0x140d73df0  game/ai/Actor.cpp:16576
 namespace ns_Actor_SetAlert {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -7970,7 +7970,7 @@ namespace ns_Actor_GetAlert {
 struct Part;
 bool AIProcess_GetAlert(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -8897,7 +8897,7 @@ int Actor::Actor_GetAnimationSex()
 
 // @f4 0x140d746a0  game/ai/Actor.cpp:2301
 namespace ns_Actor_IsAutoCalc {
-// Actor_IsAutoCalc: calls virtual function 76 of the object held at +0xE0.
+// Actor_IsAutoCalc: calls IsAutoCalc of the object held at +0xE0.
 // src: reasoned (name unknown)
 class TESBoundObject {
 public:
@@ -11136,7 +11136,7 @@ bool Actor::GetKillQueued()
 // @f4 0x140d787a0  game/ai/Actor.cpp:13072
 namespace ns_Actor_SetKillQueued {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -11177,7 +11177,7 @@ bool Actor_GetRagdollInstant(Actor* self)
 // @f4 0x140d787f0  game/ai/Actor.cpp:13085
 namespace ns_Actor_SetRagdollInstant {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -16540,7 +16540,7 @@ extern "C" bool Actor_IsAlarmed(Actor* self)
 namespace ns_Actor_ClearProcessAcquireList {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -18155,11 +18155,11 @@ Actor* Actor_GetBiped(const Actor* self) { return (Actor*)((char*)self + 0x428);
 
 // @f4 0x140d88820  game/ai/Actor.cpp:36362
 namespace ns_Actor_SetBiped {
-struct ControlState;
+struct BipedAnim;
 
 struct BSTSmartPointer_BipedAnim
 {
-    ControlState* pPtr;
+    BipedAnim* pPtr;
 };
 
 struct Actor
@@ -18168,14 +18168,14 @@ struct Actor
     BSTSmartPointer_BipedAnim spBiped;
 };
 
-void BipedAnim_Revert(ControlState* state);
+void BipedAnim_Revert(BipedAnim* state);
 void DeferredDeleter_Add_BipedAnim(BSTSmartPointer_BipedAnim* state);
 BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BSTSmartPointer_BipedAnim* target, const BSTSmartPointer_BipedAnim* source);
 
 void Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
 {
     BSTSmartPointer_BipedAnim& active = controller->spBiped;
-    ControlState* previous = active.pPtr;
+    BipedAnim* previous = active.pPtr;
     if (previous && previous != aspBiped->pPtr)
     {
         BipedAnim_Revert(previous);
@@ -20504,7 +20504,7 @@ namespace ns_Actor_GetCommandState {
 struct Part;
 bool AIProcess_GetCommandState(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -20526,7 +20526,7 @@ namespace ns_Actor_GetCommandWorkshopState {
 struct Part;
 bool AIProcess_GetCommandWorkShopState(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -21020,7 +21020,7 @@ public:
     virtual NiAVObject * Get3D() const;
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern TES* tes;
 extern PlayerCharacter* pPlayer;
@@ -21353,7 +21353,7 @@ bool Actor::Get3DUpdateFlag() const
 // @f4 0x140d8e250  game/ai/Actor.cpp:11209
 namespace ns_Actor_Set3DUpdateFlag {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -21372,7 +21372,7 @@ void Actor_Set3DUpdateFlag(Actor* owner)
 // @f4 0x140d8e270  game/ai/Actor.cpp:11217
 namespace ns_Actor_ClearAll3DUpdateFlags {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -24633,7 +24633,7 @@ namespace ns_Actor_GetSequencer {
 struct Part;
 int AIProcess_GetAnimationSequencer(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -26408,7 +26408,7 @@ namespace ns_Actor_IsContinuingPackageforPC {
 struct Part;
 bool AIProcess_ContinuingPackageforPC(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -26429,7 +26429,7 @@ bool Actor::Actor_IsContinuingPackageforPC()
 namespace ns_Actor_SetIsContinuingPackage {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -28495,7 +28495,7 @@ void Actor_UseSkill()
 // @f4 0x140da2170  game/ai/Actor.cpp:19446
 namespace ns_Actor_AddDynamicIdleCRC {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -28514,7 +28514,7 @@ void Actor_AddDynamicIdleCRC(Actor* owner)
 // @f4 0x140da2190  game/ai/Actor.cpp:19455
 namespace ns_Actor_GetPreviousDynamicIdleCRCS {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -30109,7 +30109,7 @@ void Actor::SetEquipStateLocked(TESBoundObject* apObject, bool abLock)
 namespace ns_Actor_AddFaction {
 struct ExtraDataList;
 struct ExtraInventory;
-struct InventoryItem;
+struct TESFaction;
 
 struct TESActorBaseData
 {
@@ -30153,17 +30153,17 @@ struct Actor
         return *reinterpret_cast<ExtraDataList**>(storage + ExtraListOffset);
     }
 
-    void Actor_AddFaction(InventoryItem* item, int flags);
+    void Actor_AddFaction(TESFaction* item, int flags);
 };
 
 bool TESActorBaseData_GetUsesLeveledTemplate(TESActorBaseData* inventory, int32_t index);
-void TESActorBaseData_SetFactionRank(TESActorBaseData* inventory, InventoryItem* item, uint8_t option);
+void TESActorBaseData_SetFactionRank(TESActorBaseData* inventory, TESFaction* item, uint8_t option);
 ExtraInventory* ExtraDataList_GetFactionChangesExtra(ExtraDataList* list);
 void ExtraDataList_AddFactionChangesExtra(ExtraDataList* list);
-void ExtraFactionChanges_AddToFaction(ExtraInventory* inventory, InventoryItem* item, uint32_t flags);
+void ExtraFactionChanges_AddToFaction(ExtraInventory* inventory, TESFaction* item, uint32_t flags);
 void Actor_UpdateCachedFactionData(Actor* reference);
 
-void Actor::Actor_AddFaction(InventoryItem* apFaction, int aiRank)
+void Actor::Actor_AddFaction(TESFaction* apFaction, int aiRank)
 {
     InventoryOwner* pnpc = GetOwner();
     if (pnpc->GetInventory()->UsesBaseStorage() &&
@@ -31031,7 +31031,7 @@ uint64_t Actor_GetPerkRank(Actor* self, uint64_t apPerk)
 namespace ns_Actor_AddPerkEntry {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -31052,7 +31052,7 @@ void Actor::AddPerkEntry()
 namespace ns_Actor_RemovePerkEntry {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;

@@ -153,14 +153,14 @@ bool XGameSetting_lambda_4a016c36_helper_func_cdecl(void** aHandle)
 
 // @f4 0x140254f80  bsmain/Setting.h:210
 namespace ns_Setting_operator_assign_float {
-struct FloatHolder {
+struct Setting {
     void* unk00;
     float value;
 };
 
-void SettingHandlerMap_SettingUpdated(FloatHolder* self);
+void SettingHandlerMap_SettingUpdated(Setting* self);
 
-FloatHolder* Setting_operator_assign_float(FloatHolder* self, float afValue)
+Setting* Setting_operator_assign_float(Setting* self, float afValue)
 {
     self->value = afValue;
     SettingHandlerMap_SettingUpdated(self);
@@ -208,7 +208,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting(void) {
 
 // @f4 0x142b60b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting()
 {

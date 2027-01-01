@@ -24,6 +24,9 @@
 #include "layout/fl_geom_Vector3D.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x14222d770  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspathcommand.cpp:74
@@ -2887,18 +2890,24 @@ void Scaleform_GFx_AS3_ThunkFunc6_Func_GraphicsPath(
 
 // @f4 0x142237c50  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Graphics_5 {
-struct AS3Value {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t ValLo;
     uint64_t ValHi;
 };
+}
+}
+}
 
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
-CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Scaleform::GFx::AS3::Value* self, CheckResult* out, double& v);
 }
 
 struct Scaleform_GFx_AS3_VM {
@@ -2907,7 +2916,7 @@ struct Scaleform_GFx_AS3_VM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, AS3Value&, double, double, double);
+    void (*fn)(void*, Scaleform::GFx::AS3::Value&, double, double, double);
     int32_t adj;
 };
 
@@ -2915,15 +2924,15 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5;
 
 struct UnboxArgV0 {
     Scaleform_GFx_AS3_VM* vm;
-    AS3Value* result;
+    Scaleform::GFx::AS3::Value* result;
 
-    UnboxArgV0(Scaleform_GFx_AS3_VM& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(Scaleform_GFx_AS3_VM& v, Scaleform::GFx::AS3::Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
+    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -2935,7 +2944,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
+    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.HandleException && argc > 1) {
             CheckResult cr;
@@ -2947,7 +2956,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.HandleException && argc > 2) {
             CheckResult cr;
@@ -2961,9 +2970,9 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_display(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Scaleform::GFx::AS3::Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
     double d3 = Scaleform_GFx_NumberUtil_NaN();
@@ -3215,7 +3224,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4)(Value& result, double first, double second);
 
@@ -3251,7 +3266,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_4(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_4(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -3485,7 +3500,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5)(Value& result, double first, double second);
 
@@ -3521,7 +3542,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_5(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_5(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -3578,7 +3599,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6)(Value& result, double first, double second);
 
@@ -3614,7 +3641,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_6(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_6(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -3761,7 +3788,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7)(Value& result, double first, double second);
 
@@ -3797,7 +3830,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_7(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_7(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -5209,7 +5242,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15)(Value& result, double first, double second);
 
@@ -5245,7 +5284,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_15(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_15(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -5501,7 +5540,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16)(Value& result, double first, double second);
 
@@ -5537,7 +5582,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_16(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_16(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -18374,14 +18419,14 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_ctor(AVM1Movie* apAr
 
 // @f4 0x1422469b0  Scaleform/gfx/as3/obj/display/as3_obj_display_avm1movie.cpp:37
 // Base constructor of the object.
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject* object);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject* object, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_ctor(ConstructedObject* object)
+ConstructedObject* Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_ctor(ConstructedObject* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(object);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_vftable;
     return object;
 }
@@ -18419,11 +18464,11 @@ struct ActionScriptVersion
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor(ActionScriptVersion* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor(ActionScriptVersion* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_vftable;
     apArg1->ACTIONSCRIPT2 = 2;
     apArg1->ACTIONSCRIPT3 = 3;
@@ -18479,11 +18524,11 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Bitmap_ctor(Bitmap* apArg1)
 
 // @f4 0x142246aa0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:54
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_display_Bitmap_vftable[];
-extern void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void);
+extern void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(uint64_t *, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Instances_fl_display_Bitmap_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Instances_fl_display_Bitmap_ctor(uint64_t *self, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor();
+  Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_display_Bitmap_vftable);
   self[0xe] = 0;
   *(uint32_t *)(self + 0xf) = 0;
@@ -18600,11 +18645,11 @@ struct BitmapDataChannel
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_ctor(BitmapDataChannel* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_ctor(BitmapDataChannel* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_vftable;
     apArg1->ALPHA = 8;
     apArg1->BLUE = 4;
@@ -19903,7 +19948,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Loader_ctor(Loader* apArg1)
 // @f4 0x142247750  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:73
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_ctor {
 struct ConstructedObject;
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Instances_fl_display_Loader_vftable;
 
@@ -19920,9 +19965,9 @@ struct Loader {
     uint64_t pContentLoaderInfo;
 };
 
-Loader* Scaleform_GFx_AS3_Instances_fl_display_Loader_ctor(Loader* object)
+Loader* Scaleform_GFx_AS3_Instances_fl_display_Loader_ctor(Loader* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object, t);
     uint64_t zero = 0;
     const void** vtableSlot = &object->vtable;
     object->pContextMenu = zero;
@@ -19962,11 +20007,11 @@ struct LoaderInfo
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_ctor(LoaderInfo* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_ctor(LoaderInfo* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_vftable;
     return apArg1;
 }
@@ -20098,11 +20143,11 @@ struct MorphShape
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_MorphShape_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_MorphShape_ctor(MorphShape* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_display_MorphShape_ctor(MorphShape* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_display_MorphShape_vftable;
     return apArg1;
 }
@@ -20169,11 +20214,11 @@ struct MovieClip
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_MovieClip_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_ctor(MovieClip* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_ctor(MovieClip* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->pContextMenu = 0;
     apArg1->pGraphics = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_MovieClip_vftable;
@@ -20257,11 +20302,11 @@ struct SWFVersion
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_ctor(SWFVersion* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_ctor(SWFVersion* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_vftable;
     apArg1->FLASH1 = 1;
     apArg1->FLASH2 = 2;
@@ -20501,11 +20546,11 @@ struct SimpleButton
 };
 
 extern bool Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_ctor(SimpleButton* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_ctor(SimpleButton* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->pContextMenu = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_vftable;
     apArg1->m78 = 0;
@@ -20599,7 +20644,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Sprite_ctor(Sprite* apArg1)
 // @f4 0x142247db0  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:75
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_ctor {
 struct ConstructedObject;
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Instances_fl_display_Sprite_vftable;
 
@@ -20616,9 +20661,9 @@ struct Sprite {
     uint64_t pGraphics;
 };
 
-Sprite* Scaleform_GFx_AS3_Instances_fl_display_Sprite_ctor(Sprite* object)
+Sprite* Scaleform_GFx_AS3_Instances_fl_display_Sprite_ctor(Sprite* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object, t);
     uint64_t zero = 0;
     const void** vtableSlot = &object->vtable;
     object->pContextMenu = zero;
@@ -20661,11 +20706,11 @@ struct Stage
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_Stage_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_Stage_ctor(Stage* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_Stage_ctor(Stage* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_Stage_vftable;
     return apArg1;
 }

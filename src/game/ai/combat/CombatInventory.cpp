@@ -19,7 +19,6 @@
 #include <stddef.h>
 #include "shared/ArrayCount.h"
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/Collector.h"
 #include "shared/CountedList.h"
 #include "shared/EntryFilter.h"
@@ -48,8 +47,6 @@
 #include "shared/RefCountedObject.h"
 #include "shared/ScatterEntry.h"
 #include "BSPointerHandle.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "fields/CombatInventory.h"
@@ -79,6 +76,8 @@
 #include "layout/NiPointer_CombatInventoryItem.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTScatterTable.h"
+#include "BSTSet.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct FindEquippedItemFunctor;
@@ -1780,9 +1779,9 @@ float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategor
 
 // @f4 0x14103f190  game/ai/combat/CombatInventory.cpp:1545
 namespace ns_CombatInventory_CalculateCurrentMaximumRanges {
-struct TimingSource
+struct CombatInventoryItem
 {
-    typedef float (*ReadTime)(TimingSource*);
+    typedef float (*ReadTime)(CombatInventoryItem*);
     static const size_t CurrentTimeSlot = 0x30 / sizeof(ReadTime);
     const ReadTime* vtable;
 
@@ -1797,12 +1796,12 @@ struct CombatInventory
     void CombatInventory_CalculateCurrentMaximumRanges(int32_t trackIndex, float* currentTime, float* limit);
 };
 
-TimingSource* CombatInventory_FindCurrentMaximumRangeItem(CombatInventory* manager, int32_t trackIndex);
-float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* manager, TimingSource* source);
+CombatInventoryItem* CombatInventory_FindCurrentMaximumRangeItem(CombatInventory* manager, int32_t trackIndex);
+float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* manager, CombatInventoryItem* source);
 
 void CombatInventory::CombatInventory_CalculateCurrentMaximumRanges(int32_t aeCategory, float* arfMaximumRange, float* arfMaximumOptimalRange)
 {
-    TimingSource* pitem = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
+    CombatInventoryItem* pitem = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
     const float fallbackTime = 0.0f;
     *arfMaximumRange = pitem ? pitem->GetCurrentTime() : fallbackTime;
     *arfMaximumOptimalRange = pitem ? CombatInventory_CalculateModifiedOptimalRange(this, pitem) : fallbackTime;
@@ -1816,11 +1815,11 @@ struct FoundFloatObject {
     float fScore;   // 20
 };
 
-class FoundFloatKey;
-FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(FoundFloatKey* key);   // finds the object
+class CombatInventory;
+FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(CombatInventory* key);   // finds the object
 
 // src: PDB 1.10.155 (name). Returns the found object's +0x20 float, or 0 when there is none.
-float CombatInventory_GetMaximumScore(FoundFloatKey* key)
+float CombatInventory_GetMaximumScore(CombatInventory* key)
 {
     FoundFloatObject* pbestItem = CombatInventory_FindCurrentMaximumScoreItem(key);
     return pbestItem ? pbestItem->fScore : 0.0f;
@@ -2557,17 +2556,17 @@ struct BGSInventoryItem
     bool BGSInventoryItem_IsQuestObject(int depth);
 };
 
-struct ItemTarget;
+struct BGSObjectInstance;
 
 struct CombatInventory
 {
-    bool CombatInventory_AddItem_BGSObjectInstance(ItemTarget* target);
-    void CombatInventory_StoreItemData(ItemTarget* target, BGSInventoryItem* item);
-    bool CombatInventory_AddInventoryItem(ItemTarget* target, BGSInventoryItem* item);
+    bool CombatInventory_AddItem_BGSObjectInstance(BGSObjectInstance* target);
+    void CombatInventory_StoreItemData(BGSObjectInstance* target, BGSInventoryItem* item);
+    bool CombatInventory_AddInventoryItem(BGSObjectInstance* target, BGSInventoryItem* item);
 };
 
 // Rejects potions that fail the instance test, then hands the item on when the target accepts it.
-bool CombatInventory::CombatInventory_AddInventoryItem(ItemTarget* arItem, BGSInventoryItem* arInventoryItem)
+bool CombatInventory::CombatInventory_AddInventoryItem(BGSObjectInstance* arItem, BGSInventoryItem* arInventoryItem)
 {
     bool result = false;
     if (arInventoryItem->pObject->cFormType != 0x30 || !arInventoryItem->BGSInventoryItem_IsQuestObject(0))
@@ -3344,23 +3343,23 @@ unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int
 
 // @f4 0x141042750  game/ai/combat/CombatInventory.cpp:973
 namespace ns_CombatInventory_AddScroll {
-struct EvaluationContext;
-struct SourceRecord;
-struct ConditionList;
-struct EvaluationEntry;
+struct CombatInventory;
+struct ScrollItem;
+struct BGSEquipSlot;
+struct CombatInventoryItemMagic;
 
-ConditionList* BGSEquipType_GetEquipSlotForForm(SourceRecord* source, const char* name);
-bool CombatInventory_CheckSlot(EvaluationContext* context, ConditionList* conditions);
-EvaluationEntry* CombatInventory_CreateMagicInventoryItem(EvaluationContext* context, uint32_t kind,
-                                SourceRecord* subject, SourceRecord* source);
-bool CombatInventory_AddItem_CombatInventoryItem(EvaluationContext* context, EvaluationEntry* entry, ConditionList* conditions);
+BGSEquipSlot* BGSEquipType_GetEquipSlotForForm(ScrollItem* source, const char* name);
+bool CombatInventory_CheckSlot(CombatInventory* context, BGSEquipSlot* conditions);
+CombatInventoryItemMagic* CombatInventory_CreateMagicInventoryItem(CombatInventory* context, uint32_t kind,
+                                ScrollItem* subject, ScrollItem* source);
+bool CombatInventory_AddItem_CombatInventoryItem(CombatInventory* context, CombatInventoryItemMagic* entry, BGSEquipSlot* conditions);
 
-bool CombatInventory_AddScroll(EvaluationContext* context, SourceRecord* apScroll)
+bool CombatInventory_AddScroll(CombatInventory* context, ScrollItem* apScroll)
 {
-    ConditionList* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
+    BGSEquipSlot* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
     if (CombatInventory_CheckSlot(context, pslot))
     {
-        EvaluationEntry* pitem = CombatInventory_CreateMagicInventoryItem(context, CombatInventoryItem::SCROLL, apScroll, apScroll);
+        CombatInventoryItemMagic* pitem = CombatInventory_CreateMagicInventoryItem(context, CombatInventoryItem::SCROLL, apScroll, apScroll);
         return CombatInventory_AddItem_CombatInventoryItem(context, pitem, pslot);
     }
     return false;
@@ -7124,7 +7123,7 @@ void BSCRC32_GenerateCRC(uint32_t* out, void* key, uint32_t seed, uint32_t flags
 bool BSTScatterTableKernel_SetAt_BGSObjectInstance_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BSTScatterTableBase* self, void* entries, uint32_t hash, void* key, void* a, void* b);
 void BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy(BSTScatterTableBase* self);
 
-void BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTScatterTableKernel(BSTScatterTableBase* self, void* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTScatterTableKernel(BSTScatterTableBase* self, void* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t tmp;
     BSCRC32_GenerateCRC(&tmp, aKey, 0x10, 0);
@@ -7134,6 +7133,7 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTSca
         BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy(self);
         bresult = BSTScatterTableKernel_SetAt_BGSObjectInstance_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(self, self->pTable, hash, aKey, aValue, arPreviousValue);
     }
+    return bresult;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
@@ -7508,11 +7508,11 @@ void* BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x141049980  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor {
-void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis);
+void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor(void* apThis)
+void* BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSObjectInstance(apThis);
+	BSTScatterTableBase_ctor_BGSObjectInstance(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor
@@ -7592,17 +7592,24 @@ Object* BSTHashMapBase_ctor_BGSObjectInstance(Object* object, Source* aRhs)
 
 // @f4 0x141049a80  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BGSObjectInstance {
-void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis);
+void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis)
+void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSObjectInstance(apThis);
+	BSTScatterTableBase_ctor_BGSObjectInstance(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BGSObjectInstance
 
 // @f4 0x141049ae0  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_BGSObjectInstance {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -7801,11 +7808,11 @@ Object* BSTScatterTableEntry_ctor_BGSObjectInstance_BSTSetKeyValuePolicy(Object*
 
 // @f4 0x141049da0  bscore/bstset.h:29
 namespace ns_BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor {
-void BGSObjectInstance_ctor(void* apThis);
+void BGSObjectInstance_ctor(void* apThis, const BGSObjectInstance&);
 
-void* BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor(void* apThis)
+void* BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor(void* apThis, const BGSObjectInstance& arKey, const BGSObjectInstance&)
 {
-	BGSObjectInstance_ctor(apThis);
+	BGSObjectInstance_ctor(apThis, arKey);
 	return apThis;
 }
 }   // namespace ns_BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor
@@ -8924,46 +8931,10 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048_Allocate(BSTArrayA
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048_Allocate
 
 // @f4 0x14104af30  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14104af80  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTSetKeyValuePolicy {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectInstance_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x14104b090  game/ai/combat/CombatInventoryItem.h:52
 namespace ns_CombatInventoryItemSlot_CheckRequiredSlots {
@@ -9233,42 +9204,19 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048::BSTArrayAllocator
 
 // @f4 0x14104b460  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_uint(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSObjectInstance, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14104b4a0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x14104b4f0  game/ai/combat/CombatInventory.h:98
 namespace ns_CombatInventoryItemDataMap_DecrementCount {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class TESBoundObject;
 
 class BGSObjectInstance {
@@ -9803,16 +9751,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_BSTSetKeyValuePolicy
 
 // @f4 0x14104bd00  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash {
-void BSCRC32_GenerateCRC(uint32_t* result, void* argument, uint32_t a, uint32_t b);
-
-uint32_t BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash(void* self, void* aKey)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aKey, 0x10, 0);
-    return result;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSObjectInstance_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSObjectInstance>::Hash(const BGSObjectInstance&) const;
 
 // @f4 0x14104bdc0  bscore/BSTArray.inl:1486
 template bool BSTArray<CombatInventoryItem*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
@@ -11507,7 +11446,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bea570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventory {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventory()
 {
@@ -11516,7 +11455,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInven
 
 // @f4 0x142bea580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventory {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventory()
 {
@@ -11525,7 +11464,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInvent
 
 // @f4 0x142bea590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory()
 {
@@ -11533,7 +11472,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory
 
 // @f4 0x142bea5a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventory()
 {

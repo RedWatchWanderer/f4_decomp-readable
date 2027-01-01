@@ -12,7 +12,7 @@
 
 // @f4 0x141c251b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:145
 // The helper initializes the destination object before its slot is copied.  src: reasoned name from call graph
-extern "C" void NiBlendInterpolator_CopyMembers(void* destination, void* source);
+extern "C" void NiBlendInterpolator_CopyMembers(void* destination, void* source, NiCloningProcess&);
 
 // Both arguments point at objects carrying a 32-bit slot at offset 0x48.
 struct SlotHolder {
@@ -21,8 +21,8 @@ struct SlotHolder {
 };
 
 // Copies the slot from the source object into the destination object.
-void NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* pkDest) {
-    NiBlendInterpolator_CopyMembers(source, pkDest);
+void NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* pkDest, NiCloningProcess& kCloning) {
+    NiBlendInterpolator_CopyMembers(source, pkDest, kCloning);
     int value = source->slot;
     pkDest->slot = value;
 }
@@ -231,7 +231,7 @@ NiBlendFloatInterpolator* NiBlendFloatInterpolator_ctor(NiBlendFloatInterpolator
 }
 
 // @f4 0x141c254b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:43
-// NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
+// NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls IsFloatValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -288,16 +288,16 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsFloatValueSupported();
+    return a_object->IsFloatValueSupported();
 }
 
 // @f4 0x141c256d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:155
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendFloatInterpolator::Create
 void NiBlendFloatInterpolator_CreateObject();
 
 void CreateNS_NiBlendFloatInterpolator_Create(void)

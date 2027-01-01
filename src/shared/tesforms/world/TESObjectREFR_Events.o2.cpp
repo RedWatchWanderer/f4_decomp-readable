@@ -10445,7 +10445,7 @@ BSTEventSource_TESHitEvent* QSource_TESHitEvent()
 // @f4 0x140444710  bssystem/BSStorage.h:177
 // A source object whose virtual reader fills a caller-supplied buffer and
 // returns zero on success.
-struct DataSource {
+struct BSStorage {
     virtual int first() = 0;
     virtual int second() = 0;
     virtual int third() = 0;
@@ -10454,7 +10454,7 @@ struct DataSource {
 };
 
 // BSStorage_Read_unsigned_short: read a 16-bit value from the source into *arkValue.
-int BSStorage_Read_unsigned_short(DataSource* source, uint16_t* arkValue) {
+int BSStorage_Read_unsigned_short(BSStorage* source, uint16_t* arkValue) {
     uint16_t value;
     int eresult = source->read(2, &value);
     if (eresult == BSStorageDefs::NONE)

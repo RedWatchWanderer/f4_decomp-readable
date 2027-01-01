@@ -87,7 +87,7 @@ template Rect<float> ComputeBoundsFillAndStrokes<Matrix2x4<float> >(const ShapeD
 // @f4 0x1421d1000  Scaleform/render/render_boundbox.h:314
 namespace ns_Scaleform_Render_ComputeBoundsFillAndStrokesSimplified {
 struct ShapeDataInterface;
-struct Object2;
+struct Scaleform_Render_ShapeDataInterface;
 
 struct ShapeDataInterface
 {
@@ -97,7 +97,7 @@ struct ShapeDataInterface
     unsigned int y2; // +0xc
 };
 
-struct Object2
+struct Scaleform_Render_ShapeDataInterface
 {
     virtual void vf0();
     virtual void IsEmpty();
@@ -112,7 +112,7 @@ struct Object2
 void Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(void*, void*, ShapeDataInterface*);
 void Scaleform_Render_ExpandBoundsToStrokesSimplified(void*, void*, void*);
 
-void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface* apArg1, Object2* shape, void* trans)
+void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface* apArg1, Scaleform_Render_ShapeDataInterface* shape, void* trans)
 {
     apArg1->x1 = 0x7149f2ca;
     apArg1->y1 = 0x7149f2ca;
@@ -4256,9 +4256,9 @@ struct ShapeDataInterface
 };
 
 
-void Scaleform_Render_MorphInterpolator_GetStrokeStyleCount(MorphInterpolator* apArg1)
+unsigned int Scaleform_Render_MorphInterpolator_GetStrokeStyleCount(MorphInterpolator* apArg1)
 {
-    apArg1->pShapeData->GetStrokeStyleCount();
+    return apArg1->pShapeData->GetStrokeStyleCount();
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyleCount
 
@@ -4271,7 +4271,7 @@ struct ShapeMeshProvider
 {
     uint8_t pad0[0x58];
     ShapeDataInterface* pShapeData; // +0x58
-    void GetStrokeStyleCount();
+    unsigned int GetStrokeStyleCount();
 };
 
 struct ShapeDataInterface
@@ -4283,9 +4283,9 @@ struct ShapeDataInterface
 };
 
 
-void ShapeMeshProvider::GetStrokeStyleCount()
+unsigned int ShapeMeshProvider::GetStrokeStyleCount()
 {
-    pShapeData->GetStrokeStyleCount();
+    return pShapeData->GetStrokeStyleCount();
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount
 

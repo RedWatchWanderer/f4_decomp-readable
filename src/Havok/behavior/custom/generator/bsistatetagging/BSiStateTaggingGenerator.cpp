@@ -339,7 +339,6 @@ void BSiStateTaggingGenerator_updateSync(BSiStateTaggingGenerator* self, const h
 // @f4 0x14171c890  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:61
 namespace ns_BSiStateTaggingGenerator_ctor_2 {
 struct BSiStateTaggingGenerator;
-struct Arg1;
 
 
 struct BSiStateTaggingGenerator
@@ -356,20 +355,13 @@ struct BSiStateTaggingGenerator
 	unsigned int m_iPriority;
 };
 
-struct Arg1
-{
-	char pad00[0x90];
-	unsigned __int64 m_pDefaultGenerator;
-	unsigned int m_iStateToSetAs;
-	unsigned int m_iPriority;
-};
 
 extern void* hkbGenerator_vftable[];
 extern void* BSiStateTaggingGenerator_vftable[];
 void hkbNode_ctor();
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-BSiStateTaggingGenerator* BSiStateTaggingGenerator_ctor(BSiStateTaggingGenerator* apThis, Arg1* arToCopy)
+BSiStateTaggingGenerator* BSiStateTaggingGenerator_ctor(BSiStateTaggingGenerator* apThis, BSiStateTaggingGenerator* arToCopy)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbGenerator_vftable;
@@ -422,7 +414,6 @@ DispatchObject* BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(Dispa
 // @f4 0x14171c960  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:155
 namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator {
 struct BSiStateTaggingStateListener;
-struct Arg1;
 
 struct BSiStateTaggingStateListener
 {
@@ -433,16 +424,10 @@ struct BSiStateTaggingStateListener
 	unsigned int m_iPriority;
 };
 
-struct Arg1
-{
-	char pad00[0x10];
-	unsigned int m_iStateToSetAs;
-	unsigned int m_iPriority;
-};
 
 extern void* BSiStateTaggingStateListener_vftable[];
 
-BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator(BSiStateTaggingStateListener* apThis, Arg1* arListener)
+BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator(BSiStateTaggingStateListener* apThis, BSiStateTaggingStateListener* arListener)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = BSiStateTaggingStateListener_vftable;
@@ -525,14 +510,14 @@ void BSiStateTaggingStateListener_onExitImplementation(BSiStateTaggingStateListe
 }   // namespace ns_BSiStateTaggingStateListener_onExitImplementation
 
 // @f4 0x14171ca50  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:26
-struct LocalC {
+struct IiStateTaggingListenerSingleton {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char IiStateTaggingListenerSingleton_vftable;
 
-void IiStateTaggingListenerSingleton_dtor(LocalC* self)
+void IiStateTaggingListenerSingleton_dtor(IiStateTaggingListenerSingleton* self)
 {
     self->vptr = &IiStateTaggingListenerSingleton_vftable;
 }

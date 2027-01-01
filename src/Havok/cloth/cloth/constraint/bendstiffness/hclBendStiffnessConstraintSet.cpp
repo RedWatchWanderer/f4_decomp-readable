@@ -19,7 +19,7 @@ struct ConstraintSetTail {
     uint8_t m_bool;
 };
 
-struct ConstraintSetObject {
+struct hclBendStiffnessConstraintSet {
     const void* vtable;
     uint8_t unk08[0x18];
     uint64_t* m_links_m_data;
@@ -32,7 +32,7 @@ static inline void ClearWord(uint32_t* word, uint32_t value)
     *word = value;
 }
 
-ConstraintSetObject* hclBendStiffnessConstraintSet_ctor(ConstraintSetObject* object)
+hclBendStiffnessConstraintSet* hclBendStiffnessConstraintSet_ctor(hclBendStiffnessConstraintSet* object)
 {
     hclConstraintSet_ctor_hclConstraintSetType(object, HCL_CONSTRAINTSET_BEND_STIFFNESS);
     const void** vtableSlot = &object->vtable;

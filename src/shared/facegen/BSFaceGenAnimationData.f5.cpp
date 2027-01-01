@@ -12,7 +12,7 @@ extern "C" uint8_t fAllowedBlendLipMorphOutSpeedPerSecond[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAllowedBlendLipMorphOutSpeedPerSecond'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -33,7 +33,7 @@ extern "C" uint8_t fBlendInTimeAtStartOfLine[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBlendInTimeAtStartOfLine'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -54,7 +54,7 @@ extern "C" uint8_t fBlendInTimeAtStartOfLineGenerated[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBlendInTimeAtStartOfLineGenerated'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -135,7 +135,7 @@ extern "C" uint8_t fBlinkDelayMax[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBlinkDelayMax'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -156,7 +156,7 @@ extern "C" uint8_t fBlinkDelayMin[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBlinkDelayMin'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -177,7 +177,7 @@ extern "C" uint8_t fBlinkDownTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBlinkDownTime'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -198,7 +198,7 @@ extern "C" uint8_t fBlinkUpTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBlinkUpTime'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -218,7 +218,7 @@ extern "C" uint8_t fDefaultDialogueEmotionTransitionTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fDefaultDialogueEmotionTransitionTime'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -376,7 +376,7 @@ extern "C" uint8_t fFGBlinkClosedValue[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fFGBlinkClosedValue'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -397,7 +397,7 @@ extern "C" uint8_t fLidsFollowingEyesScale[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fLidsFollowingEyesScale'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -428,7 +428,7 @@ extern "C" uint8_t fMaxUpDownEyeMovementPerSecondTexCoords[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fMaxUpDownEyeMovementPerSecondTexCoords'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -449,7 +449,7 @@ extern "C" uint8_t fSpeechDelay[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSpeechDelay'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -470,7 +470,7 @@ extern "C" uint8_t fTimeBetweenHeadtrackSelectAndEyeMove[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fTimeBetweenHeadtrackSelectAndEyeMove'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -491,7 +491,7 @@ extern "C" uint8_t fVATSEmotionTransitionTime[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fVATSEmotionTransitionTime'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

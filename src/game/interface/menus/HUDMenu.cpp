@@ -75,6 +75,8 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 
+namespace Scaleform { namespace GFx { class Value; } }
+
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ExitPowerArmor { struct Event; }
 namespace PreloadPowerArmor { struct Event; }
@@ -2358,12 +2360,12 @@ void* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(void* object, void* al
 void BSTEventSource_PowerArmorLightData_Notify(void* array, const bool* value);
 }
 
-struct FlagOwner {
+struct PowerArmorGeometry {
     char earlierFields[0x172];
     bool bPowerArmorEmergencyLightOn;
 };
 
-void PowerArmorGeometry_SetLight(FlagOwner* self, bool value)
+void PowerArmorGeometry_SetLight(PowerArmorGeometry* self, bool value)
 {
     if (self->bPowerArmorEmergencyLightOn == value)
         return;
@@ -2604,12 +2606,12 @@ struct HUDStealthMeter
 	unsigned int LastTextCRC;
 };
 extern void* HUDStealthMeter_vftable_BSGFxDisplayObject[];
-void FlashStealth_ctor(HUDStealthMeter* apThis);
+void FlashStealth_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* HUDStealthMeter_vftable_BSTEventSink[];
 
-HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis)
+HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
 {
-	FlashStealth_ctor(apThis);
+	FlashStealth_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = HUDStealthMeter_vftable_BSGFxDisplayObject;
 	apThis->LastTextCRC = 0;
 	apThis->pVtable50 = HUDStealthMeter_vftable_BSTEventSink;
@@ -2857,14 +2859,15 @@ struct DirectionalHitIndicators
 	char pad58[0xb8];
 	Member110 CurrentDirectionalHitIndicatorResultEvent;
 };
-void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis);
+void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* DirectionalHitIndicators_vftable_BSGFxDisplayObject[];
 extern void* DirectionalHitIndicators_vftable_BSTEventSink[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(void* apThis);
 
-DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis)
+DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value& arFlashObject,
+    const char* apMemberName)
 {
-	FlashDirectionalHitIndicators_ctor(apThis);
+	FlashDirectionalHitIndicators_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = DirectionalHitIndicators_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = DirectionalHitIndicators_vftable_BSTEventSink;
 	BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(&apThis->CurrentDirectionalHitIndicatorResultEvent);
@@ -10047,7 +10050,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct HUDMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: HUDMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *HUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10179,7 +10182,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct PowerArmorHUDMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PowerArmorHUDMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PowerArmorHUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10977,14 +10980,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ExitPowerArmor {
+class Event;
+}
 class BSTEventSource_ExitPowerArmor_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExitPowerArmor_Event* source) = 0;
+    virtual int ProcessEvent(const ExitPowerArmor::Event* event, BSTEventSource_ExitPowerArmor_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10997,12 +11002,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ExitPowerArmor_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ExitPowerArmor_Event_Notify(const ExitPowerArmor::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ExitPowerArmor_Event::BSTEventSource_ExitPowerArmor_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExitPowerArmor_Event::BSTEventSource_ExitPowerArmor_Event_Notify(const ExitPowerArmor::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12871,7 +12876,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142ac8cc0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -13604,7 +13609,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bf1ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 {
@@ -13613,7 +13618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 
 // @f4 0x142bf1ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 {
@@ -13622,7 +13627,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 
 // @f4 0x142bf1ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 {
@@ -13631,7 +13636,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 
 // @f4 0x142bf1af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 {
@@ -13640,7 +13645,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 
 // @f4 0x142bf1b00
 namespace ns_atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QHUDRainRenderer::HUDRainRendererStr'
 
 extern char HUDRainRendererStr;
 void BSFixedString_dtor(void *object);
@@ -13650,7 +13655,7 @@ void atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr() { BSFixedS
 
 // @f4 0x142bf1b10
 namespace ns_atexit_HealthMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HealthMeterFunc'
 
 extern char HealthMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -13659,7 +13664,7 @@ void atexit_HealthMeterFunc() { BSFixedString_dtor(&HealthMeterFunc); }
 }   // namespace ns_atexit_HealthMeterFunc
 
 // @f4 0x142bf1b20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MagickaFlashFunc'
 
 extern char MagickaFlashFunc;
 void BSFixedString_dtor(void *object);
@@ -13668,7 +13673,7 @@ void atexit_MagickaFlashFunc() { BSFixedString_dtor(&MagickaFlashFunc); }
 
 // @f4 0x142bf1b30
 namespace ns_atexit_MagickaMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MagickaMeterFunc'
 
 extern char MagickaMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -13678,7 +13683,7 @@ void atexit_MagickaMeterFunc() { BSFixedString_dtor(&MagickaMeterFunc); }
 
 // @f4 0x142bf1b40
 namespace ns_atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QPowerArmorRenderer::PowerArmorRendererStr'
 
 extern char PowerArmorRendererStr;
 void BSFixedString_dtor(void *object);
@@ -13688,7 +13693,7 @@ void atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr() { BS
 
 // @f4 0x142bf1b50
 namespace ns_atexit_StaminaFlashFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaFlashFunc'
 
 extern char StaminaFlashFunc;
 void BSFixedString_dtor(void *object);
@@ -13698,7 +13703,7 @@ void atexit_StaminaFlashFunc() { BSFixedString_dtor(&StaminaFlashFunc); }
 
 // @f4 0x142bf1b60
 namespace ns_atexit_StaminaHideFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaHideFunc'
 
 extern char StaminaHideFunc;
 void BSFixedString_dtor(void *object);
@@ -13708,7 +13713,7 @@ void atexit_StaminaHideFunc() { BSFixedString_dtor(&StaminaHideFunc); }
 
 // @f4 0x142bf1b70
 namespace ns_atexit_StaminaMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaMeterFunc'
 
 extern char StaminaMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -13831,7 +13836,7 @@ void atexit_PreloadPowerArmor_anonymous_namespace_QEventSource_evtSource() {
 
 // @f4 0x142bf1de0
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterHunds::fHUD_AmmoCounterHundsStr'
 
 extern char fHUD_AmmoCounterHundsStr;
 void BSFixedString_dtor(void *object);
@@ -13841,7 +13846,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr(
 
 // @f4 0x142bf1df0
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterOnes::fHUD_AmmoCounterOnesStr'
 
 extern char fHUD_AmmoCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -13851,7 +13856,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr() 
 
 // @f4 0x142bf1e00
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterTens::fHUD_AmmoCounterTensStr'
 
 extern char fHUD_AmmoCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -13861,7 +13866,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr() 
 
 // @f4 0x142bf1e10
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterHunds::fHUD_ClipCounterHundsStr'
 
 extern char fHUD_ClipCounterHundsStr;
 void BSFixedString_dtor(void *object);
@@ -13871,7 +13876,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr(
 
 // @f4 0x142bf1e20
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterOnes::fHUD_ClipCounterOnesStr'
 
 extern char fHUD_ClipCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -13881,7 +13886,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr() 
 
 // @f4 0x142bf1e30
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterTens::fHUD_ClipCounterTensStr'
 
 extern char fHUD_ClipCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -13891,7 +13896,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr() 
 
 // @f4 0x142bf1e40
 namespace ns_atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_CompassDial::fHUD_CompassDialStr'
 
 extern char fHUD_CompassDialStr;
 void BSFixedString_dtor(void *object);
@@ -13901,7 +13906,7 @@ void atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr() { BSFixe
 
 // @f4 0x142bf1e50
 namespace ns_atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_FatigueDial::fHUD_FatigueDialStr'
 
 extern char fHUD_FatigueDialStr;
 void BSFixedString_dtor(void *object);
@@ -13911,7 +13916,7 @@ void atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr() { BSFixe
 
 // @f4 0x142bf1e60
 namespace ns_atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_HPDial::fHUD_HPDialStr'
 
 extern char fHUD_HPDialStr;
 void BSFixedString_dtor(void *object);
@@ -13921,7 +13926,7 @@ void atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr() { BSFixedString_dt
 
 // @f4 0x142bf1e70
 namespace ns_atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_MaxPowerDial::fHUD_MaxPowerDialStr'
 
 extern char fHUD_MaxPowerDialStr;
 void BSFixedString_dtor(void *object);
@@ -13930,7 +13935,7 @@ void atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr() { BSFi
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr
 
 // @f4 0x142bf1e80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_PowerDial::fHUD_PowerDialStr'
 
 extern char fHUD_PowerDialStr;
 void BSFixedString_dtor(void *object);
@@ -13939,7 +13944,7 @@ void atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr() { BSFixedStr
 
 // @f4 0x142bf1e90
 namespace ns_atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadioDial::fHUD_RadioDialStr'
 
 extern char fHUD_RadioDialStr;
 void BSFixedString_dtor(void *object);
@@ -13949,7 +13954,7 @@ void atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr() { BSFixedStr
 
 // @f4 0x142bf1ea0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsCounterOnes::fHUD_RadsCounterOnesStr'
 
 extern char fHUD_RadsCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -13959,7 +13964,7 @@ void atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr() 
 
 // @f4 0x142bf1eb0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsCounterTens::fHUD_RadsCounterTensStr'
 
 extern char fHUD_RadsCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -13969,7 +13974,7 @@ void atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr() 
 
 // @f4 0x142bf1ec0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsDial::fHUD_RadsDialStr'
 
 extern char fHUD_RadsDialStr;
 void BSFixedString_dtor(void *object);
@@ -13979,7 +13984,7 @@ void atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr() { BSFixedStrin
 
 // @f4 0x142bf1ed0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmLColor_fHUD_cArmLColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmLColor::fHUD_cArmLColorStr'
 
 extern char fHUD_cArmLColorStr;
 void BSFixedString_dtor(void *object);
@@ -13989,7 +13994,7 @@ void atexit_anonymous_namespace_QfHUD_cArmLColor_fHUD_cArmLColorStr() { BSFixedS
 
 // @f4 0x142bf1ee0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmLLamp_fHUD_cArmLLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmLLamp::fHUD_cArmLLampStr'
 
 extern char fHUD_cArmLLampStr;
 void BSFixedString_dtor(void *object);
@@ -13999,7 +14004,7 @@ void atexit_anonymous_namespace_QfHUD_cArmLLamp_fHUD_cArmLLampStr() { BSFixedStr
 
 // @f4 0x142bf1ef0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmRColor_fHUD_cArmRColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmRColor::fHUD_cArmRColorStr'
 
 extern char fHUD_cArmRColorStr;
 void BSFixedString_dtor(void *object);
@@ -14009,7 +14014,7 @@ void atexit_anonymous_namespace_QfHUD_cArmRColor_fHUD_cArmRColorStr() { BSFixedS
 
 // @f4 0x142bf1f00
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmRLamp_fHUD_cArmRLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmRLamp::fHUD_cArmRLampStr'
 
 extern char fHUD_cArmRLampStr;
 void BSFixedString_dtor(void *object);
@@ -14019,7 +14024,7 @@ void atexit_anonymous_namespace_QfHUD_cArmRLamp_fHUD_cArmRLampStr() { BSFixedStr
 
 // @f4 0x142bf1f10
 namespace ns_atexit_anonymous_namespace_QfHUD_cHeadColor_fHUD_cHeadColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cHeadColor::fHUD_cHeadColorStr'
 
 extern char fHUD_cHeadColorStr;
 void BSFixedString_dtor(void *object);
@@ -14029,7 +14034,7 @@ void atexit_anonymous_namespace_QfHUD_cHeadColor_fHUD_cHeadColorStr() { BSFixedS
 
 // @f4 0x142bf1f20
 namespace ns_atexit_anonymous_namespace_QfHUD_cHeadLamp_fHUD_cHeadLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cHeadLamp::fHUD_cHeadLampStr'
 
 extern char fHUD_cHeadLampStr;
 void BSFixedString_dtor(void *object);
@@ -14039,7 +14044,7 @@ void atexit_anonymous_namespace_QfHUD_cHeadLamp_fHUD_cHeadLampStr() { BSFixedStr
 
 // @f4 0x142bf1f30
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegLColor_fHUD_cLegLColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegLColor::fHUD_cLegLColorStr'
 
 extern char fHUD_cLegLColorStr;
 void BSFixedString_dtor(void *object);
@@ -14049,7 +14054,7 @@ void atexit_anonymous_namespace_QfHUD_cLegLColor_fHUD_cLegLColorStr() { BSFixedS
 
 // @f4 0x142bf1f40
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegLLamp_fHUD_cLegLLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegLLamp::fHUD_cLegLLampStr'
 
 extern char fHUD_cLegLLampStr;
 void BSFixedString_dtor(void *object);
@@ -14059,7 +14064,7 @@ void atexit_anonymous_namespace_QfHUD_cLegLLamp_fHUD_cLegLLampStr() { BSFixedStr
 
 // @f4 0x142bf1f50
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegRColor_fHUD_cLegRColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegRColor::fHUD_cLegRColorStr'
 
 extern char fHUD_cLegRColorStr;
 void BSFixedString_dtor(void *object);

@@ -331,9 +331,21 @@ extern "C" MeshStagingBuffer* Scaleform_Render_MeshStagingBuffer_ctor(MeshStagin
 
 // @f4 0x14243c0a0  Scaleform/render/Render_MeshCache.cpp:392
 namespace ns_Scaleform_Render_MeshVertexOutput_ctor {
-struct SubscriptionOwner;
-struct SubscriptionSource;
-struct SubscriptionRegion;
+namespace Scaleform {
+namespace Render {
+struct Mesh;
+}
+}
+namespace Scaleform {
+namespace Render {
+struct MeshCache;
+}
+}
+namespace Scaleform {
+namespace Render {
+struct VertexFormat;
+}
+}
 struct SubscriptionListener;
 
 extern const void* Scaleform_Render_MeshVertexOutput_vftable;
@@ -341,10 +353,10 @@ extern const void* Scaleform_Render_MeshVertexOutput_vftable;
 struct MeshVertexOutput
 {
     const void* dispatch;
-    SubscriptionSource* source;
+    Scaleform::Render::MeshCache* source;
     bool immediate;
-    SubscriptionOwner* owner;
-    SubscriptionRegion* region;
+    Scaleform::Render::Mesh* owner;
+    Scaleform::Render::VertexFormat* region;
     SubscriptionListener* listener;
     void* listenerContext;
     uint32_t state;
@@ -352,13 +364,13 @@ struct MeshVertexOutput
     MeshVertexOutput* next;
     void* activeRegistration;
 
-    MeshVertexOutput* Scaleform_Render_MeshVertexOutput_ctor(SubscriptionOwner* subscriptionOwner,
-        SubscriptionSource* subscriptionSource, SubscriptionRegion* subscriptionRegion,
+    MeshVertexOutput* Scaleform_Render_MeshVertexOutput_ctor(Scaleform::Render::Mesh* subscriptionOwner,
+        Scaleform::Render::MeshCache* subscriptionSource, Scaleform::Render::VertexFormat* subscriptionRegion,
         SubscriptionListener* subscriptionListener, void* context, bool activateImmediately);
 };
 
-MeshVertexOutput* MeshVertexOutput::Scaleform_Render_MeshVertexOutput_ctor(SubscriptionOwner* mesh,
-    SubscriptionSource* cache, SubscriptionRegion* sourceFormat,
+MeshVertexOutput* MeshVertexOutput::Scaleform_Render_MeshVertexOutput_ctor(Scaleform::Render::Mesh* mesh,
+    Scaleform::Render::MeshCache* cache, Scaleform::Render::VertexFormat* sourceFormat,
     SubscriptionListener* singleFormat, void* batchFormat, bool waitForCache)
 {
     source = cache;
@@ -393,13 +405,13 @@ struct PooledResourceList {
     uint64_t Meshes_StrideSize;
 };
 
-struct PooledResourceBudget {
+struct Scaleform_Render_MeshCache {
     uint8_t unknown00[0x78];
     uint64_t StagingBuffer_TotalPinnedSize;
 };
 
-struct PooledResourceScope {
-    PooledResourceBudget* pCache;
+struct Scaleform_Render_MeshCache_StagingBufferPrep {
+    Scaleform_Render_MeshCache* pCache;
     PooledResourceList* MC;
     bool CanCopyData;
     bool PinMeshes;
@@ -407,11 +419,11 @@ struct PooledResourceScope {
     bool held[1];
 };
 
-void Scaleform_Render_MeshCache_StagingBufferPrep_GenerateMeshes(PooledResourceScope* scope, int mode);
+void Scaleform_Render_MeshCache_StagingBufferPrep_GenerateMeshes(Scaleform_Render_MeshCache_StagingBufferPrep* scope, int mode);
 
 // src: reasoned name (constructor: takes a hold on every non-empty resource in the list, charging the budget for
 // resources nobody held before)
-PooledResourceScope* Scaleform_Render_MeshCache_StagingBufferPrep_ctor(PooledResourceScope* scope, PooledResourceBudget* budget, PooledResourceList* list, void* context, bool flag)
+Scaleform_Render_MeshCache_StagingBufferPrep* Scaleform_Render_MeshCache_StagingBufferPrep_ctor(Scaleform_Render_MeshCache_StagingBufferPrep* scope, Scaleform_Render_MeshCache* budget, PooledResourceList* list, void* context, bool flag)
 {
     scope->pCache = budget;
     scope->MC = list;
@@ -2291,7 +2303,7 @@ struct Processor {
     virtual void Process(ListNode* node, void* arg, int flags);
 };
 
-struct Owner {
+struct MeshCacheListSet {
     Processor* pCache;
     char pad[0x78];
     void* listRootPrev;
@@ -2302,7 +2314,7 @@ struct Owner {
 
 using namespace Scaleform::Render;
 
-bool Scaleform_Render_MeshCacheListSet_EvictPendingFree(Owner* self, void* a, bool forceWait)
+bool Scaleform_Render_MeshCacheListSet_EvictPendingFree(MeshCacheListSet* self, void* a, bool forceWait)
 {
     ListNode* root = (ListNode*)&self->listRootPrev;
     ListNode* node = root->next;
@@ -2708,7 +2720,9 @@ int ComplexMeshVertexOutput::GetResult() const
 }   // namespace ns_Scaleform_Render_ComplexMeshVertexOutput_GetResult
 
 // @f4 0x14243d800  Scaleform/render/Render_MeshCache.cpp:398
-struct UnkObject {
+namespace Scaleform {
+namespace Render {
+struct MeshVertexOutput {
     uint64_t unk00;
     uint64_t pCache;
     uint64_t unk10;
@@ -2718,8 +2732,10 @@ struct UnkObject {
     uint64_t pBatchFormat;
     unsigned char Result[0x4];
 };
+}
+}
 
-void* Scaleform_Render_MeshVertexOutput_GetResult(UnkObject* self) {
+void* Scaleform_Render_MeshVertexOutput_GetResult(Scaleform::Render::MeshVertexOutput* self) {
     return self->Result;
 }
 
@@ -2865,24 +2881,28 @@ struct Obj {
 void Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease(Obj* self) { self->pObject = 0; }
 
 // @f4 0x14243d980  Scaleform/render/Render_MeshCache.h:377
-struct Scaleform_Render_MeshStagingBuffer_PinMesh_Item
+namespace Scaleform {
+namespace Render {
+struct MeshBase
 {
     uint8_t  unk00[0x28];
     uint64_t StagingBufferSize;  // 0x28
     uint8_t  unk30[0x10];
     uint32_t PinCount; // 0x40
 };
+}
+}
 
 // Reasoned: counts an item, adding its size to the total the first time.
 struct Scaleform_Render_MeshStagingBuffer_PinMesh_Total
 {
-    void Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform_Render_MeshStagingBuffer_PinMesh_Item* item);
+    void Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform::Render::MeshBase* item);
 
     uint8_t  unk00[0x10];
     uint64_t TotalPinnedSize; // 0x10
 };
 
-void Scaleform_Render_MeshStagingBuffer_PinMesh_Total::Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform_Render_MeshStagingBuffer_PinMesh_Item* item)
+void Scaleform_Render_MeshStagingBuffer_PinMesh_Total::Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform::Render::MeshBase* item)
 {
     if (item->PinCount == 0)
         TotalPinnedSize += item->StagingBufferSize;
@@ -3978,7 +3998,7 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 // @f4 0x142b37f20  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

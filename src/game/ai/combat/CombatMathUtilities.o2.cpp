@@ -208,13 +208,17 @@ NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* arShape
 // @f4 0x14093f2d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Box {
 
-struct FirstShape;
-struct SecondShape;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
+namespace CombatMathUtilities {
+struct Box;
+}
 
-NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const FirstShape* shape, const NiPoint3& direction);
-NiPoint3 CombatMathUtilities_CalculateSupport_Box(const SecondShape* shape, const NiPoint3& direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const CombatMathUtilities::HalfSpace* shape, const NiPoint3& direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_Box(const CombatMathUtilities::Box* shape, const NiPoint3& direction);
 
-NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_Box(const FirstShape* arShape1, const SecondShape* arShape2, const NiPoint3& arDirection)
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_Box(const CombatMathUtilities::HalfSpace* arShape1, const CombatMathUtilities::Box* arShape2, const NiPoint3& arDirection)
 {
     NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
     NiPoint3 opposite = -arDirection;
@@ -2585,16 +2589,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -2699,16 +2705,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -2813,16 +2821,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -2927,16 +2937,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -3041,16 +3053,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -4637,16 +4651,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -4751,16 +4767,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -4865,16 +4883,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -4979,16 +4999,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -5093,16 +5115,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -5207,16 +5231,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Point;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Point* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Point* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -6803,16 +6829,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -6917,16 +6945,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -7031,16 +7061,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -7145,16 +7177,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -7259,16 +7293,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -8855,16 +8891,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -8969,16 +9007,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -9083,16 +9123,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -9197,16 +9239,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -9311,16 +9355,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -10907,16 +10953,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -11021,16 +11069,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -11135,16 +11185,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -11249,16 +11301,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -11363,16 +11417,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -12959,16 +13015,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -13073,16 +13131,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -13187,16 +13247,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -13301,16 +13363,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -13415,16 +13479,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -15011,16 +15077,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -15125,16 +15193,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -15239,16 +15309,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -15353,16 +15425,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -15467,16 +15541,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -15581,16 +15657,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Point;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Point* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Point* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -18475,16 +18553,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -18589,16 +18669,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_7(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_7(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -18703,16 +18785,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -18817,16 +18901,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -18931,16 +19017,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -20527,16 +20615,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct AABB;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::AABB* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::AABB* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -20641,16 +20731,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Box;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Box* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Box* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -20755,16 +20847,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Capsule* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Capsule* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -20869,16 +20963,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct Cone;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::Cone* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::Cone* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
@@ -20983,16 +21079,18 @@ struct BSTSmallArray_NiPoint3_4 {
 };
 
 struct ShapeA;
-struct ShapeB;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
-__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
+__declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(NiPoint3* out, const ShapeA* a, const CombatMathUtilities::HalfSpace* b, const NiPoint3* direction) throw();
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
-bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
+bool GJKIntersect(const ShapeA* arShape1, const CombatMathUtilities::HalfSpace* arShape2)
 {
     BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();

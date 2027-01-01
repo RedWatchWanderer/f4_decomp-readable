@@ -2043,9 +2043,9 @@ void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManage
 
 // @f4 0x140804140  shared/animation/AnimationSystemUtils.cpp:891
 namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call {
-class TrackedElement;
+class BShkbAnimationGraph;
 
-bool BShkbAnimationGraph_GetCurrentSpeedContourData(TrackedElement* element, void* first, void* second);  // the test run on the element
+bool BShkbAnimationGraph_GetCurrentSpeedContourData(BShkbAnimationGraph* element, void* first, void* second);  // the test run on the element
 
 // src: reasoned name. The test's arguments and where its answer goes.
 struct KindTestArguments {
@@ -2056,7 +2056,7 @@ struct KindTestArguments {
 
 // src: reasoned name (one instance of a visitor template). Runs the test on the element with the stored
 // arguments, stores the answer and stops (returns 0).
-uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, TrackedElement* arhkbAnimationGraph)
+uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, BShkbAnimationGraph* arhkbAnimationGraph)
 {
     *arguments->bvalidContour = BShkbAnimationGraph_GetCurrentSpeedContourData(arhkbAnimationGraph, arguments->arIdentifier, arguments->arContourName);
     return BSContainer::Stop;
@@ -3938,7 +3938,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+// Original: AnimationGraphData::WeightedClipData::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
     char ClipGeneratorName[8];  // 8
@@ -5666,7 +5666,7 @@ void init_bhkConvert_vHk2BSScaleSC_AnimationSystemUtils()
 
 // @f4 0x142bc2410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils()
 {
@@ -5675,7 +5675,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSy
 
 // @f4 0x142bc2420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils()
 {
@@ -5683,7 +5683,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSys
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils
 
 // @f4 0x142bc2430
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils()
 {
@@ -5691,7 +5691,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils
 
 // @f4 0x142bc2440
 namespace ns_atexit_ActionChangeAnimArchetypeDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionChangeAnimArchetypeDO_SC'
 
 extern char ActionChangeAnimArchetypeDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5701,7 +5701,7 @@ void atexit_ActionChangeAnimArchetypeDO_SC() { BGSDefaultObject_dtor(&ActionChan
 
 // @f4 0x142bc2450
 namespace ns_atexit_ActionChangeAnimFlavorDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionChangeAnimFlavorDO_SC'
 
 extern char ActionChangeAnimFlavorDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5711,7 +5711,7 @@ void atexit_ActionChangeAnimFlavorDO_SC() { BGSDefaultObject_dtor(&ActionChangeA
 
 // @f4 0x142bc2460
 namespace ns_atexit_ActionDeferredKillDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionDeferredKillDO_SC'
 
 extern char ActionDeferredKillDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5721,7 +5721,7 @@ void atexit_ActionDeferredKillDO_SC() { BGSDefaultObject_dtor(&ActionDeferredKil
 
 // @f4 0x142bc2470
 namespace ns_atexit_ActionEnterDialogueCameraStateDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionEnterDialogueCameraStateDO_SC'
 
 extern char ActionEnterDialogueCameraStateDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5731,7 +5731,7 @@ void atexit_ActionEnterDialogueCameraStateDO_SC() { BGSDefaultObject_dtor(&Actio
 
 // @f4 0x142bc2480
 namespace ns_atexit_ActionFlinchStartDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionFlinchStartDO_SC'
 
 extern char ActionFlinchStartDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5741,7 +5741,7 @@ void atexit_ActionFlinchStartDO_SC() { BGSDefaultObject_dtor(&ActionFlinchStartD
 
 // @f4 0x142bc2490
 namespace ns_atexit_ActionIdleFlavorDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionIdleFlavorDO_SC'
 
 extern char ActionIdleFlavorDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5751,7 +5751,7 @@ void atexit_ActionIdleFlavorDO_SC() { BGSDefaultObject_dtor(&ActionIdleFlavorDO_
 
 // @f4 0x142bc24a0
 namespace ns_atexit_ActionInitializeToBaseStateDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionInitializeToBaseStateDO_SC'
 
 extern char ActionInitializeToBaseStateDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5760,7 +5760,7 @@ void atexit_ActionInitializeToBaseStateDO_SC() { BGSDefaultObject_dtor(&ActionIn
 }   // namespace ns_atexit_ActionInitializeToBaseStateDO_SC
 
 // @f4 0x142bc24b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionInstantAttackReset_DO'
 
 extern char ActionInstantAttackReset_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5769,7 +5769,7 @@ void atexit_ActionInstantAttackReset_DO() { BGSDefaultObject_dtor(&ActionInstant
 
 // @f4 0x142bc24c0
 namespace ns_atexit_ActionInstantInitializeToBaseStateDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionInstantInitializeToBaseStateDO_SC'
 
 extern char ActionInstantInitializeToBaseStateDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5779,7 +5779,7 @@ void atexit_ActionInstantInitializeToBaseStateDO_SC() { BGSDefaultObject_dtor(&A
 
 // @f4 0x142bc24d0
 namespace ns_atexit_ActionPerkCannibalDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionPerkCannibalDO_SC'
 
 extern char ActionPerkCannibalDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5789,7 +5789,7 @@ void atexit_ActionPerkCannibalDO_SC() { BGSDefaultObject_dtor(&ActionPerkCanniba
 
 // @f4 0x142bc24e0
 namespace ns_atexit_ActionPerkSandmanDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionPerkSandmanDO_SC'
 
 extern char ActionPerkSandmanDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5799,7 +5799,7 @@ void atexit_ActionPerkSandmanDO_SC() { BGSDefaultObject_dtor(&ActionPerkSandmanD
 
 // @f4 0x142bc24f0
 namespace ns_atexit_ActionUnconsciousStateEndDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionUnconsciousStateEndDO_SC'
 
 extern char ActionUnconsciousStateEndDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5809,7 +5809,7 @@ void atexit_ActionUnconsciousStateEndDO_SC() { BGSDefaultObject_dtor(&ActionUnco
 
 // @f4 0x142bc2500
 namespace ns_atexit_ActionUnconsciousStateStartDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionUnconsciousStateStartDO_SC'
 
 extern char ActionUnconsciousStateStartDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5819,7 +5819,7 @@ void atexit_ActionUnconsciousStateStartDO_SC() { BGSDefaultObject_dtor(&ActionUn
 
 // @f4 0x142bc2510
 namespace ns_atexit_IdleFemaleFrontBodyMenuDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleFemaleFrontBodyMenuDO_SC'
 
 extern char IdleFemaleFrontBodyMenuDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5829,7 +5829,7 @@ void atexit_IdleFemaleFrontBodyMenuDO_SC() { BGSDefaultObject_dtor(&IdleFemaleFr
 
 // @f4 0x142bc2520
 namespace ns_atexit_IdleFemaleToMaleSwitchDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleFemaleToMaleSwitchDO_SC'
 
 extern char IdleFemaleToMaleSwitchDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5838,7 +5838,7 @@ void atexit_IdleFemaleToMaleSwitchDO_SC() { BGSDefaultObject_dtor(&IdleFemaleToM
 }   // namespace ns_atexit_IdleFemaleToMaleSwitchDO_SC
 
 // @f4 0x142bc2530
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleMaleFrontBodyMenuDO_SC'
 
 extern char IdleMaleFrontBodyMenuDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5847,7 +5847,7 @@ void atexit_IdleMaleFrontBodyMenuDO_SC() { BGSDefaultObject_dtor(&IdleMaleFrontB
 
 // @f4 0x142bc2540
 namespace ns_atexit_IdleMaleToFemaleSwitchDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleMaleToFemaleSwitchDO_SC'
 
 extern char IdleMaleToFemaleSwitchDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5857,7 +5857,7 @@ void atexit_IdleMaleToFemaleSwitchDO_SC() { BGSDefaultObject_dtor(&IdleMaleToFem
 
 // @f4 0x142bc2550
 namespace ns_atexit_IdleSurgeryMenuBodyCamEndDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleSurgeryMenuBodyCamEndDO_SC'
 
 extern char IdleSurgeryMenuBodyCamEndDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5867,7 +5867,7 @@ void atexit_IdleSurgeryMenuBodyCamEndDO_SC() { BGSDefaultObject_dtor(&IdleSurger
 
 // @f4 0x142bc2560
 namespace ns_atexit_IdleSurgeryMenuBodyCamStartDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleSurgeryMenuBodyCamStartDO_SC'
 
 extern char IdleSurgeryMenuBodyCamStartDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5877,7 +5877,7 @@ void atexit_IdleSurgeryMenuBodyCamStartDO_SC() { BGSDefaultObject_dtor(&IdleSurg
 
 // @f4 0x142bc2570
 namespace ns_atexit_RobotModCameraSwitchDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RobotModCameraSwitchDO_SC'
 
 extern char RobotModCameraSwitchDO_SC;
 void BGSDefaultObject_dtor(void *object);

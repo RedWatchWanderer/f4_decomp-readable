@@ -1347,21 +1347,21 @@ void hkbInternal_lua_gethook(void)
 
 // @f4 0x141a03520  Havok/script/vm/virtualmachine/debug/vm-debug.cpp:83
 namespace ns_hkbInternal_lua_gethookcount {
-void hkbInternal_hksi_lua_gethookcount();
+void hkbInternal_hksi_lua_gethookcount(hkbInternal::lua_State*);
 
-void hkbInternal_lua_gethookcount(void)
+void hkbInternal_lua_gethookcount(hkbInternal::lua_State* s)
 {
-    hkbInternal_hksi_lua_gethookcount();
+    hkbInternal_hksi_lua_gethookcount(s);
     return;
 }
 }   // namespace ns_hkbInternal_lua_gethookcount
 
 // @f4 0x141a03530  Havok/script/vm/virtualmachine/debug/vm-debug.cpp:98
-void hkbInternal_hksi_lua_gethookmask();
+void hkbInternal_hksi_lua_gethookmask(hkbInternal::lua_State*);
 
-void hkbInternal_lua_gethookmask(void)
+void hkbInternal_lua_gethookmask(hkbInternal::lua_State* s)
 {
-    hkbInternal_hksi_lua_gethookmask();
+    hkbInternal_hksi_lua_gethookmask(s);
     return;
 }
 
@@ -1538,20 +1538,20 @@ void hkbInternal_hks_debugbreakpoint(void)
 }
 
 // @f4 0x141a03620  Havok/script/vm/virtualmachine/vm-core_struct.cpp:66
-void hkbInternal_hksi_hks_structname();
+void hkbInternal_hksi_hks_structname(hkbInternal::lua_State*, int);
 
-void hkbInternal_hks_structname(void)
+void hkbInternal_hks_structname(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_hks_structname();
+    hkbInternal_hksi_hks_structname(s, index);
     return;
 }
 
 // @f4 0x141a03630  Havok/script/vm/virtualmachine/vm-core_struct.cpp:148
-void hkbInternal_hksi_hks_structid();
+void hkbInternal_hksi_hks_structid(hkbInternal::lua_State*, int);
 
-void hkbInternal_hks_structid(void)
+void hkbInternal_hks_structid(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_hks_structid();
+    hkbInternal_hksi_hks_structid(s, index);
     return;
 }
 
@@ -1565,11 +1565,11 @@ void hkbInternal_hks_newstruct(void)
 }
 
 // @f4 0x141a03650  Havok/script/vm/virtualmachine/vm-aux.cpp:1570
-void hkbInternal_hksi_hksL_checkstruct();
+void hkbInternal_hksi_hksL_checkstruct(hkbInternal::lua_State*, int, const char*, int);
 
-void hkbInternal_hksL_checkstruct(void)
+void hkbInternal_hksL_checkstruct(hkbInternal::lua_State* s, int narg, const char* protoName, int structId)
 {
-    hkbInternal_hksi_hksL_checkstruct();
+    hkbInternal_hksi_hksL_checkstruct(s, narg, protoName, structId);
     return;
 }
 
@@ -21723,16 +21723,20 @@ void hkbInternal_hks_DebugInstance_MethodReleased(int64_t self,uint64_t s,uint64
 // @f4 0x141a11c30  Havok/script/vm/debugger/DebugInstance.cpp:233
 void hkbInternal_hks_Debugger_OnPrint(void* target, void* source);
 
-struct Waiter
+namespace hkbInternal {
+namespace hks {
+struct DebugInstance
 {
     uint64_t unk00;
     void* callback;
-    uint64_t unk10;
+    uint64_t m_mainState;
     void* target;
     uint32_t depth;
 };
+}
+}
 
-void hkbInternal_hks_DebugInstance_DebugPrintEvent(Waiter* self, void* callback)
+void hkbInternal_hks_DebugInstance_DebugPrintEvent(hkbInternal::hks::DebugInstance* self, void* callback)
 {
     uint32_t oldDepth = self->depth;
     int nested = (oldDepth != 0) ? 1 : 0;

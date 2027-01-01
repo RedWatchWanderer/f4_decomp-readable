@@ -129,14 +129,16 @@ void BSPlatform_BSUserContent_ReleaseNote_Clear(layout::BSUserContent_ReleaseNot
 
 // @f4 0x14256cfa0  bsplatform/BSUserContent.cpp:85
 namespace ns_BSPlatform_BSUserContent_ctor_bnet {
-struct Content;
+namespace bnet {
+struct UgcContent;
+}
 struct BSPlatform_BSUserContent_ctor_bnet;
 
 
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, const char*, uint64_t);
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
-void BSPlatform_BSUserContent_SetContent(BSPlatform_BSUserContent_ctor_bnet*, const Content&);
+void BSPlatform_BSUserContent_SetContent(BSPlatform_BSUserContent_ctor_bnet*, const bnet::UgcContent&);
 
 struct Text
 {
@@ -230,10 +232,10 @@ struct BSPlatform_BSUserContent_ctor_bnet
     ContentList<4> entries;
     ContentList<5> records;
 
-    BSPlatform_BSUserContent_ctor_bnet(const Content& content);
+    BSPlatform_BSUserContent_ctor_bnet(const bnet::UgcContent& content);
 };
 
-BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Content& arContent)
+BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const bnet::UgcContent& arContent)
     : ready(false),
       name(),
       title(),
@@ -1816,19 +1818,21 @@ void BSCreation::BSPlatform_BSCreation_SetContentIdString(const char* apContentI
 }   // namespace ns_BSPlatform_BSCreation_SetContentIdString
 
 // @f4 0x14256eec0  bsplatform/BSUserContent.cpp:930
-struct Unknown
+namespace BSPlatform {
+struct BSCreation
 {
     uint8_t unknown000[0xd8];
-    uint32_t unknown0d8;
-    uint32_t unknown0dc;
+    uint32_t iProjectId;
+    uint32_t iBranchId;
     uint8_t unknown0e0[8];
-    uint64_t unknown0e8;
+    uint64_t uiFileSize;
 };
+}
 
-bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
+bool BSPlatform_BSCreation_IsDownloadable(BSPlatform::BSCreation* object)
 {
     bool bdownloadable = false;
-    if (object->unknown0d8 != -1 && object->unknown0dc != -1 && object->unknown0e8 > 0)
+    if (object->iProjectId != -1 && object->iBranchId != -1 && object->uiFileSize > 0)
         bdownloadable = true;
     return bdownloadable;
 }
@@ -3491,13 +3495,17 @@ void BSTArray_ConstructDefaultItems_DLC()
 
 // @f4 0x1425707b0  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:138
 // The holder whose second pointer field this accessor returns.
-struct Holder {
+namespace bnet {
+namespace VCCS {
+struct Price {
     void* unk00;
     void* m_amount;
 };
+}
+}
 
 // Return the pointer stored at offset 8 of the holder.
-void* bnet_VCCS_Price_GetAmount(Holder* self)
+void* bnet_VCCS_Price_GetAmount(bnet::VCCS::Price* self)
 {
     return self->m_amount;
 }
@@ -3918,15 +3926,15 @@ uint32_t bnet_UgcContent_IsCreationClubContent(const layout::bnet_UgcContent* se
 }
 
 // @f4 0x142570e90  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:148
-struct FlagByteView
+struct bnet_VCCS_Price
 {
     void *field00;
-    void *field08;
-    void *field10;
+    void *m_amount;
+    void *m_originalAmount;
     uint8_t value;
 };
 
-uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
+uint8_t bnet_VCCS_Price_IsOnSale(const bnet_VCCS_Price *object)
 {
     return object->value;
 }

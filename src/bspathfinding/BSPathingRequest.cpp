@@ -44,6 +44,8 @@
 #include "layout/BSPathingRequest.h"
 #include "BSTArray.inl"
 
+class IMovementParameters;
+
 // @f4 0x1424c1f50  bspathfinding/BSPathingRequest.cpp:140
 namespace ns_BSPathingRequest_ctor {
 extern const NiPoint3 NiPoint3_ZERO;
@@ -2154,11 +2156,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*);
+void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*, const unsigned int&, const IBSTCreator<IMovementParameters>*&);
 
-void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1)
+void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1, const unsigned int& aKey, const IBSTCreator<IMovementParameters>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_IMovementParameters
 
@@ -2747,7 +2749,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingRequest()
 
 // @f4 0x142c021a0
 namespace ns_atexit_autoRegisterBSPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingRequest'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterBSPathingRequest;
@@ -2759,7 +2761,7 @@ void atexit_autoRegisterBSPathingRequest()
 }   // namespace ns_atexit_autoRegisterBSPathingRequest
 
 // @f4 0x142c021b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<NullPathBuilderTracker>::QInstance::instance'
 
 extern char BSTSingletonImplicit_NullPathBuilderTracker_QInstance_instance;
 void NullPathBuilderTracker_dtor(void *object);

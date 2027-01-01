@@ -534,7 +534,7 @@ struct MagicTarget {
     virtual void* GetTargetStatsObject() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActiveEffect {
     char unknown000[0x58];
     MagicTarget* pTarget;
@@ -1598,21 +1598,21 @@ class ReferenceEffect;
 class ActiveEffect
 {
 public:
-    class HitEffectVisitor
+    class ForEachHitEffectVisitor
     {
     public:
-        virtual ~HitEffectVisitor();
+        virtual ~ForEachHitEffectVisitor();
         virtual int Visit(ReferenceEffect* apEffect);
     };
 
-    void ForEachHitEffect(HitEffectVisitor& arVisitor);
+    void ForEachHitEffect(ForEachHitEffectVisitor& arVisitor);
 
     char pad0[0x68];
     BSSimpleList<ReferenceEffect*>* pHitEffects;
 };
 
 // src: PC_PDB_2019 0x140c4fe80
-void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
+void ActiveEffect::ForEachHitEffect(ForEachHitEffectVisitor& arVisitor)
 {
     int result = 1;
     for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && result == 1; plist = plist->m_pkNext)
@@ -3662,7 +3662,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActiveEffect()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3678,7 +3678,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect()
 {
@@ -3687,7 +3687,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffec
 
 // @f4 0x142bd4810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect()
 {
@@ -3696,7 +3696,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect
 
 // @f4 0x142bd4820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 {
@@ -3704,7 +3704,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect
 
 // @f4 0x142bd4830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 {
@@ -3712,7 +3712,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 
 // @f4 0x142bd4840
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ActiveEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ActiveEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

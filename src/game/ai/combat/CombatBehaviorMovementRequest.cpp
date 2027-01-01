@@ -248,18 +248,18 @@ void CombatBehaviorContextMovementRequest::SetRequest(CombatMovementRequest* apR
 
 // @f4 0x140882570  game/ai/combat/CombatBehaviorMovementRequest.cpp:85
 namespace ns_CombatBehaviorContextMovementRequest_SaveGame {
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 struct CombatState
 {
     Actor* owner;
 
-    void CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* buffer);
+    void CombatBehaviorContextMovementRequest_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(CombatState* state, SaveBuffer* buffer);
-void CombatObjectT_Save_CombatSharedObject(SaveBuffer* buffer, Actor* actor);
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(CombatState* state, BGSSaveFormBuffer* buffer);
+void CombatObjectT_Save_CombatSharedObject(BGSSaveFormBuffer* buffer, Actor* actor);
 
-void CombatState::CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* apSaveGameBuffer)
+void CombatState::CombatBehaviorContextMovementRequest_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(this, apSaveGameBuffer);
     return CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, owner);
@@ -753,23 +753,23 @@ void CombatBehaviorMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 
 // @f4 0x1408829a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:190
 namespace ns_CombatMovementRequest_SaveGame {
-class SharedArgument;
+class BGSSaveGameBuffer;
 class InnerPart;
 
 // src: reasoned name. An object whose base part and inner part at +0x10 both receive the same argument.
 class CombatMovementRequest {
 public:
-    void CombatObjectT_SaveGame_CombatSharedObject(SharedArgument* argument);  // hands the argument to the base part
-    void CombatMovementRequest_SaveGame(SharedArgument* argument);
+    void CombatObjectT_SaveGame_CombatSharedObject(BGSSaveGameBuffer* argument);  // hands the argument to the base part
+    void CombatMovementRequest_SaveGame(BGSSaveGameBuffer* argument);
 
     char unk00[0x10];
     char inner[1];  // 10
 };
 
-void CombatFlagsT_int_SaveGame(void* inner, SharedArgument* argument);  // hands the argument to the inner part
+void CombatFlagsT_int_SaveGame(void* inner, BGSSaveGameBuffer* argument);  // hands the argument to the inner part
 
 // Gives the argument to the base part, then to the inner part at +0x10.
-void CombatMovementRequest::CombatMovementRequest_SaveGame(SharedArgument* apSaveGameBuffer)
+void CombatMovementRequest::CombatMovementRequest_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatSharedObject(apSaveGameBuffer);
     CombatFlagsT_int_SaveGame(inner, apSaveGameBuffer);
@@ -781,12 +781,12 @@ namespace ns_CombatMovementRequest_LoadGame {
 // CombatMovementRequest_LoadGame: hands the argument to the object itself, then to its member at +0x10.
 // src: reasoned (name unknown)
 
-struct Arg;
+struct BGSLoadGameBuffer;
 
 struct Member {
     uint64_t unk00;  // 00
 
-    void CombatFlagsT_int_LoadGame(Arg* a_arg);
+    void CombatFlagsT_int_LoadGame(BGSLoadGameBuffer* a_arg);
 };
 
 struct CombatMovementRequest {
@@ -794,11 +794,11 @@ struct CombatMovementRequest {
     uint64_t         unk08;   // 08
     Member member;  // 10
 
-    void CombatObjectT_LoadGame_CombatSharedObject(Arg* a_arg);
-    void CombatMovementRequest_LoadGame(Arg* a_arg);
+    void CombatObjectT_LoadGame_CombatSharedObject(BGSLoadGameBuffer* a_arg);
+    void CombatMovementRequest_LoadGame(BGSLoadGameBuffer* a_arg);
 };
 
-void CombatMovementRequest::CombatMovementRequest_LoadGame(Arg* apLoadGameBuffer)
+void CombatMovementRequest::CombatMovementRequest_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatSharedObject(apLoadGameBuffer);
     member.CombatFlagsT_int_LoadGame(apLoadGameBuffer);
@@ -1225,7 +1225,7 @@ uint32_t CombatBehaviorMovementRequest_lambda_845e2f59_operator_call(CollisionPa
 
 // @f4 0x140883110  game/ai/combat/CombatBehaviorMovementRequest.cpp:38
 namespace ns_CombatBehaviorTreeMovementRequest_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeMovementRequest;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -1257,7 +1257,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeMovementRequest*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -1291,7 +1291,7 @@ struct EvaluateNode : TreeNode { bool (*evaluate)(MovementContext*); };
 struct Expression { bool (*test)(const Blackboard*,const Flag*); const Flag* flag; };
 struct ConditionNode : TreeNode { Expression predicate; bool inverted; };
 
-void CombatBehaviorTreeMovementRequest_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeMovementRequest_Initialize(CombatBehaviorTreeMovementRequest* tree) {
     TreeNode* movement;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -3681,7 +3681,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: CombatBehaviorMovementRequest::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 CountedRefHolder* CombatBehaviorMovementRequest_scalar_deleting_dtor(CountedRefHolder* holder, uint32_t flags)
@@ -3812,7 +3812,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x18 on top of its base part.
+// Original: CombatMovementRequestFollowActor::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x18 on top of its base part.
 struct CombatMovementRequestFollowActor {
     char base[0x18];          // 00 (destroyed by the base destructor)
     CountedRefObject* spPath;  // 18
@@ -6020,7 +6020,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMovementRequest()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -6036,7 +6036,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementRequest()
 {
@@ -6045,7 +6045,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bc5140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementRequest()
 {
@@ -6054,7 +6054,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bc5150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementRequest()
 {
@@ -6063,7 +6063,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMoveme
 
 // @f4 0x142bc5160
 namespace ns_atexit_CombatBlackboardDisableMovementRequestFlag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBlackboardDisableMovementRequestFlag'
 
 extern char CombatBlackboardDisableMovementRequestFlag;
 void BSFixedString_dtor(void *object);
@@ -6073,7 +6073,7 @@ void atexit_CombatBlackboardDisableMovementRequestFlag() { BSFixedString_dtor(&C
 
 // @f4 0x142bc5170
 namespace ns_atexit_MovementRequestTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementRequestTree'
 
 extern char MovementRequestTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -6109,7 +6109,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMovementRequest()
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMovementRequest
 
 // @f4 0x142bc51e0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerCombatMovementRequestFollowActor'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMovementRequestFollowActor;
@@ -6121,7 +6121,7 @@ void atexit_registerCombatMovementRequestFollowActor()
 
 // @f4 0x142bc51f0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBlackboard {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBlackboard,bool (__cdecl C...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBlackboard;
 void BSFixedString_dtor(void *object);
@@ -6131,7 +6131,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBlackboard() { BSFixedS
 
 // @f4 0x142bc5200
 namespace ns_atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMovemen...'
 
 extern char CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest;
 void BSFixedString_dtor(void *object);
@@ -6141,7 +6141,7 @@ void atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMov
 
 // @f4 0x142bc5210
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource;
 void BSFixedString_dtor(void *object);
@@ -6151,7 +6151,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource(
 
 // @f4 0x142bc5220
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementRequest>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest;
 void BSFixedString_dtor(void *object);
@@ -6161,7 +6161,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest(
 
 // @f4 0x142bc5230
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForMovementRequest>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest;
 void BSFixedString_dtor(void *object);

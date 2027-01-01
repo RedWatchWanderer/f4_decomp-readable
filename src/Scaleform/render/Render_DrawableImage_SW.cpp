@@ -1305,7 +1305,9 @@ struct DrawRequest
     DrawOwner* owner;
 };
 
-struct DrawOperation
+namespace Scaleform {
+namespace Render {
+struct DICommand_GetPixel32
 {
     const void* vtable;
     void* resource;
@@ -1313,8 +1315,10 @@ struct DrawOperation
     uint32_t drawMode;
     uint32_t* result;
 };
+}
+}
 
-void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, const DrawRequest& request, const void* input)
+void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(Scaleform::Render::DICommand_GetPixel32* operation, const DrawRequest& request, const void* input)
 {
     DrawContext* context = request.owner->GetDrawProvider()->GetDrawContext();
     DrawArguments args;
@@ -3489,7 +3493,7 @@ float LatticeNoise::SampleSmoothed(int32_t gridX, int32_t gridY) const
 // @f4 0x142b365b0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

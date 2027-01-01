@@ -3200,7 +3200,7 @@ struct SourceHolder
 };
 
 // The object this method belongs to.  src: reasoned name
-struct MethodOwner
+struct ActorMagicCaster
 {
     uint8_t m_uiUnk000[0x70];
     SourceHolder* m_pHolder;  // 0x70
@@ -3217,7 +3217,7 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
 }
 
 // Looks the result up through the holder and passes it to both blocks.  src: reasoned name
-void ApplyResultToBlocks(MethodOwner* pThis, BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
+void ApplyResultToBlocks(ActorMagicCaster* pThis, BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
 {
     BSAnimationGraphManager* pResult = NULL;
     SourceHolder* pHolder = pThis->m_pHolder;
@@ -5639,7 +5639,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 // @f4 0x142a94500  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5836,7 +5836,7 @@ extern float vBS2HkScaleSC_ActorMagicCaster;
 extern float vBS2HkScaleSC_m128_f32_1_ActorMagicCaster;
 extern float vBS2HkScaleSC_m128_f32_2_ActorMagicCaster;
 
-// src: reasoned name (static initializer: fills a uniform three-component value from a scalar)
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name (static initializer: fills a uniform three-component value from a scalar)
 void InitUniformVector()
 {
     vBS2HkScaleSC_ActorMagicCaster = fBS2HkScaleSC_ActorMagicCaster;
@@ -5884,7 +5884,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142bd48b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster()
 {
@@ -5893,7 +5893,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicC
 
 // @f4 0x142bd48c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMagicCaster()
 {
@@ -5902,7 +5902,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor
 
 // @f4 0x142bd48d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCaster()
 {
@@ -5911,7 +5911,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCa
 
 // @f4 0x142bd48e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster()
 {
@@ -5920,7 +5920,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster(
 
 // @f4 0x142bd48f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster()
 {
@@ -5929,7 +5929,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCast
 
 // @f4 0x142bd4900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster()
 {
@@ -5938,7 +5938,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster()
 
 // @f4 0x142bd4910
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ActorMagicCaster {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ActorMagicCaster;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

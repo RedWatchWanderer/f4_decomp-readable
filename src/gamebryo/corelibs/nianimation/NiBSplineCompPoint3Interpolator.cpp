@@ -40,13 +40,13 @@ void NiBSplineCompPoint3Interpolator::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141c377d0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:149
 namespace ns_NiBSplineCompPoint3Interpolator_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 8-byte field at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSplineCompPoint3Interpolator {
     char unknown000[0x40];
     uint64_t m_afCompScalars;
@@ -85,13 +85,13 @@ bool NiBSplineCompPoint3Interpolator_RegisterStreamables()
 
 // @f4 0x141c37850  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:169
 namespace ns_NiBSplineCompPoint3Interpolator_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 8-byte field at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSplineCompPoint3Interpolator {
     char unknown000[0x40];
     uint64_t m_afCompScalars;
@@ -227,12 +227,13 @@ struct NiBSplineCompPoint3Interpolator
 	char pad08[0x38];
 	unsigned __int64 m_afCompScalars;
 };
-void NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis);
+void NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis, NiBSplineData*, unsigned int, NiBSplineBasisData*);
 extern void* NiBSplineCompPoint3Interpolator_vftable[];
 
-NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis)
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis, NiBSplineData* pkData,
+    unsigned int kPoint3CPHandle, NiBSplineBasisData* pkBasisData)
 {
-	NiBSplinePoint3Interpolator_ctor_NiBSplineData(apThis);
+	NiBSplinePoint3Interpolator_ctor_NiBSplineData(apThis, pkData, kPoint3CPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompPoint3Interpolator_vftable;
 	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;
@@ -247,12 +248,12 @@ struct NiBSplineCompPoint3Interpolator
 	char pad08[0x38];
 	unsigned __int64 m_afCompScalars;
 };
-void NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis);
+void NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis, const NiPoint3&);
 extern void* NiBSplineCompPoint3Interpolator_vftable[];
 
-NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis)
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis, const NiPoint3& kPoseValue)
 {
-	NiBSplinePoint3Interpolator_ctor_NiPoint3(apThis);
+	NiBSplinePoint3Interpolator_ctor_NiPoint3(apThis, kPoseValue);
 	apThis->pVtable = NiBSplineCompPoint3Interpolator_vftable;
 	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;

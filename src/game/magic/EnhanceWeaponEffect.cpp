@@ -991,7 +991,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -1015,15 +1015,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall EnhanceWeaponEffect_lambda_1214fe9e_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_46c95da9(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -1323,12 +1323,12 @@ struct EnhanceWeaponEffect
 	unsigned __int64 pSecondaryActorValue;
 };
 extern void* EnhanceWeaponEffect_vftable_DualValueModifierEffect[];
-void DualValueModifierEffect_ctor(EnhanceWeaponEffect* apThis);
+void DualValueModifierEffect_ctor(EnhanceWeaponEffect* apThis, Actor*, MagicItem*, EffectItem*);
 extern void* EnhanceWeaponEffect_vftable_BSTEventSink[];
 
-EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis)
+EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	DualValueModifierEffect_ctor(apThis);
+	DualValueModifierEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = EnhanceWeaponEffect_vftable_DualValueModifierEffect;
 	apThis->pSecondaryActorValue = 0;
 	apThis->pVtableb8 = EnhanceWeaponEffect_vftable_BSTEventSink;
@@ -1789,7 +1789,7 @@ uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 }   // namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment
 
 // @f4 0x140d23ca0  game/magic/EnhanceWeaponEffect.cpp:242
-// Same code as 0x140043c10 (matched). Original name unknown.
+// Same code as 0x140043c10 (matched). Original: EnhanceWeaponEffect::GetNoWeaponString
 
 extern void* sMagicEnhanceWeaponNoWeapon_uValue_str;
 
@@ -2336,7 +2336,7 @@ void init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect()
 // @f4 0x142bd9510
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2351,7 +2351,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd9570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect()
 {
@@ -2360,7 +2360,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeap
 
 // @f4 0x142bd9580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect()
 {
@@ -2369,7 +2369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeapo
 
 // @f4 0x142bd9590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect()
 {
@@ -2378,7 +2378,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffe
 
 // @f4 0x142bd95a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect()
 {

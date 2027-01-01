@@ -2038,7 +2038,7 @@ void init_Umbra_shrinkBoxMask_xz()
 
 // @f4 0x142c0bc30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
 {
@@ -2047,7 +2047,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
 
 // @f4 0x142c0bc40
 namespace ns_atexit_gShaderResourceManagerInstance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'gShaderResourceManagerInstance'
 
 extern char gShaderResourceManagerInstance;
 void IRendererResourceManager_dtor(void *object);

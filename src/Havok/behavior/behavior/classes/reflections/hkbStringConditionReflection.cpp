@@ -203,7 +203,7 @@ void* hkbStringCondition_scalar_deleting_dtor(hkbStringCondition* object, unsign
 }   // namespace ns_hkbStringCondition_scalar_deleting_dtor
 
 // @f4 0x142affce0  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:67
-// The static class-info object this initialiser fills in.  src: reasoned name
+// The static class-info object this initialiser fills in.  Original: dynamic initializer for 'hkbStringConditionClass'. src: reasoned name
 extern "C" uint8_t hkbStringConditionClass[];
 
 // The class's single member descriptor ("conditionString").  src: reasoned name

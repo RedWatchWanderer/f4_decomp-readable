@@ -576,7 +576,7 @@ struct TreeOperand
 	char data[0x70];
 };
 
-class TreeContext
+class BSMultiBoundShape
 {
 public:
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -603,12 +603,12 @@ struct ConditionTree
 	int nodeCount;           // 0xc4
 	unsigned int iFirstOp;  // 0xc8
 
-	bool ProcessMultiBound(TreeContext* context);
+	bool ProcessMultiBound(BSMultiBoundShape* context);
 };
 
 // Walks the tree from its root until a leaf; true when it ends on a pass leaf (an empty tree passes).
 // description (ours): (walks typed test nodes down to a pass or fail leaf)
-bool ConditionTree::ProcessMultiBound(TreeContext* context)
+bool ConditionTree::ProcessMultiBound(BSMultiBoundShape* context)
 {
 	if (nodeCount > 0)
 	{
@@ -2146,7 +2146,7 @@ void atexit_BSCompoundFrustum_CompoundFrustumCache()
 }   // namespace ns_atexit_BSCompoundFrustum_CompoundFrustumCache
 
 // @f4 0x142bfebb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CacheLock'
 
 void atexit_CacheLock()
 {

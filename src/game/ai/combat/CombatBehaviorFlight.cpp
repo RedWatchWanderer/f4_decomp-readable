@@ -412,13 +412,13 @@ void CombatBehaviorHover::Exit()
 
 // @f4 0x14114ff40  game/ai/combat/CombatBehaviorFlight.cpp:422
 namespace ns_CombatBehaviorHover_SaveGame {
-struct CombatBehaviorHover_SaveGame_Stream;
+struct BGSSaveFormBuffer;
 
-void CombatObjectT_Save_CombatObject(CombatBehaviorHover_SaveGame_Stream* stream, void* form); // writes a form reference
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* form); // writes a form reference
 
 struct AITimer
 {
-    void AITimer_SaveGame(CombatBehaviorHover_SaveGame_Stream* stream); // writes the value
+    void AITimer_SaveGame(BGSSaveFormBuffer* stream); // writes the value
     uint64_t data;
 };
 
@@ -432,10 +432,10 @@ struct CombatBehaviorHover
     AITimer HoverTimer;  // 0x10
     AITimer StrafeTimer; // 0x18
 
-    void CombatBehaviorHover_SaveGame(CombatBehaviorHover_SaveGame_Stream* stream);
+    void CombatBehaviorHover_SaveGame(BGSSaveFormBuffer* stream);
 };
 
-void CombatBehaviorHover::CombatBehaviorHover_SaveGame(CombatBehaviorHover_SaveGame_Stream* apSaveGameBuffer)
+void CombatBehaviorHover::CombatBehaviorHover_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, spPath);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, spAimController);
@@ -1331,7 +1331,7 @@ void CombatBehaviorPerchAttack::Enter()
 
 // @f4 0x141151e90  game/ai/combat/CombatBehaviorFlight.cpp:822
 namespace ns_CombatBehaviorPerchAttack_SaveGame {
-struct SaveWriter;
+struct BGSSaveFormBuffer;
 struct ExtraData;
 
 struct CombatBehaviorPerchAttack
@@ -1340,13 +1340,13 @@ struct CombatBehaviorPerchAttack
     ExtraData* spDisableActionController;
     void* WaitTimer;
     void* CheckTargetTimer;
-    void SaveGame(SaveWriter* writer);
+    void SaveGame(BGSSaveFormBuffer* writer);
 };
 
-void CombatObjectT_Save_CombatObject(SaveWriter* writer, ExtraData* extraData);
-void AITimer_SaveGame(void** transform, SaveWriter* writer);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* writer, ExtraData* extraData);
+void AITimer_SaveGame(void** transform, BGSSaveFormBuffer* writer);
 
-void CombatBehaviorPerchAttack::SaveGame(SaveWriter* apSaveGameBuffer)
+void CombatBehaviorPerchAttack::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, spPath);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, spDisableActionController);
@@ -1517,15 +1517,15 @@ public:
     T* m_pObject;
 };
 
-struct SaveStream;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(SaveStream* stream);       // reads a saved object reference
-void AITimer_LoadGame(void* value, SaveStream* stream);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* stream);       // reads a saved object reference
+void AITimer_LoadGame(void* value, BGSLoadFormBuffer* stream);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* buffer, uint32_t size, uint32_t elementSize);
 
 struct CombatBehaviorFlyingAttack
 {
-    void CombatBehaviorFlyingAttack_LoadGame(SaveStream* stream);
+    void CombatBehaviorFlyingAttack_LoadGame(BGSLoadFormBuffer* stream);
 
     SmartPointer<NiRefObject> spPath;     // 0x00
     SmartPointer<NiRefObject> spTargetSelector;    // 0x08
@@ -1535,7 +1535,7 @@ struct CombatBehaviorFlyingAttack
 };
 
 // Loads the three object references, the 0x24 value and the position from the save stream.
-void CombatBehaviorFlyingAttack::CombatBehaviorFlyingAttack_LoadGame(SaveStream* apLoadGameBuffer)
+void CombatBehaviorFlyingAttack::CombatBehaviorFlyingAttack_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     spPath = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     spTargetSelector = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1771,7 +1771,7 @@ finish:
 
 // @f4 0x141154410  game/ai/combat/CombatBehaviorFlight.cpp:170
 namespace ns_DiveBombPathController_SaveGame {
-class DiveBombSaveBuffer;
+class BGSSaveGameBuffer;
 
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -1805,7 +1805,7 @@ inline void ReleaseDiveBombReference(DiveBombReference* reference) throw()
 }
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, NiPointer_Actor& reference) throw();     // looks the handle up (modding community: LookupREFRByHandle)
-void BGSSaveGameBuffer_SaveFormID_TESForm(DiveBombSaveBuffer* buffer, void* form, uint32_t flags) throw();   // saves a form as its ID
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form, uint32_t flags) throw();   // saves a form as its ID
 
 // src: RTTI (.?AVDiveBombPathController@@); fields from this function
 struct DiveBombPathController {
@@ -1813,11 +1813,11 @@ struct DiveBombPathController {
     uint32_t hTarget;   // 18 (the target's handle)
 };
 
-void CombatPathController_SaveGame(DiveBombPathController* controller, DiveBombSaveBuffer* buffer) throw();  // the base controller's save
+void CombatPathController_SaveGame(DiveBombPathController* controller, BGSSaveGameBuffer* buffer) throw();  // the base controller's save
 
 // src: RTTI (slot 3 of DiveBombPathController's vtable). Saves the base
 // controller, then the reference its target handle at +0x18 resolves to.
-void DiveBombPathController_SaveGame(DiveBombPathController* controller, DiveBombSaveBuffer* apSaveGameBuffer)
+void DiveBombPathController_SaveGame(DiveBombPathController* controller, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathController_SaveGame(controller, apSaveGameBuffer);
     uint32_t handle = controller->hTarget;
@@ -6331,21 +6331,21 @@ extern "C" void FindLandingAvoidActorsFunctor_dtor(FindLandingAvoidActorsFunctor
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct CombatTargetSelectorFixed {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    CombatTargetSelectorFixed* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatTargetSelectorFixed_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_CombatTargetSelectorFixed_operator_assign(RefCell42a* self, CombatTargetSelectorFixed* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    CombatTargetSelectorFixed* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -11224,7 +11224,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Save
 
 // @f4 0x14115b540  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_SaveGame {
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 struct SavedObject;
 
 // Saved timer state.
@@ -11233,8 +11233,8 @@ struct SavedTimer
     uint64_t data;
 };
 
-void CombatObjectT_Save_CombatObject(SaveBuffer* buffer, SavedObject* object);
-void AITimer_SaveGame(SavedTimer* timer, SaveBuffer* buffer);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* buffer, SavedObject* object);
+void AITimer_SaveGame(SavedTimer* timer, BGSSaveFormBuffer* buffer);
 
 // Per-node data of the hover behavior.
 struct HoverBehaviorData
@@ -11256,11 +11256,11 @@ struct CombatBehaviorThread
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>.
 struct HoverNodeObject
 {
-    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_SaveGame(CombatBehaviorThread* stack, SaveBuffer* buffer);
+    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_SaveGame(CombatBehaviorThread* stack, BGSSaveFormBuffer* buffer);
 };
 
 // Saves the node's data from the stack.
-void HoverNodeObject::CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_SaveGame(CombatBehaviorThread* apThread, SaveBuffer* apSaveGameBuffer)
+void HoverNodeObject::CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     HoverBehaviorData* data = (HoverBehaviorData*)(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, data->first);
@@ -11372,7 +11372,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_SaveGame(void* co
 
 // @f4 0x14115b670  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_SaveGame {
-struct ByteWriter;
+struct BGSSaveFormBuffer;
 
 struct CombatBehaviorThread
 {
@@ -11387,8 +11387,8 @@ struct Member
     char data[8];               // 0x08
 };
 
-void CombatObjectT_Save_CombatObject(ByteWriter* writer, void* ptr);
-void AITimer_SaveGame(void* data, ByteWriter* writer);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* writer, void* ptr);
+void AITimer_SaveGame(void* data, BGSSaveFormBuffer* writer);
 
 class CombatBehaviorOrbit
 {
@@ -11399,10 +11399,10 @@ public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
-    virtual void CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_SaveGame(CombatBehaviorThread* ctx, ByteWriter* writer);   // slot 6
+    virtual void CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_SaveGame(CombatBehaviorThread* ctx, BGSSaveFormBuffer* writer);   // slot 6
 };
 
-void CombatBehaviorOrbit::CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_SaveGame(CombatBehaviorThread* apThread, ByteWriter* apSaveGameBuffer)
+void CombatBehaviorOrbit::CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     Member* m = (Member*)(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, m->ref);
@@ -11998,17 +11998,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_WeightedRandomChildSelect
 // CombatBehaviorTreeNodeObjectBase_Validate_WeightedRandomChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and WeightedRandomChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool WeightedRandomChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool WeightedRandomChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_WeightedRandomChildSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_WeightedRandomChildSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_WeightedRandomChildSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_WeightedRandomChildSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!WeightedRandomChildSelector_Validate(apNode))
@@ -12485,7 +12485,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bec6c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlight()
 {
@@ -12494,7 +12494,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bec6d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatBehaviorFlight()
 {
@@ -12503,7 +12503,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 
 // @f4 0x142bec6e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlight()
 {
@@ -12512,7 +12512,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bec6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFlight()
 {
@@ -12521,7 +12521,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFli
 
 // @f4 0x142bec700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight()
 {
@@ -12530,7 +12530,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehavior
 
 // @f4 0x142bec710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlight()
 {
@@ -12539,7 +12539,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlight
 
 // @f4 0x142bec720
 namespace ns_atexit_FlightTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FlightTree'
 
 extern char FlightTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -12568,7 +12568,7 @@ void atexit_registerDiveBombPathController()
 
 // @f4 0x142bec740
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE {
-// src: reasoned name (thin dispatch thunk: passes a static object's address
+// Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Ac...'. src: reasoned name (thin dispatch thunk: passes a static object's address
 // to a start-up routine and lets it return straight to the caller)
 extern unsigned char CombatBehaviorTreeConditionalNode_type_FLY_STATE[];
 void BSFixedString_dtor(void* object);
@@ -12581,7 +12581,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE()
 
 // @f4 0x142bec750
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 {
-// src: reasoned name (thin dispatch thunk: passes a static object's address
+// Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (__...'. src: reasoned name (thin dispatch thunk: passes a static object's address
 // to a start-up routine and lets it return straight to the caller)
 void BSFixedString_dtor(void*);
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2;

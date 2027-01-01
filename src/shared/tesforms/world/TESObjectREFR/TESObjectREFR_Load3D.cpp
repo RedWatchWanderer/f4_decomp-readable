@@ -828,8 +828,8 @@ class Actor : public TESObjectREFR
     AIProcess *pCurrentProcess;
 };
 extern unsigned char TESObjectREFR_bPrimitivesOn_uValue_str;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
-extern unsigned char FixedStrings_strArrowQuiver[];
+extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern BSFixedString FixedStrings_strArrowQuiver;
 extern unsigned __int64 pDoorMarker;
 extern unsigned __int64 pCollisionMarker;
 extern unsigned __int64 pTravelMarker;
@@ -1170,7 +1170,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                 if (sp3D != nullptr && pObjectReference->cFormType == PROJ_ID)
                 {
-                    NiNode *pquiver = (NiNode *)BSUtilities_GetObjectByName(sp3D, (BSFixedString *)FixedStrings_strArrowQuiver, true, true);
+                    NiNode *pquiver = (NiNode *)BSUtilities_GetObjectByName(sp3D, &FixedStrings_strArrowQuiver, true, true);
                     if (pquiver != nullptr)
                         pquiver->SetAppCulled(true);
                 }
@@ -1310,7 +1310,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
     }
 
     if (GetObstacle())
-        NavMeshObstacleManager_AddObstacleForReference((NavMeshObstacleManager *)BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
+        NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
 
     if (!GetOnLocalMap())
         BSShaderProperty_SetFlagRecurse(sp3D, BSShaderProperty::BSSP_FLAG_HIDE_ON_LOCAL_MAP, true, false, BSShaderProperty::BSSP_FLAG_COUNT);

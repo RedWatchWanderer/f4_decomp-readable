@@ -1204,8 +1204,6 @@ void hkInt128Vector4::setMul(void* sA, hkInt64Vector4* vB)
 // @f4 0x141f16430  Havok/common/base/math/largeint/hkInt128Vector4.inl:182
 namespace ns_hkInt128Vector4_setSub_3 {
 struct hkInt128Vector4;
-struct Object2;
-struct Object3;
 
 struct hkInt128Vector4
 {
@@ -1215,25 +1213,11 @@ struct hkInt128Vector4
     unsigned char m20; // +0x20
 };
 
-struct Object2
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
-};
 
-struct Object3
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
-};
 
 void hkSimdInt_128_setSub(void*, void*, void*);
 
-void hkInt128Vector4_setSub_3(Object3* apArg1, Object2* vA, hkInt128Vector4* vB)
+void hkInt128Vector4_setSub_3(hkInt128Vector4* apArg1, hkInt128Vector4* vA, hkInt128Vector4* vB)
 {
     hkSimdInt_128_setSub(apArg1, vA, vB);
     hkSimdInt_128_setSub(&apArg1->m10, &vA->m10, &vB->m10);
@@ -2080,7 +2064,7 @@ void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new(void)
 
 // @f4 0x141f175d0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.h:35
 namespace ns_hkcdPlanarGeometry_VertexStorage_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

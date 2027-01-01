@@ -1825,7 +1825,7 @@ void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 }   // namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets
 
 // @f4 0x14081ead0  shared/animation/IAnimationGraphManagerHolder.cpp:834
-struct LockedObject
+struct IAnimationGraphManagerLoadingTask
 {
     uint8_t unk000[0x310];
     uint32_t uiState;
@@ -1833,9 +1833,9 @@ struct LockedObject
 
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-void BackgroundProcessThread_AddTask(void* manager, LockedObject* object);
+void BackgroundProcessThread_AddTask(void* manager, IAnimationGraphManagerLoadingTask* object);
 
-void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(LockedObject* object)
+void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(IAnimationGraphManagerLoadingTask* object)
 {
     if (object->uiState == 0 &&
         _InterlockedCompareExchange((long*)&object->uiState, 1, 0) == 0)
@@ -3600,7 +3600,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BSAnimationGraphChannel* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphChannel(BSTSmartPointer_BSAnimationGraphChannel* holder, uint32_t flags)
@@ -3640,7 +3640,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_scalar_deleting_dtor_BShkbAnimationGraph(BSTSmartPointer_BShkbAnimationGraph* holder, uint32_t flags)
@@ -4127,7 +4127,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_IAnimationGraphManagerHolder()
 
 // @f4 0x142bc2af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder()
 {
@@ -4136,7 +4136,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGr
 
 // @f4 0x142bc2b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder()
 {

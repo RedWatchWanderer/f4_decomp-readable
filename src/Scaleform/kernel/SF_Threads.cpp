@@ -2578,7 +2578,7 @@ void Scaleform_ArrayDataBase_HandlerStruct_AllocatorGH_HandlerStruct_ResizeNoCon
 }
 
 // @f4 0x14203dfe0  Scaleform/kernel/SF_Threads.cpp:874
-// Same code as 0x142730650 (matched). Original name unknown.
+// Same code as 0x142730650 (matched). Original: Scaleform::SemaphoreWaitableIncrement_SemaphoreWaitHandler
 
 void Scaleform_Waitable_HandlerArray_CallWaitHandlers(void* apObject);
 
@@ -2879,7 +2879,7 @@ void Scaleform_Waitable_SingleWaitHandler(Outer* self)
 }
 
 // @f4 0x142c00ac0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::DefaultAcquireInterface::GetDefaultAcquireInterface::di'
 
 extern char Scaleform_AcquireInterface_vftable;
 extern void* di_SF_Threads;

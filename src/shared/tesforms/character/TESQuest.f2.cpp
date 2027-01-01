@@ -41,7 +41,7 @@ struct NiPointer {
 };
 
 // src: reasoned names from the reference comparison
-struct ReferenceComparisonEntry {
+struct BGSLocation {
     uint64_t unknown00;
     uint64_t unknown08;
     uint64_t unknown10;
@@ -50,12 +50,12 @@ struct ReferenceComparisonEntry {
     uint64_t unknown28;
     uint64_t unknown30;
     uint64_t unknown38;
-    uint64_t unknown40;
+    uint64_t pKeywordsA;
     uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
+    uint64_t pParentLoc;
+    uint64_t pUnreportedCrimeFaction;
+    uint64_t pMusicType;
+    uint64_t pZone;
     ReferenceHandle referenceHandle;
 };
 
@@ -68,7 +68,7 @@ __declspec(noalias) float TESObjectREFR_GetDistanceFromReference(TESObjectREFR* 
 
 // src: reasoned name from comparing the results for two references
 int CompareReferenceDistances(const ReferenceComparisonContext& context,
-    const ReferenceComparisonEntry& first, const ReferenceComparisonEntry& second)
+    const BGSLocation& first, const BGSLocation& second)
 {
     ReferenceHandle firstHandle = first.referenceHandle;
     NiPointer<TESObjectREFR> spref1;

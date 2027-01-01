@@ -1378,7 +1378,7 @@ void* AIProcess_GetPackageThatIsRunning_2(Part* part)
 int AIProcess_GetPackageThatIsRunning_2(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2251,7 +2251,7 @@ void* AIProcess_GetActorKnowledge(Part* part, void* target)
 int AIProcess_GetActorKnowledge(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -3753,7 +3753,7 @@ float Actor::CalculateNormalizedLightLevel() const
 
 // @f4 0x140dac3b0  game/ai/Actor.cpp:16082
 namespace ns_Actor_GetHeadTrackConeAngle {
-extern uint8_t FixedStrings_strMaxHeadTrackAngle;
+extern BSFixedString FixedStrings_strMaxHeadTrackAngle;
 inline bool HasNumericQueryFlag(uint32_t flags) { return (flags >> 15) & 1; }
 // src: reasoned — evaluates a flagged numeric property and applies its unit
 // conversion.
@@ -3763,7 +3763,7 @@ float GetConvertedNumericProperty(Actor* object) {
   float fresult = 0.0f;
   if (HasNumericQueryFlag(static_cast<uint32_t>(state->Data.iFlags))) {
     void *component = reinterpret_cast<uint8_t*>(data) + 0x48;
-    reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(*reinterpret_cast<const BSFixedString*>(&FixedStrings_strMaxHeadTrackAngle), fresult);
+    reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(FixedStrings_strMaxHeadTrackAngle, fresult);
   }
   fresult *= 2.0f;
   return fresult;
@@ -7043,12 +7043,12 @@ void Actor::PrecalculateCachedValues()
 
 // @f4 0x140db0f00  game/ai/Actor.cpp:5106
 namespace ns_Actor_SetAllowWarpOnFailureInDialogue {
-extern "C" void* IMovementSetWarp_TypeString;
+extern "C" BSFixedString IMovementSetWarp_TypeString;
 
 extern "C" void Actor_SetAllowWarpOnFailureInDialogue(Actor* self, bool aValue)
 {
     void* inner = self->spMovementController.pPtr;
-    void* pfailSafeWarp = reinterpret_cast<MovementControllerNPC*>(inner)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
+    void* pfailSafeWarp = reinterpret_cast<MovementControllerNPC*>(inner)->GetInterface(IMovementSetWarp_TypeString);
     if (pfailSafeWarp != nullptr) {
         void** rvt = *reinterpret_cast<void***>(pfailSafeWarp);
         reinterpret_cast<void (*)(void*, uint8_t)>(rvt[5])(pfailSafeWarp, aValue);
@@ -7342,7 +7342,7 @@ uint32_t Actor_OnUpdateRequestImmediate(char* self)
 
 // @f4 0x140db1f10  game/ai/Actor.cpp:32696
 namespace ns_Actor_OnPathFailed {
-extern "C" void* IMovementSetWarp_TypeString;
+extern "C" BSFixedString IMovementSetWarp_TypeString;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 extern "C" void BSPathEventManager_TriggerEvents(void* a, void* b, void* c);
 
@@ -7362,7 +7362,7 @@ struct MovementMessagePathFailed {
 extern "C" uint32_t Actor_OnPathFailed(Actor* self, MovementMessagePathFailed* arPathFailedMessage)
 {
     void* obj = self->spMovementController;
-    void* pfailSafeWarp = reinterpret_cast< ::MovementControllerNPC*>(obj)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
+    void* pfailSafeWarp = reinterpret_cast< ::MovementControllerNPC*>(obj)->GetInterface(IMovementSetWarp_TypeString);
     if (pfailSafeWarp != nullptr) {
         void** vtbl2 = *reinterpret_cast<void***>(pfailSafeWarp);
         typedef void (__fastcall *Fn8)(void*, void*, void*);
@@ -11337,7 +11337,7 @@ bool Actor_GetFreezeGraphLocomotionChannel(Actor* self)
 namespace ns_Actor_FreezeGraphLocomotionChannel {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12219,7 +12219,7 @@ namespace ns_Actor_GetLookAt {
 struct Part;
 bool AIProcess_GetLookAt(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12500,7 +12500,7 @@ namespace ns_Actor_GetPlayerActivated {
 struct Part;
 bool AIProcess_GetPlayerActivated(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -17660,15 +17660,15 @@ struct ValueOwner {
 };
 
 // Produces the current value.  src: reasoned name
-extern "C" float Actor_GetNormalizedSpeedFromMoveMode(ValueOwner* self);
+extern "C" float Actor_GetNormalizedSpeedFromMoveMode(ValueOwner* self, bool, bool);
 
 // Applies the value to the sub-object.  src: reasoned name
 extern "C" void IMovementState_DenormalizeSpeed(ValueTarget* target, float value);
 
 // Recomputes the owner's value and applies it.  src: reasoned name
-void Actor_GetSpeedBaseFromMoveMode(ValueOwner* self)
+void Actor_GetSpeedBaseFromMoveMode(ValueOwner* self, bool abForceFast, bool abForceSlow)
 {
-    float value = Actor_GetNormalizedSpeedFromMoveMode(self);
+    float value = Actor_GetNormalizedSpeedFromMoveMode(self, abForceFast, abForceSlow);
 
     IMovementState_DenormalizeSpeed(&self->target, value);
 }

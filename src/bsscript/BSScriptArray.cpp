@@ -74,7 +74,8 @@ void BSScript_Array_dtor(Array* self)
 }   // namespace ns_BSScript_Array_dtor
 
 // @f4 0x142718290  bsscript/BSScriptArray.cpp:111
-class SaveVisitor {
+namespace BSScript {
+class IVMSaveLoadInterface {
 public:
     virtual void v00();
     virtual void v01();
@@ -98,11 +99,12 @@ public:
     virtual void v13();
     virtual void* GetWritableStringTable();
 };
+}
 
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* writer, void* data);
 
 struct Child {
-    void BSScript_Variable_PreSave(SaveVisitor* visitor);
+    void BSScript_Variable_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint8_t unk00[0x10];
 };
@@ -150,7 +152,7 @@ struct Node {
         return it;
     }
 
-    void BSScript_Array_PreSave(SaveVisitor* visitor);
+    void BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint64_t unk00;
     Header header;
@@ -161,7 +163,7 @@ struct Node {
 };
 
 // Saves the node and its children.
-void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
+void Node::BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor) {
     int32_t eelementRawType = header.BSScript_TypeInfo_GetRawType();
     Item* item = 0;
     if (eelementRawType == 1) {
@@ -1618,7 +1620,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray()
 
 // @f4 0x142c07840
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1628,7 +1630,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptArray() { BSFixedString_
 
 // @f4 0x142c07850
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1638,7 +1640,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray() { BSFixedString_
 
 // @f4 0x142c07860
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1648,7 +1650,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptArray() { BSFixedString_dto
 
 // @f4 0x142c07870
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1658,7 +1660,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptArray() { BSFixedString_dt
 
 // @f4 0x142c07880
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);

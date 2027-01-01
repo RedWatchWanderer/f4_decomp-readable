@@ -14409,7 +14409,7 @@ void MemoryManager_UpdateInitState(void* pool, int* initState);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 void BSImagespaceShader_dtor(void* object);
 
-// src: reasoned name (scalar deleting destructor: destroys the object and frees it to the heap when bit 0 is set)
+// Original: BSImagespaceShaderAmbientOcclusionBlur::scalar deleting destructor. src: reasoned name (scalar deleting destructor: destroys the object and frees it to the heap when bit 0 is set)
 void* ScalarDeletingDestructor(void* object, unsigned int flags)
 {
     BSImagespaceShader_dtor(object);
@@ -18580,10 +18580,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur13;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur13_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur13_GetImagespaceFXMacros(BSImagespaceShaderBlur13* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_13;
@@ -18606,10 +18606,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur15;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(BSImagespaceShaderBlur15* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_15;
@@ -18655,10 +18655,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur5;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur5_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur5_GetImagespaceFXMacros(BSImagespaceShaderBlur5* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_5;
@@ -18681,10 +18681,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur7;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur7_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur7_GetImagespaceFXMacros(BSImagespaceShaderBlur7* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_7;
@@ -18966,10 +18966,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBokehDepthOfFieldPass2;
 
 // Describes the "HORIZONTAL_BLUR" entry.  src: STRING "HORIZONTAL_BLUR"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass2_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass2_GetImagespaceFXMacros(BSImagespaceShaderBokehDepthOfFieldPass2* describer, Descriptor* apMacros)
 {
     apMacros->name = "HORIZONTAL_BLUR";
     apMacros->table = &str_empty;
@@ -18992,10 +18992,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBokehDepthOfFieldPass3;
 
 // Describes the "VERTICAL_BLUR" entry.  src: STRING "VERTICAL_BLUR"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass3_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass3_GetImagespaceFXMacros(BSImagespaceShaderBokehDepthOfFieldPass3* describer, Descriptor* apMacros)
 {
     apMacros->name = "VERTICAL_BLUR";
     apMacros->table = &str_empty;
@@ -19018,10 +19018,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBokehDepthOfFieldPass4;
 
 // Describes the "COMPOSITE" entry.  src: STRING "COMPOSITE"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros(BSImagespaceShaderBokehDepthOfFieldPass4* describer, Descriptor* apMacros)
 {
     apMacros->name = "COMPOSITE";
     apMacros->table = &str_empty;
@@ -19416,10 +19416,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyScaleBias;
 
 // Describes the "SCALE_BIAS" entry.  src: STRING "SCALE_BIAS"
-Descriptor* BSImagespaceShaderCopyScaleBias_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyScaleBias_GetImagespaceFXMacros(BSImagespaceShaderCopyScaleBias* describer, Descriptor* apMacros)
 {
     apMacros->name = "SCALE_BIAS";
     apMacros->table = &str_empty;
@@ -19442,10 +19442,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyShadowMapToArray;
 
 // Describes the "COPY_DEPTH" entry.  src: STRING "COPY_DEPTH"
-Descriptor* BSImagespaceShaderCopyShadowMapToArray_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyShadowMapToArray_GetImagespaceFXMacros(BSImagespaceShaderCopyShadowMapToArray* describer, Descriptor* apMacros)
 {
     apMacros->name = "COPY_DEPTH";
     apMacros->table = &str_empty;
@@ -19468,10 +19468,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyStencil;
 
 // Describes the "COPY_STENCIL" entry.  src: STRING "COPY_STENCIL"
-Descriptor* BSImagespaceShaderCopyStencil_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyStencil_GetImagespaceFXMacros(BSImagespaceShaderCopyStencil* describer, Descriptor* apMacros)
 {
     apMacros->name = "COPY_STENCIL";
     apMacros->table = &str_empty;
@@ -19494,10 +19494,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyVisAlpha;
 
 // Describes the "VIS_ALPHA" entry.  src: STRING "VIS_ALPHA"
-Descriptor* BSImagespaceShaderCopyVisAlpha_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyVisAlpha_GetImagespaceFXMacros(BSImagespaceShaderCopyVisAlpha* describer, Descriptor* apMacros)
 {
     apMacros->name = "VIS_ALPHA";
     apMacros->table = &str_empty;
@@ -19520,10 +19520,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyWaterMask;
 
 // Describes the "COPY_STENCIL_AND_WATER_MAT_ID" entry.  src: STRING "COPY_STENCIL_AND_WATER_MAT_ID"
-Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(BSImagespaceShaderCopyWaterMask* describer, Descriptor* apMacros)
 {
     apMacros->name = "COPY_STENCIL_AND_WATER_MAT_ID";
     apMacros->table = &str_empty;
@@ -19563,10 +19563,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderDepthOfFieldFogged;
 
 // Describes the "FOGGED" entry.  src: STRING "FOGGED"
-Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldFogged* describer, Descriptor* apMacros)
 {
     apMacros->name = "FOGGED";
     apMacros->table = &str_empty;
@@ -19597,10 +19597,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderDistantBlur;
 
 // Describes the "DISTANT" entry.  src: STRING "DISTANT"
-Descriptor* BSImagespaceShaderDistantBlur_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderDistantBlur_GetImagespaceFXMacros(BSImagespaceShaderDistantBlur* describer, Descriptor* apMacros)
 {
     apMacros->name = "DISTANT";
     apMacros->table = &str_empty;
@@ -19654,10 +19654,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderDownsampleDepth;
 
 // Describes the "DOWNSAMPLE_DEPTH" entry.  src: STRING "DOWNSAMPLE_DEPTH"
-Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(BSImagespaceShaderDownsampleDepth* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE_DEPTH";
     apMacros->table = &str_empty;
@@ -19699,10 +19699,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderGammaCorrectLUT;
 
 // Describes the "LUT" entry.  src: STRING "LUT"
-Descriptor* BSImagespaceShaderGammaCorrectLUT_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderGammaCorrectLUT_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrectLUT* describer, Descriptor* apMacros)
 {
     apMacros->name = "LUT";
     apMacros->table = &str_empty;
@@ -19725,10 +19725,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderGammaCorrectResize;
 
 // Describes the "RESIZE" entry.  src: STRING "RESIZE"
-Descriptor* BSImagespaceShaderGammaCorrectResize_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderGammaCorrectResize_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrectResize* describer, Descriptor* apMacros)
 {
     apMacros->name = "RESIZE";
     apMacros->table = &str_empty;
@@ -19766,10 +19766,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderGreyScale;
 
 // Describes the "GREYSCALE" entry.  src: STRING "GREYSCALE"
-Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(BSImagespaceShaderGreyScale* describer, Descriptor* apMacros)
 {
     apMacros->name = "GREYSCALE";
     apMacros->table = &str_empty;
@@ -19844,10 +19844,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRDownSample16;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros(BSImagespaceShaderHDRDownSample16* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE";
     apMacros->table = &str_16;
@@ -19969,10 +19969,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRDownSample4;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample4_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRDownSample4_GetImagespaceFXMacros(BSImagespaceShaderHDRDownSample4* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE";
     apMacros->table = &str_4_2;
@@ -19995,10 +19995,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRDownSample4CS;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample4CS_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRDownSample4CS_GetImagespaceFXMacros(BSImagespaceShaderHDRDownSample4CS* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE";
     apMacros->table = &str_4_2;
@@ -20125,10 +20125,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRTonemapBlendCinematic;
 
 // Describes the "BLEND" entry.  src: STRING "BLEND"
-Descriptor* BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros(BSImagespaceShaderHDRTonemapBlendCinematic* describer, Descriptor* apMacros)
 {
     apMacros->name = "BLEND";
     apMacros->table = &str_4_2;
@@ -20174,10 +20174,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassBlurX;
 
 // Describes the "BLURX" entry.  src: STRING "BLURX"
-Descriptor* BSImagespaceShaderHUDGlassBlurX_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassBlurX_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassBlurX* describer, Descriptor* apMacros)
 {
     apMacros->name = "BLURX";
     apMacros->table = &str_empty;
@@ -20200,10 +20200,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassBlurY;
 
 // Describes the "BLURY" entry.  src: STRING "BLURY"
-Descriptor* BSImagespaceShaderHUDGlassBlurY_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassBlurY_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassBlurY* describer, Descriptor* apMacros)
 {
     apMacros->name = "BLURY";
     apMacros->table = &str_empty;
@@ -20226,10 +20226,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassClear;
 
 // Describes the "CLEAR" entry.  src: STRING "CLEAR"
-Descriptor* BSImagespaceShaderHUDGlassClear_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassClear_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassClear* describer, Descriptor* apMacros)
 {
     apMacros->name = "CLEAR";
     apMacros->table = &str_empty;

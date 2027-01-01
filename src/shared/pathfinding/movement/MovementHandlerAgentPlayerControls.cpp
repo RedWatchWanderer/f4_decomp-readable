@@ -60,8 +60,8 @@ PlayerControlsMovementData::PlayerControlsMovementData() throw()
 }   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls
 
 // @f4 0x140283630  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:43
-struct Blk40 { __m128 a, b; float fMovementSpeed; uint32_t pad[3]; __m128 d; };
-Blk40* CopyVectorBlock(Blk40* dst, const Blk40* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->fMovementSpeed = arData->fMovementSpeed; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&arData->d)); return dst; }
+struct PlayerControlsMovementData { __m128 a, b; float fMovementSpeed; uint32_t pad[3]; __m128 TargetAngle_WS; };
+PlayerControlsMovementData* CopyVectorBlock(PlayerControlsMovementData* dst, const PlayerControlsMovementData* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->fMovementSpeed = arData->fMovementSpeed; _mm_store_ps((float*)&dst->TargetAngle_WS, _mm_load_ps((const float*)&arData->TargetAngle_WS)); return dst; }
 
 // @f4 0x140283660  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:48
 struct PlayerControlsMovementData_operator_assign_Struct {
@@ -589,7 +589,7 @@ public:
     virtual bool DoRead(uint64_t) = 0;
 };
 
-uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
+void MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
     bool bunused;
     uint32_t outputValue2;
@@ -609,11 +609,11 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     }
     const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->GetDynamicDataVersionNumber();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
-        return callResult1161;
+        return;
     } else {
         const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
-        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
-        return callResult1381;
+        reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
+        return;
     }
 }
 
@@ -1949,7 +1949,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControl
 
 // @f4 0x142b618b0
 namespace ns_atexit_IMovementPlayerControls_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlayerControls::TypeString'
 
 extern char IMovementPlayerControls_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1959,7 +1959,7 @@ void atexit_IMovementPlayerControls_TypeString() { BSFixedString_dtor(&IMovement
 
 // @f4 0x142b618c0
 namespace ns_atexit_IMovementPlayerControlsFilter_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlayerControlsFilter::TypeString'
 
 extern char IMovementPlayerControlsFilter_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1969,7 +1969,7 @@ void atexit_IMovementPlayerControlsFilter_TypeString() { BSFixedString_dtor(&IMo
 
 // @f4 0x142b618d0
 namespace ns_atexit_IMovementSetPlayerControls_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetPlayerControls::TypeString'
 
 extern char IMovementSetPlayerControls_TypeString;
 void BSFixedString_dtor(void *object);
@@ -2074,7 +2074,7 @@ void DestroyINISetting_fThirdPersonTransitionExtraAngularSpeed()
 }   // namespace ns_atexit_ThirdPersonTransitionExtraAngularSpeed
 
 // @f4 0x142b61960
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentPlayerControls'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentPlayerControls;
@@ -2374,7 +2374,7 @@ void DestroyINISetting_fAccelerationDampeningMult_Controls()
 
 // @f4 0x142b61af0
 namespace ns_atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentPlayerControls::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentPlayerControls;
 void BSFixedString_dtor(void *object);

@@ -2062,13 +2062,13 @@ struct Data
     uint64_t m_finishJobFunc;
 };
 
-struct Table
+struct hkJobQueue
 {
     uint8_t unk00[0x148];
     Data rows[1];
 };
 
-void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
+void hkJobQueue_registerJobHandler(hkJobQueue* table, int index, Data* source)
 {
     table->rows[index] = *source;
 }

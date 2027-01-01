@@ -49,7 +49,7 @@ struct ItemList
     int* m_data;
 };
 
-struct IndexSet
+struct hkUnionFind
 {
     ItemList* m_parents;
     int m_numNodes;
@@ -57,7 +57,7 @@ struct IndexSet
     int m_numRoots;
 };
 
-void hkUnionFind_clear(IndexSet* set)
+void hkUnionFind_clear(hkUnionFind* set)
 {
     int index = 0;
     if (set->m_numNodes > 0) {

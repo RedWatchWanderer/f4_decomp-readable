@@ -5365,13 +5365,13 @@ struct OptionalInPlaceF8 {
     bool present;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(OptionalInPlaceF8* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* BSTOptional_BSFixedString_ctor_HUDNotificationsModel(OptionalInPlaceF8* optional)
+OptionalInPlaceF8* BSTOptional_BSFixedString_ctor_HUDNotificationsModel(OptionalInPlaceF8* optional, const BSFixedString& arValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arValue);
     optional->present = true;
     return optional;
 }
@@ -5433,13 +5433,13 @@ struct OptionalInPlaceF8 {
     bool present;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(OptionalInPlaceF8* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* BSTValueEvent_BSFixedString_ctor(OptionalInPlaceF8* optional)
+OptionalInPlaceF8* BSTValueEvent_BSFixedString_ctor(OptionalInPlaceF8* optional, const BSFixedString& arEventValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arEventValue);
     optional->present = true;
     return optional;
 }
@@ -5982,13 +5982,13 @@ struct HUDQuestVaultBoySwfName {
     bool OptionalValue_hasValue;       // 8
 };
 
-void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional);  // constructs the value in place
+void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional)
+HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional, const BSFixedString& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -11350,14 +11350,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ExperienceMeterDisplayEvent;
 class BSTEventSource_ExperienceMeterDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExperienceMeterDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const ExperienceMeterDisplayEvent* event, BSTEventSource_ExperienceMeterDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11370,12 +11370,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ExperienceMeterDisplayEvent_Notify(const ExperienceMeterDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ExperienceMeterDisplayEvent::BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExperienceMeterDisplayEvent::BSTEventSource_ExperienceMeterDisplayEvent_Notify(const ExperienceMeterDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -11492,14 +11492,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDNotificationDisplayEvent;
 class BSTEventSource_HUDNotificationDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDNotificationDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDNotificationDisplayEvent* event, BSTEventSource_HUDNotificationDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11512,12 +11512,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDNotificationDisplayEvent_Notify(const HUDNotificationDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDNotificationDisplayEvent::BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDNotificationDisplayEvent::BSTEventSource_HUDNotificationDisplayEvent_Notify(const HUDNotificationDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -11634,14 +11634,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDObjectiveDisplayEvent;
 class BSTEventSource_HUDObjectiveDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDObjectiveDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDObjectiveDisplayEvent* event, BSTEventSource_HUDObjectiveDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11654,12 +11654,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDObjectiveDisplayEvent_Notify(const HUDObjectiveDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDObjectiveDisplayEvent::BSTEventSource_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDObjectiveDisplayEvent::BSTEventSource_HUDObjectiveDisplayEvent_Notify(const HUDObjectiveDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

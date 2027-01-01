@@ -191,10 +191,10 @@ void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140ffb490  game/ai/combat/CombatArea.cpp:103
 namespace ns_CombatArea_LoadGame {
-class AreaBaseLoadBuffer;
-void BGSLoadGameBuffer_LoadFormID(AreaBaseLoadBuffer* buffer, uint32_t* formID);                               // reads a form ID
-void BGSLoadGameBuffer_LoadDataEndian(AreaBaseLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void AITimer_LoadGame(void* value, AreaBaseLoadBuffer* buffer);                                   // loads the member at +0x20
+class BGSLoadGameBuffer;
+void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);                               // reads a form ID
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void AITimer_LoadGame(void* value, BGSLoadGameBuffer* buffer);                                   // loads the member at +0x20
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                          // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatArea@@, a CombatObject); fields from this function
@@ -211,11 +211,11 @@ struct CombatArea {
     uint8_t bActive;      // 2D
 };
 
-void CombatObjectT_LoadGame_CombatObject(CombatArea* area, AreaBaseLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatObject(CombatArea* area, BGSLoadGameBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatArea's vtable). Loads the base object, clears +0x10,
 // then reads the form at +0x18 (as an ID), the value at +0x28, the bytes at +0x2C and +0x2D and the member at +0x20.
-void CombatArea_LoadGame(CombatArea* area, AreaBaseLoadBuffer* apLoadGameBuffer)
+void CombatArea_LoadGame(CombatArea* area, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(area, apLoadGameBuffer);
     area->pCombatController = 0;
@@ -786,11 +786,11 @@ void CombatAreaReference::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x140ffc010  game/ai/combat/CombatArea.cpp:352
 namespace ns_CombatAreaReference_LoadGame {
-class AreaReferenceLoadBuffer;
-void CombatMathUtilities_Load_Shape(AreaReferenceLoadBuffer* buffer, void* value);       // reads the area's shape
-void BGSLoadGameBuffer_LoadFormID(AreaReferenceLoadBuffer* buffer, uint32_t* formID);  // reads a form ID
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(AreaReferenceLoadBuffer* buffer, uint32_t* handle);  // reads a reference handle
-void AITimer_LoadGame(void* value, AreaReferenceLoadBuffer* buffer);       // loads the member at +0xDC
+class BGSLoadGameBuffer;
+void CombatMathUtilities_Load_Shape(BGSLoadGameBuffer* buffer, void* value);       // reads the area's shape
+void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);  // reads a form ID
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* handle);  // reads a reference handle
+void AITimer_LoadGame(void* value, BGSLoadGameBuffer* buffer);       // loads the member at +0xDC
 void* TESForm_GetFormByNumericID(uint32_t formID);                                   // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatAreaReference@@, a CombatArea); fields from this function
@@ -803,11 +803,11 @@ struct CombatAreaReference {
     uint8_t unkDC[8];     // DC
 };
 
-void CombatArea_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* buffer);  // CombatArea's load
+void CombatArea_LoadGame(CombatAreaReference* area, BGSLoadGameBuffer* buffer);  // CombatArea's load
 
 // src: RTTI (slot 4 of CombatAreaReference's vtable). Loads the base area, the value
 // at +0x30, the form at +0xD0 (as an ID), the handle at +0xD8 and the member at +0xDC.
-void CombatAreaReference_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* apLoadGameBuffer)
+void CombatAreaReference_LoadGame(CombatAreaReference* area, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatArea_LoadGame(area, apLoadGameBuffer);
     CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->unk30);
@@ -956,10 +956,10 @@ void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* ap
 
 // @f4 0x140ffc640  game/ai/combat/CombatArea.cpp:463
 namespace ns_CombatAreaStandard_LoadGame {
-class AreaLoadBuffer;
-void CombatMathUtilities_Load_Shape(AreaLoadBuffer* buffer, void* value);                                    // reads the area's shape
-void BGSLoadGameBuffer_LoadFormID(AreaLoadBuffer* buffer, uint32_t* formID);                               // reads a form ID
-void BGSLoadGameBuffer_LoadDataEndian(AreaLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+class BGSLoadGameBuffer;
+void CombatMathUtilities_Load_Shape(BGSLoadGameBuffer* buffer, void* value);                                    // reads the area's shape
+void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);                               // reads a form ID
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                       // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
@@ -971,11 +971,11 @@ struct CombatAreaStandard {
     float fBaseRadius;          // D8
 };
 
-void CombatArea_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* buffer);  // CombatArea's load
+void CombatArea_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* buffer);  // CombatArea's load
 
 // src: RTTI (slot 4 of CombatAreaStandard's vtable). Loads the base area, the value
 // at +0x30, the form at +0xD0 (read as an ID and looked up) and the float at +0xD8.
-void CombatAreaStandard_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* apLoadGameBuffer)
+void CombatAreaStandard_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatArea_LoadGame(area, apLoadGameBuffer);
     CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->unk30);
@@ -6354,7 +6354,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatArea()
 // @f4 0x142be9e80
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -6369,7 +6369,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be9ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea()
 {
@@ -6378,7 +6378,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea(
 
 // @f4 0x142be9ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatArea {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatArea()
 {
@@ -6387,7 +6387,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatArea()
 
 // @f4 0x142be9f00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatArea {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatArea()
 {
@@ -6396,7 +6396,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatArea()
 
 // @f4 0x142be9f10
 namespace ns_atexit_CombatAreaInvalidatedAreaSetKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatAreaInvalidatedAreaSetKey'
 
 extern char CombatAreaInvalidatedAreaSetKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -6406,7 +6406,7 @@ void atexit_CombatAreaInvalidatedAreaSetKey() { CombatBlackboardMemberBase_dtor(
 
 // @f4 0x142be9f20
 namespace ns_atexit_registerCombatAreaHoldPosition {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaHoldPosition'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaHoldPosition;
@@ -6419,7 +6419,7 @@ void atexit_registerCombatAreaHoldPosition()
 
 // @f4 0x142be9f30
 namespace ns_atexit_registerCombatAreaReference {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaReference'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaReference;
@@ -6432,7 +6432,7 @@ void atexit_registerCombatAreaReference()
 
 // @f4 0x142be9f40
 namespace ns_atexit_registerCombatAreaShape {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaShape'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaShape;
@@ -6444,7 +6444,7 @@ void atexit_registerCombatAreaShape()
 }   // namespace ns_atexit_registerCombatAreaShape
 
 // @f4 0x142be9f50
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaStandard'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaStandard;

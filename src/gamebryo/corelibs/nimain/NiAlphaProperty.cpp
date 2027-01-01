@@ -21,7 +21,7 @@
 // @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
 struct MemoryManager;
-struct CloneContext;
+struct NiCloningProcess;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -58,10 +58,10 @@ struct NiAlphaProperty : SceneProperty
         m_ucAlphaTestRef = 0;
     }
 
-    NiAlphaProperty* CreateClone(CloneContext* context) const;
+    NiAlphaProperty* CreateClone(NiCloningProcess* context) const;
 };
 
-void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, CloneContext* context);
+void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, NiCloningProcess* context);
 
 inline void* AllocateProperty(uint32_t size)
 {
@@ -70,7 +70,7 @@ inline void* AllocateProperty(uint32_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* kCloning) const
+NiAlphaProperty* NiAlphaProperty::CreateClone(NiCloningProcess* kCloning) const
 {
     NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
     NiProperty_CopyMembers(this, copy, kCloning);
@@ -500,7 +500,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiProperty>>(NiBinaryStream& os, NiTF
 
 // @f4 0x141bab420  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_unsigned_char_NiStream {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -518,7 +518,7 @@ void NiStream::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
 
 // @f4 0x141bab450  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -536,7 +536,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value
 
 // @f4 0x141bab480  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_unsigned_char_NiStream {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -554,7 +554,7 @@ void NiStream::NiStreamSaveBinary_unsigned_char_NiStream(void* value)
 
 // @f4 0x141bab4b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

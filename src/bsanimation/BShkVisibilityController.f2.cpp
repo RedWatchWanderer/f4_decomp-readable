@@ -57,13 +57,13 @@ public:
     bool enabled : 1;
 };
 
-struct EnableOwner {
+struct BShkVisibilityController {
     char header[0x10];
     NiAVObject* target;
 };
 
 // src: reasoned name (enables the target when the current value is zero, only when its state bit differs)
-void EnableOwner_Sync(EnableOwner* owner)
+void EnableOwner_Sync(BShkVisibilityController* owner)
 {
     NiAVObject* ptarget = owner->target;
     if (ptarget) {

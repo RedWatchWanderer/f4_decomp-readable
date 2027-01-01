@@ -16,6 +16,9 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkPhysicsSystem.h"
 #include "types/hkpConstraintData.h"
+#include "types/bhkNPCollisionObjectUnlinked.h"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
 
 class bhkNPCollisionObjectUnlinked;
 
@@ -1459,77 +1462,17 @@ void NiCollisionObject_Convert(bhkNPCollisionObjectBase*)
 
 // @f4 0x141d83050  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x141d830e0  bscore/BSTScatterTable.h:236
-struct HashEntry
-{
-    uint64_t Item;     // 00
-    HashEntry* pNext;    // 08
-};
-
-struct HashTable
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTable* table, HashEntry* apTable)
-{
-    HashEntry* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            HashEntry* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
+template BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry* BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableKernel::GetNewEntry(BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry*);
 
 // @f4 0x141d83130  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked {
-// BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct BSTScatterTableEntry {
-    uint64_t Item;  // 00
-    void*    pNext;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const BSTScatterTableEntry* a_it, const BSTScatterTableEntry* a_end)
-{
-    return a_it < a_end && a_it->pNext == 0;
-}
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
-{
-    while (IsEmpty(apStart, apEnd)) {
-        ++apStart;
-    }
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked
+template BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry* BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableKernel::GetOccupied(BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry*, const BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry*);
 
 // @f4 0x141d83150  bshavok/bhkNPCollisionObject.h:122
 class NiRTTI;
@@ -1583,13 +1526,7 @@ const NiRTTI* bhkNPCollisionProxyObject_GetRTTI(const bhkNPCollisionProxyObject*
 
 // @f4 0x141d83190  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_Hash_NiPointer(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>::Hash(const NiPointer<bhkNPCollisionObjectUnlinked>&) const;
 
 // @f4 0x141d831e0  gamebryo/corelibs/nimain/NiCollisionObject.h:70
 class bhkNPCollisionObjectBase;
@@ -1599,37 +1536,7 @@ void NiCollisionObject_Initialize(bhkNPCollisionObjectBase*)
 }
 
 // @f4 0x141d831f0  bscore/BSTScatterTable.h:701
-namespace ns_BSTScatterTableKernel_InitializeTable_bhkNPCollisionObjectUnlinked {
-// Stand-in for the owner object; only the entry count is named.
-struct BSTScatterTableKernel {
-    uint32_t field_0;
-    uint32_t uiSize;
-};
-
-// One 16-byte entry of the holder's array; only the key is written here.
-struct KeyedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
-// Stand-in for the holder: its entry array starts at offset 8.
-struct EntryHolder {
-    uint64_t field_0;
-    KeyedEntry first;
-};
-// Clears the key of each of the owner's count entries in the holder's array.
-void BSTScatterTableKernel_InitializeTable_NiPointer(BSTScatterTableKernel* owner, EntryHolder* apTable) {
-    if (apTable != 0) {
-        uint32_t uisize = owner->uiSize;
-        if (uisize != 0) {
-            for (KeyedEntry* entry = &apTable->first; uisize != 0; ++entry) {
-                entry->key = 0;
-                --uisize;
-            }
-        }
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_bhkNPCollisionObjectUnlinked
+template void BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableKernel::InitializeTable(BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry*);
 
 // @f4 0x141d83210  bshavok/bhkNPCollisionObject.h:89
 struct Object;
@@ -1690,11 +1597,7 @@ void bhkNPCollisionObjectBase_LockMotion(Object* apArg1)
 }
 
 // @f4 0x141d83220  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(const NiPointer<bhkNPCollisionObjectUnlinked>&,
-    const NiPointer<bhkNPCollisionObjectUnlinked>&)
-{
-}
+template void BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableKernel::NoOpFunctor(const NiPointer<bhkNPCollisionObjectUnlinked>&, const NiPointer<bhkNPCollisionObjectUnlinked>&);
 
 // @f4 0x141d83230  bshavok/bhkNPCollisionObject.h:97
 extern "C" {
@@ -1713,295 +1616,43 @@ extern "C" void bhkNPCollisionObjectBase_NotifyTransChange()
 }
 
 // @f4 0x141d83250  bscore/BSTScatterTable.h:77
-// Returns its argument unchanged.
-void* BSTScatterTableEntry_QKey_bhkNPCollisionObjectUnlinked(void* object)
-{
-    return object;
-}
+template const NiPointer<bhkNPCollisionObjectUnlinked>& BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy>::QKey() const;
 
 // @f4 0x141d83260  bscore/bstset.h:32
-void* BSTSetKeyValuePolicy_QKey_bhkNPCollisionObjectUnlinked(void* value)
-{
-    return value;
-}
+template const NiPointer<bhkNPCollisionObjectUnlinked>& BSTSetKeyValuePolicy<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>>::QKey() const;
 
 // @f4 0x141d83270  bscore/bstset.h:91
-struct Obj {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTSetBase_QSize_NiPointer(Obj* self) { return self->uiSize - self->uiFree; }
+template unsigned int BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::SetBase::QSize() const;
 
 // @f4 0x141d83280  bscore/BSTScatterTable.h:1243
-struct Record
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_bhkNPCollisionObjectUnlinked(const Record* record)
-{
-    return record->uiSize - record->uiFree;
-}
+template unsigned int BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableBase::QSizeImpl() const;
 
 // @f4 0x141d83290  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked {
-extern char BSTScatterTableKernel_deadbeef_bhkNPCollisionObjectUnlinked;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked() const
-{
-    return &BSTScatterTableKernel_deadbeef_bhkNPCollisionObjectUnlinked;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked
+template BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry* BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141d832a0  bscore/BSTScatterTable.h:78
-void* BSTScatterTableEntry_QValue_bhkNPCollisionObjectUnlinked(void* value)
-{
-    return value;
-}
+template const NiPointer<bhkNPCollisionObjectUnlinked>& BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy>::QValue() const;
 
 // @f4 0x141d832b0  bscore/bstset.h:33
-void* BSTSetKeyValuePolicy_QValue_bhkNPCollisionObjectUnlinked(void* value)
-{
-    return value;
-}
+template const NiPointer<bhkNPCollisionObjectUnlinked>& BSTSetKeyValuePolicy<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>>::QValue() const;
 
 // @f4 0x141d832c0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
-
-struct BSTScatterTableEntry
-{
-    unsigned __int64 Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
-
-void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->Item, 0);
-                BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked
+template void BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableBase::Rehash();
 
 // @f4 0x141d833f0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(self, apTable, auiHashValue, aKey, functor);
-}
+template bool BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableKernel::Remove(BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry*, unsigned int, const NiPointer<bhkNPCollisionObjectUnlinked>&);
 
 // @f4 0x141d83410  bscore/bstset.h:84
-namespace ns_BSTSetBase_RemoveElement_NiPointer {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTSetBase_RemoveElement_NiPointer(UnkOwner* owner, uint64_t* arElem)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(table, table->unk20, hash, arElem, &result);
-}
-}   // namespace ns_BSTSetBase_RemoveElement_NiPointer
+template bool BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::SetBase::RemoveElement(const NiPointer<bhkNPCollisionObjectUnlinked>&);
 
 // @f4 0x141d83460  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked {
-void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed);    // CRC32 of a 64-bit value
-
-inline uint32_t CalculateCRC(uint64_t data)
-{
-    uint32_t crc;
-    BSCRC32_GenerateCRC_uint64(crc, data, 0);
-    return crc;
-}
-
-struct Entry;
-
-class BSTScatterTableBase
-{
-public:
-    void BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(const uint64_t* key);
-    void BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(Entry* entries, uint32_t hash, const uint64_t* key, bool* removed);
-
-    char pad00[0x20];
-    Entry* pTable;   // 0x20
-};
-
-// Looks the key up (removing it) via BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked.
-void BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(hash, *aKey, 0);
-    bool removed;
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(pTable, hash, aKey, &removed);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked
+template bool BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableBase::RemoveImpl(const NiPointer<bhkNPCollisionObjectUnlinked>&);
 
 // @f4 0x141d834b0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2 {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
-{
-    BSTScatterTableEntry* result = 0;
-    if (table->uiFree) {
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
-            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
-            if (!entry->pNext) {
-                result = entry;
-            }
-        } while (!result);
-        --table->uiFree;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
-{
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-    if (!phead->pNext) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-        --table->uiFree;
-        return true;
-    }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->pNext = phead->pNext;
-        phead->pNext = freeEntry;
-    } else {
-        while (pcoll->pNext != phead) {
-            pcoll = pcoll->pNext;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->pNext = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2
+template bool BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableKernel::SetAt(BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry*, unsigned int, BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableEntry*);
 
 // @f4 0x141d83650  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_2(HashMap* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_bhkNPCollisionObject(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(map);
-}
+template bool BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>>::TableBase::SetAtImpl(const NiPointer<bhkNPCollisionObjectUnlinked>&, const NiPointer<bhkNPCollisionObjectUnlinked>&);

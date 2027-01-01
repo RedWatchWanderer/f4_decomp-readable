@@ -274,10 +274,12 @@ struct EngineString {
 };
 
 // The named object: the string at +0x50.  src: reasoned name
-struct NamedOwner {
+namespace Json {
+struct Reader {
     unsigned char unknown000[0x50];
     EngineString document_;  // 0x50
 };
+}
 
 // Replaces the string from another one.  src: traced callee
 extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(EngineString* self, const EngineString* right,
@@ -288,7 +290,7 @@ extern "C" void Json_Reader_parse_jsoncpp(void* self, const char* begin, const c
 
 // Replaces the owner's name and restarts the range parse over it.
 // src: reasoned name
-void Json_Reader_parse_basic_string(NamedOwner* self, const EngineString& name, void* argument, bool flag)
+void Json_Reader_parse_basic_string(Json::Reader* self, const EngineString& name, void* argument, bool flag)
 {
     if (&self->document_ != &name)
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&self->document_, &name, 0, (size_t)-1);

@@ -1634,11 +1634,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
+bool BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
-    return;
+    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
@@ -1714,11 +1713,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
+unsigned short BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
-    return;
+    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
@@ -1730,11 +1728,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetUsesHRTF(__int64 self)
+bool BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
-    return;
+    return ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF
 

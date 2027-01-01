@@ -1785,13 +1785,13 @@ extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self,
 }   // namespace ns_hknpCharacterRigidBody_setPosition
 
 // @f4 0x141a725c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:736
-// Same code as 0x141f6acc0 (matched). Original name unknown.
-struct Obj {
+// Same code as 0x141f6acc0 (matched). Original: hknpCharacterRigidBody::onPreCollideSignal
+struct hknpCharacterRigidBody {
     char m_pad_0x0[0x70];
     int m_value;
 };
 
-void hknpCharacterRigidBody_onPreCollideSignal(Obj* self) { self->m_value = 0; }
+void hknpCharacterRigidBody_onPreCollideSignal(hknpCharacterRigidBody* self) { self->m_value = 0; }
 
 // @f4 0x141a72890  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:411
 namespace ns_hknpCharacterRigidBody_onPostSolveSignal {
@@ -1830,7 +1830,7 @@ void hknpCharacterRigidBody::onPostSolveSignal()
 }   // namespace ns_hknpCharacterRigidBody_onPostSolveSignal
 
 // @f4 0x141a728b0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:221
-// Same code as 0x1400d9800 (matched). Original name unknown.
+// Same code as 0x1400d9800 (matched). Original: hknpCharacterRigidBody::onCollisionDetectedForwarder
 struct vc0 {
     virtual void s0();
     virtual void s1();

@@ -1532,7 +1532,11 @@ struct Self_1413ef920;
 struct Param_1413ef920;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413ef920;
-struct VirtualMachine_1413ef920;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1602,7 +1606,7 @@ Actor* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const Va
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSKeyword(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413ef920*, unsigned int, Self_1413ef920*, const Param_1413ef920&), const Param_1413ef920& p1,
-	VirtualMachine_1413ef920* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413ef920* self = reinterpret_cast<Self_1413ef920*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -1623,7 +1627,11 @@ struct Self_1413ef9f0;
 struct Param_1413ef9f0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413ef9f0;
-struct VirtualMachine_1413ef9f0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1693,7 +1701,7 @@ Actor* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const Va
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSListForm(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413ef9f0*, unsigned int, Self_1413ef9f0*, const Param_1413ef9f0&), const Param_1413ef9f0& p1,
-	VirtualMachine_1413ef9f0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413ef9f0* self = reinterpret_cast<Self_1413ef9f0*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -2551,7 +2559,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings()
 
 // @f4 0x142bfa040
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2561,7 +2569,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa050
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2571,7 +2579,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa060
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2581,7 +2589,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings() { BSFixedStrin
 
 // @f4 0x142bfa070
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2590,7 +2598,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings() { BSFixedStri
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings
 
 // @f4 0x142bfa080
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);

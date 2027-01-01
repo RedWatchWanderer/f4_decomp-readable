@@ -52,6 +52,10 @@
 #include "layout/String.h"
 #include "layout/StringLH.h"
 
+namespace Scaleform { namespace Render { class ShapeMeshProvider; } }
+namespace Scaleform { namespace GFx { class ResourceId; } }
+namespace Scaleform { class String; }
+
 namespace Scaleform { namespace GFx { class FontResource; } }
 
 // @f4 0x1421ed1e0  Scaleform/kernel/SF_RefCount.h:409
@@ -1304,11 +1308,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_uint();
+int64_t Scaleform_HashSetBase_findIndex_uint(Object*, const unsigned int&);
 
-void* Scaleform_HashSetBase_Get_uint(Object* object)
+void* Scaleform_HashSetBase_Get_uint(Object* object, const unsigned int& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_uint();
+    int64_t index = Scaleform_HashSetBase_findIndex_uint(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;
@@ -1327,11 +1331,11 @@ struct Object
     Element* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Object* object);
+int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Object* object, Scaleform::Render::ShapeMeshProvider* const&);
 
-Element* Scaleform_HashSetBase_GetAlt_ShapeMeshProvider(Object* object)
+Element* Scaleform_HashSetBase_GetAlt_ShapeMeshProvider(Object* object, Scaleform::Render::ShapeMeshProvider* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(object);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;
@@ -1436,11 +1440,11 @@ struct Object
     Element* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Object* object);
+int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Object* object, const Scaleform::GFx::ResourceId&);
 
-Element* Scaleform_HashSetBase_GetAlt_ResourceId(Object* object)
+Element* Scaleform_HashSetBase_GetAlt_ResourceId(Object* object, const Scaleform::GFx::ResourceId& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(object);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;
@@ -5442,11 +5446,11 @@ void* Scaleform_StringLH_ctor_GFx_MovieDef(void* apArg1)
 
 // @f4 0x1421f25c0  Scaleform/kernel/SF_String.h:457
 namespace ns_Scaleform_StringLH_ctor_String {
-void Scaleform_StringLH_CopyConstructHelper(void*);
+void Scaleform_StringLH_CopyConstructHelper(void*, const Scaleform::String&);
 
-void* Scaleform_StringLH_ctor_String(void* apArg1)
+void* Scaleform_StringLH_ctor_String(void* apArg1, const Scaleform::String& src)
 {
-    Scaleform_StringLH_CopyConstructHelper(apArg1);
+    Scaleform_StringLH_CopyConstructHelper(apArg1, src);
     return apArg1;
 }
 }   // namespace ns_Scaleform_StringLH_ctor_String
@@ -12195,7 +12199,11 @@ struct MemoryManager;
 struct Result;
 struct Arg1;
 struct Arg2;
-struct Arg3;
+namespace Scaleform {
+namespace GFx {
+struct FileOpener;
+}
+}
 struct Arg4;
 struct Allocator;
 
@@ -12203,11 +12211,11 @@ namespace Scaleform { class MemoryHeap; }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern const char GFxMovieDataDefFileKeyInterface_Instance[];
 
-void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2* a2, Arg3* a3, Arg4* a4);
+void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2* a2, Scaleform::GFx::FileOpener* a3, Arg4* a4);
 void Scaleform_GFx_ResourceKey_ctor_KeyInterface(Result* result, const char* name, void* value);
 void Scaleform_RefCountImpl_Release(void* value);
 
-Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfilename, Arg2* modifyTime, Arg3* pfileOpener, Arg4* pimageCreator)
+Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfilename, Arg2* modifyTime, Scaleform::GFx::FileOpener* pfileOpener, Arg4* pimageCreator)
 {
     Allocator* allocator = (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap));
     void* memory = (*(void* (__fastcall**)(Allocator*, int, int))(*reinterpret_cast<void***>(allocator) + 10))(allocator, 0x30, 0);
@@ -13477,11 +13485,11 @@ struct Container
     BSTArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Container* container, Scaleform::Render::ShapeMeshProvider* const&);
 
-void* Scaleform_Hash_Get_ShapeMeshProvider(Container* container)
+void* Scaleform_Hash_Get_ShapeMeshProvider(Container* container, Scaleform::Render::ShapeMeshProvider* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);
@@ -13508,11 +13516,11 @@ struct Container
     BSTArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Container* container, const Scaleform::GFx::ResourceId&);
 
-void* Scaleform_Hash_Get_ResourceId(Container* container)
+void* Scaleform_Hash_Get_ResourceId(Container* container, const Scaleform::GFx::ResourceId& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);
@@ -15478,9 +15486,9 @@ struct MovieDataDef
 };
 
 
-void Scaleform_GFx_MovieDefImpl_GetFrameCount(MovieDefImpl* apArg1)
+unsigned int Scaleform_GFx_MovieDefImpl_GetFrameCount(MovieDefImpl* apArg1)
 {
-    apArg1->pBindData->pDataDef->GetFrameCount();
+    return apArg1->pBindData->pDataDef->GetFrameCount();
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetFrameCount
 
@@ -17816,7 +17824,7 @@ namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_KeyEquals {
 namespace Scaleform {
 namespace GFx {
 
-class GFxResourceKey
+class ResourceKey
 {
 public:
     void* pKeyInterface;
@@ -17848,10 +17856,10 @@ struct FileKey
 class GFxMovieDataDefFileKeyInterface
 {
 public:
-    bool KeyEquals(const FileKey* pkey, const GFxResourceKey& key) const;
+    bool KeyEquals(const FileKey* pkey, const ResourceKey& key) const;
 };
 
-bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* hdata, const GFxResourceKey& other) const
+bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* hdata, const ResourceKey& other) const
 {
     if (this != other.pKeyInterface)
         return false;

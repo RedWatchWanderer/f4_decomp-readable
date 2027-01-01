@@ -127,7 +127,7 @@ void FILEFile::Scaleform_FILEFile_dtor()
 
 // @f4 0x14241c170
 namespace ns_Scaleform_FILEFile_scalar_deleting_dtor {
-// The reference count block an intrusive pointer points at.  src: reasoned name
+// The reference count block an intrusive pointer points at.  Original: Scaleform::FILEFile::scalar deleting destructor. src: reasoned name
 struct RefCount {
     uint8_t m_pad00[8];
     long m_count;  // +0x08
@@ -457,14 +457,16 @@ int Scaleform_FILEFile_GetLength(Interface* self)
 }
 
 // @f4 0x14241c680  Scaleform/kernel/SF_FileFILE.cpp:310
-struct UnkObject {
+namespace Scaleform {
+struct FILEFile {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t FileName;
     uint8_t Opened;
 };
+}
 
-unsigned int Scaleform_FILEFile_IsValid(UnkObject* self) {
+unsigned int Scaleform_FILEFile_IsValid(Scaleform::FILEFile* self) {
     return self->Opened;
 }
 

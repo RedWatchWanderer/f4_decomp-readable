@@ -948,13 +948,19 @@ struct BSSimpleList_char_ptr
     BSSimpleList_char_ptr* m_pkNext;
 };
 
-struct PathResolver;
-struct ResolveContext;
+namespace BSModelDB {
+struct QueuedHandles;
+}
+namespace BSModelDB {
+struct DBTraits {
+struct ArgsType;
+};
+}
 
-void BSModelDB_QueuedHandles_AddRequest(PathResolver* resolver, const char* path, ResolveContext* context);
+void BSModelDB_QueuedHandles_AddRequest(BSModelDB::QueuedHandles* resolver, const char* path, BSModelDB::DBTraits::ArgsType* context);
 
-void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const BSSimpleList_char_ptr* arModelList, const char* apBasePath,
-                  ResolveContext* arArgs)
+void BSModelDB_QueuedHandles_AddRequestList(BSModelDB::QueuedHandles* resolver, const BSSimpleList_char_ptr* arModelList, const char* apBasePath,
+                  BSModelDB::DBTraits::ArgsType* arArgs)
 {
     if (arModelList)
     {
@@ -986,14 +992,16 @@ void BSModelDB_QueuedHandles_OnErrorImpl(QueuedActor*)
 }
 
 // @f4 0x141c8eb30  bsmain/BSModelDB.cpp:628
-struct ModelAnimationHandles {
+namespace BSModelDB {
+struct QueuedHandles {
     char base[0x78];
     unsigned int uiBusyCount;
 };
+}
 
-extern void BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(ModelAnimationHandles*, unsigned int*);
+extern void BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(BSModelDB::QueuedHandles*, unsigned int*);
 
-bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
+bool BSModelDB_QueuedHandles_TryCompleteTask(BSModelDB::QueuedHandles* handles)
 {
     unsigned int previousState;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(handles, &previousState);
@@ -2051,7 +2059,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948(Group* se
 
 // @f4 0x141c8fc70  bsresource/bsresourceentry.h:146
 namespace ns_BSResource_Entry_ctor_NiNode_BSModelDB_uint {
-void BSResource_EntryBase_ctor_uint(void*);
+void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 
 struct Object
 {
@@ -2061,9 +2069,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1)
+void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
-    BSResource_EntryBase_ctor_uint(apArg1);
+    BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3955,7 +3963,7 @@ void InitINISetting_bForbidNifErrorMarkers_General()
 
 // @f4 0x142bfe2e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB()
 {
@@ -3964,7 +3972,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB()
 
 // @f4 0x142bfe2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB()
 {
@@ -3973,7 +3981,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB(
 
 // @f4 0x142bfe300
 namespace ns_atexit_BSModelDB_ErrorObjectName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSModelDB::ErrorObjectName'
 
 extern char BSModelDB_ErrorObjectName;
 void BSFixedString_dtor(void *object);

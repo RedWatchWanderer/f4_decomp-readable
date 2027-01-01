@@ -26,6 +26,9 @@
 #include "layout/ResourceId.h"
 #include "layout/StringDH.h"
 
+namespace Scaleform { namespace GFx { class Resource; } }
+namespace Scaleform { namespace GFx { class ResourceHandle; } }
+
 namespace Scaleform { namespace GFx { class LoadProcess; } }
 
 namespace Scaleform { namespace GFx { struct TagInfo; } }
@@ -5368,7 +5371,7 @@ struct LoadProcess
     void* m38; // +0x38
     uint8_t pad40[0x378];
     int m3b8; // +0x3b8
-    void AddResource(Object2* apArg2);
+    void AddResource(Object2* apArg2, Scaleform::GFx::Resource* pres);
 };
 
 struct Object2
@@ -5376,16 +5379,16 @@ struct Object2
     int m0; // +0x0
 };
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(void*, void*);
+void Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(void*, void*, Scaleform::GFx::Resource*);
 
-void LoadProcess::AddResource(Object2* rid)
+void LoadProcess::AddResource(Object2* rid, Scaleform::GFx::Resource* pres)
 {
     int tmp;
     if (m3b8 == 0)
     {
         void* value = m38;
         tmp = rid->m0;
-        Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(value, &tmp);
+        Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(value, &tmp, pres);
     }
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_AddResource
@@ -5751,17 +5754,17 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     void* pLoadData; // +0x38
-    void ExportResource(void* apArg2, Object* apArg3);
+    void ExportResource(void* apArg2, Object* apArg3, const Scaleform::GFx::ResourceHandle& hres);
 };
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(void*, void*, void*);
+void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(void*, void*, void*, const Scaleform::GFx::ResourceHandle&);
 
-void LoadProcess::ExportResource(void* symbol, Object* rid)
+void LoadProcess::ExportResource(void* symbol, Object* rid, const Scaleform::GFx::ResourceHandle& hres)
 {
     int tmp;
     void* value = pLoadData;
     tmp = rid->m0;
-    Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(value, symbol, &tmp);
+    Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(value, symbol, &tmp, hres);
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_ExportResource
 

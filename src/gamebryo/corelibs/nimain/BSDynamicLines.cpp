@@ -30,7 +30,7 @@ public:
     void CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCloning);
 };
 
-extern int64_t * IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 uint8_t BSGeometry_SetRendererData(uint8_t *, uint64_t);
 
@@ -45,10 +45,10 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
 
     ((BSGeometry *)(self))->CopyMembers((BSGeometry *)(a1), *(NiCloningProcess *)(a2));
     if (*(int64_t *)(a1 + 0x148) != 0) {
-        ((IRendererResourceManager *)IRendererResourceManager_pInstance)->DecRefDynamicTriShape((void *)(*(int64_t *)(a1 + 0x148)));
+        IRendererResourceManager_pInstance->DecRefDynamicTriShape((void *)(*(int64_t *)(a1 + 0x148)));
     }
     if (*(int64_t *)(self + 0x148) != 0) {
-        ((IRendererResourceManager *)IRendererResourceManager_pInstance)->IncRefDynamicTriShape((void *)(*(int64_t *)(self + 0x148)));
+        IRendererResourceManager_pInstance->IncRefDynamicTriShape((void *)(*(int64_t *)(self + 0x148)));
     }
     BSGeometry_SetRendererData(a1,*(uint64_t *)(self + 0x148));
     *(uint16_t *)(a1 + 0x160) = *(uint16_t *)(self + 0x160);
@@ -306,7 +306,7 @@ void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
 
 // @f4 0x142976de0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:81
 // The object whose spin lock is released.  src: reasoned name
-struct LockOwner
+struct BSDynamicLines
 {
     char pad0[0x174];
     BSSpinLock DynamicDataAccessSpinLock;  // +0x174
@@ -314,7 +314,7 @@ struct LockOwner
 
 // Releases the lock, taking the owning-thread field with the last count.
 // src: reasoned name
-void BSDynamicLines_UnlockDynamicData(LockOwner* self)
+void BSDynamicLines_UnlockDynamicData(BSDynamicLines* self)
 {
     BSSpinLock* lock = &self->DynamicDataAccessSpinLock;
     uint32_t oldCount = lock->lockCount;

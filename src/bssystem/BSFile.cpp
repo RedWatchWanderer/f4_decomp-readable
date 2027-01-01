@@ -245,17 +245,19 @@ struct PageCache {
   unsigned Cache_uiPageCount;
   ReadState *pReadStateA;
 };
-struct FileReadService;
-struct FileRequest;
+struct BSSystemFile;
+namespace BSSystemFileStreamer {
+struct ID;
+}
 bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, PageInfo **, size_t, size_t *, size_t *,
                    size_t);
 void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, PageInfo **);
-unsigned BSSystemFileStreamer_ReadAtAsync(FileReadService *, FileRequest *, char *, size_t, size_t,
+unsigned BSSystemFileStreamer_ReadAtAsync(BSSystemFile *, BSSystemFileStreamer::ID *, char *, size_t, size_t,
                        unsigned, volatile unsigned *, volatile unsigned *,
                        void **, bool, ReadState *);
 // src: BSFile::PageCache physical-read functor RTTI and the prefetch caller
-void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
-                   unsigned char aBasePageOffset, FileRequest *arID, size_t bytes,
+void BSFile_PageCache_PrefetchAt(PageCache *cache, BSSystemFile *aFile,
+                   unsigned char aBasePageOffset, BSSystemFileStreamer::ID *arID, size_t bytes,
                    size_t offset, unsigned aPriority) {
   size_t pageBase = size_t(aBasePageOffset) << 24;
   size_t page = offset >> 16;

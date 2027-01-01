@@ -13,6 +13,8 @@
 #include "shared/hkStringMapOperations.h"
 #include "fields/hkDefaultMemoryTracker.h"
 
+class Dummy;
+
 // @f4 0x141ac3630  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:44
 namespace ns_hkDefaultMemoryTracker_ClassAlloc_operator_eq {
 struct hkBool
@@ -1411,11 +1413,11 @@ hkBool* hkCachedHashMap_isValid(hkCachedHashMap* apArg1, hkBool* apArg2, int it)
 }   // namespace ns_hkCachedHashMap_isValid
 
 // @f4 0x141ac4880  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_isValid(void*, void*);
+void hkCachedHashMap_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_isValid_hkMemoryTracker(void* apArg1, void* apArg2)
+void* hkStringMap_isValid_hkMemoryTracker(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_isValid(apArg1, apArg2);
+    hkCachedHashMap_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

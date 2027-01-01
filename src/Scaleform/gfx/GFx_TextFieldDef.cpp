@@ -1942,13 +1942,13 @@ template class ResourcePtr<FontResource>;
 // @f4 0x1422f99b0  Scaleform/gfx/GFx_TextFieldDef.cpp:352
 namespace ns_Scaleform_GFx_Clipboard_SetPlainText {
 extern uint8_t str_empty_69[];
-extern void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t);
+extern void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t, const wchar_t*, unsigned __int64);
 
-void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
+void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self, const wchar_t* ptext, unsigned __int64 len)
 {
   uint8_t *value1;
 
-  Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(self + 3));
+  Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(self + 3), ptext, len);
   value1 = str_empty_69;
   if ((uint8_t *)self[3] != (uint8_t *)0x0) {
     value1 = (uint8_t *)self[3];
@@ -1961,12 +1961,14 @@ void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
 // @f4 0x1422f9b30  Scaleform/gfx/GFx_TextFieldDef.cpp:358
 namespace ns_Scaleform_GFx_Clipboard_SetText_String {
 struct Clipboard;
-struct Arg;
+namespace Scaleform {
+struct String;
+}
 
 extern const char str_empty_69[];
 
 void Scaleform_RefCountNTSImpl_Release(void* ptr);
-uint64_t Scaleform_String_GetLength(Arg* arg);
+uint64_t Scaleform_String_GetLength(Scaleform::String* arg);
 bool Scaleform_WStringBuffer_Resize(void*,uint64_t);
 void Scaleform_UTF8Util_DecodeString(void* dest, void* src, uint64_t count);
 
@@ -1986,10 +1988,10 @@ struct Clipboard {
     uint64_t PlainText_Reserved_pBuffer;
     uint64_t PlainText_Reserved_Size;
     void* pStyledText;
-    void SetText(Arg* arg);
+    void SetText(Scaleform::String* arg);
 };
 
-void Clipboard::SetText(Arg* arg)
+void Clipboard::SetText(Scaleform::String* arg)
 {
     if (pStyledText)
     {

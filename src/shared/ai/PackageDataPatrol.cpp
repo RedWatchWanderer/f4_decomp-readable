@@ -279,14 +279,14 @@ struct PatrolRefData
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void GetOnPatrolTopicInfo();
+    void GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker);
 };
 
-void PackageEventAction_GetTopicInfo(void*);
+void PackageEventAction_GetTopicInfo(void*, TESObjectREFR*);
 
-void PatrolRefData::GetOnPatrolTopicInfo()
+void PatrolRefData::GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker)
 {
-    PackageEventAction_GetTopicInfo(&m8);
+    PackageEventAction_GetTopicInfo(&m8, apSpeaker);
 }
 
 // @f4 0x140723bd0

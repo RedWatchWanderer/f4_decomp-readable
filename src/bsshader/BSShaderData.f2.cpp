@@ -539,7 +539,7 @@ struct ShaderMaterial
 };
 
 // A shader property with its material at 0x58.
-struct ShaderProperty
+struct BSLightingShaderProperty
 {
     char cData00[0x58];
     ShaderMaterial* pMaterial;   // 0x58
@@ -550,7 +550,7 @@ inline float Min(float a, float b) { return a < b ? a : b; }
 inline float Max(float a, float b) { return a < b ? b : a; }
 
 // Sets the material's value at 0x84, clamped to [0, 1].
-void BSLightingShaderProperty_SetRefractionPower(ShaderProperty* apProperty, float afRefractionPower)
+void BSLightingShaderProperty_SetRefractionPower(BSLightingShaderProperty* apProperty, float afRefractionPower)
 {
     apProperty->pMaterial->fValue84 = Min(Max(afRefractionPower, 0.0f), 1.0f);
 }

@@ -73,6 +73,8 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "BSTArray.inl"
 
+template <class T> struct ArrayQuickSortFunctor;
+
 template <class L, class R> struct ArrayEqualFunctor;
 struct InvInterfaceStateChangeEvent;
 struct OpenContainerMenuEventData;
@@ -6288,7 +6290,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -8190,12 +8192,12 @@ unsigned int SortedFind<unsigned short, BSTSmallArrayHeapAllocator<8> >(
 namespace ns_SortedInsert_ushort {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry, const ArrayQuickSortFunctor<unsigned short>&);
 extern void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SortedArray* entries, uint32_t index, const uint16_t& entry);
 
-int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue)
+int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue, const ArrayQuickSortFunctor<unsigned short>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(arArray, index, arValue);
     return index;
@@ -8260,13 +8262,15 @@ template unsigned SortedInsert(BSTArray<unsigned short, BSTSmallArrayHeapAllocat
 // @f4 0x140a99dc0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_InventoryUserUIUtils {
 class SortedArray;
-struct ArrayEntry;
-class EntryOrder;
+struct InventoryUserUIInterfaceEntry;
+namespace InventoryUserUIUtils {
+class ItemSorter;
+}
 
-extern int32_t FindFirstGreaterEqualSorted_InventoryUserUIUtils(const SortedArray* entries, const ArrayEntry& entry, const EntryOrder& compare);
-extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_InventoryUserUIUtils(const SortedArray* entries, const InventoryUserUIInterfaceEntry& entry, const InventoryUserUIUtils::ItemSorter& compare);
+extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const InventoryUserUIInterfaceEntry& entry);
 
-int32_t SortedInsert_InventoryUserUIUtils(SortedArray* arArray, const ArrayEntry& arValue, const EntryOrder& arFunctor)
+int32_t SortedInsert_InventoryUserUIUtils(SortedArray* arArray, const InventoryUserUIInterfaceEntry& arValue, const InventoryUserUIUtils::ItemSorter& arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_InventoryUserUIUtils(arArray, arValue, arFunctor);
     if (index != -1)
@@ -9114,13 +9118,14 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional,
+    const QuickContainerStateData& arValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->present = true;
     return optional;
 }
@@ -9259,13 +9264,13 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData& arEventValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arEventValue);
     optional->present = true;
     return optional;
 }
@@ -9734,13 +9739,13 @@ struct QuickContainerStateEvent {
     bool OptionalValue_hasValue;       // b8
 };
 
-void QuickContainerStateData_ctor(QuickContainerStateEvent* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional)
+QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -11743,20 +11748,8 @@ extern "C" MultiActivateManager_ButtonInfo* MultiActivateManager_ButtonInfo_oper
 
 // @f4 0x140a9dd50
 namespace ns_InventoryItemDisplayData_operator_assign {
-struct Arg1;
 struct InventoryItemDisplayData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int ItemCount;
-	unsigned int EquipState;
-	unsigned int FilterFlag;
-	unsigned char IsLegendary;
-	unsigned char IsFavorite;
-	unsigned char IsTaggedForSearch;
-	unsigned char IsBetterThanEquippedItem;
-};
 
 struct InventoryItemDisplayData
 {
@@ -11772,7 +11765,7 @@ struct InventoryItemDisplayData
 
 void BSFixedStringCS_operator_assign();
 
-InventoryItemDisplayData* InventoryItemDisplayData_operator_assign(InventoryItemDisplayData* apThis, Arg1* apArg1)
+InventoryItemDisplayData* InventoryItemDisplayData_operator_assign(InventoryItemDisplayData* apThis, InventoryItemDisplayData* apArg1)
 {
 	BSFixedStringCS_operator_assign();
 	apThis->ItemCount = apArg1->ItemCount;

@@ -134,19 +134,19 @@ uint32_t CombatInventoryItemSlot_GetSlotCount_Ref::CombatInventoryItemSlot_GetSl
 }
 
 // @f4 0x14104d8d0  game/ai/combat/CombatInventoryItem.cpp:146
-struct CombatInventoryItemSlot_GetSlotIndex_Object;
-uint32_t BGSEquipSlot_GetBaseSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* object, CombatInventoryItemSlot_GetSlotIndex_Object* other);
+struct BGSEquipSlot;
+uint32_t BGSEquipSlot_GetBaseSlotIndex(BGSEquipSlot* object, BGSEquipSlot* other);
 
 // Reasoned: BGSEquipSlot_GetBaseSlotIndex of the held object and another, unless they are the same (or there is none).
 struct CombatInventoryItemSlot_GetSlotIndex_Ref
 {
-    CombatInventoryItemSlot_GetSlotIndex_Object* pEquipSlot;
-    uint32_t CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const;
+    BGSEquipSlot* pEquipSlot;
+    uint32_t CombatInventoryItemSlot_GetSlotIndex(BGSEquipSlot* apSlot) const;
 };
 
-uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const
+uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(BGSEquipSlot* apSlot) const
 {
-    CombatInventoryItemSlot_GetSlotIndex_Object* o = pEquipSlot;
+    BGSEquipSlot* o = pEquipSlot;
     if (o && o != apSlot)
         return BGSEquipSlot_GetBaseSlotIndex(o, apSlot);
     return 0;
@@ -708,12 +708,12 @@ void CombatInventoryItemComposite::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14104de40  game/ai/combat/CombatInventoryItem.cpp:285
 namespace ns_CombatInventoryItemComposite_LoadGame {
-class CompositeLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(CompositeLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x10
-void CombatInventoryItemSlot_LoadGame(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x28
-void CombatFlagsT_int_LoadGame(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x24
-void BGSLoadGameBuffer_LoadFormID(CompositeLoadBuffer* buffer, uint32_t* formID);                              // reads a form ID
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x10
+void CombatInventoryItemSlot_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x28
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x24
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                              // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                            // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatInventoryItemComposite@@, a CombatInventoryItem); fields from this function
@@ -728,11 +728,11 @@ struct CombatInventoryItemComposite {
     void* pSecondaryItem;          // 38 (a form)
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item, CompositeLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item, BGSLoadFormBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemComposite's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the form at +0x38 (read as an ID).
-void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, CompositeLoadBuffer* apLoadGameBuffer)
+void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);
@@ -1664,7 +1664,7 @@ float CombatInventoryItemRanged_GetEquipRange(FloatHolder* self)
 namespace ns_CombatInventoryItemRanged_CalculateScore {
 struct ItemForm;
 struct Ammunition;
-struct CombatContext;
+struct CombatController;
 
 struct TBO_InstanceData
 {
@@ -1698,9 +1698,9 @@ struct CombatInventoryItemRanged
 
 void BGSObjectInstance_ctor(ObjectInstance* destination, const ObjectInstance* source);
 void BGSObjectInstance_ctor_TESForm(ObjectInstance* destination, ItemForm* form, TBO_InstanceData* data);
-float CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(CombatContext* context, ObjectInstance* instance, Ammunition* ammo, float range);
+float CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(CombatController* context, ObjectInstance* instance, Ammunition* ammo, float range);
 
-float CombatInventoryItemRanged_CalculateScore(const CombatInventoryItemRanged* item, CombatContext* apCombatController)
+float CombatInventoryItemRanged_CalculateScore(const CombatInventoryItemRanged* item, CombatController* apCombatController)
 {
     Ammunition* ammo = item->pSecondaryItem;
     const float range = item->Range_fMaxRange;
@@ -2873,13 +2873,13 @@ void* CombatInventoryItemOneHandedBlock_ctor_TESForm(CombatInventoryItemOneHande
 }   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm
 
 // @f4 0x14104f760  game/ai/combat/CombatInventoryItem.cpp:109
-struct Self14104f760 {
+struct CombatInventoryItemOneHandedBlock {
     void* f000; void* f008; void* f010; void* f018;
     float value;
 };
 
 // src: reasoned - float accessor at offset 0x20
-float CombatInventoryItemOneHandedBlock_CalculateScore(Self14104f760* self)
+float CombatInventoryItemOneHandedBlock_CalculateScore(CombatInventoryItemOneHandedBlock* self)
 {
     return self->value;
 }
@@ -3344,11 +3344,11 @@ void CombatInventoryItemTorch_SaveGame(CombatInventoryItemTorch* object, BGSSave
 
 // @f4 0x14104fef0  game/ai/combat/CombatInventoryItem.cpp:691
 namespace ns_CombatInventoryItemTorch_LoadGame {
-class TorchLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(TorchLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x10
-void CombatInventoryItemSlot_LoadGame(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x28
-void CombatFlagsT_int_LoadGame(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x24
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x10
+void CombatInventoryItemSlot_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x28
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x24
 
 // src: RTTI (.?AVCombatInventoryItemTorch@@, a CombatInventoryItem); fields from this function
 struct CombatInventoryItemTorch {
@@ -3361,11 +3361,11 @@ struct CombatInventoryItemTorch {
     float fMaxRange;          // 38
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, TorchLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, BGSLoadFormBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemTorch's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the float at +0x38.
-void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, TorchLoadBuffer* apLoadGameBuffer)
+void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);
@@ -6026,7 +6026,6 @@ CombatInventoryItemComposite::CombatInventoryItemComposite() : Slot_Slot(0) {}
 // @f4 0x141051d70
 namespace ns_CombatInventoryItemGrenade_ctor {
 struct CombatInventoryItemGrenade;
-struct Arg1;
 
 struct CombatInventoryItemGrenade
 {
@@ -6037,20 +6036,13 @@ struct CombatInventoryItemGrenade
 	unsigned int fOptimalRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pSecondaryItem;
-	unsigned __int64 Range;
-	unsigned int fOptimalRange;
-};
 
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemGrenade_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor(CombatInventoryItemGrenade* apThis, Arg1* apArg1)
+CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor(CombatInventoryItemGrenade* apThis, CombatInventoryItemGrenade* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
@@ -6266,7 +6258,6 @@ CombatInventoryItemMelee::CombatInventoryItemMelee()
 // @f4 0x141051ee0
 namespace ns_CombatInventoryItemOneHandedBlock_ctor {
 struct CombatInventoryItemOneHandedBlock;
-struct Arg1;
 
 struct CombatInventoryItemOneHandedBlock
 {
@@ -6275,17 +6266,12 @@ struct CombatInventoryItemOneHandedBlock
 	unsigned int fMaxRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned int fMaxRange;
-};
 
 extern void* CombatInventoryItemShield_vftable[];
 extern void* CombatInventoryItemOneHandedBlock_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(CombatInventoryItemOneHandedBlock* apThis, Arg1* apArg1)
+CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(CombatInventoryItemOneHandedBlock* apThis, CombatInventoryItemOneHandedBlock* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemShield_vftable;
@@ -6359,7 +6345,6 @@ CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock()
 // @f4 0x141051f80
 namespace ns_CombatInventoryItemRanged_ctor {
 struct CombatInventoryItemRanged;
-struct Arg1;
 
 struct CombatInventoryItemRanged
 {
@@ -6370,19 +6355,12 @@ struct CombatInventoryItemRanged
 	unsigned int fOptimalRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pSecondaryItem;
-	unsigned __int64 Range;
-	unsigned int fOptimalRange;
-};
 
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemRanged* CombatInventoryItemRanged_ctor(CombatInventoryItemRanged* apThis, Arg1* apArg1)
+CombatInventoryItemRanged* CombatInventoryItemRanged_ctor(CombatInventoryItemRanged* apThis, CombatInventoryItemRanged* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
@@ -9806,7 +9784,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatInventoryItem()
 // @f4 0x142bea5b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9821,7 +9799,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bea610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem()
 {
@@ -9830,7 +9808,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInven
 
 // @f4 0x142bea620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem()
 {
@@ -9839,7 +9817,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInvent
 
 // @f4 0x142bea630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem()
 {
@@ -9848,7 +9826,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryIt
 
 // @f4 0x142bea640
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem()
 {
@@ -9857,7 +9835,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem(
 
 // @f4 0x142bea650
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_CombatInventoryItem;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -9867,7 +9845,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem() { BSTScatt
 
 // @f4 0x142bea660
 namespace ns_atexit_registerCombatInventoryItemGrenade {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemGrenade'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemGrenade;
@@ -9880,7 +9858,7 @@ void atexit_registerCombatInventoryItemGrenade()
 
 // @f4 0x142bea670
 namespace ns_atexit_registerCombatInventoryItemMelee {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemMelee'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemMelee;
@@ -9893,7 +9871,7 @@ void atexit_registerCombatInventoryItemMelee()
 
 // @f4 0x142bea680
 namespace ns_atexit_registerCombatInventoryItemOneHandedBlock {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemOneHandedBlock'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemOneHandedBlock;
@@ -9905,7 +9883,7 @@ void atexit_registerCombatInventoryItemOneHandedBlock()
 }   // namespace ns_atexit_registerCombatInventoryItemOneHandedBlock
 
 // @f4 0x142bea690
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemRanged'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemRanged;
@@ -9917,7 +9895,7 @@ void atexit_registerCombatInventoryItemRanged()
 
 // @f4 0x142bea6a0
 namespace ns_atexit_registerCombatInventoryItemShield {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemShield'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemShield;
@@ -9930,7 +9908,7 @@ void atexit_registerCombatInventoryItemShield()
 
 // @f4 0x142bea6b0
 namespace ns_atexit_registerCombatInventoryItemThrown {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemThrown'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemThrown;
@@ -9943,7 +9921,7 @@ void atexit_registerCombatInventoryItemThrown()
 
 // @f4 0x142bea6c0
 namespace ns_atexit_registerCombatInventoryItemTorch {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatInventoryItemTorch'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatInventoryItemTorch;

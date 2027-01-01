@@ -3561,7 +3561,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(AcquireFunctor c
 
 // @f4 0x1410d4b90  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_0a74d5cb {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -3569,7 +3569,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_e7075648(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -8683,14 +8683,14 @@ SingletonArray* GetSingletonArray()
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d8e10  game/ai/combat/CombatBehaviorAcquire.h:75
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: CombatBehaviorContextAcquireObject::QObject
 void* CombatBehaviorContextAcquireObject_QObject(void* value)
 {
     return value;
 }
 
 // @f4 0x1410d8e60  game/ai/combat/CombatBehaviorAcquire.h:76
-// Same code as 0x1425d6290 (matched). Original name unknown.
+// Same code as 0x1425d6290 (matched). Original: CombatBehaviorContextAcquireObject::QSecondaryObject
 
 void* CombatBehaviorContextAcquireObject_QSecondaryObject(void* object)
 {
@@ -8848,12 +8848,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_SaveGame(void* un
 // @f4 0x1410d8fd0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorFollowPath_SaveGame(char* data, Arg* arg);
+void CombatBehaviorFollowPath_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorFollowPath_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -8862,12 +8862,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame(Context*
 // @f4 0x1410d8ff0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void AITimer_SaveGame(char* data, Arg* arg);
+void AITimer_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     AITimer_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -9534,7 +9534,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAcquire()
 // @f4 0x142beb790
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9549,7 +9549,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beb7f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAcquire {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAcquire()
 {
@@ -9558,7 +9558,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAcquire {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAcquire()
 {
@@ -9567,7 +9567,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorAcquire {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorAcquire()
 {
@@ -9576,7 +9576,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorAcq
 
 // @f4 0x142beb820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAcquire {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAcquire()
 {
@@ -9585,7 +9585,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAcquir
 
 // @f4 0x142beb830
 namespace ns_atexit_AcquireObjectTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AcquireObjectTimerKey'
 
 extern char AcquireObjectTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9595,7 +9595,7 @@ void atexit_AcquireObjectTimerKey() { CombatBlackboardMemberBase_dtor(&AcquireOb
 
 // @f4 0x142beb840
 namespace ns_atexit_AcquireObjectTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AcquireObjectTree'
 
 extern char AcquireObjectTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9632,7 +9632,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextAcquireObject()
 
 // @f4 0x142beb8b0
 namespace ns_atexit_registerCombatAcquireSearchDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerCombatAcquireSearchDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAcquireSearchDebugData;
@@ -9645,7 +9645,7 @@ void atexit_registerCombatAcquireSearchDebugData()
 
 // @f4 0x142beb8c0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_AIProcess {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<AIProcess,bool (__cdecl AIProcess...'
 
 extern char CombatBehaviorTreeConditionalNode_type_AIProcess;
 void BSFixedString_dtor(void *object);
@@ -9655,7 +9655,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_AIProcess() { BSFixedString_d
 
 // @f4 0x142beb8d0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObjec...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireObject;
 void BSFixedString_dtor(void *object);
@@ -9664,7 +9664,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireO
 }   // namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireObject
 
 // @f4 0x142beb8e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireFurniture;
 void BSFixedString_dtor(void *object);
@@ -9673,7 +9673,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireFurniture
 
 // @f4 0x142beb8f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireItem {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireItem;
 void BSFixedString_dtor(void *object);
@@ -9683,7 +9683,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireItem() { 
 
 // @f4 0x142beb900
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindObject;
 void BSFixedString_dtor(void *object);
@@ -9693,7 +9693,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindObject() { B
 
 // @f4 0x142beb910
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFollowPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFollowPath;
 void BSFixedString_dtor(void *object);
@@ -9703,7 +9703,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFollowPath() { B
 
 // @f4 0x142beb920
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUseTurret {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUseTurret;
 void BSFixedString_dtor(void *object);

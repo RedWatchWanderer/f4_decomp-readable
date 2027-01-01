@@ -139,7 +139,7 @@ void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& k
 
 // @f4 0x141c6a060  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:155
 namespace ns_NiPSysAgeDeathModifier_LinkObject {
-struct ObjectStream;
+struct NiStream;
 struct ParticleSystem;
 
 struct ParticleModifier
@@ -158,10 +158,10 @@ struct NiPSysAgeDeathModifier : ParticleModifier
     NiPSysSpawnModifier* m_pkSpawnModifier;
 };
 
-void NiPSysModifier_LinkObject(ParticleModifier* modifier, ObjectStream* stream);
-NiPSysSpawnModifier* NiStream_GetObjectFromLinkID(ObjectStream* stream);
+void NiPSysModifier_LinkObject(ParticleModifier* modifier, NiStream* stream);
+NiPSysSpawnModifier* NiStream_GetObjectFromLinkID(NiStream* stream);
 
-void NiPSysAgeDeathModifier_LinkObject(NiPSysAgeDeathModifier* modifier, ObjectStream* kStream)
+void NiPSysAgeDeathModifier_LinkObject(NiPSysAgeDeathModifier* modifier, NiStream* kStream)
 {
     NiPSysModifier_LinkObject(modifier, kStream);
     modifier->m_pkSpawnModifier = NiStream_GetObjectFromLinkID(kStream);
@@ -435,7 +435,7 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_ctor(NiPSysAgeDeathModifier* apTh
 }   // namespace ns_NiPSysAgeDeathModifier_ctor
 
 // @f4 0x141c6a5b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:141
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysAgeDeathModifier::Create
 void NiPSysAgeDeathModifier_CreateObject();
 
 void CreateNS_NiPSysAgeDeathModifier_Create(void)

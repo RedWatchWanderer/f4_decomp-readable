@@ -24,7 +24,8 @@ struct Slot {
     uint64_t value;
 };
 
-struct SlotArray {
+struct hkXmlParser {
+struct StartElement {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -33,10 +34,11 @@ struct SlotArray {
     int32_t attributes_m_size;
     uint32_t attributes_m_capacityAndFlags;
 };
+};
 
 int hkString_strCmp(uint64_t key, void* context);
 
-void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, void* defaultValue)
+void* hkXmlParser_StartElement_getAttribute(hkXmlParser::StartElement* array, void* context, void* defaultValue)
 {
     for (int index = 0; index < array->attributes_m_size; ++index)
     {
@@ -501,14 +503,14 @@ struct Characters
 };
 
 extern unsigned char hkXmlParser_Characters_vftable[];
-void hkStringPtr_ctor_char(void*);
+void hkStringPtr_ctor_char(void*, const char*);
 
-void* hkXmlParser_Characters_ctor(Characters* apArg1)
+void* hkXmlParser_Characters_ctor(Characters* apArg1, const char* t)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->type = 3;
     apArg1->m0 = hkXmlParser_Characters_vftable;
-    hkStringPtr_ctor_char(&apArg1->m18);
+    hkStringPtr_ctor_char(&apArg1->m18, t);
     return apArg1;
 }
 }   // namespace ns_hkXmlParser_Characters_ctor
@@ -812,7 +814,7 @@ void* hkXmlParser_StartElement_dtor(StartElement* apArg1)
 
 // @f4 0x141945820  Havok/common/serialize/util/xml/hkXmlParser.h:90
 namespace ns_hkXmlParser_Characters_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -842,7 +844,7 @@ void hkXmlParser_Characters_operator_new(unsigned long long nbytes)
 
 // @f4 0x141945850  Havok/common/serialize/util/xml/hkXmlParser.h:82
 namespace ns_hkXmlParser_EndElement_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -887,7 +889,7 @@ void hkTree_Node_operator_new(void)
 
 // @f4 0x1419458b0  Havok/common/serialize/util/xml/hkXmlParser.h:70
 namespace ns_hkXmlParser_StartElement_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

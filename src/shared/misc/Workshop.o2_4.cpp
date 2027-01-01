@@ -2795,13 +2795,15 @@ void Workshop_ExtraData_dtor(Workshop::ExtraData *object) {
 // @f4 0x1401f77d0  shared/misc/Workshop.cpp:17100
 namespace ns_Workshop_ExtraData_AreDirectlyConnected {
 struct EntryGroup;
-struct GroupDirectory;
+namespace Workshop {
+struct ExtraData;
+}
 struct GroupKey;
 
-EntryGroup* Workshop_ExtraData_GetPowerGrid(GroupDirectory* directory, const GroupKey* key);
+EntryGroup* Workshop_ExtraData_GetPowerGrid(Workshop::ExtraData* directory, const GroupKey* key);
 bool PowerUtils_PowerGrid_AreDirectlyConnected(EntryGroup* group, const GroupKey* first, const GroupKey* second);
 
-bool Workshop_ExtraData_AreDirectlyConnected(GroupDirectory* directory, const GroupKey* arRefr0, const GroupKey* arRefr1)
+bool Workshop_ExtraData_AreDirectlyConnected(Workshop::ExtraData* directory, const GroupKey* arRefr0, const GroupKey* arRefr1)
 {
     EntryGroup* pgrid0 = Workshop_ExtraData_GetPowerGrid(directory, arRefr0);
     EntryGroup* pgrid1 = Workshop_ExtraData_GetPowerGrid(directory, arRefr1);
@@ -3582,12 +3584,12 @@ uint64_t ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(uint64_t, uin
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t Workshop_hLastWorkshop;
 
-uint64_t Workshop_ExtraData_Revert(uint64_t self)
+void Workshop_ExtraData_Revert(uint64_t self)
 {
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     Workshop_hLastWorkshop = value1;
     ClearArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator((self + 0x20), 1);
-    return ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(self + 0x38, 1);
+    ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(self + 0x38, 1);
 }
 }   // namespace ns_Workshop_ExtraData_Revert
 
@@ -3843,7 +3845,7 @@ ContextData* ContextData::Workshop_ContextData_ctor(Actor* arActor)
 // @f4 0x1401f8940  shared/misc/Workshop.cpp:7034
 uint64_t ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self)
+void Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self)
 {
     self->pFilterKeyword = nullptr;
     self->pParent = nullptr;
@@ -3853,9 +3855,9 @@ uint64_t Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self
     self->bSelected = false;
     const uint32_t value6 = self->ChildA.iSize;
     if (value6 <= 0) {
-        return static_cast<uint64_t>(0);
+        return;
     }
-    return ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->ChildA)), 1);
+    ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->ChildA)), 1);
 }
 
 // @f4 0x1401f8970  shared/misc/Workshop.cpp:7055
@@ -4903,7 +4905,7 @@ int Functor::Workshop_lambda_a927b49a_operator_call(Object* apColObj)
 namespace ns_GetSnappedReference_Workshop {
 struct WorkshopReference;
 struct ConnectionPoint;
-struct ConnectionFilter;
+struct bhkWorld;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4942,10 +4944,10 @@ struct SnappedReferencePointStatus
 };
 
 WorkshopReference* GetSnappedReference_SnappedReferencePointStatus(WorkshopReference* source, const ConnectionPoint& point,
-                                const ConnectionFilter& filter, SnappedReferencePointStatus& result, float radius);
+                                const bhkWorld& filter, SnappedReferencePointStatus& result, float radius);
 
 WorkshopReference* GetSnappedReference_Workshop(WorkshopReference* arRefr, const ConnectionPoint& arConnectPointWS,
-                                const ConnectionFilter& arPhysicsWorld, float aRadius)
+                                const bhkWorld& arPhysicsWorld, float aRadius)
 {
     SnappedReferencePointStatus status;
     WorkshopReference* target = GetSnappedReference_SnappedReferencePointStatus(arRefr, arConnectPointWS, arPhysicsWorld, status, aRadius);
@@ -5269,11 +5271,11 @@ public:
 	unsigned __int64 spExtraList;
 };
 
-void ExtraDataList_AddPowerLink(unsigned __int64);
+void ExtraDataList_AddPowerLink(unsigned __int64, TESObjectREFR&, unsigned int);
 
-void SplineUtils_AddPowerLink(TESObjectREFR* arParent)
+void SplineUtils_AddPowerLink(TESObjectREFR* arParent, TESObjectREFR& arChild, unsigned int aLinkType)
 {
-	ExtraDataList_AddPowerLink(arParent->spExtraList);
+	ExtraDataList_AddPowerLink(arParent->spExtraList, arChild, aLinkType);
 	arParent->AddChange(0x200);
 }
 }   // namespace ns_SplineUtils_AddPowerLink
@@ -6179,7 +6181,9 @@ void BSTScrapSet_TESObjectREFR_ptr::PowerUtils_UpdatePowerOnItems(BSTScrapSet_TE
 // @f4 0x140201a60  shared/misc/Workshop.cpp:3925
 namespace ns_PowerUtils_MakeConnectionsForRadiator {
 struct TESObjectREFR;
-struct WorkshopExtraData;
+namespace Workshop {
+struct ExtraData;
+}
 
 struct BSTBTreePolicy_Node {
     TESObjectREFR* Entries[6];
@@ -6194,7 +6198,7 @@ struct BSTScrapSet_TESObjectREFR_ptr {
 
 struct RadiatorCapture {
     TESObjectREFR* arPowerRadiator;
-    WorkshopExtraData* arExtra;
+    Workshop::ExtraData* arExtra;
 };
 
 struct IterateFunctor {
@@ -6203,14 +6207,14 @@ struct IterateFunctor {
 
 extern "C" {
 int BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(TESObjectREFR* node, IterateFunctor* functor);
-void PowerUtils_ConnectToRadiator(TESObjectREFR* radiator, TESObjectREFR* item, WorkshopExtraData* extra);
+void PowerUtils_ConnectToRadiator(TESObjectREFR* radiator, TESObjectREFR* item, Workshop::ExtraData* extra);
 }
 
 // Connects every item in the potentially-powered set to the radiator.
 namespace PowerUtils {
 void MakeConnectionsForRadiator(TESObjectREFR& arPowerRadiator,
                                 const BSTScrapSet_TESObjectREFR_ptr* arPotentiallyPoweredSet,
-                                WorkshopExtraData* arExtra) // src: PDB 1.10.155
+                                Workshop::ExtraData* arExtra) // src: PDB 1.10.155
 {
     RadiatorCapture capture;
     capture.arPowerRadiator = &arPowerRadiator;
@@ -12001,7 +12005,7 @@ struct BGSKeyword;
 struct BGSKeywordForm;
 struct InventoryStack;
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     TESBoundObject* pObject;
     InventoryStack* spStackData;
@@ -12022,9 +12026,9 @@ struct StackKeywordVisitor
 };
 
 BGSKeywordForm* BGSKeywordForm_GetFormAsKeywordForm(TESBoundObject* object);
-uint32_t BGSInventoryItem_ForEachStack_lambda_2a35e3c5(InventoryItem* item, StackKeywordVisitor* visitor);
+uint32_t BGSInventoryItem_ForEachStack_lambda_2a35e3c5(BGSInventoryItem* item, StackKeywordVisitor* visitor);
 
-uint32_t Workshop_lambda_b936e10c_operator_call(const KeywordCounts* counts, InventoryItem* arInventoryItem)
+uint32_t Workshop_lambda_b936e10c_operator_call(const KeywordCounts* counts, BGSInventoryItem* arInventoryItem)
 {
     BGSKeywordForm* keywordForm = BGSKeywordForm_GetFormAsKeywordForm(arInventoryItem->pObject);
     if (keywordForm)
@@ -14661,7 +14665,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObjectID, uint64_t arParentCellID, uint64_t arWorldSpaceID, uint64_t arTransform)
+void ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObjectID, uint64_t arParentCellID, uint64_t arWorldSpaceID, uint64_t arTransform)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(arFile)->DoRead(arFormID, 4);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult1);
@@ -14677,7 +14681,6 @@ uint64_t ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBas
     arFile->uiResult = callResult4;
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_99*>(arFile)->DoRead(arTransform, 0x40);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult5);
-    return callResult5;
 }
 
 // @f4 0x14021ba50  shared/misc/Workshop.cpp:17602

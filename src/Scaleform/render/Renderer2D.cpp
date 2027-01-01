@@ -4,6 +4,8 @@
 #include <string.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
+namespace Scaleform { namespace Render { class Viewport; } }
+
 // @f4 0x142142040  Scaleform/render/Renderer2D.cpp:34
 namespace ns_Scaleform_Render_Renderer2D_dtor {
 struct Renderer2D;
@@ -207,17 +209,17 @@ struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* pImpl; // +0x10
-    void BeginDisplay(Object* apArg2);
+    void BeginDisplay(Object* apArg2, const Scaleform::Render::Viewport& viewport);
 };
 
-void Scaleform_Render_Renderer2DImpl_BeginDisplay(void*, void*);
+void Scaleform_Render_Renderer2DImpl_BeginDisplay(void*, void*, const Scaleform::Render::Viewport&);
 
-void Renderer2D::BeginDisplay(Object* backgroundColor)
+void Renderer2D::BeginDisplay(Object* backgroundColor, const Scaleform::Render::Viewport& viewport)
 {
     int tmp;
     void* value = pImpl;
     tmp = backgroundColor->m0;
-    Scaleform_Render_Renderer2DImpl_BeginDisplay(value, &tmp);
+    Scaleform_Render_Renderer2DImpl_BeginDisplay(value, &tmp, viewport);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_BeginDisplay
 

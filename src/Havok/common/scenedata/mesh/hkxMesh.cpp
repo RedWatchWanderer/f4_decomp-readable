@@ -29,7 +29,7 @@ Object* hkxMesh_ctor(Object* apArg1)
 }
 
 // @f4 0x141a881d0  Havok/common/scenedata/mesh/hkxMesh.cpp:23
-struct ItemList {
+struct hkxMesh {
     uint64_t unk00;
     uint64_t unk08;
     void** m_sections_m_data;
@@ -38,7 +38,7 @@ struct ItemList {
 
 void hkxMeshSection_collectVertexPositions(void* item, void* arg);
 
-void hkxMesh_collectVertexPositions(ItemList* list, void* arg)
+void hkxMesh_collectVertexPositions(hkxMesh* list, void* arg)
 {
     for (int i = 0; i < list->m_sections_m_size; ++i) {
         hkxMeshSection_collectVertexPositions(list->m_sections_m_data[i], arg);

@@ -5509,7 +5509,7 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
     ItemArray ReferencesA;
     char field_88[0x38];
@@ -5532,7 +5532,7 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_cf63525a(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_lambda_cf63525a(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->kSpinLock);
     int result = 1;

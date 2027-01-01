@@ -182,20 +182,20 @@ void MenuCursor::RefreshCursorPos()
 
 // @f4 0x142113cb0  bsmenu/MenuCursor.cpp:143
 namespace ns_MenuCursor_ForceCursorPos {
-// An object with a byte flag at +0x54.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MenuCursor {
     char unknown000[0x54];
     uint8_t bForceOSCursorPos;
 
-    void MenuCursor_ForceCursorPos();
+    void MenuCursor_ForceCursorPos(int aiX, int aiY);
 };
 
-void MenuCursor_SetCursorPos(MenuCursor* object);
+void MenuCursor_SetCursorPos(MenuCursor* object, int, int);
 
 // Runs the shared step, then sets the flag to 1.
-void MenuCursor::MenuCursor_ForceCursorPos()
+void MenuCursor::MenuCursor_ForceCursorPos(int aiX, int aiY)
 {
-    MenuCursor_SetCursorPos(this);
+    MenuCursor_SetCursorPos(this, aiX, aiY);
     bForceOSCursorPos = 1;
 }
 }   // namespace ns_MenuCursor_ForceCursorPos

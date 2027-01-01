@@ -1742,7 +1742,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x10 on top of its base part.
+// Original: CombatPathController::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x10 on top of its base part.
 struct CombatPathController {
     char base[0x10];          // 00 (destroyed by the base destructor)
     CountedRefObject* spNextController;  // 10
@@ -2156,13 +2156,13 @@ bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t aFlags)
 
 // @f4 0x1409bbc30  game/ai/combat/CombatEvents.h:114
 // src: reasoned name. An owner with an embedded member at +0x8.
-struct MemberOwner8 {
+struct CombatPathStartedEvent {
     char unk00[0x8];
     char member[1];  // 8
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatPathStartedEvent_QPath(MemberOwner8* owner)
+void* CombatPathStartedEvent_QPath(CombatPathStartedEvent* owner)
 {
     return owner->member;
 }
@@ -2182,13 +2182,13 @@ uint32_t bhkCharacterController_QSupportLayer(const FieldHolder_u32_420* holder)
 
 // @f4 0x1409bbc50  bshavok/bhkCharacterController.h:719
 // src: reasoned name. An object with a uint32_t field at +0x41c.
-struct FieldHolder_u32_41c {
+struct bhkCharacterController {
     char unk00[0x41c];
     uint32_t eSupportMaterial;  // 41c
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* holder)
+uint32_t bhkCharacterController_QSupportMaterial(const bhkCharacterController* holder)
 {
     return holder->eSupportMaterial;
 }
@@ -2223,7 +2223,7 @@ void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
 
 // @f4 0x1409bbc90  game/ai/combat/CombatTunnelPath.h:64
 namespace ns_CombatTunnelPathController_SetFlag {
-// An object with 32-bit flags at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatTunnelPathController {
     char unknown000[0x40];
     uint32_t Flags;
@@ -2497,7 +2497,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTunnelPath()
 // @f4 0x142bc5e70
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2512,7 +2512,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath()
 {
@@ -2521,7 +2521,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunne
 
 // @f4 0x142bc5ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath()
 {
@@ -2530,7 +2530,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnel
 
 // @f4 0x142bc5ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 {
@@ -2538,7 +2538,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath
 
 // @f4 0x142bc5f00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatTunnelPathRestrictTimerKey'
 
 extern char CombatTunnelPathRestrictTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2547,7 +2547,7 @@ void atexit_CombatTunnelPathRestrictTimerKey() { CombatBlackboardMemberBase_dtor
 
 // @f4 0x142bc5f10
 namespace ns_atexit_registerCombatTunnelPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTunnelPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTunnelPathController;

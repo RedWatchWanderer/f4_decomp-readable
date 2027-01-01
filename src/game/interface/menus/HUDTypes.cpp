@@ -387,7 +387,7 @@ void InitializeUISkillIncreaseFixedString()
 
 // @f4 0x142bcc610
 namespace ns_atexit_strCompleteQuestSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strCompleteQuestSound'
 
 extern char strCompleteQuestSound;
 void BSFixedString_dtor(void *object);
@@ -396,7 +396,7 @@ void atexit_strCompleteQuestSound() { BSFixedString_dtor(&strCompleteQuestSound)
 }   // namespace ns_atexit_strCompleteQuestSound
 
 // @f4 0x142bcc620
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMUSQuestComplete_BoS'
 
 extern char strMUSQuestComplete_BoS;
 void BSFixedString_dtor(void *object);
@@ -405,7 +405,7 @@ void atexit_strMUSQuestComplete_BoS() { BSFixedString_dtor(&strMUSQuestComplete_
 
 // @f4 0x142bcc630
 namespace ns_atexit_strMUSQuestComplete_Inst {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMUSQuestComplete_Inst'
 
 extern char strMUSQuestComplete_Inst;
 void BSFixedString_dtor(void *object);
@@ -415,7 +415,7 @@ void atexit_strMUSQuestComplete_Inst() { BSFixedString_dtor(&strMUSQuestComplete
 
 // @f4 0x142bcc640
 namespace ns_atexit_strMUSQuestComplete_MM {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMUSQuestComplete_MM'
 
 extern char strMUSQuestComplete_MM;
 void BSFixedString_dtor(void *object);
@@ -425,7 +425,7 @@ void atexit_strMUSQuestComplete_MM() { BSFixedString_dtor(&strMUSQuestComplete_M
 
 // @f4 0x142bcc650
 namespace ns_atexit_strMUSQuestComplete_MQ {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMUSQuestComplete_MQ'
 
 extern char strMUSQuestComplete_MQ;
 void BSFixedString_dtor(void *object);
@@ -434,7 +434,7 @@ void atexit_strMUSQuestComplete_MQ() { BSFixedString_dtor(&strMUSQuestComplete_M
 }   // namespace ns_atexit_strMUSQuestComplete_MQ
 
 // @f4 0x142bcc660
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMUSQuestComplete_RR'
 
 extern char strMUSQuestComplete_RR;
 void BSFixedString_dtor(void *object);
@@ -443,7 +443,7 @@ void atexit_strMUSQuestComplete_RR() { BSFixedString_dtor(&strMUSQuestComplete_R
 
 // @f4 0x142bcc670
 namespace ns_atexit_strMarkerSoundBoS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundBoS'
 
 extern char strMarkerSoundBoS;
 void BSFixedString_dtor(void *object);
@@ -453,7 +453,7 @@ void atexit_strMarkerSoundBoS() { BSFixedString_dtor(&strMarkerSoundBoS); }
 
 // @f4 0x142bcc680
 namespace ns_atexit_strMarkerSoundCity {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundCity'
 
 extern char strMarkerSoundCity;
 void BSFixedString_dtor(void *object);
@@ -463,7 +463,7 @@ void atexit_strMarkerSoundCity() { BSFixedString_dtor(&strMarkerSoundCity); }
 
 // @f4 0x142bcc690
 namespace ns_atexit_strMarkerSoundDungeon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundDungeon'
 
 extern char strMarkerSoundDungeon;
 void BSFixedString_dtor(void *object);
@@ -472,7 +472,7 @@ void atexit_strMarkerSoundDungeon() { BSFixedString_dtor(&strMarkerSoundDungeon)
 }   // namespace ns_atexit_strMarkerSoundDungeon
 
 // @f4 0x142bcc6a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundGeneric'
 
 extern char strMarkerSoundGeneric;
 void BSFixedString_dtor(void *object);
@@ -481,7 +481,7 @@ void atexit_strMarkerSoundGeneric() { BSFixedString_dtor(&strMarkerSoundGeneric)
 
 // @f4 0x142bcc6b0
 namespace ns_atexit_strMarkerSoundInstitute {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundInstitute'
 
 extern char strMarkerSoundInstitute;
 void BSFixedString_dtor(void *object);
@@ -491,7 +491,7 @@ void atexit_strMarkerSoundInstitute() { BSFixedString_dtor(&strMarkerSoundInstit
 
 // @f4 0x142bcc6c0
 namespace ns_atexit_strMarkerSoundMinutemen {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundMinutemen'
 
 extern char strMarkerSoundMinutemen;
 void BSFixedString_dtor(void *object);
@@ -501,7 +501,7 @@ void atexit_strMarkerSoundMinutemen() { BSFixedString_dtor(&strMarkerSoundMinute
 
 // @f4 0x142bcc6d0
 namespace ns_atexit_strMarkerSoundRailroad {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundRailroad'
 
 extern char strMarkerSoundRailroad;
 void BSFixedString_dtor(void *object);
@@ -510,7 +510,7 @@ void atexit_strMarkerSoundRailroad() { BSFixedString_dtor(&strMarkerSoundRailroa
 }   // namespace ns_atexit_strMarkerSoundRailroad
 
 // @f4 0x142bcc6e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundSanctuary'
 
 extern char strMarkerSoundSanctuary;
 void BSFixedString_dtor(void *object);
@@ -519,7 +519,7 @@ void atexit_strMarkerSoundSanctuary() { BSFixedString_dtor(&strMarkerSoundSanctu
 
 // @f4 0x142bcc6f0
 namespace ns_atexit_strMarkerSoundTown {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strMarkerSoundTown'
 
 extern char strMarkerSoundTown;
 void BSFixedString_dtor(void *object);
@@ -529,7 +529,7 @@ void atexit_strMarkerSoundTown() { BSFixedString_dtor(&strMarkerSoundTown); }
 
 // @f4 0x142bcc700
 namespace ns_atexit_strNewQuestSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strNewQuestSound'
 
 extern char strNewQuestSound;
 void BSFixedString_dtor(void *object);
@@ -539,7 +539,7 @@ void atexit_strNewQuestSound() { BSFixedString_dtor(&strNewQuestSound); }
 
 // @f4 0x142bcc710
 namespace ns_atexit_strUpdateQuestSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strUpdateQuestSound'
 
 extern char strUpdateQuestSound;
 void BSFixedString_dtor(void *object);
@@ -548,7 +548,7 @@ void atexit_strUpdateQuestSound() { BSFixedString_dtor(&strUpdateQuestSound); }
 }   // namespace ns_atexit_strUpdateQuestSound
 
 // @f4 0x142bcc720
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strUpdateSkillSound'
 
 extern char strUpdateSkillSound;
 void BSFixedString_dtor(void *object);

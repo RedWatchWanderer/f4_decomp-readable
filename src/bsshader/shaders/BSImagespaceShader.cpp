@@ -1018,7 +1018,7 @@ void init_BSImagespaceShader_DefaultParam()
 
 // @f4 0x142c0b880
 namespace ns_atexit_BSImagespaceShader_DefaultParam {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSImagespaceShader::DefaultParam'
 
 extern char BSImagespaceShader_DefaultParam;
 void ImageSpaceShaderParam_dtor(void *object);

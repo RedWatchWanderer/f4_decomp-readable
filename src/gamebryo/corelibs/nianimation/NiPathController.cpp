@@ -370,7 +370,7 @@ struct NiPosData_141c40680
     int32_t index;
 };
 
-struct NiStream_141c40680;
+struct NiStream;
 
 struct NiPathController
 {
@@ -393,7 +393,7 @@ void NiTimeController_LinkObject(void*);
 NiRefObject* NiStream_GetObjectFromLinkID(void*);
 float NiPathController_GetTotalPathLength(const NiPathController*);
 
-void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* kStream)
+void NiPathController_LinkObject(NiPathController* object, NiStream* kStream)
 {
     NiTimeController_LinkObject(object);
 
@@ -1366,7 +1366,7 @@ namespace ns_NiPathController_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathController_GetTotalPathLength(void* aSelf);
 
-// The object.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiPathController
 {
     char pad000[0x48];
@@ -1390,7 +1390,7 @@ void NiPathController::SetConstantVelocityData()
 }   // namespace ns_NiPathController_SetConstantVelocityData
 
 // @f4 0x141c42410  gamebryo/corelibs/nianimation/NiPathController.cpp:653
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPathController::Create
 void NiPathController_CreateObject();
 
 void CreateNS_NiPathController_Create(void)

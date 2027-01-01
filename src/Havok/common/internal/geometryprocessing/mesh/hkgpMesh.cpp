@@ -9605,7 +9605,7 @@ void* hkgpMeshInternals_Ring_operator_new()
 
 // @f4 0x141962690  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.h:105
 namespace ns_hkgpMesh_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -12046,7 +12046,7 @@ int* hkArrayBase_unsigned_int64_2_reserve(hkArray* array, int* result, void* all
 
 // @f4 0x141964e30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpMeshBase_Vertex_reserve {
-struct HavokAllocator;
+struct hkMemoryAllocator;
 
 struct hkResult
 {
@@ -12060,12 +12060,12 @@ struct hkArrayBase_hkgpMeshBase_Vertex_ptr
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    hkResult* hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, HavokAllocator* allocator, int32_t required);
+    hkResult* hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, hkMemoryAllocator* allocator, int32_t required);
 };
 
-void hkArrayUtil_reserve(hkResult* result, HavokAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array, int32_t capacity, int32_t elementSize);
+void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array, int32_t capacity, int32_t elementSize);
 
-hkResult* hkArrayBase_hkgpMeshBase_Vertex_ptr::hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, HavokAllocator* alloc, int32_t n)
+hkResult* hkArrayBase_hkgpMeshBase_Vertex_ptr::hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, hkMemoryAllocator* alloc, int32_t n)
 {
     const int32_t capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < n)
@@ -12083,7 +12083,7 @@ hkResult* hkArrayBase_hkgpMeshBase_Vertex_ptr::hkArrayBase_hkgpMeshBase_Vertex_r
 
 // @f4 0x141964e80  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_reserve {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 struct hkArrayBase
 {
     void** m_data;
@@ -12096,11 +12096,11 @@ struct hkResult
     int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator,
+void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator,
     hkArrayBase* array, int32_t capacity, int32_t elementSize);
 
 hkResult* hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_reserve(hkArrayBase* array, hkResult* result,
-    ArrayAllocator* alloc, int32_t n)
+    hkMemoryAllocator* alloc, int32_t n)
 {
     const int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < n)
@@ -12363,7 +12363,7 @@ void ResizeHavokPointerArray(hkArrayBase_hkgpMeshBase_Vertex_ptr* array, hkMemor
 
 // @f4 0x141965200  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkgpMeshBase_Vertex_setSize_2 {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 
 struct hkArrayBase_hkgpMeshBase_Vertex_ptr
 {
@@ -12377,10 +12377,10 @@ struct ReserveResult
     int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array,
+void hkArrayUtil_reserve(ReserveResult* result, hkMemoryAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array,
                    int32_t capacity, int32_t elementSize);
 
-void hkArrayBase_hkgpMeshBase_Vertex_setSize(hkArrayBase_hkgpMeshBase_Vertex_ptr* array, ArrayAllocator* alloc, int32_t size, void* const& fill)
+void hkArrayBase_hkgpMeshBase_Vertex_setSize(hkArrayBase_hkgpMeshBase_Vertex_ptr* array, hkMemoryAllocator* alloc, int32_t size, void* const& fill)
 {
     const int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < size)
@@ -16952,10 +16952,12 @@ void FanEdgeCollector::incVerticesTag(int id)
 // @f4 0x14196f200  Havok/common/base/container/array/hkarray.inl:236
 // Source-level names for the lookup structures.
 
-struct LookupKey
+struct hkgpMesh {
+struct SingleEdge
 {
     uint64_t m_a;
     uint64_t m_b;
+};
 };
 
 struct LookupEntry
@@ -16975,7 +16977,7 @@ struct LookupList
 
 // hkArrayBase_hkgpMesh_SingleEdge_indexOf: linear search for a key that matches an entry's two
 // quadwords in either order, starting at the given index.
-int hkArrayBase_hkgpMesh_SingleEdge_indexOf(LookupList* list, const LookupKey* key, int start, int end)
+int hkArrayBase_hkgpMesh_SingleEdge_indexOf(LookupList* list, const hkgpMesh::SingleEdge* key, int start, int end)
 {
     if (end < 0)
         end = list->m_size;

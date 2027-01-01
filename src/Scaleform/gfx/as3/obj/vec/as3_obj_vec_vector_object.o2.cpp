@@ -854,7 +854,7 @@ namespace AS3
     {
     namespace fl_vec
     {
-        struct VectorInstance
+        struct Vector_double
         {
             unsigned char m_inheritedState[0x40];
             VectorBase<double> V;   // 0x40
@@ -865,7 +865,7 @@ namespace AS3
 }
 }
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty(Scaleform::GFx::AS3::Instances::fl_vec::VectorInstance* self, Scaleform::GFx::AS3::AbsoluteIndex ind, Scaleform::GFx::AS3::Value& value)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty(Scaleform::GFx::AS3::Instances::fl_vec::Vector_double* self, Scaleform::GFx::AS3::AbsoluteIndex ind, Scaleform::GFx::AS3::Value& value)
 {
     self->V.GetValue(ind, value);
 }
@@ -10966,7 +10966,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet(Scaleform_GFx_AS3_I
 
 // @f4 0x1422cfb40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:149
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthGet {
-// Same code as 0x1422cfb80 (matched). Original name unknown.
+// Same code as 0x1422cfb80 (matched). Original: Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::lengthGet
 
 namespace Scaleform {
 namespace GFx {

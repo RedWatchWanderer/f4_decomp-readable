@@ -35,14 +35,16 @@ std::string valueToString(bool value) { return value ? "true" : "false"; }
 }   // namespace ns_Json_valueToString_bool
 
 // @f4 0x1414a27a0  jsoncpp/src/lib_json/jsoncpp.cpp:2556
-struct StandInStruct {
+namespace Json {
+struct Exception {
     uint8_t pad0[0x18];
     void* field18;
     uint8_t pad20[0x10];
     uint64_t msg___Myres;
 };
+}
 
-void* Json_Exception_what(StandInStruct* obj)
+void* Json_Exception_what(Json::Exception* obj)
 {
     void* result = &obj->field18;
     if (obj->msg___Myres >= 0x10) {

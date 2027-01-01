@@ -547,14 +547,14 @@ void* BSDynamicTriShape::LockDynamicDataForRead()
 }   // namespace ns_BSDynamicTriShape_LockDynamicDataForRead
 
 // @f4 0x141bc3490  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:93
-struct RefCounted
+struct BSDynamicTriShape
 {
     uint8_t unknown000[0x178];
     long DynamicDataAccessSpinLock_OwningThread;
     long DynamicDataAccessSpinLock_uiLockCount;
 };
 
-void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
+void BSDynamicTriShape_UnlockDynamicData(BSDynamicTriShape* object)
 {
     long count = object->DynamicDataAccessSpinLock_uiLockCount;
     long remaining = count - 1;

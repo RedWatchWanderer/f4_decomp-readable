@@ -15,6 +15,9 @@
 #include "layout/Text_ParagraphFormat.h"
 #include "layout/Text_TextFormat.h"
 
+namespace Scaleform { namespace Render { namespace Text { class ParagraphFormat; } } }
+namespace Scaleform { namespace Render { namespace Text { class TextFormat; } } }
+
 // @f4 0x14226dc40  Scaleform/kernel/sf_hash.h:283
 extern void Scaleform_HashSetBase_add_ParagraphFormat(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(uint64_t);
@@ -59,11 +62,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_ParagraphFormat();
+int64_t Scaleform_HashSetBase_findIndex_ParagraphFormat(Object*, const Scaleform::Render::Text::ParagraphFormat* const&);
 
-void* Scaleform_HashSetBase_Get_ParagraphFormat(Object* object)
+void* Scaleform_HashSetBase_Get_ParagraphFormat(Object* object, const Scaleform::Render::Text::ParagraphFormat* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_ParagraphFormat();
+    int64_t index = Scaleform_HashSetBase_findIndex_ParagraphFormat(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;
@@ -88,11 +91,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_TextFormat();
+int64_t Scaleform_HashSetBase_findIndex_TextFormat(Object*, const Scaleform::Render::Text::TextFormat* const&);
 
-void* Scaleform_HashSetBase_Get_TextFormat(Object* object)
+void* Scaleform_HashSetBase_Get_TextFormat(Object* object, const Scaleform::Render::Text::TextFormat* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_TextFormat();
+    int64_t index = Scaleform_HashSetBase_findIndex_TextFormat(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;
@@ -1276,7 +1279,6 @@ void* Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core(S
 // @f4 0x14226eb40  Scaleform/render/text/Text_Core.cpp:587
 namespace ns_Scaleform_Render_Text_ParagraphFormat_operator_assign {
 struct Scaleform_Render_Text_ParagraphFormat;
-struct Object2;
 
 struct Scaleform_Render_Text_ParagraphFormat
 {
@@ -1290,20 +1292,10 @@ struct Scaleform_Render_Text_ParagraphFormat
     unsigned short PresentMask; // +0x22
 };
 
-struct Object2
-{
-    uint8_t pad0[0x18];
-    unsigned short BlockIndent; // +0x18
-    unsigned short Indent; // +0x1a
-    unsigned short Leading; // +0x1c
-    unsigned short LeftMargin; // +0x1e
-    unsigned short RightMargin; // +0x20
-    unsigned short PresentMask; // +0x22
-};
 
-void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(Object2*, void*);
+void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(Scaleform_Render_Text_ParagraphFormat*, void*);
 
-void* Scaleform_Render_Text_ParagraphFormat_operator_assign(Object2* apArg1, Scaleform_Render_Text_ParagraphFormat* src)
+void* Scaleform_Render_Text_ParagraphFormat_operator_assign(Scaleform_Render_Text_ParagraphFormat* apArg1, Scaleform_Render_Text_ParagraphFormat* src)
 {
     apArg1->BlockIndent = src->BlockIndent;
     apArg1->Indent = src->Indent;
@@ -1914,7 +1906,7 @@ public:
 };
 
 // Scaleform::Render::Text::Allocator (bound by address: the class name collides with a shared type under Q5)
-struct TextAllocator
+struct Allocator
 {
     char pad00[0x10];
     TextFormatSet TextFormatStorage;   // +0x10
@@ -1922,7 +1914,7 @@ struct TextAllocator
     unsigned int TextFormatStorageCap;              // +0x20
 };
 
-bool Scaleform_Render_Text_Allocator_FlushTextFormatCache(TextAllocator* pThis, bool noAllocationsAllowed) // Allocator::FlushTextFormatCache
+bool Scaleform_Render_Text_Allocator_FlushTextFormatCache(Allocator* pThis, bool noAllocationsAllowed) // Allocator::FlushTextFormatCache
 {
     TextFormatSet& TextFormatStorage = pThis->TextFormatStorage;
     unsigned int& MaxNumTextFormats = pThis->TextFormatStorageCap;

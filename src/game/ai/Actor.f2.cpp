@@ -803,13 +803,13 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
 
 // @f4 0x140d7a100  game/ai/Actor.cpp:12040
 // The element type whose share of the total weight is being computed.
-struct ShareKey;
+struct ActorValueInfo;
 
 // Embedded weight table: reports a per-key weight and the total weight.
 struct WeightTable
 {
     virtual void Unused();                        // vtable slot 0
-    virtual float GetActorValue(const ShareKey *key);   // vtable slot 1
+    virtual float GetActorValue(const ActorValueInfo *key);   // vtable slot 1
     virtual float GetPermanentActorValue();                  // vtable slot 2
 };
 
@@ -821,7 +821,7 @@ struct WeightHolder
 };
 
 // Returns key's share of the total weight, or 1.0 when the total is zero.
-float Actor_GetActorValuePercentage(WeightHolder *holder, const ShareKey *key)
+float Actor_GetActorValuePercentage(WeightHolder *holder, const ActorValueInfo *key)
 {
     float fbaseval = holder->table.GetPermanentActorValue();
     if (fbaseval != 0.0f)
@@ -3254,7 +3254,7 @@ struct TESRace
     float Data_fMaxRoll;   // 0x274
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x418];

@@ -686,7 +686,7 @@ public:
     char pad1[0xc];
 };
 
-struct SREBD0_Owner : SREBD0_Base {
+struct ShaderReferenceEffect : SREBD0_Base {
 
     SREBD0_Particles Particles;
     char pad2[0x88];
@@ -697,7 +697,7 @@ struct SREBD0_Owner : SREBD0_Base {
 };
 
 // src: PC_PDB_2019 0x140c80bd0
-void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
+void ShaderReferenceEffect_Resume(ShaderReferenceEffect* self)
 {
     uint32_t flags = self->uiFlags;
     if (!SREBD0_TestFlagBit(flags, 5))
@@ -1369,7 +1369,7 @@ public:
 };
 
 // src: PDB 1.10.155
-class SRE1830_TexForm : public SRE1830_BaseForm {
+class TESTexture : public SRE1830_BaseForm {
 public:
 	BSFixedString TextureName;
 };
@@ -1377,14 +1377,14 @@ public:
 // An entry of the texture database (BSResource::Entry holding a SRE1830_Pointer<SRE1830_Texture>).  src: PDB 1.10.155
 struct SRE1830_DbEntry;
 
-// One entry of SRE1830_Owner::SRE1830_RequestA: the texture DB entry plus the handle the caller asked for.
+// One entry of ShaderReferenceEffect::SRE1830_RequestA: the texture DB entry plus the handle the caller asked for.
 // src: PDB 1.10.155
 struct SRE1830_Request {
 	SRE1830_DbEntry* pEntry;
 	SRE1830_Pointer<SRE1830_Texture>* spTexture;
 };
 
-// SRE1830_Owner::SRE1830_RequestA (BSTArray<SRE1830_Request, BSTArrayHeapAllocator>).  src: PDB 1.10.155
+// ShaderReferenceEffect::SRE1830_RequestA (BSTArray<SRE1830_Request, BSTArrayHeapAllocator>).  src: PDB 1.10.155
 struct SRE1830_RequestArray {
 	BSTArrayHeapAllocator Allocator;
 	BSTArrayBase Base;
@@ -1429,7 +1429,7 @@ void BSTextureDB_Request_char(const char* apPath, SRE1830_Handle* apHandle, bool
                    uint32_t auiArg6, bool abArg7, bool abSRGB, bool abArg9);
 
 // src: PDB 1.10.155
-struct SRE1830_Owner {
+struct ShaderReferenceEffect {
 
 	// The ReferenceEffect base and BSMagicShaderParticles Particles take the first 0x68 bytes.
 	uint8_t m_unknown00[0x68];
@@ -1437,7 +1437,7 @@ struct SRE1830_Owner {
 };
 
 // src: PC_PDB_2019 0x140c81830
-void ShaderReferenceEffect_RequestTexture(SRE1830_Owner* self, SRE1830_TexForm* apTexture, SRE1830_Pointer<SRE1830_Texture>* aspTexture, bool abSRGB)
+void ShaderReferenceEffect_RequestTexture(ShaderReferenceEffect* self, TESTexture* apTexture, SRE1830_Pointer<SRE1830_Texture>* aspTexture, bool abSRGB)
 {
 	if (!apTexture)
 		return;
@@ -3160,7 +3160,7 @@ void init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect()
 // @f4 0x142bd5f10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3175,7 +3175,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5f70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect()
 {
@@ -3184,7 +3184,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderRefer
 
 // @f4 0x142bd5f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect()
 {
@@ -3193,7 +3193,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Shade
 
 // @f4 0x142bd5f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect()
 {
@@ -3202,7 +3202,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderRefere
 
 // @f4 0x142bd5fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect()
 {
@@ -3210,7 +3210,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect
 
 // @f4 0x142bd5fb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect()
 {

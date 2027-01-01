@@ -255,7 +255,7 @@ struct SavedForm
     unsigned char flags;
 };
 
-struct SaveBuffer
+struct BGSLoadGameBuffer
 {
     void BGSLoadGameBuffer_LoadDataEndian(void* a_data, unsigned int a_size, unsigned int a_elementSize);
     void BGSLoadGameBuffer_LoadFormID(unsigned int* a_formID);
@@ -265,13 +265,13 @@ SavedForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 struct SavedFormRecord
 {
-    void BGSWorldLocation_LoadGame(SaveBuffer* a_buffer);
+    void BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer);
 
     unsigned char data[0x10];
     SavedForm* pSpace;
 };
 
-void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
+void SavedFormRecord::BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     a_buffer->BGSLoadGameBuffer_LoadDataEndian(this, 12, 4);
     unsigned int formID = 0;
@@ -380,7 +380,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation
 
 // @f4 0x142b68670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation()
 {
@@ -388,7 +388,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLoc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation
 
 // @f4 0x142b68680
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation()
 {
@@ -396,7 +396,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWo
 
 // @f4 0x142b68690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation()
 {

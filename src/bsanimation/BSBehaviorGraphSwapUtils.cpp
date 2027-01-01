@@ -502,9 +502,9 @@ void StateMachineDefaultConstruction_dtor(StateMachineDefaultConstruction* apThi
 
 // @f4 0x1416fd190  bsanimation/BSBehaviorGraphSwapUtils.cpp:82
 namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_operator_call {
-struct BehaviorGraph;
+struct BShkbAnimationGraph;
 struct BehaviorGraphManager;
-struct BehaviorGraphContext;
+struct hkbContext;
 struct BehaviorGraphInstance;
 
 struct BehaviorGraphSwapInstanceInitializationFunctor
@@ -521,16 +521,16 @@ struct hkbGenerator
 };
 
 extern BehaviorGraphManager* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
-BehaviorGraph* BShkbAnimationGraphHelpers_GetGraphFromContext(BehaviorGraphContext* context);
-void BSBehaviorGraphSwapSingleton_InitializeGraphSwapData(BehaviorGraphManager* manager, BehaviorGraph* graph,
-                   BehaviorGraphInstance* instance, BehaviorGraphContext* context);
+BShkbAnimationGraph* BShkbAnimationGraphHelpers_GetGraphFromContext(hkbContext* context);
+void BSBehaviorGraphSwapSingleton_InitializeGraphSwapData(BehaviorGraphManager* manager, BShkbAnimationGraph* graph,
+                   BehaviorGraphInstance* instance, hkbContext* context);
 
 void BehaviorGraphSwapInstanceInitializationFunctor_operator_call(BehaviorGraphSwapInstanceInitializationFunctor* functor,
-                   BehaviorGraphContext* arContext, const hkbGenerator* arGenerator)
+                   hkbContext* arContext, const hkbGenerator* arGenerator)
 {
     if (!functor->initialized && arGenerator->m_type == 0x16) {
         functor->initialized = true;
-        BehaviorGraph* graph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
+        BShkbAnimationGraph* graph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
         if (graph)
             BSBehaviorGraphSwapSingleton_InitializeGraphSwapData(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, graph, functor->instance, arContext);
     }
@@ -805,7 +805,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapUtils()
 
 // @f4 0x142bfc880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils()
 {

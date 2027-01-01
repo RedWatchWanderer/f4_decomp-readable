@@ -81,7 +81,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
 }   // namespace ns_hkbCpuBehaviorJob_processGenerateBehaviorGraphJob
 
 // @f4 0x141fae520  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:367
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched). Original: hkbCpuBehaviorJob::processGenerateNodesJob
 int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return hkJobQueue_JobStatus::NO_JOBS_AVAILABLE; }
 
 // @f4 0x141fae530  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:1082
@@ -147,13 +147,13 @@ struct JobQueueEntry {
     float timestep;
 };
 
-struct CharacterJobQueue;
+struct hkJobQueue;
 
 void hkbWorld_updateCharacter(float timestep, void* character, hkbCharacter* world, void* simulation);
-int hkJobQueue_finishJobAndGetNextJob(CharacterJobQueue* queue, const JobQueueEntry& job, JobQueueEntry& nextJob, int flags);
+int hkJobQueue_finishJobAndGetNextJob(hkJobQueue* queue, const JobQueueEntry& job, JobQueueEntry& nextJob, int flags);
 
 // Runs one character update job, then fetches the next job.
-int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* jobQueue, JobQueueEntry& nextJobOut) {
+int hkbCpuBehaviorJob_processUpdateCharacterJob(hkJobQueue* jobQueue, JobQueueEntry& nextJobOut) {
     BeginTimerList("LtprocessUpdateCharacterJob", "StupdateCharacter");
     hkbWorld_updateCharacter(nextJobOut.timestep, nextJobOut.character, nextJobOut.world, nextJobOut.world->m_world);
     WriteTimer("StfinishJobAndGetNextJob");

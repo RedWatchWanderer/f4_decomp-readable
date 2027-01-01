@@ -7647,7 +7647,7 @@ void InventoryKill_NotifyOfInventoryKill(uint64_t apTarget, uint64_t apPlacer, u
 
 // @f4 0x140fd99c0  game/ai/combat/Projectile.cpp:207
 namespace ns_SetupActiveSound {
-struct AudioSource;
+struct BSSoundHandle;
 struct BSISoundDescriptor {
     uint64_t unk00;
 };
@@ -7659,11 +7659,11 @@ struct AudioEmitter : public AudioEmitterBase, public BSISoundDescriptor {
 
 struct AudioManager;
 AudioManager* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandle(AudioManager* manager, AudioSource* source, BSISoundDescriptor* listener, float volume, uint32_t flags, void* callback);
-bool BSSoundHandle_IsValid(AudioSource* source);
+void BSAudioManager_GetSoundHandle(AudioManager* manager, BSSoundHandle* source, BSISoundDescriptor* listener, float volume, uint32_t flags, void* callback);
+bool BSSoundHandle_IsValid(BSSoundHandle* source);
 
 // Plays the source for the emitter unless it is muted.
-void SetupActiveSound(AudioSource* arHandle, AudioEmitter* arSound, float afDistance) {
+void SetupActiveSound(BSSoundHandle* arHandle, AudioEmitter* arSound, float afDistance) {
     if (BSSoundHandle_IsValid(arHandle)) {
         return;
     }
@@ -8142,12 +8142,14 @@ int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** arPro
 
 // @f4 0x140fd9e20  game/ai/combat/Projectile.cpp:524
 namespace ns_Projectile_lambda_e7cf0c67_operator_call {
-class NegatedResultSource;
-bool Projectile_WobbleControl_Update(NegatedResultSource* source);   // the check
+struct Projectile {
+class WobbleControl;
+};
+bool Projectile_WobbleControl_Update(Projectile::WobbleControl* source);   // the check
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update(second argument) through the third and
 // returns 1.
-uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSource* arWobble, bool* abRemove)
+uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, Projectile::WobbleControl* arWobble, bool* abRemove)
 {
     *abRemove = !Projectile_WobbleControl_Update(arWobble);
     return BSContainer::Continue;
@@ -8156,11 +8158,13 @@ uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSour
 
 // @f4 0x140fd9e50  game/ai/combat/Projectile.cpp:528
 namespace ns_Projectile_lambda_e7cf0c67_helper_func_cdecl {
-class NegatedResultSource;
-bool Projectile_WobbleControl_Update(NegatedResultSource* source, bool* result);   // the check
+struct Projectile {
+class WobbleControl;
+};
+bool Projectile_WobbleControl_Update(Projectile::WobbleControl* source, bool* result);   // the check
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update through the second argument and returns 1.
-uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* arWobble, bool* abRemove)
+uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(Projectile::WobbleControl* arWobble, bool* abRemove)
 {
     *abRemove = !Projectile_WobbleControl_Update(arWobble, abRemove);
     return BSContainer::Continue;
@@ -11941,14 +11945,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace InventoryKill {
+class Event;
+}
 class BSTEventSource_InventoryKill_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InventoryKill_Event* source) = 0;
+    virtual int ProcessEvent(const InventoryKill::Event* event, BSTEventSource_InventoryKill_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11961,12 +11967,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InventoryKill_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_InventoryKill_Event_Notify(const InventoryKill::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InventoryKill_Event::BSTEventSource_InventoryKill_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InventoryKill_Event::BSTEventSource_InventoryKill_Event_Notify(const InventoryKill::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12083,14 +12089,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ProjectileBeginUpdateEvent;
 class BSTEventSource_ProjectileBeginUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ProjectileBeginUpdateEvent* source) = 0;
+    virtual int ProcessEvent(const ProjectileBeginUpdateEvent* event, BSTEventSource_ProjectileBeginUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12103,12 +12109,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ProjectileBeginUpdateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ProjectileBeginUpdateEvent_Notify(const ProjectileBeginUpdateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ProjectileBeginUpdateEvent::BSTEventSource_ProjectileBeginUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ProjectileBeginUpdateEvent::BSTEventSource_ProjectileBeginUpdateEvent_Notify(const ProjectileBeginUpdateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -13099,7 +13105,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 
 // @f4 0x142be8c10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile()
 {
@@ -13108,7 +13114,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile(
 
 // @f4 0x142be8c20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile()
 {
@@ -13117,7 +13123,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Proje
 
 // @f4 0x142be8c30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile()
 {
@@ -13126,7 +13132,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile()
 
 // @f4 0x142be8c40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile()
 {
@@ -13135,7 +13141,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile()
 
 // @f4 0x142be8c50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile()
 {
@@ -13144,7 +13150,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile()
 
 // @f4 0x142be8c60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile()
 {
@@ -13404,7 +13410,7 @@ void atexit_Projectile_spPreCachedShape3S()
 
 // @f4 0x142be8eb0
 namespace ns_atexit_ProjectilePowerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ProjectilePowerStr'
 
 extern char ProjectilePowerStr;
 void BSFixedString_dtor(void *object);
@@ -13414,7 +13420,7 @@ void atexit_ProjectilePowerStr() { BSFixedString_dtor(&ProjectilePowerStr); }
 
 // @f4 0x142be8ec0
 namespace ns_atexit_ProjectilePowerStrFloat {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ProjectilePowerStrFloat'
 
 extern char ProjectilePowerStrFloat;
 void BSFixedString_dtor(void *object);

@@ -115,19 +115,19 @@ void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* kSt
 // @f4 0x141c6d270  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:141
 
 
-struct LoadSource;
+struct NiStream;
 
-NiRefObject* NiStream_GetObjectFromLinkID(LoadSource* a_source);
+NiRefObject* NiStream_GetObjectFromLinkID(NiStream* a_source);
 
 class LoadedObject_141c6d270;
 
-void NiPSysModifier_LinkObject(LoadedObject_141c6d270* a_object, LoadSource* a_source);
+void NiPSysModifier_LinkObject(LoadedObject_141c6d270* a_object, NiStream* a_source);
 
 // Loads the first part through NiPSysModifier_LinkObject, then the object pointer at +0x30 from the source.
 class LoadedObject_141c6d270
 {
 public:
-	void NiPSysColliderManager_LinkObject(LoadSource* kStream);
+	void NiPSysColliderManager_LinkObject(NiStream* kStream);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -138,7 +138,7 @@ public:
 	NiPointer<NiRefObject> m_spColliders;  // 30
 };
 
-void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(LoadSource* kStream)
+void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(NiStream* kStream)
 {
 	NiPSysModifier_LinkObject(this, kStream);
 	m_spColliders = NiStream_GetObjectFromLinkID(kStream);
@@ -151,15 +151,15 @@ struct InnerObject {
 };
 
 // The owner: its state up to the pointer to the inner object.  src: reasoned name
-struct OwnerObject {
+struct NiPSysColliderManager {
     unsigned char field00[0x30];  // 0x00
     InnerObject* m_spColliders;           // 0x30
 };
 
-extern "C" bool NiPSysModifier_RegisterStreamables(OwnerObject* self);
+extern "C" bool NiPSysModifier_RegisterStreamables(NiPSysColliderManager* self);
 
 // Validates the owner and forwards the argument to the inner object.  src: reasoned name
-bool NiPSysColliderManager_RegisterStreamables(OwnerObject* self, void* arg)
+bool NiPSysColliderManager_RegisterStreamables(NiPSysColliderManager* self, void* arg)
 {
     if (!NiPSysModifier_RegisterStreamables(self))
         return false;
@@ -496,7 +496,7 @@ NiPSysColliderManager* NiPSysColliderManager_ctor(NiPSysColliderManager* apThis)
 }   // namespace ns_NiPSysColliderManager_ctor
 
 // @f4 0x141c6d730  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:131
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysColliderManager::Create
 void NiPSysColliderManager_CreateObject();
 
 void CreateNS_NiPSysColliderManager_Create(void)

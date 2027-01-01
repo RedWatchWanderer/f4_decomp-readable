@@ -55,15 +55,17 @@ struct ConnectionState {
   const bool &interrupts;
   WireSet &disconnected;
 };
-struct PowerNode {
+namespace PowerUtils {
+struct GridAdjacencyMapNode {
   unsigned uiFormID;
 };
+}
 struct CollectPowerNode {
   ConnectionState &interruptsPowerFn;
   void *nodeQueue;
   void *processedNodeSet;
   NetworkInputs &logicGatesA;
-  unsigned operator()(const PowerNode &arNode) const;
+  unsigned operator()(const PowerUtils::GridAdjacencyMapNode &arNode) const;
 };
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
@@ -92,7 +94,7 @@ inline float RequiredInputs(TESObjectREFR &ref) {
 
 // <lambda_ad2bacf630a3b2a6c2dc56862e4d85e3>::operator()
 // src: PC_PDB_2019 0x140202550
-unsigned CollectPowerNode::operator()(const PowerNode &arNode) const {
+unsigned CollectPowerNode::operator()(const PowerUtils::GridAdjacencyMapNode &arNode) const {
   TESObjectREFR *prefr =
       static_cast<TESObjectREFR *>(TESForm_GetFormByNumericID(arNode.uiFormID));
   TESObjectREFR *found = prefr;

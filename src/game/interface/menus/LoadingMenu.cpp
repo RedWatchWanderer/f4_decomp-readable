@@ -2007,7 +2007,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct LoadingMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: LoadingMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LoadingMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -2099,7 +2099,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LoadingMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2391,7 +2391,7 @@ void init_bhkConvert_vHk2BSScaleSC_LoadingMenu()
 // @f4 0x142bf3310
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2406,7 +2406,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf3370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu()
 {
@@ -2415,7 +2415,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu
 
 // @f4 0x142bf3380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu()
 {
@@ -2424,7 +2424,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu(
 
 // @f4 0x142bf3390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu()
 {
@@ -2432,7 +2432,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu
 
 // @f4 0x142bf33a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu()
 {
@@ -2440,7 +2440,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu()
 
 // @f4 0x142bf33b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMenu()
 {
@@ -2467,7 +2467,7 @@ void atexit_LoadingMenu_spModel()
 
 // @f4 0x142bf33e0
 namespace ns_atexit_LoadingMenuZoomTargetName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LoadingMenuZoomTargetName'
 
 extern char LoadingMenuZoomTargetName;
 void BSFixedString_dtor(void *object);
@@ -2477,7 +2477,7 @@ void atexit_LoadingMenuZoomTargetName() { BSFixedString_dtor(&LoadingMenuZoomTar
 
 // @f4 0x142bf33f0
 namespace ns_atexit_UserEvents_QVATS_VATSStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QVATS::VATSStr'
 
 extern char UserEvents_QVATS_VATSStr;
 void BSFixedString_dtor(void *object);
@@ -2486,7 +2486,7 @@ void atexit_UserEvents_QVATS_VATSStr() { BSFixedString_dtor(&UserEvents_QVATS_VA
 }   // namespace ns_atexit_UserEvents_QVATS_VATSStr
 
 // @f4 0x142bf3fc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsLoadingMenu::strBackPCKey'
 
 extern char nsLoadingMenu_strBackPCKey;
 void BSFixedStringCS_dtor(void *object);
@@ -2495,7 +2495,7 @@ void atexit_nsLoadingMenu_strBackPCKey() { BSFixedStringCS_dtor(&nsLoadingMenu_s
 
 // @f4 0x142bf3fd0
 namespace ns_atexit_nsLoadingMenu_strForwardPCKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsLoadingMenu::strForwardPCKey'
 
 extern char nsLoadingMenu_strForwardPCKey;
 void BSFixedStringCS_dtor(void *object);
@@ -2505,7 +2505,7 @@ void atexit_nsLoadingMenu_strForwardPCKey() { BSFixedStringCS_dtor(&nsLoadingMen
 
 // @f4 0x142bf3fe0
 namespace ns_atexit_nsLoadingMenu_strStrafeLeftPCKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsLoadingMenu::strStrafeLeftPCKey'
 
 extern char nsLoadingMenu_strStrafeLeftPCKey;
 void BSFixedStringCS_dtor(void *object);
@@ -2515,7 +2515,7 @@ void atexit_nsLoadingMenu_strStrafeLeftPCKey() { BSFixedStringCS_dtor(&nsLoading
 
 // @f4 0x142bf3ff0
 namespace ns_atexit_nsLoadingMenu_strStrafeRightPCKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsLoadingMenu::strStrafeRightPCKey'
 
 extern char nsLoadingMenu_strStrafeRightPCKey;
 void BSFixedStringCS_dtor(void *object);
@@ -2524,7 +2524,7 @@ void atexit_nsLoadingMenu_strStrafeRightPCKey() { BSFixedStringCS_dtor(&nsLoadin
 }   // namespace ns_atexit_nsLoadingMenu_strStrafeRightPCKey
 
 // @f4 0x142bf4000
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsLoadingMenu::strVATSPCKey'
 
 extern char nsLoadingMenu_strVATSPCKey;
 void BSFixedStringCS_dtor(void *object);

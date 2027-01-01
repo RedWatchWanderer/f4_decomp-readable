@@ -523,7 +523,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct PipboyMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PipboyMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PipboyMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -746,12 +746,14 @@ UnkObject* BSTScatterTableEntry_QKey_ushort_char(UnkObject* self)
 }
 
 // @f4 0x140b97d10  game/interface/Interface3DRenderer.h:205
-struct Obj {
+namespace Interface3D {
+struct Renderer {
     char m_pad_0x0[0x1b0];
     void* spCamera_NativeAspect;
 };
+}
 
-void* Interface3D_Renderer_QNativeAspectCamera(Obj* self) { return self->spCamera_NativeAspect; }
+void* Interface3D_Renderer_QNativeAspectCamera(Interface3D::Renderer* self) { return self->spCamera_NativeAspect; }
 
 // @f4 0x140b97d20  game/interface/PipboyManager.h:90
 // movzx eax, byte ptr [rcx + 0x1c4]. // src: reasoned name
@@ -1165,7 +1167,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a88300  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1388,7 +1390,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyMenu()
 // @f4 0x142bcf0b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1403,7 +1405,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcf110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu()
 {
@@ -1412,7 +1414,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu(
 
 // @f4 0x142bcf120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu()
 {
@@ -1421,7 +1423,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu()
 
 // @f4 0x142bcf130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu()
 {
@@ -1430,7 +1432,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu()
 
 // @f4 0x142bcf140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu()
 {
@@ -1439,7 +1441,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu()
 
 // @f4 0x142bcf150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu()
 {
@@ -1447,7 +1449,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu
 
 // @f4 0x142bcf160
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyTutorialEventMap'
 
 extern char PipboyTutorialEventMap_at_8;
 void BSTScatterTableBase_dtor_ushort_char(void *object);
@@ -1456,7 +1458,7 @@ void atexit_PipboyTutorialEventMap() { BSTScatterTableBase_dtor_ushort_char(&Pip
 
 // @f4 0x142bcf170
 namespace ns_atexit_UserEvents_QQuickData_QuickDataStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickData::QuickDataStr'
 
 extern char UserEvents_QQuickData_QuickDataStr;
 void BSFixedString_dtor(void *object);
@@ -1466,7 +1468,7 @@ void atexit_UserEvents_QQuickData_QuickDataStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bcf180
 namespace ns_atexit_UserEvents_QQuickInventory_QuickInventoryStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickInventory::QuickInventoryStr'
 
 extern char UserEvents_QQuickInventory_QuickInventoryStr;
 void BSFixedString_dtor(void *object);
@@ -1476,7 +1478,7 @@ void atexit_UserEvents_QQuickInventory_QuickInventoryStr() { BSFixedString_dtor(
 
 // @f4 0x142bcf190
 namespace ns_atexit_UserEvents_QQuickMap_QuickMapStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickMap::QuickMapStr'
 
 extern char UserEvents_QQuickMap_QuickMapStr;
 void BSFixedString_dtor(void *object);
@@ -1486,7 +1488,7 @@ void atexit_UserEvents_QQuickMap_QuickMapStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bcf1a0
 namespace ns_atexit_UserEvents_QQuickRadio_QuickRadioStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickRadio::QuickRadioStr'
 
 extern char UserEvents_QQuickRadio_QuickRadioStr;
 void BSFixedString_dtor(void *object);
@@ -1496,7 +1498,7 @@ void atexit_UserEvents_QQuickRadio_QuickRadioStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bcf1b0
 namespace ns_atexit_UserEvents_QQuickStats_QuickStatsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickStats::QuickStatsStr'
 
 extern char UserEvents_QQuickStats_QuickStatsStr;
 void BSFixedString_dtor(void *object);
@@ -1506,7 +1508,7 @@ void atexit_UserEvents_QQuickStats_QuickStatsStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bcf1c0
 namespace ns_atexit_UserEvents_QSelect_SelectStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QSelect::SelectStr'
 
 extern char UserEvents_QSelect_SelectStr;
 void BSFixedString_dtor(void *object);
@@ -1541,7 +1543,7 @@ void atexit_spInputLayer_PipboyMenu()
 }   // namespace ns_atexit_spInputLayer_PipboyMenu
 
 // @f4 0x142bcf3b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMenu::ProcessEvent::strExamineMenuDisable'
 
 extern char strExamineMenuDisable;
 void BSFixedString_dtor(void *object);

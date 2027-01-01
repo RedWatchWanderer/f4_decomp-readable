@@ -1548,7 +1548,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f32540  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.h:35
 namespace ns_hkcdPlanarSolid_NodeStorage_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -3158,7 +3158,8 @@ struct Node {
 template void hkArray<ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity::Node, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 
 // @f4 0x141f33f20  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:314
-struct Out {
+namespace hkcdBspImpl {
+struct StackEntry {
     hkUint32* m_planeIds;
     hkUint32* m_polygonIds;
     int m_numPlaneIds;
@@ -3166,8 +3167,9 @@ struct Out {
     hkUint32 m_isLeftChild;
     hkUint32 m_parentNodeId;
 };
+}
 
-void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, Out* out) {
+void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, hkcdBspImpl::StackEntry* out) {
     int sz = arr->getSize();
     out->m_isLeftChild = (*arr)[sz - 2] & 0x80000000u;
     out->m_parentNodeId = (*arr)[sz - 1];

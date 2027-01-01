@@ -166,7 +166,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbMirroredSkeletonInfo_scalar_deleting_dtor
 
 // @f4 0x142ae5770  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:86
-// Havok type-info registration for hkbMirroredSkeletonInfo.  src: reasoned name (the
+// Havok type-info registration for hkbMirroredSkeletonInfo.  Original: dynamic initializer for 'hkbMirroredSkeletonInfoClass'. src: reasoned name (the
 // binary has hkxSparselyAnimatedBool_Register; this fills the same kind of info record).
 extern void* hkbMirroredSkeletonInfoClass;
 extern void* hkReferencedObjectClass;

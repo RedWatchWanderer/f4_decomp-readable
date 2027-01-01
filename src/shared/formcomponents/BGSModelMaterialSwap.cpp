@@ -892,10 +892,10 @@ uint64_t NiRTTI::GetBaseRTTI() const
 
 // @f4 0x140054080  bsshader/BSShaderProperty.h:660
 // src: PDB 1.10.155 name BSShaderProperty::GetFlag.
-struct RuntimeBitMaskOwner;
+struct BSShaderProperty;
 
 // description (ours): tests the selected bit of the runtime mask.
-bool BSShaderProperty_GetFlag(const RuntimeBitMaskOwner* object, uint32_t index)
+bool BSShaderProperty_GetFlag(const BSShaderProperty* object, uint32_t index)
 {
     const uint64_t* mask = reinterpret_cast<const uint64_t*>(
         reinterpret_cast<const uint8_t*>(object) + 0x30);
@@ -1313,7 +1313,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap()
 
 // @f4 0x142b52870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap()
 {
@@ -1322,7 +1322,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMat
 
 // @f4 0x142b52880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap()
 {

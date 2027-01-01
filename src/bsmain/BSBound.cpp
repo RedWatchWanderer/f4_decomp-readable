@@ -44,11 +44,11 @@ struct Arg1
 	unsigned int Extents_z;
 };
 
-void NiExtraData_CopyMembers();
+void NiExtraData_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void BSBound_CopyMembers(Object* apThis, Arg1* pDest)
+void BSBound_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& arCloneData)
 {
-	NiExtraData_CopyMembers();
+	NiExtraData_CopyMembers(apThis, pDest, arCloneData);
 	pDest->Center_x = apThis->Center_x;
 	pDest->Center_y = apThis->Center_y;
 	pDest->Center_z = apThis->Center_z;
@@ -226,7 +226,7 @@ BSBound* BSBound_Find(NiObjectNET* apObject)
 
 // @f4 0x141cd79a0  bsmain/BSBound.cpp:135
 namespace ns_CreateNS_BSBound_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBound::Create
 void BSBound_CreateObject();
 
 void CreateNS_BSBound_Create(void)
@@ -396,7 +396,7 @@ void init_BSBound_ms_RTTI()
 }   // namespace ns_init_BSBound_ms_RTTI
 
 // @f4 0x142bfe730
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBound::TagS'
 
 extern char BSBound_TagS;
 void BSFixedString_dtor(void *object);

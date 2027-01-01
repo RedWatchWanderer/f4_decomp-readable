@@ -659,10 +659,10 @@ void BGSProcedureAcquireExecState_dtor(BGSProcedureAcquireExecState* apThis)
 }   // namespace ns_BGSProcedureAcquireExecState_dtor
 
 // @f4 0x1406c25a0  shared/ai/BGSProcedureAcquire.cpp:620
-struct Arg1;
+struct BGSProcedureCleanUpContext;
 struct Type1_0;
 
-struct Arg1
+struct BGSProcedureCleanUpContext
 {
 	Type1_0* rActor;
 };
@@ -673,7 +673,7 @@ struct Type1_0
 	unsigned int u130;
 };
 
-void BGSProcedureAcquireExecState_CleanUp(void*, Arg1* apArg1)
+void BGSProcedureAcquireExecState_CleanUp(void*, BGSProcedureCleanUpContext* apArg1)
 {
 	Type1_0* v0 = apArg1->rActor;
 	apArg1->rActor->u130 = apArg1->rActor->u130 & 0xbfffffff;
@@ -914,7 +914,7 @@ void BGSProcedureAcquireExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer,
 // @f4 0x1406c2b90  shared/ai/BGSProcedureAcquire.cpp:583
 namespace ns_BGSProcedureAcquireExecState_LoadGame {
 class CustomActorPackageData;
-class L2B90Loader;
+class BGSLoadFormBuffer;
 
 // src: RTTI .?AVTESBoundObject@@ (a TESForm)
 class TESBoundObject : public TESForm {
@@ -930,7 +930,7 @@ public:
     virtual void GetHoldPositionLocation();
     virtual void QType();
     virtual void SaveGame();
-    virtual void Load(L2B90Loader* loader, void* unk);  // 7
+    virtual void Load(BGSLoadFormBuffer* loader, void* unk);  // 7
 };
 
 // A factory filed in the registry: slot 1 makes an object.
@@ -975,9 +975,9 @@ struct L2B90Name {
 
 extern L2B90Name BGSTypedItem_TypeName_BGSProcedureActivateExecState;  // the registered type name
 
-void BGSLoadGameBuffer_LoadDataEndian(L2B90Loader* loader, void* value, uint32_t size, uint32_t count);  // reads raw values
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(L2B90Loader* loader, uint32_t* handle);                           // reads a reference handle
-void BGSLoadGameBuffer_LoadFormID(L2B90Loader* loader, uint32_t* formID);                           // reads a form id
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* loader, void* value, uint32_t size, uint32_t count);  // reads raw values
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* loader, uint32_t* handle);                           // reads a reference handle
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* loader, uint32_t* formID);                           // reads a form id
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                             // looks a form up
 BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();                                                      // the handler registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);               // hashes a key
@@ -1018,7 +1018,7 @@ __forceinline BGSProcedureActivateExecState* L2B90Make(BSTFactoryManager* regist
 // src: reasoned name (loads procedure data; the real name is not known yet).
 // Reads the data's values, handle and bound object; when the save says it had a procedure object, makes one of the
 // registered type and lets it load itself.
-void BGSProcedureAcquireExecState_LoadGame(BGSProcedureAcquireExecState* data, L2B90Loader* apLoadGameBuffer, CustomActorPackageData* apCustomData)
+void BGSProcedureAcquireExecState_LoadGame(BGSProcedureAcquireExecState* data, BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     bool bactivateExecState = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data->uiAcquireCount, 4, 4);
@@ -1880,7 +1880,7 @@ extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureAcquireParamType
 
 // @f4 0x1406c3820  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureAcquireParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureAcquireParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
@@ -2437,7 +2437,7 @@ static T* Init(T& inst, unsigned& guard, void (*dtor)())
     return &inst;
 }
 
-// src: reasoned name
+// Original: dynamic initializer for 'kProcedureAcquireParamTypes'. src: reasoned name
 void init_kProcedureAcquireParamTypes()
 {
     kProcedureAcquireParamTypes_0_pTypeCheck.typeCheck = Init(BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance, BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef, atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef_address);
@@ -2490,7 +2490,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureAcquire()
 // @f4 0x142bb91e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2505,7 +2505,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bb9240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire()
 {
@@ -2513,7 +2513,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire
 
 // @f4 0x142bb9250
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire()
 {
@@ -2521,7 +2521,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 
 // @f4 0x142bb9260
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire()
 {
@@ -2530,7 +2530,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcqui
 
 // @f4 0x142bb9270
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire()
 {
@@ -2539,7 +2539,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureAcquire(
 
 // @f4 0x142bb9280
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureAcquireParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes;
 void BSFixedString_dtor(void *object);
@@ -2549,7 +2549,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSP
 
 // @f4 0x142bb9290
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureActivateParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes;
 void BSFixedString_dtor(void *object);
@@ -2559,7 +2559,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGS
 
 // @f4 0x142bb92a0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -2569,7 +2569,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProc
 
 // @f4 0x142bb92b0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2579,7 +2579,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb92c0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureAcquireExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureAcquireExecState;
 void BSFixedString_dtor(void *object);
@@ -2588,7 +2588,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcqui
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire
 
 // @f4 0x142bb92d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureActivateExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 void BSFixedString_dtor(void *object);
@@ -2597,7 +2597,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureAcqu
 
 // @f4 0x142bb92e0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2607,7 +2607,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bb92f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -2617,7 +2617,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureAcquire(
 
 // @f4 0x142bb9300
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2627,7 +2627,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bb9310
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -2637,7 +2637,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureAc
 
 // @f4 0x142bb9320
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2647,7 +2647,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bb9330
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -2657,7 +2657,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedure
 
 // @f4 0x142bb9340
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -2666,7 +2666,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcqui
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire
 
 // @f4 0x142bb9350
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -2675,7 +2675,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 
 // @f4 0x142bb9360
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2685,7 +2685,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bb9370
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureAcquire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -2695,7 +2695,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureA
 
 // @f4 0x142bb9380
 namespace ns_atexit_BGSProcedureAcquire_InitSDM_autoRegBGSProcedureAcquire {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureAcquire::InitSDM::autoRegBGSProcedureAcquire'
 
 extern char IBSTCreator_IProcedure_vftable;
 extern void* autoRegBGSProcedureAcquire;

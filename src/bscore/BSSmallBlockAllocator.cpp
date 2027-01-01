@@ -68,15 +68,17 @@ struct ListNode {
     uint16_t FreeElem;
 };
 
-struct ListHead {
+namespace BSSmallBlockAllocatorUtil {
+struct Pool {
     ListNode* pPageList;
     ListNode* pCurrAlloc;
     uint32_t TotalFreeBlocks;
     uint32_t TotalAllocatedBlocks;
     uint32_t TotalBytes;
 };
+}
 
-void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead* list, ListNode* node)
+void BSSmallBlockAllocatorUtil_Pool_RemovePage(BSSmallBlockAllocatorUtil::Pool* list, ListNode* node)
 {
     ListNode* prightPage = node->pRight;
 

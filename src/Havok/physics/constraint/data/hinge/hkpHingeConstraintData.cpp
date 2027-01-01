@@ -473,13 +473,13 @@ int* hkpHingeConstraintData_setInertiaStabilizationFactor(hkpHingeConstraintData
 }   // namespace ns_hkpHingeConstraintData_setInertiaStabilizationFactor
 
 // @f4 0x14192ee40  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:94
-struct SizeInfo
+struct hkpConstraintData_RuntimeInfo
 {
     uint32_t m_sizeOfExternalRuntime;
     uint32_t m_numSolverResults;
 };
 
-void hkpHingeConstraintData_getRuntimeInfo(uint32_t unused, uint8_t flag, SizeInfo* info)
+void hkpHingeConstraintData_getRuntimeInfo(uint32_t unused, uint8_t flag, hkpConstraintData_RuntimeInfo* info)
 {
     if (flag)
     {

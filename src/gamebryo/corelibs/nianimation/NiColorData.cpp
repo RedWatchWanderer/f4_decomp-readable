@@ -87,7 +87,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -95,14 +95,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -110,7 +110,7 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
 struct NiColorDataSaveKey;
-typedef void (*NiColorDataKeySave)(PairStream& stream, NiColorDataSaveKey* keys, unsigned int count);
+typedef void (*NiColorDataKeySave)(NiStream& stream, NiColorDataSaveKey* keys, unsigned int count);
 
 extern NiColorDataKeySave NiAnimationKey_ms_saves_18[];  // the save function for each key type
 
@@ -124,11 +124,11 @@ struct NiColorDataSaveView {
     int m_eType;              // 20
 };
 
-void NiObject_SaveBinary(NiColorDataSaveView* data, PairStream& stream);  // NiObject::SaveBinary
+void NiObject_SaveBinary(NiColorDataSaveView* data, NiStream& stream);  // NiObject::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiColorData) and RTTI. Saves the key count and,
 // when there are keys, the key type and the keys themselves.
-void SaveBinary(NiColorDataSaveView* data, PairStream& stream)
+void SaveBinary(NiColorDataSaveView* data, NiStream& stream)
 {
     NiObject_SaveBinary(data, stream);
     PairSaveBinary(stream, data->m_uiNumKeys);
@@ -352,7 +352,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
 }   // namespace ns_NiColorData_GetSequenceData
 
 // @f4 0x141c1eab0  gamebryo/corelibs/nianimation/NiColorData.cpp:104
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiColorData::Create
 void NiColorData_CreateObject();
 
 void CreateNS_NiColorData_Create(void)

@@ -176,11 +176,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -262,7 +266,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -390,7 +394,7 @@ bool BGSBodyPartData::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -826,19 +830,19 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 // @f4 0x14055f980  shared/tesforms/character/BGSBodyPartData.cpp:491
 struct BodyPart;
 struct FormLoadContext;
-struct FormLoadState;
+struct QueuedFile;
 
 struct BodyPartData
 {
     const void* vtable;
     BodyPart* parts[26];
 
-    void BGSBodyPartData_QueueModelsImpl(FormLoadContext* arQueued, uint32_t aePriority, FormLoadState* apParent);
+    void BGSBodyPartData_QueueModelsImpl(FormLoadContext* arQueued, uint32_t aePriority, QueuedFile* apParent);
 };
 
-void BGSBodyPart_QueueModels(BodyPart* part, FormLoadContext* context, uint32_t flags, FormLoadState* state);
+void BGSBodyPart_QueueModels(BodyPart* part, FormLoadContext* context, uint32_t flags, QueuedFile* state);
 
-void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* arQueued, uint32_t aePriority, FormLoadState* apParent)
+void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* arQueued, uint32_t aePriority, QueuedFile* apParent)
 {
     for (size_t index = 0; index < 26; ++index)
     {
@@ -1370,7 +1374,7 @@ void init_sBodyPartDataFactory()
 }   // namespace ns_init_sBodyPartDataFactory
 
 // @f4 0x142b6d110
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBodyPartData()
 {
@@ -1378,7 +1382,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBodyPart
 
 // @f4 0x142b6d120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBodyPartData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBodyPartData()
 {
@@ -1387,7 +1391,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBodyPartD
 
 // @f4 0x142b6d130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData()
 {

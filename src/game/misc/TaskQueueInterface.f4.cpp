@@ -5027,7 +5027,7 @@ extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern TaskQueueMap ForcedDeferredCellNodes_at_8;
 extern BSJobs::JobList* pSJobList;
-extern void* TaskQueueInterface_pInstance;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(void* a, void* b);
 }
 

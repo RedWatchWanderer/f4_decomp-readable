@@ -34,11 +34,11 @@ struct PeakValueModifierEffect
 	volatile unsigned __int64 uiValue;
 };
 extern void* PeakValueModifierEffect_vftable[];
-void ValueModifierEffect_ctor(PeakValueModifierEffect* apThis);
+void ValueModifierEffect_ctor(PeakValueModifierEffect* apThis, Actor*, MagicItem*, EffectItem*);
 
-PeakValueModifierEffect* PeakValueModifierEffect_ctor(PeakValueModifierEffect* apThis)
+PeakValueModifierEffect* PeakValueModifierEffect_ctor(PeakValueModifierEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	ValueModifierEffect_ctor(apThis);
+	ValueModifierEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = PeakValueModifierEffect_vftable;
 	apThis->uiValue = 0;
 	return apThis;
@@ -556,13 +556,13 @@ void PeakValueModifierEffect::EvaluateActiveStatus(float afTimeDelta, bool abFor
 
 // @f4 0x140c79d90  game/magic/PeakValueModifierEffect.cpp:90
 namespace ns_PeakValueModifierEffect_GetKeyword {
-struct Arg;
+struct PeakValueModifierEffect;
 struct Result;
-Result* ActiveEffect_QEffectSetting(Arg* arg);
+Result* ActiveEffect_QEffectSetting(PeakValueModifierEffect* arg);
 void EffectSetting_GetAssociatedKeyword(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void PeakValueModifierEffect_GetKeyword(Arg* arg)
+void PeakValueModifierEffect_GetKeyword(PeakValueModifierEffect* arg)
 {
     EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(arg));
 }
@@ -1499,7 +1499,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pea
 
 // @f4 0x142bd5c10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModifierEffect()
 {
@@ -1508,7 +1508,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueMo
 
 // @f4 0x142bd5c20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect()
 {
@@ -1517,7 +1517,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueMod
 
 // @f4 0x142bd5c30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffect()
 {

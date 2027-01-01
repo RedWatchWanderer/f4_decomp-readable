@@ -136,7 +136,7 @@ void NiParticleSystem::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiParticleSystem_LoadBinary
 
 // @f4 0x141c57430  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:501
-class BinaryStream;
+class NiStream;
 class ParticleModifier {
 public:
     virtual void Slot0();
@@ -168,7 +168,7 @@ public:
     virtual void Slot26();
     virtual void Slot27();
     virtual void Slot28();
-    virtual bool RegisterStreamables(BinaryStream* stream);
+    virtual bool RegisterStreamables(NiStream* stream);
 };
 
 struct ParticleModifierEntry {
@@ -188,13 +188,13 @@ struct ModifierList {
     }
 };
 
-struct ParticleSystem {
+struct NiParticleSystem {
     char base[0x170];
     ModifierList m_kModifierList_m_pkHead;
 };
 
-extern bool NiParticles_RegisterStreamables(ParticleSystem*, BinaryStream*);
-bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* kStream)
+extern bool NiParticles_RegisterStreamables(NiParticleSystem*, NiStream*);
+bool NiParticleSystem_RegisterStreamables(NiParticleSystem* system, NiStream* kStream)
 {
     if (!NiParticles_RegisterStreamables(system, kStream))
         return false;
@@ -1744,21 +1744,21 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiPSysModifier {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiPSysModifier* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, NiPSysModifier* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiPSysModifier* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

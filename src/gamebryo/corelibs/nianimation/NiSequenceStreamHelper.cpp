@@ -99,7 +99,7 @@ void* Create_NiSequenceStreamHelper()
 }   // namespace ns_NiSequenceStreamHelper_CreateObject
 
 // @f4 0x141c46330  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:25
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiSequenceStreamHelper::Create
 void NiSequenceStreamHelper_CreateObject();
 
 void CreateNS_NiSequenceStreamHelper_Create(void)

@@ -133,7 +133,7 @@ void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
 namespace ns_Scaleform_GFx_DisplayObjContainer_dtor {
 extern uint8_t Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport[];
 extern uint8_t Scaleform_GFx_DisplayObjContainer_vftable_LogBase[];
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_dtor(uint64_t);
 extern void Scaleform_ArrayDataBase_dtor_DisplayEntry(uint64_t);
@@ -164,8 +164,8 @@ void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
   Scaleform_GFx_DisplayObjectBase_SetDirtyFlag((uint64_t)(self));
   value3 = (uint64_t *)self[0x1e];
   if (value3 != (uint64_t *)0x0) {
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value3);
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value3);
+    Scaleform_Memory_pGlobalHeap->Free((void *)*value3);
+    Scaleform_Memory_pGlobalHeap->Free((void *)value3);
   }
   Scaleform_ArrayDataBase_dtor_DisplayEntry((uint64_t)(self + 0x1b));
   Scaleform_GFx_InteractiveObject_dtor((uint64_t)(self));
@@ -1090,13 +1090,13 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc(Scaleform_ArrayD
 }
 
 // @f4 0x1422090b0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:236
-extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t);
+extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t, int);
 
-uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
+uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self, int depth)
 {
   int64_t displayIndex;
 
-  displayIndex = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(self + 0xd8)));
+  displayIndex = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(self + 0xd8)), depth);
   if (displayIndex == -1) {
     return 0;
   }
@@ -1104,14 +1104,18 @@ uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
 }
 
 // @f4 0x1422090f0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:221
-struct Table
+namespace Scaleform {
+namespace GFx {
+struct DisplayObjContainer
 {
     uint8_t unk00[0xd8];
     void** mDisplayList_DisplayObjectArray_Data_Data;
     uint64_t mDisplayList_DisplayObjectArray_Data_Size;
 };
+}
+}
 
-void* Scaleform_GFx_DisplayObjContainer_GetChildAt(const Table* table, uint32_t index)
+void* Scaleform_GFx_DisplayObjContainer_GetChildAt(const Scaleform::GFx::DisplayObjContainer* table, uint32_t index)
 {
     uint64_t i = index;
     if (i >= table->mDisplayList_DisplayObjectArray_Data_Size)
@@ -3879,14 +3883,14 @@ public:
     virtual void unk60();
 };
 
-struct ItemArray
+struct Scaleform_GFx_DisplayObjContainer
 {
     uint8_t unk000[0xd8];
     Item** mDisplayList_DisplayObjectArray_Data_Data;
     uint64_t mDisplayList_DisplayObjectArray_Data_Size;
 };
 
-void Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective(ItemArray* self)
+void Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective(Scaleform_GFx_DisplayObjContainer* self)
 {
     Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective(self);
 

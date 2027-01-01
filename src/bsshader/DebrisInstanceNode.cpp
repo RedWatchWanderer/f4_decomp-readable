@@ -37,19 +37,19 @@ inline void* GameHeapAllocateAligned(size_t size, uint32_t alignment)
 }
 
 class DebrisInstanceNode;
-struct NodeSource;
+struct NiCloningProcess;
 
 DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor(void* memory);
 
 class DebrisInstanceNode
 {
 public:
-    DebrisInstanceNode* NVFlex_DebrisInstanceNode_CreateClone(NodeSource* source);
-    void NVFlex_DebrisInstanceNode_CopyMembers(DebrisInstanceNode* clone, NodeSource* source);
+    DebrisInstanceNode* NVFlex_DebrisInstanceNode_CreateClone(NiCloningProcess* source);
+    void NVFlex_DebrisInstanceNode_CopyMembers(DebrisInstanceNode* clone, NiCloningProcess* source);
 };
 
 // Creates a 16-byte aligned copy of this node and fills it from the source.
-DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NodeSource* cloneData)
+DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NiCloningProcess* cloneData)
 {
     void* memory = GameHeapAllocateAligned(0x1f0, 0x10);
     DebrisInstanceNode* node = memory ? NVFlex_DebrisInstanceNode_ctor(memory) : 0;

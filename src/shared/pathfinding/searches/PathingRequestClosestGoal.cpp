@@ -1567,7 +1567,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathingRequestClosestGoal()
 
 // @f4 0x142bbe350
 namespace ns_atexit_autoRegisterPathBuilderClosestGoal {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderClosestGoal'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderClosestGoal;
@@ -1579,7 +1579,7 @@ void atexit_autoRegisterPathBuilderClosestGoal()
 }   // namespace ns_atexit_autoRegisterPathBuilderClosestGoal
 
 // @f4 0x142bbe360
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestClosestGoal'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestClosestGoal;

@@ -2301,7 +2301,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -2310,14 +2310,14 @@ struct Ray {
 struct hkcdTreeQueries_AabbCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_halfExtent;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x1415261d0
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+void hkcdTreeQueries_aabbCast(const void* tree, const hkcdRay& ray, const __m128& halfExtents, void* query) {
     hkcdTreeQueries_AabbCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -2412,7 +2412,7 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
@@ -2420,12 +2420,12 @@ struct Aabb {
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB overlap tree query.
 // src: PC_PDB_2019 0x141526630
-void hkcdTreeQueries_aabbOverlaps(const void* tree, const Aabb& aabb, void* query) {
+void hkcdTreeQueries_aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = aabb;
@@ -2519,7 +2519,7 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
@@ -2527,12 +2527,12 @@ struct Aabb {
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB overlap tree query.
 // src: PC_PDB_2019 0x141526770
-void hkcdTreeQueries_aabbOverlaps(const void* tree, const Aabb& aabb, void* query) {
+void hkcdTreeQueries_aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = aabb;
@@ -17478,7 +17478,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -17487,13 +17487,13 @@ struct Ray {
 struct hkcdTreeQueries_RayCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     uint32_t pad40;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141535c00
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+void hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_RayCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -25241,7 +25241,7 @@ SlotRecord* hkArray::append() {
 
 // @f4 0x14153d010  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:407
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals: calls virtual function 6 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals: calls getHits of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -25431,7 +25431,7 @@ layout::hkcdDynamicTree_Codec32* hkcdDynamicTree_DynamicStorage_getNodesBuffer_h
 
 // @f4 0x14153d0d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:402
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals: calls virtual function 5 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals: calls getNumHits of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -25655,7 +25655,7 @@ uint32_t hkIntVector_getU32(const uint32_t* values, int32_t index) {
 
 // @f4 0x14153d170  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:397
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals: calls virtual function 4 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals: calls hasHit of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -27591,7 +27591,7 @@ namespace hkcdDynamicTree
 
 // @f4 0x141541b10  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:392
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals: calls virtual function 2 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals: calls reset of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -27711,14 +27711,16 @@ void hknpShapeInstance::setLeafIndex(int index)
 
 // @f4 0x141541bb0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:130
 // src: reasoned layout: a packed 32-bit value at +0xc
-struct Packed {
+namespace hkcdDynamicTree {
+struct Codec32 {
     void* unk00;          // 00
     unsigned int unk08;   // 08
     unsigned int packed;  // 0c
 };
+}
 
 // src: reasoned; stores the 16-bit value with 0x3f000000 in the upper bits. Name unknown.
-void hkcdDynamicTree_Codec32_setParent(Packed* object, unsigned short parent)
+void hkcdDynamicTree_Codec32_setParent(hkcdDynamicTree::Codec32* object, unsigned short parent)
 {
     object->packed = parent | 0x3f000000;
 }

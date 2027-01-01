@@ -1652,14 +1652,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ApplyColorUpdateEvent;
 class BSTEventSource_ApplyColorUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ApplyColorUpdateEvent* source) = 0;
+    virtual int ProcessEvent(const ApplyColorUpdateEvent* event, BSTEventSource_ApplyColorUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1672,12 +1672,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ApplyColorUpdateEvent_Notify(const ApplyColorUpdateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ApplyColorUpdateEvent::BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ApplyColorUpdateEvent::BSTEventSource_ApplyColorUpdateEvent_Notify(const ApplyColorUpdateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1887,7 +1887,7 @@ uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* res
 // @f4 0x142b15270  Scaleform/src/kernel/sf_hash.h:1209
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

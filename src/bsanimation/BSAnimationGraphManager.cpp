@@ -3244,14 +3244,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSActiveGraphIfInactiveEvent;
 class BSTEventSource_BSActiveGraphIfInactiveEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSActiveGraphIfInactiveEvent* source) = 0;
+    virtual int ProcessEvent(const BSActiveGraphIfInactiveEvent* event, BSTEventSource_BSActiveGraphIfInactiveEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3264,12 +3264,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const BSActiveGraphIfInactiveEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSActiveGraphIfInactiveEvent::BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSActiveGraphIfInactiveEvent::BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const BSActiveGraphIfInactiveEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3702,7 +3702,7 @@ void SubgraphIdentifier_ctor_uint64(void *object, int value);
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_BSAnimationGraphManager, 0); }
 
 // @f4 0x142bfc090
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 {
@@ -3710,7 +3710,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 
 // @f4 0x142bfc0a0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSAnimationGraphLoadScrapper {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,BSAnimationGraphLoadScrapper,2,BSTSingletonImplicit> >::QInstanc...'
 
 extern char instance_at_8_BSAnimationGraphManager;
 void BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper(void *object);

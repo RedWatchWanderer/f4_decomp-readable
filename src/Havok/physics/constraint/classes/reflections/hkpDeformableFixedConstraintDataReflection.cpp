@@ -101,7 +101,7 @@ namespace ns_init_hkpDeformableFixedConstraintDataClass {
 // Builds the static hkClass descriptor for hkpDeformableFixedConstraintData: the
 // hkClass named by the string below, derived from hkpConstraintData, 0x170 bytes
 // large, with the single declared member "atoms".
-// src: string "hkpDeformableFixedConstraintData" in the executable (reasoned name).
+// Original: dynamic initializer for 'hkpDeformableFixedConstraintDataClass'. src: string "hkpDeformableFixedConstraintData" in the executable (reasoned name).
 
 struct hkClass;
 struct hkClassMember;

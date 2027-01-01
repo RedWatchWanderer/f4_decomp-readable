@@ -121,14 +121,14 @@ struct CountedAtZero {
 };
 
 // src: reasoned name. A pair: an owner and a counted object it keeps a reference to.
-struct OwnerAndCounted {
+struct CombatPathStartedEvent {
     void* pActor;              // 00
     CountedAtZero* spPath;   // 08
 };
 
 // src: reasoned name (a constructor, written out). Stores the owner and the counted object, taking a reference;
 // returns the pair.
-OwnerAndCounted* CombatPathStartedEvent_ctor(OwnerAndCounted* pair, void* apActor, CountedAtZero* const* arspPath)
+CombatPathStartedEvent* CombatPathStartedEvent_ctor(CombatPathStartedEvent* pair, void* apActor, CountedAtZero* const* arspPath)
 {
     pair->pActor = apActor;
     pair->spPath = *arspPath;
@@ -438,7 +438,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatEvents()
 // @f4 0x142bc5aa0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -452,7 +452,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc5b00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatEvents()
 {
@@ -460,7 +460,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatEvent
 
 // @f4 0x142bc5b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatEvents()
 {
@@ -469,7 +469,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatEvents
 
 // @f4 0x142bc5b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatEvents()
 {

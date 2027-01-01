@@ -117,10 +117,10 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
 
 // @f4 0x140ec61d0  game/ai/PlayerCharacter.cpp:7786
 namespace ns_PlayerCharacter_lambda_81847629_operator_call {
-struct Arg1;
+struct EquippedItem;
 struct Object;
 
-struct Arg1
+struct EquippedItem
 {
 	char pad00[0x10];
 	unsigned __int64 pEquipSlot;
@@ -132,10 +132,10 @@ struct Object
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-unsigned char TESObjectREFR_CanUnequipObject(unsigned __int64, Arg1*, unsigned __int64);
-void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg1*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
+unsigned char TESObjectREFR_CanUnequipObject(unsigned __int64, EquippedItem*, unsigned __int64);
+void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, EquippedItem*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
 
-unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1* arEquippedItem)
+unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
 	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->__this, arEquippedItem, arEquippedItem->pEquipSlot);
 	if ((unsigned char)u102)
@@ -429,23 +429,23 @@ int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const BSTTuple* 
 }   // namespace ns_PlayerCharacter_lambda_9c36b870_operator_call
 
 // @f4 0x140ec6750  game/ai/PlayerCharacter.cpp:8771
-class NegatedResultSource;
-bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source);   // the check
+class BGSInstancedQuestObjective;
+bool BGSInstancedQuestObjective_IsValid(BGSInstancedQuestObjective* source);   // the check
 
 // src: the function's name is not known. Stores the inverse of BGSInstancedQuestObjective_IsValid(second argument) through the third and
 // returns 1.
-uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, NegatedResultSource* iter, bool* abRemove)
+uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, BGSInstancedQuestObjective* iter, bool* abRemove)
 {
     *abRemove = !BGSInstancedQuestObjective_IsValid(iter);
     return 1;
 }
 
 // @f4 0x140ec6780  game/ai/PlayerCharacter.cpp:8774
-class NegatedResultSource;
-bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source, bool* result);   // the check
+class BGSInstancedQuestObjective;
+bool BGSInstancedQuestObjective_IsValid(BGSInstancedQuestObjective* source, bool* result);   // the check
 
 // src: the function's name is not known. Stores the inverse of BGSInstancedQuestObjective_IsValid through the second argument and returns 1.
-uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* iter, bool* abRemove)
+uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(BGSInstancedQuestObjective* iter, bool* abRemove)
 {
     *abRemove = !BGSInstancedQuestObjective_IsValid(iter, abRemove);
     return 1;
