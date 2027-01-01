@@ -558,9 +558,9 @@ uint64_t GameScript_HandlePolicy_EmptyHandle()
 
 // @f4 0x1412e2630  game/script/BGSGameScriptHandlePolicy.cpp:961
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-void GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
+bool GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
 {
-    reinterpret_cast<GameScript::HandlePolicy*>(self)->HandleIsType(0x40, reinterpret_cast<unsigned __int64>(ahChildHandle));
+    return reinterpret_cast<GameScript::HandlePolicy*>(self)->HandleIsType(0x40, reinterpret_cast<unsigned __int64>(ahChildHandle));
 }
 
 // @f4 0x1412e2730  game/script/BGSGameScriptHandlePolicy.cpp:1014

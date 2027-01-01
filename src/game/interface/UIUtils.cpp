@@ -4135,12 +4135,13 @@ namespace ns_Scaleform_UTF8Util_DecodeNextChar {
 uint32_t Scaleform_UTF8Util_DecodeNextChar_Advance0();
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
+unsigned long Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 {
     uint32_t ch = Scaleform_UTF8Util_DecodeNextChar_Advance0();
     if (ch == 0) {
         *reinterpret_cast<uint64_t*>(putf8Buffer) -= 1;
     }
+    return ch;
 }
 }   // namespace ns_Scaleform_UTF8Util_DecodeNextChar
 

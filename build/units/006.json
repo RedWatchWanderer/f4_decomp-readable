@@ -50061,7 +50061,7 @@
 },
 {
 "address":"0x1412c4e60",
-"symbol":"?Scaleform_UTF8Util_DecodeNextChar@ns_Scaleform_UTF8Util_DecodeNextChar@@YAXPEAD@Z",
+"symbol":"?Scaleform_UTF8Util_DecodeNextChar@ns_Scaleform_UTF8Util_DecodeNextChar@@YAKPEAD@Z",
 "size":27
 },
 {
@@ -177615,7 +177615,7 @@
 },
 {
 "address":"0x1412e2630",
-"symbol":"?GameScript_HandlePolicy_HasParent@@YAXPEADPEAX@Z",
+"symbol":"?GameScript_HandlePolicy_HasParent@@YA_NPEADPEAX@Z",
 "size":15
 },
 {

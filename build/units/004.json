@@ -23258,7 +23258,7 @@
 },
 {
 "address":"0x14123c1f0",
-"symbol":"?CombatAIFormulas_CalcFallbackChance@ns_CombatAIFormulas_CalcFallbackChance@@YAXMMMM@Z",
+"symbol":"?CombatAIFormulas_CalcFallbackChance@ns_CombatAIFormulas_CalcFallbackChance@@YAMMMMM@Z",
 "size":42
 },
 {
@@ -23268,7 +23268,7 @@
 },
 {
 "address":"0x14123c280",
-"symbol":"?CombatAIFormulas_CalcFallbackWaitTime@ns_CombatAIFormulas_CalcFallbackWaitTime@@YAXMMMM@Z",
+"symbol":"?CombatAIFormulas_CalcFallbackWaitTime@ns_CombatAIFormulas_CalcFallbackWaitTime@@YAMMMMM@Z",
 "size":42
 },
 {
