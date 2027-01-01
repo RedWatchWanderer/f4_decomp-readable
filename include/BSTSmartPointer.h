@@ -43,10 +43,24 @@ public:
     BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer(T0* apPtr) : pPtr(apPtr) { T1<T0>::Acquire(apPtr); }
     BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr) { T1<T0>::Acquire(arOther.pPtr); }
+    template<class T2> BSTSmartPointer(const BSTSmartPointer<T2, T1>& arOther) : pPtr(arOther.GetPtr()) { T1<T2>::Acquire(arOther.GetPtr()); }
     ~BSTSmartPointer() { T1<T0>::Release(pPtr); }
 
     const BSTSmartPointer& operator=(const BSTSmartPointer& arOther) { SetPtr(arOther.pPtr); return *this; }
     const BSTSmartPointer& operator=(T0* apPtr) { SetPtr(apPtr); return *this; }
+#if defined(BSTSMARTPOINTERMOVE_SPECIAL_MEMBERS)
+    // opt-in: the assignment of a pointer that is about to end (kept copy 0x140863d20): the two change places
+    const BSTSmartPointer& operator=(BSTSmartPointer&& arOther)
+    {
+        T0* poldPtr = pPtr;
+        if (poldPtr != arOther.pPtr)
+        {
+            pPtr = arOther.pPtr;
+            arOther.pPtr = poldPtr;
+        }
+        return *this;
+    }
+#endif
     T0* GetPtr() const { return pPtr; }
     T0* operator->() const { return pPtr; }
     T0& operator*() const { return *pPtr; }

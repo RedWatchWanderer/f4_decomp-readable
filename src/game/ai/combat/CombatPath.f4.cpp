@@ -69,16 +69,11 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, uint64_t auiVal, unsigned int auiStart);
 }
 
-
-
-
-
 class CombatObject : public CombatObjectBase {
 };
 
 class CombatPathController : public CombatObject {
 };
-
 
 class CombatPath;
 
@@ -182,7 +177,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-
 class TESFile;
 class CombatController;
 template<class T, class Allocator = BSTArrayHeapAllocator>
@@ -267,8 +261,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -305,8 +297,6 @@ public:
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
 };
-
-
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -492,7 +482,6 @@ class CombatObject : public NiRefObject
 {
 };
 
-
 template <class T>
 class CombatFlagsT
 {
@@ -622,7 +611,6 @@ public:
 };
 template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Storage {};
-
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1023,7 +1011,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1049,7 +1036,6 @@ public:
     // src: PC_PDB_2019 0x140dadbf0
     const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& QMovementControllerNPC() const;
 };
-
 
 class BSPointerHandleManagerEntry
 {
@@ -1300,7 +1286,6 @@ public:
 };
 template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Storage {};
-
 
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *);
@@ -1599,7 +1584,6 @@ public:
   static float CalculateDistanceSquared(const TESObjectREFR *, const NiPoint3 &);
 };
 
-
 // src: PC_PDB_2019 0x1411da220
 bool CombatPath::CalculatePathLocation(float afDistance, NiPoint3& arPathLocation) const {
   bool success = false;
@@ -1742,7 +1726,6 @@ struct CombatPathVTable
     CombatPathController* (*GetPathController)(CombatPath* apThis);   // slot 17
 };
 
-
 class CombatPath
 {
 public:
@@ -1846,7 +1829,6 @@ class Actor;
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
 
-
 // src: PDB 1.10.155 (member, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): the index in the low bits, the age above it
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -1859,7 +1841,6 @@ public:
 
     unsigned int iBits;
 };
-
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -1928,7 +1909,6 @@ public:
         BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(ahHandle, *this);
     }
 };
-
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2098,7 +2078,6 @@ class HandleManager;
 template <class T, class Allocator> class BSTArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-
 // src: PDB 1.10.155 (base class, copy construction)
 template <class T, class Untyped>
 class BSPointerHandle : public Untyped
@@ -2248,7 +2227,6 @@ public:
     uint32_t fNormalizedSpeedAtGoal, unk04c;
 };
 
-
 class BSPathingSearchParameters
 {
 public:
@@ -2379,7 +2357,6 @@ public:
     virtual void Write(unsigned int& arLockData) const = 0;
     virtual void Read(unsigned int& arLockData) = 0;
 };
-
 
 // src: PDB 1.10.155 (members at their offsets, the constructor from a handle)
 class PathingLockData : public BSPathingLockData
@@ -2737,8 +2714,6 @@ class BSPathingRequest;
 class NiPoint3;
 class CombatController;
 
-
-
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low
 // ten bits of the count are the references, the bits from eleven up the object's handle entry; a private
 // stand-in because the shared header declares no QHandleEntryIndex
@@ -2758,7 +2733,6 @@ public:
 
     unsigned int iBits;
 };
-
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them
@@ -3456,7 +3430,6 @@ public:
     T* pObject;             // +08
 };
 
-
 template <class T>
 class CombatFlagsT
 {
@@ -3729,7 +3702,6 @@ public:
     T* pPtr;
 };
 
-
 class BSPathingStart : public BSPathingLocation
 {
 public:
@@ -3756,7 +3728,6 @@ class BSPathingSearchParameters
 public:
     uint64_t uiUnknown00, uiUnknown08;   // meaning unknown
 };
-
 
 class MovementActorAvoidanceParameters
 {
@@ -4349,9 +4320,6 @@ public:
     Handle kHandle;
 };
 
-
-
-
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -4395,7 +4363,6 @@ public:
     Actor* pObject;
 };
 
-
 // src: PC_PDB_2019 (CombatPath, 64 bytes: hActor 0x10, eState 0x14; slot 17 gives its pathing request)
 class CombatPath
 {
@@ -4428,7 +4395,6 @@ public:
     BSPointerHandle<Actor> hActor;   // 0x10
     STATE eState;                    // 0x14
 };
-
 
 // The polymorphic part of a path destination (slot 0 updates a location from an actor and a reference; name assumed).
 class CombatPathDestination
@@ -4559,7 +4525,6 @@ public:
     float fTargetTime;              // 04
 };
 
-
 // src: PC_PDB_2019 (CombatObject, the base of CombatPath)
 // src: reasoned name (its members are not needed here)
 class CombatObject
@@ -4606,7 +4571,6 @@ public:
         UPDATED = 2
     };
 };
-
 
 // src: PC_PDB_2019 (CombatPathDestinationRef; 0x38 bytes, its CombatPathDestinationLocation base at 08)
 class CombatPathDestinationRef : public CombatPathDestinationLocation
@@ -5173,7 +5137,6 @@ private:
     void DestructItems(unsigned int auiStart, unsigned int auiCount);
 };
 
-
 // The actor's pathing message queue: the count, then the messages (the layout its kept destructor 0x14000da30 shows).
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
@@ -5458,7 +5421,6 @@ public:
     Handle m_handle;
 };
 
-
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
 class NiPointer
@@ -5612,7 +5574,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-
 // A position on the navmesh.  src: PC_PDB_2019 (BSPathingLocation, 48 bytes), f4decomp_symbols.json (constructors)
 class BSPathingLocation {
 public:
@@ -5759,172 +5720,6 @@ bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* 
     return result;
 }
 
-// @f4 0x1411e1d30  game/ai/combat/CombatPath.inl:185
-namespace ns_CombatPathRequest_CombatPathingRequestAdapter_LoadGame {
-
-struct CombatPathingRequest;
-
-struct RefCountedVtable
-{
-    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
-};
-
-struct CombatPathingRequest
-{
-    const RefCountedVtable* vtable;
-    uint32_t uiRefCount;
-    uint32_t field_0c;
-};
-
-struct RefPtr
-{
-    CombatPathingRequest* object;
-
-    RefPtr() : object(0) {}
-    RefPtr(const RefPtr& other) : object(other.object)
-    {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        }
-    }
-    RefPtr& operator=(const RefPtr& other)
-    {
-        RefPtr copy(other);
-        CombatPathingRequest* previous = object;
-        if (previous != copy.object) {
-            object = copy.object;
-            copy.object = previous;
-        }
-        return *this;
-    }
-    ~RefPtr() { Release(object); }
-
-    static void Release(CombatPathingRequest* target)
-    {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
-            target->vtable->destroy(target, 1);
-        }
-    }
-};
-
-struct Source;
-
-struct SourceVtable
-{
-    void* reserved[13];
-    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
-};
-
-struct Source
-{
-    const SourceVtable* vtable;
-    uint8_t field_08[8];
-};
-
-extern void PathingStreamLoadGame_ctor(Source* source);
-extern void PathingStreamLoadGame_dtor(Source* source);
-
-struct PathingStreamLoadGame
-{
-    Source source;
-    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
-    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
-};
-
-// Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
-void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(RefPtr* destination)
-{
-    PathingStreamLoadGame stream;
-    RefPtr fetched;
-    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
-    *destination = fetched;
-}
-
-}   // namespace ns_CombatPathRequest_CombatPathingRequestAdapter_LoadGame
-
-// @f4 0x1411e1dd0  game/ai/combat/CombatPath.inl:185
-namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame {
-
-struct CombatPathingRequest;
-
-struct RefCountedVtable
-{
-    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
-};
-
-struct CombatPathingRequest
-{
-    const RefCountedVtable* vtable;
-    uint32_t uiRefCount;
-    uint32_t field_0c;
-};
-
-struct RefPtr
-{
-    CombatPathingRequest* object;
-
-    RefPtr() : object(0) {}
-    RefPtr(const RefPtr& other) : object(other.object)
-    {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        }
-    }
-    RefPtr& operator=(const RefPtr& other)
-    {
-        RefPtr copy(other);
-        CombatPathingRequest* previous = object;
-        if (previous != copy.object) {
-            object = copy.object;
-            copy.object = previous;
-        }
-        return *this;
-    }
-    ~RefPtr() { Release(object); }
-
-    static void Release(CombatPathingRequest* target)
-    {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
-            target->vtable->destroy(target, 1);
-        }
-    }
-};
-
-struct Source;
-
-struct SourceVtable
-{
-    void* reserved[13];
-    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
-};
-
-struct Source
-{
-    const SourceVtable* vtable;
-    uint8_t field_08[8];
-};
-
-extern void PathingStreamLoadGame_ctor(Source* source);
-extern void PathingStreamLoadGame_dtor(Source* source);
-
-struct PathingStreamLoadGame
-{
-    Source source;
-    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
-    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
-};
-
-// Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
-void CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(RefPtr* destination)
-{
-    PathingStreamLoadGame stream;
-    RefPtr fetched;
-    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
-    *destination = fetched;
-}
-
-}   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame
-
 // @f4 0x1411e2660  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_CombatPathingRequestStandard_Start {
 template <int IndexBits, int AgeBits>
@@ -5952,7 +5747,6 @@ public:
     virtual void DeleteThis();
     long m_uiRefCount;
 };
-
 
 struct BSIntrusiveRefCounted
 {
@@ -6047,7 +5841,6 @@ public:
         return aspObject != 0;
     }
 };
-
 
 template<class T>
 class CombatHandlePtr

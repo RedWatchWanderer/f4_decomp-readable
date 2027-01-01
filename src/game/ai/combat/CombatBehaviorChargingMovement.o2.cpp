@@ -1,4 +1,11 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSFASTNAVMESH_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -19,7 +26,6 @@
 #include "BSPathingLocation.h"
 #include "shared/ArrayCount.h"
 #include "shared/CombatPathRefObject.h"
-#include "shared/CombatPathingGoalPolicyCharge.h"
 #include "shared/CountedRefHolder.h"
 #include "shared/CountedRefObject.h"
 #include "shared/DeletableObject.h"
@@ -29,15 +35,9 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/ThreadStateOwner.h"
-#include "shared/CombatObjectBase.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/AStarSearchBase.h"
 #include "shared/Point3.h"
-#include "shared/CombatPathRequestGeneric.h"
-#include "shared/CombatPathingGoalPolicyWithdraw.h"
-#include "shared/CombatPathingSearchPolicyWithdraw.h"
-#include "shared/CombatPathDestinationLocation.h"
 #include "shared/AStarNode.h"
 #include "TESObjectREFR.h"
 #include "shared/CombatPathBuilder.h"
@@ -53,6 +53,19 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
+#include "combat/CombatCoveredPath.h"
+#include "combat/CombatPathingGoalPolicyCharge.h"
+#include "combat/CombatPathingSearchPolicyCharge.h"
+#include "combat/CombatPathDestinationActor.h"
+#include "CombatSharedPathT.h"
+#include "CombatPathRequestGeneric.h"
+#include "CombatPathT.h"
+#include "combat/CombatPathingGoalPolicyWithdraw.h"
+#include "combat/CombatPathingSearchPolicyWithdraw.h"
+#include "combat/CombatPathDestinationLocation.h"
+#include "CombatPathingRequestGeneric.h"
+#include "CombatPathRequest.h"
+#include "combat/BSPathingRequest.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -1487,326 +1500,28 @@ void CombatPathRequestGeneric::CombatPathRequestGeneric_dtor_CombatPathingGoalPo
 }   // namespace ns_CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge
 
 // @f4 0x140862960  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT {
-    const void* const* vtable;
-    char unknown08[0x0c];
-    uint32_t eState;
-    char unknown18[0xb8];
-    const void* const* destinationVtable;
-    char unknownd8[0x38];
-    char spRequest[8];
-};
-
-// src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyCharge@@VCombatPathingSearchPolicyCharge@@@@VCombatPathDestinationActor@@@@6B@
-extern const void* const CombatPathT_vftable_7[];
-// src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyCharge@@VCombatPathingSearchPolicyCharge@@@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0xd0)
-extern const void* const CombatPathT_vftable_8[];
-void CombatPath_Fail(CombatPathT* path);
-void CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(void* request);
-void CombatSharedPathT_CombatCoveredPath_dtor(CombatPathT* path);
-
-// src: RTTI (destructor of the CombatPathT above; the Path base destructor runs last)
-void CombatPathT_SharedPathT_CoveredPath_RequestGeneric_GoalPolicyCharge_SearchPolicyCharge_DestinationActor_Destructor(CombatPathT* path)
-{
-    path->vtable = CombatPathT_vftable_7;
-    path->destinationVtable = CombatPathT_vftable_8;
-    if (path->eState - 1 <= 3)
-        CombatPath_Fail(path);
-    CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(path->spRequest);
-    CombatSharedPathT_CombatCoveredPath_dtor(path);
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::~CombatPathT();
 
 // @f4 0x1408629b0  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-// CombatPathT destructor for the covered withdraw path (src: RTTI vtable name).
-
-void CombatPath_Fail(void* path) throw();
-void CombatSharedPathT_CombatCoveredPath_dtor(void* path) throw();
-
-
-class CombatCoveredPath {
-public:
-    uint32_t refCount;
-    uint32_t flags;
-    uint32_t requestId;
-    int32_t state;
-    BSTArrayHeapAllocator pointData;
-    BSTArrayBase pointCount;
-    BSTArrayHeapAllocator coverData;
-    BSTArrayBase coverCount;
-    BSTArrayHeapAllocator edgeData;
-    BSTArrayBase edgeCount;
-    BSTArrayHeapAllocator portalData;
-    BSTArrayBase portalCount;
-    BSTArrayHeapAllocator nodeData;
-    BSTArrayBase nodeCount;
-    BSTArrayHeapAllocator smoothData;
-    BSTArrayBase smoothCount;
-    BSTArrayHeapAllocator segmentData;
-    BSTArrayBase segmentCount;
-    void* owner;
-    void* navmeshInfo;
-};
-
-template <class Path>
-class CombatSharedPathT : public Path {
-};
-
-
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path {
-public:
-    virtual ~CombatPathT() throw();
-
-    CombatPathRefObject* spRequest;
-};
-
-template <class Path, class Request, class Destination>
-CombatPathT<Path, Request, Destination>::~CombatPathT() throw()
-{
-    if ((unsigned int)(this->state - 1) <= 3) {
-        CombatPath_Fail(this);
-    }
-    CombatPathRefObject* obj = spRequest;
-    if (obj && _InterlockedDecrement(&obj->refCount) == 0) {
-        delete obj;
-    }
-    // base destructor (CombatSharedPathT<CombatCoveredPath>), called by placeholder
-    CombatSharedPathT_CombatCoveredPath_dtor(this);
-}
-
-template class CombatPathT<CombatSharedPathT<CombatCoveredPath>,
-                           CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>,
-                           CombatPathDestinationLocation>;
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::~CombatPathT();
 
 // @f4 0x140862a00  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT {
-    const void* const* vtable;
-    char unknown08[0x0c];
-    uint32_t eState;
-    char unknown18[0x80];
-    const void* const* destinationVtable;
-    char unknowna0[0x38];
-    char spRequest[8];
-};
-
-// src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyCharge@@VCombatPathingSearchPolicyCharge@@@@VCombatPathDestinationActor@@@@6B@
-extern const void* const CombatPathT_vftable_5[];
-// src: RTTI vtable ??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyCharge@@VCombatPathingSearchPolicyCharge@@@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0x98)
-extern const void* const CombatPathT_vftable_6[];
-void CombatPath_Fail(CombatPathT* path);
-void CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(void* request);
-void CombatSharedPathT_CombatPath_dtor_CombatPath(CombatPathT* path);
-
-// src: RTTI (destructor of the CombatPathT above; the Path base destructor runs last)
-void CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicyCharge_SearchPolicyCharge_DestinationActor_Destructor(CombatPathT* path)
-{
-    path->vtable = CombatPathT_vftable_5;
-    path->destinationVtable = CombatPathT_vftable_6;
-    if (path->eState - 1 <= 3)
-        CombatPath_Fail(path);
-    CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(path->spRequest);
-    CombatSharedPathT_CombatPath_dtor_CombatPath(path);
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::~CombatPathT();
 
 // @f4 0x140862a50  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-uint64_t CombatSharedPathT_CombatPath_dtor_CombatPath(uint64_t);
-class CombatPathingRequest {
-public:
-
-    virtual ~CombatPathingRequest();
-};
-uint64_t CombatPath_Fail();
-
-extern unsigned char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw[];
-
-uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(uint64_t self)
-{
-    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw);
-    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    if (!((value191 - 1) > 3)) {
-        CombatPath_Fail();
-    }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    if (value341 != 0) {
-        const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1;
-        if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
-            delete reinterpret_cast<CombatPathingRequest*>(value341);
-        }
-    }
-    return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::~CombatPathT();
 
 // @f4 0x140862aa0  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct ActorDestination;
-
-struct ActorChargePath
-{
-    const void* dispatch;
-    uint32_t referenceCount;
-    uint32_t pathFlags;
-    uint32_t requestId;
-    uint32_t state;
-    uint8_t coveredPathState[0x60];
-    const void* requestDispatch;
-    uint8_t requestState[0x38];
-    ActorDestination* destination;
-
-    void CombatPathT_dtor_CombatPathingGoalPolicyCharge();
-};
-
-extern const void* CombatPathT_vftable_3[];
-extern const void* CombatPathT_vftable_4[];
-
-void CombatPath_Fail(ActorChargePath* path);
-void CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(ActorDestination** destination);
-void CombatCoveredPath_dtor(ActorChargePath* path);
-
-void ActorChargePath::CombatPathT_dtor_CombatPathingGoalPolicyCharge()
-{
-    dispatch = CombatPathT_vftable_3;
-    requestDispatch = CombatPathT_vftable_4;
-    if (state - 1u <= 3u)
-        CombatPath_Fail(this);
-
-    CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(&destination);
-    CombatCoveredPath_dtor(this);
-}
-}   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::~CombatPathT();
 
 // @f4 0x140862af0  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-// vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
-extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw[];
-
-// A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
-struct CombatPathingRequest {
-    virtual ~CombatPathingRequest();  // scalar deleting destructor
-    volatile long uiRefCount;  // 08
-};
-
-struct CombatPath {
-    const void* const* vftable;  // 00
-    char pad08[0xc];
-    uint32_t eState;              // 14
-    char pad18[0x60];
-    CombatPathingRequest* spRequest;   // 78
-
-    void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
-};
-// Stop the path while it is pending or running.
-void CombatPath_Fail(CombatPath* path);
-// Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
-
-// src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw()
-{
-    vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
-    if (eState >= 1 && eState <= 4)
-    {
-        CombatPath_Fail(this);
-    }
-    CombatPathingRequest* object = spRequest;
-    if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
-    {
-        delete object;
-    }
-    CombatCoveredPath_dtor(this);
-}
-}   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::~CombatPathT();
 
 // @f4 0x140862b40  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>.  src: RTTI
-struct CombatPathT {
-    const void* const* vtable;
-    char unknown08[0x0c];
-    uint32_t eState;
-    char unknown18[0x28];
-    const void* const* destinationVtable;
-    char unknown48[0x38];
-    char spRequest[8];
-};
-
-// src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyCharge@@VCombatPathingSearchPolicyCharge@@@@VCombatPathDestinationActor@@@@6B@
-extern const void* const CombatPathT_vftable[];
-// src: RTTI vtable ??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyCharge@@VCombatPathingSearchPolicyCharge@@@@VCombatPathDestinationActor@@@@6BCombatPathDestinationActor@@@ (offset 0x40)
-extern const void* const CombatPathT_vftable_2[];
-void CombatPath_Fail(CombatPathT* path);
-void CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(void* request);
-void CombatPath_dtor(CombatPathT* path);
-
-// src: RTTI (destructor of the CombatPathT above; the Path base destructor runs last)
-void CombatPathT_Path_RequestGeneric_GoalPolicyCharge_SearchPolicyCharge_DestinationActor_Destructor(CombatPathT* path)
-{
-    path->vtable = CombatPathT_vftable;
-    path->destinationVtable = CombatPathT_vftable_2;
-    if (path->eState - 1 <= 3)
-        CombatPath_Fail(path);
-    CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge(path->spRequest);
-    CombatPath_dtor(path);
-}
-}   // namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::~CombatPathT();
 
 // @f4 0x140862b90  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-extern char CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
-
-void CombatPath_Fail(void* object);
-void* CombatPath_dtor(void* object);
-
-struct CombatPathingRequest {
-    virtual ~CombatPathingRequest();
-    long uiRefCount;
-};
-
-struct CombatPathT {
-    void* vtable;
-    uint64_t field_08;
-    uint32_t hActor;
-    int32_t eState;
-    uint64_t field_18;
-    uint64_t RetryTimer;
-    uint64_t WaitTimer;
-    uint64_t spPathController;
-    uint64_t field_38;
-    CombatPathingRequest* spRequest;
-};
-
-// Restores the vtable, releases the state owned by the path, then runs the base destructor.
-void* CombatPathT_dtor_CombatPath(CombatPathT* object)
-{
-    object->vtable = &CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
-
-    if (object->eState >= 1 && object->eState <= 4)
-    {
-        CombatPath_Fail(object);
-    }
-
-    CombatPathingRequest* shared = object->spRequest;
-    if (shared)
-    {
-        if (_InterlockedDecrement(&shared->uiRefCount) == 0)
-        {
-            delete shared;
-        }
-    }
-
-    return CombatPath_dtor(object);
-}
-}   // namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::~CombatPathT();
 
 // @f4 0x140862be0
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyCharge {
@@ -4029,6 +3744,10 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorChargingMoveme
 
 // @f4 0x140864d20
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorChargingMovement_2 {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -4312,6 +4031,10 @@ void* AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_dtor_CombatPat
 
 // @f4 0x140865020
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargin {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4345,6 +4068,10 @@ template class IBSTCreator<CombatObjectBase>;
 
 // @f4 0x140865070
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargin_2 {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4378,6 +4105,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatSharedPathT
 
 // @f4 0x1408650c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMoveme {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4408,6 +4139,10 @@ IBSTCreator<CombatObjectBase>* ChargePathCreator_ScalarDeletingDestructor(IBSTCr
 
 // @f4 0x140865110
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMoveme_2 {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4441,6 +4176,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatSharedPathT
 
 // @f4 0x140865160
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorChargingMovement {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4532,6 +4271,10 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPath
 
 // @f4 0x140865250
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4565,6 +4308,13 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatPath_Combat
 
 // @f4 0x1408652a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4627,6 +4377,10 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathingRequestGeneric(Polym
 
 // @f4 0x140865340
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatChargingSearchData {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5094,6 +4848,10 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingG
 
 // @f4 0x140865840
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingM {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5127,6 +4885,10 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x140865890
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingM_2 {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5160,6 +4922,10 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x1408658e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5193,6 +4959,10 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x140865930
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement_2 {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5226,6 +4996,10 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x140865980
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorChargingMovement {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5259,6 +5033,10 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatCoveredPath_C
 
 // @f4 0x1408659d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorChargingMovement_2 {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5292,6 +5070,10 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatCoveredPath_C
 
 // @f4 0x140865a20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5325,6 +5107,10 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatPath_CombatPa
 
 // @f4 0x140865a70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5358,6 +5144,13 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatPath_CombatPa
 
 // @f4 0x140865ac0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5391,6 +5184,13 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestGeneric_Com
 
 // @f4 0x140865b10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5424,6 +5224,10 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestGeneric_Com
 
 // @f4 0x140865b60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatChargingSearchData {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -7678,6 +7482,10 @@ void* CombatSharedPathT_CombatPath_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x140867da0
 namespace ns_IBSTCreator_CombatObjectBase_scalar_deleting_dtor {
+class CombatObjectBase {
+public:
+    virtual ~CombatObjectBase();
+};
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -10105,113 +9913,28 @@ void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3::AStarSearch
 }   // namespace ns_AStarSearch_BuildNodePath_CombatNavmeshSearchNode
 
 // @f4 0x14086ba70  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// src: reasoned name
-
-void* CombatPathRequest_Build_CombatPathingGoalPolicyCharge(void*, void*);
-
-void* CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(char* rcx)
-{
-    return CombatPathRequest_Build_CombatPathingGoalPolicyCharge(rcx + 272, rcx);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::BuildPath();
 
 // @f4 0x14086ba80  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object
-{
-    uint8_t unknown000[0xd0];
-    uint8_t unknown0d0;
-};
-
-void CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(uint8_t* field, Object* object);
-
-void CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* object)
-{
-    CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(&object->unknown0d0, object);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::BuildPath();
 
 // @f4 0x14086ba90  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// src: reasoned name
-
-void* CombatPathRequest_Build_CombatPathingGoalPolicyCharge(void*, void*);
-
-void* CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(char* rcx)
-{
-    return CombatPathRequest_Build_CombatPathingGoalPolicyCharge(rcx + 216, rcx);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template bool CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::BuildPath();
 
 // @f4 0x14086baa0  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-void CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(void* first, void* second);
-
-struct Object
-{
-    uint8_t unknown000[0x98];
-    uint8_t unknown098;
-};
-
-void CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* object)
-{
-    CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(&object->unknown098, object);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template bool CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::BuildPath();
 
 // @f4 0x14086bab0  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// src: reasoned name
-
-void* CombatPathRequest_Build_CombatPathingGoalPolicyCharge(void*, void*);
-
-void* CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(char* rcx)
-{
-    return CombatPathRequest_Build_CombatPathingGoalPolicyCharge(rcx + 184, rcx);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::BuildPath();
 
 // @f4 0x14086bac0  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct ObjectData {
-    uint8_t unknown000[0x78];
-    uint8_t unknown078;
-};
-
-void CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(void* field, void* object);
-
-void CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(ObjectData* object)
-{
-    CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(&object->unknown078, object);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::BuildPath();
 
 // @f4 0x14086bad0  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-void CombatPathRequest_Build_CombatPathingGoalPolicyCharge(void* apA, void* apB);
-
-void CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(char* apThis)
-{
-	CombatPathRequest_Build_CombatPathingGoalPolicyCharge(apThis + 0x80, apThis);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::BuildPath();
 
 // @f4 0x14086bae0  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object040
-{
-    uint8_t unknown000[0x40];
-    uint8_t unknown040;
-};
-
-void CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(uint8_t* field, Object040* object);
-
-void CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object040* object)
-{
-    CombatPathRequest_Build_CombatPathingGoalPolicyWithdraw(&object->unknown040, object);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::BuildPath();
 
 // @f4 0x14086baf0  bspathfinding/astarsearch.h:502
 namespace ns_AStarSearch_BuildPathStart_CombatNavmeshSearchNode {
@@ -11311,311 +11034,34 @@ template void AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::
 }   // namespace ns_AStarSearch_ClearSearchNodes
 
 // @f4 0x14086cbb0  game/ai/combat/CombatPath.h:295
-namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void* CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_2(void* mem);
-}
-
-struct CombatPathingRequest {
-    virtual ~CombatPathingRequest();
-    virtual void GetType();
-    virtual void CopyTo(CombatPathingRequest* other);
-    long uiRefCount;
-};
-
-struct CombatPathRequest {
-    CombatPathingRequest* spRequest;
-    CombatPathingRequest* Assign(CombatPathingRequest* rhs) {
-        CombatPathingRequest* old = spRequest;
-        if (rhs != old) {
-            if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
-            spRequest = rhs;
-            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
-                delete old;
-            }
-        }
-        return spRequest;
-    }
-};
-
-// Allocates a child object of size 0x1f8, attaches it, and updates the pointer.
-// src: reasoned name
-CombatPathingRequest* AttachNewChild(CombatPathRequest* self) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1f8, 0, false);
-    CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_2(mem) : 0;
-    self->spRequest->CopyTo(pnewRequest);
-    return self->Assign(pnewRequest);
-}
-}   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge
+template CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>* CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>>::CloneRequest();
 
 // @f4 0x14086cc70  game/ai/combat/CombatPath.h:295
-namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline void* Allocate(size_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-
-// Stand-in for CombatPathingRequest (src: RTTI); its constructor is CombatPathingRequest_ctor.
-class CombatPathingRequest
-{
-public:
-    CombatPathingRequest() throw();
-    virtual ~CombatPathingRequest();
-    virtual void GetType();
-    virtual void CopyTo(CombatPathingRequest* other);
-
-    void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRef()
-    {
-        if (_InterlockedDecrement((long*)&uiRefCount) == 0)
-            delete this;
-    }
-
-    uint32_t uiRefCount;              // 0x08
-    char pad010[0x168 - 0x10];
-};
-
-// src: RTTI (class names)
-class CombatNavmeshSearch;
-class CombatPathingGoalPolicyWithdraw
-{
-public:
-    CombatPathingGoalPolicyWithdraw() : a(0) {}
-
-    CombatNavmeshSearch* a;                        // 0x168
-    char pad170[0x190 - 0x170];
-};
-
-class CombatPathingRequest;
-class CombatPathingSearchPolicyWithdraw
-{
-public:
-    CombatPathingSearchPolicyWithdraw() : a(0), b(0), flags(0x10000), flag(0), c(0) {}
-
-    CombatNavmeshSearch* a;                        // 0x190
-    CombatPathingRequest* b;                        // 0x198
-    uint32_t flags;                 // 0x1a0
-    uint8_t flag;                   // 0x1a4
-    uint32_t c;                     // 0x1a8
-};
-
-// src: RTTI (vtable ??_7?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@6B@)
-template <class GoalPolicy, class SearchPolicy>
-class CombatPathingRequestGeneric : public CombatPathingRequest
-{
-public:
-    CombatPathingRequestGeneric() {}
-    virtual ~CombatPathingRequestGeneric();
-
-    static void* operator new(size_t size) { return Allocate(size); }
-
-    GoalPolicy goalPolicy;          // 0x168
-    SearchPolicy searchPolicy;      // 0x190
-};
-
-template <class T>
-class SmartPointer
-{
-public:
-    SmartPointer& operator=(T* const& object)
-    {
-        T* old = pointer;
-        if (object != old)
-        {
-            if (object)
-                object->IncRef();
-            pointer = object;
-            if (old)
-                old->DecRef();
-        }
-        return *this;
-    }
-
-    T* pointer;
-};
-
-typedef CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw> WithdrawRequest;
-
-// src: PC_PDB_2019 0x14086cc70
-template <class Request>
-class CombatPathRequest
-{
-public:
-    Request* CloneRequest();
-
-    SmartPointer<CombatPathingRequest> spRequest;
-};
-
-template <class Request>
-Request* CombatPathRequest<Request>::CloneRequest()
-{
-    Request* clone = new Request();
-    spRequest.pointer->CopyTo(clone);
-    spRequest = clone;
-    return (Request*)spRequest.pointer;
-}
-
-template WithdrawRequest* CombatPathRequest<WithdrawRequest>::CloneRequest();
-}   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>* CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>>::CloneRequest();
 
 // @f4 0x14086cd80  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x110];
-    unsigned char m110; // +0x110
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(&apArg1->m110);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CloneRequest();
 
 // @f4 0x14086cd90  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    unsigned char md0; // +0xd0
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(&apArg1->md0);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CloneRequest();
 
 // @f4 0x14086cda0  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(&apArg1->md8);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CloneRequest();
 
 // @f4 0x14086cdb0  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x98];
-    unsigned char m98; // +0x98
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(&apArg1->m98);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CloneRequest();
 
 // @f4 0x14086cdc0  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb8];
-    unsigned char mb8; // +0xb8
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(&apArg1->mb8);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CloneRequest();
 
 // @f4 0x14086cdd0  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x78];
-    unsigned char m78; // +0x78
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(&apArg1->m78);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CloneRequest();
 
 // @f4 0x14086cde0  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyCharge(&apArg1->m80);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CloneRequest();
 
 // @f4 0x14086cdf0  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyWithdraw(&apArg1->m40);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CloneRequest();
 
 // @f4 0x14086ce00  bspathfinding/BSPathingSolution.h:175
 namespace ns_BSPathingSolution_ComputeApproxLocationForDistance_CombatBehaviorChargingMovement {
@@ -11709,55 +11155,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatObjectBase(BSTScatterTableEntry*
 template void BSTDefaultScatterTable<unsigned int, BSTTuple<unsigned char, bool>>::TableKernel::ConstructEntry(BSTDefaultScatterTable<unsigned int, BSTTuple<unsigned char, bool>>::TableEntry*, BSTDefaultScatterTable<unsigned int, BSTTuple<unsigned char, bool>>::TableEntry*, const unsigned int&, const BSTTuple<unsigned char, bool>&);
 
 // @f4 0x14086cf70  game/ai/combat/combatpathingrequestgeneric.inl:14
-namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyCharge {
-struct CombatPathingRequestGeneric;
-struct Arg1;
-
-struct CombatPathingGoalPolicyCharge
-{
-	char data[0x38];
-};
-
-struct CombatPathingSearchPolicyCharge
-{
-	char pSearch[0x8];
-};
-
-struct CombatPathingRequestGeneric
-{
-	char pad00[0x168];
-	CombatPathingGoalPolicyCharge k168;
-	CombatPathingSearchPolicyCharge k1a0;
-};
-
-struct Member168_Arg1
-{
-	char data[0x38];
-};
-
-struct Member1a0_Arg1
-{
-	char pSearch[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x168];
-	Member168_Arg1 k168;
-	Member1a0_Arg1 k1a0;
-};
-
-void CombatPathingRequest_CopyTo();
-void CombatPathingGoalPolicyCharge_operator_assign(void*, void*);
-void CombatPathingSearchPolicyCharge_operator_assign(void*, void*);
-
-void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyCharge(CombatPathingRequestGeneric* apThis, Arg1* apRequest)
-{
-	CombatPathingRequest_CopyTo();
-	CombatPathingGoalPolicyCharge_operator_assign(&apRequest->k168, &apThis->k168);
-	CombatPathingSearchPolicyCharge_operator_assign(&apRequest->k1a0, &apThis->k1a0);
-}
-}   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyCharge
+template void CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CopyTo(BSPathingRequest*) const;
 
 // @f4 0x14086cfc0  game/ai/combat/combatpathingrequestgeneric.inl:14
 namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyWithdraw {
@@ -12019,6 +11417,54 @@ void* BSTDerivedCreator_Create_CombatPathingRequestGeneric()
 
 // @f4 0x14086d350  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
+class BGSSaveGameBuffer;
+class CombatNavmeshSearch;
+class CombatNavmeshSearchNode;
+class NiPoint3;
+class BGSLoadGameBuffer;
+class CombatPathingGoalPolicyWithdraw {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float minDistance;
+    float maxDistance;
+    float angle;
+    float weight;
+    CombatPathingGoalPolicyWithdraw(const CombatPathingGoalPolicyWithdraw& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
+          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
+public:
+    bool IsGoal(const CombatNavmeshSearchNode &);
+    bool GetGoalLocation(NiPoint3 &);
+    void Setup(CombatNavmeshSearch *);
+    void SaveGame(BGSSaveGameBuffer *) const;
+public:
+    void LoadGame(BGSLoadGameBuffer *);
+    static unsigned int GetClassType();
+};
+class BGSSaveGameBuffer;
+struct BSFastNavmeshEdgeHandle;
+class CombatNavmeshSearchNode;
+class BGSLoadGameBuffer;
+class CombatPathingSearchPolicyWithdraw {
+public:
+    uint8_t unk00[0x20];
+public:
+    float CalculateCost(const CombatNavmeshSearchNode &, const CombatNavmeshSearchNode &, const BSFastNavmeshEdgeHandle &, float);
+    void SaveGame(BGSSaveGameBuffer *) const;
+public:
+    void LoadGame(BGSLoadGameBuffer *);
+    static unsigned int GetClassType();
+};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12185,6 +11631,7 @@ AStarNode* DefaultConstructNodeHelper::Create() const
 
 // @f4 0x14086d4a0  game/ai/combat/combatpathingrequestgeneric.h:63
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyCharge {
+class CombatPathingGoalPolicyCharge {};
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -12212,6 +11659,7 @@ void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSe
 
 // @f4 0x14086d4b0  game/ai/combat/combatpathingrequestgeneric.h:63
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyWithdraw {
+class CombatPathingGoalPolicyCharge {};
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -12370,239 +11818,34 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
 }   // namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyCharge
 
 // @f4 0x14086e570  game/ai/combat/CombatPath.h:478
-namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* flag);
-extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
-
-struct CombatPathingRequest {
-    virtual ~CombatPathingRequest();
-    int32_t uiRefCount;
-};
-
-extern "C" CombatPathingRequest* __fastcall CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement(void* mem, void* a, void* b);
-
-struct BSTSmartPointer_CombatPathingRequest {
-    CombatPathingRequest* pPtr;
-    void operator=(CombatPathingRequest* rhs) {
-        CombatPathingRequest* old = pPtr;
-        if (rhs != old) {
-            if (rhs) {
-                _InterlockedIncrement((long*)&rhs->uiRefCount);
-            }
-            pPtr = rhs;
-            if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                delete old;
-            }
-        }
-    }
-};
-
-struct CombatPathRequestGeneric {
-    BSTSmartPointer_CombatPathingRequest spRequest;
-    uint8_t pad8[0x38];
-    uint8_t SearchData_pSearch[8];
-
-    // src: reasoned name
-    CombatPathingRequest* __fastcall InitPtr();
-};
-
-CombatPathingRequest* __fastcall CombatPathRequestGeneric::InitPtr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1f8, 0, false);
-    CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement(mem, pad8, SearchData_pSearch) : 0;
-    spRequest = res;
-    return spRequest.pPtr;
-}
-}   // namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateRequest();
 
 // @f4 0x14086e600  game/ai/combat/CombatPath.h:478
-namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-struct CombatPathingRequest
-{
-    virtual ~CombatPathingRequest();
-    volatile long uiRefCount;     // 0x08
-};
-
-struct CombatPathRequestGeneric
-{
-    CombatPathingRequest* spRequest;      // 0x00
-    char pad08[0x28];
-    char pad30[8];
-};
-
-CombatPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_3(void* memory, void* a, void* b) throw();
-
-CombatPathingRequest* CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(CombatPathRequestGeneric* self)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x1b0, 0, false);
-    CombatPathingRequest* created = memory ? CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_3(memory, &self->pad08, &self->pad30) : 0;
-    CombatPathingRequest* old = self->spRequest;
-    if (created != old)
-    {
-        if (created)
-            _InterlockedIncrement(&created->uiRefCount);
-        self->spRequest = created;
-        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-            delete old;
-    }
-    return self->spRequest;
-}
-}   // namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CreateRequest();
 
 // @f4 0x14086e690  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x110];
-    unsigned char m110; // +0x110
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(&apArg1->m110);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CreateRequest();
 
 // @f4 0x14086e6a0  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    unsigned char md0; // +0xd0
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(&apArg1->md0);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CreateRequest();
 
 // @f4 0x14086e6b0  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(&apArg1->md8);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CreateRequest();
 
 // @f4 0x14086e6c0  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x98];
-    unsigned char m98; // +0x98
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(&apArg1->m98);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CreateRequest();
 
 // @f4 0x14086e6d0  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xb8];
-    unsigned char mb8; // +0xb8
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(&apArg1->mb8);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CreateRequest();
 
 // @f4 0x14086e6e0  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x78];
-    unsigned char m78; // +0x78
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(&apArg1->m78);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CreateRequest();
 
 // @f4 0x14086e6f0  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(void*);
-
-void CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyCharge(&apArg1->m80);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
+template CombatPathingRequest* CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CreateRequest();
 
 // @f4 0x14086e700  game/ai/combat/CombatPath.h:276
-namespace ns_CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-void CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(void*);
-
-void CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(Object* apArg1)
-{
-    CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(&apArg1->m40);
-}
-}   // namespace ns_CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
+template CombatPathingRequest* CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::CreateRequest();
 
 // @f4 0x14086e710  game/ai/combat/CombatPathBuilder.inl:190
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

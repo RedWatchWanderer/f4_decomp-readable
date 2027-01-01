@@ -544,7 +544,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-
 // src: reasoned name (owns one reference to an object looked up by handle and drops it when it goes out of scope)
 
 class BSPointerHandleManagerEntry
@@ -816,8 +815,6 @@ public:
     uint32_t Flags;                                                     // 4c
 };
 
-
-
 class CombatCoverLocation;
 
 // src: PC_PDB_2019 (CombatBehaviorContextCover; 0x28 bytes)
@@ -920,7 +917,6 @@ public:
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
 };
-
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1118,7 +1114,6 @@ public:
 
     unsigned char unknown008[0x40 - 0x8];
 };
-
 
 template <class T>
 class CombatFlagsT
@@ -1378,7 +1373,6 @@ struct AITimeStamp {
         highWord = 0xff7fu;
     }
 };
-
 
 struct CombatBehaviorContextCover {
     NiPointer<CombatCoverLocation> spCoverLocation;
@@ -1854,7 +1848,6 @@ struct ActorSmartPtr
 	operator T*() const { return pObject; }
 };
 
-
 struct CombatBehaviorStackFrame
 {
 	uint64_t unk00;
@@ -1952,7 +1945,6 @@ inline MemoryManager& GetMemoryManager()
 }
 
 extern float AITimer_fTimer;
-
 
 class CombatObject : public RefCounted
 {
@@ -2070,7 +2062,6 @@ public:
 	uint32_t eState;
 	uint32_t eLastState;
 };
-
 
 class CombatCoverUtilities
 {
@@ -2651,7 +2642,6 @@ struct ActorSmartPtr
 	operator T*() const { return pObject; }
 };
 
-
 struct CombatBehaviorStackFrame
 {
 	uint64_t unk00;
@@ -2855,9 +2845,6 @@ void CombatBehaviorChangeCoverStance::Enter()
 
 // @f4 0x1411c24d0  game/ai/combat/CombatBehaviorUseCover.cpp:2248
 namespace ns_CombatBehaviorChangeCoverStance_Update {
-
-
-
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -3090,7 +3077,6 @@ public:
 
 // The behavior thread that is updating on this thread (name is a guess).
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 class CombatBehaviorChangeCoverStance : public CombatBehaviorAction
 {
@@ -3485,7 +3471,6 @@ public:
     ExtraDataList* pUnknown100;
     void* pUnknown108;
 };
-
 
 class IMovementState {
 public:
@@ -4710,105 +4695,6 @@ CombatBehaviorAttackFromCover::~CombatBehaviorAttackFromCover() {}
 
 }   // namespace ns_CombatBehaviorAttackFromCover_dtor
 
-// @f4 0x1411cef00  game/ai/combat/CombatPath.inl:120
-namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
-
-// Reference-counted object (count at 0x08), released through its first virtual function.
-class BSPathingRequest {
-public:
-    virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
-
-    // Drops one reference; the last one releases the object.
-    void DecRef()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
-            Unk00(1);
-    }
-
-    uint32_t uiRefCount;                 // 0x08  reference count
-};
-
-// Owning reference to a Shared.
-struct SharedRef {
-    SharedRef(BSPathingRequest* target) : object(target)
-    {
-        if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-    }
-    ~SharedRef()
-    {
-        if (object)
-            object->DecRef();
-    }
-
-    BSPathingRequest* object;
-};
-
-// The 0xB0-byte request object, reference counted at 0x00.
-struct BSPathingSolution {
-    uint32_t uiRefCount;                 // 0x00  reference count
-};
-
-BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
-
-// Owning reference to a request; the last one destroys and frees it.
-struct BSTSmartPointer_BSPathingSolution {
-    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
-    {
-        if (pPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
-    }
-    ~BSTSmartPointer_BSPathingSolution()
-    {
-        BSPathingSolution* held = pPtr;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
-            BSPathingSolution_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(held), 0);
-        }
-    }
-
-    BSPathingSolution* pPtr;
-};
-
-// The object whose first field the request is made for.
-struct CombatPathRequest {
-    BSPathingRequest* spRequest;       // 0x00
-};
-
-struct Queue;
-struct Handler;
-
-extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
-bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const BSTSmartPointer_BSPathingSolution& request);
-
-// Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
-// both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(CombatPathRequest* source, void* apPath)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
-}
-}   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover
-
 // @f4 0x1411cf070  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindFlankCover {
 extern int MemoryManager_Instance_uiinitFence;
@@ -5479,7 +5365,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
 class NiPointer {
@@ -5752,191 +5637,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::LoadGame(C
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_LoadGame
 
-// @f4 0x1411d46d0  game/ai/combat/CombatPath.inl:185
-namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover {
-struct CombatPathingRequest;
-
-struct RefCountedVtable
-{
-    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
-};
-
-struct CombatPathingRequest
-{
-    const RefCountedVtable* vtable;
-    uint32_t uiRefCount;
-    uint32_t field_0c;
-};
-
-struct RefPtr
-{
-    CombatPathingRequest* object;
-
-    RefPtr() : object(0) {}
-    RefPtr(const RefPtr& other) : object(other.object)
-    {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        }
-    }
-    RefPtr& operator=(const RefPtr& other)
-    {
-        RefPtr copy(other);
-        CombatPathingRequest* previous = object;
-        if (previous != copy.object) {
-            object = copy.object;
-            copy.object = previous;
-        }
-        return *this;
-    }
-    ~RefPtr() { Release(object); }
-
-    static void Release(CombatPathingRequest* target)
-    {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
-            target->vtable->destroy(target, 1);
-        }
-    }
-};
-
-struct Source;
-
-struct SourceVtable
-{
-    void* reserved[13];
-    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
-};
-
-struct Source
-{
-    const SourceVtable* vtable;
-    uint8_t field_08[8];
-};
-
-extern void PathingStreamLoadGame_ctor(Source* source);
-extern void PathingStreamLoadGame_dtor(Source* source);
-
-struct PathingStreamLoadGame
-{
-    Source source;
-    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
-    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
-};
-
-// Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
-void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover(RefPtr* destination)
-{
-    PathingStreamLoadGame stream;
-    RefPtr fetched;
-    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
-    *destination = fetched;
-}
-}   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411d57d0  game/ai/combat/CombatPath.inl:196
-namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindFlankCover {
-// src: PDB 1.10.155
-
-class BGSSaveGameBuffer;
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buf, uint32_t req);
-
-class BGSSaveGameBuffer {
-public:
-    uint8_t unk00[0x08];
-    uint8_t* Buffer;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-    __forceinline void WriteFloat(float v) {
-        uint32_t nextPos = iBufferPosition + sizeof(float);
-        if (nextPos > iBufferSize) {
-            BGSSaveGameBuffer_ExpandBuffer(this, nextPos);
-        }
-        *reinterpret_cast<float*>(Buffer + iBufferPosition) = v;
-        iBufferPosition = nextPos;
-    }
-};
-
-struct BSIntrusiveRefCounted {
-    virtual ~BSIntrusiveRefCounted() {}
-    volatile long uiRefCount;
-    __forceinline void IncRef() { _InterlockedIncrement(&uiRefCount); }
-};
-
-struct BSPathingRequest : public BSIntrusiveRefCounted {};
-
-template <class T>
-class BSTSmartPointer {
-public:
-    T* ptr;
-    __forceinline BSTSmartPointer(T* p) : ptr(p) {
-        if (ptr) {
-            ptr->IncRef();
-        }
-    }
-    __forceinline ~BSTSmartPointer() {
-        T* p = ptr;
-        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
-            delete p;
-        }
-    }
-};
-
-extern "C" void PathingStreamSaveGame_ctor(void* w, BGSSaveGameBuffer* b);
-extern "C" void PathingStreamSaveGame_dtor(void* w);
-extern "C" void CombatPathingGoalPolicyFindCover_SaveGame(const void* goal, BGSSaveGameBuffer* buf);
-extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, BGSSaveGameBuffer* buf);
-
-struct SaveWrapper {
-    struct Vtbl {
-        void* f[12];
-        void (*DoWritePathingRequest)(SaveWrapper*, const BSTSmartPointer<BSPathingRequest>&);
-    };
-    Vtbl* vtbl;
-    BGSSaveGameBuffer* buf;
-    __forceinline SaveWrapper(BGSSaveGameBuffer* b) { PathingStreamSaveGame_ctor(this, b); }
-    __forceinline ~SaveWrapper() { PathingStreamSaveGame_dtor(this); }
-};
-
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    uint8_t base[0x10];
-    float dist;
-    uint32_t unk14;
-    __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
-        CombatPathingGoalPolicyFindCover_SaveGame(base, buf);
-        buf->WriteFloat(dist);
-    }
-};
-
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t base[0x18];
-    __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
-        CombatPathingSearchPolicyStandard_SaveGame(base, buf);
-    }
-};
-
-template <class GoalT, class SearchT>
-class CombatPathRequestGeneric {
-public:
-    BSPathingRequest* pRequest;
-    GoalT goalPolicy;
-    SearchT searchPolicy;
-
-    void LocalSaveGame(BGSSaveGameBuffer* buf) const;
-};
-
-template <>
-void CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::LocalSaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
-    {
-        SaveWrapper w(apSaveGameBuffer);
-        w.vtbl->DoWritePathingRequest(&w, BSTSmartPointer<BSPathingRequest>(pRequest));
-    }
-    goalPolicy.SaveGame(apSaveGameBuffer);
-    searchPolicy.SaveGame(apSaveGameBuffer);
-}
-}   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindFlankCover
-
 // @f4 0x1411d6720  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindFlankCover {
 template <int IndexBits, int AgeBits>
@@ -5964,7 +5664,6 @@ public:
     virtual void DeleteThis();
     long m_uiRefCount;
 };
-
 
 struct BSIntrusiveRefCounted
 {
@@ -6061,7 +5760,6 @@ public:
     }
 };
 
-
 template<class T>
 class CombatHandlePtr
 {
@@ -6140,7 +5838,6 @@ public:
             DeleteThis();
     }
 };
-
 
 // src: PC_PDB_2019 (Actor: a handle-reachable reference, its BSHandleRefObject at 0x20)
 class Actor

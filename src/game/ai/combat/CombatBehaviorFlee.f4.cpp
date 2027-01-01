@@ -68,11 +68,7 @@
 // @f4 0x14113a6e0  game/ai/combat/CombatBehaviorFlee.cpp:138
 namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
 
-
-
-
 enum PROCESS_TYPE { kHigh }; // high process level is zero
-
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -311,7 +307,6 @@ public:
     CombatController* pCombatController;
 };
 
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -374,7 +369,6 @@ namespace ns_CombatBehaviorContextFlee_AddFleeAvoidNodes {
 // The avoid node lives at function scope (its address escapes to AddAvoidNode every iteration), which gives the
 // game's load/store interleave of the node fields; Set is a stand-in name for the field writes.
 
-
 class BSHandleRefObject : public NiRefObject
 {
 public:
@@ -386,8 +380,6 @@ public:
 	}
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
-
-
 
 class TESObjectREFR : public TESForm
 {
@@ -404,7 +396,6 @@ public:
 	uint8_t pad30[0xd0 - 0x30];
 	struct { NiPoint3 location; } data;
 };
-
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -545,8 +536,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-
-
 extern const float fCombatFleeTargetGatherRadius_uValue_str;
 extern const float fCombatFleeTargetAvoidRadius_uValue_str;
 
@@ -679,7 +668,6 @@ public:
 	uint8_t pad08[0x18];
 };
 
-
 class TESObjectREFR : public TESForm
 {
 public:
@@ -697,7 +685,6 @@ public:
 	bool DoesSwim() const;   // a flag of the actor's race/process data (unbound in the map)
 	float GetRadius() const;
 };
-
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -917,7 +904,6 @@ public:
 	bool GetResult(NiPointer<CombatCoverLocation>& arspLocation);
 };
 
-
 class CombatEnterCoverPathController : public CombatPathController
 {
 public:
@@ -1031,7 +1017,6 @@ public:
 	NiPointer<CombatDisableAimController> spAimController;
 };
 
-
 class BSAutoReadLock
 {
 public:
@@ -1040,7 +1025,6 @@ public:
 
 	BSReadWriteLock* pLock;
 };
-
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy
@@ -1159,7 +1143,6 @@ struct VisitReferenceHandle
 {
 	const FleeToAllyVisitor* arFunctor;
 };
-
 
 class CombatBehaviorFleeToAlly : public CombatBehaviorFleeBase
 {
@@ -1283,7 +1266,6 @@ public:
     T* m_pObject;
 };
 
-
 class Actor {
 public:
     bool DoesSwim();
@@ -1318,7 +1300,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -1612,13 +1593,10 @@ void CombatBehaviorFleeToCover::Enter()
 namespace ns_CombatBehaviorFleeToCover_Update {
 class TESObjectWEAP;
 
-
-
 enum ATTACK_STATE_ENUM
 {
 	ATTACK_STATE_2 = 2
 };
-
 
 template <class T>
 class NiPointer
@@ -1685,7 +1663,6 @@ struct BSHandleEntry
 };
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
 
 // A cached raw pointer, or (when there is none) the handle to resolve; stand-in name.
 template <class T>
@@ -1933,7 +1910,6 @@ public:
 	NiPointer<CombatCoverSearchResult> spCoverSearchResult;
 };
 
-
 // src: PC_PDB_2019 0x14113bcc0
 void CombatBehaviorFleeToCover::Update()
 {
@@ -1981,7 +1957,6 @@ public:
 
     Handle m_handle;
 };
-
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by BSScopedHandleRef below.
@@ -2253,9 +2228,6 @@ void CombatBehaviorPanic::Enter()
 
 // @f4 0x14113c590  game/ai/combat/CombatBehaviorFlee.cpp:585
 namespace ns_CombatBehaviorPanic_Update {
-
-
-
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -2756,7 +2728,6 @@ public:
     virtual void DrawWeaponMagicHands(bool abDraw);  // slot 0x648
 };
 
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -3043,8 +3014,6 @@ public:
     static bool Execute(Actor*, ANIM, ActionInput::Data);
 };
 
-
-
 template <class Context>
 class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, CombatBehaviorAction>
 {
@@ -3123,7 +3092,6 @@ public:
 	BGSWorldLocation GetWorldLocation() const;
 };
 
-
 enum ATTACK_STATE_ENUM
 {
 	ATTACK_STATE_2 = 2
@@ -3138,7 +3106,6 @@ public:
 	uint8_t pad30[0x2d0 - 0x30];
 	uint32_t m_uFlags;
 };
-
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -3231,7 +3198,6 @@ struct ActorSmartPtr
 	}
 	operator T*() const { return pObject; }
 };
-
 
 extern float AITimer_fTimer;
 
@@ -3569,7 +3535,6 @@ struct SettingFunctionRandomConditionalNode : CombatBehaviorTreeNode
 	bool m_flag40;                             // 40
 };
 
-
 struct TreeBuilder;
 
 // The value returned: what CombatBehaviorTree_AddNode makes of the node's name and the builder.
@@ -3663,7 +3628,6 @@ class CombatBehaviorContextFlee;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFlee, CombatBehaviorContextBase> FleeBlackboard;
 
-
 // The singleton holding the flee blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
 class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<FleeBlackboard> > {
@@ -3673,7 +3637,6 @@ public:
     static CombatStaticBlackboardMemberArray<FleeBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee();
     static CombatStaticBlackboardMemberArray<FleeBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee(); }
 };
-
 
 // The context flee behaviors run in.  src: RTTI
 class CombatBehaviorContextFlee : public CombatStaticBlackboard<FleeBlackboard> {
@@ -4061,7 +4024,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-
 // Struct name is a guess: one slot of the handle table.
 struct HandleEntry
 {
@@ -4248,99 +4210,6 @@ CombatPathingSearchArea::CombatPathingSearchArea(const SearchCells& arShape) {
 }
 }   // namespace ns_CombatPathingSearchArea_ctor_CombatMathUtilities
 
-// @f4 0x141147d20  game/ai/combat/CombatPath.inl:120
-namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlee {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
-
-// Reference-counted object (count at 0x08), released through its first virtual function.
-class BSPathingRequest {
-public:
-    virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
-
-    // Drops one reference; the last one releases the object.
-    void DecRef()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
-            Unk00(1);
-    }
-
-    uint32_t uiRefCount;                 // 0x08  reference count
-};
-
-// Owning reference to a Shared.
-struct SharedRef {
-    SharedRef(BSPathingRequest* target) : object(target)
-    {
-        if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-    }
-    ~SharedRef()
-    {
-        if (object)
-            object->DecRef();
-    }
-
-    BSPathingRequest* object;
-};
-
-
-BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
-
-// Owning reference to a request; the last one destroys and frees it.
-struct BSTSmartPointer_BSPathingSolution {
-    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
-    {
-        if (pPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
-    }
-    ~BSTSmartPointer_BSPathingSolution()
-    {
-        BSPathingSolution* held = pPtr;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
-            BSPathingSolution_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(held), 0);
-        }
-    }
-
-    BSPathingSolution* pPtr;
-};
-
-// The object whose first field the request is made for.
-struct CombatPathRequest {
-    BSPathingRequest* spRequest;       // 0x00
-};
-
-struct Queue;
-
-extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
-bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const BSTSmartPointer_BSPathingSolution& request);
-
-// Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
-// both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFlee(CombatPathRequest* source, void* apPath)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
-}
-}   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlee
-
 // @f4 0x141147e90  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlee {
 extern int MemoryManager_Instance_uiinitFence;
@@ -4471,7 +4340,6 @@ class CombatBehaviorContextFlee;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFlee, CombatBehaviorContextBase> FleeBlackboard;
 
-
 // The singleton holding the flee blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
 class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<FleeBlackboard> > {
@@ -4481,7 +4349,6 @@ public:
     static CombatStaticBlackboardMemberArray<FleeBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee();
     static CombatStaticBlackboardMemberArray<FleeBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee(); }
 };
-
 
 // The context flee behaviors run in.  src: RTTI
 class CombatBehaviorContextFlee : public CombatStaticBlackboard<FleeBlackboard> {
@@ -4558,7 +4425,6 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorMoveToReference(CombatBeh
 // @f4 0x1411497e0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_Exit {
 
-
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
 public:
@@ -4612,14 +4478,12 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlee>::Exit(CombatBehaviorTh
 // @f4 0x14114c1f0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextFlee_LoadGame {
 
-
 template <class T>
 class CombatStaticBlackboard {
 public:
     CombatStaticBlackboard();
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
-
 
 class CombatRefBase {
 public:
@@ -4673,7 +4537,6 @@ public:
     }
 };
 
-
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4724,87 +4587,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlee>::LoadGame(
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextFlee_LoadGame
 
-// @f4 0x14114c810  game/ai/combat/CombatPath.inl:185
-namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlee {
-struct CombatPathingRequest;
-
-struct RefCountedVtable
-{
-    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
-};
-
-struct CombatPathingRequest
-{
-    const RefCountedVtable* vtable;
-    uint32_t uiRefCount;
-    uint32_t field_0c;
-};
-
-struct RefPtr
-{
-    CombatPathingRequest* object;
-
-    RefPtr() : object(0) {}
-    RefPtr(const RefPtr& other) : object(other.object)
-    {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        }
-    }
-    RefPtr& operator=(const RefPtr& other)
-    {
-        RefPtr copy(other);
-        CombatPathingRequest* previous = object;
-        if (previous != copy.object) {
-            object = copy.object;
-            copy.object = previous;
-        }
-        return *this;
-    }
-    ~RefPtr() { Release(object); }
-
-    static void Release(CombatPathingRequest* target)
-    {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
-            target->vtable->destroy(target, 1);
-        }
-    }
-};
-
-struct Source;
-
-struct SourceVtable
-{
-    void* reserved[13];
-    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
-};
-
-struct Source
-{
-    const SourceVtable* vtable;
-    uint8_t field_08[8];
-};
-
-extern void PathingStreamLoadGame_ctor(Source* source);
-extern void PathingStreamLoadGame_dtor(Source* source);
-
-struct PathingStreamLoadGame
-{
-    Source source;
-    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
-    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
-};
-
-// Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
-void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlee(RefPtr* destination)
-{
-    PathingStreamLoadGame stream;
-    RefPtr fetched;
-    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
-    *destination = fetched;
-}
-}   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlee
-
 // @f4 0x14114e2d0  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFlee {
 template <int IndexBits, int AgeBits>
@@ -4832,7 +4614,6 @@ public:
     virtual void DeleteThis();
     long m_uiRefCount;
 };
-
 
 struct BSIntrusiveRefCounted
 {
@@ -4928,7 +4709,6 @@ public:
         return aspObject != 0;
     }
 };
-
 
 template<class T>
 class CombatHandlePtr

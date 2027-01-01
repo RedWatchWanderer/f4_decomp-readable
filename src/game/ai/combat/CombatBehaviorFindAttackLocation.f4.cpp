@@ -309,7 +309,6 @@ enum COMBAT_STANCE : int;
 // The AI clock the timers are stamped from (a static member of AITimer; not in the shared symbol map).
 extern float AITimer_fTimer;
 
-
 // src: PC_PDB_2019 AITimeStamp
 class AITimeStamp
 {
@@ -340,7 +339,6 @@ public:
     template <class T>
     void Set(const CombatBlackboardKey<T>& arKey, const T& arValue);
 };
-
 
 // src: reasoned names (the flags this behavior reads); the rest of the layout is unknown
 class CombatState
@@ -820,7 +818,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-
 class TESObjectREFR : public TESForm
 {
 };
@@ -833,7 +830,6 @@ public:
 	uint8_t pad30[0xd0 - 0x30];
 	struct { NiPoint3 location; } data;
 };
-
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -985,9 +981,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-
-
 
 extern float AITimer_fTimer;
 extern const float fCombatFindAttackLocationCheckLOSUpdateTime_uValue_str;
@@ -1149,7 +1142,6 @@ class CombatBehaviorContextFindAttackLocation;
 // src: modding community (Buffout 4 PDB)
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFindAttackLocation, CombatBehaviorContextBase> ContextBlackboard;
-
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -1524,8 +1516,6 @@ public:
     Zero_ field10; char pad14[0x0C]; Range2_b r20; float f28; float f2c; void* field30; int field38;
 };
 
-
-
 template <class Goal, class Search>
 class CombatPathRequestGeneric {
 public:
@@ -1542,8 +1532,6 @@ public:
     float radius;
 };
 
-
-
 template <class Base, class Request, class Destination>
 class CombatPathT : public Base, public Request, public Destination {
 public:
@@ -1557,103 +1545,6 @@ CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAtta
 {
 }
 }   // namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_8
-
-// @f4 0x141110d50  game/ai/combat/CombatPath.inl:120
-namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
-
-// Reference-counted object (count at 0x08), released through its first virtual function.
-class BSPathingRequest {
-public:
-    virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
-
-    // Drops one reference; the last one releases the object.
-    void DecRef()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
-            Unk00(1);
-    }
-
-    uint32_t uiRefCount;                 // 0x08  reference count
-};
-
-// Owning reference to a Shared.
-struct SharedRef {
-    SharedRef(BSPathingRequest* target) : object(target)
-    {
-        if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-    }
-    ~SharedRef()
-    {
-        if (object)
-            object->DecRef();
-    }
-
-    BSPathingRequest* object;
-};
-
-// The 0xB0-byte request object, reference counted at 0x00.
-struct BSPathingSolution {
-    uint32_t uiRefCount;                 // 0x00  reference count
-};
-
-BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
-
-// Owning reference to a request; the last one destroys and frees it.
-struct BSTSmartPointer_BSPathingSolution {
-    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
-    {
-        if (pPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
-    }
-    ~BSTSmartPointer_BSPathingSolution()
-    {
-        BSPathingSolution* held = pPtr;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
-            BSPathingSolution_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(held), 0);
-        }
-    }
-
-    BSPathingSolution* pPtr;
-};
-
-// The object whose first field the request is made for.
-struct CombatPathRequest {
-    BSPathingRequest* spRequest;       // 0x00
-};
-
-struct Queue;
-
-extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
-bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const BSTSmartPointer_BSPathingSolution& request);
-
-// Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
-// both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation(CombatPathRequest* source, void* apPath)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
-}
-}   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141110ec0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation {
@@ -1811,7 +1702,6 @@ class CombatBehaviorContextFindAttackLocation;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFindAttackLocation, CombatBehaviorContextBase> ContextBlackboard;
 
-
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
 class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> > {
@@ -1883,7 +1773,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation
 // @f4 0x141112230  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Exit {
 
-
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
 public:
@@ -1936,7 +1825,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::Exit(Co
 
 // @f4 0x1411122d0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindLateralAttackLocation {
-
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -1991,14 +1879,12 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::
 // @f4 0x141114830  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFindAttackLocation {
 
-
 template <class T>
 class CombatStaticBlackboard {
 public:
     CombatStaticBlackboard();
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
-
 
 class CombatRefBase {
 public:
@@ -2051,7 +1937,6 @@ public:
         reinterpret_cast<CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFindAttackLocation, CombatBehaviorContextBase> >*>(this)->LoadGame(apBuffer);
     }
 };
-
 
 class CombatBehaviorThread {
 public:
@@ -2109,9 +1994,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAllyAtt
 // A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
-
-
-
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -2247,9 +2129,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindHoldPos
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-
-
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -2377,210 +2256,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocati
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindHoldPositionAttackLocation
 
-// @f4 0x141114b40  game/ai/combat/CombatPath.inl:185
-namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation {
-struct CombatPathingRequest;
-
-struct RefCountedVtable
-{
-    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
-};
-
-struct CombatPathingRequest
-{
-    const RefCountedVtable* vtable;
-    uint32_t uiRefCount;
-    uint32_t field_0c;
-};
-
-struct RefPtr
-{
-    CombatPathingRequest* object;
-
-    RefPtr() : object(0) {}
-    RefPtr(const RefPtr& other) : object(other.object)
-    {
-        if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
-        }
-    }
-    RefPtr& operator=(const RefPtr& other)
-    {
-        RefPtr copy(other);
-        CombatPathingRequest* previous = object;
-        if (previous != copy.object) {
-            object = copy.object;
-            copy.object = previous;
-        }
-        return *this;
-    }
-    ~RefPtr() { Release(object); }
-
-    static void Release(CombatPathingRequest* target)
-    {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
-            target->vtable->destroy(target, 1);
-        }
-    }
-};
-
-struct Source;
-
-struct SourceVtable
-{
-    void* reserved[13];
-    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
-};
-
-struct Source
-{
-    const SourceVtable* vtable;
-    uint8_t field_08[8];
-};
-
-extern void PathingStreamLoadGame_ctor(Source* source);
-extern void PathingStreamLoadGame_dtor(Source* source);
-
-struct PathingStreamLoadGame
-{
-    Source source;
-    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
-    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
-};
-
-// Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
-void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(RefPtr* destination)
-{
-    PathingStreamLoadGame stream;
-    RefPtr fetched;
-    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
-    *destination = fetched;
-}
-}   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation
-
-// @f4 0x141115bc0  game/ai/combat/CombatPath.inl:196
-namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation {
-class BSPathingRequest
-{
-public:
-	virtual void DeletingDestructor(uint32_t a_flags);  // 00
-
-	void IncRef() { _InterlockedIncrement(&uiRefCount); }
-	void DecRef()
-	{
-		if (_InterlockedDecrement(&uiRefCount) == 0)
-			DeletingDestructor(1);
-	}
-
-	long uiRefCount;  // 08
-};
-
-template <class T>
-class BSTSmartPointer
-{
-public:
-	template <class U>
-	BSTSmartPointer(const BSTSmartPointer<U>& a_rhs) : ptr(a_rhs.ptr)
-	{
-		if (ptr)
-			ptr->IncRef();
-	}
-	~BSTSmartPointer()
-	{
-		if (ptr)
-			ptr->DecRef();
-	}
-
-	T* ptr;
-};
-
-class SavedObject : public BSPathingRequest
-{
-};
-
-struct BGSSaveGameBuffer;
-
-// Stream that writes pathing objects into a save.  src: RTTI (PathingStreamSaveGame)
-class PathingStreamSaveGame
-{
-public:
-	void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* a_buffer) throw();  // construct
-	void PathingStreamSaveGame_dtor() throw();  // destruct
-
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void DoWriteNumericID();
-	virtual void Visit(const BSTSmartPointer<BSPathingRequest>& a_object);  // 60
-
-	BGSSaveGameBuffer* apSaveGameBuffer;  // 08
-};
-
-// Raw stack space the stream is constructed in: its constructor (0x140f3fe10) and destructor (0x140f3fe30) are not
-// in the shared symbol map yet, so they are called by placeholder on this storage.
-struct PathingStreamStorage
-{
-	uint64_t raw[2];
-};
-
-struct BGSSaveGameBuffer
-{
-	void CombatObjectT_Save_CombatObject(void* a_value);
-};
-
-struct CombatRange
-{
-	void CombatRange_SaveGame(BGSSaveGameBuffer* a_buffer);
-};
-
-struct CombatPathingSearchPolicyStandard
-{
-	void CombatPathingSearchPolicyStandard_SaveGame(BGSSaveGameBuffer* a_buffer);
-};
-
-// src: reasoned - saves the record: its object through a visitor, then its fields.
-struct CombatPathRequestGeneric
-{
-	void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(BGSSaveGameBuffer* a_buffer);
-
-	BSTSmartPointer<SavedObject> spRequest;  // 00
-	uint64_t                     GoalData_pSearch;   // 08
-	uint64_t                     GoalData_Goal_pNavMesh;   // 10
-	uint64_t                     unk18;   // 18
-	uint64_t                     unk20;   // 20
-	uint64_t                     unk28;   // 28
-	void*                        GoalData_spAimController;   // 30
-	CombatRange                   fieldA;  // 38
-	uint8_t                      pad39[7];
-	CombatRange                   fieldB;  // 40
-	uint8_t                      pad41[0x5F];
-	CombatPathingSearchPolicyStandard                   block;   // A0
-};
-
-void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(BGSSaveGameBuffer* apSaveGameBuffer)
-{
-	{
-		PathingStreamStorage storage;
-		PathingStreamSaveGame* stream = reinterpret_cast<PathingStreamSaveGame*>(&storage);
-		stream->PathingStreamSaveGame_ctor(apSaveGameBuffer);
-		stream->Visit(spRequest);
-		stream->PathingStreamSaveGame_dtor();
-	}
-	apSaveGameBuffer->CombatObjectT_Save_CombatObject(GoalData_spAimController);
-	fieldA.CombatRange_SaveGame(apSaveGameBuffer);
-	fieldB.CombatRange_SaveGame(apSaveGameBuffer);
-	block.CombatPathingSearchPolicyStandard_SaveGame(apSaveGameBuffer);
-}
-}   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation
-
 // @f4 0x141116ce0  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindAttackLocation {
 template <int IndexBits, int AgeBits>
@@ -2608,7 +2283,6 @@ public:
     virtual void DeleteThis();
     long m_uiRefCount;
 };
-
 
 struct BSIntrusiveRefCounted
 {
@@ -2704,7 +2378,6 @@ public:
         return aspObject != 0;
     }
 };
-
 
 template<class T>
 class CombatHandlePtr

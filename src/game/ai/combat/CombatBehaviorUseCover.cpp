@@ -228,7 +228,6 @@ struct AITimeStamp
     float fTime;
 };
 
-
 // src: PC_PDB_2019 0x1411b9c60
 struct CombatBehaviorContextCover : CombatStaticBlackboard_ctor_CombatBehaviorContextCover_
 {
@@ -367,7 +366,6 @@ enum ACTOR_STANCE
     STANCE_COVER_LOW = 3,
     STANCE_COVER_HIGH = 5
 };
-
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR
@@ -584,7 +582,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 // src: reasoned name (the zero point)
 extern const NiPoint3 NiPoint3_ZERO;
-
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
 class AITimeStamp
@@ -830,7 +827,6 @@ public:
   bool IsPointInAimCone(const NiPoint3 &, float) const;
 };
 
-
 struct CombatState {
   char targetState[0x22];
   bool bTargetKnown;
@@ -1049,7 +1045,6 @@ typedef BSPointerHandle<Actor> ActorHandle;
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-
 enum ACTOR_STANCE { STANCE_COVER_VERY_LOW = 2, STANCE_COVER_LOW = 3 };
 
 class Actor {
@@ -1176,7 +1171,6 @@ public:
     T* m_pObject;
 };
 
-
 class CombatBehaviorContextCover {
 public:
     bool StartAttackFromCover();
@@ -1244,7 +1238,6 @@ public:
     Handle kHandle;
 };
 
-
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1252,7 +1245,6 @@ class BSPointerHandleManagerInterface
 public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
-
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
 
@@ -1348,7 +1340,6 @@ public:
 private:
     float fTimeStamp;
 };
-
 
 template <class T> class NiPointer {
 public:
@@ -1524,10 +1515,7 @@ extern "C" void CombatBehaviorContextCover_SaveGame(CombatBehaviorContextCover* 
 // @f4 0x1411bc7b0  game/ai/combat/CombatBehaviorUseCover.cpp:907
 namespace ns_CombatBehaviorContextCover_LoadGame {
 
-
 class BGSSaveGameBuffer;
-
-
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -1559,11 +1547,6 @@ class CombatCoverLocation : public CombatObject {
 // src: PC_PDB_2019 (CombatSuppressiveFireBehavior)
 class CombatSuppressiveFireBehavior : public CombatSharedObject {
 };
-
-
-
-
-
 
 // The blackboard members of a context.  src: PC_PDB_2019 CombatStaticBlackboard
 template <class Base>
@@ -1638,7 +1621,6 @@ class CombatSuppressiveFireBehavior : public NiRefObject {};
 
 extern float AITimer_fTimer;
 
-
 class AITimeStamp
 {
 public:
@@ -1670,7 +1652,6 @@ struct BSTTuple
 };
 
 class CombatBehaviorTreeNode;
-
 
 struct StackFrameArray
 {
@@ -2100,7 +2081,6 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-
 class NiRefObject {
 public:
     virtual void FUN_slot0();
@@ -2144,7 +2124,6 @@ namespace ns_CombatBehaviorCoverRush_StartPath {
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-
 struct CombatController;
 extern "C" void CombatController_ClearStance(CombatController* pController);
 
@@ -2152,7 +2131,6 @@ class CombatCoverLocation : public NiRefObject {
 public:
     void UnreserveCoverLocation();
 };
-
 
 struct AITimeStamp {
     float fTimeStamp;
@@ -2348,7 +2326,6 @@ public:
 	T* m_pObject;
 };
 
-
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
 
@@ -2384,7 +2361,6 @@ namespace ns_CombatBehaviorCoverPairedRush_StartPath {
 
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
-
 
 struct CombatController;
 extern "C" void CombatController_ClearStance(CombatController* pController);
@@ -2571,7 +2547,6 @@ void CombatBehaviorCoverRush::CombatBehaviorCoverPairedRush_StartPath() {
 // @f4 0x1411c08d0  game/ai/combat/CombatBehaviorUseCover.cpp:1764
 namespace ns_CombatBehaviorChangeCoverPosition_Exit {
 
-
 template <class T1, class T2>
 struct BSTTuple {
     T1 first;
@@ -2597,7 +2572,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->GetBuffer())[auiIndex]; }
 };
 
-
 // The behavior stack: object storage plus the (node, storage offset) entry of each running node.
 class CombatBehaviorStack {
 public:
@@ -2616,7 +2590,6 @@ public:
     CombatBehaviorStack* pStack;    // +0x00
     uint32_t uiIndex;               // +0x08
 };
-
 
 class CombatBehaviorThread : public CombatBehaviorStack {
 public:
@@ -2646,7 +2619,6 @@ class CombatSuppressiveFireBehavior;
 
 // The AI clock the timers measure against (bss, runtime-updated).
 extern float AITimer_fTimer;
-
 
 class AITimeStamp {
 public:
@@ -2753,7 +2725,6 @@ inline long AtomicDecrement(volatile long* value)
     long count = _InterlockedDecrement(value);
     return count;
 }
-
 
 class NiRefObject {
 public:
@@ -2965,7 +2936,6 @@ public:
 	T* m_pObject;
 };
 
-
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_pair, void* a_source);
 
@@ -3003,7 +2973,6 @@ namespace ns_CombatBehaviorBlindFireFromCover_Enter {
 // src: PC_PDB_2019 0x1411c1690
 // void CombatBehaviorBlindFireFromCover::Enter() (Game/AI/Combat/CombatBehaviorUseCover.cpp): clears one of the
 // thread's current combat attacker's state bits and starts the behavior's two timers from their globals.
-
 
 // src: RTTI (Actor; its BSHandleRefObject base sits at +0x20)
 class Actor
@@ -3341,14 +3310,12 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-
 struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
     volatile long refCount;
 };
-
 
 void AITimer_LoadGame(void* self) throw();
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* s) throw();
@@ -4012,7 +3979,6 @@ extern "C" float GetAngleDelta_BGSProcedureActivate(float angleA, float angleB);
 // The two limits multiplied into the comparison threshold.  src: reasoned name
 extern "C" const float fCombatCoverFlankTargetAimAngle_uValue_str;
 extern "C" const float DEG_1_CombatBehaviorUseCover;
-
 
 // The placed object the test runs against.  src: reasoned name
 struct CombatCoverSearch {
@@ -4794,7 +4760,6 @@ struct CombatBehaviorStackFrameArray : BSTSmallArrayHeapAllocator<16 * sizeof(Co
         return (capacity & 0x80000000) ? reinterpret_cast<const CombatBehaviorStackFrame*>(local) : static_cast<const CombatBehaviorStackFrame*>(heap);
     }
 };
-
 
 class CombatBehaviorThread
 {
@@ -6271,8 +6236,6 @@ struct CombatGroup
 	uint32_t MemberArray_iSize; // 0x30
 };
 
-
-
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover flags);
 bool TESObjectREFR_IsCellAttached(Actor* source);
@@ -6602,7 +6565,6 @@ struct StackObj20
     void* m28; // +0x28
     void* m30; // +0x30
 };
-
 
 void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover(float, void*, void*, void*);
 
@@ -7313,7 +7275,6 @@ struct NewObj {
     uint64_t b;
 };
 
-
 struct Src {
     uint64_t Value_Function;
     uint64_t Value_Data1;
@@ -7321,7 +7282,6 @@ struct Src {
     // src: reasoned name
     void* CreateClone();
 };
-
 
 // Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
 void* Src::CreateClone()
@@ -7742,7 +7702,6 @@ inline long AtomicDecrement(volatile long* value)
     long count = _InterlockedDecrement(value);
     return count;
 }
-
 
 struct NiRefObject
 {
@@ -8956,7 +8915,6 @@ namespace BSRandom {
 namespace BSTArrayInternal {
     void SwapElements(void* apFirst, void* apSecond, void* apTemp, uint32_t auiItemSize);
 }
-
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
@@ -10413,7 +10371,6 @@ public:
 
 extern unsigned int CombatEventT_CombatActorHitEvent_uiEventID;  // CombatActorHitEvent's combat event ID
 
-
 template <class Behavior, class Event>
 class CombatBehaviorEventSink
 {
@@ -10422,7 +10379,6 @@ public:
 
     static void EvalBehaviorFunction(const CombatPtr& arPtr, const Event& arEvent);
 };
-
 
 class CombatBehaviorCover
 {
@@ -11714,494 +11670,6 @@ CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingG
 }
 }   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411ca6f0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorUseCover {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
-        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover
-
-// @f4 0x1411ca790  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_2 {
-struct CombatPathT
-{
-	void** pVtable;
-	char pad08[0xc8];
-	unsigned __int64 spRequest;
-	unsigned __int64 GoalData_pSearch;
-	unsigned __int64 GoalData_spCoverSearch;
-	char pade8[0x8];
-	unsigned __int64 SearchData_pSearch;
-	unsigned __int64 SearchData_pRequest;
-	unsigned int u100;
-	unsigned char SearchData_bCanFloat;
-};
-void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(CombatPathT* apThis);
-extern void* CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover[];
-
-CombatPathT* CombatPathT_ctor_CombatBehaviorUseCover_2(CombatPathT* apThis)
-{
-	CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(apThis);
-	apThis->spRequest = 0;
-	apThis->GoalData_pSearch = 0;
-	apThis->GoalData_spCoverSearch = 0;
-	apThis->SearchData_pSearch = 0;
-	apThis->SearchData_pRequest = 0;
-	apThis->SearchData_bCanFloat = 0;
-	apThis->u100 = 0x10000;
-	apThis->pVtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-	return apThis;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_2
-
-// @f4 0x1411ca7f0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_3 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathingRequest;
-class CombatPathRequestFlight {
-public:
-    CombatPathingRequest* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
-        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_3
-
-// @f4 0x1411ca890  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_4 {
-struct CombatPathT
-{
-	void** pVtable;
-	char pad08[0x90];
-	unsigned __int64 spRequest;
-	unsigned __int64 GoalData_pSearch;
-	unsigned __int64 GoalData_spCoverSearch;
-	char padb0[0x8];
-	unsigned __int64 SearchData_pSearch;
-	unsigned __int64 SearchData_pRequest;
-	unsigned int uc8;
-	unsigned char SearchData_bCanFloat;
-};
-void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(CombatPathT* apThis);
-extern void* CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover[];
-
-CombatPathT* CombatPathT_ctor_CombatBehaviorUseCover_4(CombatPathT* apThis)
-{
-	CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(apThis);
-	apThis->spRequest = 0;
-	apThis->GoalData_pSearch = 0;
-	apThis->GoalData_spCoverSearch = 0;
-	apThis->SearchData_pSearch = 0;
-	apThis->SearchData_pRequest = 0;
-	apThis->SearchData_bCanFloat = 0;
-	apThis->uc8 = 0x10000;
-	apThis->pVtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-	return apThis;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_4
-
-// @f4 0x1411ca8f0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_5 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathingRequest;
-class CombatPathRequestFlight {
-public:
-    CombatPathingRequest* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
-        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_5
-
-// @f4 0x1411ca990  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_6 {
-struct CombatPathT
-{
-	void** pVtable;
-	char pad08[0x70];
-	unsigned __int64 spRequest;
-	unsigned __int64 GoalData_pSearch;
-	unsigned __int64 GoalData_spCoverSearch;
-	char pad90[0x8];
-	unsigned __int64 SearchData_pSearch;
-	unsigned __int64 SearchData_pRequest;
-	unsigned int ua8;
-	unsigned char SearchData_bCanFloat;
-};
-void CombatCoveredPath_ctor(CombatPathT* apThis);
-extern void* CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover[];
-
-CombatPathT* CombatPathT_ctor_CombatBehaviorUseCover_6(CombatPathT* apThis)
-{
-	CombatCoveredPath_ctor(apThis);
-	apThis->spRequest = 0;
-	apThis->GoalData_pSearch = 0;
-	apThis->GoalData_spCoverSearch = 0;
-	apThis->SearchData_pSearch = 0;
-	apThis->SearchData_pRequest = 0;
-	apThis->SearchData_bCanFloat = 0;
-	apThis->ua8 = 0x10000;
-	apThis->pVtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-	return apThis;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_6
-
-// @f4 0x1411ca9f0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathingRequest;
-class CombatPathRequestFlight {
-public:
-    CombatPathingRequest* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
-        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411caaf0  game/ai/combat/combatpathingrequestgeneric.h:59
-namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover {
-extern "C" void CombatPathingRequest_ctor(void* self);
-extern "C" uint8_t CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindFlankCover[];
-
-class CombatNavmeshSearch;
-struct CombatPathingGoalPolicyFindFlankCover {
-    CombatNavmeshSearch* pSearch;
-    RefCounted* spCoverSearch;
-    uint32_t fThreatHeading;
-    uint32_t unk14;
-};
-
-class CombatPathingRequest;
-struct CombatPathingSearchPolicyStandard {
-    CombatNavmeshSearch* pSearch;
-    CombatPathingRequest* pRequest;
-    void* ptr10;
-};
-
-struct CombatPathingRequestGeneric {
-    uint8_t unk00[0x168];
-    void* GoalData_pSearch;
-    RefCounted* GoalData_spCoverSearch;
-    uint32_t GoalData_fThreatHeading;
-    uint32_t unk17c;
-    void* SearchData_pSearch;
-    void* SearchData_pRequest;
-    void* field_190;
-};
-
-extern "C" CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover(CombatPathingRequestGeneric* self, CombatPathingGoalPolicyFindFlankCover* arGoalPolicy, CombatPathingSearchPolicyStandard* arSearchPolicy)
-{
-    CombatPathingRequest_ctor(self);
-    *reinterpret_cast<void**>(self) = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindFlankCover;
-    self->GoalData_pSearch = arGoalPolicy->pSearch;
-    self->GoalData_spCoverSearch = arGoalPolicy->spCoverSearch;
-    RefCounted* p = arGoalPolicy->spCoverSearch;
-    if (p != nullptr) {
-        _InterlockedIncrement(&p->refCount);
-    }
-    self->GoalData_spCoverSearch = p;
-    self->GoalData_fThreatHeading = arGoalPolicy->fThreatHeading;
-    self->SearchData_pSearch = arSearchPolicy->pSearch;
-    self->SearchData_pRequest = arSearchPolicy->pRequest;
-    self->field_190 = arSearchPolicy->ptr10;
-    return self;
-}
-}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover
-
-// @f4 0x1411cab80  game/ai/combat/combatpathingrequestgeneric.h:58
-namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover_2 {
-extern char CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindFlankCover;      // ??_7?$CombatPathingRequestGeneric@...@@6B@
-extern void CombatPathingRequest_ctor(void*);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class CombatPathingRequestGeneric {
-public:
-    void* vtbl;                 // +0x00
-    char pad1[0x160];           // Q4 debt
-    uint64_t GoalData_pSearch;              // +0x168 zeroed
-    uint64_t GoalData_spCoverSearch;              // +0x170 zeroed
-    char pad2[8];               // Q4 debt (+0x178 untouched)
-    uint64_t SearchData_pSearch;              // +0x180 zeroed
-    uint64_t SearchData_pRequest;              // +0x188 zeroed
-    volatile uint32_t f190;              // +0x190 = 0x10000
-    volatile uint8_t SearchData_bCanFloat;               // +0x194 zeroed
-
-    CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover_2();
-};
-
-CombatPathingRequestGeneric* CombatPathingRequestGeneric::CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover_2()
-{
-    CombatPathingRequest_ctor(this);
-    vtbl = &CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindFlankCover;
-    GoalData_pSearch = 0;
-    GoalData_spCoverSearch = 0;
-    SearchData_pSearch = 0;
-    SearchData_pRequest = 0;
-    SearchData_bCanFloat = 0;
-    f190 = 0x10000;
-    return this;
-}
-}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover_2
-
 // @f4 0x1411cabd0  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextCover {
 // src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
@@ -12788,308 +12256,6 @@ void CombatPathRequestGeneric::CombatPathRequestGeneric_dtor_CombatPathingGoalPo
 }
 }   // namespace ns_CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411cb820  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindFlankCover releases the one at +0x10 first.
-// src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-
-// A combat path (shared covered path, flank-cover request): the shared-path base part (torn down by CombatSharedPathT_CombatCoveredPath_dtor)
-// up to +0xd0, then two reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, unk40, spCoveredPath, spCoverLocation;  // 18-57
-	uint64_t spCoverSearchResult, spAimController, spSuppressiveFireBehavior, CoverTimer, spPath, spMeetPartnerPath, spPartnerPath, spPartnerFollowPath;  // 58-97
-	uint64_t spMovementRequest, PartnerArray_pBuffer, unkA8, unkB0, unkB8, UpdateTimer, unkC8;         // 98-CF
-	NiPointer<CombatPathingRequest> m_request;  // D0
-	uint64_t                    GoalData_pSearch;      // D8
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // E0
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatCoveredPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0xe0 and +0xd0, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover()
-{
-	m_vtable = &CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	CombatSharedPathT_CombatCoveredPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cb890  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindFlankCover releases the one at +0x10 first.
-// src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-
-// A combat path (shared path, flank-cover request): the shared-path base part (torn down by CombatSharedPathT_CombatPath_dtor_CombatPath)
-// up to +0x98, then two reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, spPath, spMeetPartnerPath, spPartnerPath;  // 18-57
-	uint64_t spPartnerFollowPath, spMovementRequest, PartnerArray_pBuffer, unk70, unk78, unk80, UpdateTimer, unk90;  // 58-97
-	NiPointer<CombatPathingRequest> m_request;  // 98
-	uint64_t                    GoalData_pSearch;      // A0
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // A8
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatPath_dtor_CombatPath();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0xa8 and +0x98, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover()
-{
-	m_vtable = &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	CombatSharedPathT_CombatPath_dtor_CombatPath();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cb900  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindFlankCover releases the one at +0x10 first.
-// The base part's class: only its virtual destructor is used here.
-class CombatCoveredPath
-{
-public:
-	virtual ~CombatCoveredPath();
-};
-
-// src: RTTI (??_7?$CombatPathT@VCombatCoveredPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-
-// A combat path (covered path, flank-cover request): the CombatCoveredPath base part up to +0x78, then two
-// reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, unk40, spCoveredPath, spCoverLocation;  // 18-57
-	uint64_t spCoverSearchResult, spAimController, spSuppressiveFireBehavior, CoverTimer;                              // 58-77
-	NiPointer<CombatPathingRequest> m_request;  // 78
-	uint64_t                    GoalData_pSearch;      // 80
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // 88
-
-	void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover();
-	void CombatPath_Fail();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0x88 and +0x78, then the base part's destructor.
-void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover()
-{
-	m_vtable = &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	reinterpret_cast<CombatCoveredPath*>(this)->CombatCoveredPath::~CombatCoveredPath();
-}
-}   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cb970  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindFlankCover releases the one at +0x10 first.
-// src: RTTI (??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-
-// A combat path (plain path, flank-cover request): the path base part (torn down by CombatPath_dtor)
-// up to +0x40, then two reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38;                       // 18-3F
-	NiPointer<CombatPathingRequest> m_request;  // 40
-	uint64_t                    GoalData_pSearch;      // 48
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // 50
-
-	void CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFindFlankCover_CombatPathDestinationNone();
-	void CombatPath_Fail();
-	void CombatPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0x50 and +0x40, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFindFlankCover_CombatPathDestinationNone()
-{
-	m_vtable = &CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	CombatPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
 // @f4 0x1411cb9e0
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFindFlankCover {
 class NiRefObject
@@ -13635,7 +12801,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -13734,7 +12899,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14232,7 +13396,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16050,7 +15213,6 @@ struct CombatPath
     int m_uiRefCount; // +0x8
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -16219,7 +15381,6 @@ struct CombatPath
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -16860,7 +16021,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindFlankC
 
 // Private stand-ins until include/ has the types.
 
-
 // src: PDB 1.10.155 (members, the copy constructor, operator unsigned __int64)
 struct BSFastNavmeshTriHandle
 {
@@ -16889,7 +16049,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 
     NiPoint3 Location;  // 10
 };
-
 
 // src: PDB 1.10.155 (member, the constructor, operator char)
 template <class T>
@@ -16944,7 +16103,6 @@ public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 };
 
-
 // src: PDB 1.10.155 (members, CheckLocationPreferred; its body follows the game's own copy of it)
 class CombatPathingRequest
 {
@@ -16960,7 +16118,6 @@ public:
     NiPointer<CombatPathingSearchArea> spSearchArea;   // 158
     uint8_t unknown160[0x8];
 };
-
 
 template <class T, unsigned int Capacity>
 class BSTSmallArray;
@@ -17092,7 +16249,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindFlankC
 
 // Private stand-ins until include/ has the types.
 
-
 // src: PDB 1.10.155 (members, the copy constructor, operator unsigned __int64)
 struct BSFastNavmeshTriHandle
 {
@@ -17121,7 +16277,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 
     NiPoint3 Location;  // 10
 };
-
 
 // src: PDB 1.10.155 (member, the constructor, operator char)
 template <class T>
@@ -17176,7 +16331,6 @@ public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 };
 
-
 // src: PDB 1.10.155 (members, CheckLocationPreferred; its body follows the game's own copy of it)
 class CombatPathingRequest
 {
@@ -17192,7 +16346,6 @@ public:
     NiPointer<CombatPathingSearchArea> spSearchArea;   // 158
     uint8_t unknown160[0x8];
 };
-
 
 template <class T, unsigned int Capacity>
 class BSTSmallArray;
@@ -17394,51 +16547,6 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindFlankCover_Co
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x1411cf170  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-// src: reasoned name
-
-void* CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(void*, void*);
-
-void* CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
-{
-    return CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(rcx + 208, rcx);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cf180  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-// src: reasoned name
-
-void* CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(void*, void*);
-
-void* CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
-{
-    return CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(rcx + 152, rcx);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cf190  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-// src: reasoned name
-
-void* CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(void*, void*);
-
-void* CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(char* rcx)
-{
-    return CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(rcx + 120, rcx);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cf1a0  game/ai/combat/CombatPath.h:273
-namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-void CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(void *adjusted, void *original);
-
-void CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void *object) {
-  CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(static_cast<char *>(object) + 0x40, object);
-}
-}   // namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
 // @f4 0x1411cf1b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CombatConnectedCoverLocation {
 // BSTArray_Clear_CombatConnectedCoverLocation: empties a small array that has a block: frees the block when asked, and zeroes the count.
@@ -17506,243 +16614,6 @@ void BSTArray::BSTArray_Clear_CombatConnectedCoverLocation(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_CombatConnectedCoverLocation
 
-// @f4 0x1411cf1f0  game/ai/combat/CombatPath.h:295
-namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline void* Allocate(size_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-
-// Stand-in for CombatPathingRequest (src: RTTI); its constructor is CombatPathingRequest_ctor.
-class CombatPathingRequest
-{
-public:
-    CombatPathingRequest() throw();
-    virtual ~CombatPathingRequest();
-    virtual void Unk08();
-    virtual void CopyTo(CombatPathingRequest* other);
-
-    void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRef()
-    {
-        if (_InterlockedDecrement((long*)&uiRefCount) == 0)
-            delete this;
-    }
-
-    uint32_t uiRefCount;              // 0x08
-    char pad010[0x168 - 0x10];
-};
-
-// src: RTTI (class names)
-class CombatNavmeshSearch;
-class CombatCoverSearch;
-class CombatPathingGoalPolicyFindFlankCover
-{
-public:
-    CombatPathingGoalPolicyFindFlankCover() : a(0), b(0), c(0), d(0) {}
-
-    CombatNavmeshSearch* a;                        // 0x168
-    CombatCoverSearch* b;                        // 0x170
-    char pad178[8];
-    void* c;                        // 0x180
-    void* d;                        // 0x188
-};
-
-class CombatPathingSearchPolicyStandard
-{
-public:
-    CombatPathingSearchPolicyStandard() : flags(0x10000), flag(0) {}
-
-    uint32_t flags;                 // 0x190
-    uint8_t flag;                   // 0x194
-};
-
-// src: RTTI (vtable ??_7?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@6B@)
-template <class GoalPolicy, class SearchPolicy>
-class CombatPathingRequestGeneric : public CombatPathingRequest
-{
-public:
-    CombatPathingRequestGeneric() {}
-    virtual ~CombatPathingRequestGeneric();
-
-    static void* operator new(size_t size) { return Allocate(size); }
-
-    GoalPolicy goalPolicy;          // 0x168
-    SearchPolicy searchPolicy;      // 0x190
-};
-
-template <class T>
-class SmartPointer
-{
-public:
-    SmartPointer& operator=(T* const& object)
-    {
-        T* old = pointer;
-        if (object != old)
-        {
-            if (object)
-                object->IncRef();
-            pointer = object;
-            if (old)
-                old->DecRef();
-        }
-        return *this;
-    }
-
-    T* pointer;
-};
-
-typedef CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard> FlankRequest;
-
-// src: PC_PDB_2019 0x1411cf1f0
-template <class Request>
-class CombatPathRequest
-{
-public:
-    Request* CloneRequest();
-
-    SmartPointer<CombatPathingRequest> spRequest;
-};
-
-template <class Request>
-Request* CombatPathRequest<Request>::CloneRequest()
-{
-    Request* clone = new Request();
-    spRequest.pointer->CopyTo(clone);
-    spRequest = clone;
-    return (Request*)spRequest.pointer;
-}
-
-template FlankRequest* CombatPathRequest<FlankRequest>::CloneRequest();
-}   // namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cf2f0  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    unsigned char md0; // +0xd0
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(void*);
-
-void CombatPathT_CloneRequest_CombatBehaviorUseCover(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(&apArg1->md0);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover
-
-// @f4 0x1411cf300  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x98];
-    unsigned char m98; // +0x98
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(void*);
-
-void CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(&apArg1->m98);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cf310  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x78];
-    unsigned char m78; // +0x78
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(void*);
-
-void CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(&apArg1->m78);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cf320  game/ai/combat/CombatPath.h:277
-namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
-};
-
-void CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(void*);
-
-void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(Object* apArg1)
-{
-    CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindFlankCover(&apArg1->m40);
-}
-}   // namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411cf330  game/ai/combat/combatpathingrequestgeneric.inl:14
-namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindFlankCover {
-extern "C" void CombatPathingRequest_CopyTo(void* self, void* other);
-
-struct CombatPathingRequestGeneric {
-    uint8_t unk00[0x168];
-    void* GoalData_pSearch;
-    void* GoalData_spCoverSearch;
-    float GoalData_fThreatHeading;
-    uint8_t unk17c[4];
-    void* SearchData_pSearch;
-    void* SearchData_pRequest;
-    void* unk190;
-};
-
-struct RefCounted {
-    volatile long refCount;
-};
-
-extern "C" void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindFlankCover(CombatPathingRequestGeneric* self, CombatPathingRequestGeneric* apRequest)
-{
-    CombatPathingRequest_CopyTo(self, apRequest);
-    void* rax = self->GoalData_pSearch;
-    apRequest->GoalData_pSearch = rax;
-    std::atomic_signal_fence(std::memory_order_seq_cst);
-    void* rcx = apRequest->GoalData_spCoverSearch;
-    rax = self->GoalData_spCoverSearch;
-    if (rcx != rax) {
-        if (rax != nullptr) {
-            _InterlockedIncrement(&reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rax) + 8)->refCount);
-        }
-        apRequest->GoalData_spCoverSearch = rax;
-        if (rcx != nullptr) {
-            long v = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx) + 8)->refCount);
-            if (v == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rcx);
-            }
-        }
-    }
-    apRequest->GoalData_fThreatHeading = self->GoalData_fThreatHeading;
-    apRequest->SearchData_pSearch = self->SearchData_pSearch;
-    apRequest->SearchData_pRequest = self->SearchData_pRequest;
-    apRequest->unk190 = self->unk190;
-}
-}   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindFlankCover
-
 // @f4 0x1411cf470  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorUseCover {
 // src: RTTI. BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<
@@ -17779,7 +16650,6 @@ public:
     char unk08[0x98 - 0x08];
 };
 
-
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathRequestGeneric
@@ -17798,7 +16668,6 @@ public:
     uint16_t flagB;        // +32
     bool done;             // +34
 };
-
 
 class CombatObjectCreator
 {
@@ -18021,7 +16890,6 @@ public:
     virtual ~CombatChangePositionPathController();
 };
 
-
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
@@ -18199,55 +17067,3 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     return 0;
 }
 }   // namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFindFlankCover
-
-// @f4 0x1411d0010  game/ai/combat/CombatPath.h:478
-namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFindFlankCover {
-struct MemoryManager;
-struct RequestSource;
-struct RequestDestination;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct CombatPathingRequest
-{
-    virtual ~CombatPathingRequest();
-    long uiRefCount;
-};
-
-CombatPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover(void* storage, const RequestSource* source, const RequestDestination* destination);
-
-struct CombatPathRequestGeneric
-{
-    CombatPathingRequest* spRequest;
-    uint8_t GoalData[0x18];
-    uint64_t destinationState;
-
-    CombatPathingRequest* CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFindFlankCover();
-};
-
-CombatPathingRequest* CombatPathRequestGeneric::CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFindFlankCover()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x198, 0, false);
-    CombatPathingRequest* request = storage
-        ? CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover(storage, reinterpret_cast<const RequestSource*>(GoalData),
-                        reinterpret_cast<const RequestDestination*>(&destinationState))
-        : nullptr;
-
-    CombatPathingRequest* previous = spRequest;
-    if (request != previous)
-    {
-        if (request)
-            _InterlockedIncrement(&request->uiRefCount);
-        spRequest = request;
-        if (previous && !_InterlockedDecrement(&previous->uiRefCount))
-            delete previous;
-    }
-    return spRequest;
-}
-}   // namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFindFlankCover
