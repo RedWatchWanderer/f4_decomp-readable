@@ -29760,15 +29760,13 @@ void Actor_ClearCachedFactionFightReaction_bool(void* arg, bool flag);
 
 void Actor::RemoveEnemyFlagFromAllFactions()
 {
-    BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList);
-    while (pcrimelist != 0) {
+    for (BSSimpleList_Crime_ptr* pcrimelist = ExtraDataList_GetPlayerCrimeList(spExtraList); pcrimelist != 0; pcrimelist = pcrimelist->m_pkNext) {
         Crime* pcrime = pcrimelist->m_item;
         if (pcrime == 0)
             break;
         void* p = pcrime->pCrimeFaction;
         if (p != 0)
             TESFaction_SetPCAnEnemy(p, 0, 0);
-        pcrimelist = pcrimelist->m_pkNext;
     }
     uint32_t flags = uiFlags;
     if (((uint8_t)(flags >> 11) & 1) != 0)

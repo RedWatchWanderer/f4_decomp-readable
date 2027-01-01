@@ -4381,8 +4381,7 @@ void AIProcess::AIProcess_SortObjectListByDistance() {
         bool bSwappedItems = true;
         while (pFirst && bSwappedItems) {
             bSwappedItems = false;
-            BSSimpleList_ObjectstoAcquire_ptr* pSecond = pFirst;
-            while (pSecond) {
+            for (BSSimpleList_ObjectstoAcquire_ptr* pSecond = pFirst; pSecond; pSecond = pSecond->m_pkNext) {
                 ObjectstoAcquire* pFirstData = pFirst->m_item;
                 ObjectstoAcquire* pSecondData = pSecond->m_item;
                 if (pFirstData->iWantValue > pSecondData->iWantValue) {
@@ -4390,7 +4389,6 @@ void AIProcess::AIProcess_SortObjectListByDistance() {
                     bSwappedItems = true;
                     pSecond->m_item = pFirstData;
                 }
-                pSecond = pSecond->m_pkNext;
             }
             pFirst = pFirst->m_pkNext;
         }

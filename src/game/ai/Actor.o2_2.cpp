@@ -15485,16 +15485,12 @@ struct BGSKeywordForm {
 
 extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* self, lambda_d9bb3bad* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            void* local = item;
-            if (item != nullptr) {
-                AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
-            }
-            ++i;
-        } while (i < self->uiNumKeywords);
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        void* local = item;
+        if (item != nullptr) {
+            AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
+        }
     }
     void* result = reinterpret_cast< ::BGSKeywordForm*>(self)->GetDefaultKeyword();
     if (result != nullptr) {
@@ -15516,15 +15512,13 @@ struct Actor {
 void Actor::ForEachMagicCaster()
 {
     ActorMagicCaster** slot = subsystems;
-    uint64_t remaining = 4;
-    do {
+    for (uint64_t remaining = 4; remaining != 0; --remaining) {
         ActorMagicCaster* subsystem = *slot;
         if (subsystem != 0) {
             subsystem->ClearMagicNode();
         }
         ++slot;
-        --remaining;
-    } while (remaining != 0);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_ClearMagicNodeVisitor
 

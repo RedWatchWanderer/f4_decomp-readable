@@ -4733,21 +4733,17 @@ struct BackgroundQuery {
 extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(BackgroundQuery* self, void* arObjects)
 {
     uint32_t* bitVector = self->pBitMask;
-    int objectIndex = 0;
-    if (self->ObjectCount > 0) {
-        do {
-            int64_t word = (int64_t)objectIndex >> 5;
-            uint32_t mask = 1U << (objectIndex & 0x1f);
-            if (bitVector[word] & mask) {
-                int n = Umbra_IndexList_getSize(arObjects);
-                Umbra_IndexList_setSize(arObjects, n + 1);
-                int m = Umbra_IndexList_getSize(arObjects);
-                int64_t off = (int64_t)m * 4 - 4;
-                uint8_t* arr = static_cast<uint8_t*>(Umbra_IndexList_getPtr(arObjects));
-                *reinterpret_cast<int*>(arr + off) = objectIndex;
-            }
-            ++objectIndex;
-        } while (objectIndex < self->ObjectCount);
+    for (int objectIndex = 0; objectIndex < self->ObjectCount; ++objectIndex) {
+        int64_t word = (int64_t)objectIndex >> 5;
+        uint32_t mask = 1U << (objectIndex & 0x1f);
+        if (bitVector[word] & mask) {
+            int n = Umbra_IndexList_getSize(arObjects);
+            Umbra_IndexList_setSize(arObjects, n + 1);
+            int m = Umbra_IndexList_getSize(arObjects);
+            int64_t off = (int64_t)m * 4 - 4;
+            uint8_t* arr = static_cast<uint8_t*>(Umbra_IndexList_getPtr(arObjects));
+            *reinterpret_cast<int*>(arr + off) = objectIndex;
+        }
     }
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_PopulateObjects

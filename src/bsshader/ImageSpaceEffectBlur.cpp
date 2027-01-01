@@ -226,12 +226,10 @@ extern "C" void ImageSpaceEffectFullScreenBlur_dtor(ImageSpaceEffectFullScreenBl
     } while (static_cast<int>(i) < 0x12);
 
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x128;
-    int esi = 2;
-    do {
+    for (int esi = 2; esi >= 0; --esi) {
         p -= 0x28;
         ImageSpaceTexture_dtor(p);
-        --esi;
-    } while (esi >= 0);
+    }
 
     ImageSpaceEffect_dtor(self);
 }

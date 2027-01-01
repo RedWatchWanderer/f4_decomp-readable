@@ -13963,10 +13963,8 @@ struct BGSInventoryItem {
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_9e61a92d(BGSInventoryItem* apItem, const LocalLambda& arFunctor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    Stack* pstack = apItem->spStackData;
-    while (eResult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = apItem->spStackData; eResult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eResult = arFunctor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eResult;
 }

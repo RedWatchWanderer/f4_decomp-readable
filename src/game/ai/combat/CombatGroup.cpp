@@ -1749,15 +1749,11 @@ struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {
 extern "C" void CombatGroup_FillTargetArray(const CombatGroup* self, BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* apActorArray)
 {
     BSTArray_SetSize_Actor(apActorArray, self->TargetArray_iSize);
-    uint32_t i = 0;
-    if (self->TargetArray_iSize > 0) {
-        do {
-            uint8_t* data = self->TargetArray_pBuffer;
-            uint32_t* out = apActorArray->pBuffer;
-            uint32_t value = *reinterpret_cast<uint32_t*>(data + static_cast<uint64_t>(i) * 0xD0);
-            out[i] = value;
-            ++i;
-        } while (i < self->TargetArray_iSize);
+    for (uint32_t i = 0; i < self->TargetArray_iSize; ++i) {
+        uint8_t* data = self->TargetArray_pBuffer;
+        uint32_t* out = apActorArray->pBuffer;
+        uint32_t value = *reinterpret_cast<uint32_t*>(data + static_cast<uint64_t>(i) * 0xD0);
+        out[i] = value;
     }
 }
 }   // namespace ns_CombatGroup_FillTargetArray

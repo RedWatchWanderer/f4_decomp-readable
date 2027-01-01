@@ -1132,35 +1132,30 @@ void WorldCameraMode::ReturnWorldToNormal()
         {
             do
             {
-                uint32_t column = 0;
-                if (*(uint32_t*)((uint8_t*)grid + 0x10) != 0)
+                for (uint32_t column = 0; column < *(uint32_t*)((uint8_t*)grid + 0x10); ++column)
                 {
-                    do
+                    void** entry = GridCellArray_Get(grid, row, column);
+                    void* gridCell = *entry;
+                    if (gridCell != 0 && *(uint8_t*)((uint8_t*)gridCell + 0x44) == 8)
                     {
-                        void** entry = GridCellArray_Get(grid, row, column);
-                        void* gridCell = *entry;
-                        if (gridCell != 0 && *(uint8_t*)((uint8_t*)gridCell + 0x44) == 8)
+                        uint32_t* indices = &WorldCameraMode_CulledCellNodes;
+                        uint64_t count = cullCount;
+                        do
                         {
-                            uint32_t* indices = &WorldCameraMode_CulledCellNodes;
-                            uint64_t count = cullCount;
-                            do
+                            uint32_t index = *indices;
+                            void* node3D = TESObjectCELL_Get3D(gridCell);
+                            if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
                             {
-                                uint32_t index = *indices;
-                                void* node3D = TESObjectCELL_Get3D(gridCell);
-                                if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
+                                void* nodes = *(void**)((uint8_t*)node3D + 0x128);
+                                void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);
+                                if (node != 0)
                                 {
-                                    void* nodes = *(void**)((uint8_t*)node3D + 0x128);
-                                    void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);
-                                    if (node != 0)
-                                    {
-                                        CullNode(node);
-                                    }
+                                    CullNode(node);
                                 }
-                                ++indices;
-                            } while (--count != 0);
-                        }
-                        ++column;
-                    } while (column < *(uint32_t*)((uint8_t*)grid + 0x10));
+                            }
+                            ++indices;
+                        } while (--count != 0);
+                    }
                 }
                 ++row;
             } while (row < *(uint32_t*)((uint8_t*)grid + 0x10));

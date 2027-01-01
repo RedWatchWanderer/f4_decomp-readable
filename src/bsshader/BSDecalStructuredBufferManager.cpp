@@ -100,8 +100,7 @@ struct BSDecalStructuredBufferManager {
 void BSDecalStructuredBufferManager::InvalidateBuffers()
 {
     void** slot = pInputBuffer;
-    uint64_t remaining = 2;
-    while (remaining != 0)
+    for (uint64_t remaining = 2; remaining != 0; --remaining)
     {
         void* handle = *slot;
         if (handle != 0)
@@ -110,7 +109,6 @@ void BSDecalStructuredBufferManager::InvalidateBuffers()
             *slot = 0;
         }
         ++slot;
-        --remaining;
     }
 
     void* extra = pOutputBuffer;

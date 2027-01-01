@@ -8586,37 +8586,32 @@ static inline Object2* GetSmartPointer(int handle)
 
 int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Actor* apIgnoreMember, void* apArg1)
 {
-    unsigned int i = 0;
-    if (arFunctor->MemberArray_iSize > i)
+    for (unsigned int i = 0; i < arFunctor->MemberArray_iSize; ++i)
     {
-        do
+        Object2* spmember = GetSmartPointer(*(int*)((uint8_t*)arFunctor->MemberArray_pBuffer + (((unsigned __int64)i) * 3) * 8));
+        if (spmember != 0)
         {
-            Object2* spmember = GetSmartPointer(*(int*)((uint8_t*)arFunctor->MemberArray_pBuffer + (((unsigned __int64)i) * 3) * 8));
-            if (spmember != 0)
+            unsigned char result2 = Actor_IsInActiveCombat(spmember);
+            if (result2 != 0)
             {
-                unsigned char result2 = Actor_IsInActiveCombat(spmember);
-                if (result2 != 0)
+                unsigned char result3 = spmember->IsDead(0);
+                if (result3 == 0 && spmember != apArg1)
                 {
-                    unsigned char result3 = spmember->IsDead(0);
-                    if (result3 == 0 && spmember != apArg1)
+                    void* hoist0 = apIgnoreMember->m0[1];
+                    unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
+                    if (result4 != 0)
                     {
-                        void* hoist0 = apIgnoreMember->m0[1];
-                        unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
-                        if (result4 != 0)
-                        {
-                            ++apIgnoreMember->SourceFiles_pArray[0];
-                        }
+                        ++apIgnoreMember->SourceFiles_pArray[0];
                     }
                 }
-                NiRefObject* sub = (NiRefObject*)&spmember->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
-                {
-                    sub->DeleteThis();
-                }
             }
-            ++i;
-        } while (i < arFunctor->MemberArray_iSize);
+            NiRefObject* sub = (NiRefObject*)&spmember->m20;
+            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((result5 - 1) & 0x3ff) == 0)
+            {
+                sub->DeleteThis();
+            }
+        }
     }
     return BSContainer::Continue;
 }

@@ -3125,14 +3125,13 @@ extern "C" void MagicCaster_InterruptCast(void* self, uint8_t flag);
 extern "C" void Actor_InterruptCast(Actor* self, bool abRefund)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
             MagicCaster_InterruptCast(obj, abRefund);
         }
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_Actor_InterruptCast
 
@@ -4022,12 +4021,11 @@ struct Actor {
 void NotifyAll(Actor* self, void* arShadowSceneNode)
 {
     void** slot = self->pMagicCastersA;
-    uint64_t remaining = 4;
-    do {
+    for (uint64_t remaining = 4; remaining != 0; --remaining) {
         if (*slot)
             ActorMagicCaster_ReAddLight(*slot, arShadowSceneNode);
         ++slot;
-    } while (--remaining);
+    }
 }
 }   // namespace ns_Actor_ReAddCasterLights
 
@@ -10659,14 +10657,13 @@ extern "C" void MagicCaster_InterruptCast(void* self, uint8_t value);
 extern "C" void Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor(void* self, uint8_t* visitor)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
             MagicCaster_InterruptCast(obj, *visitor);
         }
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor
 
@@ -10768,14 +10765,13 @@ extern "C" void ActorMagicCaster_ReAddLight(void* self, void* arg);
 extern "C" void Actor_ForEachMagicCaster_ReAddCasterLightsVisitor(void* self, void** visitor)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
             ActorMagicCaster_ReAddLight(obj, *visitor);
         }
         p += 8;
-    } while (--count);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_ReAddCasterLightsVisitor
 
@@ -10839,13 +10835,9 @@ void TESSpellList::ForEachSpellItem(void* arVisitor)
         return;
 
     uint32_t uidone = list->uiNumSpells;
-    uint32_t index = 0;
-    if (uidone != 0) {
-        do {
-            int result = CastPermanentMagicFunctor_operator_call(arVisitor, pSpellData->pSpellsA[index]);
-            index = (result != 1) ? uidone : index;
-            ++index;
-        } while (index < uidone);
+    for (uint32_t index = 0; index < uidone; ++index) {
+        int result = CastPermanentMagicFunctor_operator_call(arVisitor, pSpellData->pSpellsA[index]);
+        index = (result != 1) ? uidone : index;
     }
 }
 }   // namespace ns_TESSpellList_ForEachSpellItem_CastPermanentMagicFunctor
@@ -10964,10 +10956,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunctor>(FindEquippedExtraFunctor& functor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (eresult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eresult = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eresult;
 }

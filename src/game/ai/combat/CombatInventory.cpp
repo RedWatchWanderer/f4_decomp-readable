@@ -1229,11 +1229,9 @@ void CombatInventory::Clear()
     CombatEquipment_Clear(&DesiredEquipment);
     CombatEquipment_Clear(&CurrentEquipment);
     ClearElems<Elem16>(&EquippedItemArray);
-    size_t i = 0;
-    do {
+    for (size_t i = 0; i < 7; ++i) {
         ClearElems<Elem8>(&InventoryArray[i]);
-        ++i;
-    } while (i < 7);
+    }
 }
 }   // namespace ns_CombatInventory_Clear
 

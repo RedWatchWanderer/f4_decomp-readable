@@ -4890,8 +4890,7 @@ struct Actor {
 extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(Actor* self)
 {
     void** slot = self->slots;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* rbx = *slot;
         if (rbx != nullptr) {
             void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x28);
@@ -4908,8 +4907,7 @@ extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(A
             }
         }
         ++slot;
-        --count;
-    } while (count != 0);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor
 

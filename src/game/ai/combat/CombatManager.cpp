@@ -675,12 +675,10 @@ struct ItemTable {
 
 void CombatManager_StopCombatWithActor(ItemTable* table, void* apActor)
 {
-    uint32_t i = 0;
-    while (i < table->CombatGroups_m_usSize) {
+    for (uint32_t i = 0; i < table->CombatGroups_m_usSize; ++i) {
         void* pcombatGroup = table->CombatGroups_m_pBase[i];
         if (pcombatGroup != 0)
             CombatGroup_RemoveTarget_Actor(pcombatGroup, apActor);
-        i++;
     }
 }
 

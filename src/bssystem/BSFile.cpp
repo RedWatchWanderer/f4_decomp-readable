@@ -263,8 +263,7 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
   unsigned error = 0;
   size_t cached = 0, dirty = 0;
   size_t aligned = (bytes + 0xffff) & 0xffff0000U;
-  size_t remain = aligned < limit ? aligned : limit;
-  while (remain && !error) {
+  for (size_t remain = aligned < limit ? aligned : limit; remain && !error; remain -= 65536) {
     FilePageLock lock(cache->Prot);
     size_t key = (pageBase | page) + 1;
     FilePageIndex *index = &cache->index;
@@ -293,7 +292,6 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
     BSBTreeFile_PageInfoTable_ReleaseInfo(index, &release);
     lock.release();
     ++page;
-    remain -= 65536;
   }
 }
 }   // namespace ns_BSFile_PageCache_PrefetchAt

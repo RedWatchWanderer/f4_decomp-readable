@@ -2195,13 +2195,9 @@ struct LocalArray : HeapGuard, BaseGuard {
         T* pData = static_cast<T*>(data);
         if (pData) {
             uint32_t uiSize = size;
-            if (uiSize) {
-                unsigned __int64 uiCount = uiSize;
-                do {
-                    BSPlatform_BSCreation_dtor(pData);
-                    ++pData;
-                    --uiCount;
-                } while (uiCount);
+            for (unsigned __int64 uiCount = uiSize; uiCount; --uiCount) {
+                BSPlatform_BSCreation_dtor(pData);
+                ++pData;
             }
             Deallocate();
             size = 0;
