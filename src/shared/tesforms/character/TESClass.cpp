@@ -629,14 +629,14 @@ struct Owner {
 };
 
 // The target.  src: reasoned name
-struct TESForm {
+struct Target {
     uint8_t m_pad000[0x16c];
     volatile uint32_t m_uField16c;   // +0x16c
     uint32_t m_uField170;            // +0x170
 };
 
 // Updates the list when the target matches the owner's kind.  src: reasoned name
-int TESClass_lambda_9f8e891c_operator_call(Owner* self, TESForm* apForm)
+int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* apForm)
 {
     if (apForm)
     {

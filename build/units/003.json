@@ -1491,7 +1491,7 @@
 "?NiColorA_YELLOW@ns_BSShaderUtil_CombineObjectsTint@@3UNiColorA@1@A":"0x143848d00",
 "?NiColorA_YELLOW@ns_BSShaderUtil_CombineObjectsTint@@3VNiColorA@@A":"0x143848d00",
 "?NiExtraData_ctor@ns_BSShaderUtil_TintGeometry@@YAXPEAUNiBinaryExtraData@1@@Z":"0x141b965e0",
-"?NiObjectNET_AddExtraData@ns_BSShaderUtil_TintGeometry@@YA_NPEAVBSGeometry@1@AEBVBSFixedString@1@PEAUNiBinaryExtraData@1@@Z":"0x141b97830",
+"?NiObjectNET_AddExtraData@ns_BSShaderUtil_TintGeometry@@YA_NPEAVBSGeometry@1@AEBVBSFixedString@@PEAUNiBinaryExtraData@1@@Z":"0x141b97830",
 "?NiObjectNET_AddExtraData_BSFixedString@ns_BSShaderUtil_TintGeometry@@YA_NPEAVBSGeometry@1@AEBVBSFixedString@@PEAUNiBinaryExtraData@1@@Z":"0x141b97830",
 "?NiObjectNET_GetExtraData@ns_BSShaderUtil_TintGeometry@@YAPEAUNiBinaryExtraData@1@PEAVBSGeometry@1@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?NiObjectNET_ctor@ns_BSShaderUtil_GenerateEllipsoid@@YAXPEAUNiProperty@1@@Z":"0x141b97f10",

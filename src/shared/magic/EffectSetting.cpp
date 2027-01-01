@@ -3467,7 +3467,6 @@ struct BGSProjectile
     uint32_t Data_iFlags; // +0xC0
 };
 
-class BGSProjectile;
 
 uint32_t BGSProjectile_GetMotionType(const BGSProjectile* projectile)
 {
@@ -3638,7 +3637,6 @@ struct BGSDualCastData
     uint32_t Data_uiFlags; // +0x90
 };
 
-class BGSDualCastData;
 
 bool BGSDualCastData_IsFlagSet(const BGSDualCastData* dualCastData, uint32_t aeFlag)
 {
@@ -3654,7 +3652,6 @@ struct BGSExplosion
     uint32_t Data_uiFlags; // +0x134
 };
 
-class BGSExplosion;
 
 bool BGSExplosion_IsFlagSet(const BGSExplosion* explosion, uint32_t aeFlag)
 {

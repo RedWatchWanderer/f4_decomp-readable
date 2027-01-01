@@ -302,7 +302,7 @@ struct Cls {
     void* pTable;
 };
 
-struct BSFixedString {
+struct Elem {
     uint8_t unk00[8];
     void* unk08;
 };
@@ -313,7 +313,7 @@ extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback
     if (pentry != nullptr) {
         uint32_t uisize = self->uiSize;
         if (uisize != 0) {
-            BSFixedString* rbx = reinterpret_cast<BSFixedString*>(reinterpret_cast<uint8_t*>(pentry) + 8);
+            Elem* rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 8);
             do {
                 --uisize;
                 if (rbx->unk08 != nullptr) {
@@ -322,7 +322,7 @@ extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback
                     BSFixedString_dtor(rbx);
                 }
                 pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
-                rbx = reinterpret_cast<BSFixedString*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);
+                rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);
             } while (uisize != 0);
         }
         if (flag != 0) {

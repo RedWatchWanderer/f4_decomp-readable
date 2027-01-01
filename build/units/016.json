@@ -266273,7 +266273,7 @@
 },
 {
 "address":"0x140071a90",
-"symbol":"?BGSProjectile_GetMotionType@ns_BGSProjectile_GetMotionType@@YAIPEBVBGSProjectile@1@@Z",
+"symbol":"?BGSProjectile_GetMotionType@ns_BGSProjectile_GetMotionType@@YAIPEBUBGSProjectile@1@@Z",
 "size":12
 },
 {
@@ -266353,12 +266353,12 @@
 },
 {
 "address":"0x140071bd0",
-"symbol":"?BGSDualCastData_IsFlagSet@ns_BGSDualCastData_IsFlagSet@@YA_NPEBVBGSDualCastData@1@I@Z",
+"symbol":"?BGSDualCastData_IsFlagSet@ns_BGSDualCastData_IsFlagSet@@YA_NPEBUBGSDualCastData@1@I@Z",
 "size":10
 },
 {
 "address":"0x140071be0",
-"symbol":"?BGSExplosion_IsFlagSet@ns_BGSExplosion_IsFlagSet@@YA_NPEBVBGSExplosion@1@I@Z",
+"symbol":"?BGSExplosion_IsFlagSet@ns_BGSExplosion_IsFlagSet@@YA_NPEBUBGSExplosion@1@I@Z",
 "size":10
 },
 {
