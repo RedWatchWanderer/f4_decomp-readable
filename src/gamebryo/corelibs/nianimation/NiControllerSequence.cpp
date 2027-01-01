@@ -2750,6 +2750,12 @@ public:
     virtual size_t DoRead(void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -2788,7 +2794,7 @@ void InterpArrayItem::LoadBinary(NiStream& kStream)
     AssignPointer(m_spInterpolator, kStream.ResolveLinkID());
     AssignPointer(m_spInterpCtlr, kStream.ResolveLinkID());
     NiBinaryStream* istr = kStream.m_pkIstr;
-    istr->m_uiAbsoluteCurrentPos += istr->DoRead(&m_ucPriority, 1);
+    istr->Read(&m_ucPriority, 1);
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_LoadBinary
 
@@ -3288,11 +3294,17 @@ struct NiBinaryStream
 	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoadEnum_NiTimeController_CycleType(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(pValue, 4);
+	is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType
 

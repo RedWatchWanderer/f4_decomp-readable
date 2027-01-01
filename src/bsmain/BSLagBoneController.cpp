@@ -37,6 +37,12 @@ public:
     virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStreamLocal
@@ -67,16 +73,16 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
     NiTimeController::LoadBinary(arStream);
 
     NiBinaryStream* stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->DoRead(&fLinVelocity, 4);
+    stream->Read(&fLinVelocity, 4);
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->DoRead(&fRotVelocity, 4);
+    stream->Read(&fRotVelocity, 4);
 
     float minimum = 1.57f;
     fRotVelocity = fRotVelocity > minimum ? minimum : fRotVelocity;
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->DoRead(&fMaxDistance, 4);
+    stream->Read(&fMaxDistance, 4);
 
     etMemContextS = saved.previousState;
 }

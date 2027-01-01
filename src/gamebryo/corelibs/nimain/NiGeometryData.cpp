@@ -2038,6 +2038,12 @@ struct NiBinaryStream
     virtual uint64_t DoRead(uint64_t context, uint64_t byteCount);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -2049,7 +2055,7 @@ struct NiStream
 void NiPoint3_LoadBinary_uint(NiStream& stream, uint64_t pkValues, uint32_t uiNumValues)
 {
     NiBinaryStream* child = stream.m_pkIstr;
-    child->m_uiAbsoluteCurrentPos += child->DoRead(pkValues, (uint64_t)(uiNumValues * 3) * 4);
+    child->Read(pkValues, (uint64_t)(uiNumValues * 3) * 4);
 }
 }   // namespace ns_NiPoint3_LoadBinary_uint
 

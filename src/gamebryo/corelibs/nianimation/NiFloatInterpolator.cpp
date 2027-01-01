@@ -179,6 +179,12 @@ struct NiBinaryStream {
     virtual size_t DoWrite(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
+    size_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream {
@@ -215,7 +221,7 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &kStream);
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&m_fFloatValue, sizeof(m_fFloatValue));
+    output->Write(&m_fFloatValue, sizeof(m_fFloatValue));
     kStream.SaveLinkID(m_spFloatData);
 }
 }   // namespace ns_NiFloatInterpolator_SaveBinary

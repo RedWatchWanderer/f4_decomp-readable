@@ -20,6 +20,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -92,14 +98,14 @@ void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 static inline void StreamRead(NiStream* stream, void* value, size_t size)
 {
     NiBinaryStream* s = stream->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(value, size);
+    s->Read(value, size);
 }
 
 template <class T>
 static inline void StreamReadArray(NiStream* stream, T* data, uint32_t count)
 {
     NiBinaryStream* s = stream->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(data, count * sizeof(T));
+    s->Read(data, count * sizeof(T));
 }
 
 void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& stream)

@@ -217,6 +217,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -277,7 +283,7 @@ void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
 {
     NiInterpController_SaveBinary(controller, kStream);
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&controller->m_usNumInterps, sizeof(controller->m_usNumInterps));
+    output->Write(&controller->m_usNumInterps, sizeof(controller->m_usNumInterps));
     for (unsigned short us = 0; us < controller->m_usNumInterps; ++us) {
         kStream.SaveLinkID(controller->m_ppkTargets[us]);
     }

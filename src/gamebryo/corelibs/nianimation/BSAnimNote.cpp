@@ -24,6 +24,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -38,7 +44,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -100,6 +106,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -121,7 +133,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSAnimNote@@); the two fields this function streams
@@ -236,6 +248,12 @@ public:
     virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream
@@ -273,7 +291,7 @@ struct ArrayItem
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
+    r->Read(buffer, size);
 }
 
 void BSAnimNotes_LoadBinary(BSAnimNotes* self, NiStream& arStream)
@@ -404,6 +422,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -466,7 +490,7 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 {
     NiObject_SaveBinary(notes, arStream);
     NiBinaryStream* output = arStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&notes->usNumNotes, sizeof(notes->usNumNotes));
+    output->Write(&notes->usNumNotes, sizeof(notes->usNumNotes));
     for (unsigned int ui = 0; ui < notes->usNumNotes; ++ui) {
         arStream.SaveLinkID(notes->NoteA[ui]);
     }
@@ -667,11 +691,17 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_BSAnimNote_AnimNoteType(NiBinaryStream* is, uint64_t apValue, uint32_t auiNumEls)
 {
-    is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, (uint64_t)auiNumEls << 2);
+    is->Read(apValue, (uint64_t)auiNumEls << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSAnimNote_AnimNoteType
 
@@ -736,12 +766,18 @@ struct NiBinaryStream
 	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
+	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType
 

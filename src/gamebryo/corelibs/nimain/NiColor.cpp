@@ -105,6 +105,12 @@ struct Stream_141ba9aa0 {
     virtual void v4();
     virtual int64_t DoRead(const void* data, uint64_t size);
     int64_t m_uiAbsoluteCurrentPos;
+    int64_t Read(const void* apBuffer, uint64_t auiBytes)
+    {
+        const int64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct Writer_141ba9aa0 {
@@ -115,7 +121,7 @@ struct Writer_141ba9aa0 {
 void NiColor_LoadBinary_uint(Writer_141ba9aa0* stream, const void* pkValues, uint32_t uiNumValues)
 {
     Stream_141ba9aa0* s = stream->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(pkValues, (uint64_t)(uiNumValues * 3) << 2);
+    s->Read(pkValues, (uint64_t)(uiNumValues * 3) << 2);
 }
 
 // @f4 0x141ba9ad0  gamebryo/corelibs/nimain/NiColor.cpp:154
@@ -220,6 +226,12 @@ struct SubObject
     virtual uint64_t DoRead(uint64_t context, uint64_t byteCount);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct Object
@@ -231,7 +243,7 @@ struct Object
 void NiColorA_LoadBinary_uint(Object* stream, uint64_t pkValues, uint32_t uiNumValues)
 {
     SubObject* child = stream->m_pkIstr;
-    child->m_uiAbsoluteCurrentPos += child->DoRead(pkValues, (uint64_t)(uiNumValues * 4) * 4);
+    child->Read(pkValues, (uint64_t)(uiNumValues * 4) * 4);
 }
 
 // @f4 0x141ba9d60  gamebryo/corelibs/nimain/NiColor.cpp:185

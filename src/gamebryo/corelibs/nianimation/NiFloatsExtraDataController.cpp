@@ -40,6 +40,12 @@ struct NiBinaryStream {
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
@@ -63,7 +69,7 @@ void NiFloatsExtraDataController::NiFloatsExtraDataController_LoadBinary(NiStrea
 {
     NiExtraDataController_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(&m_iFloatsExtraDataIndex, 4);
+    s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_LoadBinary
 
@@ -97,6 +103,12 @@ struct NiBinaryStream {
     virtual void DoRead();
     virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
@@ -120,7 +132,7 @@ void NiFloatsExtraDataController::NiFloatsExtraDataController_SaveBinary(NiStrea
 {
     NiExtraDataController_SaveBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->DoWrite(&m_iFloatsExtraDataIndex, 4);
+    s->Write(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_SaveBinary
 

@@ -26,6 +26,12 @@ struct NiBinaryStream
     virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiObject;
@@ -49,7 +55,7 @@ NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 {
     NiBinaryStream* in = m_pkIstr;
     int32_t kind;
-    in->m_uiAbsoluteCurrentPos += in->DoRead(&kind, 4);
+    in->Read(&kind, 4);
     if (static_cast<uint32_t>(kind) <= 5)
     {
         LoadFunction fnCF = NiBoundingVolume_ms_apfnLoaders[kind];
@@ -271,11 +277,17 @@ struct NiBinaryStream
 	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoadEnum_int(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(pValue, 4);
+	is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_int
 

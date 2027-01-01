@@ -739,6 +739,12 @@ struct NiBinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual __int64 DoRead(void* dst, unsigned __int64 size);
     __int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 struct NiStream {
     char pad[8]; unsigned int m_BSStreamHeader_uiVersion; char pad2[0x398 - 0xc]; NiBinaryStream* m_pkIstr;
@@ -758,7 +764,7 @@ void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
         NiBinaryStream* in = arStream.m_pkIstr;
-        in->m_uiAbsoluteCurrentPos += in->DoRead(&fScale, 4);
+        in->Read(&fScale, 4);
         arStream.LoadCStringAsFixedString(&ParentName);
     } else {
         arStream.LoadCStringAsFixedString(&ParentName);
@@ -766,7 +772,7 @@ void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
         NiBinaryStream* in = arStream.m_pkIstr;
-        in->m_uiAbsoluteCurrentPos += in->DoRead(&fScale, 4);
+        in->Read(&fScale, 4);
     }
 }
 }   // namespace ns_BSConnectPoint_Parent_LoadBinary

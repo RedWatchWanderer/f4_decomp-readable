@@ -209,6 +209,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -272,7 +278,7 @@ void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
     NiPSysModifier_SaveBinary(modifier, kStream);
     unsigned int count = modifier->m_kMeshes_m_usSize;
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&count, sizeof(count));
+    output->Write(&count, sizeof(count));
     for (unsigned int ui = 0; ui < count; ++ui) {
         kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[ui]);
     }

@@ -2024,6 +2024,12 @@ public:
     virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Object stream; only the fields used here.
@@ -2043,7 +2049,7 @@ uint64_t NiStream::PreSaveObjectSizeTable()
     uint32_t uiStandInValue = 0;
     for (uint32_t ui = 0; ui < m_kObjects_m_uiSize; ++ui) {
         NiBinaryStream* output = m_pkOstr;
-        output->m_uiAbsoluteCurrentPos += output->DoWrite(&uiStandInValue, 4);
+        output->Write(&uiStandInValue, 4);
     }
     return uiOffset;
 }
@@ -2092,6 +2098,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct CountedArray
@@ -2142,7 +2154,7 @@ bool NiStream_LoadObjectSizeTable(BSStream* self)
     {
         NiBinaryStream* s = self->m_pkIstr;
         uint32_t v = 0;
-        s->m_uiAbsoluteCurrentPos += s->DoRead(&v, 4);
+        s->Read(&v, 4);
         values->SetAt(ui, v);
     }
     return true;

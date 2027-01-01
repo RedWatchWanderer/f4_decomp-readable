@@ -101,6 +101,12 @@ public:
     virtual size_t DoWrite(void* buffer, size_t bytes);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    size_t Write(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The engine's object stream; only the output stream is named.  src: RTTI
@@ -122,11 +128,11 @@ void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream& arStream)
 {
     BSAnimNote_SaveBinary(object, &arStream);
     NiBinaryStream* input = arStream.m_pkOstr;
-    input->m_uiAbsoluteCurrentPos += input->DoWrite(&object->values[0], 4);
+    input->Write(&object->values[0], 4);
     input = arStream.m_pkOstr;
-    input->m_uiAbsoluteCurrentPos += input->DoWrite(&object->values[1], 4);
+    input->Write(&object->values[1], 4);
     input = arStream.m_pkOstr;
-    input->m_uiAbsoluteCurrentPos += input->DoWrite(&object->values[2], 4);
+    input->Write(&object->values[2], 4);
 }
 }   // namespace ns_BSGrabIKNote_SaveBinary
 
@@ -397,11 +403,17 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(NiBinaryStream* is, uint64_t apValue, uint32_t auiNumEls)
 {
-    is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, (uint64_t)auiNumEls << 2);
+    is->Read(apValue, (uint64_t)auiNumEls << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE
 
@@ -533,12 +545,18 @@ struct NiBinaryStream
 	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
+	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM
 
@@ -554,12 +572,18 @@ struct NiBinaryStream
 	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
-	pStream->m_uiAbsoluteCurrentPos += pStream->DoRead(value, 4);
+	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE
 

@@ -326,6 +326,12 @@ struct NiBinaryStream
     virtual uint64_t DoWrite(const void* data, uint32_t size) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -371,7 +377,7 @@ static inline void SaveString(BSFixedString* text, NiStream* stream)
 
 static inline void WriteRaw(NiBinaryStream* writer, void* data, uint32_t size)
 {
-    writer->m_uiAbsoluteCurrentPos += writer->DoWrite(data, size);
+    writer->Write(data, size);
 }
 
 static inline void WriteFloat(NiBinaryStream* writer, float value)
@@ -1065,12 +1071,18 @@ public:
     virtual void DoRead();
     virtual size_t DoWrite(const void* data, uint32_t size);  // slot 6
     size_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Writes count 16-byte records and adds the bytes written to the total at +8.
 void NiBinaryStreamSave_NiColorA(NiBinaryStream* os, const void* pValue, uint32_t uiNumEls)
 {
-    os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls << 4);
+    os->Write(pValue, uiNumEls << 4);
 }
 }   // namespace ns_NiBinaryStreamSave_NiColorA
 
@@ -1145,6 +1157,12 @@ struct NiBinaryStream
     virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Stream that objects save themselves into.
@@ -1159,7 +1177,7 @@ struct NiStream
 void NiStreamSaveBinary_NiColorA(NiStream& kStream, const NiColorA& value)
 {
     NiBinaryStream* writer = kStream.m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->DoWrite(&value, sizeof(NiColorA));
+    writer->Write(&value, sizeof(NiColorA));
 }
 }   // namespace ns_NiStreamSaveBinary_NiColorA
 

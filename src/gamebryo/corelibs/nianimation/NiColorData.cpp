@@ -17,6 +17,12 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398)
@@ -30,7 +36,7 @@ template <class T>
 inline void ColorDataLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 typedef void* (*ColorKeyLoader)(NiStream& stream, uint32_t count);

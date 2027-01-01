@@ -21,6 +21,12 @@ public:
     virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -51,7 +57,7 @@ void NiFloatData_ReplaceAnim(NiFloatData* value, void* data, int count, int type
 static inline void ReadBytes_141c1d250(NiStream* stream, void* buffer, uint32_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
+    r->Read(buffer, size);
 }
 
 void NiFloatData_LoadBinary(NiFloatData* self, NiStream& stream)
@@ -437,11 +443,17 @@ struct NiBinaryStream
 	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* is, void* pValue)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(pValue, 4);
+	is->Read(pValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType
 

@@ -76,6 +76,12 @@ public:
     virtual uint64_t DoWrite(const void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -87,7 +93,7 @@ public:
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint64_t size)
 {
     NiBinaryStream* w = stream->m_pkOstr;
-    w->m_uiAbsoluteCurrentPos += w->DoWrite(buffer, size);
+    w->Write(buffer, size);
 }
 
 static inline void WriteByte(NiStream* stream, uint8_t value)

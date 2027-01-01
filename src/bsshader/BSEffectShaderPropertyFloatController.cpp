@@ -138,6 +138,12 @@ struct NiBinaryStream {
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
@@ -161,7 +167,7 @@ void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 {
     NiFloatInterpController_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(&uiType, 4);
+    s->Read(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LoadBinary
 
@@ -205,6 +211,12 @@ public:
     virtual size_t DoWrite(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;                // 0x08
+    size_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -258,7 +270,7 @@ void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 {
     NiFloatInterpController_SaveBinary(&kStream);
     NiBinaryStream* out = kStream.m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->DoWrite(&uiType, 4);
+    out->Write(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SaveBinary
 

@@ -220,6 +220,12 @@ struct NiBinaryStream {
     virtual void DoRead();
     virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
@@ -234,7 +240,7 @@ struct NiStream {
 void NiStream::NiStreamSaveBinary_float(void* value)
 {
     NiBinaryStream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->DoWrite(value, 4);
+    s->Write(value, 4);
 }
 }   // namespace ns_NiStreamSaveBinary_float_NiPoint3
 

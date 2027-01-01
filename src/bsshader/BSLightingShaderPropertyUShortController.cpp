@@ -140,6 +140,12 @@ struct NiBinaryStream {
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
@@ -163,7 +169,7 @@ void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortCon
 {
     NiFloatInterpController_LoadBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(&uiType, 4);
+    s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_LoadBinary
 
@@ -205,6 +211,12 @@ struct NiBinaryStream {
     virtual void DoRead();
     virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
@@ -228,7 +240,7 @@ void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortCon
 {
     NiFloatInterpController_SaveBinary(this, &kStream);
     NiBinaryStream* s = kStream.m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->DoWrite(&uiType, 4);
+    s->Write(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SaveBinary
 

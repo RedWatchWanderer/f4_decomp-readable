@@ -54,6 +54,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -68,7 +74,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -101,7 +107,7 @@ void LoadBinary(NiIntegersExtraData* data, NiStream& kStream)
     if (data->m_uiSize) {
         data->m_piValue = static_cast<int32_t*>(NiMalloc_uint64(data->m_uiSize * sizeof(int32_t)));
         NiBinaryStream* input = kStream.m_pkIstr;
-        input->m_uiAbsoluteCurrentPos += input->DoRead(data->m_piValue, data->m_uiSize * sizeof(int32_t));
+        input->Read(data->m_piValue, data->m_uiSize * sizeof(int32_t));
     } else {
         data->m_piValue = 0;
     }
@@ -140,6 +146,12 @@ public:
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -161,7 +173,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiStreamSaveBinary for an array, inlined: one DoWrite of the whole block)
@@ -169,7 +181,7 @@ template <class T>
 inline void PairSaveBinaryArray(NiStream& stream, const T* values, uint32_t count)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(values, static_cast<uint32_t>(sizeof(T)) * count);
+    output->Write(values, static_cast<uint32_t>(sizeof(T)) * count);
 }
 
 // src: RTTI (.?AVNiIntegersExtraData@@); the array this function saves (count and data)

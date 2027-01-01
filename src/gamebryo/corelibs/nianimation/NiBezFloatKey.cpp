@@ -138,6 +138,12 @@ public:
     virtual uint64_t DoWrite(void* destination, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream {
@@ -160,9 +166,9 @@ void NiBezFloatKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNum
         Record* record = &pkKeys[i];
         NiFloatKey_SaveBinary(&loader, record);
         NiBinaryStream* stream = loader.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->first, 4);
+        stream->Write(&record->first, 4);
         stream = loader.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->second, 4);
+        stream->Write(&record->second, 4);
     }
 }
 }   // namespace ns_NiBezFloatKey_SaveToStream

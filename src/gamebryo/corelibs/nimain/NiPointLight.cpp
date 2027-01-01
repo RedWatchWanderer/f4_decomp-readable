@@ -44,6 +44,12 @@ struct NiBinaryStream
     virtual uint64_t DoRead(const void* value, uint32_t byteSize) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos;                                  // +0x08
+    uint64_t Read(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The point-light object; only the three trailing parameters are needed here.  src: RTTI
@@ -229,15 +235,15 @@ void NiPointLight_AppendParameters(NiPointLight* self, NiStream* stream)
     NiLight_LoadBinary(self, stream);
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->DoRead(&self->m_fAtten0, 4);
+        collector->Read(&self->m_fAtten0, 4);
     }
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->DoRead(&self->m_fAtten1, 4);
+        collector->Read(&self->m_fAtten1, 4);
     }
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->DoRead(&self->m_fAtten2, 4);
+        collector->Read(&self->m_fAtten2, 4);
     }
 }
 }   // namespace ns_NiPointLight_LoadBinary

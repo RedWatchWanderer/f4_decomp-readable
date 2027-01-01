@@ -965,6 +965,12 @@ public:
     virtual unsigned long long DoWrite(const void* data, unsigned int byteCount) = 0;
 
     unsigned long long m_uiAbsoluteCurrentPos; // +0x08
+    unsigned long long Write(const void* apBuffer, unsigned int auiBytes)
+    {
+        const unsigned long long uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -976,7 +982,7 @@ public:
 void NiStreamSaveEnum_BSCullingProcess_BSCPCullingType(NiStream* kStream, const void* value)
 {
     NiBinaryStream* out = kStream->m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->DoWrite(value, 4u);
+    out->Write(value, 4u);
 }
 }   // namespace ns_NiStreamSaveEnum_BSCullingProcess_BSCPCullingType
 
