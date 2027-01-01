@@ -458,7 +458,7 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> PackageDataFactory;
 
-extern BSFixedString kPackageDataRef2TypeName_2;
+extern BSFixedString kPackageDataRef2TypeName;
 
 struct PackageCreate
 {
@@ -473,7 +473,7 @@ struct PackageCreate
 void UnitTestBGSPackageDataRef()
 {
 	BGSPackageDataList PackageDataList;
-	BGSPackageDataRef* plocData = static_cast<BGSPackageDataRef*>(PackageCreate::Create(kPackageDataRef2TypeName_2));
+	BGSPackageDataRef* plocData = static_cast<BGSPackageDataRef*>(PackageCreate::Create(kPackageDataRef2TypeName));
 	PackageDataList.Add(plocData, 0xff);
 	PackageDataList.DeleteData();
 }

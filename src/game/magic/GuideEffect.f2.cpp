@@ -267,7 +267,7 @@ class TESObjectREFR {
     NiPoint3 location;
 };
 class Actor : public TESObjectREFR {};
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *) throw();
 class BSPathingRequest {
   public:
@@ -379,7 +379,7 @@ bool GuideEffect::CreateGuide(TESObjectREFR *apTarget) {
         {
             BSTSmartPointer<BSPathingRequest> argument(request);
             TESObjectCELL *cell = apTarget->pParentCell;
-            Actor *player = pPlayer_2;
+            Actor *player = pPlayer;
             Actor_BuildRequest_TESObjectCELL(player, argument, apTarget->location, cell, TESObjectREFR_GetWorldSpace(apTarget),
                           -1.0f, 0, false);
         }
@@ -402,7 +402,7 @@ bool GuideEffect::CreateGuide(TESObjectREFR *apTarget) {
                 SpawnData spawnData;
                 previous = location;
                 spawnData.pHazard = hazard;
-                spawnData.pCell = pPlayer_2->pParentCell;
+                spawnData.pCell = pPlayer->pParentCell;
                 spawnData.Location = location;
                 spawnData.ForwardVector = tangent;
                 spawnData.bMustSpawn = true;

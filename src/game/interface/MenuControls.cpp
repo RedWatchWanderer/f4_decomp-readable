@@ -237,7 +237,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBu
 extern unsigned char BSTSingletonSDMBase_pinstanceS_UIMessageQueue[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char BSFixedString_QEmptyString_local_static_guard[];
-extern unsigned char tes_2[];
+extern unsigned char tes[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent[];
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent[];
 void PauseMenu_TogglePauseMenu();
@@ -302,7 +302,7 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
     __int64 v1247;
     __int64 v1248;
     unsigned char t8;
-    v1003 = (__int64)((__int64)(*(__int64*)tes_2));
+    v1003 = (__int64)((__int64)(*(__int64*)tes));
     if (v1003 != (__int64)0) {
         if ((unsigned char)*(unsigned char*)((char*)(v1003) + 197) != (unsigned char)0) goto LCopy;
         if ((unsigned char)*(unsigned char*)((char*)(v1003) + 198) != (unsigned char)0) goto LCopy;
@@ -3660,7 +3660,7 @@ struct InputEvent {
 extern unsigned char BSTSingletonSDMBase_pinstanceS_PlayerCamera[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_PipboyManager[];
-extern unsigned char pPlayer_2[];
+extern unsigned char pPlayer[];
 bool PipboyManager_QPipboyActive(__int64);
 unsigned char PlayerCamera_QCameraEquals(__int64, int);
 unsigned char PipboyHandler_IsValidPipboyOpenEvent(__int64, __int64);
@@ -3702,7 +3702,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned char v1104;
     unsigned char v1106;
     unsigned int t4;
-    v1002.rz_v = (__int64)((__int64)(*(__int64*)pPlayer_2));
+    v1002.rz_v = (__int64)((__int64)(*(__int64*)pPlayer));
     v1003 = (__int64)((__int64)(apEvent));
     v1004 = (__int64)((__int64)(self));
     if (v1002.rz_v != (__int64)0) {

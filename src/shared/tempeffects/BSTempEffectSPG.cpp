@@ -854,7 +854,7 @@ struct Main
     NiAVObject* pWorldCamera;
 };
 
-extern TES* pPlayer_2;
+extern TES* pPlayer;
 extern Main* Main_spWorldRoot;
 
 class BSGeometry : public NiAVObject
@@ -880,7 +880,7 @@ protected:
 // src: PC_PDB_2019 0x1407379b0
 void BSTempEffectSPG::KeepVisible()
 {
-    NiAVObject* pChild = pPlayer_2->pInteriorCell->GetChildNode(4);
+    NiAVObject* pChild = pPlayer->pInteriorCell->GetChildNode(4);
     if (pChild != spGeometry->pkParent)
     {
         pChild->AttachChild(spGeometry, true);

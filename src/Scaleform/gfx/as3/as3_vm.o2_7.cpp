@@ -3489,7 +3489,8 @@ void AvmSprite::SetNeedExecuteFrameFlag(bool v)
 
 // @f4 0x1420d0df0  Scaleform/gfx/as3/as3_value.h:731
 namespace ns_Scaleform_GFx_AS3_Value_SetNull {
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* value);
 
 namespace Scaleform
@@ -6167,7 +6168,8 @@ extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile(voi
 extern "C" void Scaleform_GFx_AS3_VM_UnregisterAllAbcFiles(void*);
 extern "C" void Scaleform_GFx_MovieImpl_ClearPlayList(void*);
 extern "C" void Scaleform_RefCountNTSImpl_Release(void*);
-extern "C" unsigned __int64 Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 
@@ -21983,7 +21985,7 @@ struct MemoryHeap {
     virtual void Free(__int64);
 };
 
-extern __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 __int64 Scaleform_GFx_AS3_Value_ReleaseInternal(__int64);
 
 __int64 Scaleform_GFx_AS3_VM_exec_pop(__int64 obj)

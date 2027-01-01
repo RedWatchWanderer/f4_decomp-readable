@@ -991,7 +991,7 @@ public:
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPosition);
 };
 
-extern TES* tes_2;   // the TES singleton
+extern TES* tes;   // the TES singleton
 
 // src: PC_PDB_2019 (TESObjectCELL::CheckRefWants3D)
 class TESObjectCELL
@@ -1037,12 +1037,12 @@ void Actor::AddWornOutfitImpl(BGSOutfit* apOutfit, bool abQueueItem)
         visit.HandleCollectedItems();
 
         TESObjectCELL* pcell;
-        if (abQueueItem && (pcell = pParentCell) != 0 && tes_2->IsCellLoaded(pcell, false) && TESObjectCELL::CheckRefWants3D(pcell, this))
+        if (abQueueItem && (pcell = pParentCell) != 0 && tes->IsCellLoaded(pcell, false) && TESObjectCELL::CheckRefWants3D(pcell, this))
         {
             if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, this))
                 ModelLoader_CancelReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, this);
             ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            pLoader->QueueReference(this, tes_2->GetCellPriority(pcell, 0), false);
+            pLoader->QueueReference(this, tes->GetCellPriority(pcell, 0), false);
         }
     }
 }

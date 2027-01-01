@@ -202,7 +202,8 @@ namespace ns_GameScript_TimerEventHandler_Update {
 extern __declspec(thread) uint32_t etMemContextS;
 extern void* sOnTimerEventC;
 extern void* sOnTimerGameTimeEventC;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 int GameVM_GetCurrentVMTime(void* p);
 int GameVM_GetCurrentVMMenuModeTime(void* p);
@@ -254,7 +255,7 @@ void TimerEventHandler::Update(uint32_t* out)
         BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&pingTimers, &listD, uicurTime, &first, &sOnTimerEventC);
         int second = 0;
         int count = 0;
-        if (!PlayerCharacter_IsSleepingorResting(pPlayer_2))
+        if (!PlayerCharacter_IsSleepingorResting(pPlayer))
         {
             BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&pingTimers, &listE, uicurGameTime, &count, &sOnTimerGameTimeEventC);
             second = count;

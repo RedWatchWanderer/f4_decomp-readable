@@ -178,7 +178,7 @@ extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern BGSEquipIndex BGSEquipIndex_INVALID;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern SettingT<GameSettingCollection> fValueofItemForNoOwnership;
 
@@ -509,7 +509,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
             const TBO_InstanceData* pdata = BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0);
             float fmaxValue = fValueofItemForNoOwnership.uValue.f;
             if (!(static_cast<float>(TESValueForm_GetFormValue(arObject.pObject, pdata)) > fmaxValue))
-                TESObjectREFR_SetItemOwnership(this, static_cast<TESBoundObject*>(arObject.pObject), 0, pPlayer_2->pObjectReference);
+                TESObjectREFR_SetItemOwnership(this, static_cast<TESBoundObject*>(arObject.pObject), 0, pPlayer->pObjectReference);
         }
     }
     RemoveItemData data(static_cast<TESBoundObject*>(arObject.pObject), aiNumber, 3, 0, apPoint, apRotate);

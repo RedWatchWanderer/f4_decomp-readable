@@ -41,7 +41,8 @@ void init_BSLookAtModifierBoneDataClass()
 }
 
 // @f4 0x142b09620  Havok/behavior/custom/classes/reflections/BSLookAtModifierBoneDataReflection.cpp:280
-extern void* BSLookAtModifierBoneDataAXIS_COLOREnum;
+class hkClassEnum;
+extern hkClassEnum* BSLookAtModifierBoneDataAXIS_COLOREnum;
 extern void* BSLookAtModifierBoneDataClass_Members_4_m_enum;
 extern void* BSLookAtModifierBoneDataClass_Members_5_m_enum;
 

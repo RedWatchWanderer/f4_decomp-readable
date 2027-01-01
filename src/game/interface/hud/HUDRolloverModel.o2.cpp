@@ -611,7 +611,8 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_a7aca241_operator_call()
 namespace ns_BSTCachedCalculation_lambda_b156a8d1_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 extern "C" bool PlayerCharacter_CanActivateAtADistance(void* self, void* key);
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct {
     uint8_t unk00;
@@ -624,7 +625,7 @@ extern "C" BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct* BSTCachedC
 {
     if (self->unk01 == 0) {
         void* obj = BSTCachedCalculation_lambda_074410dc_operator_call(self->unk08);
-        bool result = PlayerCharacter_CanActivateAtADistance(pPlayer_2, *reinterpret_cast<void**>(obj));
+        bool result = PlayerCharacter_CanActivateAtADistance(pPlayer, *reinterpret_cast<void**>(obj));
         self->unk00 = static_cast<uint8_t>(result);
         if (self->unk01 == 0) {
             self->unk01 = 1;
@@ -808,7 +809,7 @@ struct Local8
 	char pad04[0x4];
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned __int64 BSTCachedCalculation_lambda_d824e8ea_operator_call(unsigned __int64);
 void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, unsigned __int64, void*);
 
@@ -818,7 +819,7 @@ Object* BSTCachedCalculation_lambda_bcb0777f_operator_call(Object* apThis)
 	if (!apThis->u4)
 	{
 	unsigned __int64 r0 = BSTCachedCalculation_lambda_d824e8ea_operator_call(apThis->u8);
-	unsigned __int64 v0 = pPlayer_2;
+	unsigned __int64 v0 = pPlayer;
 	kLocal8.f0 = 0.0f;
 	BGSEntryPoint_HandleEntryPoint(0x4a, v0, r0, &kLocal8);
 	float v1 = kLocal8.f0;
@@ -1086,7 +1087,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_cbd5779d_operator_call()
 // @f4 0x140ac84f0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ccbb3670_operator_call {
 class LazyGlobalSource;
-extern LazyGlobalSource* pPlayer_2;  // the object the value comes from
+extern LazyGlobalSource* pPlayer;  // the object the value comes from
 
 void* PlayerCharacter_GetActorDoingPlayerCommand(LazyGlobalSource* owner);  // computes the value
 
@@ -1111,7 +1112,7 @@ inline void AssignCached(GlobalLazyCache* cache, void* const& value)
 inline void* GetCached(GlobalLazyCache* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
+        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer));
     }
     return cache->value;
 }
@@ -1601,7 +1602,7 @@ uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t self)
 namespace ns_BSTCachedCalculation_lambda_db75e3a2_operator_call {
 class LazyGlobalSource;
 
-extern LazyGlobalSource* pPlayer_2;  // the object the value comes from
+extern LazyGlobalSource* pPlayer;  // the object the value comes from
 
 uint8_t PowerArmor_QActorInPowerArmor(LazyGlobalSource* source);  // computes the value
 
@@ -1627,7 +1628,7 @@ inline void AssignCached(LazyGlobalValue_u8_1* cache, uint8_t const& value)
 LazyGlobalValue_u8_1* BSTCachedCalculation_lambda_db75e3a2_operator_call(LazyGlobalValue_u8_1* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, PowerArmor_QActorInPowerArmor(pPlayer_2));
+        AssignCached(cache, PowerArmor_QActorInPowerArmor(pPlayer));
     }
     return cache;
 }
@@ -2018,7 +2019,8 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_ea7887a4_operator_call()
 
 // @f4 0x140ac8be0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_eb2c4bf4_operator_call {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -2066,7 +2068,7 @@ BSStringT& CachedCalculation::operator()() {
         temp.length = 0;
         temp.capacity = 0;
 
-        BGSEntryPoint_HandleEntryPoint(0x51, pPlayer_2, resolved, &temp);
+        BGSEntryPoint_HandleEntryPoint(0x51, pPlayer, resolved, &temp);
 
         if (hasValue) {
             std::swap(temp.data, value.data);
@@ -2266,7 +2268,7 @@ struct PlayerData {
     Actor source;
 };
 
-extern PlayerData* pPlayer_2;
+extern PlayerData* pPlayer;
 
 struct ActorValue {
     uint8_t unk00[0x258];
@@ -2285,7 +2287,7 @@ struct CachedFlag {
 // Lazily computes whether the player's value is positive.
 CachedFlag* CachedFlag::BSTCachedCalculation_lambda_f2190dfd_operator_call() {
     if (!hasValue) {
-        PlayerData* player = pPlayer_2;
+        PlayerData* player = pPlayer;
         void* key = BSTSingletonImplicit_ActorValue_QInstance()->pTELEKINESIS;
         AlignedBuffer = player->source.GetActorValue(key) > 0.0f;
         if (!hasValue) {
@@ -2477,7 +2479,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_f9cf8c49_operator_call()
 namespace ns_BSTCachedCalculation_lambda_fb0c2852_operator_call {
 class LazyGlobalSource;
 
-extern LazyGlobalSource* pPlayer_2;  // the object the value comes from
+extern LazyGlobalSource* pPlayer;  // the object the value comes from
 
 uint8_t Actor_IsOnMount(LazyGlobalSource* source);  // computes the value
 
@@ -2503,7 +2505,7 @@ inline void AssignCached(LazyGlobalValue_u8_1* cache, uint8_t const& value)
 LazyGlobalValue_u8_1* BSTCachedCalculation_lambda_fb0c2852_operator_call(LazyGlobalValue_u8_1* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, Actor_IsOnMount(pPlayer_2));
+        AssignCached(cache, Actor_IsOnMount(pPlayer));
     }
     return cache;
 }

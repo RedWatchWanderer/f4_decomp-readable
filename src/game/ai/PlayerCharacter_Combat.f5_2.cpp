@@ -1215,7 +1215,7 @@ public:
   virtual unsigned UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon,
                            BGSEquipIndex aEquipIndex, unsigned auiShotCount);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 static __forceinline bool HasFlagImpl(unsigned flags, unsigned bit) { return ((flags >> bit) & 1) != 0; }
 static __forceinline bool WeaponBit3(const BGSObjectInstanceT<TESObjectWEAP> &w) {
@@ -1258,7 +1258,7 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
     if (aEquipIndex.uiIndex == BGSEquipIndex().uiIndex && uiloadedAmmo == 0 &&
         !breloadsWithAmmoRef && ammo && ammo->uiHealth == 0) {
       float ffillAmmoChance = 0;
-      BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::FillAmmo, pPlayer_2, &arWeapon, &ffillAmmoChance);
+      BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::FillAmmo, pPlayer, &arWeapon, &ffillAmmoChance);
       float chance = ffillAmmoChance;
       if (BSRandom_Float0To1() <= chance) {
         unsigned short count = arWeapon.spInstanceData
@@ -1352,11 +1352,11 @@ public:
     void GetAutoAimActor(NiPointer<Actor>& rspActor) const;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 inline PlayerCharacter* PlayerCharacter::GetSingleton()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 
 namespace PlayerMagnetismUtil

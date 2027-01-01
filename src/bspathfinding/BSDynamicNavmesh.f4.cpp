@@ -822,7 +822,7 @@ public:
     TESObjectCELL* GetCurrentCell();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern uint64_t appTimer_uiLastTime;
 
 class DynamicNavmesh {
@@ -919,7 +919,7 @@ void DynamicNavmesh::Update()
         }
     } else if (bNeedsBuild) {
         if (static_cast<float>(appTimer_uiLastTime) * 0.001f - LastModificationTime > 5.0f) {
-            TES* pTES = tes_2;
+            TES* pTES = tes;
             if (pTES) {
                 TESObjectCELL* pstartingCell = pTES->GetCurrentCell();
                 if (pstartingCell && pstartingCell->GetHavokWorld() && pstartingCell->GetHavokWorld()->spWorldNP) {
@@ -2292,7 +2292,7 @@ class TES {
 public:
   TESObjectCELL *GetCurrentCell();
 };
-extern TES *tes_2;
+extern TES *tes;
 class BSPathingCell {
 public:
   virtual ~BSPathingCell();
@@ -2463,7 +2463,7 @@ private:
 // src: PC_PDB_2019 0x1424db040
 void BuildThread::InjectNewNavmeshes() {
   AutoMemoryContext context(74);
-  TESObjectCELL *pstartingCell = tes_2->GetCurrentCell();
+  TESObjectCELL *pstartingCell = tes->GetCurrentCell();
   if (pstartingCell && spBuildTask->InjectionsA.size != 0) {
     BSTSmartPointer<NavMesh> spcollectorNavmesh(new NavMesh);
     spcollectorNavmesh->SetParentCell(pstartingCell);
@@ -2504,8 +2504,8 @@ void BuildThread::InjectNewNavmeshes() {
               static_cast<unsigned short>(spnewNavmesh->Vertices.size);
           for (unsigned short i = 0; i < vertexCount; ++i) {
             NiPoint3 &rvertex = spnewNavmesh->Vertices[i];
-            if (tes_2->GetCurrentCell()) {
-              bhkWorld *pphysicsWorld = tes_2->GetCurrentCell()->GetbhkWorld();
+            if (tes->GetCurrentCell()) {
+              bhkWorld *pphysicsWorld = tes->GetCurrentCell()->GetbhkWorld();
               // The two positions occupy aligned vector slots.
               __declspec(align(16)) NiPoint3A startPos;
               startPos.x = rvertex.x;

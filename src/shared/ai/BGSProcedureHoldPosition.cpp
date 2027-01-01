@@ -1485,11 +1485,11 @@ bool BGSProcedureHoldPosition::GetMentalOnly()
 
 // @f4 0x1406e4fb0  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureHoldPositionParamTypes_2[iparamIndex].type;
+    return kProcedureHoldPositionParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes
 
@@ -1505,11 +1505,11 @@ void* BGSProcedureCleanUpContext_QActorPackage(UnkObject* self) {
 
 // @f4 0x1406e4fe0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureHoldPositionParamTypes_2[iparamIndex].name;
+    return kProcedureHoldPositionParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes
 

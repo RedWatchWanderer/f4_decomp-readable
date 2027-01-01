@@ -23,7 +23,8 @@ public:
 
 extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
 extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
-extern uint64_t BSDFCompositeShader_pInstance;
+class BSDFCompositeShader;
+extern BSDFCompositeShader* BSDFCompositeShader_pInstance;
 
 uint64_t BSDFCompositeShader_dtor(uint64_t self)
 {
@@ -1493,7 +1494,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
 extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSDFCompositeShader_pInstance;
+extern BSDFCompositeShader* BSDFCompositeShader_pInstance;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShader_dtor(void*);

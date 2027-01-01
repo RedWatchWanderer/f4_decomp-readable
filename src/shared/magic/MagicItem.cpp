@@ -1374,7 +1374,7 @@ public:
 };
 uint64_t IOManager_CancelTask(uint64_t, uint64_t, uint32_t);
 
-extern uint64_t pIOManager_2;
+extern uint64_t pIOManager;
 
 struct ObservedLayout1 {
     uint8_t unknown0[192];
@@ -1391,7 +1391,7 @@ void MagicItem_Unload(ObservedLayout1* typed1)
         if (!(atomicValue181 != 0)) {
             const uint64_t value321 = typed1->fieldc8;
             if (!(value321 == 0)) {
-                const uint64_t value441 = pIOManager_2;
+                const uint64_t value441 = pIOManager;
                 if (!(value441 == 0)) {
                     IOManager_CancelTask(value441, value321, 0);
                 }

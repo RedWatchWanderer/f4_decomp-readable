@@ -242,7 +242,7 @@ struct PlayerReference {
     __m128 location;
 };
 
-extern PlayerReference* pPlayer_2;
+extern PlayerReference* pPlayer;
 
 template <class Interface>
 class BSPointerHandleSmartPointer {
@@ -344,8 +344,8 @@ void HUDExplosivesDataModel::UpdateHUDModel() {
         IndicatorArray data;
         BSTArrayHeapAllocator_ctor(&data);
         BSTArrayBase_ctor(&data);
-        float playerTheta = pPlayer_2->rotationZ;
-        __m128 playerLocation = pPlayer_2->location;
+        float playerTheta = pPlayer->rotationZ;
+        __m128 playerLocation = pPlayer->location;
         float radiusBuffer = fExplosiveIndicatorRadiusBuffer.uValue.f;
         float minDamage = fExplosiveIndicatorMinDamage.uValue.f;
         {

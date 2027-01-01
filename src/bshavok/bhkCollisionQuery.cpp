@@ -100,7 +100,8 @@ namespace ns_bhkCollisionQuery_KillSDM {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
-extern void* pBusyWaitSema;  // the current instance
+class hkSemaphore;
+extern hkSemaphore* pBusyWaitSema;  // the current instance
 
 struct hkMemoryAllocator {
     virtual void Unused0();

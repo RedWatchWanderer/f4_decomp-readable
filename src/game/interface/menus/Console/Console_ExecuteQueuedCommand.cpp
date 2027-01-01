@@ -192,7 +192,7 @@ public:
     }
   }
 };
-extern TES *tes_2;
+extern TES *tes;
 class Console {
 public:
   static void ExecuteQueuedCommand() throw();
@@ -227,7 +227,7 @@ void Console::ExecuteQueuedCommand() throw() {
         continue;
       }
       ScriptLocals *pscriptVariables = queued.condition.CloneLocals();
-      TES *world = tes_2;
+      TES *world = tes;
       TESObjectCELL *interior = world->pInteriorCell;
       world->ForEachCell(
           CommandVisitor(queued.command, pscriptVariables, pcommand), interior);

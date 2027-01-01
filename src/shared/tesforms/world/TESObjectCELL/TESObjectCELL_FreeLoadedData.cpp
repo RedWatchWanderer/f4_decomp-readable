@@ -786,7 +786,7 @@ private:
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 // a .data global with no name in the shared map: the IO manager instance (src: PDB 1.10.155)
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 // a .data global with no name in the shared map: the multi-cell visibility data instance (src: PDB 1.10.155)
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -799,7 +799,7 @@ void TESObjectCELL::FreeLoadedData()
     if (pLoadedData)
     {
         if (pLoadedData->spCombinedGeometryTask)
-            pIOManager_2->CancelTask(pLoadedData->spCombinedGeometryTask, 0);
+            pIOManager->CancelTask(pLoadedData->spCombinedGeometryTask, 0);
 
         BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > >& activatingRefs = pLoadedData->ActivatingRefs;
         while (activatingRefs.m_pkNext)

@@ -129,7 +129,7 @@ extern SettingT<INISettingCollection> fFadeOutThreshold;
 extern SettingT<INISettingCollection> fFadeInTime;
 extern SettingT<INISettingCollection> fFadeOutTime;
 extern SettingT<INISettingCollection> fDistanceMultiplier;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern char BSTSingletonSDMOpStaticBuffer_ModelLoader_QBuffer_cBuffer[], BSTSingletonSDMOpStaticBuffer_TESDataHandler_QBuffer_cBuffer[];
@@ -309,7 +309,7 @@ TES::TES(
     {
         MemoryContext loaderContext(0xe);
         ExteriorCellLoader::Initialize();
-        pIOManager_2 = new IOManager();
+        pIOManager = new IOManager();
         if (!BSTSingletonSDMBase_pinstanceS_ModelLoader)
             BSTSingletonSDMBase_pinstanceS_ModelLoader = new (BSTSingletonSDMOpStaticBuffer_ModelLoader_QBuffer_cBuffer) ModelLoader();
     }

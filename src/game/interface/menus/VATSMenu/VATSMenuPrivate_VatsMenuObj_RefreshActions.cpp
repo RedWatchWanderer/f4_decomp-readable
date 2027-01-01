@@ -1034,7 +1034,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 // the equip index in the .data at BGSEquipIndex_DEFAULT (src: PDB 1.10.155 for BGSEquipIndex)
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 // the keyword in the .data at VATSRestrictedTarget_DO_pForm (src: PDB 1.10.155 for BGSKeyword)
@@ -1494,7 +1494,7 @@ namespace VATSMenuPrivate
         void RefreshActions(bool abAddAttack);
         __forceinline BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeaponAndPart(const PartInfo*& rpOutPart)
         {
-            BGSObjectInstanceT<TESObjectWEAP> kWeap = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+            BGSObjectInstanceT<TESObjectWEAP> kWeap = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
             rpOutPart = &TargetBodyPartsA[uiSelectedPartIndex];
             return kWeap;
         }
@@ -1566,19 +1566,19 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
         float fconcentratedFireDamageMult = 1.0f;
         float fgunFuDamageMults[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
         unsigned int igunFuNumTargetsForCriticals = 0xffffffff;
-        BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+        BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         if (!bMeleeAttacking && weapon.QObject())
         {
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_CONCENTRATED_FIRE_DAMAGE_MULT, pPlayer_2,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_CONCENTRATED_FIRE_DAMAGE_MULT, pPlayer,
                                             &fconcentratedFireDamageMult);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_GUNFU_2ND_TARGET_DMG_MULT, pPlayer_2, &weapon,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_GUNFU_2ND_TARGET_DMG_MULT, pPlayer, &weapon,
                                             &fgunFuDamageMults[1]);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_GUNFU_3RD_TARGET_DMG_MULT, pPlayer_2, &weapon,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_GUNFU_3RD_TARGET_DMG_MULT, pPlayer, &weapon,
                                             &fgunFuDamageMults[2]);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_GUNFU_4TH_PLUS_DMG_MULT, pPlayer_2, &weapon,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_GUNFU_4TH_PLUS_DMG_MULT, pPlayer, &weapon,
                                             &fgunFuDamageMults[3]);
             float fgunFuNumTargetsForCriticals = 3.402823466e38f;
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_VATS_GUNFU_NUM_TARGETS_FOR_CRITS, pPlayer_2, &weapon,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_VATS_GUNFU_NUM_TARGETS_FOR_CRITS, pPlayer, &weapon,
                                             &fgunFuNumTargetsForCriticals);
             if (fgunFuNumTargetsForCriticals != 3.402823466e38f)
             {
@@ -1629,7 +1629,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
                     !(MeleeDmgMultAtMaxDist <= 1.0f))
                 {
                     const NiPoint3& rTargetLoc = arAction.spTarget->data.Location;
-                    const NiPoint3& rActorLoc = pPlayer_2->GetLocationOnActor();
+                    const NiPoint3& rActorLoc = pPlayer->GetLocationOnActor();
                     __declspec(align(16)) NiPoint3A diff;
                     diff.x = rActorLoc.x - rTargetLoc.x;
                     diff.y = rActorLoc.y - rTargetLoc.y;
@@ -1670,7 +1670,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
         if (abAddAttack && uiSelectedPartIndex < TargetBodyPartsA.QSize())
         {
             unsigned int uiLoadedAmmoCount =
-                QueuedActions.QSize() == 0 ? pPlayer_2->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT) : 1;
+                QueuedActions.QSize() == 0 ? pPlayer->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT) : 1;
 
             const PartInfo* pSelectedPart = 0;
             ActionInfo predictionAction(bMeleeAttacking ? ActionPoints::ACTION_ATTACK_ONE_HAND_MELEE : ActionPoints::ACTION_ATTACK_RANGED, spcurrentTarget, *pSelectedPart, (unsigned char)GetNumVATSRoundsToFire(GetCurrentWeaponAndPart(pSelectedPart)), uiLoadedAmmoCount);

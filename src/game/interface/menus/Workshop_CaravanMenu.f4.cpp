@@ -979,7 +979,7 @@ namespace InterfaceStrings
 	const BSFixedString& QWorkshop_CaravanMenu();
 }
 
-extern NiPointer<Actor> pPlayer_2;   // the player
+extern NiPointer<Actor> pPlayer;   // the player
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) int etMemContextS;   // this thread's memory context
@@ -997,7 +997,7 @@ struct AutoMemContext
 
 static inline bool IsPlayerDead()
 {
-	return pPlayer_2 && (pPlayer_2->nLifeState == 1 || pPlayer_2->nLifeState == 2);
+	return pPlayer && (pPlayer->nLifeState == 1 || pPlayer->nLifeState == 2);
 }
 
 // src: PC_PDB_2019 0x140c01480

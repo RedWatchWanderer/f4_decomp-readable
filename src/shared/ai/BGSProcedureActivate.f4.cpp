@@ -365,7 +365,7 @@ public:
 };
 
 // Q14: the player singleton has no name in the symbol map
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // Q14: the default pathing radius
 
 namespace PowerArmor {
@@ -499,14 +499,14 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                                 bFindNewTarget = true;
                             else
                                 bDone = true;
-                        } else if (sptarget == pPlayer_2 && pPlayer_2->IsSleepingorResting() && !(pPlayer_2->cSleepFlags & 8)) {
-                            pPlayer_2->InterruptSleep();
+                        } else if (sptarget == pPlayer && pPlayer->IsSleepingorResting() && !(pPlayer->cSleepFlags & 8)) {
+                            pPlayer->InterruptSleep();
                         } else if (bcontainer) {
                             if (blootingCorpse) {
                                 sptarget->ActivateRef(ractor, pActivateObject, iNum, false, false, false);
                                 iNumToActivate -= iNum;
                             }
-                        } else if (sptarget != pPlayer_2) {
+                        } else if (sptarget != pPlayer) {
                             bFindNewTarget = true;
                         }
                     } else {

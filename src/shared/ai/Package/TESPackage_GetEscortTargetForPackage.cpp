@@ -142,7 +142,7 @@ public:
 };
 
 extern NiPointer<PlayerCharacter> pPlayer;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;   // the player's handle
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;   // the player's handle
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;                                         // the data handler
 extern TESObjectREFR* pTempTarget;                                          // the escort search's result
 extern SettingT<GameSettingCollection> fTargetSearchRadius;
@@ -220,7 +220,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
             if (Actor_IsFollowing(apActor))
             {
                 bool bAddFollower = true;
-                if (spTarget == pPlayer && !(apActor->pCurrentProcess->GetCommandingActor() == hPlayer_2) && !pPlayer->IsPlayerFollower(apActor))
+                if (spTarget == pPlayer && !(apActor->pCurrentProcess->GetCommandingActor() == hPlayer) && !pPlayer->IsPlayerFollower(apActor))
                 {
                     const int iMaxFollowers = iNumberActorsAllowedToFollowPlayer.uValue.i;
                     if (pPlayer->GetNumberOfFollowers() > iMaxFollowers)

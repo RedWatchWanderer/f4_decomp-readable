@@ -508,14 +508,14 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_0ac9e295(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* cell = tes_2->pInteriorCell;
+    TESObjectCELL* cell = tes->pInteriorCell;
     if (cell)
         result = BSDynamicNavmesh_lambda_0ac9e295_operator_call(arFunc, cell);
     else

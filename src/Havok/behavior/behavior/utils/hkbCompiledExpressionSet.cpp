@@ -931,7 +931,7 @@ bool hkbCompiledExpressionSet::getNextFunctionOperatorToken(const hkStringBuf &e
 // @f4 0x141a656f0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1278
 namespace ns_hkbCompiledExpressionSet_isNextCharacterOperand {
 class hkbCompiledExpressionSet;
-extern void* OPERATORS_2;
+extern void* OPERATORS;
 extern "C" void* hkString_strStr(void* context, uint8_t* bytes);
 
 struct hkStringBuf
@@ -954,7 +954,7 @@ bool hkbCompiledExpressionSet_isNextCharacterOperand(hkbCompiledExpressionSet* s
     uint8_t temp = (uint8_t)(ch - 0x28);
     if ((temp & 0xfa) != 0 || ch == 0x2d)
     {
-        void* context = OPERATORS_2;
+        void* context = OPERATORS;
         if (hkString_strStr(context, bytes) == 0)
             return true;
     }

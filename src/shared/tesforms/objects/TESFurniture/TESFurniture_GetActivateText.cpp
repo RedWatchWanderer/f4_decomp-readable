@@ -140,7 +140,7 @@ extern SettingT<GameSettingCollection> sSit;
 extern SettingT<GameSettingCollection> sUse;
 
 extern Setting* pLockLevelNames[];
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSKeyword* IgnoreWorkbenchData_DO_pForm;
 
 static const uint8_t kFormType_Terminal = 0x37;
@@ -175,7 +175,7 @@ bool TESFurniture::GetActivateText(
         else
         {
             const char* pLockName;
-            if (plock->pKey && pPlayer_2->HasObjectId(plock->pKey->iFormID, true))
+            if (plock->pKey && pPlayer->HasObjectId(plock->pKey->iFormID, true))
             {
                 pLockName = plock->pKey->strFullName.QString();
             }
@@ -200,7 +200,7 @@ bool TESFurniture::GetActivateText(
         if ((iFurnFlags & kFurnFlag_Sleep) > 0)
         {
             if (apItemActivated->GetHasOwner() &&
-                !apItemActivated->IsAnOwner(pPlayer_2, true, false) &&
+                !apItemActivated->IsAnOwner(pPlayer, true, false) &&
                 apItemActivated->IsCrimeToActivate())
             {
                 arstrResultString.SPrintF(

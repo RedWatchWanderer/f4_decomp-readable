@@ -316,7 +316,7 @@ template struct hkArray<Elem>;
 // @f4 0x142ae5080  Havok/behavior/behavior/classes/reflections/hkbFootIkDriverInfoReflection.cpp:526
 extern const unsigned char hkbFootIkDriverInfoClass_Members[];
 extern const unsigned char hkbFootIkDriverInfo_Default[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbFootIkDriverInfoClass[];
 
 void hkClass_ctor(
@@ -340,7 +340,7 @@ void init_hkbFootIkDriverInfoClass(void)
     hkClass_ctor(
         hkbFootIkDriverInfoClass,
         "hkbFootIkDriverInfo",
-        hkReferencedObjectClass_2,
+        hkReferencedObjectClass,
         72,
         nullptr,
         0,

@@ -133,14 +133,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_init_hkxIndexBufferClass {
 extern unsigned char hkxIndexBufferEnums[];
 extern unsigned char hkxIndexBufferClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkxIndexBufferClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkxIndexBufferClass()
 {
-    hkClass_ctor(hkxIndexBufferClass, "hkxIndexBuffer", hkReferencedObjectClass_2, 64, 0, 0, hkxIndexBufferEnums, 1, hkxIndexBufferClass_Members, 5, 0, 0, 0, 1);
+    hkClass_ctor(hkxIndexBufferClass, "hkxIndexBuffer", hkReferencedObjectClass, 64, 0, 0, hkxIndexBufferEnums, 1, hkxIndexBufferClass_Members, 5, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkxIndexBufferClass
 

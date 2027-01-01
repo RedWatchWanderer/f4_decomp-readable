@@ -292,7 +292,7 @@ public:
     static bool CanActorIgnoreLock(TESObjectREFR* apRef, Actor* apActor, bool ab1, bool ab2);
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 __forceinline TESObjectREFR* AsType41(TESObjectREFR* p)
 {
@@ -304,7 +304,7 @@ bool TESObjectREFR::IsCrimeToActivate()
 {
     bool bflag = false;
     REFR_LOCK* plock = GetLock();
-    Actor* pact = pPlayer_2->GetActorDoingPlayerCommand();
+    Actor* pact = pPlayer->GetActorDoingPlayerCommand();
 
     if (!spExtraList->GetOwnedNoCrime() && !AsType41(this))
     {
@@ -312,14 +312,14 @@ bool TESObjectREFR::IsCrimeToActivate()
         if (baseType == 0x20)
         {
             PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
-            if (IsAnOwner(pPlayer_2, true, false) || (pact && IsAnOwner(pact, true, false)))
+            if (IsAnOwner(pPlayer, true, false) || (pact && IsAnOwner(pact, true, false)))
             {
                 DoorTeleportData* pTel = GetTeleport();
                 if (pTel)
                 {
                     TESObjectCELL* pcell = pTel->GetTeleportCell();
-                    bflag = pcell && pcell->GetOwner() && (pcell->m_flags40 & 1) && !pcell->GetPublicState() && !pcell->IsActorCellOwner(pPlayer_2) &&
-                        (!plock || !plock->pKey || !pPlayer_2->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem));
+                    bflag = pcell && pcell->GetOwner() && (pcell->m_flags40 & 1) && !pcell->GetPublicState() && !pcell->IsActorCellOwner(pPlayer) &&
+                        (!plock || !plock->pKey || !pPlayer->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem));
                 }
                 else
                 {
@@ -328,12 +328,12 @@ bool TESObjectREFR::IsCrimeToActivate()
             }
             else
             {
-                if (TESObjectDOOR::CanActorIgnoreLock(this, pPlayer_2, false, false))
+                if (TESObjectDOOR::CanActorIgnoreLock(this, pPlayer, false, false))
                     return false;
 
                 if (plock && (plock->cFlags & 1))
                 {
-                    if (!plock->pKey || !pPlayer_2->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem))
+                    if (!plock->pKey || !pPlayer->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem))
                         bflag = true;
                 }
                 else
@@ -349,18 +349,18 @@ bool TESObjectREFR::IsCrimeToActivate()
         }
         else if (baseType == 0x2a)
         {
-            bflag = static_cast<TESFurniture*>(data.pObjectReference)->CanSleepOn() && !IsAnOwner(pPlayer_2, true, false);
+            bflag = static_cast<TESFurniture*>(data.pObjectReference)->CanSleepOn() && !IsAnOwner(pPlayer, true, false);
         }
         else if (baseType == 0x37)
         {
-            bflag = GetHasOwner() && !IsAnOwner(pPlayer_2, true, false);
+            bflag = GetHasOwner() && !IsAnOwner(pPlayer, true, false);
         }
-        else if (baseType == 0x2d && pPlayer_2->IsSneaking() && !IsDead(0) &&
-            !IsAnOwner(pPlayer_2, true, false) && (!pact || !IsAnOwner(pact, true, false)))
+        else if (baseType == 0x2d && pPlayer->IsSneaking() && !IsDead(0) &&
+            !IsAnOwner(pPlayer, true, false) && (!pact || !IsAnOwner(pact, true, false)))
         {
             bflag = true;
         }
-        else if (!IsAnOwner(pPlayer_2, true, false) && (!pact || !IsAnOwner(pact, true, false)))
+        else if (!IsAnOwner(pPlayer, true, false) && (!pact || !IsAnOwner(pact, true, false)))
         {
             bflag = true;
         }

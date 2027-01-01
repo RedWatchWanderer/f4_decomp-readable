@@ -80,14 +80,14 @@ void* hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflecti
 // @f4 0x142ae8240  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphStringDataReflection.cpp:62
 namespace ns_init_hkbBehaviorGraphStringDataClass {
 extern unsigned char hkbBehaviorGraphStringDataClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBehaviorGraphStringDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbBehaviorGraphStringDataClass()
 {
-    hkClass_ctor(hkbBehaviorGraphStringDataClass, "hkbBehaviorGraphStringData", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbBehaviorGraphStringDataClass_Members, 4, 0, 0, 0, 1);
+    hkClass_ctor(hkbBehaviorGraphStringDataClass, "hkbBehaviorGraphStringData", hkReferencedObjectClass, 80, 0, 0, 0, 0, hkbBehaviorGraphStringDataClass_Members, 4, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbBehaviorGraphStringDataClass
 

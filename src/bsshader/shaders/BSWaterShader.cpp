@@ -1226,7 +1226,7 @@ struct BSWaterShader {
 extern const void* const BSWaterShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSWaterShader@@6BBSReloadShaderI@@@
 extern const void* const BSWaterShader_vftable_BSReloadShaderI[];
-extern void* BSWaterShader_pInstance;
+extern BSWaterShader* BSWaterShader_pInstance;
 void BSShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSWaterShader vtable)

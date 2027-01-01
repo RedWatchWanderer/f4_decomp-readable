@@ -7,7 +7,7 @@
 // checker binds only placeholders.
 
 extern unsigned char hkaAnimatedReferenceFrameClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkaAnimatedReferenceFrameEnums[];
 extern unsigned char hkaAnimatedReferenceFrameClass_Members[];
 
@@ -18,6 +18,6 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkaAnimatedReferenceFrameClass()
 {
-    hkClass_ctor(hkaAnimatedReferenceFrameClass, "hkaAnimatedReferenceFrame", hkReferencedObjectClass_2, 24,
+    hkClass_ctor(hkaAnimatedReferenceFrameClass, "hkaAnimatedReferenceFrame", hkReferencedObjectClass, 24,
                   0, 0, hkaAnimatedReferenceFrameEnums, 1, hkaAnimatedReferenceFrameClass_Members, 1, 0, 0, 0, 0);
 }

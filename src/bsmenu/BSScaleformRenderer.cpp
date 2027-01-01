@@ -142,7 +142,8 @@ namespace ns_SFRenderBufferManager_scalar_deleting_dtor {
 extern const void* const SFRenderBufferManager_vftable[];
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_dtor(void* object);
 typedef void (*FreeObjectStorage)(void*, void*);
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: RTTI SFRenderBufferManager; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteSFRenderBufferManager(void* object, uint32_t flags) {

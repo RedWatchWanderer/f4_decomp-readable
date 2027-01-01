@@ -241,7 +241,7 @@ struct StackObj60
 extern Object5* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern Object6* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 extern Object7* BSTSingletonSDMBase_pinstanceS_MenuCursor;
-extern Object8* pPlayer_2;
+extern Object8* pPlayer;
 extern float fGamepadCursorSpeedPipboy_G_uValue_str;
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char PipboyMenu_vftable_SWFToCodeFunctionHandler[];
@@ -348,11 +348,11 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     PipboyRenderAreaPowerArmor.m_bottom = 0.85f;
     PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &PipboyRenderArea, &PipboyRenderAreaPowerArmor);
     PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, PipboyDataManager::PLAYER_INFO);
-    apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer_2) && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6;
+    apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer) && PlayerCharacter_GetDifficultyLevel(pPlayer) != 6;
     uint32_t tmp4;
     tmp4 = 0;
     tmp5 = &tmp4;
-    BSTArray_ForEach_lambda_08aa2a5f(&pPlayer_2->m738, &tmp5);
+    BSTArray_ForEach_lambda_08aa2a5f(&pPlayer->m738, &tmp5);
     return apThis;
 }
 }   // namespace ns_PipboyMenu_ctor
@@ -718,14 +718,14 @@ struct Type
 	Member738_Type k738;
 };
 
-extern Type* pPlayer_2;
+extern Type* pPlayer;
 void BSTArray_ForEach_lambda_08aa2a5f(void*, void*);
 
 void PipboyMenu::RefreshMapMarkers(unsigned int auiArg1)
 {
 	Local18 kLocal18;
 	kLocal18.aMarkerID = &auiArg1;
-	BSTArray_ForEach_lambda_08aa2a5f(&pPlayer_2->k738, &kLocal18);
+	BSTArray_ForEach_lambda_08aa2a5f(&pPlayer->k738, &kLocal18);
 }
 
 

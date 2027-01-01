@@ -146,7 +146,7 @@ public:
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const char* sOpenWithKey_uValue_str;
 
 extern bool TESObjectREFR_IsAnOwner(TESObjectREFR const* self, Actor const* apTestOwner, bool abUseFaction, bool abRequiresOwner);
@@ -209,7 +209,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
                     return true;
                 }
             } else if (pActionActor == TESObjectREFR_pPlayerRefr) {
-                if (!PlayerCharacter_TryUnlockObject(pPlayer_2, apItemActivated, false))
+                if (!PlayerCharacter_TryUnlockObject(pPlayer, apItemActivated, false))
                     return false;
             } else if (pextralock) {
                 REFR_LOCK_SetLocked(pextralock->pLock, false);

@@ -4536,7 +4536,8 @@ extern int BGSEquipIndex_INVALID;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int PerkUtilities_hGrenadeTrajectory;
 extern int PerkUtilities_GrenadeEquipIndex;
-extern void* PerkUtilities_pGrenadeProjectile;
+class BGSProjectile;
+extern BGSProjectile* PerkUtilities_pGrenadeProjectile;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* TESObjectCELL_RemoveReference(void*, void*);
 void* DeferredDeleter_Add_BSPointerHandle(void*);
@@ -4684,7 +4685,7 @@ public:
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_Calendar;
-extern uint8_t * pPlayer_2;
+extern uint8_t * pPlayer;
 
 inline uint8_t * acc_0xb8_0(uint8_t *r) { return *(uint8_t * *)(r + 0xb8); }
 
@@ -4695,13 +4696,13 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
     uint8_t *v2;
 
     self = (uint8_t *)0x0;
-    if (*(uint8_t **)(pPlayer_2 + 0xb8) != (uint8_t *)0x0) {
-        self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0((uint8_t *)(pPlayer_2))))->GetEncounterZone()));
+    if (*(uint8_t **)(pPlayer + 0xb8) != (uint8_t *)0x0) {
+        self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0((uint8_t *)(pPlayer))))->GetEncounterZone()));
     }
     else {
-        v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer_2))->GetWorldSpace()));
+        v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
         if (v2 != (uint8_t *)0x0) {
-            v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer_2))->GetWorldSpace()));
+            v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
             self = ((uint8_t *)(((TESWorldSpace *)(v2))->GetEncounterZone()));
         }
     }
@@ -4724,7 +4725,7 @@ struct lambda_247a5d98 { BGSKeyword** premoveKeyword; layout::PlayerCharacter* _
 
 // src: PC_PDB_2019 0x140ec4f10 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 uint8_t* ExtraDataList_GetInstanceData(uint8_t*);
 uint8_t* ActiveEffect_QEffectSetting(uint8_t*);
 void MagicTarget_Dispel_EffectSetting(uint8_t*, uint8_t*, uint8_t*);
@@ -4761,7 +4762,7 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, la
         r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
         if (((uint8_t)r6 != (uint8_t)0x0)) {
             t7 = arspEffect->pPtr;
-            t8 = pPlayer_2;
+            t8 = pPlayer;
             effectSetting = ActiveEffect_QEffectSetting((uint8_t*)t7);
             MagicTarget_Dispel_EffectSetting((uint8_t*)(t8 + (uint64_t)0x110), effectSetting, 0);
             v1 = t8;
@@ -4780,13 +4781,14 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, la
 namespace ns_PlayerCharacter_lambda_22a6eea3_operator_call {
 extern "C" int CombatGroup_ForEachMemberT_lambda_620b808c(void* self, void* out, uint32_t flags);
 extern "C" void CombatGroup_RemoveTarget_Actor(void* self, void* arg);
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int PlayerCharacter_lambda_22a6eea3_operator_call(void* self, void* apGroup)
 {
     void* local;
     if (CombatGroup_ForEachMemberT_lambda_620b808c(apGroup, &local, 0)) {
-        CombatGroup_RemoveTarget_Actor(apGroup, pPlayer_2);
+        CombatGroup_RemoveTarget_Actor(apGroup, pPlayer);
     }
     return BSContainer::Continue;
 }
@@ -4796,13 +4798,14 @@ extern "C" int PlayerCharacter_lambda_22a6eea3_operator_call(void* self, void* a
 namespace ns_PlayerCharacter_lambda_22a6eea3_helper_func_cdecl {
 extern "C" int CombatGroup_ForEachMemberT_lambda_620b808c(void* self, void* out, uint32_t flags);
 extern "C" void CombatGroup_RemoveTarget_Actor(void* self, void* arg);
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int PlayerCharacter_lambda_22a6eea3_helper_func_cdecl(void* apGroup)
 {
     void* local;
     if (CombatGroup_ForEachMemberT_lambda_620b808c(apGroup, &local, 0)) {
-        CombatGroup_RemoveTarget_Actor(apGroup, pPlayer_2);
+        CombatGroup_RemoveTarget_Actor(apGroup, pPlayer);
     }
     return BSContainer::Continue;
 }
@@ -4850,12 +4853,12 @@ int32_t PlayerCharacter_lambda_53935fb6_operator_call(void* self, void* apMuzzle
 
 // @f4 0x140ec56a0  game/ai/PlayerCharacter.cpp:3631
 namespace ns_PlayerCharacter_lambda_2a26719a_operator_call {
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 float TESObjectREFR_GetDistanceSqFromReference(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
 unsigned int PlayerCharacter_lambda_2a26719a_operator_call(void*, unsigned __int64 apRef1, unsigned __int64 apRef2)
 {
-	unsigned __int64 v0 = pPlayer_2;
+	unsigned __int64 v0 = pPlayer;
 	float distanceSqFromReference = TESObjectREFR_GetDistanceSqFromReference(apRef1, v0, 0, 0, 1);
 	float distanceSqFromReference2 = TESObjectREFR_GetDistanceSqFromReference(apRef2, v0, 0, 0, 1);
 	return (int)(distanceSqFromReference - distanceSqFromReference2);
@@ -4865,11 +4868,12 @@ unsigned int PlayerCharacter_lambda_2a26719a_operator_call(void*, unsigned __int
 // @f4 0x140ec5710  game/ai/PlayerCharacter.cpp:3631
 namespace ns_PlayerCharacter_lambda_2a26719a_helper_func_cdecl {
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(void* self, void* a, int b, int c, uint8_t d);
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int PlayerCharacter_lambda_2a26719a_helper_func_cdecl(void* apRef1, void* apRef2)
 {
-    void* g = pPlayer_2;
+    void* g = pPlayer;
     float f1 = TESObjectREFR_GetDistanceSqFromReference(apRef1, g, 0, 0, 1);
     float f2 = TESObjectREFR_GetDistanceSqFromReference(apRef2, g, 0, 0, 1);
     return static_cast<int>(f1 - f2);
@@ -4936,7 +4940,7 @@ struct Iface {
     Sub sub;            // +0x58
 };
 
-extern "C" Iface* pPlayer_2;
+extern "C" Iface* pPlayer;
 extern "C" int32_t iPCStartSpellSkillLevel_uValue_str;
 extern "C" void Actor_AddSpell(void* iface, SpellItem* self);
 
@@ -4949,14 +4953,14 @@ int SetStartSpellFunctor(SpellItem* apForm)
 
     ActorValueInfo* pinfo = apForm->vtbl->slot3d0(apForm);
     if (pinfo->eAVType == 2) {
-        Iface* iface = pPlayer_2;
+        Iface* iface = pPlayer;
         Sub* sub = (Sub*)((char*)iface + 0x58);
         float value = sub->vtbl->get(sub, pinfo);
         if ((int)value < iPCStartSpellSkillLevel_uValue_str)
             return BSContainer::Continue;
     }
 
-    Actor_AddSpell(pPlayer_2, apForm);
+    Actor_AddSpell(pPlayer, apForm);
     return BSContainer::Continue;
 }
 }   // namespace ns_SetStartSpellFunctor
@@ -5577,7 +5581,7 @@ struct PlayerCharacterGlobals
     BSTHashMapBase map;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern PlayerCharacterGlobals* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern HighlightManager* pLoadedReferenceCollection;
 
@@ -5589,7 +5593,7 @@ struct LocalPerkUtilities
 void LocalPerkUtilities::PerkUtilities_GatherHighlightObjects(HighlightArena& arHighlightObjectArena)
 {
     float fcomponentRadarDistance = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_COMPONENT_RADAR_DISTANCE, pPlayer_2, &fcomponentRadarDistance);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_COMPONENT_RADAR_DISTANCE, pPlayer, &fcomponentRadarDistance);
     if (fcomponentRadarDistance > 0.0f && BSTSingletonSDMBase_pinstanceS_FavoritesManager->map.size() != 0)
     {
         {
@@ -6106,7 +6110,7 @@ public:
 
 extern MenuModeState* appMain;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; // src: PC_PDB_2019 pinstanceS
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern bool bwasInMenuModeS; // src: PC_PDB_2019 bwasInMenuModeS
 
 namespace
@@ -6132,11 +6136,11 @@ namespace PerkUtilities
             || IsMenuOpen(InterfaceStrings::QPowerArmorModMenu)
             || IsMenuOpen(InterfaceStrings::QVATSMenu);
 
-        const bool canShow = !pPlayer_2->actorState.DoGetSprinting()
-            && !pPlayer_2->IsMeleeAttacking()
-            && !pPlayer_2->IsJumping()
-            && !pPlayer_2->actorState.IsSwimming()
-            && pPlayer_2->actorState.DoGetSitSleepState() == 0
+        const bool canShow = !pPlayer->actorState.DoGetSprinting()
+            && !pPlayer->IsMeleeAttacking()
+            && !pPlayer->IsJumping()
+            && !pPlayer->actorState.IsSwimming()
+            && pPlayer->actorState.DoGetSitSleepState() == 0
             && !binMenuMode
             && bwasInMenuModeS == binMenuMode
             && !Workshop::QEnabled();
@@ -6179,7 +6183,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const char* sMiscUnknownEffect_uValue_str;
 extern const char* sChemsWornOff_uValue_str;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class MagicItem;
 
@@ -6252,7 +6256,7 @@ public:
 
 int WornOffChemNotifier::operator()(MagicItem* apItem, bool* apOut) const
 {
-    if (!pPlayer_2->m_magicTarget.IsSpellTarget(apItem))
+    if (!pPlayer->m_magicTarget.IsSpellTarget(apItem))
     {
         UIUtils::PlayMenuSound("UIHealthChemsWearOff");
 
@@ -7819,7 +7823,7 @@ struct PlayerCharacter {
   char referenceState[0x110];
   MagicTarget magicTarget;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern bool MagicTarget_IsSpellTarget(MagicTarget *, MagicItem *);
 extern void UIUtils_PlayMenuSound_char(const char *);
 extern const char *TESFullName_GetFullName_TESForm(const MagicItem *);
@@ -7828,7 +7832,7 @@ extern void SendHUDMessage_ShowHUDMessage(const char *, const char *, bool, bool
 enum VisitAction { Stop, Continue };
 struct WornOffChem {
   VisitAction operator()(MagicItem *item, bool &remove) const {
-    remove = !MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, item);
+    remove = !MagicTarget_IsSpellTarget(&pPlayer->magicTarget, item);
     return Continue;
   }
 };
@@ -10095,7 +10099,7 @@ class ActiveEffect {public:
 class TESObjectREFR {public:ExtraDataList* ExtraData()const{return *reinterpret_cast<ExtraDataList*const*>(reinterpret_cast<const char*>(this)+256);}};
 class MagicTarget {public:void Dispel(const EffectSetting*,Actor*);};
 class PlayerCharacter {public:MagicTarget& Target(){return *reinterpret_cast<MagicTarget*>(reinterpret_cast<char*>(this)+272);}};
-extern PlayerCharacter* pPlayer_2;struct BSTSmartPointerIntrusiveRefCount;
+extern PlayerCharacter* pPlayer;struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {T* pPtr;public:T* get()const{return pPtr;}};
 template<class T>class BSTArrayConstIterator {
  const T* item;
@@ -10115,7 +10119,7 @@ struct KeywordEffectDispelVisitor {
   if(item){
    TBO_InstanceData* instance=owner->ExtraData()->GetInstanceData();
    if(item->Keywords().HasKeyword(keyword,instance)){
-    ActiveEffect* effect=entry.get();PlayerCharacter* player=pPlayer_2;
+    ActiveEffect* effect=entry.get();PlayerCharacter* player=pPlayer;
     EffectSetting* setting=effect->QEffectSetting();player->Target().Dispel(setting,0);
    }
   }
@@ -10933,8 +10937,8 @@ public:
     unsigned int uiFormID;
 };
 
-extern TESForm* pPlayer_2;                 // the player character
-extern const ObjectRefHandle hPlayer_2;    // the player's handle
+extern TESForm* pPlayer;                 // the player character
+extern const ObjectRefHandle hPlayer;    // the player's handle
 
 namespace InventoryInterface {
     // src: PC_PDB_2019 (class and member names).  Reasoned field.
@@ -10983,8 +10987,8 @@ class StatInventoryVisitor {
 public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
-        InventoryInterface::Handle kHandle(hPlayer_2, arItem.pObject);
-        const unsigned int uiOwnerFormID = pPlayer_2->uiFormID;
+        InventoryInterface::Handle kHandle(hPlayer, arItem.pObject);
+        const unsigned int uiOwnerFormID = pPlayer->uiFormID;
         InventoryInterface::CountChangedEvent kEvent(uiOwnerFormID, kHandle.uiID, arItem.SumStackCounts(), 0);
         BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->kCountChangedSource.Notify(kEvent);
         InventoryInterface_Handle_dtor(&kHandle);
@@ -11293,7 +11297,7 @@ int CombatManager::Visit(Target* arFunctor, Arg* apTarget)
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3 {
 struct Actor;
 struct PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct QuestTarget;
 bool CombatGroup_IsTarget(QuestTarget* target, void* data);
@@ -11324,7 +11328,7 @@ uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22
         if (target && CombatGroup_IsTarget(target, arTarget)) {
             uint8_t location[8];
             if (CombatGroup_ForEachMemberT_lambda_620b808c(target, location, 0)) {
-                CombatGroup_RemoveTarget_Actor(target, pPlayer_2);
+                CombatGroup_RemoveTarget_Actor(target, pPlayer);
             }
         }
     }
@@ -11543,8 +11547,8 @@ public:
     void* pVTable;
 };
 
-extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPlayer_2;
-extern TESForm* pPlayer_2;
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPlayer;
+extern TESForm* pPlayer;
 
 struct NotifyPlayerItemCounts
 {
@@ -11559,8 +11563,8 @@ struct NotifyPlayerItemCounts
             item.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
 
         const BGSInventoryItem& rItem = *pItem;
-        InventoryInterface::Handle handle(hPlayer_2, rItem.pObject);
-        const unsigned int uiOwnerID = pPlayer_2->iFormID;
+        InventoryInterface::Handle handle(hPlayer, rItem.pObject);
+        const unsigned int uiOwnerID = pPlayer->iFormID;
         InventoryInterface::CountChangedEvent event(uiOwnerID, handle.uiID, rItem.SumStackCounts(), 0);
         BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->CountChangedEventSource.Notify(event);
         return BSContainer::Continue;

@@ -1203,7 +1203,7 @@ extern hkArray<hclFullClothJob> BSClothJobs_ClothJobA;
 extern hclBSClothParameterizedWindAction **bhkWorld_WindActionPoolA;
 extern unsigned bhkWorld_uiactionPoolSize, bhkWorld_uiNumClothStepsS;
 extern float bhkWorld_fDeltaTimeS, bhkWorld_fStepTimeS, bhkWorld_fClothUpdateRemainderS, BSTimer_fGlobalTimeMultiplier;
-extern const hkQsTransformf hkQsTransformf_identityStorage_2;
+extern const hkQsTransformf hkQsTransformf_identityStorage;
 extern void hclWorld_startStepMultiThreaded(hclBSWorld *, void *, unsigned, float, char *, hkArray<hclFullClothJob> *);
 class bhkWorld {
 public:
@@ -1269,7 +1269,7 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
                         previousWorld.m_translation.m_quad = _mm_load_ps(translation.m_pt);
                         previousWorld.m_rotation.setIdentity();
                         previousWorld.m_scale.setConstant<HK_QUADREAL_1>();
-                        BSClothUtils::Teleport(pcloth, previousWorld, hkQsTransformf_identityStorage_2, 0, 0);
+                        BSClothUtils::Teleport(pcloth, previousWorld, hkQsTransformf_identityStorage, 0, 0);
                         teleported = true;
                     }
                     for (BSClothUtils::BSTransformSet *current : pcloth->m_transformSets) {

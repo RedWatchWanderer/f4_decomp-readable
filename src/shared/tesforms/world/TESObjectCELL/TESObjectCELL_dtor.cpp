@@ -92,7 +92,7 @@ struct TESWaterSystem {
   TESObjectCELL *pCell;
 };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern TES *tes_2;
+extern TES *tes;
 extern BGSGrassManager *BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 extern TESObjectCELL *pLastCheckedPointCell;
 extern TESWaterSystem *BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
@@ -158,7 +158,7 @@ TESObjectCELL::~TESObjectCELL() {
   {
     MemoryContext context(103);
     if (!(sCellFlags & 1) && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
-      tes_2->pGridCellA->ReleaseCell(this);
+      tes->pGridCellA->ReleaseCell(this);
     ClearPortalGraph();
     BSTArray<CellGrassData *> *pgrassHandleA = spExtraList->GetGrassHandleArray(false);
     if (pgrassHandleA && pgrassHandleA->size) {

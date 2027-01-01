@@ -33,7 +33,7 @@ class AiFormulas {
 public:
   static bool GetInDetectionExterior(Actor *);
 };
-extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;
 extern Setting fLightRecalcTimerPlayer, fLightRecalcTimer, iLightLevelExteriorMod, iLightLevelInteriorMod;
 extern float AITimer_fTimer;
 class BSBitFieldHeapAllocator {
@@ -162,7 +162,7 @@ void AIProcess::CalculateLightValue(Actor *apActor, bool abIgnoreTorch) {
             *reinterpret_cast<const ActorMethods *const *>(apActor);
         methods->CalculateLOSLocation(apActor, &point, 3);
         float luminance;
-        if (apActor == pPlayer_2) {
+        if (apActor == pPlayer) {
           BSBitField<BSBitFieldHeapAllocator> shadowLightMask(
               scene->shadowLightCount);
           for (unsigned i = 0; i < scene->shadowLightCount; ++i) {

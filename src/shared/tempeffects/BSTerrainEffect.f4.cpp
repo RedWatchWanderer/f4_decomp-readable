@@ -224,7 +224,7 @@ public:
     uint64_t unk570;
     BSTEventSource<PositionPlayerEvent> PositionPlayerEventSource;   // 578
 };
-extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
+extern PlayerCharacter* pPlayer;   // PlayerCharacter::pinstanceS
 
 extern const NiQuaternion NiQuaternion_ZERO;
 
@@ -271,7 +271,7 @@ public:
 BSTerrainEffect::BSTerrainEffect()
     : BSTempEffect(0, 0.0f), Orientation(NiQuaternion_ZERO), Position(NiPoint3_INFINITY_POINT3),
       spModel(0), p90(0), p98(0), spPhysWorld(0), uiPhysGroup(0), spFollowNode(0) {
-    pPlayer_2->PositionPlayerEventSource.RegisterSink(this);
+    pPlayer->PositionPlayerEventSource.RegisterSink(this);
 }
 }   // namespace ns_BSTerrainEffect_ctor
 
@@ -522,7 +522,7 @@ struct UnkPlayerCharacter {
     BSTEventSource<PositionPlayerEvent> positionPlayerEventSource;  // 578  src: reasoned name
 };
 
-extern UnkPlayerCharacter* pPlayer_2;
+extern UnkPlayerCharacter* pPlayer;
 
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -560,7 +560,7 @@ public:
 // src: PC_PDB_2019 0x14073adb0
 BSTerrainEffect::~BSTerrainEffect()
 {
-    pPlayer_2->positionPlayerEventSource.UnregisterSink(this);
+    pPlayer->positionPlayerEventSource.UnregisterSink(this);
     TaskQueueInterface_pInstance->QueueHavokRemove(spModel);
     TaskQueueInterface_pInstance->QueueNodeDetach(spModel);
 }

@@ -49,7 +49,8 @@ struct Effects {
 extern const float TESImageSpaceModifier_fOpDefault[2];
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern void* ImageSpaceManager_pInstance;
+class ImageSpaceManager;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
 bool PlayerCamera_QCameraEquals(void*, unsigned);
 void ImageSpaceManager_GetRadialBlurCenterFromWorldBound(Projection*, Point*);
 void ImageSpaceManager_GetDepthOfFieldParamsFromPoint(Projection*, Point*);

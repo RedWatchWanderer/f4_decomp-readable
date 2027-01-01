@@ -800,7 +800,8 @@ struct Query_Pathing_MakePathingLocation_Actor {
     void Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(Location_BSPathingLocation_dtor*,void*,Reference_FleePackage_EvaluateReferenceforTeleportDoor*);
     bool BSPathing_CanCreatePath(Location_BSPathingLocation_dtor*,Location_BSPathingLocation_dtor*,int);
 };
-extern void* pJailMarker;
+class TESObjectDOOR;
+extern TESObjectDOOR* pJailMarker;
 extern Reference_FleePackage_EvaluateReferenceforTeleportDoor* pcombatActor_FleePackage;
 extern Reference_FleePackage_EvaluateReferenceforTeleportDoor* spstaticTeleportDoor_FleePackage;
 extern Query_Pathing_MakePathingLocation_Actor* BSTSingletonSDMBase_pinstanceS_Pathing;

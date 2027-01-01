@@ -6744,7 +6744,8 @@ public:
 
 // TaskQueueInterface::QueueNodeDetach
 void TaskQueueInterface_QueueNodeDetach(void* queue, NiAVObject* object) throw();
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // src: PC_PDB_2019 0x1400dc560
 struct DataItem

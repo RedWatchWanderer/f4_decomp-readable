@@ -285,8 +285,10 @@ extern const MenuVTable BookMenu_vftable_BSTEventSink;
 extern const MenuVTable BSTEventSink_BSAnimationGraphEvent_vftable;
 
 extern BookMenu* pBookMenu;
-extern void* BookMenu_pTextExtra;
-extern void* BookMenu_pBookExtraDataList;
+class ExtraTextDisplayData;
+extern ExtraTextDisplayData* BookMenu_pTextExtra;
+class ExtraDataList;
+extern ExtraDataList* BookMenu_pBookExtraDataList;
 extern BSString BookMenu_strBookText;
 extern TESObjectREFR* BookMenu_spBookREFR;
 extern AnimationManager* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
@@ -730,7 +732,7 @@ const BSFixedString& QBookMenu();
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern const BSFixedString strPageFlipping; // src: PC_PDB_2019 strPageFlipping
 extern TESObjectREFR* BookMenu_spBookREFR; // src: PDB 1.10.155 spBookREFR
-extern PlayerCharacter* pPlayer_2; // src: reasoned player singleton
+extern PlayerCharacter* pPlayer; // src: reasoned player singleton
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -814,7 +816,7 @@ bool BookMenu::OnButtonEventRelease(const BSFixedString& arEventName)
         bhandled = true;
     } else if ((arEventName.pData == UserEvents::QAccept().pData || arEventName.pData == UserEvents::QActivate().pData) &&
                BookMenu_spBookREFR && !banimating && !bCloseMenu) {
-        pPlayer_2->PickUpObject(BookMenu_spBookREFR, 1, true);
+        pPlayer->PickUpObject(BookMenu_spBookREFR, 1, true);
         UIMessageQueue* messageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         messageQueue->AddMessage(InterfaceStrings::QBookMenu(), kHide);
         bhandled = true;

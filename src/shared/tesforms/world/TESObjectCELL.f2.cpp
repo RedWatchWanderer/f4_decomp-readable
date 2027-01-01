@@ -386,7 +386,7 @@ struct TESObjectCELL {
 struct TESWorldSpace;
 struct CellList;
 struct TES;
-extern TES *tes_2;
+extern TES *tes;
 extern TESObjectCELL *TES_GetCurrentCell(TES *);
 extern TESObjectCELL **BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(CellList *);
 extern TESWorldSpace *TESObjectCELL_GetWorldSpace(TESObjectCELL *);
@@ -413,7 +413,7 @@ static void cellBounds(CellBounds &result, int x, int y) {
 }
 void TESObjectCELL_GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint3 &arBoundsMax,
                    CellList *arOUTOverlappingCellsA) {
-  TESObjectCELL *current = TES_GetCurrentCell(tes_2);
+  TESObjectCELL *current = TES_GetCurrentCell(tes);
   if (!current)
     return;
   CellBounds query = {arBoundsMin, arBoundsMax};

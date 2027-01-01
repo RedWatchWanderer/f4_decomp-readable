@@ -67,7 +67,7 @@ class TES
 public:
     NavMeshInfoMap* GetNavMeshInfoMap();
 };
-extern TES* tes_2;   // the TES singleton
+extern TES* tes;   // the TES singleton
 
 
 struct NavMeshWarningData
@@ -181,9 +181,9 @@ void NavMesh::InitItemImpl()
     // form flag bit 5: deleted, bit 1: altered (meaning is a guess)
     if (static_cast<bool>((iFormFlags >> 5) & 1))
     {
-        bool altered = static_cast<bool>((tes_2->GetNavMeshInfoMap()->iFormFlags >> 1) & 1);
+        bool altered = static_cast<bool>((tes->GetNavMeshInfoMap()->iFormFlags >> 1) & 1);
         ClearNavMesh(false, true);
-        tes_2->GetNavMeshInfoMap()->SetAltered(altered);
+        tes->GetNavMeshInfoMap()->SetAltered(altered);
     }
 
     if (!static_cast<bool>((iFormFlags >> 5) & 1))

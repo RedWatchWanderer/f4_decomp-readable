@@ -7713,7 +7713,8 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_ctor {
 // src: PC_PDB_2019 0x1423dbc60
 
 extern "C" void  Scaleform_RefCountImpl_Release(void* p);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" char  Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_vftable[];   // fl_filters::DisplacementMapFilter vftable
 
 // -------------------- AS3 side --------------------
@@ -9258,7 +9259,8 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_GFx_AS3_Instance_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct BevelFilter {
     uint8_t unk00[0x40];
@@ -9372,7 +9374,8 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_GFx_AS3_Instance_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct BitmapFilter {
     uint8_t unk00[0x40];

@@ -80,7 +80,7 @@ public:
     TESObjectCELL* InteriorCell() const { return *reinterpret_cast<TESObjectCELL* const*>(reinterpret_cast<const char*>(this) + 0x58); } // Q4
 };
 
-extern TES* tes_2; // tes
+extern TES* tes; // tes
 
 class BGSAddonNode : public TESForm
 {
@@ -199,13 +199,13 @@ bool TESDataHandler::AddFormToDataHandler(TESForm* pNew)
         TESObjectCELL* pCell = pRef->pParentCell;
         if (!pCell)
         {
-            pCell = tes_2->InteriorCell();
+            pCell = tes->InteriorCell();
             if (!pCell)
-                pCell = GetCellFromWorldCoord(pRef->data.Location.x, pRef->data.Location.y, tes_2->GetWorldSpace(), true);
+                pCell = GetCellFromWorldCoord(pRef->data.Location.x, pRef->data.Location.y, tes->GetWorldSpace(), true);
         }
         else if (!(pCell->CellFlags() & 1))
         {
-            pCell = GetCellFromWorldCoord(pRef->data.Location.x, pRef->data.Location.y, tes_2->GetWorldSpace(), true);
+            pCell = GetCellFromWorldCoord(pRef->data.Location.x, pRef->data.Location.y, tes->GetWorldSpace(), true);
         }
         if (!pCell)
             break;

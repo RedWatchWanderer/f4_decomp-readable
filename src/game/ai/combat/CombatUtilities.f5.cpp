@@ -1097,7 +1097,7 @@ class TES {
 public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
-extern TES* tes_2;
+extern TES* tes;
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int edge;
@@ -1172,7 +1172,7 @@ __forceinline bool CheckNavmeshLineOfSight(BSPathingLocation& arStart, const NiP
         BSFastNavmeshEdgeLocation hit;
         clear = Cast(raycast, arMatcher, arFilter, hit);
         if (hit.navmesh->Triangles_pBuffer[hit.triangle].ucTraversalFlags & 4) {
-            hit.Location.z = NiMax(hit.Location.z, NiMin(arEnd.z, tes_2->GetWaterHeight(hit.Location)));
+            hit.Location.z = NiMax(hit.Location.z, NiMin(arEnd.z, tes->GetWaterHeight(hit.Location)));
         } else if (!clear) {
             hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.Location, hit.Location.z);
         }
@@ -1437,7 +1437,7 @@ public:
 
 extern StaticAvoidNodeManager *BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeManager;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern SettingT<GameSettingCollection> fCombatPathingStraightPathCheckDistance;
 extern const __m128 DirectX_g_XMInfinity;
 extern const float real_7f7fffff;
@@ -1497,7 +1497,7 @@ bool CombatUtilities::CheckStraightPathObstacles(TESObjectREFR *apRef, const NiP
 
   ProcessLists *pprocessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
   for (unsigned int i = 0; i < pprocessLists->GetHighActorCount() + 1 && bresult; ++i) {
-    NiPointer<Actor> spactor(i < pprocessLists->GetHighActorCount() ? ActorHandlePointer(pprocessLists->GetHighActor(i)).pActor : pPlayer_2);
+    NiPointer<Actor> spactor(i < pprocessLists->GetHighActorCount() ? ActorHandlePointer(pprocessLists->GetHighActor(i)).pActor : pPlayer);
     Actor *pother = spactor.m_pObject;
     if (pother && pother != apRef && !(*reinterpret_cast<ActorMethods **>(pother))->IsDead(pother, true)) {
       __declspec(align(16)) NiPoint3A actorVec;

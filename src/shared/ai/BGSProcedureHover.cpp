@@ -1675,11 +1675,11 @@ void BSTDerivedCreator_BGSProcedureHover_IProcedure_Destroy(void*, IProcedure* a
 
 // @f4 0x1406e6d80  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoverParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureHoverParamTypes_2[iparamIndex].type;
+    return kProcedureHoverParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes
 
@@ -1734,11 +1734,11 @@ void IMovementState::IsHovering()
 
 // @f4 0x1406e6db0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoverParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureHoverParamTypes_2[iparamIndex].name;
+    return kProcedureHoverParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes
 

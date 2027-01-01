@@ -1139,7 +1139,7 @@ public:
     TESObjectCELL* GetCurrentCell();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 
 namespace {
@@ -1239,11 +1239,11 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
     for (BSTHashMap<unsigned int, ObstacleTaskData*, BSTDefaultScatterTable>::iterator it = CurrentNavMeshTaskMap.begin(), itEnd = CurrentNavMeshTaskMap.end(); it != itEnd; ++it)
         it->second->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(DTL_LEFT), apText);
     apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Current Navmeshes:");
-    if (tes_2->GetCurrentCell()) {
+    if (tes->GetCurrentCell()) {
         int cellx;
         int celly;
-        tes_2->GetCurrentCell()->GetDataXandY(cellx, celly);
-        TESObjectCELL* pCurrentCell = tes_2->GetCurrentCell();
+        tes->GetCurrentCell()->GetDataXandY(cellx, celly);
+        TESObjectCELL* pCurrentCell = tes->GetCurrentCell();
         if (!pCurrentCell->IsInterior() && pCurrentCell->pWorldSpace) {
             TESWorldSpace* pspace = pCurrentCell->pWorldSpace;
             for (int x = cellx - 1; x <= cellx + 1; ++x) {

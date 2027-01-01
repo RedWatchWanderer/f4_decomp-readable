@@ -991,7 +991,7 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern char AIProcess_cCurrentGameDay;
 extern float AIProcess_fCurrentGameHour;
 extern uint32_t AIProcess_eCurrentGameMonth;
@@ -1004,7 +1004,7 @@ void AIProcess::CreateFollowforEscort(Actor* apActor, TESPackage* apEscort)
     if (sptarget)
     {
         Actor* pactor = sptarget->formType == 0x41 ? (Actor*)(TESObjectREFR*)sptarget : 0;
-        if (pactor != apActor && pactor && pactor != pPlayer_2)
+        if (pactor != apActor && pactor && pactor != pPlayer)
         {
             if (apActor->IsInSittingSleepingState(false))
                 apActor->InitiateGetUpPackage();
@@ -2218,7 +2218,7 @@ struct AIProcess {
     BSSimpleList_ObjectstoAcquire_ptr ObjectList;
     void UpdateMiddleLow(Actor* actor);
 };
-extern Reference* pPlayer_2;
+extern Reference* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 extern float fAIEscortWaitDistanceInterior_uValue_str, fAIEscortWaitDistanceExterior_uValue_str, appTimer_fDelta;
@@ -2367,7 +2367,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                 break;
             case 2: AIProcess_ProcessActivate_Low(this,actor,true); break;
             case 0x10:
-                if (EnsureObject(this,actor,object) && object.m_pObject!=pPlayer_2) AIProcess_CreateFollowforEscort(this,actor,package);
+                if (EnsureObject(this,actor,object) && object.m_pObject!=pPlayer) AIProcess_CreateFollowforEscort(this,actor,package);
                 AIProcess_AddToProcedureIndexRunning(this,actor,1);
                 break;
             case 0x28: AIProcess_AddToProcedureIndexRunning(this,actor,2); break;
@@ -2391,9 +2391,9 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                 if (!EnsureObject(this,actor,object)) { AIProcess_AddToProcedureIndexRunning(this,actor,1); break; }
                 if (!(bool)((Field<unsigned>(object.m_pObject,0x10)>>5)&1)) {
                     if (Field<unsigned char>(package,0x22)&1) {
-                        if (PlayerCharacter_IsPlayerFollower(pPlayer_2,actor)) break;
+                        if (PlayerCharacter_IsPlayerFollower(pPlayer,actor)) break;
                         int limit=iNumberActorsAllowedToFollowPlayer_uValue_str;
-                        if (PlayerCharacter_GetNumberOfFollowers(pPlayer_2)<limit) TESPackage_SetWaiting(package,0);
+                        if (PlayerCharacter_GetNumberOfFollowers(pPlayer)<limit) TESPackage_SetWaiting(package,0);
                         break;
                     }
                     unsigned char type=Field<unsigned char>(package,0x24);
@@ -2625,7 +2625,7 @@ private:
 };
 
 extern bool Actor_IsPathing(Actor*);
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 
 // src: PC_PDB_2019 0x140e2ee10
@@ -2633,10 +2633,10 @@ void AIProcess::ProcessFollow_Low(Actor* apActor)
 {
     if (CurrentPackage.pPackage && ((CurrentPackage.pPackage->PackData.iPackFlags >> 16) & 1))
     {
-        if (pPlayer_2->IsPlayerFollower(apActor))
+        if (pPlayer->IsPlayerFollower(apActor))
             return;
         int followerLimit = iNumberActorsAllowedToFollowPlayer_uValue_str;
-        if (pPlayer_2->GetNumberOfFollowers() >= followerLimit)
+        if (pPlayer->GetNumberOfFollowers() >= followerLimit)
             return;
         CurrentPackage.pPackage->SetWaiting(false);
     }

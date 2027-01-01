@@ -58,14 +58,14 @@ void* getVtablehkGeometry()
 // @f4 0x142afe580  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:123
 extern const char hkGeometryClass_Members[];
 extern unsigned char hkGeometryEnums[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkGeometryClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, const char*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkGeometryClass()
 {
-    hkClass_ctor(hkGeometryClass, "hkGeometry", hkReferencedObjectClass_2, 48, 0, 0, hkGeometryEnums, 1, hkGeometryClass_Members, 2, 0, 0, 0, 1);
+    hkClass_ctor(hkGeometryClass, "hkGeometry", hkReferencedObjectClass, 48, 0, 0, hkGeometryEnums, 1, hkGeometryClass_Members, 2, 0, 0, 0, 1);
 }
 
 // @f4 0x142afe5f0  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:74

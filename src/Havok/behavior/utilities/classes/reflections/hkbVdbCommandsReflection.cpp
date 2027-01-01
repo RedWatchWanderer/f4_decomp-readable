@@ -3808,14 +3808,14 @@ void hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::clearAndDeal
 // @f4 0x142b024b0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:75
 namespace ns_init_hkbAiControlCancelPathCommandClass {
 extern unsigned char hkbAiControlCancelPathCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbAiControlCancelPathCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbAiControlCancelPathCommandClass()
 {
-    hkClass_ctor(hkbAiControlCancelPathCommandClass, "hkbAiControlCancelPathCommand", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbAiControlCancelPathCommandClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbAiControlCancelPathCommandClass, "hkbAiControlCancelPathCommand", hkReferencedObjectClass, 24, 0, 0, 0, 0, hkbAiControlCancelPathCommandClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbAiControlCancelPathCommandClass
 
@@ -3846,14 +3846,14 @@ void init_hkbAiControlCancelPathCommandTypeInfo()
 // @f4 0x142b02580  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:144
 namespace ns_init_hkbAiControlPathToCommandClass {
 extern unsigned char hkbAiControlPathToCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbAiControlPathToCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbAiControlPathToCommandClass()
 {
-    hkClass_ctor(hkbAiControlPathToCommandClass, "hkbAiControlPathToCommand", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbAiControlPathToCommandClass_Members, 2, 0, 0, 0, 0);
+    hkClass_ctor(hkbAiControlPathToCommandClass, "hkbAiControlPathToCommand", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbAiControlPathToCommandClass_Members, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbAiControlPathToCommandClass
 
@@ -3884,20 +3884,21 @@ void init_hkbAiControlPathToCommandTypeInfo()
 // @f4 0x142b02650  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:214
 namespace ns_init_hkbAuxiliaryNodeInfoClass {
 extern unsigned char hkbAuxiliaryNodeInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbAuxiliaryNodeInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbAuxiliaryNodeInfoClass()
 {
-    hkClass_ctor(hkbAuxiliaryNodeInfoClass, "hkbAuxiliaryNodeInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbAuxiliaryNodeInfoClass_Members, 4, 0, 0, 0, 2);
+    hkClass_ctor(hkbAuxiliaryNodeInfoClass, "hkbAuxiliaryNodeInfo", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbAuxiliaryNodeInfoClass_Members, 4, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hkbAuxiliaryNodeInfoClass
 
 // @f4 0x142b026c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:195
 namespace ns_init_hkbAuxiliaryNodeInfoClass_Members {
-extern void* hkbToolNodeTypeNodeTypeEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbToolNodeTypeNodeTypeEnum;
 extern void* hkbAuxiliaryNodeInfoClass_Members_0_m_enum;
 
 void* init_hkbAuxiliaryNodeInfoClass_Members()
@@ -3934,14 +3935,14 @@ void init_hkbAuxiliaryNodeInfoTypeInfo()
 // @f4 0x142b02730  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:284
 namespace ns_init_hkbBehaviorEventsInfoClass {
 extern unsigned char hkbBehaviorEventsInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBehaviorEventsInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbBehaviorEventsInfoClass()
 {
-    hkClass_ctor(hkbBehaviorEventsInfoClass, "hkbBehaviorEventsInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbBehaviorEventsInfoClass_Members, 3, 0, 0, 0, 1);
+    hkClass_ctor(hkbBehaviorEventsInfoClass, "hkbBehaviorEventsInfo", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbBehaviorEventsInfoClass_Members, 3, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbBehaviorEventsInfoClass
 
@@ -3972,14 +3973,14 @@ void init_hkbBehaviorEventsInfoTypeInfo()
 // @f4 0x142b02800  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:356
 namespace ns_init_hkbBehaviorGraphInternalStateInfoClass {
 extern unsigned char hkbBehaviorGraphInternalStateInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBehaviorGraphInternalStateInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbBehaviorGraphInternalStateInfoClass()
 {
-    hkClass_ctor(hkbBehaviorGraphInternalStateInfoClass, "hkbBehaviorGraphInternalStateInfo", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbBehaviorGraphInternalStateInfoClass_Members, 5, 0, 0, 0, 1);
+    hkClass_ctor(hkbBehaviorGraphInternalStateInfoClass, "hkbBehaviorGraphInternalStateInfo", hkReferencedObjectClass, 80, 0, 0, 0, 0, hkbBehaviorGraphInternalStateInfoClass_Members, 5, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbBehaviorGraphInternalStateInfoClass
 
@@ -4017,14 +4018,14 @@ void init_hkbBehaviorGraphInternalStateInfoTypeInfo()
 // @f4 0x142b028d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:480
 namespace ns_init_hkbBehaviorInfoClass {
 extern unsigned char hkbBehaviorInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBehaviorInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbBehaviorInfoClass()
 {
-    hkClass_ctor(hkbBehaviorInfoClass, "hkbBehaviorInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbBehaviorInfoClass_Members, 3, 0, 0, 0, 1);
+    hkClass_ctor(hkbBehaviorInfoClass, "hkbBehaviorInfo", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbBehaviorInfoClass_Members, 3, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbBehaviorInfoClass
 
@@ -4067,7 +4068,8 @@ void init_hkbBehaviorInfoTypeInfo()
 
 // @f4 0x142b02a10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:408
 namespace ns_init_hkbBehaviorInfo_IdToNamePairClass_Members {
-extern void* hkbToolNodeTypeNodeTypeEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbToolNodeTypeNodeTypeEnum;
 extern void* hkbBehaviorInfo_IdToNamePairClass_Members_2_m_enum;
 
 void* init_hkbBehaviorInfo_IdToNamePairClass_Members()
@@ -4080,14 +4082,14 @@ void* init_hkbBehaviorInfo_IdToNamePairClass_Members()
 // @f4 0x142b02a20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:551
 namespace ns_init_hkbCameraVariablesChangedCommandClass {
 extern unsigned char hkbCameraVariablesChangedCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCameraVariablesChangedCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbCameraVariablesChangedCommandClass()
 {
-    hkClass_ctor(hkbCameraVariablesChangedCommandClass, "hkbCameraVariablesChangedCommand", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbCameraVariablesChangedCommandClass_Members, 4, 0, 0, 0, 0);
+    hkClass_ctor(hkbCameraVariablesChangedCommandClass, "hkbCameraVariablesChangedCommand", hkReferencedObjectClass, 80, 0, 0, 0, 0, hkbCameraVariablesChangedCommandClass_Members, 4, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbCameraVariablesChangedCommandClass
 
@@ -4118,14 +4120,14 @@ void init_hkbCameraVariablesChangedCommandTypeInfo()
 // @f4 0x142b02af0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:627
 namespace ns_init_hkbCharacterAddedInfoClass {
 extern unsigned char hkbCharacterAddedInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterAddedInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterAddedInfoClass()
 {
-    hkClass_ctor(hkbCharacterAddedInfoClass, "hkbCharacterAddedInfo", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hkbCharacterAddedInfoClass_Members, 9, 0, 0, 0, 1);
+    hkClass_ctor(hkbCharacterAddedInfoClass, "hkbCharacterAddedInfo", hkReferencedObjectClass, 144, 0, 0, 0, 0, hkbCharacterAddedInfoClass_Members, 9, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbCharacterAddedInfoClass
 
@@ -4157,19 +4159,20 @@ void init_hkbCharacterAddedInfoTypeInfo()
 namespace ns_init_hkbCharacterControlCommandClass {
 extern unsigned char hkbCharacterControlCommandEnums[];
 extern unsigned char hkbCharacterControlCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterControlCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterControlCommandClass()
 {
-    hkClass_ctor(hkbCharacterControlCommandClass, "hkbCharacterControlCommand", hkReferencedObjectClass_2, 32, 0, 0, hkbCharacterControlCommandEnums, 1, hkbCharacterControlCommandClass_Members, 3, 0, 0, 0, 1);
+    hkClass_ctor(hkbCharacterControlCommandClass, "hkbCharacterControlCommand", hkReferencedObjectClass, 32, 0, 0, hkbCharacterControlCommandEnums, 1, hkbCharacterControlCommandClass_Members, 3, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbCharacterControlCommandClass
 
 // @f4 0x142b02c30  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:692
-extern void* hkbCharacterControlCommandCharacterControlCommandEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbCharacterControlCommandCharacterControlCommandEnum;
 extern void* hkbCharacterControlCommandClass_Members_1_m_enum;
 
 void* init_hkbCharacterControlCommandClass_Members()
@@ -4206,19 +4209,20 @@ void init_hkbCharacterControlCommandTypeInfo()
 namespace ns_init_hkbCharacterInfoClass {
 extern unsigned char hkbCharacterInfoEnums[];
 extern unsigned char hkbCharacterInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterInfoClass()
 {
-    hkClass_ctor(hkbCharacterInfoClass, "hkbCharacterInfo", hkReferencedObjectClass_2, 32, 0, 0, hkbCharacterInfoEnums, 1, hkbCharacterInfoClass_Members, 3, 0, 0, 0, 2);
+    hkClass_ctor(hkbCharacterInfoClass, "hkbCharacterInfo", hkReferencedObjectClass, 32, 0, 0, hkbCharacterInfoEnums, 1, hkbCharacterInfoClass_Members, 3, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hkbCharacterInfoClass
 
 // @f4 0x142b02d10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:778
-extern void* hkbCharacterInfoEventEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbCharacterInfoEventEnum;
 extern void* hkbCharacterInfoClass_Members_1_m_enum;
 
 void* init_hkbCharacterInfoClass_Members()
@@ -4254,14 +4258,14 @@ void init_hkbCharacterInfoTypeInfo()
 // @f4 0x142b02d80  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:866
 namespace ns_init_hkbCharacterSelectedInfoClass {
 extern unsigned char hkbCharacterSelectedInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterSelectedInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbCharacterSelectedInfoClass()
 {
-    hkClass_ctor(hkbCharacterSelectedInfoClass, "hkbCharacterSelectedInfo", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbCharacterSelectedInfoClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(hkbCharacterSelectedInfoClass, "hkbCharacterSelectedInfo", hkReferencedObjectClass, 32, 0, 0, 0, 0, hkbCharacterSelectedInfoClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbCharacterSelectedInfoClass
 
@@ -4292,14 +4296,14 @@ void init_hkbCharacterSelectedInfoTypeInfo()
 // @f4 0x142b02e50  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:936
 namespace ns_init_hkbCharacterSkinInfoClass {
 extern unsigned char hkbCharacterSkinInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterSkinInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterSkinInfoClass()
 {
-    hkClass_ctor(hkbCharacterSkinInfoClass, "hkbCharacterSkinInfo", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hkbCharacterSkinInfoClass_Members, 3, 0, 0, 0, 2);
+    hkClass_ctor(hkbCharacterSkinInfoClass, "hkbCharacterSkinInfo", hkReferencedObjectClass, 56, 0, 0, 0, 0, hkbCharacterSkinInfoClass_Members, 3, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hkbCharacterSkinInfoClass
 
@@ -4330,14 +4334,14 @@ void init_hkbCharacterSkinInfoTypeInfo()
 // @f4 0x142b02f20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1008
 namespace ns_init_hkbCharacterSteppedInfoClass {
 extern unsigned char hkbCharacterSteppedInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterSteppedInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterSteppedInfoClass()
 {
-    hkClass_ctor(hkbCharacterSteppedInfoClass, "hkbCharacterSteppedInfo", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbCharacterSteppedInfoClass_Members, 5, 0, 0, 0, 2);
+    hkClass_ctor(hkbCharacterSteppedInfoClass, "hkbCharacterSteppedInfo", hkReferencedObjectClass, 112, 0, 0, 0, 0, hkbCharacterSteppedInfoClass_Members, 5, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hkbCharacterSteppedInfoClass
 
@@ -4364,14 +4368,14 @@ void InitTypeInfo_hkbCharacterSteppedInfo()
 // @f4 0x142b02ff0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1080
 namespace ns_init_hkbEventRaisedInfoClass {
 extern unsigned char hkbEventRaisedInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbEventRaisedInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbEventRaisedInfoClass()
 {
-    hkClass_ctor(hkbEventRaisedInfoClass, "hkbEventRaisedInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbEventRaisedInfoClass_Members, 5, 0, 0, 0, 2);
+    hkClass_ctor(hkbEventRaisedInfoClass, "hkbEventRaisedInfo", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbEventRaisedInfoClass_Members, 5, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hkbEventRaisedInfoClass
 
@@ -4402,14 +4406,14 @@ void init_hkbEventRaisedInfoTypeInfo()
 // @f4 0x142b030c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1149
 namespace ns_init_hkbLinkedSymbolInfoClass {
 extern unsigned char hkbLinkedSymbolInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbLinkedSymbolInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbLinkedSymbolInfoClass()
 {
-    hkClass_ctor(hkbLinkedSymbolInfoClass, "hkbLinkedSymbolInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbLinkedSymbolInfoClass_Members, 2, 0, 0, 0, 0);
+    hkClass_ctor(hkbLinkedSymbolInfoClass, "hkbLinkedSymbolInfo", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbLinkedSymbolInfoClass_Members, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbLinkedSymbolInfoClass
 
@@ -4448,12 +4452,12 @@ struct hkClass
 };
 
 extern hkClass hkbRaiseEventCommandClass;
-extern hkClass hkReferencedObjectClass_2;
+extern hkClass hkReferencedObjectClass;
 extern char hkbRaiseEventCommandClass_Members;
 
 void init_hkbRaiseEventCommandClass()
 {
-    hkbRaiseEventCommandClass.hkClass_ctor("hkbRaiseEventCommand", &hkReferencedObjectClass_2, 0x20,
+    hkbRaiseEventCommandClass.hkClass_ctor("hkbRaiseEventCommand", &hkReferencedObjectClass, 0x20,
                                 0, 0, 0, 0, &hkbRaiseEventCommandClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbRaiseEventCommandClass
@@ -4485,14 +4489,14 @@ void init_hkbRaiseEventCommandTypeInfo()
 // @f4 0x142b03260  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1287
 namespace ns_init_hkbRebuildScriptsCommandClass {
 extern unsigned char hkbRebuildScriptsCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbRebuildScriptsCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbRebuildScriptsCommandClass()
 {
-    hkClass_ctor(hkbRebuildScriptsCommandClass, "hkbRebuildScriptsCommand", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbRebuildScriptsCommandClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbRebuildScriptsCommandClass, "hkbRebuildScriptsCommand", hkReferencedObjectClass, 24, 0, 0, 0, 0, hkbRebuildScriptsCommandClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbRebuildScriptsCommandClass
 
@@ -4523,14 +4527,14 @@ void init_hkbRebuildScriptsCommandTypeInfo()
 // @f4 0x142b03330  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1361
 namespace ns_init_hkbSetBehaviorCommandClass {
 extern unsigned char hkbSetBehaviorCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbSetBehaviorCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbSetBehaviorCommandClass()
 {
-    hkClass_ctor(hkbSetBehaviorCommandClass, "hkbSetBehaviorCommand", hkReferencedObjectClass_2, 72, 0, 0, 0, 0, hkbSetBehaviorCommandClass_Members, 7, 0, 0, 0, 1);
+    hkClass_ctor(hkbSetBehaviorCommandClass, "hkbSetBehaviorCommand", hkReferencedObjectClass, 72, 0, 0, 0, 0, hkbSetBehaviorCommandClass_Members, 7, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbSetBehaviorCommandClass
 
@@ -4566,7 +4570,7 @@ class hkCustomAttributes;
 struct hkClassInterface;
 
 extern hkClass hkbSetLocalTimeOfClipGeneratorCommandClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern const hkClassMember hkbSetLocalTimeOfClipGeneratorCommandClass_Members[];
 
 hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent, int32_t objectSize,
@@ -4578,7 +4582,7 @@ hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent, in
 
 void init_hkbSetLocalTimeOfClipGeneratorCommandClass()
 {
-    hkClass_ctor(&hkbSetLocalTimeOfClipGeneratorCommandClass, "hkbSetLocalTimeOfClipGeneratorCommand", &hkReferencedObjectClass_2, 0x20,
+    hkClass_ctor(&hkbSetLocalTimeOfClipGeneratorCommandClass, "hkbSetLocalTimeOfClipGeneratorCommand", &hkReferencedObjectClass, 0x20,
                   0, 0, 0, 0, hkbSetLocalTimeOfClipGeneratorCommandClass_Members, 3, 0, 0, 0, 0);
 }
 
@@ -4609,14 +4613,14 @@ void init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo()
 // @f4 0x142b034d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1503
 namespace ns_init_hkbSetNodePropertyCommandClass {
 extern unsigned char hkbSetNodePropertyCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbSetNodePropertyCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbSetNodePropertyCommandClass()
 {
-    hkClass_ctor(hkbSetNodePropertyCommandClass, "hkbSetNodePropertyCommand", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbSetNodePropertyCommandClass_Members, 5, 0, 0, 0, 1);
+    hkClass_ctor(hkbSetNodePropertyCommandClass, "hkbSetNodePropertyCommand", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbSetNodePropertyCommandClass_Members, 5, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbSetNodePropertyCommandClass
 
@@ -4650,7 +4654,7 @@ class hkClass;
 class hkClassMember;
 
 extern hkClass hkbSetSelectedCharacterCommandClass;                 // hkbSetSelectedCharacterCommand's class
-extern hkClass hkReferencedObjectClass_2;                 // its parent class
+extern hkClass hkReferencedObjectClass;                 // its parent class
 extern const hkClassMember hkbSetSelectedCharacterCommandClass_Members[];   // its declared members
 // hkClass constructor
 void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClass, int objectSizeInBytes,
@@ -4661,7 +4665,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: STRING "hkbSetSelectedCharacterCommand" (dynamic initializer of the class's reflection data)
 void InitHkbSetSelectedCharacterCommandClass()
 {
-    hkClass_ctor(&hkbSetSelectedCharacterCommandClass, "hkbSetSelectedCharacterCommand", &hkReferencedObjectClass_2, 0x18, nullptr, 0, nullptr, 0,
+    hkClass_ctor(&hkbSetSelectedCharacterCommandClass, "hkbSetSelectedCharacterCommand", &hkReferencedObjectClass, 0x18, nullptr, 0, nullptr, 0,
                   hkbSetSelectedCharacterCommandClass_Members, 1, nullptr, nullptr, 0, 0);
 }
 }   // namespace ns_init_hkbSetSelectedCharacterCommandClass
@@ -4693,19 +4697,20 @@ void init_hkbSetSelectedCharacterCommandTypeInfo()
 // @f4 0x142b03670  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1644
 namespace ns_init_hkbSetWordVariableCommandClass {
 extern unsigned char hkbSetWordVariableCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbSetWordVariableCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbSetWordVariableCommandClass()
 {
-    hkClass_ctor(hkbSetWordVariableCommandClass, "hkbSetWordVariableCommand", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbSetWordVariableCommandClass_Members, 6, 0, 0, 0, 0);
+    hkClass_ctor(hkbSetWordVariableCommandClass, "hkbSetWordVariableCommand", hkReferencedObjectClass, 80, 0, 0, 0, 0, hkbSetWordVariableCommandClass_Members, 6, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbSetWordVariableCommandClass
 
 // @f4 0x142b036e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1626
-extern void* hkbVariableInfoVariableTypeEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbVariableInfoVariableTypeEnum;
 extern void* hkbSetWordVariableCommandClass_Members_4_m_enum;
 
 void* init_hkbSetWordVariableCommandClass_Members()
@@ -4742,19 +4747,20 @@ void init_hkbSetWordVariableCommandTypeInfo()
 namespace ns_init_hkbSimulationControlCommandClass {
 extern unsigned char hkbSimulationControlCommandEnums[];
 extern unsigned char hkbSimulationControlCommandClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbSimulationControlCommandClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbSimulationControlCommandClass()
 {
-    hkClass_ctor(hkbSimulationControlCommandClass, "hkbSimulationControlCommand", hkReferencedObjectClass_2, 24, 0, 0, hkbSimulationControlCommandEnums, 1, hkbSimulationControlCommandClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbSimulationControlCommandClass, "hkbSimulationControlCommand", hkReferencedObjectClass, 24, 0, 0, hkbSimulationControlCommandEnums, 1, hkbSimulationControlCommandClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbSimulationControlCommandClass
 
 // @f4 0x142b037c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1712
-extern void* hkbSimulationControlCommandSimulationControlCommandEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbSimulationControlCommandSimulationControlCommandEnum;
 extern void* hkbSimulationControlCommandClass_Members_0_m_enum;
 
 void* init_hkbSimulationControlCommandClass_Members()
@@ -4797,19 +4803,20 @@ void init_hkbSimulationControlCommandTypeInfo()
 // @f4 0x142b03830  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1797
 namespace ns_init_hkbSimulationStateInfoClass {
 extern unsigned char hkbSimulationStateInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbSimulationStateInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbSimulationStateInfoClass()
 {
-    hkClass_ctor(hkbSimulationStateInfoClass, "hkbSimulationStateInfo", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbSimulationStateInfoClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbSimulationStateInfoClass, "hkbSimulationStateInfo", hkReferencedObjectClass, 24, 0, 0, 0, 0, hkbSimulationStateInfoClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbSimulationStateInfoClass
 
 // @f4 0x142b038a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1780
-extern void* hkbWorldEnumsSimulationStateEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbWorldEnumsSimulationStateEnum;
 extern void* hkbSimulationStateInfoClass_Members_0_m_enum;
 
 void* init_hkbSimulationStateInfoClass_Members()

@@ -209,7 +209,7 @@ extern void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*>* s
 extern void AIProcess_ComputeLastTimeProcessed(AIProcess* self);
 extern void Actor_RemoveExtraArrows3D(Actor* self);
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 // procedure lists per package procedure type
@@ -264,7 +264,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
         Actor_DoDeathStuff(apActor);
         AIProcess_FinishDying(self, apActor);
     }
-    PlayerCharacter_ResetPlayerGreetFlag(pPlayer_2);
+    PlayerCharacter_ResetPlayerGreetFlag(pPlayer);
     bool bContinue = true;
     UpdateHeadTrackTargets(*self->pHigh, *self->pMiddleHigh, apActor, AIProcess_GetFaceAnimationData(self, *apActor));
     if (TESObjectREFR_GetRefPersists(apActor)) {
@@ -307,7 +307,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         if (sptarget) {
                             if (pRunning->PackData.cPackType == PTYPE_FOLLOW) {
                                 int iMaxFollowers = iNumberActorsAllowedToFollowPlayer_uValue_str;
-                                if (PlayerCharacter_GetNumberOfFollowers(pPlayer_2) < iMaxFollowers)
+                                if (PlayerCharacter_GetNumberOfFollowers(pPlayer) < iMaxFollowers)
                                     AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                                 else
                                     bContinue = false;

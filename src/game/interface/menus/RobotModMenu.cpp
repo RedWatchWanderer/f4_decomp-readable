@@ -1191,7 +1191,8 @@ struct NiRefObject
 };
 
 
-extern void* BuildABot_pCurrentModNode;
+namespace BuildABot { class ModTreeNode; }
+extern BuildABot::ModTreeNode* BuildABot_pCurrentModNode;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* BuildABot_QBuildRobot(void*);
 void* WorkbenchMenuBase_UpdateMenu(void*);
@@ -1658,7 +1659,7 @@ extern ModTreeNode* BuildABot_pCurrentModNode;
 extern unsigned BuildABot_SelectionDirectionalExcludedMods_uiSize;
 extern ModEntry* BuildABot_SelectionDirectionalExcludedMods_pTerminator;
 extern ModEntry* BuildABot_SelectionDirectionalExcludedMods_pTable;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern void* nsUIUtils_pModdedObject;
 extern void* nsUIUtils_pModdedInstanceData;
 extern BGSKeyword* BGSKeyword_GetTypedKeywordByIndex(int, unsigned short);
@@ -1702,7 +1703,7 @@ int lambda_c1e4ca27d5152c1e28d8761040ead055::operator()(BGSConstructibleObject* 
                 bool passes = true;
                 if (recipe->Conditions.pHead) {
                     __this->operations->SetDataForConditionCheck(__this);
-                    ConditionCheckParams params(pPlayer_2, pPlayer_2, 0);
+                    ConditionCheckParams params(pPlayer, pPlayer, 0);
                     passes = recipe->Conditions.IsTrueForAllButFunction(params, 0x11c0);
                     ConditionCheckParams robotParams(*sprobot, *sprobot, 0);
                     passes = passes && recipe->Conditions.IsTrueForAllButFunction(robotParams, 0x11c0);
@@ -2179,7 +2180,7 @@ struct ForEachModSlotLambda {
     ModArenaT* modNodeA;
 };
 
-extern void* BuildABot_pModRootNode;
+extern BuildABot::ModTreeNode* BuildABot_pModRootNode;
 extern "C" void BuildABot_ForEachModSlot_lambda_dc889d73(void* aOwner, ForEachModSlotLambda* aCallback);
 extern "C" void RobotModMenu_lambda_fcd8abc5_operator_call(FilterClosure* aFilter, void* apForm);
 
@@ -2783,7 +2784,8 @@ struct State {
 };
 
 extern "C" {
-    extern void* pPlayer_2;
+    class PlayerCharacter;
+    extern PlayerCharacter* pPlayer;
 }
 
 // src: PC_PDB_2019 0x140bb0a60
@@ -2794,7 +2796,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
 
     float factor = 1.0f;
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_DUMMY,
-                                    (Actor*)pPlayer_2, source->unk00,
+                                    (Actor*)pPlayer, source->unk00,
                                     &damageTypeInstance, 0ULL, &factor);
 
     float ftypedDamage = (float)amount * (*source->unk08) * factor;
@@ -2869,7 +2871,8 @@ struct EffectItem {
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, void* perkOwner, ...);
 uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ItemOwner* owner);
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct ValuePair {
     uint32_t key;
@@ -2899,7 +2902,7 @@ int SumValuesFunctor::RobotModMenu_lambda_d99ea263_operator_call(EffectItem& ent
     if (form && !form->IsSkipped()) {
         ItemOwner* pinfo = form->EffectSetting_GetResistanceVariable();
         float mag = entry.EffectItem_GetMagnitude();
-        BGSEntryPoint_HandleEntryPoint(0x1d, pPlayer_2, unk00, unk08, &mag);
+        BGSEntryPoint_HandleEntryPoint(0x1d, pPlayer, unk00, unk08, &mag);
         if (pinfo && mag > 0.0f) {
             uint32_t key = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(pinfo);
             ValuePairArray& pairs = groups[*groupIndex].pairs;

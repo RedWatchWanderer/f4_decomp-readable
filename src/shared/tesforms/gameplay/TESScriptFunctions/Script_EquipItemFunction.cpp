@@ -112,7 +112,7 @@ public:
                      bool force, bool playSounds, bool applyNow, bool preventUnequip) throw(); // Q14: The equip call introduces no exception frame.
 };
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern SettingT<GameSettingCollection> sEquipItemOnPlayer;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -220,13 +220,13 @@ bool Script::EquipItemFunction(const SCRIPT_PARAMETER* apParameters, const char*
                     BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(pactor, object, 0, count, 0,
                                               true, abforce, true, false, abforce);
                 }
-                if (pactor == reinterpret_cast<Actor*>(pPlayer_2) && iHideMessageFlag == 0) {
+                if (pactor == reinterpret_cast<Actor*>(pPlayer) && iHideMessageFlag == 0) {
                     BSStringT<char, -1, DynamicMemoryManagementPol> pstring;
                     const char* fullName = TESFullName::GetFullName(reinterpret_cast<TESForm*>(pItem));
                     pstring.SPrintF("%s %s", fullName, sEquipItemOnPlayer.uValue.str);
                     char* const message = pstring.pString;
                     SendHUDMessage::ShowHUDMessage(message ? message : "", 0, true, true);
-                    pPlayer_2->UpdatePlayer3d();
+                    pPlayer->UpdatePlayer3d();
                     if (message) {
                         // Q14: The buffer release uses the memory manager's inline singleton initialization.
                         if (MemoryManager_Instance_uiinitFence != 2)

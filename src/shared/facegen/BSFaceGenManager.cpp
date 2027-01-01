@@ -360,7 +360,7 @@ extern bool BSTArray_AppendTo_TESNPC(const NPCArray *, NPCArray &);
 extern bool BSFaceGenUtils_PollFaceCustomizationLoads(const BSFaceGenUtils::FaceGenData &);
 extern void BGSCharacterTint_Entries_CopyFrom(BGSCharacterTint::Entries *, const BGSCharacterTint::Entries *);
 extern bool BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(TESNPC &, const BGSCharacterTint::Entries &, BSFaceGenUtils::FaceGenData &, void *, unsigned, bool);
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -389,8 +389,8 @@ void BSFaceGenManager::PreLoadPresetsTextures(const FaceDataPtr &aspFaceGenData,
     if (ePendingState != Loading) {
         TESNPC *preset = static_cast<TESNPC **>(CachedNPCsA.data)[uiPresetPreloadingPivot];
         BGSCharacterTint::Entries tintingArray;
-        const BGSCharacterTint::Entries *tints = preset == pPlayer_2->GetNPC() ?
-            pPlayer_2->pTintingData : preset->pTintingData;
+        const BGSCharacterTint::Entries *tints = preset == pPlayer->GetNPC() ?
+            pPlayer->pTintingData : preset->pTintingData;
         if (tints) BGSCharacterTint_Entries_CopyFrom(&tintingArray, tints);
         tintingArray.MakeContiguous(preset->GetTintingTemplate());
         BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(*preset, tintingArray, *spCachedFaceGenData.pPtr, pCustomizationBuffer, 0, true);
@@ -1396,7 +1396,7 @@ void BSFaceGenPendingHeadData_TryCompleteTask(void)
 
 // @f4 0x14067b4a0  shared/facegen/BSFaceGenManager.cpp:1269
 extern "C" {
-    extern void* pIOManager_2;
+    extern void* pIOManager;
     extern void IOManager_AddTask(void* rcx, void* rdx);
 }
 
@@ -1410,7 +1410,7 @@ extern "C" void BSFaceGenPendingHeadData_DoOnChildrenFinished(BSFaceGenPendingHe
 {
     if (self->eState == 0)
     {
-        void* arg_rcx = pIOManager_2;
+        void* arg_rcx = pIOManager;
         void* arg_rdx = self;
         IOManager_AddTask(arg_rcx, arg_rdx);
     }
@@ -1426,7 +1426,7 @@ public:
     void IOManager_AddPostProcessTask(BSFaceGenPendingHeadData* data);  // queues the head data
 };
 
-extern BSFaceGenManager* pIOManager_2;  // the face generation manager
+extern BSFaceGenManager* pIOManager;  // the face generation manager
 
 // src: RTTI .?AVBSFaceGenPendingHeadData@@; slot 12 of its vtable (inherited unchanged by derived tasks such as
 // ReplaceHeadTask) hands the head data to the face generation manager.
@@ -1438,7 +1438,7 @@ public:
 // Queues this head data with the face generation manager.
 void BSFaceGenPendingHeadData::DoOnTaskFinished()
 {
-    pIOManager_2->IOManager_AddPostProcessTask(this);
+    pIOManager->IOManager_AddPostProcessTask(this);
 }
 }   // namespace ns_BSFaceGenPendingHeadData_DoOnTaskFinished
 
@@ -1579,7 +1579,7 @@ struct PlayerTints {
     TintArray* tints;
 };
 
-extern PlayerTints* pPlayer_2;
+extern PlayerTints* pPlayer;
 
 struct ActorTints {
     uint8_t unk00[0x300];
@@ -1592,7 +1592,7 @@ void BGSCharacterTint_Entries_MakeContiguous(TintArray* tints, TESNPC* npc);
 
 // Copies the actor's tint layers (the player's own list for the player) and then its base form's.
 void PrepareTintingArrayForNPC(TintArray* arOutTintingArray, ActorTints* apNPC) {
-    TintArray* pentries = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->tints : apNPC->pTintingData;
+    TintArray* pentries = apNPC == Actor_GetNPC(pPlayer) ? pPlayer->tints : apNPC->pTintingData;
     if (pentries) {
         CopyCharacterTints(arOutTintingArray, pentries);
     }

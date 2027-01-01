@@ -126,7 +126,7 @@ namespace WorkbenchMenuBase {
     };
 }
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void* RobotModMenuBaseBot_pForm;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -418,7 +418,7 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
         NiPointer<Actor> hrobot;
         NiPointer<TESObjectREFR> spworkbenchRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hWorkbench, spworkbenchRef);
-        struct PlayWrap { TESObjectREFR* p; } pw = { pPlayer_2 };
+        struct PlayWrap { TESObjectREFR* p; } pw = { pPlayer };
         const NiPoint3& sprobotTemp = spworkbenchRef.m_pObject ? spworkbenchRef.m_pObject->data.Location : pw.p->data.Location;
 
         float robotHeading = pw.p->data.Angle.z + 3.14159274f;
@@ -475,6 +475,6 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
         }
 
     } else {
-        reinterpret_cast<PlayerCharacter*>(pPlayer_2)->InitiateGetUpPackage();
+        reinterpret_cast<PlayerCharacter*>(pPlayer)->InitiateGetUpPackage();
     }
 }

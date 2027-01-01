@@ -423,7 +423,7 @@ public:
 inline Actor *TESObjectREFR::AsActor() {
     return cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
 }
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 inline float ClampDuration(float value, float lo, float hi) {
     if (lo > value) return lo;
     if (hi < value) return hi;
@@ -785,7 +785,8 @@ struct Projectile {
     bool IsBit28() const { return (uiFlags >> 28) & 1; }
 };
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 void ActiveEffect_SetLoadCasting(ActiveEffect* placed, bool flag);
 
 struct MagicCaster {

@@ -80,7 +80,7 @@ struct LoadedCellCounter
 
 void GridCellArray_ForEachCell_lambda_c1995f41(GridCellArray* cells, LoadedCellCounter& functor);
 
-// The object behind pIOManager_2. Only the three members read here are known; they are added up as the amount of
+// The object behind pIOManager. Only the three members read here are known; they are added up as the amount of
 // loading work still outstanding.
 struct LoadingWork
 {
@@ -95,14 +95,14 @@ struct LoadingWork
 extern TES* tes_2;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 // The game reads this pointer again before every use, so it is declared volatile.
-extern LoadingWork* volatile pIOManager_2;
+extern LoadingWork* volatile pIOManager;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 
 __forceinline uint32_t GetOutstandingLoadingWork()
 {
-    uint32_t first = pIOManager_2->unk1430;
-    uint32_t second = pIOManager_2->unk135c;
-    uint32_t (*query)() = pIOManager_2->unk13e8;
+    uint32_t first = pIOManager->unk1430;
+    uint32_t second = pIOManager->unk135c;
+    uint32_t (*query)() = pIOManager->unk13e8;
     uint32_t third = query ? query() : 0;
     return third + second + first;
 }

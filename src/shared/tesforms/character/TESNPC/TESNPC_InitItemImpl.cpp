@@ -225,7 +225,7 @@ struct PlayerSingleton {
     PlayerCharacter* operator->() const { return pInstance; }
     operator PlayerCharacter*() const { return pInstance; }
 };
-extern PlayerSingleton pPlayer_2;
+extern PlayerSingleton pPlayer;
 
 struct NPCListNode : BSSimpleList<TESNPC*> {
     void* operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
@@ -456,8 +456,8 @@ soundDone:;
     }
 
     if (iFormID == 7) {
-        if (pPlayer_2)
-            pPlayer_2->SetCharGenRace(pFormRace);
+        if (pPlayer)
+            pPlayer->SetCharGenRace(pFormRace);
     }
 
     if (pTintingData) {
@@ -469,8 +469,8 @@ soundDone:;
         else
             pGroups = 0;
         BGSCharacterTint_Entries_Sort(pTintingData, pGroups);
-        if (this == Actor_GetNPC(pPlayer_2))
-            PlayerCharacter_CopyTintingDataFrom(pPlayer_2, pTintingData);
+        if (this == Actor_GetNPC(pPlayer))
+            PlayerCharacter_CopyTintingDataFrom(pPlayer, pTintingData);
     }
 
     TESForm_SetInitialized(this, true);

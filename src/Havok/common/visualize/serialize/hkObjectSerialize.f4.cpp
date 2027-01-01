@@ -933,7 +933,7 @@ class hkClass
 };
 
 // hkReferencedObjectClass (not in the shared map)
-extern "C" const hkClass hkReferencedObjectClass_2;
+extern "C" const hkClass hkReferencedObjectClass;
 
 // Havok 2014.1 hkClassNameRegistry.h
 class hkClassNameRegistry : public hkReferencedObject
@@ -1055,7 +1055,7 @@ hkReferencedObject* hkObjectSerialize::readObject( hkDisplaySerializeIStream* st
 		const hkClass* klass = classReg->getClassByName( res->getContentsTypeName() );
 		if (klass)
 		{
-			if ( hkReferencedObjectClass_2.isSuperClass(*klass) )
+			if ( hkReferencedObjectClass.isSuperClass(*klass) )
 			{
 				obj = res->getContents<hkReferencedObject>();
 				obj->addReference();

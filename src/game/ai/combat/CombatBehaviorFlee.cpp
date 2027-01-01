@@ -1090,11 +1090,12 @@ namespace ns_GetPlayer {
 class TESObjectREFR;
 // Same code as 0x140043c10 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void* GetPlayer()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 }   // namespace ns_GetPlayer
 

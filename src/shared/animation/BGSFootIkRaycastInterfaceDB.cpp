@@ -320,7 +320,8 @@ struct BGSFootIkRaycastInterfaceDB {
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;  // the cached result
-extern void* BSIFootIkRaycastInterfaceDB_pInstanceS;        // a pointer cleared with it
+class BSIFootIkRaycastInterfaceDB;
+extern BSIFootIkRaycastInterfaceDB* BSIFootIkRaycastInterfaceDB_pInstanceS;        // a pointer cleared with it
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.

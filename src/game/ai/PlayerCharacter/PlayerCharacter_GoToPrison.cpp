@@ -101,7 +101,7 @@ extern BGSStoryEventManager &BSTSingletonImplicit_BGSStoryEventManager_QInstance
 extern unsigned BGSStoryEventManager_AddEvent(BGSStoryEventManager *, unsigned, const void *);
 extern unsigned BGSJailEvent_uiIndex, iCrimeDaysInPrisonMod_uValue_str;
 extern int iCrimeMaxNumberofDaysinJail_uValue_str;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 class JailStoryEvent {
   public:
     RefHandle hGuard;
@@ -182,7 +182,7 @@ void PlayerCharacter::GoToPrison(TESFaction *apFaction, bool abRemoveItems, bool
     if (Actor_IsOnMount(this))
         Actor_Dismount(this, INTERACTION_EXIT_2);
     Actor_StopInteractingQuick(this, true, true, true);
-    BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(pPlayer_2, false);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(pPlayer, false);
 
     pCurrentPrisonFaction = apFaction;
     const bool removeTrespassPackage = HasActorFlag(12);

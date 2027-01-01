@@ -56,14 +56,14 @@ void* getVtablehknpBodyQualityLibrary()
 
 // @f4 0x142b0f5c0  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:62
 extern unsigned char hknpBodyQualityLibrary_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpBodyQualityLibraryClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpBodyQualityLibraryClass()
 {
-    hkClass_ctor(hknpBodyQualityLibraryClass, "hknpBodyQualityLibrary", hkReferencedObjectClass_2, 544, 0, 0, 0, 0, hknpBodyQualityLibrary_Members, 2, 0, 0, 0, 0);
+    hkClass_ctor(hknpBodyQualityLibraryClass, "hknpBodyQualityLibrary", hkReferencedObjectClass, 544, 0, 0, 0, 0, hknpBodyQualityLibrary_Members, 2, 0, 0, 0, 0);
 }
 
 // @f4 0x142b0f630  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:104

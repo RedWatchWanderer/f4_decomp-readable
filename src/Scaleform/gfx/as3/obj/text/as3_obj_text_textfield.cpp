@@ -12781,7 +12781,8 @@ extern "C" void Scaleform_ArrayDataBase_dtor_TextField(void* member);
 extern "C" char Scaleform_GFx_TextField_CSSHolderBase_vftable[];
 
 // Allocator singleton used for the deleting destructor.  src: reasoned name
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Allocator vtable: the release slot is at +0x60.  src: reasoned name
 struct ManagerVtbl {

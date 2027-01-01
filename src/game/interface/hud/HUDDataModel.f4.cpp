@@ -463,7 +463,7 @@ public:
 
 
 // pPlayer (src: PDB 1.10.155): the player, a .data global the shared map does not name, read through its placeholder
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PDB 1.10.155 (class, members; the size, 0x13a0)
 class HUDDataModel
@@ -482,22 +482,22 @@ void HUDDataModel::UpdateCompassModel()
 {
     BSAutoLock<BSSpinLock> lock(CompassMarkerArrayLock);
     CompassMarkerFunctor.ClearParamList();
-    pPlayer_2->RefreshQuestTargets();
-    pPlayer_2->ForEachQuestTarget(CompassMarkerFunctor);
+    pPlayer->RefreshQuestTargets();
+    pPlayer->ForEachQuestTarget(CompassMarkerFunctor);
     if (!UI::QInstance()->GetMenuOpen(InterfaceStrings::QWorkshopMenu()))
     {
-        if (!pPlayer_2->GetInterior()) CompassMarkerFunctor.UpdateLocationMarkers();
+        if (!pPlayer->GetInterior()) CompassMarkerFunctor.UpdateLocationMarkers();
         CompassMarkerFunctor.UpdateEnemyMarkers();
     }
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hplayerSetMarker = MapMarker::GetTrackingRef(
-        pPlayer_2->QPlayerMapMarker(), pPlayer_2->QPlayerMarkerPath(), MapMarker::MS_LOCAL, false);
+        pPlayer->QPlayerMapMarker(), pPlayer->QPlayerMarkerPath(), MapMarker::MS_LOCAL, false);
     CompassMarkerFunctor.CalculateCompassAngle(hplayerSetMarker, MIT_MARKER_PLAYERSET, false, false);
 
     if (bShowPowerArmorCompassMarker.uValue.b)
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hpowerArmorMarker = MapMarker::GetTrackingRef(
-            pPlayer_2->QLastUsedPowerArmor(), pPlayer_2->QLastUsedPowerArmorMarkerPath(), MapMarker::MS_LOCAL, false);
+            pPlayer->QLastUsedPowerArmor(), pPlayer->QLastUsedPowerArmorMarkerPath(), MapMarker::MS_LOCAL, false);
         CompassMarkerFunctor.CalculateCompassAngle(hpowerArmorMarker, MIT_MARKER_POWER_ARMOR, false, false);
     }
 }

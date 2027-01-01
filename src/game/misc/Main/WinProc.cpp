@@ -85,7 +85,8 @@ void* operator new[](size_t aSize);
 void operator delete[](void* apPtr);
 
 extern Main* appMain;
-extern void* spcameraPath;
+class NiNode;
+extern NiNode* spcameraPath;
 extern bool needsupdate;
 
 namespace BSGraphics {

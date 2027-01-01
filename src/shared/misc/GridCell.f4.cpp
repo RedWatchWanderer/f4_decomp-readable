@@ -270,7 +270,7 @@ public:
     NiNode* pObjRoot;
     void UpdateLoadedAreaBound(bool);
 };
-extern TES* tes_2;
+extern TES* tes;
 extern unsigned char bProgressiveCellAttach_uValue_str, bProgressiveCellDetach_uValue_str;
 extern BSSpinLock AttachDetachQueueLock;
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -321,7 +321,7 @@ void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
         QueuedDetachA.Clear();
         for (QueuedAttach& item : QueuedAttachA) {
             TESObjectCELL* cell = item.pCell;
-            cell->AttachToWorld(tes_2->pObjRoot);
+            cell->AttachToWorld(tes->pObjRoot);
             cell->AttachModels(true);
             cell->RegisterCombinedObjectVisibility();
         }
@@ -331,7 +331,7 @@ void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
             QueuedAttach& item = QueuedAttachA.entries()[0];
             switch (item.AttachState) {
             case 0:
-                item.pCell->AttachToWorld(tes_2->pObjRoot);
+                item.pCell->AttachToWorld(tes->pObjRoot);
                 item.AttachState = 1;
                 break;
             case 1:
@@ -346,7 +346,7 @@ void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
             }
         } else {
             TESObjectCELL* cell = QueuedAttachA.entries()[0].pCell;
-            cell->AttachToWorld(tes_2->pObjRoot);
+            cell->AttachToWorld(tes->pObjRoot);
             cell->AttachModels(true);
             cell->RegisterCombinedObjectVisibility();
             QueuedAttachA.Remove(0, 1);
@@ -377,7 +377,7 @@ void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
             QueuedDetachA.Remove(0, 1);
         }
     }
-    tes_2->UpdateLoadedAreaBound(true);
+    tes->UpdateLoadedAreaBound(true);
 }
 }   // namespace ns_GridCellArray_PerformQueuedCellAttachDetach
 

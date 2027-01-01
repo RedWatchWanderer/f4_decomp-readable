@@ -7,7 +7,7 @@
 // @f4 0x1416a2c50  Havok/geometry/collide/algorithms/triangle/hkcdTriangleUtil.cpp:86
 namespace ns_hkcdTriangleUtil_calcBarycentricCoordinates {
 extern const hkQuadFloat32 hkMath_hkSse_floatTwo;
-extern const hkUint8 hkVector4Comparison_maskToFirstIndex_2[16];
+extern const hkUint8 hkVector4Comparison_maskToFirstIndex[16];
 extern const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_35_m128_f32_0;
 
@@ -63,7 +63,7 @@ void calcBarycentricCoordinates(const hkVector4f& vP, const hkVector4f& vA,
         hkVector4f longestVector;
         longestVector.setAll(longest);
         const int longestMask = lengthsSquared.equal(longestVector).getMask();
-        const int edge = (longestMask & hkVector4ComparisonMask::MASK_XYZ) ? hkVector4Comparison_maskToFirstIndex_2[longestMask] : -1;
+        const int edge = (longestMask & hkVector4ComparisonMask::MASK_XYZ) ? hkVector4Comparison_maskToFirstIndex[longestMask] : -1;
 
         hkVector4f denominators, fractions, complements, zero;
         denominators.setMax(lengthsSquared, g_vectorfConstants_35_m128_f32_0);

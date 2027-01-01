@@ -729,7 +729,8 @@ struct FontSearchPathInfo
     unsigned char Info[0x30]; // +0x8
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_StringBuffer_ctor_SF_String_2(void*, void*);
 
 FontSearchPathInfo* Scaleform_Render_Text_FontManagerBase_FontSearchPathInfo_ctor(FontSearchPathInfo* apArg1, int indent)

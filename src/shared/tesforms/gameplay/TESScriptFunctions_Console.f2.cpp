@@ -122,7 +122,7 @@ struct ClipFlagRoot {
     uint64_t unk90;
     ClipFlagParent* pParent;   // 98
 };
-extern ClipFlagRoot* tes_2;
+extern ClipFlagRoot* tes;
 
 class Script {
 public:
@@ -149,7 +149,7 @@ bool Script::SetClipDistFunction(const SCRIPT_PARAMETER* apParameters, const cha
             kfrustum.m_fFar = fdist;
             pcam->m_fMaxFarNearRatio = fdist / kfrustum.m_fNear;
             pcam->SetViewFrustum(kfrustum);
-            tes_2->pParent->pHolder->bDefaultClip = bupdate;
+            tes->pParent->pHolder->bDefaultClip = bupdate;
         }
     }
     return true;
@@ -275,7 +275,7 @@ struct FaceSettings {
 };
 extern FaceSettings *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER *, const char *, unsigned &,
                           TESObjectREFR *, TESObjectREFR *, Script *,
                           ScriptLocals *, ...);
@@ -311,7 +311,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
     return false;
   TESObjectREFR *ref = apRefObject;
   if (!ref)
-    ref = pPlayer_2;
+    ref = pPlayer;
   Actor *actor = 0;
   if (ref->cFormType == 65)
     actor = static_cast<Actor *>(ref);

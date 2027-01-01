@@ -426,7 +426,7 @@ public:
     TESNPC* GetNPC() const;
 };
 // The player.  src: reasoned
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -469,7 +469,7 @@ void SPECIALMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
     if (bVirtualKeyboardPendingEvt) {
         Scaleform::GFx::Value args[2];
-        args[0].SetString(pPlayer_2->GetNPC()->GetFullName());
+        args[0].SetString(pPlayer->GetNPC()->GetFullName());
         args[1].SetBoolean(true);
         menuObj.Invoke("onVirtualKeyboardResult", 0, args, 2);
         BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(false);
@@ -572,7 +572,7 @@ public:
     TESNPC* GetNPC() const;
 };
 
-extern Actor* pPlayer_2;   // PlayerCharacter singleton
+extern Actor* pPlayer;   // PlayerCharacter singleton
 
 // src: PC_PDB_2019 (IMenu / GameMenuBase, reduced)
 class GameMenuBase
@@ -592,10 +592,10 @@ public:
 
 void SPECIALMenu::OnVirtualKeyboardCancel()
 {
-    if (pPlayer_2->GetNPC()->AsFullName()->GetFullName())
+    if (pPlayer->GetNPC()->AsFullName()->GetFullName())
     {
         Scaleform::GFx::Value argsA;
-        argsA = pPlayer_2->GetNPC()->AsFullName()->GetFullName();
+        argsA = pPlayer->GetNPC()->AsFullName()->GetFullName();
         menuObj.Invoke("CancelVirtualKeyboardNameEdit", &argsA, 1);
     }
 }
@@ -1150,7 +1150,7 @@ class PlayerCamera : public TESCamera // src: PC_PDB_2019 0x14124e7f0
     friend class SPECIALMenu;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern const char pValidChars[];
 extern const char* sSalesmanActorID_uValue_str;
@@ -1166,13 +1166,13 @@ extern "C" __declspec(dllimport) unsigned long __cdecl strtoul(const char* str, 
 // src: PC_PDB_2019 0x140bba330
 void SPECIALMenu::TryAccept()
 {
-    if (pPlayer_2->GetNPC()->GetFullNameLength() == 0)
+    if (pPlayer->GetNPC()->GetFullNameLength() == 0)
     {
         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SpecialNameEmpty", 0, WARNING_SPECIAL_MENU, "$OK", 0, 0, 0, false);
         return;
     }
 
-    if (strspn(pPlayer_2->GetNPC()->GetFullName(), pValidChars) != pPlayer_2->GetNPC()->GetFullNameLength())
+    if (strspn(pPlayer->GetNPC()->GetFullName(), pValidChars) != pPlayer->GetNPC()->GetFullNameLength())
     {
         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SpecialNameCharacter", 0, WARNING_SPECIAL_MENU, "$OK", 0, 0, 0, false);
         return;
@@ -1187,7 +1187,7 @@ void SPECIALMenu::TryAccept()
     else
     {
         SPECIALMenuEvent::NameChangedEvent event;
-        event.pFullName = pPlayer_2->GetBaseFullName();
+        event.pFullName = pPlayer->GetBaseFullName();
         event.bCommitted = true;
         SPECIALMenuEvent_QSource().Notify(event);
 

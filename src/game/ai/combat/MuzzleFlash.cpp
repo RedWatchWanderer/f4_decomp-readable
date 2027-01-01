@@ -167,7 +167,8 @@ public:
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void* BSShaderManager_St;
 void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(void* owner, NiAVObject* info);
 void TaskQueueInterface_QueueNodeDetach(void* owner, NiAVObject* info);
@@ -365,7 +366,7 @@ struct BGSProjectile
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float BSTimer_fGlobalTimeMultiplier;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern void* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 void TESObjectREFR_AddMasterParticleAddonNodes(void*, int);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(void*);
 void MuzzleFlash_Position3D(MuzzleFlash*, void*, unsigned char);

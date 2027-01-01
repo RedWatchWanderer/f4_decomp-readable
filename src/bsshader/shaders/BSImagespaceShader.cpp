@@ -747,7 +747,8 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 }   // namespace ns_BSImagespaceShader_Dispatch
 
 // @f4 0x1428c8fb0  bsshader/shaders/BSImagespaceShader.cpp:91
-extern void* BSImagespaceShader_pLoadStream;
+class BSIStream;
+extern BSIStream* BSImagespaceShader_pLoadStream;
 void BSShader_Load(void*, void*);
 
 void BSImagespaceShader_Initialize(void* apArg1)

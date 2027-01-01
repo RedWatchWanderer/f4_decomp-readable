@@ -647,7 +647,7 @@ public:
     T* pData;                       // 0x00
 };
 
-extern BSTSmartPointer<PlayerCharacter, BSTSmartPointerIntrusiveRefCount> pPlayer_2;   // the player
+extern BSTSmartPointer<PlayerCharacter, BSTSmartPointerIntrusiveRefCount> pPlayer;   // the player
 
 // The base of every game menu.
 class GameMenuBase
@@ -685,20 +685,20 @@ void ScopeMenu::HandleEvent(const ButtonEvent* apEvent)
 
     if (apEvent->QUserEvent()->pData == UserEvents_QSteady_SteadyStr.pData)
     {
-        pPlayer_2->StopCurrentDialogue(false);
+        pPlayer->StopCurrentDialogue(false);
         if (apEvent->fValue == 0.0f || apEvent->fHeldDownSecs != 0.0f)
         {
-            if (pPlayer_2->unkE01 & 8)
+            if (pPlayer->unkE01 & 8)
             {
-                pPlayer_2->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND), false);
+                pPlayer->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND), false);
             }
         }
         else
         {
-            pPlayer_2->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(DST_MISC_BREATH_ENTER_BOW_ZOOM_SOUND), false);
+            pPlayer->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(DST_MISC_BREATH_ENTER_BOW_ZOOM_SOUND), false);
         }
         int iSteady = (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f) ? 1 : 0;
-        pPlayer_2->unkE01 = (pPlayer_2->unkE01 & ~8) | ((iSteady << 3) & 8);
+        pPlayer->unkE01 = (pPlayer->unkE01 & ~8) | ((iSteady << 3) & 8);
         const_cast<ButtonEvent*>(apEvent)->eHandled = InputEvent::HR_HANDLED_STOP;
     }
 }

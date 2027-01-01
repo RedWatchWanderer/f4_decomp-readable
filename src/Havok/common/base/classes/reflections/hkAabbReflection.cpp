@@ -40,12 +40,12 @@ void init_hkAabbClass()
 // @f4 0x142ae3c30  Havok/common/base/classes/reflections/hkAabbReflection.cpp:107
 namespace ns_init_hkAabbUint32Class {
 extern unsigned char hkAabbUint32Class_Members[];
-extern unsigned char hkAabbUint32Class_2[];
+extern unsigned char hkAabbUint32Class[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkAabbUint32Class()
 {
-    hkClass_ctor(hkAabbUint32Class_2, "hkAabbUint32", 0, 32, 0, 0, 0, 0, hkAabbUint32Class_Members, 6, 0, 0, 0, 0);
+    hkClass_ctor(hkAabbUint32Class, "hkAabbUint32", 0, 32, 0, 0, 0, 0, hkAabbUint32Class_Members, 6, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkAabbUint32Class

@@ -4575,7 +4575,7 @@ namespace ns_Scaleform_MsgFormat_FormatD1_unsigned_int {
 
 // Scaleform::MsgFormat::FormatD1<int>  // src: PDB 1.10.155
 
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" bool Scaleform_MsgFormat_NextFormatter(void* self);  // Scaleform::MsgFormat::NextFormatter  // src: PDB 1.10.155
 extern "C" void* Scaleform_LongFormatter_ctor_MsgFormat_uint(void* buffer, void* self, int value);  // Scaleform::LongFormatter::LongFormatter  // src: PDB 1.10.155
@@ -15628,7 +15628,7 @@ struct URLLoader {
     ASStringNode* dataFormat;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(FlagObject*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(FlagObject*);
@@ -17804,7 +17804,8 @@ protected:
 }
 }
 
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 uint8_t Scaleform_GFx_AS3_Instances_fl_net_SharedObject_FlushImpl_DataWriter_VisitMembers(int64_t *, uint64_t);
 
 // src: PC_PDB_2019 0x1421c7170

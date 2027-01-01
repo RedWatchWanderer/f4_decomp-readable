@@ -145,13 +145,13 @@ hkObj* target(hkObj* self, uint32_t flags) {
 void hkClass_ctor(void* record, const char* name, void* parent, uint32_t size, void* first, int firstCount, void* second, int secondCount, void* third, int thirdCount, void* fourth, void* fifth, int sixthCount, int flags);
 
 extern char hkbManualSelectorTransitionEffectInternalStateClass;
-extern char hkReferencedObjectClass_2;
+extern char hkReferencedObjectClass;
 extern char hkbManualSelectorTransitionEffectInternalStateClass_Members;
 
 // Static initializer: registers the hkbManualSelectorTransitionEffectInternalState class description.
 void init_hkbManualSelectorTransitionEffectInternalStateClass()
 {
-    hkClass_ctor(&hkbManualSelectorTransitionEffectInternalStateClass, "hkbManualSelectorTransitionEffectInternalState", &hkReferencedObjectClass_2, 0x18, 0, 0, 0, 0, &hkbManualSelectorTransitionEffectInternalStateClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(&hkbManualSelectorTransitionEffectInternalStateClass, "hkbManualSelectorTransitionEffectInternalState", &hkReferencedObjectClass, 0x18, 0, 0, 0, 0, &hkbManualSelectorTransitionEffectInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
 // @f4 0x142afdce0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:98

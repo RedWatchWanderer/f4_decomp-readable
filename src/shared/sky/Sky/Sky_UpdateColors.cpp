@@ -87,12 +87,12 @@ class Clouds {
 };
 
 class TES;
-extern TES *tes_2;
+extern TES *tes;
 class TES {
   public:
     char worldState[0x58];
     TESObjectCELL *pInteriorCell;
-    static TES *GetSingleton() { return tes_2; }
+    static TES *GetSingleton() { return tes; }
     TESObjectCELL *GetInteriorCell() const { return pInteriorCell; }
 };
 

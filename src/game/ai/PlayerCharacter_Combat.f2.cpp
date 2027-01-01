@@ -354,14 +354,14 @@ public:
     void UpdateGunBlocked(float afUpdateTime);
     NiPoint3 GetCoverPos(float z) const;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 inline NiPoint3 PlayerCharacter::GetCoverPos(float z) const {
         const NiPoint3 &s = CoverData.ePeekState ? CoverData.PeekLocation : CoverData.CoverLocation;
-        return NiPoint3(s.x, s.y, z - pPlayer_2->data_Location.z + s.z);
+        return NiPoint3(s.x, s.y, z - pPlayer->data_Location.z + s.z);
 }
 
 __forceinline bool IsWithin(TESObjectREFR *ref, float r) {
-    return TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, ref, false, false, true) < r * r;
+    return TESObjectREFR_GetDistanceSqFromReference(pPlayer, ref, false, false, true) < r * r;
 }
 
 // src: PC_PDB_2019 0x140efc210
@@ -369,12 +369,12 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
     NiPoint3 location, vector;
     float range = fPlayerCoverGunBlockedDistance_uValue_str;
     if (BSTSingletonSDMBase_pinstanceS_VATS->value) {
-        Actor_GetAimVector(pPlayer_2, vector);
-        location = pPlayer_2->data_Location;
-        location.z += pPlayer_2->GetCurrentEyeLevel();
+        Actor_GetAimVector(pPlayer, vector);
+        location = pPlayer->data_Location;
+        location.z += pPlayer->GetCurrentEyeLevel();
     } else {
         NiCamera_ViewPointToRay(Main_spWorldRoot->camera, 0.0f, 0.0f, location, vector);
-        PlayerCharacter *pc = pPlayer_2;
+        PlayerCharacter *pc = pPlayer;
         location.z = pc->GetCurrentEyeLevel() + pc->data_Location.z;
     }
     vector.x *= range;
@@ -387,7 +387,7 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
         unsigned hRef = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->handle;
         SmartPtr spdialogueRef(&hRef);
         TESObjectREFR *ref = spdialogueRef.m_pObject;
-        bblocked = ref && Actor_IsPointInAimCone(pPlayer_2, ref->location, DEG_1_PlayerCharacter_Combat * fPlayerDialogueGunDownAimConeAngle_uValue_str) &&
+        bblocked = ref && Actor_IsPointInAimCone(pPlayer, ref->location, DEG_1_PlayerCharacter_Combat * fPlayerDialogueGunDownAimConeAngle_uValue_str) &&
                    IsWithin(ref, fPlayerDialogueGunDownDistance_uValue_str);
         if (ref)
             ref->refObj.DecRefCount();
@@ -838,7 +838,7 @@ struct BSPointerHandleSmartPointer
     Actor* m_pObject;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle_Actor& handle, BSPointerHandleSmartPointer& actor);
 bool ActorUtils_IsReconScopeTarget(const Actor& actor);
@@ -865,7 +865,7 @@ bool ShouldDisplayHUDMarker(BSPointerHandle_Actor ahActor, const NiPoint3& arPla
                 const float dx = location.x - arPlayerPos.x;
                 const float dy = location.y - arPlayerPos.y;
                 const float dz = location.z - arPlayerPos.z;
-                if (dx * dx + dy * dy + dz * dz < aCompassDistSquare && Actor_IsInCombatWithActor(actor, pPlayer_2))
+                if (dx * dx + dy * dy + dz * dz < aCompassDistSquare && Actor_IsInCombatWithActor(actor, pPlayer))
                     display = true;
             }
         }
@@ -881,8 +881,9 @@ namespace ns_PlayerEvaluateCombatFunctor_operator_call_Actor {
 // The player's combat evaluation functor: a live combatant that is close enough
 // and can detect the player is added to the player's combat list.
 
-extern void* pPlayer_2;
-extern unsigned int hPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
+extern unsigned int hPlayer;
 extern float AITimer_fTimer;
 extern float fCombatActiveCombatantLastSeenTime_uValue_str;
 extern float fCombatActiveCombatantAttackRangeDistance_uValue_str;
@@ -1180,19 +1181,19 @@ void PlayerEvaluateCombatFunctor::operator()(Actor* apCombatant)
 {
     if (apCombatant->IsInCombat())
     {
-        if (apCombatant->hCurrentCombatTarget == hPlayer_2)
+        if (apCombatant->hCurrentCombatTarget == hPlayer)
         {
             unsigned int uiValue = *(const unsigned int*)&apCombatant->pState->pValue->fTargetLastSeenTimeStamp;
 
             float fDistance = AITimer_fTimer - *(const float*)&uiValue;
             if (fDistance < fCombatActiveCombatantLastSeenTime_uValue_str)
             {
-                if (CombatUtilities_IsInAttackRange(apCombatant, pPlayer_2, fCombatActiveCombatantAttackRangeDistance_uValue_str))
+                if (CombatUtilities_IsInAttackRange(apCombatant, pPlayer, fCombatActiveCombatantAttackRangeDistance_uValue_str))
                     ++uiActiveCombatantCount;
             }
 
-            if (Actor_RequestDetectionLevel(pPlayer_2, apCombatant, DETECTION_PRIORITY_NORMAL) > 0)
-                PlayerCharacter_AddActorToPlayerCombatList(pPlayer_2, apCombatant);
+            if (Actor_RequestDetectionLevel(pPlayer, apCombatant, DETECTION_PRIORITY_NORMAL) > 0)
+                PlayerCharacter_AddActorToPlayerCombatList(pPlayer, apCombatant);
         }
     }
 }

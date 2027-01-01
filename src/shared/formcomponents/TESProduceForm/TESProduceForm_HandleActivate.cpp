@@ -440,14 +440,14 @@ public:
 };
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent[];
 extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 BSTEventSource<TESHarvestEvent::ItemHarvested>* TESHarvestEvent_QEventSource();
 
-inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer_2; }
+inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer; }
 void TESForm_SetEmpty(TESForm* apForm, bool abReset);
 
 // Sets the thread's memory context for the scope and restores the previous one on exit.  src: PC_PDB_2019 (members)

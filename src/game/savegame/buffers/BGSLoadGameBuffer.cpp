@@ -158,7 +158,8 @@ void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 }   // namespace ns_BGSLoadGameBuffer_SetBufferSize
 
 // @f4 0x140d06ba0  game/savegame/buffers/BGSLoadGameBuffer.cpp:30
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void BGSSaveLoadGame_GetCurrentMinorVersion(void*);
 
 void BGSLoadGameBuffer_GetVersion()

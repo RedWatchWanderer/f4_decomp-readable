@@ -642,7 +642,7 @@ public:
     unsigned short iPhaseFlags;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 bool BGSScene_QPlayerDialogueScene(BGSScene* apScene);
 
 template <class T, class Owner> class NiTFlags {
@@ -773,7 +773,7 @@ void BGSSceneActionStartScene::StartAction(BGSScene* apParentScene)
             const float fbreakdistance = (static_cast<float>(numRefsInScene) + 1.0f) * fdist;
             if (scene->IsPlayerDialogue() && !scene->IgnoresDialogueDistance())
             {
-                const TESObjectREFR* player = pPlayer_2;
+                const TESObjectREFR* player = pPlayer;
                 if (player->GetDistanceFromPoint(scene->FindSceneCenterPoint(true)) > fbreakdistance)
                     return;
             }

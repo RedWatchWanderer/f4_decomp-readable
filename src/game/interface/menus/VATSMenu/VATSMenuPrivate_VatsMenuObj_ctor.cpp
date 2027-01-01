@@ -302,7 +302,7 @@ struct CommandActor {
 extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern const unsigned VATSMenuPrivate_TargetableParts[16];
 extern float fVATSPartChanceUpdateSec_uValue_str, fVATSOcclusionQueryIssueSec_uValue_str, fVATSPartSelectDistanceWeight_uValue_str, fVATSMeleeMaxDistance_uValue_str, fVATSMeleeValidDistExtension_uValue_str;
@@ -426,24 +426,24 @@ VatsMenuObj::VatsMenuObj(Movie &arMovie)
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&FourLeafInstance, 2, 1.0f);
     ManagedValue partDistMult(fVATSPartSelectDistanceWeight_uValue_str);
     BSGFxObject_SetMember_Scaleform(this, "PartSelectDistanceWeight", &partDistMult);
-    CommandActor commandActor(PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
+    CommandActor commandActor(PlayerCharacter_GetActorDoingPlayerCommand(pPlayer));
     if (commandActor.actor)
         Actor_SetCommandState(commandActor.actor, false, false);
     VATS_ClearCommandList(BSTSingletonSDMBase_pinstanceS_VATS);
     VATS_CreateVATSLight(BSTSingletonSDMBase_pinstanceS_VATS);
     BGSObjectInstanceT<TESObjectWEAP> playerWeapon;
-    Actor_GetCurrentWeapon(pPlayer_2, &playerWeapon, BGSEquipIndex_DEFAULT);
+    Actor_GetCurrentWeapon(pPlayer, &playerWeapon, BGSEquipIndex_DEFAULT);
     bMeleeAttacking = ActionPoints_IsMeleeAttackAction(ActionPoints_GetAttackAction(playerWeapon.pObject ? playerWeapon.pObject->WeaponData.eType : WEAPON_HAND_TO_HAND));
     if (bMeleeAttacking) {
         MeleeMaxStraightLineDist = fVATSMeleeMaxDistance_uValue_str;
-        BGSEntryPoint_HandleEntryPoint(0x97, pPlayer_2, &playerWeapon, &MeleeMaxStraightLineDist);
+        BGSEntryPoint_HandleEntryPoint(0x97, pPlayer, &playerWeapon, &MeleeMaxStraightLineDist);
         if (fVATSMeleeMaxDistance_uValue_str > MeleeMaxStraightLineDist)
             MeleeMaxStraightLineDist = fVATSMeleeMaxDistance_uValue_str;
         MeleeMaxValidDistance = MeleeMaxStraightLineDist + fVATSMeleeValidDistExtension_uValue_str;
         MeleeMinDistToApplyDmgBonus = MeleeMaxStraightLineDist;
-        BGSEntryPoint_HandleEntryPoint(0x99, pPlayer_2, &playerWeapon, &MeleeMinDistToApplyDmgBonus);
+        BGSEntryPoint_HandleEntryPoint(0x99, pPlayer, &playerWeapon, &MeleeMinDistToApplyDmgBonus);
         MeleeDmgMultAtMaxDist = 1.0f;
-        BGSEntryPoint_HandleEntryPoint(0x98, pPlayer_2, &playerWeapon, &MeleeDmgMultAtMaxDist);
+        BGSEntryPoint_HandleEntryPoint(0x98, pPlayer, &playerWeapon, &MeleeDmgMultAtMaxDist);
     }
 }
 }

@@ -171,13 +171,13 @@ public:
 };
 
 extern hkClass hknpBodyReferenceClass;
-extern hkClass hkReferencedObjectClass_2;
+extern hkClass hkReferencedObjectClass;
 extern hkClassMember hknpBodyReferenceClass_Members;
 
 // Static initializer of the hknpBodyReference reflection class (one declared member, 0x18 bytes).
 void init_hknpBodyReferenceClass()
 {
-    hknpBodyReferenceClass.hkClass_ctor("hknpBodyReference", &hkReferencedObjectClass_2, 0x18, 0, 0, 0, 0, &hknpBodyReferenceClass_Members, 1, 0, 0, 0,
+    hknpBodyReferenceClass.hkClass_ctor("hknpBodyReference", &hkReferencedObjectClass, 0x18, 0, 0, 0, 0, &hknpBodyReferenceClass_Members, 1, 0, 0, 0,
                                 0);
 }
 }   // namespace ns_init_hknpBodyReferenceClass

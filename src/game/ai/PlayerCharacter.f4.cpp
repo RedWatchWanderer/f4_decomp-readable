@@ -1126,7 +1126,7 @@ public:
 };
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct EquippedItemUpdate
 {
@@ -1156,11 +1156,11 @@ void PlayerCharacter::UpdateFreeCamera(float afDelta, bool abFreezeTime)
         if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsFreeRotation())
             AIProcess_RandomlyPlaySpecialIdles(pCurrentProcess, this);
 
-        if (pPlayer_2->pCurrentProcess->CurrentPackage.pPackage)
-            AIProcess_ClearCurrentPackage(pPlayer_2->pCurrentProcess, *pPlayer_2);
+        if (pPlayer->pCurrentProcess->CurrentPackage.pPackage)
+            AIProcess_ClearCurrentPackage(pPlayer->pCurrentProcess, *pPlayer);
 
-        if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pPlayer_2->pCurrentProcess))
-            AIProcess_ClearRunOncePackage(pPlayer_2->pCurrentProcess, *pPlayer_2);
+        if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pPlayer->pCurrentProcess))
+            AIProcess_ClearRunOncePackage(pPlayer->pCurrentProcess, *pPlayer);
 
         if (SleepRequested())
             PlayerSleep();
@@ -2794,7 +2794,7 @@ public:
   char pad[0x20];
   TESPackage* CurrentPackage_pPackage;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern void AIProcess_RandomlyPlaySpecialIdles(AIProcess *, Actor *);
 extern void AIProcess_ClearCurrentPackage(AIProcess *, Actor &);
 extern void *AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess *);
@@ -2824,10 +2824,10 @@ inline void PlayerCharacter::UpdateFreeCamera(float afDelta,
   if (!abFreezeTime) {
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState && BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState->uiID >= 8)
       AIProcess_RandomlyPlaySpecialIdles(pCurrentProcess, this);
-    if (pPlayer_2->pCurrentProcess->CurrentPackage_pPackage)
-      AIProcess_ClearCurrentPackage(pPlayer_2->pCurrentProcess, *pPlayer_2);
-    if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pPlayer_2->pCurrentProcess))
-      AIProcess_ClearRunOncePackage(pPlayer_2->pCurrentProcess, *pPlayer_2);
+    if (pPlayer->pCurrentProcess->CurrentPackage_pPackage)
+      AIProcess_ClearCurrentPackage(pPlayer->pCurrentProcess, *pPlayer);
+    if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pPlayer->pCurrentProcess))
+      AIProcess_ClearRunOncePackage(pPlayer->pCurrentProcess, *pPlayer);
     if (isSleeping)
       PlayerCharacter_PlayerSleep(this);
     TESObjectREFR_SetNoCollision(this, false);
@@ -4016,7 +4016,7 @@ extern void Actor_RewardExperience(Actor *self, float afAmount, bool abDirect,
                           class TESObjectWEAP *apKillWeapon) throw();
 extern void LockpickingMenu_OpenLockpickingMenu(class TESObjectREFR *apLockedRef) throw();
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern TESBoundObject *pLockpick;
 extern const char *sAutoLockPickKeyOnly_uValue_str, *sAutoLockPickNoKey_uValue_str, *sAutoLockPickInaccessible_uValue_str,
     *sAutoLockPickTerminal_uValue_str;
@@ -4057,7 +4057,7 @@ bool PlayerCharacter::TryUnlockObject(TESObjectREFR *apLockedRef,
         float fchance = GamePlayFormulas_GetForceLockChance(actorValues.GetActorValue(*perception),
                                       REFR_LOCK_GetLevel(plock, 0));
         BGSObjectInstance objectInstance(apLockedRef, 0);
-        BGSEntryPoint_HandleEntryPoint(91, pPlayer_2, &objectInstance, &fchance);
+        BGSEntryPoint_HandleEntryPoint(91, pPlayer, &objectInstance, &fchance);
         float chance = fchance;
         if (!(BSRandom_Float0To1() > chance)) {
           switch (apLockedRef->pObjectReference->cFormType) {
@@ -4413,7 +4413,7 @@ public:
     ExtraDataList* pExtraList;   // 0x100
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 // Whether the actor is among the player's followers.
 // src: PC_PDB_2019 0x140eb18d0
@@ -4422,8 +4422,8 @@ bool PlayerCharacter::IsPlayerFollower(Actor* apActor)
     bool bresult = false;
     if (apActor)
     {
-        BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> kLock(pPlayer_2->pExtraList->ExtraRWLock);
-        const ExtraDataList* pExtraList = pPlayer_2->pExtraList;
+        BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> kLock(pPlayer->pExtraList->ExtraRWLock);
+        const ExtraDataList* pExtraList = pPlayer->pExtraList;
         ExtraFollower* pfollower = static_cast<ExtraFollower*>(GetFollowerExtraData(pExtraList));
         if (pfollower)
         {
@@ -5014,7 +5014,7 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;          // ProcessLists::pinstanceS
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;         // CombatManager::pinstanceS
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager; // CombatDialogueManager::pinstanceS
-extern ObjectRefHandle hPlayer_2;        // the player's reference handle
+extern ObjectRefHandle hPlayer;        // the player's reference handle
 // Q14: the largest float as a namespace-scope constant (read from memory, not hoisted)
 static const float NI_INFINITY = FLT_MAX;
 
@@ -5216,7 +5216,7 @@ unsigned int PlayerCharacter::AttemptYield(bool abArrestYield)
                             if (iPackageType == 0x18)
                                 static_cast<SpectatorPackage*>(pPackage)->RemoveActorAsThreatSourceOrTarget(*pPlayer);
                             else if (iPackageType == 0x16)
-                                static_cast<FleePackage*>(pPackage)->RemoveAvoidedRef(hPlayer_2);
+                                static_cast<FleePackage*>(pPackage)->RemoveAvoidedRef(hPlayer);
                             else if (iPackageType != 0x0a)
                                 bEvaluate = false;
                             if (bEvaluate)
@@ -6431,7 +6431,7 @@ class TES {
 public:
   bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered) throw();
 };
-extern TES *tes_2;
+extern TES *tes;
 
 enum INTERACTION_EXIT { INTERACTION_EXIT_2 = 2 };
 class Actor : public TESObjectREFR {
@@ -6501,7 +6501,7 @@ void PlayerCharacter::GoToInteriorPrison() {
       if (pcell && pcell->IsInterior()) {
         if (TESObjectCELL_GetDetachTime(pcell) || pcell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
           pcell->SetDetachTime(0xffffffff, false);
-          if (tes_2->IsCellLoaded(pcell, false))
+          if (tes->IsCellLoaded(pcell, false))
             pcell->HandleExpiredReferences();
         }
         kQueuedTargetLoc.pInterior = pcell;
@@ -6949,7 +6949,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 void PlayerCharacter::SayCommand()
 {
@@ -6957,7 +6957,7 @@ void PlayerCharacter::SayCommand()
     Actor* pActor = 0;
     {
         NiPointer<Actor> spActor;
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pPlayer_2->hActorDoingPlayerCommand, spActor);
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pPlayer->hActorDoingPlayerCommand, spActor);
         pActor = spActor.getPtr();
     }
     switch (PlayerCurrentCommandType.QValue())
@@ -6993,7 +6993,7 @@ void PlayerCharacter::SayCommand()
         eDialogueSubtype = DST_COMMANDDIALOGUE_ENTER;
         break;
     }
-    pPlayer_2->StopCurrentDialogue(false);
+    pPlayer->StopCurrentDialogue(false);
     if (!pCurrentProcess->ProcessGreet(this, DT_COMMANDDIALOGUE, eDialogueSubtype, pActor, 0, false, false, false, false) && pActor)
     {
         NiPointer<TESObjectREFR> spactor = pActor;
@@ -7004,7 +7004,7 @@ void PlayerCharacter::SayCommand()
         {
             if (target->CheckInGameFormFlags(0x10))
             {
-                pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer_2.getPtr(), 0, false, false, true, false);
+                pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer.getPtr(), 0, false, false, true, false);
                 pActor->pCurrentProcess->SetDoingCommand(false);
             }
             else if (target->CalculateWouldDoFavor(pActor) == COMMAND_REFUSAL_NONE)
@@ -7020,7 +7020,7 @@ void PlayerCharacter::SayCommand()
         }
         if (pActor->pCurrentProcess->IsDoingCommand())
         {
-            pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_AGREE, pPlayer_2.getPtr(), 0, false, false, true, false);
+            pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_AGREE, pPlayer.getPtr(), 0, false, false, true, false);
         }
     }
 }
@@ -7358,14 +7358,14 @@ private:
     TESWorldSpace* pCachedWorldspace;
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" BSSpinLock MapMarkerLock;
 
 // src: PC_PDB_2019 0x140eb76e0
 void PlayerCharacter::RefreshMapMarkerArray()
 {
     BSAutoLock<BSSpinLock> lock(MapMarkerLock);
-    TESWorldSpace* pcurrentWorld = pPlayer_2->GetWorldspace();
+    TESWorldSpace* pcurrentWorld = pPlayer->GetWorldspace();
     if ((pcurrentWorld && pCachedWorldspace != pcurrentWorld) || (pCachedWorldspace && CurrentMapMarkers.empty())) {
         bool matchingParents = false;
         for (TESWorldSpace* ptestWorld2 = pCachedWorldspace; !matchingParents && ptestWorld2;
@@ -8521,7 +8521,7 @@ public:
 
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern bool bDialogueCameraEnable_uValue_str;
 
 // src: PC_PDB_2019 0x140eb8c50
@@ -8544,10 +8544,10 @@ void PlayerCharacter::SetLastDialogueInput(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeI
             psayextra->bVoicePaused = true;
         }
       }
-      if (pPlayer_2->IsInDialogueWithPlayer() && !PlayerCamera_GetDialogueCameraEnteredFrom1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera) &&
-          pPlayer_2->QMovementControllerNPC().ptr &&
-          MovementControllerNPC_GetControlsDriven(pPlayer_2->QMovementControllerNPC().ptr))
-        PlayerCharacter_StartDialogueRotation(pPlayer_2, spspeaker.ptr, true);
+      if (pPlayer->IsInDialogueWithPlayer() && !PlayerCamera_GetDialogueCameraEnteredFrom1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera) &&
+          pPlayer->QMovementControllerNPC().ptr &&
+          MovementControllerNPC_GetControlsDriven(pPlayer->QMovementControllerNPC().ptr))
+        PlayerCharacter_StartDialogueRotation(pPlayer, spspeaker.ptr, true);
     }
     if (bDialogueCameraEnable_uValue_str) {
       BSTSingletonSDMBase_pinstanceS_MenuTopicManager->b3rdPersonCameraReady = true;
@@ -10649,7 +10649,7 @@ public:
 };
 class MenuTopicManager { public: TESObjectREFR* GetActorIsInDialogue(); };
 class VATS { public: void QuitVATSPlayback(bool,bool,bool); };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;
@@ -10681,10 +10681,10 @@ void PlayerCharacter::UpdatePlayerActions()
     if(!IsTalking())
     {
         TESObjectREFR* target=spactortarget.m_pObject;
-        if(target && !target->IsTalking() && pPlayer_2->bSayingHello)
+        if(target && !target->IsTalking() && pPlayer->bSayingHello)
         {
             bSayingHello=false;
-            pCurrentProcess->ClearDefaultHeadTrackTarget(pPlayer_2);
+            pCurrentProcess->ClearDefaultHeadTrackTarget(pPlayer);
             Actor* pact=target->cFormType==ACHR_ID ? static_cast<Actor*>(target) : 0;
             TESTopicInfo* pgreetInfo=0;
             if(pact)
@@ -10697,7 +10697,7 @@ void PlayerCharacter::UpdatePlayerActions()
                     DialogueItem greetDialogue;
                     bool bhasGreetDialogue=false;
                     if(pgreetInfo)
-                        bhasGreetDialogue=pgreetInfo->pParentTopic->InitDialogueItem(greetDialogue,target,pPlayer_2,pgreetInfo,0,0);
+                        bhasGreetDialogue=pgreetInfo->pParentTopic->InitDialogueItem(greetDialogue,target,pPlayer,pgreetInfo,0,0);
                     pproc->SetTalkingtoPC(false);
                     if(pgreetInfo && GetCurrentScene())
                     {
@@ -10711,7 +10711,7 @@ void PlayerCharacter::UpdatePlayerActions()
                     }
                     if(bhasGreetDialogue && greetDialogue.FirstResponse() && !greetDialogue.NextResponse() && !pact->ReadMoreFlag(3))
                     {
-                        pact->ForceDetect(pPlayer_2,false,-1.0f);
+                        pact->ForceDetect(pPlayer,false,-1.0f);
                         pact->StartGreetingPlayer(greetDialogue.pInfo,true);
                     }
                     else
@@ -10735,7 +10735,7 @@ void PlayerCharacter::UpdatePlayerActions()
                 target->SetDialoguewithPlayer(true,false,0);
         }
     }
-    AIProcess* playerProcess=pPlayer_2->pCurrentProcess;
+    AIProcess* playerProcess=pPlayer->pCurrentProcess;
     NiPointer<TESObjectREFR> sptarg=playerProcess->GetTarget().get();
     if(sptarg.m_pObject && sptarg.m_pObject!=BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue())
         sptarg.m_pObject->UpdateSoundCallBack(true);
@@ -10866,7 +10866,7 @@ public:
 
     void OnInventoryItemRemoved(TESObjectREFR::RemoveItemData& arData);
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140ec2230
 void PlayerCharacter::OnInventoryItemRemoved(TESObjectREFR::RemoveItemData& arData)
@@ -10879,7 +10879,7 @@ void PlayerCharacter::OnInventoryItemRemoved(TESObjectREFR::RemoveItemData& arDa
         unsigned int uiitemCount = pWeaponAmmoRef->GetInventoryItemCount();
         while (uiitemCount) {
             TESBoundObject* item = pWeaponAmmoRef->GetInventoryItemAt(uiitemCount - 1)->pObject;
-            RemoveItemData removeData(item, 0x7fffffff, 4, pPlayer_2);
+            RemoveItemData removeData(item, 0x7fffffff, 4, pPlayer);
             ObjectRefHandle removed;
             pWeaponAmmoRef->methods->RemoveItem(pWeaponAmmoRef, &removed, removeData);
             uiitemCount = pWeaponAmmoRef->GetInventoryItemCount();
@@ -11932,7 +11932,7 @@ public:
 };
 
 // the player (pPlayer, src: PDB 1.10.155): a .data global the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // the queued grenade trajectory preload (PerkUtilities::spGrenadeTrajectoryPreload, src: PDB 1.10.155):
 // a .data global the shared map does not name
@@ -11943,7 +11943,7 @@ namespace PerkUtilities
     // src: PC_PDB_2019 0x140ec4a10
     void PreloadGrenadeTrajectory()
     {
-        if (pPlayer_2->HasPerkEntries(0x85))
+        if (pPlayer->HasPerkEntries(0x85))
         {
             TESObjectSTAT* pGrenadeModel = PerkGrenadeTrajectoryObject_DO.QFormT<TESObjectSTAT>();
             TESEffectShader* pGrenadeShader = PerkGrenadeTrajectoryShader_DO.QFormT<TESEffectShader>();
@@ -12226,7 +12226,7 @@ public:
 };
 class ActorEquipManager;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float appTimer_fDelta;
 extern float BGSInventoryList_ModTorchTimer(BGSInventoryList*, float);
 extern bool ActorEquipManager_UnequipObject(ActorEquipManager*, Actor*, const BGSObjectInstance&, unsigned, const BGSEquipSlot*, unsigned, bool, bool, bool, bool, const BGSEquipSlot*);
@@ -12293,7 +12293,7 @@ int lambda_a9a889ce7eb889ac65e5fa8e614b21d9::operator()(const EquippedItem& arEq
     TESObjectLIGH* ptorch = arEquippedItem.Item_pObject;
     if (float(ptorch->data.time) >= 0.0f &&
         (!__this->pInventoryList || !(BGSInventoryList_ModTorchTimer(__this->pInventoryList, -appTimer_fDelta) > 0.0f))) {
-        ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pPlayer_2, BGSObjectInstance(ptorch, 0), 1, arEquippedItem.pEquipSlot, ~0u, false, false, true, false, 0);
+        ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pPlayer, BGSObjectInstance(ptorch, 0), 1, arEquippedItem.pEquipSlot, ~0u, false, false, true, false, 0);
         RemoveItemData data(ptorch, 1, 0, 0);
         unsigned removed;
         Methods(__this).RemoveItem(__this, &removed, data);
@@ -12495,7 +12495,7 @@ public:
 
 extern TESForm* PerkGrenadeTrajectoryObject_DO_pForm;
 extern float fPerkGrenadeTrajectoryStartHeightOffset_uValue_str;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern uint32_t PerkUtilities_hGrenadeTrajectory;
 extern BGSProjectile* PerkUtilities_pGrenadeProjectile;
 extern uint32_t PerkUtilities_GrenadeEquipIndex;
@@ -12522,10 +12522,10 @@ void PerkUtilities::CreateGrenadeTrajectory(const BGSObjectInstanceT<TESObjectWE
         ref->SetObjectReference(baseForm);
         NiPoint3 loc(0.0f, 0.0f, fPerkGrenadeTrajectoryStartHeightOffset_uValue_str);
         ref->SetLocationOnReference(loc);
-        pPlayer_2->pParentCell->AddReference(ref, false);
+        pPlayer->pParentCell->AddReference(ref, false);
         PerkUtilities_hGrenadeTrajectory = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(ref).handle;
         PerkUtilities_pGrenadeProjectile = arWeapon.pObject->GetProjectile(0, arWeapon.spInstanceData);
-        PerkUtilities_GrenadeEquipIndex = pPlayer_2->GetWeaponEquipIndex(arWeapon).uiIndex;
+        PerkUtilities_GrenadeEquipIndex = pPlayer->GetWeaponEquipIndex(arWeapon).uiIndex;
         ref->refHandle.DecRefCount();
     }
 }

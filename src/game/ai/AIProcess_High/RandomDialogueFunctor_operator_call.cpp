@@ -92,7 +92,7 @@ public:
 };
 
 
-extern Actor* pPlayer_2;          // pPlayer.m_pObject
+extern Actor* pPlayer;          // pPlayer.m_pObject
 extern float fAISocialRadiusToTriggerConversation_uValue_str;           // fAISocialRadiusToTriggerConversation
 extern float fAISocialRadiusToTriggerConversationInterior_uValue_str;           // fAISocialRadiusToTriggerConversationInterior
 extern float fAItalktosameNPCtimer_uValue_str;           // fAItalktosameNPCtimer
@@ -144,7 +144,7 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
             {
                 unsigned int iFormFlags = pTalkActor->iFormFlags;
                 if (!TestFlag<11>(iFormFlags) && !TestFlag<5>(iFormFlags) &&
-                    pTalkActor != pstartactor && pTalkActor != pPlayer_2 &&
+                    pTalkActor != pstartactor && pTalkActor != pPlayer &&
                     AIProcess_ComputeCanInitiateDialogueWithNPC(ptalkprocess, pTalkActor, pstartactor, false) &&
                     AIProcess_ComputeCanInitiateDialogueWithNPC(pstartprocess, pstartactor, pTalkActor, false))
                 {

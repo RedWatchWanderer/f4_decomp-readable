@@ -9,7 +9,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkbConditionClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
 // attributes, flags, version).
@@ -22,5 +22,5 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkbCondition"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkbCondition()
 {
-    hkClass_ctor(&hkbConditionClass, "hkbCondition", &hkReferencedObjectClass_2, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(&hkbConditionClass, "hkbCondition", &hkReferencedObjectClass, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }

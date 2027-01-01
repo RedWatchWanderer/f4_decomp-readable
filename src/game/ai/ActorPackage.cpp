@@ -164,7 +164,7 @@ void ActorPackage::ActorPackage_Clear(void* arActor)
 namespace ns_ActorPackage_NullOut {
 // src: PC_PDB_2019 0x140e218b0 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 bool TESPackage_GetIsCreated(uint8_t*);
 void BSSpinLock_Lock(uint8_t*, uint8_t*);
 
@@ -180,7 +180,7 @@ void ActorPackage_NullOut(uint8_t* self)
     uint32_t t6;
     BSSpinLock_Lock(self, 0);
     if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage != (uint64_t)0)) {
-        t0 = pPlayer_2;
+        t0 = pPlayer;
         if ((t0 != (uint64_t)0)) {
             if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8))) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8) = (uint64_t)0;
@@ -661,7 +661,7 @@ struct Process {
     char pad[0x9f8];
     void* pCurrentPackage;
 };
-extern Process* pPlayer_2;
+extern Process* pPlayer;
 
 struct IProcedureTreeExecState {
     virtual void dummy0();
@@ -689,8 +689,8 @@ void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* apOldExecS
         apOldExecState->CleanUp(arOldContext);
     PackageLock.Lock();
     if (pPackage) {
-        if (pPlayer_2 && pPackage == pPlayer_2->pCurrentPackage)
-            pPlayer_2->pCurrentPackage = 0;
+        if (pPlayer && pPackage == pPlayer->pCurrentPackage)
+            pPlayer->pCurrentPackage = 0;
         if (pPackage->DecRefCount() == 0 && pPackage->GetIsCreated()) {
             TESPackage* pdelPack = pPackage;
             pPackage = 0;

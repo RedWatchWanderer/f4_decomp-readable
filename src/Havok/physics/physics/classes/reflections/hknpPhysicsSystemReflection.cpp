@@ -71,14 +71,14 @@ void* getVtablehknpPhysicsSystemData()
 
 // @f4 0x142ae5840  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:72
 extern unsigned char hknpPhysicsSystemDataClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpPhysicsSystemDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpPhysicsSystemDataClass()
 {
-    hkClass_ctor(hknpPhysicsSystemDataClass, "hknpPhysicsSystemData", hkReferencedObjectClass_2, 120, 0, 0, 0, 0, hknpPhysicsSystemDataClass_Members, 7, 0, 0, 0, 0);
+    hkClass_ctor(hknpPhysicsSystemDataClass, "hknpPhysicsSystemData", hkReferencedObjectClass, 120, 0, 0, 0, 0, hknpPhysicsSystemDataClass_Members, 7, 0, 0, 0, 0);
 }
 
 // @f4 0x142ae58b0  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:114

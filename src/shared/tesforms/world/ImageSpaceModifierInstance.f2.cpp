@@ -102,7 +102,7 @@ extern float ImageSpaceModifierInstanceForm_fCrossFadeDuration;
 extern float ImageSpaceModifierInstanceForm_fCrossFadeAge;
 extern float BSShaderManager_St_fTimerValues_1;
 extern float appTimer_fRealTimeDelta;
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x140397090
 void ImageSpaceModifierInstanceForm::UpdateCrossFade()
@@ -122,7 +122,7 @@ void ImageSpaceModifierInstanceForm::UpdateCrossFade()
         if (pPrev) {
             if (fFadeOut == 0.0f) {
                 NiPointer<ImageSpaceModifierInstance> spPrev(pPrev);
-                tes_2->activeImageSpaceModifiers.Remove(spPrev);
+                tes->activeImageSpaceModifiers.Remove(spPrev);
                 if (spPrev.m_pObject) {
                     unsigned int uiRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pPrev->m_uiRefCount));
                     if (uiRefCount == 0)

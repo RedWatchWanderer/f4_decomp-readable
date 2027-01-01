@@ -27,7 +27,7 @@ struct Player {
   ActorValueOwner values;
   unsigned short Actor_GetLevel() const;
 };
-extern Player *pPlayer_2;
+extern Player *pPlayer;
 struct TESConditionItem {
   TESConditionItem *pNext;
   unsigned char comparisonAndRunOn[16];
@@ -60,7 +60,7 @@ void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
   arOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
   signed char needed = Data_cLevel;
   if (needed > 0) {
-    if (needed <= pPlayer_2->Actor_GetLevel())
+    if (needed <= pPlayer->Actor_GetLevel())
       BSsprintf_char_uint64(strLevelTemp, sizeof(strLevelTemp), "%s %d", sLevelAbbrev_uValue_str,
                     Data_cLevel);
     else {
@@ -84,10 +84,10 @@ void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
     if (!name)
       continue;
     bool met = (pcurrCondition->Data_FunctionData_iFunction == GetBaseAV &&
-                pPlayer_2->values.GetBaseActorValue(*pinfo) >=
+                pPlayer->values.GetBaseActorValue(*pinfo) >=
                     pcurrCondition->TESConditionItem_GetComparisonValue()) ||
                (pcurrCondition->Data_FunctionData_iFunction == GetPermanentAV &&
-                pPlayer_2->values.GetPermanentActorValue(*pinfo) >=
+                pPlayer->values.GetPermanentActorValue(*pinfo) >=
                     pcurrCondition->TESConditionItem_GetComparisonValue());
     int amount = static_cast<int>(pcurrCondition->TESConditionItem_GetComparisonValue());
     if (met)

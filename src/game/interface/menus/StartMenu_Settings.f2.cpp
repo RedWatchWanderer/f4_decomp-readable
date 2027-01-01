@@ -415,7 +415,7 @@ extern void SubtitleManager_SetDialogueSubtitlesEnabled(void *o, bool b);
 extern void SubtitleManager_SetGeneralSubtitlesEnabled(void *o, bool b);
 
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BGSGrassManager *BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 extern void *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern bool bGamepadEnable_G_uValue_str;
@@ -504,7 +504,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
         break;
     }
     case 0:
-        CurrentDisplayDifficultyLevel = pPlayer_2->ConstrainDifficultyLevel((DifficultyLevel)(int)adNewValue);
+        CurrentDisplayDifficultyLevel = pPlayer->ConstrainDifficultyLevel((DifficultyLevel)(int)adNewValue);
         if (!difficultyEngaged) difficultyEngaged = true;
         break;
     case 18:

@@ -52,14 +52,14 @@ void* getVtablehkbCharacterSetup()  // src: PC_PDB_2019 0x141de0c10
 
 // @f4 0x142afa440  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:74
 extern unsigned char hkbCharacterSetup_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCharacterSetupClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCharacterSetupClass()
 {
-    hkClass_ctor(hkbCharacterSetupClass, "hkbCharacterSetup", hkReferencedObjectClass_2, 104, 0, 0, 0, 0, hkbCharacterSetup_Members, 10, 0, 0, 0, 2);
+    hkClass_ctor(hkbCharacterSetupClass, "hkbCharacterSetup", hkReferencedObjectClass, 104, 0, 0, 0, 0, hkbCharacterSetup_Members, 10, 0, 0, 0, 2);
 }
 
 // @f4 0x142afa4b0  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:116

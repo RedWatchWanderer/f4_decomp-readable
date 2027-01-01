@@ -188,7 +188,7 @@ namespace SendHUDMessage
 
 void IncreaseCriticalCharge_float(float afReward, bool abFillCrit);  // `anonymous namespace'::IncreaseCriticalCharge(float, bool)
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 namespace
 {
@@ -196,20 +196,20 @@ namespace
     // The game has no out-of-line copy; the target needs a by-value inline call here.
     BGSObjectInstanceT<TESObjectWEAP> GetPlayerWeapon()
     {
-        return pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+        return pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     }
 
     // src: PC_PDB_2019 0x140fe77b0
     void IncreaseCriticalCharge()
     {
-        BGSObjectInstanceT<TESObjectWEAP> weapon(GetPlayerWeapon().pObject ? GetPlayerWeapon() : pPlayer_2->GetUnarmedWeapon());
-        float fcritAdjust = GamePlayFormulas::CalculateVATSCriticalChargeReward(*pPlayer_2, weapon);
+        BGSObjectInstanceT<TESObjectWEAP> weapon(GetPlayerWeapon().pObject ? GetPlayerWeapon() : pPlayer->GetUnarmedWeapon());
+        float fcritAdjust = GamePlayFormulas::CalculateVATSCriticalChargeReward(*pPlayer, weapon);
         float ffillCrit = 0.0f;
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModVATSCriticalFillChance, pPlayer_2, &weapon, &pPlayer_2, &ffillCrit);
-        float foldCharge = pPlayer_2->fVATSCriticalCharge;
-        uint32_t uiOldCount = pPlayer_2->uiVATSCriticalCount;
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModVATSCriticalFillChance, pPlayer, &weapon, &pPlayer, &ffillCrit);
+        float foldCharge = pPlayer->fVATSCriticalCharge;
+        uint32_t uiOldCount = pPlayer->uiVATSCriticalCount;
         IncreaseCriticalCharge_float(fcritAdjust, ffillCrit > 0.0f);
-        if (ffillCrit > 0.0f && (pPlayer_2->fVATSCriticalCharge > foldCharge || pPlayer_2->uiVATSCriticalCount > uiOldCount))
+        if (ffillCrit > 0.0f && (pPlayer->fVATSCriticalCharge > foldCharge || pPlayer->uiVATSCriticalCount > uiOldCount))
             SendHUDMessage::ShowVATSCritBarFilledAnimation();
     }
 }

@@ -994,7 +994,7 @@ public:
 };
 
 
-extern const TESObjectREFR* pPlayer_2;
+extern const TESObjectREFR* pPlayer;
 
 class CFilter
 {
@@ -1396,7 +1396,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                     start = arCurTransl;
                     itemCastNegHK.getQuad() = _mm_mul_ps(_mm_set1_ps(-1.0f), arCastVector.getQuad());
                     itemCastNegHK.normalize<3, HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                    const NiPoint3A& viewpoint = pPlayer_2->data.Location;
+                    const NiPoint3A& viewpoint = pPlayer->data.Location;
                     __declspec(align(16)) NiPoint3A startPoint;
                     startPoint.x = start.x;
                     startPoint.y = start.y;

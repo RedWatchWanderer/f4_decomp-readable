@@ -167,8 +167,8 @@ public:
                               float *apReturnDistance);
 };
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
-extern TESObjectREFR *pPlayer_2;
-extern ActorHandle hPlayer_2;
+extern TESObjectREFR *pPlayer;
+extern ActorHandle hPlayer;
 extern float fAIEscortStartStopDelayTime_uValue_str;
 
 class IAIWorldLocation {
@@ -366,7 +366,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
       break;
     }
     if (!TestFlag(pfollower, 11)) {
-      if (pfollower == pPlayer_2) {
+      if (pfollower == pPlayer) {
         BSPathingLocation followerLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pfollower);
         BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(followerLocation, destLocation, &ffollowerDistance);
         if (TESObjectREFR_GetDistanceSqFromReference(pleader, pfollower, false, true, true) > frange * frange &&
@@ -423,7 +423,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
                     false);
       PathingRequest *request = sprequest.ptr;
       BSTFlags<unsigned> &flags = request->pathFlags;
-      const bool escortPlayer = state->EscortedActorsA.Contains(hPlayer_2);
+      const bool escortPlayer = state->EscortedActorsA.Contains(hPlayer);
       if (escortPlayer) {
         flags.Clear(0x400);
       }

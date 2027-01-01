@@ -479,8 +479,8 @@ public:
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
-extern PlayerCharacter *pPlayer_2;
-extern ObjectHandle hPlayer_2;
+extern PlayerCharacter *pPlayer;
+extern ObjectHandle hPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern float appTimer_fDelta;
 extern float fAICommentWaitingForPlayerInput_uValue_str;
@@ -547,8 +547,8 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
   TESQuest *pquest = apParentScene->pParentQuest;
   NiPointer<TESObjectREFR> spref(pquest->GetAliasedRef(iActorID));
   if (spref.m_pObject) {
-    if (spref.m_pObject != pPlayer_2 && spref.m_pObject->IsTalking())
-      AIProcess_SetAwarePlayerTimer(pPlayer_2->pCurrentProcess, fAICommentWaitingForPlayerInput_uValue_str);
+    if (spref.m_pObject != pPlayer && spref.m_pObject->IsTalking())
+      AIProcess_SetAwarePlayerTimer(pPlayer->pCurrentProcess, fAICommentWaitingForPlayerInput_uValue_str);
     Actor *pactor = spref.m_pObject->AsActor();
     if (spref.m_pObject->IsDead(true) || spref.m_pObject->TestFormFlag(11) || spref.m_pObject->TestFormFlag(5) ||
         (pactor && (pactor->stateFlags & 0x1e0000) == 0x80000) || spref.m_pObject->GetCurrentScene() != apParentScene)
@@ -564,10 +564,10 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
           if (iHeadTrackTargetA.size > 0) {
             NiPointer<TESObjectREFR> sphead(pquest->GetAliasedRef(iHeadTrackTargetA[iHeadTargetValue]));
             if (sphead.m_pObject) {
-              PlayerCharacter_StartDialogueRotation(pPlayer_2, sphead.m_pObject, false);
-              Actor_PerformAction_uint(pPlayer_2, 111, 0);
-              Actor_InterruptAttack(pPlayer_2);
-              Actor_InterruptCast(pPlayer_2, true);
+              PlayerCharacter_StartDialogueRotation(pPlayer, sphead.m_pObject, false);
+              Actor_PerformAction_uint(pPlayer, 111, 0);
+              Actor_InterruptAttack(pPlayer);
+              Actor_InterruptCast(pPlayer, true);
               if (TestFlag(20) && !pInputLayer) {
                 SceneInputLayerName name = {&apParentScene, this};
                 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(pInputLayer, name);
@@ -591,7 +591,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
               }
               Actor_SetSceneRotationHeadTrack(pactor, QFaceHeadTrackTarget(apParentScene));
             } else if (TestFlag(17)) {
-              target = pPlayer_2;
+              target = pPlayer;
               AIProcess_SetScriptHeadTrackTarget(pprocess, pactor, target);
             }
             if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && FlagClear(21)) {
@@ -607,14 +607,14 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
                 MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, false);
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bAllowInput = false;
                 MenuTopicManager_SetSpeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, spref.m_pObject);
-                PlayerCharacter_StartDialogueRotation(pPlayer_2, spref.m_pObject, false);
+                PlayerCharacter_StartDialogueRotation(pPlayer, spref.m_pObject, false);
               }
             }
           }
         }
         if (TestFlag(17)) {
-          AIProcess_SetScriptHeadTrackTarget(pprocess, pactor, pPlayer_2);
-          pactor->hDialogueItemTarget = hPlayer_2;
+          AIProcess_SetScriptHeadTrackTarget(pprocess, pactor, pPlayer);
+          pactor->hDialogueItemTarget = hPlayer;
           if (!QFaceHeadTrackTarget(apParentScene))
             apParentScene->bShouldNotRotateToTrack = true;
         } else if (iHeadTrackTargetA.size) {
@@ -640,7 +640,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
         if (FlagClear(21)) {
           BGSScene_SetLastSpeakerID(apParentScene, iActorID);
           if (TestFlag(17))
-            BGSScene_SetLastTarget(apParentScene, pPlayer_2);
+            BGSScene_SetLastTarget(apParentScene, pPlayer);
           else if (iHeadTrackTargetA.size) {
             iHeadTargetValue = BSRandom_Int_2(0, iHeadTrackTargetA.size);
             NiPointer<TESObjectREFR> sphead(pquest->GetAliasedRef(iHeadTrackTargetA[iHeadTargetValue]));
@@ -1140,7 +1140,7 @@ extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSKeyword* LinkedRefBroadcastSpeaker_DO_pForm;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern float appTimer_fDelta;
@@ -1284,7 +1284,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                         TESTopicInfo* topicInfo = 0;
                         if (((uint8_t)(iFlags >> 10) & 1) != 0)
                         {
-                            topicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(static_cast<DIALOGUE_TYPE>(DT_PLAYERDIALOGUE), pSubtypeKeyword ? static_cast<DIALOGUE_SUBTYPE>(DST_PLAYERDIALOGUE_CUSTOM) : static_cast<DIALOGUE_SUBTYPE>(DST_PLAYERDIALOGUE_PLAYER_RUMOR), pactor, pPlayer_2, 0, 0, pSubtypeKeyword);
+                            topicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(static_cast<DIALOGUE_TYPE>(DT_PLAYERDIALOGUE), pSubtypeKeyword ? static_cast<DIALOGUE_SUBTYPE>(DST_PLAYERDIALOGUE_CUSTOM) : static_cast<DIALOGUE_SUBTYPE>(DST_PLAYERDIALOGUE_PLAYER_RUMOR), pactor, pPlayer, 0, 0, pSubtypeKeyword);
                             if (topicInfo)
                                 topic = topicInfo->pParentTopic;
                         }
@@ -1346,7 +1346,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                                 }
                             }
                         }
-                        else if (pactor == TESObjectREFR_pPlayerRefr && ((spref) == pPlayer_2 || iHeadTrackTargetA.size >= 1))
+                        else if (pactor == TESObjectREFR_pPlayerRefr && ((spref) == pPlayer || iHeadTrackTargetA.size >= 1))
                         {
                             TESObjectRefSmartPtr spdialogHeadTarget(pactor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(::AIProcess::HEAD_TRACK_TYPE_SCRIPT)));
                             if (!spdialogHeadTarget)
@@ -1363,9 +1363,9 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                                         if (headActor->pCurrentProcess)
                                             headActor->pCurrentProcess->SetTalkingtoPC(true);
                                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(headActor);
-                                        pPlayer_2->StartDialogueRotation(headActor, false);
+                                        pPlayer->StartDialogueRotation(headActor, false);
                                     }
-                                    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12) || pPlayer_2->UpdateDialogueMenuFOV(false))
+                                    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12) || pPlayer->UpdateDialogueMenuFOV(false))
                                     {
                                         if (!QIsLooping())
                                             unknown014 |= 2;
@@ -1396,8 +1396,8 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                         TESObjectRefSmartPtr sphead(pquest->GetAliasedRef(static_cast<unsigned int*>(iHeadTrackTargetA.data)[iHeadTargetValue]));
                         if (sphead)
                         {
-                            pPlayer_2->UpdateDialogueRotation();
-                            pPlayer_2->UpdateDialogueMenuFOV(false);
+                            pPlayer->UpdateDialogueRotation();
+                            pPlayer->UpdateDialogueMenuFOV(false);
                         }
                     }
                 }

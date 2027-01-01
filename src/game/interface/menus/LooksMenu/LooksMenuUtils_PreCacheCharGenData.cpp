@@ -25,7 +25,7 @@ extern uint8_t * LooksMenuUtils_pTarget1;
 extern uint8_t * LooksMenuUtils_pVendor;
 extern uint8_t * LooksMenuUtils_pChargenUtils;
 extern uint32_t LooksMenuUtils_EditMode;
-extern uint8_t * pPlayer_2;
+extern uint8_t * pPlayer;
 extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BGSChargenUtils_ctor(uint8_t *, uint8_t *, bool);
 
@@ -57,7 +57,7 @@ void LooksMenuUtils::PreCacheCharGenData()
     }
     else {
 LAB:
-        v4 = pPlayer_2;
+        v4 = pPlayer;
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
         ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

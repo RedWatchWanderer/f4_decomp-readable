@@ -653,14 +653,14 @@ void hkArray_hclSimClothData_ParticleData::hkArray_clearAndDeallocate_hclSimClot
 // @f4 0x142b0dd80  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:444
 namespace ns_init_hclSimClothDataClass {
 extern unsigned char hclSimClothDataClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hclSimClothDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hclSimClothDataClass()
 {
-    hkClass_ctor(hclSimClothDataClass, "hclSimClothData", hkReferencedObjectClass_2, 384, 0, 0, 0, 0, hclSimClothDataClass_Members, 24, 0, 0, 0, 11);
+    hkClass_ctor(hclSimClothDataClass, "hclSimClothData", hkReferencedObjectClass, 384, 0, 0, 0, 0, hclSimClothDataClass_Members, 24, 0, 0, 0, 11);
 }
 }   // namespace ns_init_hclSimClothDataClass
 

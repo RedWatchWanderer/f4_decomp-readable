@@ -5,7 +5,7 @@
 // @f4 0x140fc7b50  game/ai/combat/MuzzleFlash.cpp:280
 extern __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern __int64 TESObjectREFR_pPlayerRefr;
-extern __int64 pPlayer_2;
+extern __int64 pPlayer;
 __int64 AIProcess_CreateMuzzleFlash(__int64, __int64, __int64);
 void ProcessLists_SpawnReferenceMuzzleFlash(__int64, __int64, __int64);
 
@@ -20,7 +20,7 @@ void MuzzleFlash_SpawnMuzzleFlash(__int64 apParentRef, __int64 apProjectile)
             ptr = ((fields::TESObjectREFR *)apParentRef)->cFormType == 65 ? apParentRef : 0;
             if (ptr != 0) {
                 if (ptr == TESObjectREFR_pPlayerRefr) {
-                    if ((*(unsigned char*)(pPlayer_2 + 0xe01) & 4) != 0) return;
+                    if ((*(unsigned char*)(pPlayer + 0xe01) & 4) != 0) return;
                 }
                 value2 = *(__int64*)(ptr + 0x300);
                 if (value2 == 0) return;

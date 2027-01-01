@@ -2737,12 +2737,12 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseMagicParamTypes(vo
 
 // @f4 0x14070ebf0  shared/ai/BGSProcedure.h:342
 extern "C" {
-    extern void* kProcedureUseMagicParamTypes_2[];
+    extern void* kProcedureUseMagicParamTypes[];
 }
 
 extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseMagicParamTypes(void* unused_rcx, uint32_t edx) {
     uint64_t index = (uint64_t)edx * 3;
-    return kProcedureUseMagicParamTypes_2[index];
+    return kProcedureUseMagicParamTypes[index];
 }
 
 // @f4 0x14070ec10  shared/ai/BGSProcedure.h:336
@@ -3356,7 +3356,7 @@ struct PackageParameter {
 };
 
 extern int atexit_atonexit(void (*cleanup)());
-extern PackageParameter kProcedureUseMagicParamTypes_2[];
+extern PackageParameter kProcedureUseMagicParamTypes[];
 
 typedef BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataLocation> LocationTypeCheck;
 extern LocationTypeCheck BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
@@ -3395,98 +3395,98 @@ void init_kProcedureUseMagicParamTypes()
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation) LocationTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
-    kProcedureUseMagicParamTypes_2[0].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
-    kProcedureUseMagicParamTypes_2[0].required = true;
+    kProcedureUseMagicParamTypes[0].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
+    kProcedureUseMagicParamTypes[0].required = true;
 
-    kProcedureUseMagicParamTypes_2[1].name = "Spell";
+    kProcedureUseMagicParamTypes[1].name = "Spell";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector) TargetSelectorTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector);
     }
-    kProcedureUseMagicParamTypes_2[1].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
-    kProcedureUseMagicParamTypes_2[1].required = true;
+    kProcedureUseMagicParamTypes[1].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
+    kProcedureUseMagicParamTypes[1].required = true;
 
-    kProcedureUseMagicParamTypes_2[2].name = "Target";
+    kProcedureUseMagicParamTypes[2].name = "Target";
     if (!(BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef |= 1;
         new (&BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance) RefTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }
-    kProcedureUseMagicParamTypes_2[2].checker = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
-    kProcedureUseMagicParamTypes_2[2].required = true;
+    kProcedureUseMagicParamTypes[2].checker = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
+    kProcedureUseMagicParamTypes[2].required = true;
 
-    kProcedureUseMagicParamTypes_2[3].name = "HoldWhenBlocked";
+    kProcedureUseMagicParamTypes[3].name = "HoldWhenBlocked";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataBool) BoolTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseMagicParamTypes_2[3].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseMagicParamTypes_2[3].required = true;
+    kProcedureUseMagicParamTypes[3].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseMagicParamTypes[3].required = true;
 
-    kProcedureUseMagicParamTypes_2[4].name = "CastTimeMin";
+    kProcedureUseMagicParamTypes[4].name = "CastTimeMin";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat) FloatTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseMagicParamTypes_2[4].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseMagicParamTypes_2[4].required = true;
+    kProcedureUseMagicParamTypes[4].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseMagicParamTypes[4].required = true;
 
-    kProcedureUseMagicParamTypes_2[5].name = "CastTimeMax";
+    kProcedureUseMagicParamTypes[5].name = "CastTimeMax";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat) FloatTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseMagicParamTypes_2[5].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseMagicParamTypes_2[5].required = true;
+    kProcedureUseMagicParamTypes[5].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseMagicParamTypes[5].required = true;
 
-    kProcedureUseMagicParamTypes_2[6].name = "CooldownTimeMin";
+    kProcedureUseMagicParamTypes[6].name = "CooldownTimeMin";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat) FloatTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseMagicParamTypes_2[6].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseMagicParamTypes_2[6].required = true;
+    kProcedureUseMagicParamTypes[6].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseMagicParamTypes[6].required = true;
 
-    kProcedureUseMagicParamTypes_2[7].name = "CooldownTimeMax";
+    kProcedureUseMagicParamTypes[7].name = "CooldownTimeMax";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat) FloatTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseMagicParamTypes_2[7].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseMagicParamTypes_2[7].required = true;
+    kProcedureUseMagicParamTypes[7].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseMagicParamTypes[7].required = true;
 
-    kProcedureUseMagicParamTypes_2[8].name = "NumToCastMin";
+    kProcedureUseMagicParamTypes[8].name = "NumToCastMin";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataInt) IntTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }
-    kProcedureUseMagicParamTypes_2[8].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
-    kProcedureUseMagicParamTypes_2[8].required = true;
+    kProcedureUseMagicParamTypes[8].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
+    kProcedureUseMagicParamTypes[8].required = true;
 
-    kProcedureUseMagicParamTypes_2[9].name = "NumToCastMax";
+    kProcedureUseMagicParamTypes[9].name = "NumToCastMax";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataInt) IntTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }
-    kProcedureUseMagicParamTypes_2[9].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
-    kProcedureUseMagicParamTypes_2[9].required = true;
+    kProcedureUseMagicParamTypes[9].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
+    kProcedureUseMagicParamTypes[9].required = true;
 
-    kProcedureUseMagicParamTypes_2[10].name = "DualCast";
+    kProcedureUseMagicParamTypes[10].name = "DualCast";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataBool) BoolTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseMagicParamTypes_2[10].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseMagicParamTypes_2[10].required = false;
+    kProcedureUseMagicParamTypes[10].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseMagicParamTypes[10].required = false;
 }
 }   // namespace ns_init_kProcedureUseMagicParamTypes
 

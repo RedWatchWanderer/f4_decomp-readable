@@ -522,7 +522,7 @@ public:
     bool CanAttach3D(TESObjectREFR* apRef);   // guess: parameter name
 };
 
-extern TES* tes_2;   // the TES singleton
+extern TES* tes;   // the TES singleton
 
 class NiTexture
 {
@@ -731,7 +731,7 @@ bool QueuedReference::BackgroundClone()
         TESObjectCELL* pCell = spref->pParentCell;
         if (TESObjectCELL::CheckRefWants3D(pCell, spref)) {
             // The game calls TESObjectREFR's own Get3D here, not through the vtable.
-            if (tes_2->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
+            if (tes->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
                 bool bQueueAnimations = CreateAnimationGraph(spref);
                 unsigned int uiloadLevel = GetDesiredDegradeLevel(spref->data.Location, 0.0f);
                 unsigned int uiOldLevel = BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiloadLevel);
@@ -1381,7 +1381,7 @@ public:
     TESWorldSpace* GetWorldSpace() const;
     void AttachModel(TESObjectREFR* apRef, TESObjectCELL* apCell, QueuedReference* apQueued, bool abA, NiAVObject* apB);
 };
-extern TES* tes_2;
+extern TES* tes;
 
 class BGSLargeRefData {
 public:
@@ -1393,7 +1393,7 @@ class IOManager {
 public:
     void AddPostProcessTask(IOTask* apTask);
 };
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 class ModelLoader {
 public:
@@ -1458,13 +1458,13 @@ void QueuedReference::DoAttach3D()
     if (spref) {
         uint32_t prio = cPriority;
         if (!(*(bool (**)(TESObjectREFR*, uint32_t*))(*(int64_t*)spref.m_pObject + 0x450))(spref, &prio)) {
-            pIOManager_2->AddPostProcessTask((IOTask*)this);
+            pIOManager->AddPostProcessTask((IOTask*)this);
         }
         else {
             uint8_t& state = spref->cLoadState;
             if (state == 1 && !spref->IsDisabled() && !spref->IsDeleted()) {
                 TESObjectCELL*& pcell = spref->pParentCell;
-                if (tes_2->IsCellLoaded(pcell, false)) {
+                if (tes->IsCellLoaded(pcell, false)) {
                     uint32_t idx = uiBaseModelIndex;
                     if (idx != 0xffffffff && HandlesA_iSize != 0) {
                         ModelHandle* models = (iModelsCapacity & 0x80000000) ? (ModelHandle*)cModelsLocal : pModelsHeap;
@@ -1480,7 +1480,7 @@ void QueuedReference::DoAttach3D()
                         int64_t* p3d = (int64_t*)(*(uint64_t (**)(TESObjectREFR*))(*(int64_t*)spref.m_pObject + 0x460))(spref);
                         ((NiAVObject *)p3d)->SetAppCulled(false);
                     }
-                    tes_2->AttachModel(spref, pcell, this, false, 0);
+                    tes->AttachModel(spref, pcell, this, false, 0);
                     spref->PostAttach(bQueuedAnimations);
                 }
                 if (pcell != 0) {
@@ -1490,7 +1490,7 @@ void QueuedReference::DoAttach3D()
                     if (spref->GetVisibleDistant())
                         pcell->DecQueuedDistantRefCount(spref);
                 }
-                if ((*(int64_t (**)(TESObjectREFR*))(*(int64_t*)spref.m_pObject + 0x460))(spref) != 0 && spref->GetVisibleDistant() && tes_2->GetWorldSpace() != 0 && pcell != 0) {
+                if ((*(int64_t (**)(TESObjectREFR*))(*(int64_t*)spref.m_pObject + 0x460))(spref) != 0 && spref->GetVisibleDistant() && tes->GetWorldSpace() != 0 && pcell != 0) {
                     pcell->LoadedVisibleDistantRef(spref);
                 }
                 if (spref->HasChildRefs()) {
@@ -1605,7 +1605,7 @@ public:
   bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
   bool CanAttach3D(TESObjectREFR *apRef);
 };
-extern TES *tes_2;
+extern TES *tes;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 
 class IOTask {
@@ -1620,7 +1620,7 @@ public:
   };
   void AddPostProcessTask(IOTask *apTask);
 };
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 
 class BSTaskThread;
 extern void BSTaskThread_SignalTask(BSTaskThread *self);
@@ -1688,17 +1688,17 @@ void QueuedReference::DoTaskFinishedWork(void *apThis) {
   if (pThis && !_InterlockedDecrement(reinterpret_cast<long *>(&pThis->WaitCount))) {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pThis->hRef, spref);
-    if (spref && tes_2->IsCellLoaded(spref->GetParentCell(), false)) {
+    if (spref && tes->IsCellLoaded(spref->GetParentCell(), false)) {
       if (((pThis->uiBaseModelIndex != 0xffffffff && pThis->GetModels()[pThis->uiBaseModelIndex].pModel) ||
            spref->IsMarker() || spref->GetExtraList()->GetPrimitive() || spref->pObjectReference->cFormType == SCOL_ID ||
            spref->pObjectReference->cFormType == BNDS_ID) &&
-          spref != TESObjectREFR_pPlayerRefr && tes_2->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
+          spref != TESObjectREFR_pPlayerRefr && tes->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
         BackgroundProcessThread *pThread = BSTSingletonSDMBase_pinstanceS_ModelLoader->pBackgroundProcessThread;
         pThread->ProcessTaskQueue.Push(pThis);
         pThread->SignalTask();
       } else {
         pThis->CreateAnimationGraph(spref);
-        pIOManager_2->AddPostProcessTask(pThis);
+        pIOManager->AddPostProcessTask(pThis);
       }
     }
   }
@@ -2342,7 +2342,7 @@ public:
   };
   void AddPostProcessTask(IOTask *apTask);
 };
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 
 
 class BSTaskThread : public BSThread {
@@ -2383,7 +2383,7 @@ unsigned BackgroundProcessThread::ThreadProc() {
         if (estate != 6 &&
             _InterlockedCompareExchange(&ptask->eState, 3, estate) == estate) {
           if (ptask->Process())
-            pIOManager_2->AddPostProcessTask(ptask);
+            pIOManager->AddPostProcessTask(ptask);
           _InterlockedCompareExchange(&ptask->eState, 5, 3);
         }
         ProcessTaskQueue.Pop(sptask);
@@ -2456,7 +2456,7 @@ public:
     void (*pfnWaitForWorker)();
     void (*pfnSignalWorker)();
 };
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 
 class BSThread {
 public:
@@ -2504,14 +2504,14 @@ ModelLoader::ModelLoader() {
     pBackgroundProcessThread->Initialize(BSThread::STACK_SIZE_256K, "BackgroundProcessThread");
     pBackgroundProcessThread->SetThreadPriority(0);
     bHasDelayedFree = false;
-    if (pIOManager_2) {
-        pIOManager_2->pfnCallback13f0 = UpdateQueueCallback;
-        pIOManager_2->pfnCallback13f8 = UpdateSecondaryQueueCallback;
-        pIOManager_2->pfnCallback1400 = LoadQueuedPriorityCallback;
-        pIOManager_2->pfnCallback1408 = LoadQueuedPriorityStartedCallback;
-        pIOManager_2->pfnCallback13e8 = GetExternalCountCallback;
-        pIOManager_2->pfnWaitForWorker = WaitForWorkerThread;
-        pIOManager_2->pfnSignalWorker = SignalWorkerFromOtherThread;
+    if (pIOManager) {
+        pIOManager->pfnCallback13f0 = UpdateQueueCallback;
+        pIOManager->pfnCallback13f8 = UpdateSecondaryQueueCallback;
+        pIOManager->pfnCallback1400 = LoadQueuedPriorityCallback;
+        pIOManager->pfnCallback1408 = LoadQueuedPriorityStartedCallback;
+        pIOManager->pfnCallback13e8 = GetExternalCountCallback;
+        pIOManager->pfnWaitForWorker = WaitForWorkerThread;
+        pIOManager->pfnSignalWorker = SignalWorkerFromOtherThread;
     }
 }
 }   // namespace ns_ModelLoader_ctor
@@ -3219,7 +3219,7 @@ struct LoaderState {
   char backgroundState[0x1424];
   unsigned mode;
 };
-extern LoaderState *pIOManager_2;
+extern LoaderState *pIOManager;
 extern float BSPrecisionTimer_fFrequencyMS;
 
 extern __int64 BSPrecisionTimer_GetTimer();
@@ -3235,7 +3235,7 @@ public:
 // src: PC_PDB_2019 0x1400e4810
 bool ModelLoader::UpdateReferencesToQueue() {
   __int64 start, budget;
-  if (pIOManager_2->mode != 6) {
+  if (pIOManager->mode != 6) {
     start = BSPrecisionTimer_GetTimer();
     budget = static_cast<__int64>(BSPrecisionTimer_fFrequencyMS * 100000.0f);
   } else {
@@ -3534,7 +3534,7 @@ public:
     }
 };
 
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern const Handle BSUntypedPointerHandle_21_5_hNull;
 extern __declspec(thread) bool ModelLoader_bRemoveReferencesFromMap;
 extern void IOManager_Pause(IOManager *);
@@ -3554,7 +3554,7 @@ extern void ModelLoader_CancelReferenceHelper(ModelLoader *, TESObjectREFR *, Ha
 
 // src: PC_PDB_2019 0x1400e51e0
 void ModelLoader::CancelAllFiles() {
-  IOManager_Pause(pIOManager_2);
+  IOManager_Pause(pIOManager);
   {
     Handle href = BSUntypedPointerHandle_21_5_hNull;
     BSWriteLockGuard guard(LockReferences);
@@ -3604,8 +3604,8 @@ void ModelLoader::CancelAllFiles() {
     QueuedReferences.Clear();
     DelayedQueue.Clear();
   }
-  IOManager_CancelAllTasks(pIOManager_2);
-  IOManager_Resume(pIOManager_2);
+  IOManager_CancelAllTasks(pIOManager);
+  IOManager_Resume(pIOManager);
 }
 }   // namespace ns_ModelLoader_CancelAllFiles
 
@@ -3944,7 +3944,8 @@ struct ModelLoader
 };
 
 
-extern void* pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 
 void IOManager_CancelTask(void* a_manager, QueuedReference* a_object, uint32_t a_flags);
 
@@ -3962,7 +3963,7 @@ void ModelLoader_CancelReferenceHelper(ModelLoader* a_this, TESObjectREFR* apRef
         }
     }
     if (moved) {
-        IOManager_CancelTask(pIOManager_2, spqueuedReference.m_pObject, 0);
+        IOManager_CancelTask(pIOManager, spqueuedReference.m_pObject, 0);
         if (apRef)
             apRef->eModelState = MODEL_STATE_CANCELING;
     }
@@ -5272,7 +5273,7 @@ public:
 };
 
 // The game's TES singleton.
-extern TES* tes_2;     // src: reasoned name (the TES singleton)
+extern TES* tes;     // src: reasoned name (the TES singleton)
 
 // src: RTTI (QueuedReference; its IOTask base, which owns the virtual functions, the count and the priority, is
 // folded in)
@@ -5332,7 +5333,7 @@ struct PriorityUpdater
             if (pRefCell == pCell && spref->Is3DCritical())
                 ePriority = IO_TASK_PRIORITY_CRITICAL;
             else
-                ePriority = tes_2->GetCellPriority(pRefCell, 0);
+                ePriority = tes->GetCellPriority(pRefCell, 0);
             // Requeue the entry only when its priority changes.
             if (eOldPriority != ePriority)
                 aspQueuedRef->SetPriority(ePriority);
@@ -6024,7 +6025,7 @@ public:
 };
 
 // The game's TES singleton.
-extern TES* tes_2;     // src: reasoned name (the TES singleton)
+extern TES* tes;     // src: reasoned name (the TES singleton)
 
 // src: RTTI (QueuedReference; its IOTask base, which owns the virtual functions, the count and the priority, is
 // folded in)
@@ -6089,7 +6090,7 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
         // A reference in the updater's cell whose 3D is critical keeps the top priority; any other one gets
         // the priority of its cell.
         if (pcell != pCell || !spref->Is3DCritical())
-            enewPriority = tes_2->GetCellPriority(pcell, 0);
+            enewPriority = tes->GetCellPriority(pcell, 0);
         // Requeue the entry only when its priority changes.
         if (eOldPriority != enewPriority)
             aspQueuedRef->SetPriority(enewPriority);
@@ -8001,7 +8002,7 @@ public:
 extern BGSKeyword* PlayerChildKeyword_pForm;
 extern TESNPC* PlayerSpouseFemale_pForm;
 extern TESNPC* PlayerSpouseMale_pForm;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 class BSFaceGenPendingHeadData
 {
@@ -8046,7 +8047,7 @@ bool QueuedHead::TryCompleteTask()
                 const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pBaseNPC);
                 if (pMale && pFemale && pFaceNPC)
                 {
-                    if (pPlayer_2->GetSex() == SEX_MALE)
+                    if (pPlayer->GetSex() == SEX_MALE)
                         BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
                     else
                         BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);

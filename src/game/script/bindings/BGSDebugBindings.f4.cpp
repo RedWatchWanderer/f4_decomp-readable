@@ -59,7 +59,7 @@ public:
     bool CenterOnCell(const char* apCellName, TESObjectCELL* apCell);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 namespace BSScript
 {
@@ -170,7 +170,7 @@ void st_Debug_CenterOnCell(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 {
     if (arg1.QLength() != 0)
     {
-        pPlayer_2->CenterOnCell(arg1.QString(), NULL);
+        pPlayer->CenterOnCell(arg1.QString(), NULL);
     }
     else
     {
@@ -740,7 +740,7 @@ public:
     AIProcess* currentProcess;   // 0x300
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 // The lambda in st_Debug_EnableDetection: clears what each high-process actor knows, with the caller's clearer
@@ -777,7 +777,7 @@ void st_Debug_EnableDetection(BSScript::IVirtualMachine* apVM, unsigned int auiS
     {
         DetectionStateClearer clearDetectionState;
         pProcessLists->ForHighProcessArray(lambda_92bab009aa1b143c341c5697f980fff6(clearDetectionState));
-        pPlayer_2->currentProcess->ForEachActorKnowledge(clearDetectionState);
+        pPlayer->currentProcess->ForEachActorKnowledge(clearDetectionState);
     }
 }
 }
@@ -3648,7 +3648,7 @@ public:
 };
 
 // The player.  src: PC_PDB_2019 (PlayerCharacter singleton)
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
 
@@ -3683,11 +3683,11 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
     {
         bMoving = true;
         uiStackID = auiStackID;
-        pPlayer_2->kActorCellEventSource.RegisterSink(this);
+        pPlayer->kActorCellEventSource.RegisterSink(this);
         switch (aeMoveType)
         {
         case kCell:
-            pPlayer_2->CenterOnCell(astrDest.QString(), 0);
+            pPlayer->CenterOnCell(astrDest.QString(), 0);
             break;
         case kReference:
         {
@@ -3706,7 +3706,7 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
                     loc.pWorld = pWorld;
                 else if (pcell && pcell->IsInterior())
                     loc.pInterior = pcell;
-                pPlayer_2->RequestPositionPlayer(loc);
+                pPlayer->RequestPositionPlayer(loc);
             }
             else
             {

@@ -545,7 +545,7 @@ void __cdecl addInPartitions(const hkQsTransformf* partitionPose, hkInt16 numBon
 void __cdecl blendInPartitions(const hkQsTransformf* partitionPose, int numBones, const hkReal* partitionSpaceBoneWeights, int trackOutputOffset, hkQsTransformf* outputPose, hkReal* outputBoneWeights);
 
 // identity transform storage of hkQsTransformf (translation 0, rotation identity, scale 1)
-extern hkFloat32 hkQsTransformf_identityStorage_2[];
+extern hkFloat32 hkQsTransformf_identityStorage[];
 
 extern "C" int __cdecl hkError_messageWarning(int id, const char* description, const char* file, int line);
 
@@ -682,7 +682,7 @@ void __cdecl hkbLayerGeneratorUtils::generateInternal(
         static_cast<hkbGeneratorOutputAccess&>(output).accessWorldFromModel() = initialWorldFromModel;
         if (static_cast<hkbGeneratorOutputAccess&>(output).trackExists(hkbGeneratorOutputAccess::TRACK_EXTRACTED_MOTION))
         {
-            static_cast<hkbGeneratorOutputAccess&>(output).accessExtractedMotion() = *reinterpret_cast<const hkQsTransformf*>(hkQsTransformf_identityStorage_2);
+            static_cast<hkbGeneratorOutputAccess&>(output).accessExtractedMotion() = *reinterpret_cast<const hkQsTransformf*>(hkQsTransformf_identityStorage);
         }
     }
     else

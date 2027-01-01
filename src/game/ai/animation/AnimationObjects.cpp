@@ -615,7 +615,7 @@ extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern RefHandle hPlayer_2;
+extern RefHandle hPlayer;
 
 class AnimationObjects {
 public:
@@ -645,7 +645,7 @@ void AnimationObjects::CheckEvent(RefHandle ahRef, const BSFixedString &arTestEv
       }
     }
   }
-  if (ahRef == hPlayer_2 && bRemoved && bAllMatch) {
+  if (ahRef == hPlayer && bRemoved && bAllMatch) {
     BSInputEnableLayer *layer = pInputEnableLayer;
     if (layer) {
       pInputEnableLayer = 0;

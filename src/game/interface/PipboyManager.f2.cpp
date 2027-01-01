@@ -300,7 +300,7 @@ extern "C" {
     extern float BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
     extern float BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
     extern Global8D0898* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-    extern GlobalAA4388* pPlayer_2;
+    extern GlobalAA4388* pPlayer;
     extern float appTimer_fRealTimeDelta;
     extern float fCellAppTime;
     extern GlobalEB28* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -327,14 +327,14 @@ void match(Target0C20420* self) {
         Global8D0898* g = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (g->uiMenuMode > 0 && !UI_GetMenuOpen_BSFixedString(g, InterfaceStrings_QPauseMenu())) {
             typedef void (*VFn4F8)(GlobalAA4388*, float);
-            ((VFn4F8)pPlayer_2->vtbl[0x4f8 / 8])(pPlayer_2, appTimer_fRealTimeDelta);
+            ((VFn4F8)pPlayer->vtbl[0x4f8 / 8])(pPlayer, appTimer_fRealTimeDelta);
             MsgC20420 msg;
             msg.pad08 = 0;
             msg.m10 = 1;
             msg.FadeNodeDepth = 0;
             msg.fTime = fCellAppTime;
             typedef void* (*VFn458)(GlobalAA4388*, uint8_t);
-            void* pplayer3D = ((VFn458)pPlayer_2->vtbl[0x458 / 8])(pPlayer_2, 1);
+            void* pplayer3D = ((VFn458)pPlayer->vtbl[0x458 / 8])(pPlayer, 1);
             if (pplayer3D) {
                 NiAVObject_Update(pplayer3D, &msg);
             }
@@ -397,7 +397,7 @@ struct PlayerReference {
 struct ParameterName {
   const char *pData;
 };
-extern PlayerReference *pPlayer_2;
+extern PlayerReference *pPlayer;
 extern ParameterName strPipboyInputMagnitude, strPipboyInputX, strPipboyInputY, strPipboyInputXScaled,
     strPipboyInputYScaled, strZeroToOneAngle;
 extern float fPipboyRotationInputScalar_uValue_str;
@@ -418,15 +418,15 @@ void PipboyManager::SetInputGraphVariables() {
     }
   }
 
-  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputMagnitude, axis.length());
-  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputX, (axis.x - -1.0f) * 0.5f);
-  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputY, (axis.y - -1.0f) * 0.5f);
-  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputXScaled, fPipboyRotationInputScalar_uValue_str * axis.x);
-  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputYScaled, fPipboyRotationInputScalar_uValue_str * axis.y);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strPipboyInputMagnitude, axis.length());
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strPipboyInputX, (axis.x - -1.0f) * 0.5f);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strPipboyInputY, (axis.y - -1.0f) * 0.5f);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strPipboyInputXScaled, fPipboyRotationInputScalar_uValue_str * axis.x);
+  IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strPipboyInputYScaled, fPipboyRotationInputScalar_uValue_str * axis.y);
 
   float angle;
   if (BSTPoint2_float_BSTPointDefaultOps_float(axis.x, axis.y).length() == 0.0f) {
-    IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strZeroToOneAngle, 0.0f);
+    IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strZeroToOneAngle, 0.0f);
   } else {
     BSTPoint2_float_BSTPointDefaultOps_float direction = unitDirection(axis);
     angle =
@@ -435,7 +435,7 @@ void PipboyManager::SetInputGraphVariables() {
       angle = fmodf(angle, 1.0f);
     else if (angle < 0.0f)
       angle = fmodf(angle, 1.0f) + 1.0f;
-    IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strZeroToOneAngle, angle);
+    IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strZeroToOneAngle, angle);
   }
 }
 }   // namespace ns_PipboyManager_SetInputGraphVariables

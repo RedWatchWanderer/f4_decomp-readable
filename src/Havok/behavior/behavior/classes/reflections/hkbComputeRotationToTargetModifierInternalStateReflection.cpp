@@ -135,14 +135,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142afaf10  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierInternalStateReflection.cpp:56
 extern unsigned char hkbComputeRotationToTargetModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbComputeRotationToTargetModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbComputeRotationToTargetModifierInternalStateClass()
 {
-    hkClass_ctor(hkbComputeRotationToTargetModifierInternalStateClass, "hkbComputeRotationToTargetModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbComputeRotationToTargetModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbComputeRotationToTargetModifierInternalStateClass, "hkbComputeRotationToTargetModifierInternalState", hkReferencedObjectClass, 32, 0, 0, 0, 0, hkbComputeRotationToTargetModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
 // @f4 0x142afaf80  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierInternalStateReflection.cpp:98

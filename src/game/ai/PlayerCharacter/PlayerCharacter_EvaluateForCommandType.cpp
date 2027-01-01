@@ -43,7 +43,7 @@ class PlayerCharacter : public Actor {
 #define GetShouldAttackActor Actor_GetShouldAttackActor
 #define SeatAvailableOnMount Actor_SeatAvailableOnMount
 #define PlayerCanCommandHealTarget ActorUtils_PlayerCanCommandHealTarget
-#define playerCharacter pPlayer_2
+#define playerCharacter pPlayer
 #define workshopKeyword WorkShopObject_DO_pForm
 
 extern bool GetCommandWorkShopState(const AIProcess *);

@@ -872,11 +872,11 @@ uint64_t TESObjectCELL_AttachToWorld(uint64_t, NiNode*);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
 uint64_t TESObjectCELL_RegisterCombinedObjectVisibility(uint64_t);
 
-extern layout::TES* tes_2;
+extern layout::TES* tes;
 
 uint64_t GridCell_lambda_ecdd78d9_operator_call(uint64_t self, uint64_t apCell)
 {
-    layout::TES* value1 = tes_2;
+    layout::TES* value1 = tes;
     NiNode* value2 = value1->pObjRoot;
     TESObjectCELL_AttachToWorld(apCell, value2);
     TESObjectCELL_AttachModels(apCell, 1);
@@ -890,11 +890,11 @@ uint64_t TESObjectCELL_AttachToWorld(uint64_t, NiNode*);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
 uint64_t TESObjectCELL_RegisterCombinedObjectVisibility(uint64_t);
 
-extern layout::TES* tes_2;
+extern layout::TES* tes;
 
 uint64_t GridCell_lambda_ecdd78d9_helper_func_cdecl(uint64_t apCell)
 {
-    layout::TES* value1 = tes_2;
+    layout::TES* value1 = tes;
     NiNode* value2 = value1->pObjRoot;
     TESObjectCELL_AttachToWorld(apCell, value2);
     TESObjectCELL_AttachModels(apCell, 1);

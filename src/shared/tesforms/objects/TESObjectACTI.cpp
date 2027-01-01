@@ -1652,7 +1652,7 @@ struct Arg1
 	unsigned __int64 pCurrentProcess;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(unsigned __int64, Arg1*, unsigned int, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned char, unsigned char, unsigned char);
 unsigned char TESObjectACTI_GetCanInteract(Arg1*, unsigned __int64);
 void AIProcess_SetDoingCommand(unsigned __int64, unsigned int);
@@ -1663,14 +1663,14 @@ unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, bool auiArg2, u
 	{
 	if (afArg4 > 2.0f)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, 0, 0, 0, 1, 0);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, 0, 0, 0, 1, 0);
 	return COMMAND_REFUSAL_MORAL;
 	}
 	}
 	unsigned char canInteract = TESObjectACTI_GetCanInteract(apArg1, auiArg3);
 	if (!(unsigned char)canInteract)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer_2, 0, (unsigned char)canInteract, (unsigned char)canInteract, 1, (unsigned char)canInteract);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, (unsigned char)canInteract, (unsigned char)canInteract, 1, (unsigned char)canInteract);
 	AIProcess_SetDoingCommand(apArg1->pCurrentProcess, 0);
 	return COMMAND_REFUSAL_IMPOSSIBLE;
 	}

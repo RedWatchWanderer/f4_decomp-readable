@@ -66,7 +66,7 @@ struct hkClassMember;
 struct hkCustomAttributes;
 
 extern hkClass hkcdDynamicAabbTreeClass;
-extern hkClass hkReferencedObjectClass_2;
+extern hkClass hkReferencedObjectClass;
 extern hkClassMember hkcdDynamicAabbTree_Members;
 
 hkClass* hkClass_ctor(hkClass* self, const char* className, const hkClass* parentClass, int objectSizeInBytes,
@@ -78,7 +78,7 @@ hkClass* hkClass_ctor(hkClass* self, const char* className, const hkClass* paren
 // Dynamic initializer: builds the reflection class for hkcdDynamicAabbTree (2 members, 0x20 bytes).
 void init_hkcdDynamicAabbTreeClass()
 {
-    hkClass_ctor(&hkcdDynamicAabbTreeClass, "hkcdDynamicAabbTree", &hkReferencedObjectClass_2, 0x20, 0, 0, 0, 0, &hkcdDynamicAabbTree_Members, 2, 0, 0, 0, 1);
+    hkClass_ctor(&hkcdDynamicAabbTreeClass, "hkcdDynamicAabbTree", &hkReferencedObjectClass, 0x20, 0, 0, 0, 0, &hkcdDynamicAabbTree_Members, 2, 0, 0, 0, 1);
 }
 
 // @f4 0x142b02040  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:100

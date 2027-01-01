@@ -160,7 +160,8 @@ bool Scaleform_MemoryHeapMH_ArenaIsEmpty()
 
 // @f4 0x142039790  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:64
 namespace ns_Scaleform_MemoryHeap_CleanUpMH {
-extern void* Scaleform_HeapMH_GlobalRootMH;
+namespace Scaleform { namespace HeapMH { class RootMH; } }
+extern Scaleform::HeapMH::RootMH* Scaleform_HeapMH_GlobalRootMH;
 void Scaleform_HeapMH_RootMH_dtor(void*);
 
 void Scaleform_MemoryHeap_CleanUpMH()
@@ -378,7 +379,8 @@ struct Object6
     void* m30;
 };
 
-extern void* Scaleform_HeapMH_GlobalRootMH;
+namespace Scaleform { namespace HeapMH { class RootMH; } }
+extern Scaleform::HeapMH::RootMH* Scaleform_HeapMH_GlobalRootMH;
 extern void* imp_LeaveCriticalSection;
 extern void* imp_EnterCriticalSection;
 Object4* Scaleform_RadixTree_FindGrEq_HeapMH(void*, void*);
@@ -453,7 +455,8 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
 namespace ns_Scaleform_MemoryHeapMH_FreeSysDirect {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern "C" void* Scaleform_HeapMH_GlobalRootMH;
+namespace Scaleform { namespace HeapMH { class RootMH; } }
+extern "C" Scaleform::HeapMH::RootMH* Scaleform_HeapMH_GlobalRootMH;
 
 struct Cls {
     void* vtable;
@@ -1063,7 +1066,8 @@ bool Scaleform_MemoryHeapMH_dumpMemoryLeaks()
 // @f4 0x14203a890  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:1086
 namespace ns_Scaleform_SysAlloc_initHeapEngine {
 extern unsigned char HeapRootMemMH[];
-extern void* Scaleform_HeapMH_GlobalRootMH;
+namespace Scaleform { namespace HeapMH { class RootMH; } }
+extern Scaleform::HeapMH::RootMH* Scaleform_HeapMH_GlobalRootMH;
 void* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(void*);
 void Scaleform_HeapMH_RootMH_ctor(void*, void*);
 
@@ -1122,7 +1126,8 @@ void Scaleform_MemoryHeapMH_releaseCachedMem() {
 }
 
 // @f4 0x14203a9f0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:1094
-extern void* Scaleform_HeapMH_GlobalRootMH;
+namespace Scaleform { namespace HeapMH { class RootMH; } }
+extern Scaleform::HeapMH::RootMH* Scaleform_HeapMH_GlobalRootMH;
 
 bool Scaleform_MemoryHeap_ReleaseRootHeapMH();
 void Scaleform_HeapMH_RootMH_dtor(void* ptr);

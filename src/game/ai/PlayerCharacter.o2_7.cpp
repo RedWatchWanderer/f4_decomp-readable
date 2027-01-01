@@ -35,8 +35,10 @@ public:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint64_t pXMarkerHeading;
-extern uint8_t * pPlayer_2;
+class TESObjectSTAT;
+extern TESObjectSTAT* pXMarkerHeading;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 uint8_t * BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint8_t *, uint8_t *);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint8_t *, uint8_t *);
 
@@ -103,7 +105,7 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
             }
         }
     }
-    ((TESObjectREFR *)(pPlayer_2))->BuildPathToTarget((TESObjectREFR *)(this_00), (TeleportPath *)((uint8_t *)*arpMarkerPath), false, v6);
+    ((TESObjectREFR *)(pPlayer))->BuildPathToTarget((TESObjectREFR *)(this_00), (TeleportPath *)((uint8_t *)*arpMarkerPath), false, v6);
     self = (uint8_t *)CustomMarkerUpdate_QEventSource();
     BSTEventSource_CustomMarkerUpdate_Event_Notify(self,(uint8_t *)(&home_8));
     if (this_00 > 0) {

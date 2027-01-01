@@ -1683,11 +1683,11 @@ unsigned char TESPackage::GetDialogueWait() const
 
 // @f4 0x1406cb930  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDialogueActivateParamTypes {
-extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDialogueActivateParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureDialogueActivateParamTypes_2[iparamIndex].type;
+    return kProcedureDialogueActivateParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDialogueActivateParamTypes
 
@@ -1713,11 +1713,11 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataLocation()
 
 // @f4 0x1406cb9b0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueActivateParamTypes {
-extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureDialogueActivateParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureDialogueActivateParamTypes_2[iparamIndex].name;
+    return kProcedureDialogueActivateParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueActivateParamTypes
 

@@ -688,7 +688,7 @@ public:
     BSPointerHandle<TESObjectREFR> QPlayerMarkerTrackingRef() const;
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arspRefr) throw();   // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer
 
@@ -757,7 +757,7 @@ private:
 // src: PC_PDB_2019 0x140c5f5b0
 void GuideEffect::Start()
 {
-    NiPointer<TESObjectREFR> spplayerMarker = GetSmartPointer(pPlayer_2->QPlayerMarkerTrackingRef());
+    NiPointer<TESObjectREFR> spplayerMarker = GetSmartPointer(pPlayer->QPlayerMarkerTrackingRef());
     if (!FindNearestObjective(closestTarget) && !spplayerMarker)
     {
         Dispel(false);
@@ -773,7 +773,7 @@ void GuideEffect::Start()
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(closestTarget.hTrackingRef, sptarget);
         if (sptarget)
         {
-            if (!spplayerMarker || GetSquaredDistance(pPlayer_2->data.Location, spplayerMarker->data.Location) > GetSquaredDistance(pPlayer_2->data.Location, sptarget->data.Location))
+            if (!spplayerMarker || GetSquaredDistance(pPlayer->data.Location, spplayerMarker->data.Location) > GetSquaredDistance(pPlayer->data.Location, sptarget->data.Location))
                 bCreated = CreateGuide(sptarget);
             else
                 bCreated = CreateGuide(spplayerMarker);

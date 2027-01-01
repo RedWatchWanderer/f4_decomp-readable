@@ -1227,7 +1227,8 @@ struct TESFurniture {
     BGSKeywordForm source;
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool TESCondition_IsTrue_TESObjectREFR(void** slot, void* a, void* b);
 
@@ -1236,7 +1237,7 @@ bool BGSConstructibleObject_CanBeCreatedOnWorkbench(BGSConstructibleObject* self
     if (apBench) {
         bretval = apBench->source.HasKeyword(self->pBenchKeyword, 0);
         if (bretval && self->Conditions && abCheckConditions) {
-            return TESCondition_IsTrue_TESObjectREFR(&self->Conditions, pPlayer_2, pPlayer_2);
+            return TESCondition_IsTrue_TESObjectREFR(&self->Conditions, pPlayer, pPlayer);
         }
     } else {
         bretval = false;
@@ -1247,7 +1248,8 @@ bool BGSConstructibleObject_CanBeCreatedOnWorkbench(BGSConstructibleObject* self
 
 // @f4 0x1402e8090  shared/tesforms/objects/BGSConstructibleObject.cpp:315
 namespace ns_BGSConstructibleObject_PlayerPassesConditions {
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool  TESCondition_IsTrue_TESObjectREFR(void* field, void* a, void* b);
 
 // src: reasoned name
@@ -1264,7 +1266,7 @@ bool BGSConstructibleObject::PlayerPassesConditions()
 {
     if (Conditions)
     {
-        void* global = pPlayer_2;
+        void* global = pPlayer;
         if (!TESCondition_IsTrue_TESObjectREFR(&Conditions, global, global))
             return false;
     }

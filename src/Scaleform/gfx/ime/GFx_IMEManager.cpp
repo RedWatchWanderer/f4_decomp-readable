@@ -353,7 +353,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Slot {
     int64_t key;
@@ -1222,7 +1223,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Slot {
     int64_t key;

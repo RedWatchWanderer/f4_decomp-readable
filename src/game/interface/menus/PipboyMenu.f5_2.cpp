@@ -96,7 +96,7 @@ public:
     DifficultyLevel GetDifficultyLevel() const;
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" TESGlobal* HardcoreAllowFastTravelGlobal_DO_pForm;
 extern "C" BGSListForm* HardcoreAllowFastTravelList_DO_pForm;
 extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
@@ -107,7 +107,7 @@ namespace nsPipboyMenu {
 bool CheckHardcoreFastTravel(unsigned int markerID)
 {
     bool allowFastTravel = true;
-    if (pPlayer_2->GetDifficultyLevel() == kSurvival && markerID != UINT32_MAX) {
+    if (pPlayer->GetDifficultyLevel() == kSurvival && markerID != UINT32_MAX) {
         const TESGlobal* restriction = HardcoreAllowFastTravelGlobal_DO_pForm;
         const BGSListForm* travelLocations = HardcoreAllowFastTravelList_DO_pForm;
         bool hardcoreDenialOverriden = false;
@@ -118,7 +118,7 @@ bool CheckHardcoreFastTravel(unsigned int markerID)
             location = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetTravelLocationRefr(markerID).get();
             hardcoreDenialOverriden = travelLocations->GetItemIndex(location.get()) >= 0;
         }
-        if (!pPlayer_2->IsOnMount() && !hardcoreDenialOverriden)
+        if (!pPlayer->IsOnMount() && !hardcoreDenialOverriden)
             allowFastTravel = false;
     }
     return allowFastTravel;

@@ -121,7 +121,7 @@ class PlayerCharacter : public Actor
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // a .data global with no name in the shared map: the HUD message string pointer
 extern const char* sSceneBlockingActorActivation_uValue_str;
@@ -146,7 +146,7 @@ bool Actor::CanBeActivated() const
         || HasFlag(data.pObjectReference->unknown070, 23)
         || HasFlag(uiFlags, 31)
         || HasFlag(iFormFlags, 23)
-        || (!HasFlag(uiFlags, 1) && pPlayer_2->IsTalking())
+        || (!HasFlag(uiFlags, 1) && pPlayer->IsTalking())
         || ((uiMoreFlags & 1) && IsTalking()))
     {
         allowed = false;

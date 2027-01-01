@@ -41,7 +41,7 @@ class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame
 };
 
 extern int hkError_messageWarning(int, const char *, const char *, int);
-extern const hkQsTransformf hkQsTransformf_identityStorage_2;
+extern const hkQsTransformf hkQsTransformf_identityStorage;
 extern hkQsTransformf sampleReferenceFrame(float, const hkQsTransformf *, int, float);
 
 // The static projection call takes the four explicit arguments without an object.
@@ -97,7 +97,7 @@ hkaDefaultAnimatedReferenceFrame::hkaDefaultAnimatedReferenceFrame(const MotionE
     {
         hkVector4f initialProjection;
         previousProjection.setZero();
-        hkaDefaultAnimatedReferenceFrame_project(options, hkQsTransformf_identityStorage_2, previousProjection, initialProjection);
+        hkaDefaultAnimatedReferenceFrame_project(options, hkQsTransformf_identityStorage, previousProjection, initialProjection);
         previousProjection = initialProjection;
     }
     if (options.m_allowTurning)

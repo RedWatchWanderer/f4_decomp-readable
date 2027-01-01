@@ -448,7 +448,8 @@ struct HAL
 };
 
 extern unsigned char Scaleform_Render_D3D1x_HAL_vftable[];
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_ShaderHAL_ctor(void*, void*, void*);
 void Scaleform_Render_D3D1x_RenderSync_ctor(void*);
 void Scaleform_Render_D3D1x_MeshCache_ctor(void*, void*, void*);
@@ -1384,7 +1385,8 @@ struct Table {
     Slot slots[1];
 };
 
-extern Object1478a0* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_dtor_SourceFormatHash(Table** self)
 {
@@ -1522,7 +1524,8 @@ struct Table {
     Slot slots[1];
 };
 
-extern Object1478a0* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSet_dtor_SourceFormatHash(Table** self)
 {
@@ -1572,7 +1575,8 @@ struct Table {
     Slot slots[1];
 };
 
-extern Object1478a0* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_SourceFormatHash(Table** self)
 {

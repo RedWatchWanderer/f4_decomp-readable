@@ -3528,11 +3528,11 @@ void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems(BSTArray_
 
 // @f4 0x1406fd120  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSandboxParamTypes {
-extern const BGSProcedureParamInfo kProcedureSandboxParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureSandboxParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSandboxParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureSandboxParamTypes_2[iparamIndex].type;
+    return kProcedureSandboxParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSandboxParamTypes
 
@@ -4071,11 +4071,11 @@ template bool BSTBinaryHeap<BSTTuple<uint32_t, float>, TupleUtils::SecondObjectG
 
 // @f4 0x1406fd6e0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSandboxParamTypes {
-extern const BGSProcedureParamInfo kProcedureSandboxParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureSandboxParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureSandboxParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureSandboxParamTypes_2[iparamIndex].name;
+    return kProcedureSandboxParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSandboxParamTypes
 
@@ -4969,7 +4969,7 @@ struct PackageParameter {
     bool required;
 };
 
-extern PackageParameter kProcedureSandboxParamTypes_2[];
+extern PackageParameter kProcedureSandboxParamTypes[];
 int atexit_atonexit(void (*cleanup)());
 
 extern unsigned BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation;
@@ -5034,68 +5034,68 @@ static inline const PackageDataTypeCheck* GetTargetSelectorType()
 
 void init_kProcedureSandboxParamTypes()
 {
-    kProcedureSandboxParamTypes_2[0].type = GetLocationType();
-    kProcedureSandboxParamTypes_2[0].required = true;
+    kProcedureSandboxParamTypes[0].type = GetLocationType();
+    kProcedureSandboxParamTypes[0].required = true;
 
-    kProcedureSandboxParamTypes_2[1].name = "AllowEating";
-    kProcedureSandboxParamTypes_2[1].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[1].required = true;
+    kProcedureSandboxParamTypes[1].name = "AllowEating";
+    kProcedureSandboxParamTypes[1].type = GetBoolType();
+    kProcedureSandboxParamTypes[1].required = true;
 
-    kProcedureSandboxParamTypes_2[2].name = "AllowSleeping";
-    kProcedureSandboxParamTypes_2[2].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[2].required = true;
+    kProcedureSandboxParamTypes[2].name = "AllowSleeping";
+    kProcedureSandboxParamTypes[2].type = GetBoolType();
+    kProcedureSandboxParamTypes[2].required = true;
 
-    kProcedureSandboxParamTypes_2[3].name = "AllowConversation";
-    kProcedureSandboxParamTypes_2[3].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[3].required = true;
+    kProcedureSandboxParamTypes[3].name = "AllowConversation";
+    kProcedureSandboxParamTypes[3].type = GetBoolType();
+    kProcedureSandboxParamTypes[3].required = true;
 
-    kProcedureSandboxParamTypes_2[4].name = "AllowIdleMarkers";
-    kProcedureSandboxParamTypes_2[4].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[4].required = true;
+    kProcedureSandboxParamTypes[4].name = "AllowIdleMarkers";
+    kProcedureSandboxParamTypes[4].type = GetBoolType();
+    kProcedureSandboxParamTypes[4].required = true;
 
-    kProcedureSandboxParamTypes_2[5].name = "AllowSitting";
-    kProcedureSandboxParamTypes_2[5].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[5].required = true;
+    kProcedureSandboxParamTypes[5].name = "AllowSitting";
+    kProcedureSandboxParamTypes[5].type = GetBoolType();
+    kProcedureSandboxParamTypes[5].required = true;
 
-    kProcedureSandboxParamTypes_2[6].name = "AllowWandering";
-    kProcedureSandboxParamTypes_2[6].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[6].required = true;
+    kProcedureSandboxParamTypes[6].name = "AllowWandering";
+    kProcedureSandboxParamTypes[6].type = GetBoolType();
+    kProcedureSandboxParamTypes[6].required = true;
 
-    kProcedureSandboxParamTypes_2[7].name = "WanderPreferredPath";
-    kProcedureSandboxParamTypes_2[7].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[7].required = false;
+    kProcedureSandboxParamTypes[7].name = "WanderPreferredPath";
+    kProcedureSandboxParamTypes[7].type = GetBoolType();
+    kProcedureSandboxParamTypes[7].required = false;
 
-    kProcedureSandboxParamTypes_2[8].name = "Energy";
-    kProcedureSandboxParamTypes_2[8].type = GetFloatType();
-    kProcedureSandboxParamTypes_2[8].required = false;
+    kProcedureSandboxParamTypes[8].name = "Energy";
+    kProcedureSandboxParamTypes[8].type = GetFloatType();
+    kProcedureSandboxParamTypes[8].required = false;
 
-    kProcedureSandboxParamTypes_2[9].name = "AllowSpecialFurniture";
-    kProcedureSandboxParamTypes_2[9].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[9].required = false;
+    kProcedureSandboxParamTypes[9].name = "AllowSpecialFurniture";
+    kProcedureSandboxParamTypes[9].type = GetBoolType();
+    kProcedureSandboxParamTypes[9].required = false;
 
-    kProcedureSandboxParamTypes_2[10].name = "MinWanderDistance";
-    kProcedureSandboxParamTypes_2[10].type = GetFloatType();
-    kProcedureSandboxParamTypes_2[10].required = false;
+    kProcedureSandboxParamTypes[10].name = "MinWanderDistance";
+    kProcedureSandboxParamTypes[10].type = GetFloatType();
+    kProcedureSandboxParamTypes[10].required = false;
 
-    kProcedureSandboxParamTypes_2[11].name = "BeSceneFiller";
-    kProcedureSandboxParamTypes_2[11].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[11].required = false;
+    kProcedureSandboxParamTypes[11].name = "BeSceneFiller";
+    kProcedureSandboxParamTypes[11].type = GetBoolType();
+    kProcedureSandboxParamTypes[11].required = false;
 
-    kProcedureSandboxParamTypes_2[12].name = "UseOwnedOnly";
-    kProcedureSandboxParamTypes_2[12].type = GetBoolType();
-    kProcedureSandboxParamTypes_2[12].required = false;
+    kProcedureSandboxParamTypes[12].name = "UseOwnedOnly";
+    kProcedureSandboxParamTypes[12].type = GetBoolType();
+    kProcedureSandboxParamTypes[12].required = false;
 
-    kProcedureSandboxParamTypes_2[13].name = "AllowedTargets";
-    kProcedureSandboxParamTypes_2[13].type = GetTargetSelectorType();
-    kProcedureSandboxParamTypes_2[13].required = false;
+    kProcedureSandboxParamTypes[13].name = "AllowedTargets";
+    kProcedureSandboxParamTypes[13].type = GetTargetSelectorType();
+    kProcedureSandboxParamTypes[13].required = false;
 
-    kProcedureSandboxParamTypes_2[14].name = "HeightUp";
-    kProcedureSandboxParamTypes_2[14].type = GetFloatType();
-    kProcedureSandboxParamTypes_2[14].required = false;
+    kProcedureSandboxParamTypes[14].name = "HeightUp";
+    kProcedureSandboxParamTypes[14].type = GetFloatType();
+    kProcedureSandboxParamTypes[14].required = false;
 
-    kProcedureSandboxParamTypes_2[15].name = "HeightDown";
-    kProcedureSandboxParamTypes_2[15].type = GetFloatType();
-    kProcedureSandboxParamTypes_2[15].required = false;
+    kProcedureSandboxParamTypes[15].name = "HeightDown";
+    kProcedureSandboxParamTypes[15].type = GetFloatType();
+    kProcedureSandboxParamTypes[15].required = false;
 }
 }   // namespace ns_init_kProcedureSandboxParamTypes
 

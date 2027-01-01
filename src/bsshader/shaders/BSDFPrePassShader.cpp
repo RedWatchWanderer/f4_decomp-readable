@@ -157,7 +157,8 @@ struct RenderStateBlock {
 };
 
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
-extern RenderContext* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
 extern uint32_t DefaultDepthMode;
 
 static inline RenderStateBlock& StateOf(RenderContext* current)
@@ -933,7 +934,7 @@ struct BSDFPrePassShader {
 extern const void* const BSDFPrePassShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSDFPrePassShader@@6BBSReloadShaderI@@@
 extern const void* const BSDFPrePassShader_vftable_BSReloadShaderI[];
-extern void* BSDFPrePassShader_pInstance;
+extern BSDFPrePassShader* BSDFPrePassShader_pInstance;
 void BSShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSDFPrePassShader vtable)

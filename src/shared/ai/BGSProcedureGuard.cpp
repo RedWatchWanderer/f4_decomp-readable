@@ -3062,21 +3062,21 @@ bool BGSProcedureGuardArea::GetMentalOnly()
 
 // @f4 0x1406e3c40  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes {
-extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardAreaParamTypes_2[iparamIndex].type;
+    return kProcedureGuardAreaParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes
 
 // @f4 0x1406e3c60  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes {
-extern const BGSProcedureParamInfo kProcedureGuardParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureGuardParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardParamTypes_2[iparamIndex].type;
+    return kProcedureGuardParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes
 
@@ -3111,21 +3111,21 @@ const IAIWorldLocation* BGSProcedureGuardExecState::QAttackImmediatelyArea() {
 
 // @f4 0x1406e3ca0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes {
-extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardAreaParamTypes_2[iparamIndex].name;
+    return kProcedureGuardAreaParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes
 
 // @f4 0x1406e3cc0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes {
-extern const BGSProcedureParamInfo kProcedureGuardParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureGuardParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureGuardParamTypes_2[iparamIndex].name;
+    return kProcedureGuardParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes
 

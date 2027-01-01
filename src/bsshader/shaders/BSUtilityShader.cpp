@@ -1033,7 +1033,7 @@ struct BSUtilityShader {
 extern const void* const BSUtilityShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSUtilityShader@@6BBSReloadShaderI@@@
 extern const void* const BSUtilityShader_vftable_BSReloadShaderI[];
-extern void* BSUtilityShader_pInstance;
+extern BSUtilityShader* BSUtilityShader_pInstance;
 void BSShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSUtilityShader vtable)

@@ -151,7 +151,7 @@ extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;     
 extern Actor *TESObjectREFR_pPlayerRefr;            // TESObjectREFR::pPlayerRefr
 extern TESForm *SuperStimpakObject_pForm;          // StimpakObject.pForm
 extern TESForm *StimpakObject_pForm;          // SuperStimpakObject.pForm
-extern PlayerCharacter *pPlayer_2;  // PlayerCharacter::pPlayer
+extern PlayerCharacter *pPlayer;  // PlayerCharacter::pPlayer
 
 // src: PDB 1.10.155  UI::GetSingleton
 inline UI *UI::GetSingleton()
@@ -208,7 +208,7 @@ bool ActorEquipManager::EquipObject(Actor *apActor, const BGSObjectInstance &arO
             // a stimpak used from the Pip-Boy or favorites menu clears the menus' stimpak target
             if (UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QPipboyMenu())
                 || UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QFavoritesMenu()))
-                pPlayer_2->SetStimpakTarget(nullptr);
+                pPlayer->SetStimpakTarget(nullptr);
         }
         TBO_InstanceData *pInstanceData = arObject.spInstanceData.pPtr;
         if (pInstanceData == nullptr)

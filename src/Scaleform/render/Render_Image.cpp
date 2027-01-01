@@ -384,7 +384,7 @@ struct MemoryHeap {
 typedef void (*Callback)(__int64);
 
 extern unsigned char Scaleform_Render_Image_vftable[];
-extern __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(__int64);
 void Scaleform_RefCountImpl_Release(__int64);
 
@@ -438,7 +438,8 @@ void Scaleform_Render_ImageUpdate_dtor(ImageUpdate* apArg1)
 namespace ns_Scaleform_Render_ImageUpdateQueue_dtor {
 struct Object;
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
 struct ImageUpdateQueue {
@@ -585,7 +586,7 @@ struct MemoryHeap {
 typedef void (*Callback)(__int64);
 
 extern unsigned char Scaleform_Render_Image_vftable[];
-extern __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(__int64);
 void Scaleform_RefCountImpl_Release(__int64);
 
@@ -732,7 +733,7 @@ struct MemoryHeap {
     virtual void Free(RefObject* obj);
 };
 
-extern LocalObject* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 RefObject** Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image(RefObject** slot, RefObject* psrc)
 {

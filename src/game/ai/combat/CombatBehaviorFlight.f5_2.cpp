@@ -184,7 +184,7 @@ public:
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
 extern unsigned CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount, CombatBehaviorTrackedFlightAction_uiActiveCount;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern bool Actor_GetInjured(const Actor *);
 extern void Actor_FindClosestLandingZones(Actor *, const NiPoint3 &, TESObjectREFR *&,
                           TESObjectREFR *&);
@@ -241,7 +241,7 @@ void CombatBehaviorLand::Enter() {
         ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
     bool binjured = Actor_GetInjured(spattacker.pObject);
     const NiPoint3 &searchCenter =
-        binjured ? pPlayer_2->location : spattacker.pObject->location;
+        binjured ? pPlayer->location : spattacker.pObject->location;
     TESObjectREFR *marker = 0;
     if (fDistance != FLT_MAX && binjured) {
       TESObjectREFR *pclosestLandMarker = 0;

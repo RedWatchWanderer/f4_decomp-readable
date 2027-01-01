@@ -141,7 +141,7 @@ public:
     uint32_t uiGrabbedHandle;  // B1C
 };
 
-extern TESObjectREFR* pPlayer_2;       // the player
+extern TESObjectREFR* pPlayer;       // the player
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;       // the invalid handle
 extern hkReferencedObject* Workshop_spSharedScrappableNPSystemData;  // the workshop's placement shape
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;                // the highlight's fade value
@@ -200,7 +200,7 @@ void Workshop::KillSDM()
         Workshop_spSharedScrappableNPSystemData->removeReference();
     }
     Workshop_spSharedScrappableNPSystemData = nullptr;
-    const HighlightMode aeMode = pPlayer_2->uiGrabbedHandle != BSUntypedPointerHandle_21_5_hNull ? kHighlight_Grabbed : kHighlight_None;
+    const HighlightMode aeMode = pPlayer->uiGrabbedHandle != BSUntypedPointerHandle_21_5_hNull ? kHighlight_Grabbed : kHighlight_None;
     ImageSpaceEffectVatsTarget_fBurstAmount = bWorkshopShaderOutlineByDefault.uValue.b ? fWorkshopShaderOutlineBurstAmount.uValue.f : fWorkshopShaderSolidBurstAmount.uValue.f;
     switch (aeMode) {
     case kHighlight_Grabbed:

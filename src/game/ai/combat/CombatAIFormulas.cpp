@@ -224,8 +224,8 @@ CombatTargetLocation* CombatTargetMap_GetReservedTargetLocation(const CombatTarg
 ActorHandle* BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(ActorHandle* apOut, const Actor* apActor);
 TESCombatStyle* Actor_GetCombatStyle(const Actor* apActor);
 bool Actor_IsPointInAimCone(const Actor* pActor, const NiPoint3& akPoint, float afAngle);
-extern uint32_t hPlayer_2;
-extern PlayerCharacter* pPlayer_2;
+extern uint32_t hPlayer;
+extern PlayerCharacter* pPlayer;
 extern CombatTargetMap* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 extern const float real_3f800000;
 extern const float fCombatGroupOffensiveMultMinimumAngle_uValue_str;
@@ -238,21 +238,21 @@ public:
 float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
 {
     float fMult = real_3f800000;
-    if (apActor->hCurrentCombatTarget == hPlayer_2 && pPlayer_2->uiGroupCount > 1) {
+    if (apActor->hCurrentCombatTarget == hPlayer && pPlayer->uiGroupCount > 1) {
         TESCombatStyle* pcombatStyle = Actor_GetCombatStyle(apActor);
         if (pcombatStyle->fOffensiveMult < fMult) {
             float fCone = DEG_1_CombatAIFormulas * fCombatGroupOffensiveMultMinimumAngle_uValue_str * 2.0f;
-            if (Actor_IsPointInAimCone(pPlayer_2, apActor->kLocation, fCone)) {
+            if (Actor_IsPointInAimCone(pPlayer, apActor->kLocation, fCone)) {
                 ActorHandle kHandle;
-                uint32_t uiPlayerID = pPlayer_2->iFormID;
+                uint32_t uiPlayerID = pPlayer->iFormID;
                 CombatTargetLocation* ptargetLocation = CombatTargetMap_GetReservedTargetLocation(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiPlayerID, *BSPointerHandleManagerInterface_Actor_HandleManager_GetCurrentHandle(&kHandle, apActor));
                 if (ptargetLocation) {
-                    if (!CombatTargetLocation_CheckAngle(ptargetLocation, pPlayer_2->kLocation, apActor->kLocation, fMult))
-                        return powf(pcombatStyle->fOffensiveMult, (float)pPlayer_2->uiGroupCount - fMult);
+                    if (!CombatTargetLocation_CheckAngle(ptargetLocation, pPlayer->kLocation, apActor->kLocation, fMult))
+                        return powf(pcombatStyle->fOffensiveMult, (float)pPlayer->uiGroupCount - fMult);
                 }
                 return fMult;
             }
-            return powf(pcombatStyle->fOffensiveMult, (float)pPlayer_2->uiGroupCount - fMult);
+            return powf(pcombatStyle->fOffensiveMult, (float)pPlayer->uiGroupCount - fMult);
         } else {
             return fMult;
         }

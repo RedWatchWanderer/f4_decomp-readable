@@ -97,7 +97,7 @@ public:
 };
 
 extern "C" const float fDefaultFOV_uValue_str;
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 extern "C" float MovementUtils_ComputePitchFromVector(const NiPoint3& rkVector);
@@ -112,7 +112,7 @@ inline void ApplyMovingOffset(bool bMoving, NiPoint3& rkPosition)
     if (!bMoving)
         return;
     PlayerCamera_Get1stPersonCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, rkPosition);
-    Actor* pkActor = pPlayer_2;
+    Actor* pkActor = pPlayer;
     rkPosition.x += pkActor->data.Location.x;
     rkPosition.y += pkActor->data.Location.y;
     rkPosition.z += pkActor->data.Location.z;
@@ -138,7 +138,7 @@ extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, co
     NiMatrix3_FromEulerAnglesZXY(&arOutput.Rotation, fHeading, fNegPitch, 0.0f);
     arOutput.fFOV = fDefaultFOV_uValue_str;
 
-    ApplyMovingOffset(Actor_IsOnMovingObject(pPlayer_2, false), arOutput.Translation);
+    ApplyMovingOffset(Actor_IsOnMovingObject(pPlayer, false), arOutput.Translation);
 }
 }   // namespace ns_VATSCamera_ModFuncLookAtObject_Execute
 
@@ -168,7 +168,7 @@ void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float x, float y, float z);
 bool Actor_IsOnMovingObject(Actor* actor, bool check);
 void PlayerCamera_Get1stPersonCameraPosition(void* camera, NiPoint3* out);
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PC_PDB_2019 0x14083e940
@@ -176,9 +176,9 @@ void VATSCamera::ModFuncLookAtEuler::Execute(StateOutput& arOutput, const NiPoin
 {
     NiMatrix3* output = &arOutput.Rotation;
     NiMatrix3_FromEulerAnglesZXY(output, arInput.z, arInput.x, arInput.y);
-    if (Actor_IsOnMovingObject(pPlayer_2, false)) {
+    if (Actor_IsOnMovingObject(pPlayer, false)) {
         PlayerCamera_Get1stPersonCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, (NiPoint3*)((uint8_t*)output + 0x30));
-        Actor* actor = pPlayer_2;
+        Actor* actor = pPlayer;
         NiPoint3* translation = (NiPoint3*)((uint8_t*)output + 0x30);
         translation->x = translation->x + actor->x;
         translation->y = translation->y + actor->y;

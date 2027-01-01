@@ -385,14 +385,15 @@ extern BSContainer::ForEachResult BuildABot_lambda_c21c5f34_operator_call(RaceVi
 extern bool BuildABot_bEnabled;
 extern ObjectRefHandle BuildABot_hBuildRobot;
 extern BuildABot::ModTreeNode *BuildABot_pModRootNode;
-extern void *BuildABot_pCurrentModNode;
-extern void *BuildABot_pPreviousMod;
+extern BuildABot::ModTreeNode* BuildABot_pCurrentModNode;
+namespace BGSMod { namespace Attachment { class Mod; } }
+extern BGSMod::Attachment::Mod* BuildABot_pPreviousMod;
 extern bool BuildABot_PreviousModSet;
 extern BuildABot::PreviewObject *BuildABot_pOriginalObjectInstanceExtra;
 extern bool BuildABot_QueueRevertMod;
 extern unsigned int BuildABot_OriginalCarryWeight;
 extern unsigned int BuildABot_OriginalHealth;
-extern void *BuildABot_pQueuedPreviewMod;
+extern BGSMod::Attachment::Mod* BuildABot_pQueuedPreviewMod;
 extern bool BuildABot_QueuedPreviewMod;
 extern bool BuildABot_InitializedAnimation;
 extern GeometrySet BuildABot_SelectionDirectionalExcludedMods_at_8;
@@ -1154,7 +1155,8 @@ namespace BuildABot
     bool UpdateRobotAndModTreeSelection(TESObjectREFR& arRobot, BGSObjectInstanceExtra* apObjectInstanceExtra);
 }
 
-extern const void* BuildABot_pModRootNode;
+namespace BuildABot { class ModTreeNode; }
+extern BuildABot::ModTreeNode* BuildABot_pModRootNode;
 
 // BGSObjectInstanceExtra::ForEachModIndexData for the selection visitor.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(const BGSObjectInstanceExtra* instance,

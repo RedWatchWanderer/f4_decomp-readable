@@ -38,7 +38,8 @@ int64_t hkStatisticsProcess_create(uint64_t contexts)
 // @f4 0x141a8f900  Havok/common/visualize/process/hkStatisticsProcess.cpp:30
 namespace ns_hkStatisticsProcess_registerProcess {
 extern int hkStatisticsProcess_m_tag;
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 int hkProcessFactory_registerProcess(void*, const char*, void (*)());
 void hkStatisticsProcess_create();
 

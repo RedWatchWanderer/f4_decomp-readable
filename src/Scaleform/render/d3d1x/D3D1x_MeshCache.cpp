@@ -224,7 +224,8 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_dtor_VertexBuffer(Scaleform_Render_D3
 // @f4 0x142337110
 extern "C" void Scaleform_AllocAddr_dtor(void* self);
 extern "C" void* Scaleform_Render_D3D1x_MeshBufferSet_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_dtor_IndexBuffer(void* self)
 {
@@ -309,7 +310,8 @@ void Scaleform_Render_D3D1x_IndexBuffer_dtor(IndexBuffer* self)
 // @f4 0x142337200  Scaleform/render/d3d1x/D3D1x_MeshCache.h:177
 extern "C" void Scaleform_AllocAddr_dtor(void* self);
 extern "C" void* Scaleform_Render_D3D1x_MeshBufferSet_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_Render_D3D1x_MeshBufferSet_dtor(void* self)
 {
@@ -475,7 +477,7 @@ namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuf
 extern "C" uint8_t Scaleform_Render_MeshBuffer_vftable[];
 
 // The allocation manager singleton that frees the object.  src: reasoned name
-extern "C" uint8_t* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The manager whose twelfth virtual slot frees a block.  src: reasoned name
 class MemoryHeap {
@@ -567,7 +569,7 @@ extern "C" uint8_t Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
 extern "C" void Scaleform_AllocAddr_dtor(void* member);
 
 // The allocation manager singleton that tracks the object's payload.  src: reasoned name
-extern "C" uint8_t* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Releases memory through the game's aligned allocator.  src: shared symbol map
 void FreeDefaultAlignedAllocation(void* memory);
@@ -622,7 +624,7 @@ extern "C" uint8_t Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
 extern "C" void Scaleform_AllocAddr_dtor(void* member);
 
 // The allocation manager singleton that tracks the object's payload.  src: reasoned name
-extern "C" uint8_t* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Releases memory through the game's aligned allocator.  src: shared symbol map
 void FreeDefaultAlignedAllocation(void* memory);
@@ -702,7 +704,8 @@ extern "C" IndexBuffer* Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor(
 
 // @f4 0x142337550
 extern "C" void* Scaleform_Render_MeshBuffer_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void* Scaleform_Render_D3D1x_MeshBuffer_scalar_deleting_dtor(void* self, uint32_t flags)
 {
@@ -716,7 +719,8 @@ extern "C" void* Scaleform_Render_D3D1x_MeshBuffer_scalar_deleting_dtor(void* se
 
 // @f4 0x142337590
 extern "C" void* Scaleform_Render_MeshBuffer_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void* Scaleform_Render_MeshBuffer_scalar_deleting_dtor(void* self, uint32_t flags)
 {

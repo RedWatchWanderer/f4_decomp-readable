@@ -288,7 +288,7 @@ class PlayerCharacter : public Actor
 {
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // pPlayer (src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer;  // pPlayer (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (the array template: the allocator and the count as bases, the size; Add by value)
 template <class T, class TAllocator>
@@ -736,8 +736,8 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
                 }
             }
 
-            if (pPlayer_2 && pPlayer_2 != pcasterActor && pPlayer_2->Get3D() && !(pPlayer_2->GetDistanceFromPoint(arSourceLoc) > farea * farea) && !pPlayer_2->IsDead(false) && !pPlayer_2->GetGhost() && CheckWillKill(pPlayer_2, apSpell))
-                ExplodeActor(pPlayer_2, arSourceLoc, apDominantEffect);
+            if (pPlayer && pPlayer != pcasterActor && pPlayer->Get3D() && !(pPlayer->GetDistanceFromPoint(arSourceLoc) > farea * farea) && !pPlayer->IsDead(false) && !pPlayer->GetGhost() && CheckWillKill(pPlayer, apSpell))
+                ExplodeActor(pPlayer, arSourceLoc, apDominantEffect);
         }
     }
 }

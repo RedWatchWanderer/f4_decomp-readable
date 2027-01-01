@@ -208,7 +208,8 @@ extern bool BuildABot_ItemCardUpdateQueued;
 extern bool BuildABot_bPhantomMod;
 extern bool BuildABot_Inpsect3dConnectPointsForModNodes;
 extern BSExtraData *BuildABot_pOriginalObjectInstanceExtra;
-extern void *BuildABot_pQueuedPreviewMod;
+namespace BGSMod { namespace Attachment { class Mod; } }
+extern BGSMod::Attachment::Mod* BuildABot_pQueuedPreviewMod;
 extern bool BuildABot_QueuedPreviewMod;
 
 // Reference conversion: the game takes the holder base (+0x48) without a null test.

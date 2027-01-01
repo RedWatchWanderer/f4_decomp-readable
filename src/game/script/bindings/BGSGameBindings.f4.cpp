@@ -70,7 +70,7 @@ public:
     ActorVtbl* vtbl;
 };
 
-extern "C" LocalActor* pPlayer_2;
+extern "C" LocalActor* pPlayer;
 
 namespace BSScript {
     namespace ErrorLogger {
@@ -119,7 +119,7 @@ namespace GameScript {
             TESForm* pForm = TESForm::GetFormByEditorID(arg1);
             if (pForm && pForm->formType == 2) {
                 if (arg2 > 0.0f) {
-                    pPlayer_2->vtbl->AdvanceSkill(pPlayer_2, pForm, arg2, 0);
+                    pPlayer->vtbl->AdvanceSkill(pPlayer, pForm, arg2, 0);
                 } else {
                     apVM->PostErrorToLogger("Invalid skill advancement amount, must be positive.", auiStackID, BSScript::ErrorLogger::Severity_Error);
                 }
@@ -339,7 +339,7 @@ public:
 };
 } // namespace BSScript
 
-extern TES* tes_2;
+extern TES* tes;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 namespace GameScript
@@ -357,7 +357,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM
         center.x = arg2;
         center.y = arg3;
         center.z = arg4;
-        if (tes_2->FindClosestReferenceOfBaseObjectWithinRadius(*static_cast<TESBoundObject*>(arg1), center, arg5, spref))
+        if (tes->FindClosestReferenceOfBaseObjectWithinRadius(*static_cast<TESBoundObject*>(arg1), center, arg5, spref))
             result = spref;
     }
     else
@@ -569,7 +569,7 @@ public:
 };
 } // namespace BSScript
 
-extern TES* tes_2;
+extern TES* tes;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 namespace GameScript
@@ -587,7 +587,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM
         center.x = arg2;
         center.y = arg3;
         center.z = arg4;
-        if (tes_2->FindRandomReferenceOfBaseObjectWithinRadius(*static_cast<TESBoundObject*>(arg1), center, arg5, spref))
+        if (tes->FindRandomReferenceOfBaseObjectWithinRadius(*static_cast<TESBoundObject*>(arg1), center, arg5, spref))
             result = spref;
     }
     else

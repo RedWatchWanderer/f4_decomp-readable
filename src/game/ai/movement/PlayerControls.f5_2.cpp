@@ -455,7 +455,7 @@ public:
     uint64_t uiUnknown18;   // meaning unknown
 };
 
-extern PlayerCharacterState* pPlayer_2;
+extern PlayerCharacterState* pPlayer;
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls; // PlayerControls::pinstanceS (unbound in the map)
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; // UI::pinstanceS (unbound in the map)
@@ -467,7 +467,7 @@ void SneakHandler::HandleEvent(const ButtonEvent* apEvent)
     {
         if (BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_SNEAK, ActionInput::AP_TRY))
         {
-            BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->kTutorialEventSource.Notify(TutorialEvent(BSFixedString(pPlayer_2->IsSneaking() ? "SneakModeExited" : "SneakModeEntered")));
+            BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->kTutorialEventSource.Notify(TutorialEvent(BSFixedString(pPlayer->IsSneaking() ? "SneakModeExited" : "SneakModeEntered")));
         }
     }
     const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
@@ -736,7 +736,7 @@ extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool CompanionListener_CompanionModeActiveS;
 extern unsigned CompanionListener_CurrCompanion;
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 void BSFixedString_ctor_char(BSFixedString*, const char*);
 void atexit_UserEvents_QForceRelease_ForceReleaseStr();
@@ -775,12 +775,12 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
         bPressRegistered = true;
     }
     else if (!bButtonHoldDebounceGrab && apEvent->IsHeld(fZKeyDelay_uValue_str) &&
-        !pPlayer_2->GetActorDoingPlayerCommand() && BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x80))
+        !pPlayer->GetActorDoingPlayerCommand() && BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x80))
     {
-        if (pPlayer_2->eGrabType == GRAB_NONE)
+        if (pPlayer->eGrabType == GRAB_NONE)
         {
-            pPlayer_2->StartGrabObject();
-            bHeldButtonActionSuccess = pPlayer_2->eGrabType != GRAB_NONE;
+            pPlayer->StartGrabObject();
+            bHeldButtonActionSuccess = pPlayer->eGrabType != GRAB_NONE;
             apEvent->SetHandled(InputEvent::HR_HANDLED_STOP);
         }
         bButtonHoldDebounceGrab = true;
@@ -791,22 +791,22 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
         BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef(), sppickRef);
 
     if (!bButtonHoldDebounceExitPowerArmor && apEvent->IsHeld(fPowerArmorExitDelay_uValue_str) &&
-        !pPlayer_2->GetActorDoingPlayerCommand())
+        !pPlayer->GetActorDoingPlayerCommand())
     {
         const bool canExitWithTarget =
             BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef().iBits == BSUntypedPointerHandle_21_5_hNull.iBits ||
             pickedObject.m_pObject->As<Actor>() != nullptr;
 
-        if (pPlayer_2->eGrabType == GRAB_NONE && canExitWithTarget && !bHeldButtonActionSuccess &&
-            PowerArmor::QActorInPowerArmor(*pPlayer_2) && !pPlayer_2->IsJumping() &&
-            !pPlayer_2->IsFalling() && !pPlayer_2->IsOnMount() &&
+        if (pPlayer->eGrabType == GRAB_NONE && canExitWithTarget && !bHeldButtonActionSuccess &&
+            PowerArmor::QActorInPowerArmor(*pPlayer) && !pPlayer->IsJumping() &&
+            !pPlayer->IsFalling() && !pPlayer->IsOnMount() &&
             BSTSingletonSDMBase_pinstanceS_VATS->eMode == 0)
         {
-            if (!pPlayer_2->IsSighting() && !BSTSingletonSDMBase_pinstanceS_PlayerControls->bTogglePOV)
+            if (!pPlayer->IsSighting() && !BSTSingletonSDMBase_pinstanceS_PlayerControls->bTogglePOV)
             {
-                if (PowerArmor::IsExitLocationClear(*pPlayer_2, nullptr))
+                if (PowerArmor::IsExitLocationClear(*pPlayer, nullptr))
                 {
-                    PowerArmor::SwitchFromPowerArmorStart(*pPlayer_2);
+                    PowerArmor::SwitchFromPowerArmorStart(*pPlayer);
                     bPressRegistered = false;
                 }
                 else
@@ -824,7 +824,7 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
     if (apEvent->IsReleased())
     {
         NiPointer<Actor> spCompanionActor = { nullptr };
-        pPlayer_2->GetAutoAimActor(spCompanionActor);
+        pPlayer->GetAutoAimActor(spCompanionActor);
         if (!spCompanionActor.m_pObject && pickedObject.m_pObject)
         {
             Actor* actor = pickedObject.m_pObject->As<Actor>();
@@ -839,7 +839,7 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
             pickedObject.m_pObject == spCompanionActor.m_pObject &&
             !ActorUtils::PlayerCanCommandHealTarget(*spCompanionActor.m_pObject);
 
-        if (pPlayer_2->GetActorDoingPlayerCommand() && pPlayer_2->ActivatePickRef())
+        if (pPlayer->GetActorDoingPlayerCommand() && pPlayer->ActivatePickRef())
         {
             apEvent->SetHandled(InputEvent::HR_HANDLED_STOP);
         }
@@ -852,15 +852,15 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
                 const ReferenceHandle companionHandle = spCompanionActor.m_pObject->GetHandle();
                 CompanionListener_CurrCompanion = companionHandle.iBits;
                 CompanionListener_CompanionModeActiveS = true;
-                bHeldButtonActionSuccess = pPlayer_2->GetActorDoingPlayerCommand() != nullptr;
-                if (pPlayer_2->eGrabType == GRAB_NORMAL)
-                    pPlayer_2->EndGrabObject();
+                bHeldButtonActionSuccess = pPlayer->GetActorDoingPlayerCommand() != nullptr;
+                if (pPlayer->eGrabType == GRAB_NORMAL)
+                    pPlayer->EndGrabObject();
             }
             apEvent->SetHandled(InputEvent::HR_HANDLED_STOP);
         }
         else if (!bHeldButtonActionSuccess)
         {
-            const NiPointer<PlayerCharacter> player = pPlayer_2;
+            const NiPointer<PlayerCharacter> player = pPlayer;
             if (player->GetGrabType() == GRAB_NORMAL)
             {
                 player->EndGrabObject();
@@ -869,7 +869,7 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
             else if (CanActivateRegisteredPress(*player))
             {
                 DisableInput();
-                apEvent->SetHandled(pPlayer_2->ActivatePickRef() ?
+                apEvent->SetHandled(pPlayer->ActivatePickRef() ?
                     InputEvent::HR_HANDLED_STOP : InputEvent::HR_HANDLED_CONTINUE);
             }
         }

@@ -19,7 +19,8 @@ struct LocalizationRecord
     uint64_t unk20[2];
 };
 
-extern void* hkSingleton_hkDebugDisplay_s_instance;
+class hkDebugDisplay;
+extern hkDebugDisplay* hkSingleton_hkDebugDisplay_s_instance;
 extern uint32_t hkDebugDisplayProcess_m_tag;
 
 void hkDebugDisplay_displayLine(void* table, uint64_t* first, uint64_t* second,

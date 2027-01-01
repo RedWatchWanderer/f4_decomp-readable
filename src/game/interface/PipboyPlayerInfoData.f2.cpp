@@ -94,7 +94,7 @@ public:
   ActorValueOwner values;
   float GetLevelProgressPct(float) const;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 namespace ActorValueEvents {
 struct ActorValueChangedEvent {
   ActorValueInfo *rActorValue;
@@ -122,14 +122,14 @@ protected:
 BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
     const ActorValueEvents::ActorValueChangedEvent &arEvent,
     BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *) {
-  if (arEvent.pOwnerOfValue == pPlayer_2) {
+  if (arEvent.pOwnerOfValue == pPlayer) {
     if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pHEALTH) {
       PipboyDataGroup_LockDataGroup(this);
-      PlayerCharacter *player = pPlayer_2;
+      PlayerCharacter *player = pPlayer;
       const ActorValueInfo &first = *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
       rPlayerInfoObject.SetFloat(PipboyPlayerInfoData_CurrentHealthKeySC,
                                  player->values.GetActorValue(first));
-      ActorValueOwner &owner = pPlayer_2->values;
+      ActorValueOwner &owner = pPlayer->values;
       const ActorValueInfo &value = *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
       const ActorValueInfo &second = *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
       float current = owner.GetActorValue(second);
@@ -138,11 +138,11 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
       PipboyDataGroup_UnlockDataGroup(this);
     } else if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS) {
       PipboyDataGroup_LockDataGroup(this);
-      PlayerCharacter *player = pPlayer_2;
+      PlayerCharacter *player = pPlayer;
       const ActorValueInfo &first = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
       rPlayerInfoObject.SetFloat(PipboyPlayerInfoData_ActionPointKeySC,
                                  player->values.GetActorValue(first));
-      ActorValueOwner &owner = pPlayer_2->values;
+      ActorValueOwner &owner = pPlayer->values;
       const ActorValueInfo &value = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
       const ActorValueInfo &second = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
       float current = owner.GetActorValue(second);
@@ -154,7 +154,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
     else if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pEXPERIENCE) {
       PipboyDataGroup_LockDataGroup(this);
       rPlayerInfoObject.SetFloat(
-          PipboyPlayerInfoData_ExperiencePercentKeySC, pPlayer_2->GetLevelProgressPct(-1.0f));
+          PipboyPlayerInfoData_ExperiencePercentKeySC, pPlayer->GetLevelProgressPct(-1.0f));
       PipboyDataGroup_UnlockDataGroup(this);
     } else if (arEvent.rActorValue == BSTSingletonImplicit_ActorValue_QInstance().pCARRY_WEIGHT) {
       UpdateCarryWeightData();

@@ -75,7 +75,7 @@ class BGSImpactManager {
   void DoFootstepFX(const BGSImpactData &, Actor &, const char *);
 };
 extern __declspec(thread) unsigned etMemContextS;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern const __m128 hkVector4fComparison_maskToComparison_4_BGSImpactManager, hkVector4fComparison_maskToComparison_8_BGSImpactManager, hkVector4fComparison_maskToComparison_16_BGSImpactManager;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
@@ -123,7 +123,7 @@ static inline float normalComponent(__m128 normal, __m128 mask) {
 static inline bool withinParticleDistance(const BGSImpactData &impact,
                                           const Actor &actor) {
   float distance = impact.GetMaxFootstepParticleDist();
-  return !(TESObjectREFR_GetDistanceSqFromPoint(pPlayer_2, Actor_GetLocationOnActor(&actor)) >
+  return !(TESObjectREFR_GetDistanceSqFromPoint(pPlayer, Actor_GetLocationOnActor(&actor)) >
            distance * distance);
 }
 
@@ -141,7 +141,7 @@ void BGSImpactManager::DoFootstepFX(const BGSImpactData &arImpactData,
   TESObjectCELL *pparentCell = arStepper.pParentCell;
   const char *pparticlePath = arImpactData.GetModel();
   bool isNotPlayer1stPerson =
-      &arStepper != TESObjectREFR_pPlayerRefr || pPlayer_2->bIs3rdPersonModelShown;
+      &arStepper != TESObjectREFR_pPlayerRefr || pPlayer->bIs3rdPersonModelShown;
   bool inRange = pparticlePath && *pparticlePath && isNotPlayer1stPerson &&
                  withinParticleDistance(arImpactData, arStepper);
   if ((arImpactData.pExplosion || inRange) && apFootTag && *apFootTag && pparentCell) {

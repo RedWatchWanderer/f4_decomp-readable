@@ -1109,7 +1109,8 @@ struct Container
     BSTArrayBase base;
 };
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 
 void TES_InitDistantTextureBlending(void* target);
 
@@ -1153,7 +1154,7 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
     }
 
     if (changed)
-        TES_InitDistantTextureBlending(tes_2);
+        TES_InitDistantTextureBlending(tes);
 }
 
 // @f4 0x1407c92d0  shared/distantterrain/BGSTerrainUpdateManager.cpp:286

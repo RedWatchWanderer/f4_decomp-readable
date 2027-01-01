@@ -119,8 +119,8 @@ class PlayerCharacter : public Actor {
   public:
     void StartDialogueRotation(TESObjectREFR *apRef, bool abForce);
 };
-extern PlayerCharacter *pPlayer_2;
-extern ObjectRefHandle hPlayer_2;
+extern PlayerCharacter *pPlayer;
+extern ObjectRefHandle hPlayer;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 
 extern Setting bDialogueCameraSkipNPCtoNPCCamera;
@@ -213,11 +213,11 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
         if (spspeaker == TESObjectREFR_pPlayerRefr)
             splistener = spDialogueTarget.m_pObject;
         else
-            splistener = pPlayer_2;
+            splistener = pPlayer;
     }
 
     if (bDialogueCameraSkipNPCtoNPCCamera.uValue.b && spspeaker != TESObjectREFR_pPlayerRefr && splistener && splistener != TESObjectREFR_pPlayerRefr)
-        splistener = pPlayer_2;
+        splistener = pPlayer;
 
     if (splistener) {
         if (splistener != spDialogueListener && splistener != spspeaker) {
@@ -229,7 +229,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
         if (plistener && plistener != spspeaker) {
             splistener = plistener;
         } else {
-            splistener = pPlayer_2;
+            splistener = pPlayer;
             spDialogueListener = splistener;
         }
     }
@@ -254,9 +254,9 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
             if (fPlayerForceResponseDelayTimer > 0.0f)
                 fPlayerForceResponseDelayTimer -= appTimer_fRealTimeDelta;
             if (fPlayerForceResponseDelayTimer <= 0.0f) {
-                if (splistener != pPlayer_2) {
-                    splistener = pPlayer_2;
-                    if (spDialoguePrimary != pPlayer_2) {
+                if (splistener != pPlayer) {
+                    splistener = pPlayer;
+                    if (spDialoguePrimary != pPlayer) {
                         spDialoguePrimary = splistener.m_pObject;
                         bChangedSpeakerAndListener = true;
                     }
@@ -273,7 +273,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
             }
         } else {
             fPlayerForceResponseDelayTimer = fDialogueCameraPlayerForceResponseDelay.uValue.f;
-            pPlayer_2->StartDialogueRotation(spspeaker, false);
+            pPlayer->StartDialogueRotation(spspeaker, false);
         }
     } else {
         fPlayerForceResponseDelayTimer = -1.0f;
@@ -304,8 +304,8 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
                 bPlayOpening = false;
         } else {
             bboth = false;
-            if (spDialoguePrimary != pPlayer_2)
-                spDialoguePrimary = NiPointer<TESObjectREFR>(ObjectRefHandle(hPlayer_2));
+            if (spDialoguePrimary != pPlayer)
+                spDialoguePrimary = NiPointer<TESObjectREFR>(ObjectRefHandle(hPlayer));
         }
 
         if (spspeaker != TESObjectREFR_pPlayerRefr) {

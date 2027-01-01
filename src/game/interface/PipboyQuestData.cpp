@@ -355,7 +355,7 @@ BSEventNotifyControl PipboyQuestData::ProcessEvent(
 
 // @f4 0x140c36480  game/interface/PipboyQuestData.cpp:390
 namespace ns_PipboyQuestData_PopulateObjectivesData {
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern TESForm* TESForm_GetFormByNumericID(uint32_t);
 extern void PipboyQuestData_AddObjectiveToQuest(uint64_t, uint64_t, uint64_t);
 extern uint64_t QuestMenuUtils_IsValidForJournal(uint64_t);
@@ -383,20 +383,20 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
       return;
     }
   }
-  if (*(int *)(pPlayer_2 + 0x7e8) == 0) {
+  if (*(int *)(pPlayer + 0x7e8) == 0) {
     value5 = (int64_t *)0x0;
   }
   else {
-    value5 = *(int64_t **)(pPlayer_2 + 0x7d8);
+    value5 = *(int64_t **)(pPlayer + 0x7d8);
   }
   while( true ) {
-    if (*(uint32_t *)(pPlayer_2 + 0x7e8) == 0) {
+    if (*(uint32_t *)(pPlayer + 0x7e8) == 0) {
       value4 = (int64_t *)0x0;
     }
     else {
       value4 = (int64_t *)
-               ((uint64_t)*(uint32_t *)(pPlayer_2 + 0x7e8) * 0x10 +
-               *(int64_t *)(pPlayer_2 + 0x7d8));
+               ((uint64_t)*(uint32_t *)(pPlayer + 0x7e8) * 0x10 +
+               *(int64_t *)(pPlayer + 0x7d8));
     }
     if (value5 == value4) break;
     objInst[0] = *value5;
@@ -693,7 +693,8 @@ PipboyObject* PipboyQuestData::GetObjective(const BGSInstancedQuestObjective* ap
 // @f4 0x140c368f0  game/interface/PipboyQuestData.cpp:592
 namespace ns_PipboyQuestData_GetQuestTargetInfo {
 // The lookup table the object is resolved in.  src: reasoned name
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 // Resolves the looked-up object.  src: traced callee
 extern "C" void PlayerCharacter_GetQuestTargetArray(void* table, void* key, void** out);
@@ -732,7 +733,7 @@ bool QueryOwner_GetValue(BGSInstancedQuestObjective* apQuestObjective, uint32_t*
         LookupKey key;
         key.value = *(void**)((char*)apQuestObjective->pObjective + 8);
 
-        PlayerCharacter_GetQuestTargetArray(pPlayer_2, &key, &pactiveTargets);
+        PlayerCharacter_GetQuestTargetArray(pPlayer, &key, &pactiveTargets);
         if (pactiveTargets != NULL) {
             nsQuestMenuUtils_GetQuestTargetInfoFunctor ftor;
             ftor.rActiveTargets = pactiveTargets;
@@ -808,7 +809,8 @@ struct PipboyIntValue
 extern PipboyKey PipboyQuestData_MiscQuestKeySC;
 extern uint8_t PipboyQuestData_ObjectiveArrayKeySC;
 extern uint8_t PipboyQuestData_TargetIDKeySC;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* PipboyPrimitiveValue_int_vftable;
 extern void* MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -836,7 +838,7 @@ inline bool GetCount(BGSInstancedQuestObjective* entry, int32_t& value)
     {
         void* item = 0;
         TESQuest* form = entry->pObjective->pOwnerQuest;
-        PlayerCharacter_GetQuestTargetArray(pPlayer_2, &form, &item);
+        PlayerCharacter_GetQuestTargetArray(pPlayer, &form, &item);
         if (item)
         {
             nsQuestMenuUtils_GetQuestTargetInfoFunctor query;

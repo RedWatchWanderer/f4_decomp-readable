@@ -493,7 +493,8 @@ uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMateria
 
 // @f4 0x142826340  bsshader/shaders/BSLightingShaderMaterial.cpp:175
 namespace ns_BSLightingShaderMaterialBase_GetDefault {
-extern void* BSLightingShaderMaterialBase_pLightingDefault;
+class BSLightingShaderMaterialBase;
+extern BSLightingShaderMaterialBase* BSLightingShaderMaterialBase_pLightingDefault;
 
 void* BSLightingShaderMaterialBase_GetDefault()
 {

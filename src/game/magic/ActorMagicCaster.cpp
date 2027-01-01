@@ -1049,7 +1049,7 @@ struct CasterPtr {
 };
 
 void TESObjectREFR_Events_SendSpellCast(const CasterPtr&, uint32_t) throw();
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // src: RTTI
 class MagicCaster {
@@ -1361,7 +1361,7 @@ public:
 	volatile long iRefCount;
 };
 
-extern unsigned __int64 pIOManager_2;
+extern unsigned __int64 pIOManager;
 void ActorMagicCaster_DetachLight();
 void BGSAttachTechniques_DetachItem(void*);
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void*);
@@ -1387,7 +1387,7 @@ void ActorMagicCaster::DetachCastingArt(bool abClearData)
 	BGSArtObjectCloneTask* pb02 = spCloneTask;
 	if (pb02)
 	{
-	IOManager_TryCancelTask(pIOManager_2, pb02, 0);
+	IOManager_TryCancelTask(pIOManager, pb02, 0);
 	}
 	BGSArtObjectCloneTask* pb03 = spCloneTask;
 	if (pb03)
@@ -1442,7 +1442,7 @@ void ActorMagicCaster::AdjustLight(NiPoint3 const& arAdjustPos)
 
 // @f4 0x140c53a50  game/magic/ActorMagicCaster.cpp:568
 namespace ns_ActorMagicCaster_AttachEnchantmentVisuals {
-extern unsigned __int64 TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern unsigned int BGSEquipIndex_DEFAULT;
 
 struct Actor;
@@ -1796,9 +1796,11 @@ struct ActorMagicCaster
 };
 
 extern "C" {
-extern unsigned __int64 TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern unsigned __int64 TaskQueueInterface_pInstance;
-extern unsigned __int64 pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 
 void BGSAttachTechniques_DetachItem(AttachTechniqueInput* input);
 void ActorMagicCaster_DetachEnchantmentVisuals(ActorMagicCaster* self);
@@ -1834,7 +1836,7 @@ void ActorMagicCaster::SwitchCastingNode()
 
         ArtObjectCloneTask* task = self->spCloneTask;
         if (task != nullptr)
-            IOManager_TryCancelTask((void*)pIOManager_2, task, nullptr);
+            IOManager_TryCancelTask((void*)pIOManager, task, nullptr);
 
         task = self->spCloneTask;
         if (task != nullptr)
@@ -1871,12 +1873,12 @@ enum CastingSource : int;
 enum WEAPON_STATE { WEAPON_SHEATHED, WEAPON_WANT_TO_DRAW, WEAPON_DRAWING, WEAPON_DRAWN, WEAPON_WANT_TO_SHEATH, WEAPON_SHEATHING, WEAPON_STATE_COUNT };
 
 class Actor;
-extern Actor* DAT_1459d6fd0;   // TESObjectREFR::pPlayerRefr
+extern Actor* TESObjectREFR_pPlayerRefr;   // TESObjectREFR::pPlayerRefr
 
 class Actor
 {
 public:
-    bool QIsPlayer() const { return this == DAT_1459d6fd0; }
+    bool QIsPlayer() const { return this == TESObjectREFR_pPlayerRefr; }
     WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>(nWeaponState); }
     bool GetWeaponMagicDrawn() const { return GetWeaponState() >= WEAPON_DRAWN; }
 
@@ -1901,7 +1903,7 @@ public:
     void QueueAttachDetachCastingAudioVisuals(Actor* apActor, MagicSystem::CastingSource aeSource, bool abAttach, bool abFresh);
 };
 
-extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+extern TaskQueueInterface* TaskQueueInterface_pInstance;   // TaskQueueInterface::pInstance
 class ActorMagicCaster
 {
 public:
@@ -1918,7 +1920,7 @@ public:
 void ActorMagicCaster::SelectSpellImpl()
 {
     if (pCasterActor->GetWeaponMagicDrawn() && (!pCasterActor->QIsPlayer() || !DAT_1458d0898->QMenuMode())) {
-        DAT_145ac64f0->QueueAttachDetachCastingAudioVisuals(pCasterActor, eCastingSource, true, true);
+        TaskQueueInterface_pInstance->QueueAttachDetachCastingAudioVisuals(pCasterActor, eCastingSource, true, true);
     }
 }
 }   // namespace ns_ActorMagicCaster_SelectSpellImpl
@@ -1941,7 +1943,7 @@ public:
     void QueueAttachDetachCastingAudioVisuals(Actor* apActor, MagicSystem::CastingSource aeSource, bool abAttach, bool abFresh);
 };
 
-extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+extern TaskQueueInterface* TaskQueueInterface_pInstance;   // TaskQueueInterface::pInstance
 class BGSSaveLoadGame
 {
 public:
@@ -1951,7 +1953,7 @@ public:
     unsigned int iGlobalFlags;   // 0x360
 };
 
-extern BGSSaveLoadGame* DAT_145a73360;   // pSaveLoadGame
+extern BGSSaveLoadGame* pSaveLoadGame;   // pSaveLoadGame
 
 class ActorMagicCaster
 {
@@ -1967,8 +1969,8 @@ public:
 // src: PC_PDB_2019 0x140c53ec0
 void ActorMagicCaster::DeselectSpellImpl()
 {
-    if (!DAT_145a73360->IsGlobalFlagSet(0x2)) {
-        DAT_145ac64f0->QueueAttachDetachCastingAudioVisuals(pCasterActor, eCastingSource, false, true);
+    if (!pSaveLoadGame->IsGlobalFlagSet(0x2)) {
+        TaskQueueInterface_pInstance->QueueAttachDetachCastingAudioVisuals(pCasterActor, eCastingSource, false, true);
     } else {
         pCasterActor->HandleCastingAudioVisuals(eCastingSource, false, true);
     }
@@ -2017,7 +2019,7 @@ public:
 };
 }
 
-extern ReticuleController DAT_143786528;   // reticuleController
+extern ReticuleController reticuleController;   // reticuleController
 
 inline void ReticuleController::Remove(MagicSystem::CastingSource aeSource)
 {
@@ -2034,7 +2036,7 @@ inline void ReticuleController::Remove(MagicSystem::CastingSource aeSource)
 }
 
 class Actor;
-extern Actor* DAT_1459d6fd0;   // TESObjectREFR::pPlayerRefr
+extern Actor* TESObjectREFR_pPlayerRefr;   // TESObjectREFR::pPlayerRefr
 
 class ActorMagicCaster
 {
@@ -2051,11 +2053,11 @@ public:
 // src: PC_PDB_2019 0x140c53f30
 void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* apSpell)
 {
-    if (pCasterActor && pCasterActor == DAT_1459d6fd0) {
+    if (pCasterActor && pCasterActor == TESObjectREFR_pPlayerRefr) {
         if (apSpell && GetDelivery(apSpell) == MagicSystem::TARGET_LOCATION) {
-            DAT_143786528.Add(eCastingSource);
+            reticuleController.Add(eCastingSource);
         } else {
-            DAT_143786528.Remove(eCastingSource);
+            reticuleController.Remove(eCastingSource);
         }
     }
 }
@@ -3684,7 +3686,7 @@ public:
   CastingFlags uiFlags;
   void CheckAttachCastingArt();
 };
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern BSFixedString FixedStrings_strMagicLeft, FixedStrings_strMagicRight, FixedStrings_strMagicOther;
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
@@ -3729,7 +3731,7 @@ void ActorMagicCaster::CheckAttachCastingArt() {
     if (uiFlags.Test(2)) {
       SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(&graph);
       if (spCloneTask) {
-        IOManager_TryCancelTask(pIOManager_2, spCloneTask, 0);
+        IOManager_TryCancelTask(pIOManager, spCloneTask, 0);
         spCloneTask = 0;
       }
       BGSArtObjectCloneTask_Create(&spCloneTask, pWaitingForCastingArt);
@@ -3800,7 +3802,7 @@ void ActorMagicCaster::CheckAttachCastingArt() {
     SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(&graph);
     pWaitingForCastingArt = 0;
     if (spCloneTask)
-      IOManager_TryCancelTask(pIOManager_2, spCloneTask, 0);
+      IOManager_TryCancelTask(pIOManager, spCloneTask, 0);
     spCloneTask = 0;
   }
 }

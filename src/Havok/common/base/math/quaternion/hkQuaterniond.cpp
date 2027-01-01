@@ -911,7 +911,7 @@ void setQuaterniondFlippedRotation(hkQuaterniond& rotation, hkVector4dParameter 
 
 // @f4 0x141aaf730  Havok/common/base/math/vector/hkVector4d.inl:381
 namespace ns_hkVector4d_getIndexOfMaxComponent_3 {
-extern "C" const unsigned char hkVector4Comparison_maskToLastIndex_2[16];
+extern "C" const unsigned char hkVector4Comparison_maskToLastIndex[16];
 extern "C" const __declspec(align(16)) __int64 hkVector4dComparison_maskToComparison_2[2];
 
 struct Quad4d
@@ -944,7 +944,7 @@ struct Cmp4d
         int yx = _mm_movemask_pd(m_mask.xy);
         int wz = _mm_movemask_pd(m_mask.zw);
         int xyzw = yx | (wz << 2);
-        return hkVector4Comparison_maskToLastIndex_2[xyzw];
+        return hkVector4Comparison_maskToLastIndex[xyzw];
     }
 };
 

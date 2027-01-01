@@ -65,14 +65,14 @@ void* getVtablehknpMotionPropertiesLibrary()
 
 // @f4 0x142b11570  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:67
 extern unsigned char hknpMotionPropertiesLibrary_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpMotionPropertiesLibraryClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpMotionPropertiesLibraryClass()
 {
-    hkClass_ctor(hknpMotionPropertiesLibraryClass, "hknpMotionPropertiesLibrary", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hknpMotionPropertiesLibrary_Members, 4, 0, 0, 0, 0);
+    hkClass_ctor(hknpMotionPropertiesLibraryClass, "hknpMotionPropertiesLibrary", hkReferencedObjectClass, 64, 0, 0, 0, 0, hknpMotionPropertiesLibrary_Members, 4, 0, 0, 0, 0);
 }
 
 // @f4 0x142b115e0  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:109

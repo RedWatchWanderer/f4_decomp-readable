@@ -1408,7 +1408,8 @@ namespace ns_BSImagespaceShaderMap_PostRender {
 extern unsigned tls_index;                  // thread-local storage index  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pContext;  // device context bound to this thread  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pCurContext;  // renderer context bound to this thread  // src: PDB 1.10.155
-extern void* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
 
 namespace BSGraphics
 {
@@ -1468,7 +1469,8 @@ class BSImagespaceShaderNoiseNormalmap;
 extern unsigned tls_index;                  // thread-local storage index  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pContext;  // device context bound to this thread  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pCurContext;  // renderer context bound to this thread  // src: PDB 1.10.155
-extern void* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
 
 namespace BSGraphics
 {

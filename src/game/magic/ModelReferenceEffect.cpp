@@ -1096,7 +1096,7 @@ public:
     bool TryCancelTask(IOTask* apTask, void* apUserData);
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 class Actor
 {
@@ -1318,7 +1318,7 @@ void ModelReferenceEffect::DetachImpl()
     ClearAnimationGraphManager();
 
     if (spCloneTask)
-        pIOManager_2->TryCancelTask(spCloneTask, 0);
+        pIOManager->TryCancelTask(spCloneTask, 0);
     spCloneTask = 0;
 
     if (spArtObject3D)

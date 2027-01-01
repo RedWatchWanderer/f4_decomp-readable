@@ -394,7 +394,8 @@ private:
 };
 }
 }
-extern "C" void* Scaleform_HeapPT_GlobalRoot;
+namespace Scaleform { namespace HeapPT { class HeapRoot; } }
+extern "C" Scaleform::HeapPT::HeapRoot* Scaleform_HeapPT_GlobalRoot;
 extern "C" void* imp_EnterCriticalSection;
 extern "C" void* imp_LeaveCriticalSection;
 
@@ -669,7 +670,8 @@ uint64_t AllocEngine::GetUsableSize(HeapSegment* seg)
 
 // @f4 0x1422f5040  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:957
 namespace ns_Scaleform_HeapPT_AllocEngine_GetUsableSize {
-extern void* Scaleform_HeapPT_GlobalPageTable;
+namespace Scaleform { namespace HeapPT { class PageTable; } }
+extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
 extern "C" unsigned long long Scaleform_HeapPT_AllocBitSet2_GetUsableSize(void*, const void*, const void*);
 struct Scaleform_HeapPT_AllocEngine { char pad[0x18]; unsigned long long MinAlignShift; };
 unsigned long long Measure(Scaleform_HeapPT_AllocEngine* self, unsigned long long ptr) {

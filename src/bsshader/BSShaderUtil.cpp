@@ -581,7 +581,7 @@ void BSShaderUtil_AccumulateSceneArray(SceneGroup *apCamera, SceneBatch *arScene
 namespace ns_BSShaderUtil_RenderScene {
 class NiCamera;
 extern uint8_t BSGraphics_gState;
-extern void* BSShaderManager_spCamera;
+extern NiCamera* BSShaderManager_spCamera;
 
 void BSGraphics_State_SetCameraData(void* locator, void* config, void* passThrough, float minValue, float maxValue);
 void BSShaderManager_SetCurrentAccumulator(void* target);

@@ -319,7 +319,7 @@ float ExtraDataList_GetHealthPerc(void*);
 int FormatTextBuffer(char*,size_t,const char*,...);
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 extern unsigned uAmmoWeightPrecision_uValue_str;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern TESForm* ObjectTypeSyringerAmmo_DO_pForm;
 extern FixedString PipboyInventoryData_DamageTypeKeySC,PipboyInventoryData_ItemCardWeightKeySC,PipboyInventoryData_ItemCardValueKeySC,PipboyInventoryData_ItemCardAccuracyKeySC,PipboyInventoryData_ItemCardRangeKeySC,PipboyInventoryData_ItemCardAttackSpeedKeySC,PipboyInventoryData_ItemCardRoFKeySC,PipboyInventoryData_ItemCardDamageKeySC,PipboyInventoryData_ItemCardHealthKeySC,PipboyInventoryData_ItemCardDefenseRatingKeySC,PipboyInventoryData_ItemCardChargeKeySC;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -396,7 +396,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             const Stack* stack=arItem.GetStackAt(aItemStackID);
             PipboyInventoryUtils_FillResistTypeInfo(&arItem, stack, &itemResistInfo, unitScale);
             bool isPAItem=Field<MagicItem>(form,0x210).Has(PowerArmor_GetArmorKeyword(),0);
-            bool actorInOrCraftingPowerArmor=PowerArmor_QActorInPowerArmor(pPlayer_2) || IsPowerArmorModMenuOpen();
+            bool actorInOrCraftingPowerArmor=PowerArmor_QActorInPowerArmor(pPlayer) || IsPowerArmorModMenuOpen();
             bool ignoreComparison=isPAItem!=actorInOrCraftingPowerArmor;
             BSScrapArray<Stat> previous;
             if (const auto_any_base& cur = contain(aComparisonItems.begin())) {} else
@@ -528,10 +528,10 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             }
             if (ammo) {
                 char text[260]="\0";
-                if (TESAmmo_GetReloadsWithAmmoRef(ammo) && Field<void*>(pPlayer_2,0xd80)) {
+                if (TESAmmo_GetReloadsWithAmmoRef(ammo) && Field<void*>(pPlayer,0xd80)) {
                     FormatTextBuffer(text,sizeof(text),"-");
                 } else {
-                    FormatTextBuffer(text,sizeof(text),"%u",TESObjectREFR_GetInventoryObjectCount(pPlayer_2,ammo));
+                    FormatTextBuffer(text,sizeof(text),"%u",TESObjectREFR_GetInventoryObjectCount(pPlayer,ammo));
                 }
                 Text(entryVal,text);
                 FixedString name;
@@ -670,7 +670,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             float itemWeight=TESWeightForm_GetFormWeight(form,itemInstance.data);
             if (!(itemWeight>0)) itemWeight=0;
             if (stack)
-                itemWeight=pPlayer_2->AdjustItemWeight(form,stack,itemWeight,0);
+                itemWeight=pPlayer->AdjustItemWeight(form,stack,itemWeight,0);
             float old=itemWeight;
             if (pcompareItem && pcompareItem->form) {
                 const Stack* pcompareStack=pcompareItem->GetStackAt(compareStackID);
@@ -678,7 +678,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 old=TESWeightForm_GetFormWeight(compareForm,pcompareItem->GetInstanceData(compareStackID));
                 if (!(old>0)) old=0;
                 if (pcompareStack)
-                    old=pPlayer_2->AdjustItemWeight(pcompareItem->form,pcompareStack,old,0);
+                    old=pPlayer->AdjustItemWeight(pcompareItem->form,pcompareStack,old,0);
             }
             float weightDiff=old-itemWeight; // Q14: difference computed before the value is set
             Number(entryVal,itemWeight);
@@ -714,7 +714,7 @@ extern float Actor_CalcArmorRating_BGSInventoryItem(const Actor *self, const BGS
 extern void BGSObjectInstance_ctor_TESForm(BGSObjectInstance *, TESForm *, TBO_InstanceData *);
 
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 class TBO_InstanceData {
 public:
@@ -854,7 +854,7 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
         BGSObjectInstance instance(object, 0);
         object->GetFilledSlots();
         BGSInventoryItem_IsEquipped_uint(pitem, stackID);
-        float rating = Actor_CalcArmorRating_BGSInventoryItem(pPlayer_2, *pitem, 0xFFFFFFFF);
+        float rating = Actor_CalcArmorRating_BGSInventoryItem(pPlayer, *pitem, 0xFFFFFFFF);
         int whole = (int)rating;
         storedDamage = (float)(whole + (rating - (float)whole >= 0.5f));
         storedValue = BGSInventoryItem_GetInventoryValue_uint(pitem, stackID, false);
@@ -881,7 +881,7 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
         BGSObjectInstance instance(object, 0);
         object->GetFilledSlots();
         BGSInventoryItem_IsEquipped_uint(pitem, stackID);
-        float rating = Actor_CalcArmorRating_BGSInventoryItem(pPlayer_2, *pitem, 0xFFFFFFFF);
+        float rating = Actor_CalcArmorRating_BGSInventoryItem(pPlayer, *pitem, 0xFFFFFFFF);
         int whole = (int)rating;
         newDamage = (float)(whole + (rating - (float)whole >= 0.5f));
         newValue = BGSInventoryItem_GetInventoryValue_uint(pitem, stackID, false);

@@ -754,7 +754,7 @@ public:
     void QuickRelease(MagicItem* apSpell, TESObjectREFR* apTarget, TESBoundObject* apObject);
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 void SendPerkEntryRun(BGSEntryPointFunctionDataActivateChoice* apData, TESObjectREFR* apTarget, TESObjectREFR* apOwner);
 
@@ -779,7 +779,7 @@ void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner
     if (pData->usFlags & 1) {
         SendPerkEntryRun(pData, pTarget, apPerkOwner);
         if (pData->pSpell && pTarget)
-            pPlayer_2->QuickRelease(pData->pSpell, pTarget, 0);
+            pPlayer->QuickRelease(pData->pSpell, pTarget, 0);
     } else {
         pArray->Add(pfunctionData);
     }

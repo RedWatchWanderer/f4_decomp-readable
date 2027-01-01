@@ -1115,7 +1115,7 @@ namespace TerminalMenuUtils
     extern BGSTerminal* TerminalMenuUtils_pTerminalObj;   // TerminalMenuUtils::pTerminalObj (src: PDB 1.10.155; no map name)
 }
 
-extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer (src: PDB 1.10.155; no map name)
+extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer (src: PDB 1.10.155; no map name)
 
 namespace HackingGame
 {
@@ -1181,7 +1181,7 @@ void TerminalMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
                         // The lambda of this function, written out as the closure the compiler generates (its captures and its
                         // call operator), because the checker binds only placeholders.
                         const HasKeyVisit hasKeyVisit = { bhasKey, plock };
-                        pPlayer_2->ForEachInventoryItem(hasKeyVisit, false);
+                        pPlayer->ForEachInventoryItem(hasKeyVisit, false);
 
                         if (bhasKey)
                             eNewMode = TMM_LOGIN;
@@ -1545,7 +1545,7 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const char* sTerminalPasswordRequired_uValue_str;
 extern Scaleform::GFx::Value HackingGame_TerminalMenuObj;
 extern BSString HackingGame_strGameBoard;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const char* sPlayTape_uValue_str;
 extern const char* sStopTape_uValue_str;
 extern BGSLocalizedString TerminalMenuUtils_holotapeMenuItemHandler;
@@ -1737,8 +1737,8 @@ void TerminalMenu::SetMode(Mode nextMode)
         unsigned short uniqueID = 0;
         BGSNote* tape = TerminalMenuUtils::GetCurrentHolotape(hcurrentHolotapeOriginalRef, uicurrentHolotapeBaseID, uniqueID);
         if (tape) {
-            if (tape->cType == BGSNote::kAudio && pPlayer_2->IsHolotapePlaying(tape)) {
-                TerminalMenuUtils_holotapeMenuItemHandler.SetString(pPlayer_2->PauseHolotape(tape) ? sStopTape_uValue_str : sPlayTape_uValue_str);
+            if (tape->cType == BGSNote::kAudio && pPlayer->IsHolotapePlaying(tape)) {
+                TerminalMenuUtils_holotapeMenuItemHandler.SetString(pPlayer->PauseHolotape(tape) ? sStopTape_uValue_str : sPlayTape_uValue_str);
                 nextMode = TMM_LIST;
             } else {
                 if (tape->cType == BGSNote::kProgram && TerminalMenuUtils_pTerminalObj)

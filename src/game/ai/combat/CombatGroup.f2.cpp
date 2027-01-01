@@ -1178,7 +1178,7 @@ public:
     Actor* FindClosestMemberToLocation(BGSWorldLocation const& arWorldLoc, Actor* apIgnoreMember, float afMaxDistance) const;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 static inline void ReleaseActor(Actor* apActor) throw()
 {
@@ -1207,7 +1207,7 @@ Actor* CombatGroup::FindClosestMemberToLocation(BGSWorldLocation const& arWorldL
             spmember.pObject = spmember.m_pObject;
             Actor* pMember = spmember.m_pObject;
             if (pMember) {
-            if (pMember != apIgnoreMember && pMember != pPlayer_2 && pMember->IsInActiveCombat()) {
+            if (pMember != apIgnoreMember && pMember != pPlayer && pMember->IsInActiveCombat()) {
                 BGSWorldLocation memberWorldLoc = pMember->GetWorldLocation();
                 float fDistance = arWorldLoc.GetDistanceSquared(memberWorldLoc);
                 if (fDistance < fclosestMemberRadiusSquared) {
@@ -1872,7 +1872,7 @@ private:
 
 // src: PDB 1.10.155 (pPlayer.m_pObject and CombatDialogueManager's singleton instance pointer)
 struct CombatDialogueManager;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* apHandle, NiPointer_Actor* apOut);
@@ -1903,7 +1903,7 @@ void CombatGroup::UpdateTargets()
                 Actor* closest;
                 if ((member != nullptr
                      && (closest = CombatGroup_FindClosestMemberToLocation(this, TESObjectREFR_GetWorldLocation(member, &result), nullptr, 1000000.0f)) != nullptr)
-                    || (closest = CombatGroup_FindClosestMemberToLocation(this, TESObjectREFR_GetWorldLocation(pPlayer_2, &targetLocation), nullptr,
+                    || (closest = CombatGroup_FindClosestMemberToLocation(this, TESObjectREFR_GetWorldLocation(pPlayer, &targetLocation), nullptr,
                                                 1000000.0f)) != nullptr) {
                     // A target detected or attacked at least once gets the engaged dialogue topic.
                     int nEngaged = -FLT_MAX != pcombatTarget->fLastDetectedTimeStamp.fTimeStamp

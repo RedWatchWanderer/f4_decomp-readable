@@ -1958,7 +1958,7 @@ struct VATSCommand
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 bool PlayerCamera_QCameraEquals(PlayerCamera* owner, uint32_t kind);
 void PlayerCamera_GetCameraTarget(PlayerCamera* owner, NiPointer_Actor* reference);
@@ -1983,7 +1983,7 @@ void GetCameraTargets(ObjectHandle* hrCameraTarget, layout::BSPointerHandle_TESO
         else
             *hrCameraTarget = ObjectHandle(BSTSingletonSDMBase_pinstanceS_VATS->spVATSTarget);
         if (!hrCameraTarget->value)
-            *hrCameraTarget = ObjectHandle(pPlayer_2);
+            *hrCameraTarget = ObjectHandle(pPlayer);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spcurrentVATSAction);
     } else if (bdialogueCam) {
         // Take a count on the current object, then build the handle from it.
@@ -1999,7 +1999,7 @@ void GetCameraTargets(ObjectHandle* hrCameraTarget, layout::BSPointerHandle_TESO
         }
     } else {
         uint32_t handle;
-        hrCameraTargetFurniture->iBits = *Actor_GetInteractionHandle(pPlayer_2, &handle);
+        hrCameraTargetFurniture->iBits = *Actor_GetInteractionHandle(pPlayer, &handle);
     }
     spcameraTarget.Release();
 }
@@ -5650,7 +5650,7 @@ class CFilter {
 class Actor;
 // The member call passes the actor first and the filter result address second.
 extern CFilter *Actor_GetCollisionFilter(const Actor *actor, CFilter *result);
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern const float fHk2BSScaleSC_CameraCaster;
 static const float fBS2HkScaleSC_CameraCaster = 1.0f / fHk2BSScaleSC_CameraCaster;
 extern SettingT<INISettingCollection> fCameraCollisionRigSphereRadius;
@@ -5674,7 +5674,7 @@ CameraCollisionRigImpl::CameraCollisionRigImpl() : QueryFilter(0), eSampleState(
                                                  QueryShapeBuffer, sizeof(QueryShapeBuffer));
     AdjustmentSpring.Reset();
     CFilter filter;
-    QueryFilter.value = (static_cast<unsigned>(Actor_GetCollisionFilter(pPlayer_2, &filter)->group) << 16) | 0x27;
+    QueryFilter.value = (static_cast<unsigned>(Actor_GetCollisionFilter(pPlayer, &filter)->group) << 16) | 0x27;
     for (int i = 0; i < 4; ++i) {
         for (int j = 0; j < 5; ++j) {
             SampleQueries[i][j].ullData = ~0ull;

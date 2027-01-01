@@ -1152,7 +1152,7 @@ struct IWICImagingFactory {
                                       unsigned int bufferSize, uint8_t* buffer, IWICBitmap** bitmap) = 0;
 };
 
-extern const GUID GUID_WICPixelFormat128bppRGBAFloat_2;  // GUID_WICPixelFormat128bppRGBAFloat // src: reasoned
+extern const GUID GUID_WICPixelFormat128bppRGBAFloat;  // GUID_WICPixelFormat128bppRGBAFloat // src: reasoned
 
 namespace DirectX {
 typedef __m128 XMVECTOR;
@@ -1281,7 +1281,7 @@ struct IWICImagingFactory {
                                       unsigned int bufferSize, uint8_t* buffer, IWICBitmap** bitmap) = 0;
 };
 
-extern const GUID GUID_WICPixelFormat128bppRGBAFloat_2;  // GUID_WICPixelFormat128bppRGBAFloat // src: reasoned
+extern const GUID GUID_WICPixelFormat128bppRGBAFloat;  // GUID_WICPixelFormat128bppRGBAFloat // src: reasoned
 
 namespace DirectX {
 typedef __m128 XMVECTOR;
@@ -1342,7 +1342,7 @@ long DirectX_ConvertFromWIC(const DirectX::Image& srcImage, const GUID& pfGUID, 
   if (hr < 0) return hr;
 
   int canConvert = 0;
-  hr = FC->CanConvert(pfGUID, GUID_WICPixelFormat128bppRGBAFloat_2, &canConvert);
+  hr = FC->CanConvert(pfGUID, GUID_WICPixelFormat128bppRGBAFloat, &canConvert);
   if (hr < 0 || !canConvert) return (long)0x8000FFFF;
 
   DirectX::ScratchImage temp;
@@ -1358,7 +1358,7 @@ long DirectX_ConvertFromWIC(const DirectX::Image& srcImage, const GUID& pfGUID, 
                                     srcImage.pixels, &source);
   if (hr < 0) return hr;
 
-  hr = FC->Initialize(source.Get(), GUID_WICPixelFormat128bppRGBAFloat_2, GetWICDither(filter), 0, threshold, 0);
+  hr = FC->Initialize(source.Get(), GUID_WICPixelFormat128bppRGBAFloat, GetWICDither(filter), 0, threshold, 0);
   if (hr < 0) return hr;
 
   hr = FC->CopyPixels(0, (unsigned int)timg->rowPitch, (unsigned int)timg->slicePitch, timg->pixels);
@@ -1430,7 +1430,7 @@ struct IWICImagingFactory {
                                       unsigned int bufferSize, uint8_t* buffer, IWICBitmap** bitmap) = 0;
 };
 
-extern const GUID GUID_WICPixelFormat128bppRGBAFloat_2;  // GUID_WICPixelFormat128bppRGBAFloat // src: reasoned
+extern const GUID GUID_WICPixelFormat128bppRGBAFloat;  // GUID_WICPixelFormat128bppRGBAFloat // src: reasoned
 
 namespace DirectX {
 typedef __m128 XMVECTOR;
@@ -1492,7 +1492,7 @@ long DirectX_ConvertToWIC(const DirectX::Image& srcImage, const GUID& targetGUID
   if (hr < 0) return hr;
 
   int canConvert = 0;
-  hr = FC->CanConvert(GUID_WICPixelFormat128bppRGBAFloat_2, targetGUID, &canConvert);
+  hr = FC->CanConvert(GUID_WICPixelFormat128bppRGBAFloat, targetGUID, &canConvert);
   if (hr < 0 || !canConvert) return (long)0x8000FFFF;
 
   DirectX::ScratchImage temp;
@@ -1518,7 +1518,7 @@ long DirectX_ConvertToWIC(const DirectX::Image& srcImage, const GUID& targetGUID
   }
 
   ScopedObject<IWICBitmap> source;
-  hr = pWIC->CreateBitmapFromMemory((unsigned int)timg->width, (unsigned int)timg->height, GUID_WICPixelFormat128bppRGBAFloat_2,
+  hr = pWIC->CreateBitmapFromMemory((unsigned int)timg->width, (unsigned int)timg->height, GUID_WICPixelFormat128bppRGBAFloat,
                                     (unsigned int)timg->rowPitch, (unsigned int)timg->slicePitch,
                                     timg->pixels, &source);
   if (hr < 0) return hr;

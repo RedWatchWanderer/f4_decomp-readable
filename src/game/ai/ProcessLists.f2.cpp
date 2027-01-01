@@ -661,7 +661,7 @@ struct ActorRelativeToPlayer_Entry
     float fDistance;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern unsigned int ActorRelativeToPlayer_uiFront;
 extern unsigned int ActorRelativeToPlayer_uiCount[];
 extern ActorRelativeToPlayer_Entry ActorRelativeToPlayer_ActorsA[][64];
@@ -675,9 +675,9 @@ namespace ActorRelativeToPlayer
 void ActorRelativeToPlayer::Add(Actor* apActor)
 {
     unsigned int uiCount = ActorRelativeToPlayer_uiCount[1 - ActorRelativeToPlayer_uiFront];
-    if (apActor && apActor != pPlayer_2 && uiCount < 64)
+    if (apActor && apActor != pPlayer && uiCount < 64)
     {
-        float fdist = apActor->GetDistanceSqFromReference(pPlayer_2, false, false, true);
+        float fdist = apActor->GetDistanceSqFromReference(pPlayer, false, false, true);
         ActorRelativeToPlayer_Entry* psrc = ActorRelativeToPlayer_ActorsA[1 - ActorRelativeToPlayer_uiFront];
         unsigned int I = 0;
         for (; I < uiCount; ++I, ++psrc)

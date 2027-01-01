@@ -520,18 +520,18 @@ uint64_t Actor_GetNPC(uint64_t);
 uint64_t PlayerCharacter_FreeTintingData(uint64_t, uint64_t);
 uint64_t BGSCharacterTint_Entries_CopyFrom(uint64_t, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pTargetNPC);
     if (!(value1 == 0)) {
         TESNPC_CopyMorphAndHeadDataFromNPC(arCopyTo, value1);
-        const uint64_t value3 = pPlayer_2;
+        const uint64_t value3 = pPlayer;
         const uint64_t callResult2 = Actor_GetNPC(value3);
         if (!(arCopyTo != callResult2)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
-            const uint64_t value6 = pPlayer_2;
+            const uint64_t value6 = pPlayer;
             if (!(value5 == 0)) {
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0xd00);
                 BGSCharacterTint_Entries_CopyFrom(value7, value5);
@@ -1394,7 +1394,8 @@ struct Handle {
 void* Actor_GetActorHandle(void* owner, Handle* handle);
 // Notify the manager that a slot's item changed.
 void TaskQueueInterface_QueueReplaceHeadPart(void* manager, void* reference, LocalItem* oldItem, LocalItem* newItem);
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct ItemList {
     LocalItem** data;   // 00
@@ -4177,7 +4178,7 @@ struct PlayerCharacterData
     BGSCharacterTint::Entries* pTintEntries;
 };
 
-extern PlayerCharacterData* volatile pPlayer_2;
+extern PlayerCharacterData* volatile pPlayer;
 
 class TESNPC
 {
@@ -4239,7 +4240,7 @@ void BGSChargenUtils::SetSkinToneColorIndex(unsigned int auiIndex)
 
     BGSCharacterTint::Entries* ptintingData;
     if (&rTargetActor == TESObjectREFR_pPlayerRefr)
-        ptintingData = pPlayer_2->pTintEntries;
+        ptintingData = pPlayer->pTintEntries;
     else
         ptintingData = pTargetNPC->pTintingData;
 
@@ -4251,7 +4252,7 @@ void BGSChargenUtils::SetSkinToneColorIndex(unsigned int auiIndex)
     if (&rTargetActor == TESObjectREFR_pPlayerRefr)
     {
         TESNPC* pNPC = pTargetNPC;
-        PlayerCharacterData* pPlayerData = pPlayer_2;
+        PlayerCharacterData* pPlayerData = pPlayer;
         pNPC->pTintingData ? BGSCharacterTint_Entries_CopyFrom(pPlayerData->pTintEntries, pNPC->pTintingData) : PlayerCharacter_FreeTintingData();
     }
 
@@ -4333,7 +4334,8 @@ struct BGSChargenUtils {
 };
 
 extern "C" {
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
 
 void BGSCharacterTint_Entries_CopyFrom(void* pDestination, void* pSource);
@@ -4829,7 +4831,7 @@ public:
     void SetTintingData(unsigned short, float, unsigned int);
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 struct BSTArray_BGSCharacterTint_Template_Entry_ptr {
     void* pBuffer;
@@ -4887,8 +4889,8 @@ void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIn
         }
     }
 
-    if (pPlayer_2->GetNPC() == pTargetNPC)
-        pPlayer_2->SetTintingData(entry->usUniqueID, afValue, uicolor);
+    if (pPlayer->GetNPC() == pTargetNPC)
+        pPlayer->SetTintingData(entry->usUniqueID, afValue, uicolor);
     pTargetNPC->SetTintingData(entry->usUniqueID, afValue, uicolor);
 
     ((::TESNPC *)pTargetNPC)->AddChange(0x800);
@@ -5444,7 +5446,7 @@ struct BGSChargenUtils
     float GetFaceExtraIntensity(uint32_t groupIndex, uint32_t entryIndex, bool includeTemp);
 };
 
-extern Object* pPlayer_2;
+extern Object* pPlayer;
 
 TESNPC* Actor_GetNPC(Object* actor);
 BGSCharacterTint_Entry* BGSCharacterTint_Entries_GetEntryByID(TintEntries* entries, uint16_t id);
@@ -5467,8 +5469,8 @@ float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEnt
                 TintEntries* pentries;
                 {
                     TESNPC* target = pTargetNPC;
-                    if (Actor_GetNPC(pPlayer_2) == target)
-                        pentries = pPlayer_2->unkD00;
+                    if (Actor_GetNPC(pPlayer) == target)
+                        pentries = pPlayer->unkD00;
                     else
                         pentries = target->pTintingData;
                 }
@@ -5709,7 +5711,7 @@ public:
     BGSCharacterTint::Entries* pTintingEntries;  // 0xD00
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class BGSChargenUtils
 {
@@ -5739,9 +5741,9 @@ unsigned int BGSChargenUtils::GetFaceExtraColorIndex(unsigned int aGroupIndex, u
             {
                 const Palette* pPalette = static_cast<const Palette*>(ptemplate);
                 unsigned int uiColor;
-                if (pPlayer_2->GetNPC() == pTargetNPC)
+                if (pPlayer->GetNPC() == pTargetNPC)
                 {
-                    const BGSCharacterTint::Entries* pPlayerTints = pPlayer_2->pTintingEntries;
+                    const BGSCharacterTint::Entries* pPlayerTints = pPlayer->pTintingEntries;
                     const BGSCharacterTint::Entry* pTint = pPlayerTints->GetEntryByID(pPalette->usUniqueID);
                     if (pTint)
                         uiColor = pTint->uiColor;
@@ -5820,7 +5822,8 @@ struct BGSChargenUtils {
 };
 
 extern GlobalMgr* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void TESNPC_SetTintingData(void* a, unsigned short b, float c, unsigned int d);
 extern void* Actor_GetNPC(void* mgr);
 extern void PlayerCharacter_SetTintingData(void* mgr, unsigned short b, float c, unsigned int d);
@@ -5837,10 +5840,10 @@ void BGSChargenUtils::Apply(unsigned int aGroupIndex, unsigned int aEntryIndex, 
                 float intensity = e->f;
                 unsigned int val = (it->flags & 2) ? 0 : it->unk30;
                 TESNPC_SetTintingData(pTargetNPC, n->usUniqueID, intensity, val);
-                if (Actor_GetNPC(pPlayer_2) == pTargetNPC) {
+                if (Actor_GetNPC(pPlayer) == pTargetNPC) {
                     SubItem* it2 = n->entries[aColorIndex].item;
                     unsigned int val2 = (it2->flags & 2) ? 0 : it2->unk30;
-                    PlayerCharacter_SetTintingData(pPlayer_2, n->usUniqueID, intensity, val2);
+                    PlayerCharacter_SetTintingData(pPlayer, n->usUniqueID, intensity, val2);
                 }
                 bNeedsCustomizationUpdate = 1;
             }
@@ -5879,7 +5882,7 @@ public:
 };
 class Actor { public: TESNPC* Actor_GetNPC() const; };
 class PlayerCharacter : public Actor { public: void PlayerCharacter_SetTintingData(unsigned short a, float b, unsigned int c); };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 class BGSChargenUtils {
 public:
   char pad0[0x60];
@@ -5894,8 +5897,8 @@ void BGSChargenUtils::BGSChargenUtils_ClearFaceExtras() {
   for (LocalBSTArray<Entry*>* a : FaceExtraEntriesA) {
     for (Entry* ptemplate : *a) {
       pTargetNPC->TESNPC_SetTintingData(ptemplate->id, 0.0f, 0xffffffff);
-      if (pPlayer_2->Actor_GetNPC() == pTargetNPC)
-        pPlayer_2->PlayerCharacter_SetTintingData(ptemplate->id, 0.0f, 0xffffffff);
+      if (pPlayer->Actor_GetNPC() == pTargetNPC)
+        pPlayer->PlayerCharacter_SetTintingData(ptemplate->id, 0.0f, 0xffffffff);
     }
   }
   pTargetNPC->AddChange(0x800);
@@ -5956,7 +5959,8 @@ struct TESNPC
     virtual void AddChange(int);
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void TESNPC_SetTintingData(void*, int, float, int);
 void* Actor_GetNPC(void*);
 void PlayerCharacter_SetTintingData(void*, int, float, int);
@@ -5970,9 +5974,9 @@ void BGSChargenUtils::RemoveTemporaryFaceExtra(unsigned int aCurrentGroupIndex)
         {
             BGSCharacterTint_Template_Entry* ptempTemplate = (BGSCharacterTint_Template_Entry*)(((void**)sub->m0)[(unsigned int)uiTempFaceExtra]);
             TESNPC_SetTintingData(pTargetNPC, ptempTemplate->usUniqueID, 0.0f, -1);
-            if (Actor_GetNPC(pPlayer_2) == pTargetNPC)
+            if (Actor_GetNPC(pPlayer) == pTargetNPC)
             {
-                PlayerCharacter_SetTintingData(pPlayer_2, ptempTemplate->usUniqueID, 0.0f, -1);
+                PlayerCharacter_SetTintingData(pPlayer, ptempTemplate->usUniqueID, 0.0f, -1);
             }
             pTargetNPC->AddChange(0x800);
             bNeedsCustomizationUpdate = 1;
@@ -6403,7 +6407,7 @@ struct PlayerCharacter {
   void *tintEntries;
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern void BGSCharacterTint_Entries_CopyFrom(void *, void *);
 extern void BGSCharacterTint_Entries_Clear(void *);
 extern void TESNPC_GetFacialBoneRegionTransform(TESNPC const *self, unsigned int auiRegionID, void *arTransform);
@@ -6450,7 +6454,7 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
     arData.uiFeatureIndex = BGSChargenUtils_GetHeadPartIndex(this, BGSHeadPart::HeadPartFacialHair);
     break;
   case UNDO_DETAILS: {
-    void *ptintingData = &rTargetActor == TESObjectREFR_pPlayerRefr ? pPlayer_2->tintEntries : pTargetNPC->pTintingData;
+    void *ptintingData = &rTargetActor == TESObjectREFR_pPlayerRefr ? pPlayer->tintEntries : pTargetNPC->pTintingData;
     if (ptintingData)
       BGSCharacterTint_Entries_CopyFrom(&arData.kTintEntries, ptintingData);
     else
@@ -6557,7 +6561,7 @@ struct Scratch {
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern char BSTScatterTableKernel_deadbeef_uint_float;
@@ -6667,7 +6671,7 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
         BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->lock.Lock();
         TESNPC_FreeTintingData(pTargetNPC, 0);
         if (&rTargetActor == TESObjectREFR_pPlayerRefr) {
-            PlayerCharacter_FreeTintingData(pPlayer_2);
+            PlayerCharacter_FreeTintingData(pPlayer);
         }
         uint32_t uicolor = 0xFFFFFFFF;
         for (Entry* entry : arData.kTintEntries) {
@@ -6676,7 +6680,7 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
             }
             TESNPC_SetTintingData(pTargetNPC, entry->index, entry->weight * 0.01f, uicolor);
             if (&rTargetActor == TESObjectREFR_pPlayerRefr) {
-                PlayerCharacter_SetTintingData(pPlayer_2, entry->index, entry->weight * 0.01f, uicolor);
+                PlayerCharacter_SetTintingData(pPlayer, entry->index, entry->weight * 0.01f, uicolor);
             }
         }
         BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->lock.Unlock();
@@ -6731,17 +6735,17 @@ void TESNPC_CopyMorphAndHeadDataFromNPC();
 char* Actor_GetNPC(char*);
 char* PlayerCharacter_FreeTintingData(char*, char*);
 char* BGSCharacterTint_Entries_CopyFrom(char*, char*);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* CopyNPCFaceData(char* arCopyTo)
 {
     TESNPC_CopyMorphAndHeadDataFromNPC();
-    char* value2 = pPlayer_2;
+    char* value2 = pPlayer;
     char* result3 = Actor_GetNPC(value2);
     if (arCopyTo == result3) {
         char* value4 = *reinterpret_cast<char**>((arCopyTo + 0x300));
-        char* value5 = pPlayer_2;
+        char* value5 = pPlayer;
         if (value4 != 0) {
             char* value6 = *reinterpret_cast<char**>((value5 + 0xD00));
             return BGSCharacterTint_Entries_CopyFrom(value6, value4);
@@ -6793,7 +6797,7 @@ public:
 uint64_t PlayerCharacter_FreeTintingData(uint64_t, uint64_t);
 uint64_t BGSCharacterTint_Entries_CopyFrom(uint64_t, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint8_t CopyNPCFaceDataToActor(uint64_t arCopyTo, uint64_t apNPCToCopyFrom)
 {
@@ -6801,11 +6805,11 @@ uint8_t CopyNPCFaceDataToActor(uint64_t arCopyTo, uint64_t apNPCToCopyFrom)
     if (!(callResult131 == 0)) {
         if (!(apNPCToCopyFrom == 0)) {
             TESNPC_CopyMorphAndHeadDataFromNPC(callResult131, apNPCToCopyFrom);
-            const uint64_t value421 = pPlayer_2;
+            const uint64_t value421 = pPlayer;
             const uint64_t callResult491 = Actor_GetNPC(value421);
             if (!(callResult131 != callResult491)) {
                 const uint64_t value591 = *reinterpret_cast<const uint64_t*>(callResult131 + 0x300);
-                const uint64_t value661 = pPlayer_2;
+                const uint64_t value661 = pPlayer;
                 if (!(value591 == 0)) {
                     const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value661 + 0xd00);
                     BGSCharacterTint_Entries_CopyFrom(value781, value591);

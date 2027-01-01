@@ -27,7 +27,7 @@ extern "C" int uiBigRumbleMonitorID;
 extern "C" int uiBigRumbleID;
 extern "C" int uiSmallRumbleID;
 extern "C" int uiSidechainMonitorID;
-extern "C" uint8_t bInitialized_2;
+extern "C" uint8_t bInitialized;
 extern "C" char smallAmp;
 extern "C" char bigAmp;
 extern "C" char SidechainMR;
@@ -52,7 +52,7 @@ extern "C" void BGSAudioMonitors_InitSDM()
     uiSidechainMonitorID = v3;
     void** vtbl6 = *reinterpret_cast<void***>(rplatform);
     reinterpret_cast<void(*)(void*, char*, int)>(vtbl6[11])(rplatform, &SidechainMR, v3);
-    bInitialized_2 = 1;
+    bInitialized = 1;
 }
 }   // namespace ns_BGSAudioMonitors_InitSDM
 
@@ -77,7 +77,7 @@ struct ResourceRegistry
     }
 };
 
-extern bool bInitialized_2;
+extern bool bInitialized;
 extern bool bAudioRumbleEnabled_uValue_str;
 extern uint32_t uiSmallRumbleMonitorID;
 extern uint32_t uiBigRumbleMonitorID;
@@ -88,7 +88,7 @@ ResourceRegistry* BSAudioManager_QPlatformInstance();
 
 void BGSAudioMonitors_KillSDM()
 {
-    if (bInitialized_2)
+    if (bInitialized)
     {
         BSAudioManager_QInstance();
         ResourceRegistry* rplatform = BSAudioManager_QPlatformInstance();
@@ -98,14 +98,14 @@ void BGSAudioMonitors_KillSDM()
             rplatform->Update(uiBigRumbleMonitorID);
         }
         rplatform->Update(uiSidechainMonitorID);
-        bInitialized_2 = false;
+        bInitialized = false;
     }
 }
 }   // namespace ns_BGSAudioMonitors_KillSDM
 
 // @f4 0x1408323b0  shared/audio/BGSAudioMonitors.cpp:93
 namespace ns_BGSAudioMonitors_Update {
-extern bool bInitialized_2;
+extern bool bInitialized;
 extern bool bAudioRumbleEnabled_uValue_str;
 extern float fAudioRumbleSmallExponent_uValue_str;
 extern float fAudioRumbleBigExponent_uValue_str;
@@ -120,7 +120,7 @@ void BGSAudio_UpdateSidechainCompression(float volume);
 
 // Applies the faded volumes for the two categories and the master volume.
 void BGSAudioMonitors_Update(float afExponentAdjustment) {
-    if (bInitialized_2) {
+    if (bInitialized) {
         if (bAudioRumbleEnabled_uValue_str) {
             float fsmallAdjust = fAudioRumbleSmallExponent_uValue_str + afExponentAdjustment;
             if (!(fsmallAdjust > 0.01f)) {

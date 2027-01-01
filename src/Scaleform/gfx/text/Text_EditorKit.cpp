@@ -367,7 +367,8 @@ void Scaleform_GFx_Text_EditorKit_dtor(EditorKit* apThis)
 
 // @f4 0x1423ecb40
 namespace ns_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct RestrictParams {
     void* RestrictRanges_Ranges_Data_Data;
@@ -695,7 +696,8 @@ void* Scaleform_GFx_Text_EditorKit_scalar_deleting_dtor(void* apThis, unsigned i
 // @f4 0x1423ecfe0
 namespace ns_Scaleform_Render_Text_EditorKitBase_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_Text_EditorKitBase_vftable;
 
 struct EditorKitBase {

@@ -316,7 +316,7 @@ static inline bool TestFlagBit(const unsigned int& auiFlags, unsigned int auiBit
     return ((auiFlags >> auiBit) & 1) != 0;
 }
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
 bool TESObjectREFR_ActivateRef(TESObjectREFR* apRef, TESObjectREFR* apActivator, TESBoundObject* apObject, int aiCount, bool abA, bool abB, bool abC);
@@ -406,8 +406,8 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
         if (AsActor(sptarget) && !bkill) {
             if (!AsActor(sptarget))
                 return true;
-            if (sptarget == pPlayer_2 && pPlayer_2->IsSleepingorResting() && !(pPlayer_2->ucPlayerFlags & 8)) {
-                pPlayer_2->InterruptSleep();
+            if (sptarget == pPlayer && pPlayer->IsSleepingorResting() && !(pPlayer->ucPlayerFlags & 8)) {
+                pPlayer->InterruptSleep();
                 goto fail;
             }
             ObjectstoAcquire* pAcquire = pAcquireObject;
@@ -428,7 +428,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
                     hTarget = BSUntypedPointerHandle_21_5_hNull;
                 return true;
             }
-            if (sptarget == pPlayer_2)
+            if (sptarget == pPlayer)
                 return true;
             AddToProcedureIndexRunning(apActor, 2);
             goto fail;
@@ -453,8 +453,8 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
         apActor->pCurrentProcess->AddToProcedureIndexRunning(apActor, 2);
         return true;
     }
-    if (sptarget == pPlayer_2 && pPlayer_2->IsSleepingorResting() && !(pPlayer_2->ucPlayerFlags & 8)) {
-        pPlayer_2->InterruptSleep();
+    if (sptarget == pPlayer && pPlayer->IsSleepingorResting() && !(pPlayer->ucPlayerFlags & 8)) {
+        pPlayer->InterruptSleep();
     fail:
         return false;
     }

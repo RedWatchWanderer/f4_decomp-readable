@@ -79,7 +79,7 @@ public:
   NiCamera *camera;
 };
 extern PlayerCameraData *Main_spWorldRoot;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern const unsigned EyeTrackingService_uiInvalidEyeHandleC;
 struct ReferenceMethods {
   void *beforeGet3D[139];
@@ -126,19 +126,19 @@ public:
 BSEventNotifyControl HandlePlayerPerspectiveSwitchForEyeTracking::ProcessEvent(
     const FirstThirdPersonSwitch::Event &arEvent,
     BSTEventSource<FirstThirdPersonSwitch::Event> *) throw() {
-  if (pPlayer_2) {
-    AIProcess *process = pPlayer_2->pCurrentProcess;
-    ResetEyes(process, pPlayer_2);
+  if (pPlayer) {
+    AIProcess *process = pPlayer->pCurrentProcess;
+    ResetEyes(process, pPlayer);
     NiPointer<NiAVObject> spCamera(Main_spWorldRoot->camera);
     NiPointer<NiAVObject> sp3rdPersonEye;
-    BGSHeadPart *pheadpart = TESNPC_GetHeadPart_2(Actor_GetNPC(pPlayer_2), 2);
+    BGSHeadPart *pheadpart = TESNPC_GetHeadPart_2(Actor_GetNPC(pPlayer), 2);
     if (pheadpart)
       sp3rdPersonEye =
-          BSUtilities_GetObjectByName(ReferenceMethods::Get3D(pPlayer_2, false),
+          BSUtilities_GetObjectByName(ReferenceMethods::Get3D(pPlayer, false),
                         pheadpart->cFormEditorID, true, true);
     if (!arEvent.perspective) {
       EyeTrackingService_ChangePlayersEye(spCamera, sp3rdPersonEye);
-      ObjectRefHandle handle = pPlayer_2->hDialogueItemTarget;
+      ObjectRefHandle handle = pPlayer->hDialogueItemTarget;
       NiPointer<TESObjectREFR> spdialogueTarget;
       BSPointerHandleManagerInterface<
           TESObjectREFR, HandleManager>::GetSmartPointer(handle,

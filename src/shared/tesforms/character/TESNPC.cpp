@@ -2414,7 +2414,7 @@ int32_t BGSRelationship_GetRelationshipLevel(Relationship* relationship);
 ActorBase* Actor_GetNPC(Actor* actor);
 
 // The player.
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 struct RelationshipArray : BSTArrayHeapAllocator, BSTArrayBase {
     Relationship** begin()
@@ -2546,7 +2546,7 @@ void TESNPC::TESNPC_MakeFriendIntoEnemyofPlayer()
             Relationship* relationship = *it;
             if (relationship && BGSRelationship_GetRelationshipLevel(relationship) <= 3) {
                 RelationshipOwner* owner = relationship->pNPC2;
-                owner->BGSRelationship_SetRelationshipLevel_TESNPC(Actor_GetNPC(pPlayer_2), BGSRelationship::FOE);
+                owner->BGSRelationship_SetRelationshipLevel_TESNPC(Actor_GetNPC(pPlayer), BGSRelationship::FOE);
             }
         }
     }
@@ -2610,7 +2610,7 @@ public:
     NiPoint3 pos;
 };
 
-extern PlayerPosHolder* pPlayer_2;
+extern PlayerPosHolder* pPlayer;
 
 class TESRace {
 public:
@@ -2648,7 +2648,7 @@ BSEventNotifyControl TESNPC::ProcessEvent(const MenuOpenCloseEvent& arEvent, BST
     (void)__formal;
     if (arEvent.MenuName == InterfaceStrings::QContainerMenu() && !arEvent.bOpening) {
         if (pFormRace && pFormRace->pCloseLootSound) {
-            BGSAudio::PlayOneShot(pFormRace->pCloseLootSound, 0, &pPlayer_2->pos, nullptr);
+            BGSAudio::PlayOneShot(pFormRace->pCloseLootSound, 0, &pPlayer->pos, nullptr);
         }
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.UnregisterSink(this);
     }
@@ -4242,7 +4242,7 @@ float TESNPC::GetSexFaceOffset()
 
 // @f4 0x1405b4fb0  shared/tesforms/character/TESNPC.cpp:2211
 namespace ns_TESNPC_GetHeadPart {
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 uint32_t TESActorBase_GetSex(void);
 uint64_t TESRace_GetDefaultHeadPart(int64_t a1, int a2, int a3);
 
@@ -4264,7 +4264,7 @@ uint64_t TESNPC_GetHeadPart(int64_t self, int aeType)
         }
         i = i + 1;
     } while (u4 == 0);
-    if ((*(int64_t *)&((fields::TESNPC *)self)->pOriginalRace != 0) && (self != *(int64_t*)(pPlayer_2 + 0xe0))) {
+    if ((*(int64_t *)&((fields::TESNPC *)self)->pOriginalRace != 0) && (self != *(int64_t*)(pPlayer + 0xe0))) {
         u2 = *(uint64_t *)&((fields::TESNPC *)self)->pFormRace;
         u3 = TESActorBase_GetSex();
         return TESRace_GetDefaultHeadPart(u2, u3, aeType);
@@ -5117,7 +5117,7 @@ private:
 };
 
 class PlayerCharacter : public Actor {};
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 class TESNPC {
 public:
@@ -5132,13 +5132,13 @@ COMMAND_REFUSAL_TYPE TESNPC::CalculateDoFavor(Actor* apActor, bool, TESObjectREF
         Actor* targetActor = static_cast<Actor*>(apItemActivated);
         const FIGHT_REACTION efight = apActor->GetFactionFightReaction(targetActor);
         if (efight == kAlly || efight == kFriend) {
-            apActor->pCurrentProcess->ProcessGreet(apActor, kFavor, kFavorRefusal, pPlayer_2,
+            apActor->pCurrentProcess->ProcessGreet(apActor, kFavor, kFavorRefusal, pPlayer,
                                                           nullptr, false, false, true, false);
             apActor->pCurrentProcess->SetPCapLineFired(false);
             return COMMAND_REFUSAL_ANY;
         }
         if (targetActor->GetCrimeTrackingFaction() && afMoralityMult > 0.0f) {
-            apActor->pCurrentProcess->ProcessGreet(apActor, kFavor, kFavorMoralRefusal, pPlayer_2,
+            apActor->pCurrentProcess->ProcessGreet(apActor, kFavor, kFavorMoralRefusal, pPlayer,
                                                           nullptr, false, false, true, false);
             return COMMAND_REFUSAL_MORAL;
         }
@@ -5535,7 +5535,7 @@ public:
 };
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern bool bDisableGearedUp_uValue_str;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class TESActorBase {
 public:
@@ -5602,7 +5602,7 @@ void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
     if (pextra && pextra->GetDismemberedLimb(BGSBodyPartDefs::LIMB_HEAD_1))
       return;
   }
-  if (aspBipedAnim.pPtr != pPlayer_2->GetBiped(true).pPtr)
+  if (aspBipedAnim.pPtr != pPlayer->GetBiped(true).pPtr)
     apRef->FixDisplayedHeadParts(0, false, true);
 }
 }   // namespace ns_TESNPC_InitParts
@@ -8917,16 +8917,16 @@ public:
     TESRace* pCharacterGenRace;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BSTDefaultScatterTable<const TESNPC*, BSTArray<BGSHeadPart*>*> TESNPC_AlternateHeadPartListMap_at_8;
 
 // src: PC_PDB_2019 0x1405c0110
 bool TESNPC::QUsingAlternateHeadPartList() const
 {
-    if (formID == 7 && pPlayer_2) {
+    if (formID == 7 && pPlayer) {
         BSTArray<BGSHeadPart*>* parray = 0;
-        TESNPC_AlternateHeadPartListMap_at_8.GetAt(pPlayer_2->GetNPC(), parray);
-        const TESRace* race = pPlayer_2->pCharacterGenRace;
+        TESNPC_AlternateHeadPartListMap_at_8.GetAt(pPlayer->GetNPC(), parray);
+        const TESRace* race = pPlayer->pCharacterGenRace;
         return race && race != pRace && parray;
     }
     return pOriginalRace && pOriginalRace != pRace;
@@ -9602,7 +9602,7 @@ class TESLevItem : public TESBoundObject, public TESLeveledList {};
 
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class TBO_InstanceData {
 public:
@@ -9683,7 +9683,7 @@ void ModForcedInventory(TESNPC::InstanceData& arData, const BGSMod::Property::Mo
             case BGSMod::Property::OP_ADD:
                 if (pform->ucFormType == FORM_TYPE_LVLI) {
                     BSScrapArray<CALCED_OBJECT> calcobjA(16);
-                    const uint16_t level = pPlayer_2->GetLevel();
+                    const uint16_t level = pPlayer->GetLevel();
                     static_cast<TESLevItem*>(pform)->CalculateCurrentFormList(
                         level, 1, calcobjA, DEFAULT, true, nullptr, nullptr);
                     for (const auto& calced : calcobjA) {
@@ -13917,7 +13917,7 @@ public:
     TESNPC* GetNPC() const;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 struct MakeFriendanEnemyofPlayerfunctor
 {
@@ -13926,7 +13926,7 @@ struct MakeFriendanEnemyofPlayerfunctor
         if (apRelationship && apRelationship->GetRelationshipLevel() <= 3)
         {
             TESNPC* pNPC = apRelationship->pNPC2;
-            BGSRelationship::SetRelationshipLevel(pNPC, pPlayer_2->GetNPC(), (BGSRelationship::RELATIONSHIP_LEVEL)6);
+            BGSRelationship::SetRelationshipLevel(pNPC, pPlayer->GetNPC(), (BGSRelationship::RELATIONSHIP_LEVEL)6);
         }
         return BSContainer::Continue;
     }
@@ -20348,7 +20348,8 @@ public:
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 static inline void AddItem(ScrapArray* arr, TESNPC* npc)
 {
@@ -20376,7 +20377,7 @@ int Collector::AddNpcsToListFunctor_operator_call(TESNPC* apForm)
 {
     if (*(void**)(apForm + 0x1b8) == pRace && apForm->GetSex() == eSex) {
         if (!bCheckFlag || ((uint8_t)(*(uint32_t*)(apForm + 0x70) >> 2) & 1)) {
-            if (apForm != *(TESNPC**)((uint8_t*)pPlayer_2 + 0xe0)) {
+            if (apForm != *(TESNPC**)((uint8_t*)pPlayer + 0xe0)) {
                 AddItem(rOutA, apForm);
             }
         }
@@ -20453,13 +20454,14 @@ namespace ns_MakeFriendanEnemyofPlayerfunctor_operator_call {
 extern "C" int BGSRelationship_GetRelationshipLevel(void* self);
 extern "C" void* Actor_GetNPC(void* self);
 extern "C" void BGSRelationship_SetRelationshipLevel_TESNPC(void* self, void* a, int b);
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int MakeFriendanEnemyofPlayerfunctor_operator_call(void* self, BGSRelationship* apRel)
 {
     if (apRel != nullptr) {
         if (BGSRelationship_GetRelationshipLevel(apRel) <= 3) {
-            void* global = pPlayer_2;
+            void* global = pPlayer;
             void* field = apRel->pNPC2;
             void* result = Actor_GetNPC(global);
             BGSRelationship_SetRelationshipLevel_TESNPC(field, result, BGSRelationship::FOE);

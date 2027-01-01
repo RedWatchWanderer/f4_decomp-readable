@@ -33,7 +33,7 @@ class BGSDynamicPersistenceManager {
     bool DemoteReference(TESObjectREFR *, TESForm *, bool);
 };
 extern BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
@@ -165,7 +165,7 @@ void BGSLargeRefData::DemoteLargeRefsForCell(TESObjectCELL *apCell) {
             // Q14: Preserve the lookup key while removal takes the cell key by reference.
             lookupKey = uicellkey;
             RemoveTask(CellPromoteTaskMap.kernel, uicellkey);
-            pIOManager_2->CancelTask(task.ptr, apCell);
+            pIOManager->CancelTask(task.ptr, apCell);
         }
         OverlapArray *pdataarray = 0;
         if (CellOverlappingRefMap.GetAt(lookupKey, pdataarray) && pdataarray) {

@@ -44,7 +44,7 @@ enum DXGI_FORMAT
     DXGI_FORMAT_BC7_UNORM_SRGB = 99
 };
 
-extern const GUID GUID_WICPixelFormat128bppRGBAFloat_2;
+extern const GUID GUID_WICPixelFormat128bppRGBAFloat;
 
 namespace DirectX
 {
@@ -217,7 +217,7 @@ long GenerateMipMaps(const Image& baseImage, unsigned long filter, size_t levels
                     return 0x80004003;
 
                 ScratchImage tMipChain;
-                hr = _GenerateMipMapsUsingWIC(*timg, filter, levels, GUID_WICPixelFormat128bppRGBAFloat_2, tMipChain, 0);
+                hr = _GenerateMipMapsUsingWIC(*timg, filter, levels, GUID_WICPixelFormat128bppRGBAFloat, tMipChain, 0);
                 if (hr < 0)
                     return hr;
 
@@ -257,7 +257,7 @@ struct _GUID
 };
 typedef _GUID GUID;
 
-extern const GUID GUID_WICPixelFormat128bppRGBAFloat_2;   // GUID_WICPixelFormat128bppRGBAFloat
+extern const GUID GUID_WICPixelFormat128bppRGBAFloat;   // GUID_WICPixelFormat128bppRGBAFloat
 
 namespace DirectX
 {
@@ -425,7 +425,7 @@ long GenerateMipMaps(const Image* srcImages, size_t nimages, const TexMetadata& 
                     if (!timg)
                         return static_cast<long>(0x80004003);
 
-                    hr = _GenerateMipMapsUsingWIC(*timg, filter, levels, GUID_WICPixelFormat128bppRGBAFloat_2, tMipChain, item);
+                    hr = _GenerateMipMapsUsingWIC(*timg, filter, levels, GUID_WICPixelFormat128bppRGBAFloat, tMipChain, item);
                     if (hr < 0)
                         return hr;
                 }
@@ -982,10 +982,10 @@ struct IWICImagingFactory
 };
 
 extern const GUID GUID_WICPixelFormatDontCare;   // GUID_WICPixelFormatUndefined
-extern const GUID GUID_WICPixelFormat24bppBGR_2;   // GUID_WICPixelFormat24bppBGR
-extern const GUID GUID_WICPixelFormat32bppBGRA_2;   // GUID_WICPixelFormat32bppBGRA
-extern const GUID GUID_WICPixelFormat128bppRGBFloat_2;   // GUID_WICPixelFormat128bppRGBFloat
-extern const GUID GUID_WICPixelFormat128bppRGBAFloat_2;   // GUID_WICPixelFormat128bppRGBAFloat
+extern const GUID GUID_WICPixelFormat24bppBGR;   // GUID_WICPixelFormat24bppBGR
+extern const GUID GUID_WICPixelFormat32bppBGRA;   // GUID_WICPixelFormat32bppBGRA
+extern const GUID GUID_WICPixelFormat128bppRGBFloat;   // GUID_WICPixelFormat128bppRGBFloat
+extern const GUID GUID_WICPixelFormat128bppRGBAFloat;   // GUID_WICPixelFormat128bppRGBAFloat
 extern const GUID GUID_e8eda601_3d48_431a_ab44_69059be88bbe;   // IID_IWICPixelFormatInfo
 
 template <class T>
@@ -1099,21 +1099,21 @@ long _ResizeSeparateColorAndAlpha(IWICImagingFactory* pWIC, IWICBitmap* original
             if (bitsPerPixel <= 32)
             {
                 colorBytesInPixel = colorBytesPerPixel = 3;
-                colorPixelFormat = GUID_WICPixelFormat24bppBGR_2;
+                colorPixelFormat = GUID_WICPixelFormat24bppBGR;
 
                 colorWithAlphaBytesPerPixel = 4;
-                colorWithAlphaPixelFormat = GUID_WICPixelFormat32bppBGRA_2;
+                colorWithAlphaPixelFormat = GUID_WICPixelFormat32bppBGRA;
             }
             else
             {
                 {
                     colorBytesInPixel = 12;
                     colorBytesPerPixel = 16;
-                    colorPixelFormat = GUID_WICPixelFormat128bppRGBFloat_2;
+                    colorPixelFormat = GUID_WICPixelFormat128bppRGBFloat;
                 }
 
                 colorWithAlphaBytesPerPixel = 16;
-                colorWithAlphaPixelFormat = GUID_WICPixelFormat128bppRGBAFloat_2;
+                colorWithAlphaPixelFormat = GUID_WICPixelFormat128bppRGBAFloat;
             }
         }
     }

@@ -508,7 +508,7 @@ public:
     virtual float GetActorValue(ActorValueInfo *);
   } values;
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 extern TBO_InstanceData *ExtraDataList_GetInstanceData(const ExtraDataList *);
 extern unsigned InventoryUserUIUtils_GetNumDamagePositions();
@@ -545,7 +545,7 @@ void FillResistTypeInfo(const BGSInventoryItem &arItem, const BGSInventoryItem::
     data = armor->methods->getData(armor);
   BGSObjectInstance instance(armor, data);
   float farmorRating = -1;
-  Actor *player = pPlayer_2;
+  Actor *player = pPlayer;
   ActorValueInfo *perks = BSTSingletonImplicit_ActorValue_QInstance().pARMOR_PERKS;
   float fArmorPerks = player->values.GetActorValue(perks);
   if (fArmorPerks == 0)
@@ -563,7 +563,7 @@ void FillResistTypeInfo(const BGSInventoryItem &arItem, const BGSInventoryItem::
   float raw = ((data ? data->usRating : armor->usRating) + fconditionArmorBonus) * fArmorPerks;
   float rounded = static_cast<float>(static_cast<int>(raw));
   farmorRating = rounded - raw >= 0 ? rounded : rounded + 1;
-  BGSEntryPoint_HandleEntryPoint(0x55, pPlayer_2, &instance, &farmorRating);
+  BGSEntryPoint_HandleEntryPoint(0x55, pPlayer, &instance, &farmorRating);
   if ((farmorRating < 0 ? -farmorRating : farmorRating) > 0.0001f) {
     unsigned key = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(*BSTSingletonImplicit_ActorValue_QInstance().pDAMAGE_RESISTANCE);
     unsigned index = ~0u;

@@ -182,7 +182,7 @@ public:
 };
 
 extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 class IMultiActivateUser;
 class MultiActivateManager {
@@ -220,7 +220,7 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
         unsigned __int64 newlinePos = BSStrrchr(aData.TextStr, '\n');
         if (newlinePos != (unsigned __int64)-1)
           aData.TextStr.Set(aData.TextStr.c_str() + 1 + newlinePos, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_ACTIVATE_LABEL, pPlayer_2, &pickRefInstance, &aData.TextStr);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_ACTIVATE_LABEL, pPlayer, &pickRefInstance, &aData.TextStr);
         aData.spCallbackObj = this;
       } else if (uiIndex < ActivateChoiceListA.size()) {
         aData.TextStr.Set(ActivateChoiceListA[uiIndex]->ButtonLabel.QString(), 0);

@@ -312,7 +312,8 @@ struct hkProcess {
 };
 
 extern "C" {
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 int hkServerProcessHandler_findProcessByTag(hkServerProcessHandler* handler, uint32_t tag);
 void* hkProcessFactory_createProcess_int(void* global, uint32_t tag, void* field);
 void hkCommandRouter_registerProcess(void* state, void* object);
@@ -1094,7 +1095,8 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }   // namespace ns_hkArrayBase_hkProcessContext_copyFromArray
 
 // @f4 0x141a78300  Havok/common/visualize/hkServerProcessHandler.h:50
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 void hkProcessFactory_getProcessId(void*);
 
 void hkServerProcessHandler_getProcessId()
@@ -1103,7 +1105,8 @@ void hkServerProcessHandler_getProcessId()
 }
 
 // @f4 0x141a78310  Havok/common/visualize/hkServerProcessHandler.h:51
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 void hkProcessFactory_getProcessName(void*);
 
 void hkServerProcessHandler_getProcessName()

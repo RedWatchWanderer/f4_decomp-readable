@@ -568,7 +568,7 @@ void BSGFxObject_make_unique_ptr_WorkshopMenu(std::unique_ptr<WorkshopMenu::FXWo
 
 extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern const char* sLanguage_uValue_str;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern bool Workshop_bMenuModeFlag;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
@@ -660,7 +660,7 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
     Workshop_RegisterForBuildableAreaEvent(this);
     Workshop_RegisterForPickRefChangeEvent(this);
     Workshop_RegisterForPlacementStatusEvent(this);
-    pPlayer_2->kPickRefEvents.RegisterSink(this);
+    pPlayer->kPickRefEvents.RegisterSink(this);
 
     Workshop_bMenuModeFlag = false;
     UIUtils::PlayMenuSound("UIWorkshopModeEnter");
@@ -674,7 +674,7 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
     BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->RegisterForUserEventEnabled(this);
 
-    if (Actor* pcommandedWNPC = pPlayer_2->GetActorDoingPlayerCommand())
+    if (Actor* pcommandedWNPC = pPlayer->GetActorDoingPlayerCommand())
         pcommandedWNPC->SetCommandState(false, false);
 
     LastHappinessBarData_firstTime = true;
@@ -975,7 +975,7 @@ extern BSFixedString strWorkshopMenu3D;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern bool bWorkshopAutoSaveOnExit_uValue_str;
 extern BGSSaveLoadManager *pSaveLoadManager;
 extern ImageSpaceManagerData *ImageSpaceManager_pInstance;
@@ -1042,14 +1042,14 @@ WorkshopMenu::~WorkshopMenu() {
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     _3DModelManager.str3DRendererName = BSFixedString_QEmptyString_empty;
-    pPlayer_2->PickRefUpdateEventSource.UnregisterSink(static_cast<BSTEventSink<PickRefUpdateEvent> *>(this));
+    pPlayer->PickRefUpdateEventSource.UnregisterSink(static_cast<BSTEventSink<PickRefUpdateEvent> *>(this));
     Workshop_UnregisterForBuildableAreaEvent(static_cast<BSTEventSink<Workshop::BuildableAreaEvent> *>(this));
     Workshop_UnregisterForPickRefChangeEvent(static_cast<BSTEventSink<PickRefUpdateEvent> *>(this));
     Workshop_UnregisterForPlacementStatusEvent(static_cast<BSTEventSink<Workshop::PlacementStatusEvent> *>(this));
-    if (bWorkshopAutoSaveOnExit_uValue_str && pPlayer_2->GetDifficultyLevel() != 6)
+    if (bWorkshopAutoSaveOnExit_uValue_str && pPlayer->GetDifficultyLevel() != 6)
         pSaveLoadManager->QueueSaveLoadTask(static_cast<BGSSaveLoadManager::QUEUED_TASK>(::BGSSaveLoadManager::QUEUED_AUTO_SAVE));
     UIUtils::PlayMenuSound("UIWorkshopModeExit");
-    Actor *pcommandedWNPC = pPlayer_2->GetActorDoingPlayerCommand();
+    Actor *pcommandedWNPC = pPlayer->GetActorDoingPlayerCommand();
     if (pcommandedWNPC)
         pcommandedWNPC->SetCommandState(false, false);
     ImageSpaceManager_pInstance->pEffects->pMotionBlur->bDisabled = bMotionBlurActive;
@@ -1457,7 +1457,7 @@ namespace InterfaceStrings {
 // The player.  src: PC_PDB_2019 (class name)
 class PlayerCharacter;
 // The player singleton.  src: reasoned
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // The conditions of a form.  src: PC_PDB_2019 (class name)
 class TESCondition {
@@ -1869,9 +1869,9 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
                     if (!Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow + 1, uicolumn)) {
                         unsigned int available;
                         if ((!Workshop::GetAvailableCount(available, Workshop_uiCurrentRow, uiselectedIndexOffset) ? 0 : available) == 0 || (pnode && pnode->pRecipe && Workshop::GetStoredItemCount(*pnode->pForm) == 0
-                            && !pnode->pRecipe->conditions.IsTrue(reinterpret_cast<TESObjectREFR*>(pPlayer_2),
-                                reinterpret_cast<TESObjectREFR*>(pPlayer_2)))) {
-                            Workshop::ContextData workshopContext(*pPlayer_2);
+                            && !pnode->pRecipe->conditions.IsTrue(reinterpret_cast<TESObjectREFR*>(pPlayer),
+                                reinterpret_cast<TESObjectREFR*>(pPlayer)))) {
+                            Workshop::ContextData workshopContext(*pPlayer);
                             if (Workshop::QNewItemMode() && !Workshop::IsPlacementItemWire()) {
                                 Workshop::ToggleEditMode(workshopContext);
                             }
@@ -2304,7 +2304,7 @@ struct BSTInterpolator {
 extern uint16_t Workshop_uiCurrentRow;
 extern uint64_t appTimer_uiLastTime;
 extern const char* pAnimVarNames[4];
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint8_t Workshop_bMenuModeFlag;
 extern uint32_t Workshop_hPlacementItem;
@@ -2367,7 +2367,7 @@ void WorkshopMenu::DPadDown() {
     }
 
     {
-        Workshop::ContextData context(*pPlayer_2);
+        Workshop::ContextData context(*pPlayer);
         if (Workshop::QNewItemMode()) {
             Workshop::ToggleEditMode(context);
         } else if (Workshop::HasActiveEditItem()) {
@@ -4780,7 +4780,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 // The player.
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 namespace Workshop {
 // src: f4decomp_symbols.json (Workshop::HasActiveEditItem)
@@ -4800,7 +4800,7 @@ bool Workshop::CanNavigate()
 {
     NiPointer<TESObjectREFR> splast;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hLastPlacedSplineMarker, splast);
-    return !splast && (!HasActiveEditItem() || QNewItemMode()) && !pPlayer_2->GetActorDoingPlayerCommand();
+    return !splast && (!HasActiveEditItem() || QNewItemMode()) && !pPlayer->GetActorDoingPlayerCommand();
 }
 }   // namespace ns_Workshop_CanNavigate
 
@@ -4914,7 +4914,7 @@ public:
 };
 
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class BGSPerk : public TESForm, public TESFullName, public TESDescription, public TESIcon
 {
@@ -4970,7 +4970,7 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
     if (pFirstRank) {
         perkInfo.SetString(pFirstRank->GetFullName());
         tmpVal.SetMember("perkName", perkInfo);
-        tmpVal.SetMember("perkLocked", Scaleform::GFx::Value(pPlayer_2->GetPerkRank(apPerk) == 0));
+        tmpVal.SetMember("perkLocked", Scaleform::GFx::Value(pPlayer->GetPerkRank(apPerk) == 0));
         tmpVal.SetMember("perkID", Scaleform::GFx::Value(static_cast<int>(pFirstRank->iFormID)));
         tmpVal.SetMember("swfName", Scaleform::GFx::Value(apPerk->SWFFile.QString()));
 

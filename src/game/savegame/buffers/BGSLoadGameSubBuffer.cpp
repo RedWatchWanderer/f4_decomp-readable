@@ -320,7 +320,8 @@ void TESObjectREFR_SaveAnimation(void* target, void* buffer);
 void BGSLoadGameSubBuffer_CopyBuffer(void* self, void* buffer);
 bool BGSSaveLoadManager_GetMinorVersion(void* mgr);
 void SaveGameWarning_char(void* log, const char* name, uint32_t id);
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 {

@@ -674,7 +674,8 @@ struct FontPackParams
 };
 
 extern unsigned char Scaleform_GFx_FontGlyphPacker_vftable[];
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_RefCountImpl_AddRef(void*);
 void* Scaleform_Render_RectPacker_ctor(void*);
 void* Scaleform_Render_Rasterizer_ctor(void*, void*);

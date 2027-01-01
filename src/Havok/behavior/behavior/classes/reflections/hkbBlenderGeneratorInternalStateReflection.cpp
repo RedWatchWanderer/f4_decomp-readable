@@ -95,14 +95,14 @@ void* hkbBlenderGeneratorInternalState_operator_new_hkbBlenderGeneratorInternalS
 
 // @f4 0x142af9d90  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:66
 extern unsigned char hkbBlenderGeneratorInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBlenderGeneratorInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbBlenderGeneratorInternalStateClass()
 {
-    hkClass_ctor(hkbBlenderGeneratorInternalStateClass, "hkbBlenderGeneratorInternalState", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hkbBlenderGeneratorInternalStateClass_Members, 8, 0, 0, 0, 0);
+    hkClass_ctor(hkbBlenderGeneratorInternalStateClass, "hkbBlenderGeneratorInternalState", hkReferencedObjectClass, 64, 0, 0, 0, 0, hkbBlenderGeneratorInternalStateClass_Members, 8, 0, 0, 0, 0);
 }
 
 // @f4 0x142af9e00  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:108

@@ -77,13 +77,14 @@ bool BGSTESNPCBindings_lambda_4b841932_operator_call(void* context, Entry** aHan
 }   // namespace ns_BGSTESNPCBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413f4120  game/script/bindings/BGSTESNPCBindings.cpp:32
-extern void* tes_2;
+class TES;
+extern TES* tes;
 
 uint16_t TES_GetDeadCount(void*, void*);
 
 uint32_t GameScript_mem_ActorBase_GetDeadCount(void*, void*, void* apSelf)
 {
-    return TES_GetDeadCount(tes_2, apSelf);
+    return TES_GetDeadCount(tes, apSelf);
 }
 
 // @f4 0x1413f4150  game/script/bindings/BGSTESNPCBindings.cpp:44

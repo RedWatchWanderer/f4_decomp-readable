@@ -339,7 +339,8 @@ BSWaterShaderMaterial* BSWaterShaderMaterial::BSWaterShaderMaterial_Create()
 }   // namespace ns_BSWaterShaderMaterial_Create
 
 // @f4 0x14288a5a0  bsshader/shaders/BSWaterShaderMaterial.cpp:93
-extern void* BSWaterShaderMaterial_pWaterDefault;
+class BSWaterShaderMaterial;
+extern BSWaterShaderMaterial* BSWaterShaderMaterial_pWaterDefault;
 
 void* BSWaterShaderMaterial_GetDefault()
 {
@@ -379,7 +380,8 @@ void BSWaterShaderMaterial_CreateDefault()
 
 // @f4 0x14288a620  bsshader/shaders/BSWaterShaderMaterial.cpp:40
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
-extern void* BSWaterShaderMaterial_pWaterDefault;
+class BSWaterShaderMaterial;
+extern BSWaterShaderMaterial* BSWaterShaderMaterial_pWaterDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
 
 void BSWaterShaderMaterial_DestroyDefault()

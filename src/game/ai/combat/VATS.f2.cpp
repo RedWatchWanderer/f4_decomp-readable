@@ -397,7 +397,7 @@ public:
   ActorValueInfo *health, *actionPoints;
 };
 extern ActorValue &GetActorValues() throw();
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern bool HandleEntryPoint(int, Actor *, ...) throw();
@@ -607,16 +607,16 @@ VATS::ProcessEvent(const TESDeathEvent &arEvent,
           bFirstAttackFired = true;
         }
         float fawardAPChance = 0;
-        Actor *player = pPlayer_2;
+        Actor *player = pPlayer;
         BGSObjectInstanceT<TESObjectWEAP> weapon =
             player->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         if (!weapon.pObject)
           static_cast<BGSObjectInstance &>(weapon) = player->GetUnarmedWeapon();
-        HandleEntryPoint(107, pPlayer_2, &weapon, &pPlayer_2,
+        HandleEntryPoint(107, pPlayer, &weapon, &pPlayer,
                          &fawardAPChance);
         const float chance = fawardAPChance;
         if (chance > 0 && RandomFloat0To1() <= chance) {
-          ActorValueOwner &owner = pPlayer_2->values;
+          ActorValueOwner &owner = pPlayer->values;
           ActorValueInfo *current = GetActorValues().actionPoints;
           ActorValueInfo *permanent = GetActorValues().actionPoints;
           ActorValueInfo *restore = GetActorValues().actionPoints;
@@ -625,7 +625,7 @@ VATS::ProcessEvent(const TESDeathEvent &arEvent,
                                       owner.GetActorValue(*current));
 
           float ffillCriticalCharge = 0;
-          HandleEntryPoint(BGSEntryPoint::SET_VATS_CRIT_FILL_ON_AP_REWARD, pPlayer_2, &ffillCriticalCharge);
+          HandleEntryPoint(BGSEntryPoint::SET_VATS_CRIT_FILL_ON_AP_REWARD, pPlayer, &ffillCriticalCharge);
           if (ffillCriticalCharge > 0)
             IncreaseCriticalCharge_float(0, true);
         }
@@ -981,16 +981,16 @@ public:
     unsigned int uiMaxVATSCriticalCount; // +0xd50
 };
 
-extern PlayerCharacter* pPlayer_2; // PlayerCharacter::GetSingleton()
+extern PlayerCharacter* pPlayer; // PlayerCharacter::GetSingleton()
 extern const float fVATSCriticalChargeLimit_uValue_str;     // 1.0f
 
 void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
 {
-    float fnewCharge = afCritAdjust + pPlayer_2->fVATSCriticalCharge;
+    float fnewCharge = afCritAdjust + pPlayer->fVATSCriticalCharge;
     if (fnewCharge >= fVATSCriticalChargeLimit_uValue_str)
     {
-        unsigned int uicurrCritCount = pPlayer_2->uiVATSCriticalCount;
-        unsigned int uimaxCritCount = pPlayer_2->uiMaxVATSCriticalCount;
+        unsigned int uicurrCritCount = pPlayer->uiVATSCriticalCount;
+        unsigned int uimaxCritCount = pPlayer->uiMaxVATSCriticalCount;
         if (uimaxCritCount && uicurrCritCount < uimaxCritCount)
         {
             while (fnewCharge > fVATSCriticalChargeLimit_uValue_str && uicurrCritCount < uimaxCritCount)
@@ -998,19 +998,19 @@ void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
                 ++uicurrCritCount;
                 fnewCharge -= fVATSCriticalChargeLimit_uValue_str;
                 float fextraCritChance = 0.0f;
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModCriticalChargeOnSneakHit, pPlayer_2, &fextraCritChance);
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModCriticalChargeOnSneakHit, pPlayer, &fextraCritChance);
                 const float fChance = fextraCritChance;
                 if (!(BSRandom::Float0To1() > fChance))
                     fnewCharge += fVATSCriticalChargeLimit_uValue_str;
             }
             if (abFillBar && fnewCharge >= fVATSCriticalChargeLimit_uValue_str)
                 ++uicurrCritCount;
-            pPlayer_2->SetVATSCriticalCount(uimaxCritCount < uicurrCritCount ? uimaxCritCount : uicurrCritCount);
+            pPlayer->SetVATSCriticalCount(uimaxCritCount < uicurrCritCount ? uimaxCritCount : uicurrCritCount);
         }
     }
     if (abFillBar)
         fnewCharge = fVATSCriticalChargeLimit_uValue_str;
-    pPlayer_2->SetVATSCriticalCharge(fVATSCriticalChargeLimit_uValue_str < fnewCharge ? fVATSCriticalChargeLimit_uValue_str : fnewCharge);
+    pPlayer->SetVATSCriticalCharge(fVATSCriticalChargeLimit_uValue_str < fnewCharge ? fVATSCriticalChargeLimit_uValue_str : fnewCharge);
 }
 }   // namespace ns_IncreaseCriticalCharge_float
 
@@ -1025,7 +1025,7 @@ struct PlayerCharacter
 };
 
 extern float fVATSCriticalChargeLimit_uValue_str;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 void PlayerCharacter_SetVATSCriticalCharge(PlayerCharacter* state, float value);
 void PlayerCharacter_SetVATSCriticalCount(PlayerCharacter* state, uint32_t index);
@@ -1034,27 +1034,27 @@ float BSRandom_Float0To1();
 
 void SpendCriticalCharge()
 {
-    PlayerCharacter* state = pPlayer_2;
+    PlayerCharacter* state = pPlayer;
     if (state->fVATSCriticalCharge >= fVATSCriticalChargeLimit_uValue_str)
-        PlayerCharacter_SetVATSCriticalCharge(pPlayer_2, 0.0f);
+        PlayerCharacter_SetVATSCriticalCharge(pPlayer, 0.0f);
     else
     {
-        uint32_t index = pPlayer_2->uiVATSCriticalCount;
+        uint32_t index = pPlayer->uiVATSCriticalCount;
         if (index != 0)
-            PlayerCharacter_SetVATSCriticalCount(pPlayer_2, index - 1);
+            PlayerCharacter_SetVATSCriticalCount(pPlayer, index - 1);
     }
 
     float fextraCritChance = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRIT_FILL_CHANCE_ON_USE, pPlayer_2, &fextraCritChance);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRIT_FILL_CHANCE_ON_USE, pPlayer, &fextraCritChance);
     float value = fextraCritChance;
     if (BSRandom_Float0To1() > value)
         return;
 
-    float acc = fVATSCriticalChargeLimit_uValue_str + pPlayer_2->fVATSCriticalCharge;
+    float acc = fVATSCriticalChargeLimit_uValue_str + pPlayer->fVATSCriticalCharge;
     if (acc >= fVATSCriticalChargeLimit_uValue_str)
     {
-        uint32_t index = pPlayer_2->uiVATSCriticalCount;
-        uint32_t limit = pPlayer_2->uiMaxVATSCriticalCount;
+        uint32_t index = pPlayer->uiVATSCriticalCount;
+        uint32_t limit = pPlayer->uiMaxVATSCriticalCount;
         if (limit != 0 && index < limit)
         {
             while (acc > fVATSCriticalChargeLimit_uValue_str)
@@ -1064,7 +1064,7 @@ void SpendCriticalCharge()
                 ++index;
                 acc -= fVATSCriticalChargeLimit_uValue_str;
                 float sampleSlot = 0.0f;
-                BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRIT_FILL_CHANCE_ON_BANK, pPlayer_2, &sampleSlot);
+                BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRIT_FILL_CHANCE_ON_BANK, pPlayer, &sampleSlot);
                 float sample = sampleSlot;
                 if (BSRandom_Float0To1() > sample)
                 {
@@ -1074,14 +1074,14 @@ void SpendCriticalCharge()
             }
             if (limit < index)
                 index = limit;
-            PlayerCharacter_SetVATSCriticalCount(pPlayer_2, index);
+            PlayerCharacter_SetVATSCriticalCount(pPlayer, index);
         }
     }
 
     float result = fVATSCriticalChargeLimit_uValue_str;
     if (result >= acc)
         result = acc;
-    PlayerCharacter_SetVATSCriticalCharge(pPlayer_2, result);
+    PlayerCharacter_SetVATSCriticalCharge(pPlayer, result);
 }
 }   // namespace ns_SpendCriticalCharge
 
@@ -1365,7 +1365,7 @@ namespace BSContainer
 }
 
 // src: reasoned name (the player character)
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 
 namespace
 {
@@ -1395,7 +1395,7 @@ BSContainer::ForEachResult IdentifyNearestCombatantFunctor::operator()(CombatGro
             if (spactor)
             {
                 // Squared distance from the player to this member.
-                __m128 vDelta = _mm_sub_ps(_mm_load_ps(&pPlayer_2->location.x),
+                __m128 vDelta = _mm_sub_ps(_mm_load_ps(&pPlayer->location.x),
                                            _mm_load_ps(&spactor->location.x));
                 // Q14: the difference is also kept as four floats; without that copy the frame shrinks and the
                 // squaring is scheduled differently.

@@ -696,7 +696,7 @@ __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 void SendHUDMessage_RefreshMeters();
 BSTEventSource<HoursPassed::Event>* HoursPassed_QEventSource();
 extern UIThreadState* appMain;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const int iDefaultWaitHours_uValue_str;
 extern float appTimer_fDelta;
@@ -762,13 +762,13 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
         if (bResting && menuObject.IsObject() && !bPauseUpdate) {
             fElapsedRestingSecs += appTimer_fDelta;
             if (fElapsedRestingSecs >= 1.0f) {
-                pPlayer_2->PlayerSleep();
+                pPlayer->PlayerSleep();
 
                 Scaleform::GFx::Value ihours;
                 menuObject.GetMember("hours", &ihours);
 
                 const int secondsPerHour = 3600;
-                const int hoursRemaining = (pPlayer_2->uiSleepSeconds + secondsPerHour - 1) /
+                const int hoursRemaining = (pPlayer->uiSleepSeconds + secondsPerHour - 1) /
                                            secondsPerHour;
                 if (hoursRemaining == 0) {
                     ScopedMemoryContext context(MemoryContext::kSleepWait);
@@ -806,7 +806,7 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
         break;
     case kHide:
         if (bResting) {
-            pPlayer_2->InterruptSleep();
+            pPlayer->InterruptSleep();
             UIUtils::PlayMenuSound(InterfaceStrings::QSoundMenuCancel().QString());
         }
         SendHUDMessage_RefreshMeters();
@@ -877,7 +877,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern __declspec(thread) unsigned int etMemContextS;
 
 inline MemoryManager& MemoryManager::GetSingleton() {
@@ -915,7 +915,7 @@ void SleepWaitMenu::ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR> ahFur
     ScopedMemoryContext memoryContext(0x42);
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!ui->GetMenuOpen(InterfaceStrings::QSleepWaitMenu())) {
-        if (pPlayer_2->CanPassTime(0, true, false)) {
+        if (pPlayer->CanPassTime(0, true, false)) {
             ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (!ui->GetMenuOpen(InterfaceStrings::QWorkshopMenu())) {
                 SleepWaitRequest* pparams = new SleepWaitRequest(ahFurnitureRef, abSleeping);
@@ -1005,7 +1005,7 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class SleepWaitMenu {
     void OnAccept();
@@ -1027,10 +1027,10 @@ void SleepWaitMenu::OnAccept() {
         MenuObj.GetMember("hours", &ihours);
         if (bSleeping) {
             MenuObj.Invoke("FadeInBackgroundRect");
-            pPlayer_2->pCurrentProcess->SetPlayerBed(hFurnitureRef);
-            pPlayer_2->Sleep(ihours.GetInt());
+            pPlayer->pCurrentProcess->SetPlayerBed(hFurnitureRef);
+            pPlayer->Sleep(ihours.GetInt());
         } else {
-            pPlayer_2->Wait(ihours.GetInt());
+            pPlayer->Wait(ihours.GetInt());
         }
         Scaleform::GFx::Value bwaiting(true);
         MenuObj.Invoke("SetWaiting", nullptr, &bwaiting, 1);

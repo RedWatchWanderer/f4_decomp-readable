@@ -361,7 +361,7 @@ extern const float DEG_TO_RAD_ActorMover;
 extern const float fSmallAngleS_ActorMover;
 extern float BSPathingRequest_fDefaultActorRadiusC;
 extern float fAvoidPreferredTriangleMultiplierSC_uValue_str;
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 
 class PlayerCharacter : public Actor
 {
@@ -369,7 +369,7 @@ public:
     bool IsActorFollowingPlayer(Actor* apActor);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 unsigned char Actor_GetTraversalFlags(const Actor* apActor);
 bool Actor_AvoidsRoads(const Actor* apActor);
@@ -456,9 +456,9 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     aspRequest->fFloatHeight = Actor_GetFloatHeight(apActor);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hlockDataActor;
     Actor_GetActorHandle(apActor, &hlockDataActor);
-    bool bFollowing = pPlayer_2->IsActorFollowingPlayer(apActor);
+    bool bFollowing = pPlayer->IsActorFollowingPlayer(apActor);
     if (bFollowing)
-        hlockDataActor.iBits = hPlayer_2;
+        hlockDataActor.iBits = hPlayer;
     BSTSmartPointer<PathingLockData, BSTSmartPointerIntrusiveRefCount> spLock(new PathingLockData(ActorHandleValue(hlockDataActor), !bFollowing));
     aspRequest->SetActorLockData(spLock);
     unsigned char ucBit = ~static_cast<unsigned char>(apActor->pRace->uiRaceFlags >> 20); aspRequest->uiFlags = (aspRequest->uiFlags & ~4u) | (((ucBit & 1) | 2) << 2);
@@ -468,5 +468,5 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
         aspRequest->usPathFlags &= 0xfff7;
     }
     if (pprocess && !AIProcess_GetAvoidPlayer(pprocess))
-        aspRequest->SetActorAvoidanceParametersIgnoreOneActor(pPlayer_2->iFormID);
+        aspRequest->SetActorAvoidanceParametersIgnoreOneActor(pPlayer->iFormID);
 }

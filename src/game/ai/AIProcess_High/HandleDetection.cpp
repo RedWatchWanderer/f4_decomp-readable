@@ -70,7 +70,7 @@ public:
   bool bRunDetection;
 };
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern CombatManager *BSTSingletonSDMBase_pinstanceS_CombatManager;
 
 struct ActorMethods {
@@ -255,7 +255,7 @@ bool HandleDetection(ActorKnowledge *apKnowledge) {
     else if (CheckShouldArrest(spowner, sptarget)) {
       if (sptarget->pCurrentProcess)
         SetEndAlarm(sptarget->pCurrentProcess, false);
-      InitiateAlarm(spowner, 0, 0, false, pPlayer_2);
+      InitiateAlarm(spowner, 0, 0, false, pPlayer);
       continueDetection = false;
     } else if (CheckShouldAggro(spowner, sptarget) &&
                EnterCombat(spowner->pCurrentProcess, spowner, sptarget, 0))

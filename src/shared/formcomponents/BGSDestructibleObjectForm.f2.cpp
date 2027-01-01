@@ -1133,7 +1133,7 @@ __forceinline bool GetSmartPointer(const BSPointerHandle<TESObjectREFR>& arHandl
 
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern TES* tes_2;
+extern TES* tes;
 extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
@@ -1160,7 +1160,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                 }
                 apRef->v088(0, 0);
                 pSaveLoadGame->SetThreadAllowChanges(bAllow);
-                tes_2->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
+                tes->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
                 if (apRef->Get3D())
                 {
                     NiAVObject* pav = apRef->Get3D();

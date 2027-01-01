@@ -59,7 +59,8 @@ void *getVtableBSAlignBoneModifier()
 }   // namespace ns_getVtableBSAlignBoneModifier
 
 // @f4 0x142b05e10  Havok/behavior/custom/classes/reflections/BSAlignBoneModifierReflection.cpp:193
-extern void* BSAlignBoneModifierCONTEXTEnum;
+class hkClassEnum;
+extern hkClassEnum* BSAlignBoneModifierCONTEXTEnum;
 extern void* BSAlignBoneModifier_Members_0_m_enum;
 
 void* init_BSAlignBoneModifier_Members()

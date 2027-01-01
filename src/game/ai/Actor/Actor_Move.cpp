@@ -184,7 +184,7 @@ extern void BSAnimationGraphManager_ForEachAnimationGraph_lambda_f6b56162(BSAnim
 
 extern Actor* TESObjectREFR_pPlayerRefr;                   // PlayerCharacter singleton
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
-extern TES* tes_2;
+extern TES* tes;
 extern BGSFootIkRaycastInterfaceDB* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 extern __m128 vHk2BSScaleSC_Actor;                   // Havok to world scale
 extern __m128 vBS2HkScaleSC_Actor;                   // world to Havok scale
@@ -457,10 +457,10 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                         Actor_SetHeading_float(self, md.Angle.z);
                     bool bhit = false;
                     BGSFootIkRaycastInterfaceDB_GetCastResults(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB, *self, bhit);
-                    if (!tes_2->pInteriorCell && !pcon->GetBit8() && !bhit && self->pParentCell &&
+                    if (!tes->pInteriorCell && !pcon->GetBit8() && !bhit && self->pParentCell &&
                         TESObjectCELL_GetHideLand_NiPoint3A(self->pParentCell, pos) < 2) {
                         float fheight = 0.0f;
-                        TES_GetLandHeight(tes_2, pos, fheight);
+                        TES_GetLandHeight(tes, pos, fheight);
                         if (fheight - pos.z > 4096.0f) {
                             pos.z = fheight;
                             AV(self)->SetPosition(pos, true);

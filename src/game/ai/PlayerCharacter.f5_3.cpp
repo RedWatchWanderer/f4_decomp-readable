@@ -290,9 +290,9 @@ extern float HALF_CELL_WIDTH_FLOAT;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 extern MoviePlayer* pMoviePlayer;
-extern TES* tes_2;
+extern TES* tes;
 extern GameState* pSaveLoadGame;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern float DEG_180_PlayerCharacter;
 extern float DEG_360_PlayerCharacter;
 extern ShadowSceneNode* BSShaderManager_St;
@@ -439,21 +439,21 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     AIProcess_ClearCachedPathingLocation(pCurrentProcess);
     TESObjectREFR_SetParentCell(this, apCell);
     if (apCell->IsInterior()) {
-        TES_LoadInterior(tes_2, apCell, &realPos);
+        TES_LoadInterior(tes, apCell, &realPos);
     } else {
-        TES_SetWorldSpace(tes_2, apCell->pWorldSpace, true);
-        TES_LeaveInterior(tes_2, &realPos);
+        TES_SetWorldSpace(tes, apCell->pWorldSpace, true);
+        TES_LeaveInterior(tes, &realPos);
     }
     if (abResetWeather)
         Sky_SetFastTravel(Sky_GetInstance(), true);
     TESObjectREFR_SetParentCell(this, 0);
     TESObjectCELL_AddReference_TESObjectCELL_Reference(apCell, this, false);
     if (TESObjectREFR_GetWorldSpace(this)) {
-        TES_RemoveAllGrass(tes_2);
-        TES_LoadAllGrass(tes_2);
+        TES_RemoveAllGrass(tes);
+        TES_LoadAllGrass(tes);
     }
     if (!pSaveLoadGame->QLoading())
-        IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
+        IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_VERY_LOW);
 
     float fAngleZ = aAngle.z;
     float fAngleX = aAngle.x;
@@ -540,7 +540,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     PlayerCamera_UpdateCameraRigidBodyPos(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     if (bmovieSequencePlaying)
         MoviePlayer_WaitForSequenceToEnd(pMoviePlayer);
-    TES_SetupTemporaryParticleCache(tes_2);
+    TES_SetupTemporaryParticleCache(tes);
     if (apCell->QAllowsFollowers() && !TESObjectCELL_PlayerFollowersCantWarpHere(apCell)) {
         TESWorldSpace* pWorldSpace = 0;
         PlayerCharacter* pPlayer = pPlayer_2;

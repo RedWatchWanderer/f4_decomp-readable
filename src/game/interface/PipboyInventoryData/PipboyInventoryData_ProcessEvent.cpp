@@ -35,7 +35,7 @@ namespace ActorValueEvents
 
 bool HC_ActorValueCausesAlchemyItemRepopulate(const ActorValueInfo& rActorValueInfo);
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 
 class ActorValueChangedEventSink
@@ -67,7 +67,7 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(
     const ActorValueEvents::ActorValueChangedEvent& rEvent,
     BSTEventSource<ActorValueEvents::ActorValueChangedEvent>*)
 {
-    if (rEvent.pOwnerOfValue == pPlayer_2)
+    if (rEvent.pOwnerOfValue == pPlayer)
     {
         ENUM_FORM_ID eCategory = NO_FORM;
         if (&rEvent.rActorValue == ActorValue::QInstance().pSTRENGTH

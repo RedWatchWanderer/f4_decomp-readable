@@ -606,7 +606,7 @@ public:
 };
 
 // pPlayer, a .data global with no name in the shared map.
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PC_PDB_2019 0x14372fc90 (sAttack), 0x14372f5b8 (sSearch), 0x143730140 (sEmpty), 0x14372fc78 (sRide),
 // 0x14372f588 (sSteal), 0x14372f5a0 (sPickpocket), 0x14372fc60 (sTalk), 0x1436d4b38 (sLanguage)
@@ -649,10 +649,10 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
     bool empty = canSearch &&
                  !apItemActivated->GetInventoryCount(false, false) &&
                  !spdroppedWeapon.m_pObject && !spdroppedShieldTorchStaff.m_pObject;
-    bool command = pPlayer_2->GetActorDoingPlayerCommand() &&
-                   pPlayer_2->GetActorDoingPlayerCommand() != pactor &&
+    bool command = pPlayer->GetActorDoingPlayerCommand() &&
+                   pPlayer->GetActorDoingPlayerCommand() != pactor &&
                    pactor && !pactor->IsDead(false) &&
-                   !pPlayer_2->ObjectCloseEnoughToPickUp(pactor);
+                   !pPlayer->ObjectCloseEnoughToPickUp(pactor);
     if (!bretVal) {
       bretVal = true;
       if (pactor && pactor->GetCurrentScene() &&
@@ -669,17 +669,17 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
         arstrResultString.SPrintF(
             "%s\n%s", apItemActivated->GetDisplayFullName(), sSearch.uValue.str);
       else if (pactor && pactor->IsMount() &&
-               pPlayer_2->SeatAvailableOnMount(pactor)) {
+               pPlayer->SeatAvailableOnMount(pactor)) {
         const char *verb =
             pactor->IsCrimeToActivate() ? sSteal.uValue.str : sRide.uValue.str;
         arstrResultString.SPrintF("%s\n%s",
                                   apItemActivated->GetDisplayFullName(), verb);
-      } else if (pactor && !pactor->IsMount() && pPlayer_2->IsSneaking() &&
+      } else if (pactor && !pactor->IsMount() && pPlayer->IsSneaking() &&
                  !pactor->QNotShowOnStealthMeter() && pactor->GetAllowPickpocket())
         arstrResultString.SPrintF(
             "%s\n%s", apItemActivated->GetDisplayFullName(), sPickpocket.uValue.str);
       else if (pactor && !pactor->IsMount() &&
-               (!pPlayer_2->IsSneaking() || pactor->QNotShowOnStealthMeter()) &&
+               (!pPlayer->IsSneaking() || pactor->QNotShowOnStealthMeter()) &&
                pactor->CanTalk() &&
                (pactor->nLifeState != ACTOR_LIFE_STATE_ESSENTIAL_DOWN ||
                 pactor->CanEssentialDownSpeak())) {

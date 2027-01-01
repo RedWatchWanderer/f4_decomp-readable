@@ -1075,7 +1075,7 @@ class TES
 public:
     bool IsCellLoaded(TESObjectCELL* pCell, bool b);
 };
-extern TES* tes_2;
+extern TES* tes;
 extern bool bUseAttachRefController_uValue_str;
 
 class ExtraDataList
@@ -1282,7 +1282,7 @@ void TESObjectREFR::DetachFromParentRef3D()
             sp3D->m_kLocal.m_Rotate = rot;
             sp3D->m_kLocal.m_Translate = kLocation;
             sp3D->m_kLocal.m_fScale = fabsf(GetScale());
-            if (pParentCell && tes_2->IsCellLoaded(pParentCell, false)) {
+            if (pParentCell && tes->IsCellLoaded(pParentCell, false)) {
                 pParentCell->AttachReference3D(this, false, false);
             }
             if (pLoadedData) {

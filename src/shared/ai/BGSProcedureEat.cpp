@@ -1395,21 +1395,21 @@ TESBoundObject* AIProcess::GetItemBeingUsed() { return pItemBeingUsed; }
 
 // @f4 0x1406cd250  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEatParamTypes {
-extern const BGSProcedureParamInfo kProcedureEatParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureEatParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureEatParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureEatParamTypes_2[iparamIndex].type;
+    return kProcedureEatParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEatParamTypes
 
 // @f4 0x1406cd270  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes {
-extern const BGSProcedureParamInfo kProcedureEatParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureEatParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureEatParamTypes_2[iparamIndex].name;
+    return kProcedureEatParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEatParamTypes
 

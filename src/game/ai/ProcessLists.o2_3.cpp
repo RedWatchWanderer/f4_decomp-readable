@@ -445,7 +445,7 @@ public:
 	uint32_t uiFlags;     // 43C
 };
 
-extern Actor* pPlayer_2;  // the player
+extern Actor* pPlayer;  // the player
 
 struct ProcessRefreshVisitor
 {
@@ -458,9 +458,9 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 	if (!ref)
 		return BSContainer::Continue;
 	Actor* actor = ref->IsActor();
-	if (actor && actor != pPlayer_2 && actor->pCurrentProcess && !actor->IsDeleted() &&
+	if (actor && actor != pPlayer && actor->pCurrentProcess && !actor->IsDeleted() &&
 	    !actor->IsDisabled() && !actor->IsInCombat() && !actor->IsDead(true)) {
-		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer_2)) {
+		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer)) {
 			AIProcess* pprocess = actor->pCurrentProcess;
 			if (!actor->IsRefreshPending() && pprocess->GetFurnitureIndex() == -1)
 				pprocess->InitActorAnimPose(actor);

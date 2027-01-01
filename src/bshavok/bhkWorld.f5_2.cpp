@@ -358,7 +358,8 @@ extern float bhkWorld_fStepTimeS;
 extern float bhkWorld_fPhysicsUpdateRemainderS;
 extern float bhkWorld_fPhysicsUpdateTimeS;
 extern unsigned bhkWorld_uiNumPhysicsStepsS;
-extern void* pStepLocalAlloc;
+class hkBlockStreamAllocator;
+extern hkBlockStreamAllocator* pStepLocalAlloc;
 extern float fMaxRandomDelay_uValue_str;
 extern bool bhkWorld_bWorldUpdatedLastFrame;
 

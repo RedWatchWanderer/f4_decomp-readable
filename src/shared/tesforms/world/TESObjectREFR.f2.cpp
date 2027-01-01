@@ -175,7 +175,7 @@ public:
 };
 class SubtitleManager;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern float appTimer_fDelta;
@@ -258,7 +258,7 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
         psayextra->bVoiceDone = true;
         SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this);
         DialogueItem_RunStartSceneOnEndResult(psayextra->pItem);
-        AIProcess_SetTarget(pPlayer_2->pCurrentProcess, pPlayer_2,
+        AIProcess_SetTarget(pPlayer->pCurrentProcess, pPlayer,
                       BSPointerHandle_TESObjectREFR(BSUntypedPointerHandle_21_5_hNull));
         if (this == MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) &&
             (!psayextra->pItem || DialogueItem_QOnLastResponse(psayextra->pItem)))
@@ -280,7 +280,7 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
   } else {
     MenuTopicManager *menu = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
     if (!menu->bShuttingDown && menu->bShutMenu)
-      menu->SpeakerShutMenu(this, pPlayer_2->GetCurrentScene(), true);
+      menu->SpeakerShutMenu(this, pPlayer->GetCurrentScene(), true);
   }
 }
 }   // namespace ns_TESObjectREFR_UpdateSoundCallBack
@@ -836,7 +836,7 @@ public:
   ExtraDataList *spExtraList;
 };
 class PlayerCharacter : public TESObjectREFR {};
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern float fAIInDialogueModeSlowDownPlayerDistance_uValue_str, fAIInDialogueCameraPlayerDistanceExit_uValue_str, fAIInDialogueModeWithPlayerDistance_uValue_str, fGameOutofDialogueCameraMenuTimer_uValue_str,
@@ -934,10 +934,10 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
     MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, true);
     if (pvoice)
       pvoice->bCanSkip = true;
-    PlayerCharacter_StartDialogueRotation(pPlayer_2, 0, false);
+    PlayerCharacter_StartDialogueRotation(pPlayer, 0, false);
     MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
   }
-  PlayerCharacter *player = pPlayer_2;
+  PlayerCharacter *player = pPlayer;
   float square = FLT_MAX;
   if (player && !player->TestFlag(11) && !player->TestFlag(5) &&
       TESObjectREFR_Util_ExistInSameSpace(this, player, true))
@@ -957,7 +957,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
     if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f)
       BGSScene_SetPlayerWalkAway(GetCurrentScene(), true);
     else if (SqrDistance(delta, BSTSingletonSDMBase_pinstanceS_MenuTopicManager->CenterPoint,
-                         pPlayer_2->data_Location) <= limit * limit) {
+                         pPlayer->data_Location) <= limit * limit) {
       MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, this, false, 0, false);
       BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = true;
     }
@@ -965,7 +965,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
   if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu && GetCurrentScene()) {
     if (!GetCurrentScene()->TestFlag(9) &&
         SqrDistance(delta, BSTSingletonSDMBase_pinstanceS_MenuTopicManager->CenterPoint,
-                    pPlayer_2->data_Location) > limit * limit) {
+                    pPlayer->data_Location) > limit * limit) {
       if (!GetCurrentScene()->AllowWalkAway(6))
         BGSScene_SetPlayerWalkAway(GetCurrentScene(), true);
       else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f) {
@@ -977,7 +977,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
     }
   } else {
     MenuTopicManager *manager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-    MenuTopicManager_SpeakerShutMenu(manager, this, pPlayer_2->GetCurrentScene(), true);
+    MenuTopicManager_SpeakerShutMenu(manager, this, pPlayer->GetCurrentScene(), true);
   }
   return played;
 }
@@ -1123,7 +1123,7 @@ public:
 
 extern TESForm* pWaterCurrentMarker;
 extern TESForm* pCellWaterCurrentMarker;
-extern TESObjectREFR* pPlayer_2;   // player
+extern TESObjectREFR* pPlayer;   // player
 
 class TESObjectREFR
 {
@@ -1167,16 +1167,16 @@ void TESObjectREFR::SetScale(float afNewscale)
         usRefScale = usScale;
         float fNewScale = TESObjectREFR_GetScale(this);
         NiAVObject* p3D;
-        if (this == pPlayer_2)
+        if (this == pPlayer)
         {
-            NiAVObject* p1st3D = pPlayer_2->methods->GetCurrent3D(pPlayer_2, true);
+            NiAVObject* p1st3D = pPlayer->methods->GetCurrent3D(pPlayer, true);
             if (p1st3D)
             {
                 p1st3D->m_kLocal_m_fScale = fabsf(fNewScale);
                 NiUpdateData UpdateData(0.0f, 2);
                 NiAVObject_UpdateSelected(p1st3D, UpdateData);
             }
-            p3D = pPlayer_2->methods->GetCurrent3D(pPlayer_2, false);
+            p3D = pPlayer->methods->GetCurrent3D(pPlayer, false);
         }
         else
             p3D = methods->Get3D(this);
@@ -1210,7 +1210,7 @@ struct TESWorldSpace;
 extern "C" __declspec(thread) int etMemContextS;
 
 // Player character pointer.
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // NiPoint3::ZERO, one float per component.
 extern float NiPoint3_ZERO;
@@ -1472,7 +1472,7 @@ void TESObjectREFR::SetStartingPosition(const NiPoint3& aposition)
     BGSLocation* apLocation;
     if (iFormID == 0x14)
     {
-        apLocation = pPlayer_2->currentLocation;
+        apLocation = pPlayer->currentLocation;
     }
     else if (pParentCell != nullptr)
     {
@@ -1551,7 +1551,7 @@ struct CalcContainerWeight {
 };
 
 extern "C" {
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 extern float BGSInventoryList_CACHED_WEIGHT_DIRTY;
@@ -1576,7 +1576,7 @@ float TESObjectREFR::GetWeightInContainer()
         {
             if (pactor == TESObjectREFR_pPlayerRefr)
             {
-                TESObjectREFR* extra = (TESObjectREFR*)pPlayer_2->contained;
+                TESObjectREFR* extra = (TESObjectREFR*)pPlayer->contained;
                 if (extra)
                     fweight += extra->GetWeightInContainer();
             }
@@ -2524,25 +2524,25 @@ public:
     enum RELATIONSHIP_LEVEL : int;
     static RELATIONSHIP_LEVEL GetRelationshipLevel(const TESNPC*, const TESNPC*);
 };
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BGSKeyword* DogmeatKeyword_pForm;
 
 // src: PC_PDB_2019 0x14040cf00
 COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
     COMMAND_REFUSAL_TYPE result = COMMAND_REFUSAL_NONE;
     bool ownedByOther = !IsAnOwner(apActor, true, false);
-    if (ownedByOther && IsAnOwner(pPlayer_2, true, false))
+    if (ownedByOther && IsAnOwner(pPlayer, true, false))
         ownedByOther = false;
     const ActorValueInfo& moralityValue = *BSTSingletonImplicit<ActorValue>::QInstance().pMORALITY;
     float fmorality = apActor->actorValues.GetActorValue(moralityValue);
     Actor* pact = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
     if (pact) {
         if (pact->TestFlag(1) || pact == apActor || apActor->IsInCombatWithActor(pact) ||
-            pact->GetShouldAttackActor(pPlayer_2, -1))
+            pact->GetShouldAttackActor(pPlayer, -1))
             goto done;
         int reaction = apActor->GetFactionFightReaction(pact);
         if (reaction > 1) {
-            apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
+            apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer, 0, false, false, true, false);
             result = COMMAND_REFUSAL_ANY;
             apActor->pCurrentProcess->SetPCapLineFired(false);
             goto checkCarry;
@@ -2962,7 +2962,7 @@ extern void TESObjectREFR_SetAngleOnReference(TESObjectREFR* self, const NiPoint
 
 extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 extern const NiMatrix3 NiMatrix3_IDENTITY;     // NiMatrix3::IDENTITY
-extern TES* tes_2;
+extern TES* tes;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -3106,8 +3106,8 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
             }
         }
 
-        if (!tes_2->pInteriorCell) {
-            TESWorldSpace* pWorld = tes_2->GetWorldSpace();
+        if (!tes->pInteriorCell) {
+            TESWorldSpace* pWorld = tes->GetWorldSpace();
             Actor* pac = AsActor(pRef);
             if (pac)
                 pac->uiActorFlags &= ~0x2000u;

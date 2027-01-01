@@ -523,7 +523,7 @@ protected:
 public:
     GridCell *GetGridCellForCell(TESObjectCELL *);
 };
-extern TES *tes_2;
+extern TES *tes;
 
 // src: PC_PDB_2019 IOTask
 class IOTask
@@ -625,7 +625,7 @@ public:
     NiPointer<QueuedFile> spAuxLoadTask;
 };
 class IOManager { public: bool AddTask(IOTask *); };
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned int, unsigned int); }
 
@@ -817,14 +817,14 @@ void ExteriorCellLoader::QueueCellLoad(TESObjectCELL *apInterior, TESWorldSpace 
     if (!apWorld && !apInterior) return;
     TESObjectCELL *pcell = apInterior ? apInterior : apWorld->GetCellFromKey(
         (static_cast<unsigned int>(static_cast<int>(aiCellX)) << 16) | static_cast<unsigned short>(aiCellY));
-    if (pcell && tes_2->IsBuffered(pcell))
+    if (pcell && tes->IsBuffered(pcell))
     {
         if (abPreload)
-            tes_2->AddToPreloadedExtCellBuffer(*pcell);
+            tes->AddToPreloadedExtCellBuffer(*pcell);
         else
         {
-            tes_2->AddToBuffer(pcell);
-            GridCell *pgrid = tes_2->GetGridCellForCell(pcell);
+            tes->AddToBuffer(pcell);
+            GridCell *pgrid = tes->GetGridCellForCell(pcell);
             if (pgrid && !pgrid->pCell) pgrid->pCell = pcell;
         }
         return;
@@ -850,7 +850,7 @@ void ExteriorCellLoader::QueueCellLoad(TESObjectCELL *apInterior, TESWorldSpace 
                     QueuedCellMap.Rehash();
             }
             apWorld->PrefetchCellData(aiCellX, aiCellY, static_cast<unsigned int>(aePriority));
-            pIOManager_2->AddTask(sptask);
+            pIOManager->AddTask(sptask);
             return;
         }
     }
@@ -866,7 +866,7 @@ void ExteriorCellLoader::QueueCellLoad(TESObjectCELL *apInterior, TESWorldSpace 
             while (!QueuedCellMap.TrySetAt(hash, key, sptask, previous))
                 QueuedCellMap.Rehash();
         }
-        pIOManager_2->AddTask(sptask);
+        pIOManager->AddTask(sptask);
     }
 }
 }   // namespace ns_ExteriorCellLoader_QueueCellLoad_TESObjectCELL
@@ -1027,7 +1027,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the IO manager (pIOManager, src: PDB 1.10.155)
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 template <class TLookup, class TStored, class TKVStorage>
 struct BSTScatterTableEntry
@@ -1234,7 +1234,7 @@ unsigned int ExteriorCellLoader::TryCancelTasks()
         if (pIterCurr)
             spTask = pIterCurr->Value;
         if (_InterlockedCompareExchange(reinterpret_cast<long*>(&spTask->CellData.uiState), BS_TASK_STATE_CANCELED, BS_TASK_STATE_PENDING) == BS_TASK_STATE_PENDING &&
-            pIOManager_2->TryCancelTask(spTask, 0))
+            pIOManager->TryCancelTask(spTask, 0))
         {
             QueuedCellMap.RemoveAt(iter);
         }
@@ -1323,7 +1323,7 @@ public:
 namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 }
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern __declspec(thread) bool bExteriorCellIteration;
 template <class T> class NiPointer {
 public:
@@ -1561,7 +1561,7 @@ void ExteriorCellLoader::WaitForTasks() {
   for (TaskArena::const_iterator it = taskA.begin(), last = taskA.end();
        it != last; ++it) {
     TaskPtr task(*it);
-    pIOManager_2->WaitForTask(task.ptr);
+    pIOManager->WaitForTask(task.ptr);
     long state = _InterlockedCompareExchange(&task.ptr->state, 3, 2);
     if (state == 2 || state == 3)
       delayedremoveA.push_back(task);

@@ -9,7 +9,7 @@ struct ConsoleLog {
     void PrintLine(const char* fmt, ...);
 };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern struct TESObjectREFR* pPlayer_2;
+extern struct TESObjectREFR* pPlayer;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 class TESFileArray;
@@ -81,7 +81,7 @@ bool Script::IsGreetingPlayerConditionFunction(ConditionCheckParams& arData, voi
         {
             TESObjectREFR* player;
             if (AIProcess_GetGreetingFlag(pact->process) &&
-                (player = pPlayer_2, RefPtr(&(handle = pact->targetHandle)).m_pObject == player))
+                (player = pPlayer, RefPtr(&(handle = pact->targetHandle)).m_pObject == player))
                 afReturnValue = 1.0f;
         }
     }

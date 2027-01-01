@@ -278,7 +278,7 @@ namespace ns_NavMesh_ClearNavMesh {
 extern "C" void BSNavmesh_DoClearNavMesh(void* self);
 extern "C" void* TES_GetNavMeshInfoMap(void* self);
 extern "C" void NavMeshInfoMap_DeleteNavMeshInfo(void* self, uint32_t id);
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 struct NavMesh {
     uint8_t unk00[0x28];
@@ -294,7 +294,7 @@ extern "C" void NavMesh_ClearNavMesh(NavMesh* self)
         void* vtbl = self->vtable28;
         uint32_t id = reinterpret_cast<uint32_t(__fastcall*)(void*)>(
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 8))(&self->unk00[0x28]);
-        void* obj = TES_GetNavMeshInfoMap(tes_2);
+        void* obj = TES_GetNavMeshInfoMap(tes);
         NavMeshInfoMap_DeleteNavMeshInfo(obj, id);
         self->ptr210 = nullptr;
     }
@@ -802,7 +802,7 @@ public:
     TESForm* GetFormByNumericID(uint32_t meshID) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
@@ -855,7 +855,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion(NavMeshInfo* apNavmeshInfo)
 
     ConnectedNavmeshInfos connectedInfosA;
     connectedInfosA.Initialize();
-    tes_2->GetNavMeshInfoMap()->GetAllNavMeshInfo(&connectedInfosA);
+    tes->GetNavMeshInfoMap()->GetAllNavMeshInfo(&connectedInfosA);
 
     for (uint32_t i = 0; i < connectedInfosA.size; ++i) {
         BSNavmeshInfo* adjacentInfo = connectedInfosA[i];

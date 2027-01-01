@@ -129,7 +129,7 @@ public:
     char playerData[0x280];
     NiPoint3 PathingPosition;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const NiPoint3& Actor_GetLocationOnActor(const Actor* self);
 
 class KeywordFormCalls {
@@ -308,22 +308,22 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
         bcanHit = false;
         if (spcurrentTarget && spcurrentTarget->pParentCell && spcurrentTarget->pParentCell->IsAttached()) {
             NiPoint3 targetPos(spcurrentTarget->data.Location);
-            NiPoint3 delta(Actor_GetLocationOnActor(pPlayer_2) - targetPos);
+            NiPoint3 delta(Actor_GetLocationOnActor(pPlayer) - targetPos);
             float fnavmeshZ = 0.0f;
             if (delta.Length() <= MeleeMaxStraightLineDist &&
                 VATS_IsValidGoalLocation(spcurrentTarget, fnavmeshZ)) {
                 targetPos.z = fnavmeshZ;
                 PathingLocation playerLoc;
-                PlayerCharacter* pplayer = pPlayer_2;
+                PlayerCharacter* pplayer = pPlayer;
                 float cachedDistanceToleranceSqr = fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f * fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f;
                 const NiPoint3& rplayerPos = Actor_GetLocationOnActor(pplayer);
                 Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                 float fdx = rplayerPos.x - pplayer->PathingPosition.x;
                 float fdy = rplayerPos.y - pplayer->PathingPosition.y;
                 if (fdy * fdy + fdx * fdx < cachedDistanceToleranceSqr)
-                    playerLoc = ppathing->MakePathingLocation(pPlayer_2->PathingPosition, pPlayer_2);
+                    playerLoc = ppathing->MakePathingLocation(pPlayer->PathingPosition, pPlayer);
                 else
-                    playerLoc = ppathing->MakePathingLocation(pPlayer_2);
+                    playerLoc = ppathing->MakePathingLocation(pPlayer);
                 PathingLocation targetLoc(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetPos, spcurrentTarget));
                 float fpathingDistance = FLT_MAX;
                 if (!BSPathing_ComputeApproximatePathingDistance(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, playerLoc, targetLoc, nullptr, &fpathingDistance, nullptr))
@@ -335,7 +335,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
     float fweaponRangeSq = 100000000.0f;
     float fminPartVisibility = 0.0f;
     if (!bMeleeAttacking) {
-        BGSObjectInstanceT<TESObjectWEAP> weapon(pPlayer_2->Calls()->GetCurrentWeapon());
+        BGSObjectInstanceT<TESObjectWEAP> weapon(pPlayer->Calls()->GetCurrentWeapon());
         if (weapon.GetObject()) {
             const TESObjectWEAP::InstanceData* pdata = weapon.GetInstanceData();
             BGSProjectile* pweaponProjectile =
@@ -344,7 +344,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                 float fweaponRange = pweaponProjectile->fRange;
                 fweaponRangeSq = fweaponRange * fweaponRange;
                 if (static_cast<unsigned char>(pweaponProjectile->Data_iFlags >> 11) & 1)
-                    BGSEntryPoint_HandleEntryPoint(0x69, pPlayer_2, &weapon, &fminPartVisibility);
+                    BGSEntryPoint_HandleEntryPoint(0x69, pPlayer, &weapon, &fminPartVisibility);
             }
         }
     }
@@ -363,9 +363,9 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
             float fperkChanceToHitMod = 0.0f;
             if (!bMeleeAttacking) {
                 BGSObjectInstanceT<TESObjectWEAP> weapon(
-                    pPlayer_2->Calls()->GetCurrentWeapon().pObject
-                        ? pPlayer_2->Calls()->GetCurrentWeapon()
-                        : pPlayer_2->Calls()->Actor_GetUnarmedWeapon());
+                    pPlayer->Calls()->GetCurrentWeapon().pObject
+                        ? pPlayer->Calls()->GetCurrentWeapon()
+                        : pPlayer->Calls()->Actor_GetUnarmedWeapon());
                 BSScrapArray<ObjectRefHandle> syncSceneCharsA;
                 const BGSSynchronizedAnimationManager* psyncManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 if (psyncManager->FindSceneCharacters(
@@ -378,7 +378,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                                 static_cast<const IKeywordFormBase*>(spsceneChar.m_pObject))
                                 ->HasKeyword(DogmeatKeyword_pForm, nullptr)) {
                             float fholdAdjust = 0.0f;
-                            BGSEntryPoint_HandleEntryPoint(0x6f, pPlayer_2, &weapon, &spcurrentTarget, &fholdAdjust);
+                            BGSEntryPoint_HandleEntryPoint(0x6f, pPlayer, &weapon, &spcurrentTarget, &fholdAdjust);
                             if (fholdAdjust > 0.0f)
                                 fperkChanceToHitMod = fholdAdjust * 0.01f;
                             break;
@@ -401,7 +401,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                 }
                 if (ipartSelectionCount > 0) {
                     float fchanceAdjust = 0.0f;
-                    BGSEntryPoint_HandleEntryPoint(0x6d, pPlayer_2, &weapon, &pPlayer_2, &fchanceAdjust);
+                    BGSEntryPoint_HandleEntryPoint(0x6d, pPlayer, &weapon, &pPlayer, &fchanceAdjust);
                     if (fchanceAdjust > 0.0f)
                         fperkChanceToHitMod += fchanceAdjust * 0.01f * static_cast<float>(ipartSelectionCount);
                 }
@@ -412,7 +412,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
             }
             float fvisible = NiMax(fminPartVisibility, rPart.fPercentVisible);
             const BGSBodyPart* pbodyPart = rPart.pPart;
-            fchance = CombatFormulas_GetVATSChanceToHit(*spcurrentTarget, pPlayer_2->Calls()->GetCurrentWeapon(), pbodyPart, fvisible) +
+            fchance = CombatFormulas_GetVATSChanceToHit(*spcurrentTarget, pPlayer->Calls()->GetCurrentWeapon(), pbodyPart, fvisible) +
                       fperkChanceToHitMod;
         }
         float fprevChance = rPart.fChanceToHit;

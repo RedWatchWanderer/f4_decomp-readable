@@ -228,7 +228,7 @@ private:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;
 extern float NiPoint3_ZERO;
@@ -266,17 +266,17 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
             if (aContext >= BSDirectAtModifier::BowAttack && aContext <= BSDirectAtModifier::MagicAttack) {
                 NiPoint3 target(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
                 if (pactor == TESObjectREFR_pPlayerRefr) {
-                    Actor* player = pPlayer_2;
+                    Actor* player = pPlayer;
                     NiPoint3 dir(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
                     float heading = ((float (*)(Actor*))player->vtable[0x638 / 8])(player);
                     NiPoint3 angles;
                     angles.x = player->GetLooking();
                     angles.y = 0;
                     angles.z = heading;
-                    if (pPlayer_2->IsGraphDriven()) {
+                    if (pPlayer->IsGraphDriven()) {
                         ActorMovementData moveData;
-                        if (pPlayer_2->currentProcess != 0) {
-                            pPlayer_2->currentProcess->GetMovementOutputData(moveData);
+                        if (pPlayer->currentProcess != 0) {
+                            pPlayer->currentProcess->GetMovementOutputData(moveData);
                             angles.z += BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult() * (GetFrameDelta() * moveData.HandlerData_RotationSpeed_z);
                         }
                     }
@@ -287,7 +287,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                     offsetA.x = offset.x;
                     offsetA.y = offset.y;
                     offsetA.z = offset.z;
-                    __m128 sum = _mm_add_ps(_mm_load_ps(&pPlayer_2->data_Location.x), _mm_load_ps(&offsetA.x));
+                    __m128 sum = _mm_add_ps(_mm_load_ps(&pPlayer->data_Location.x), _mm_load_ps(&offsetA.x));
 
                     __declspec(align(16)) NiPoint3A total;
                     _mm_store_ps(&total.x, sum);

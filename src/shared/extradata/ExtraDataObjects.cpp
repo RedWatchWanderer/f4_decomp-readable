@@ -1001,7 +1001,7 @@ struct Key;
 
 extern uint8_t iLockLevelMaxImpossible_uValue_str;
 extern float fLeveledLockMult_uValue_str;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 uint16_t TESObjectREFR_GetCalcLevel_bool(Reference* reference, bool useMinimumLevel);
 uint16_t Actor_GetLevel(PlayerCharacter* player);
@@ -1019,7 +1019,7 @@ int32_t REFR_LOCK_GetLockLevel(const REFR_LOCK& lock, Reference* apOwner)
     int32_t difficulty = lock.cBaseLevel;
     if (static_cast<uint8_t>(difficulty) != iLockLevelMaxImpossible_uValue_str && (lock.cFlags & 4))
     {
-        const uint16_t level = apOwner ? TESObjectREFR_GetCalcLevel_bool(apOwner, false) : Actor_GetLevel(pPlayer_2);
+        const uint16_t level = apOwner ? TESObjectREFR_GetCalcLevel_bool(apOwner, false) : Actor_GetLevel(pPlayer);
         difficulty += static_cast<int32_t>(fLeveledLockMult_uValue_str) * level;
         if (difficulty > 99)
             difficulty = 99;
@@ -1033,7 +1033,7 @@ namespace ns_REFR_LOCK_GetLevel {
 extern "C" {
 extern uint8_t iLockLevelMaxImpossible_uValue_str;
 extern float fLeveledLockMult_uValue_str;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 uint16_t TESObjectREFR_GetCalcLevel_bool(void* context, uint32_t index);
 uint16_t Actor_GetLevel(void* manager);
@@ -1048,7 +1048,7 @@ int GetAdjustedLevel(const REFR_LOCK* data, void* apOwner)
         if (apOwner)
             referenceLevel = TESObjectREFR_GetCalcLevel_bool(apOwner, 0);
         else
-            referenceLevel = Actor_GetLevel(pPlayer_2);
+            referenceLevel = Actor_GetLevel(pPlayer);
 
         level += static_cast<int>(fLeveledLockMult_uValue_str) * referenceLevel;
         if (level > 99)
@@ -11342,7 +11342,7 @@ class PlayerCharacter : public TESObjectREFR
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the player reference
-extern PlayerCharacter* pPlayer_2; // the player
+extern PlayerCharacter* pPlayer; // the player
 
 // src: PC_PDB_2019 (vtable slots from the code)
 class BGSSaveGameBuffer
@@ -11435,7 +11435,7 @@ inline NiAVObject* GetCurrent3D(const TESObjectREFR* apRef)
     NiAVObject* p3D;
     if (apRef) {
         if (apRef == TESObjectREFR_pPlayerRefr)
-            p3D = pPlayer_2->Get3D(false);
+            p3D = pPlayer->Get3D(false);
         else
             p3D = apRef->Get3D();
     } else {

@@ -1247,7 +1247,7 @@ public:
     BGSPackageDataList Data;
 };
 
-extern const BSFixedString kPackageDataRef2TypeName_2;   // type name of BGSPackageDataRef (kPackageDataRef2TypeName)
+extern const BSFixedString kPackageDataRef2TypeName;   // type name of BGSPackageDataRef (kPackageDataRef2TypeName)
 extern const BSFixedString kPackageDataBoolTypeName;   // type name of BGSPackageDataBool
 
 // src: PC_PDB_2019 0x140720b50
@@ -1256,7 +1256,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     typedef IBSTCreator<IPackageData> Creator;
     typedef BSTFactoryManager<BSFixedString, Creator, 256, BSTSingletonImplicit> Factory;
 
-    BGSPackageDataRef* pdataActorToPursue = static_cast<BGSPackageDataRef*>(Factory::QInstance().Create(kPackageDataRef2TypeName_2));
+    BGSPackageDataRef* pdataActorToPursue = static_cast<BGSPackageDataRef*>(Factory::QInstance().Create(kPackageDataRef2TypeName));
     PackageTarget* ppackTarg = pdataActorToPursue->pTarget;
     ppackTarg->SetTargType(PTT_REFERENCE);
     ppackTarg->SetTargReference(apActorToPursue->GetHandle());
@@ -2018,7 +2018,7 @@ inline IPackageData* CreatePackageData(const BSFixedString& arTypeName)
 
 // the registered type names of the tree item and package data objects
 extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTreeProcedure;     // a procedure leaf
-extern const BSFixedString kPackageDataRef2TypeName_2;     // target data
+extern const BSFixedString kPackageDataRef2TypeName;     // target data
 extern const BSFixedString kPackageDataFloatTypeName;     // float data
 extern const BSFixedString kPackageDataBoolTypeName;     // flag data
 
@@ -2049,7 +2049,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(Actor& arLeader, const IP
     pProcedureTree = pItem;
     pFollowTo->SetFlag0(true);
 
-    PackageDataTarget* pleader = static_cast<PackageDataTarget*>(CreatePackageData(kPackageDataRef2TypeName_2));
+    PackageDataTarget* pleader = static_cast<PackageDataTarget*>(CreatePackageData(kPackageDataRef2TypeName));
     PackageTarget* pTarget = pleader->pTarget;
     pTarget->SetTargType((PACK_TARG_TYPE)PTT_REFERENCE);
     pTarget->SetTargReference(arLeader.GetHandle());
@@ -2376,7 +2376,7 @@ public:
 };
 
 extern const BSFixedString kPackageDataFloatTypeName;
-extern const BSFixedString kPackageDataRef2TypeName_2;
+extern const BSFixedString kPackageDataRef2TypeName;
 extern const BSFixedString kPackageDataBoolTypeName;
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> DataFactory;
 
@@ -2400,7 +2400,7 @@ template<class T> __forceinline T* CreatePackageData(const BSFixedString &key) {
 // src: PC_PDB_2019 0x140721a80
 void TESCustomPackageData::InitFleePackageData(TESObjectREFR* apFleeFromRef, float afFleeDist, float afGoalRadius,
                            float afAvoidNodeRadius, bool abQuiet, bool abFaceFleeTarget) {
-  BGSPackageDataRef* pfleeFromRef = CreatePackageData<BGSPackageDataRef>(kPackageDataRef2TypeName_2);
+  BGSPackageDataRef* pfleeFromRef = CreatePackageData<BGSPackageDataRef>(kPackageDataRef2TypeName);
   BGSPackageDataFloat* distance = CreatePackageData<BGSPackageDataFloat>(kPackageDataFloatTypeName);
   BGSPackageDataFloat* goal = CreatePackageData<BGSPackageDataFloat>(kPackageDataFloatTypeName);
   BGSPackageDataFloat* avoid = CreatePackageData<BGSPackageDataFloat>(kPackageDataFloatTypeName);

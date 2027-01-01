@@ -87,8 +87,10 @@ public:
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
-extern uint64_t IBehaviorGraphSwapSingleton_pInstance;
-extern uint64_t IBehaviorGraphSymbolSwapSingleton_pInstance;
+class IBehaviorGraphSwapSingleton;
+extern IBehaviorGraphSwapSingleton* IBehaviorGraphSwapSingleton_pInstance;
+class IBehaviorGraphSymbolSwapSingleton;
+extern IBehaviorGraphSymbolSwapSingleton* IBehaviorGraphSymbolSwapSingleton_pInstance;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
 
 void BSBehaviorGraphSwapSingleton::KillSDM()

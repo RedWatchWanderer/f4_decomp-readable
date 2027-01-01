@@ -744,7 +744,8 @@ void TESForm::MakeUniqueEditorID(char* apBuf, unsigned int auiBufSize, bool abIn
 // @f4 0x140152950  shared/formcomponents/TESForm.cpp:1838
 
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 bool BGSSaveLoadGame_AddChange(void* manager, void* a, int b, void* c);
 
 bool TESForm::AddChange(int aiChangeFlags)
@@ -762,7 +763,8 @@ bool TESForm::AddChange(int aiChangeFlags)
 namespace ns_TESForm_ForceChange {
 // name: forwards to global manager when registered (no map names)
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 void BGSSaveLoadGame_AddChange(void* manager, void* arg, uint32_t value, bool flag);
 
@@ -782,7 +784,8 @@ void NotifyRegisteredManager(void* arg, uint32_t aiChangeFlags)
 
 
 // Private stand-ins until include/ has the types; the global and its function keep their placeholder names.
-extern void* pSaveLoadGame;   // the save-load system's change records
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;   // the save-load system's change records
 void BGSSaveLoadGame_RemoveChange(void* changes, TESForm* form, uint32_t changeFlags);   // drops the form's change flags there
 
 
@@ -4931,7 +4934,8 @@ bool BSTArray_CopyTo_TESForm(const Unknown& source, Unknown& arDestArray)
 
 // @f4 0x140156560  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_88284715 {
-extern "C" void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 extern "C" void BGSSaveLoadGame_ClearFormID(void* g, uint32_t key);
 struct Entry {
     uint32_t key;
@@ -6742,13 +6746,14 @@ void BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVSto
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1401581b0  shared/formcomponents/TESForm.cpp:1995
-extern void *pIOManager_2;
+class IOManager;
+extern IOManager* pIOManager;
 void IOManager_AddPostProcessTask(void *manager, void *task);
 
 // Forwards the load task to the task manager's queue routine.
 void BSVMLoadTask_Finish(void *task)
 {
-    IOManager_AddPostProcessTask(pIOManager_2, task);
+    IOManager_AddPostProcessTask(pIOManager, task);
 }
 
 // @f4 0x1401581c0  shared/fileio/TESDataHandler.h:545

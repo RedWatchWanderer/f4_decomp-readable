@@ -5748,7 +5748,8 @@ void NiTexture_SetWantState(Object* apThis, unsigned int auiState)
 
 // @f4 0x141c9c8b0  gamebryo/corelibs/nimain/NiTexture.h:70
 namespace ns_ITextureDB_Uninstall {
-extern void* ITextureDB_pHandler;
+class ITextureDB;
+extern ITextureDB* ITextureDB_pHandler;
 
 void ITextureDB_Uninstall()
 {

@@ -6308,7 +6308,7 @@ struct MemoryHeap {
 };
 typedef void (*Callback)(__int64);
 
-extern __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 __int64 Scaleform_HashSetBase_dtor_ShapeMeshProvider(__int64 obj)
 {
@@ -6377,7 +6377,8 @@ struct Table {
 };
 
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_Resource_Release(void* object);
 
@@ -6843,7 +6844,7 @@ public:
 };
 
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct Slot {
@@ -6910,7 +6911,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct Slot {
@@ -7299,7 +7301,7 @@ struct MemoryHeap
     virtual void Free(void* block);
 };
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 void Scaleform_RefCountImplCore_dtor(Object*);
@@ -7448,7 +7450,7 @@ public:
     virtual void Free(Scaleform_GFx_DataAllocator_Block* node);
 };
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(Object*);
 
 void Scaleform_GFx_MovieDataDef_LoadTaskDataBase_dtor(LoadTaskDataBase* container)
@@ -9542,7 +9544,7 @@ struct MemoryHeap
     virtual void Free(void* ptr);
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 void Scaleform_RefCountImplCore_dtor(Object*);
@@ -11211,7 +11213,8 @@ struct Table {
     Slot slots[1];
 };
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_Resource_Release(void* object);
 
@@ -11961,7 +11964,8 @@ struct Scaleform_HashsetCachedNodeEntry
     DataDesc* Value_First;
 };
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashsetCachedNodeEntry_Clear_String_bool(Scaleform_HashsetCachedNodeEntry* handle)
 {
@@ -12054,7 +12058,8 @@ struct Scaleform_HashsetCachedNodeEntry {
     void* unk20;
 };
 
-extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_Resource_Release(void* p);
 
@@ -12207,7 +12212,8 @@ struct Arg3;
 struct Arg4;
 struct Allocator;
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern const char GFxMovieDataDefFileKeyInterface_Instance[];
 
 void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2* a2, Arg3* a3, Arg4* a4);
@@ -13284,7 +13290,8 @@ struct Scaleform_HashsetCachedNodeEntry
     DataDesc* Value_First;
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashsetCachedNodeEntry_Free_String_bool(Scaleform_HashsetCachedNodeEntry* handle)
 {

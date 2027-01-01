@@ -504,7 +504,7 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut != 0;
 }
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-extern ActorHandle hPlayer_2;
+extern ActorHandle hPlayer;
 // Q14: explicit copy ctor preserves frame size (our stand-in types for CombatHandlePtrProxy/CombatHandlePtr: ActorKey, ActorSource, ActorRef).
 struct ActorKey : ActorHandle {
   ActorKey(const ActorKey &source) { iBits = source.iBits; }
@@ -867,7 +867,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
           float fscore = felapsed * felapsed * 4096.0f /
                          sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.actor, sptarget.actor));
           fscore *= rentry.hTarget == pcontroller->hTarget ? fCombatUnreachableTargetCurrentScoreMult_uValue_str : 1.0f;
-          fscore *= rentry.hTarget == hPlayer_2 ? fCombatUnreachableTargetPlayerScoreMult_uValue_str : 1.0f;
+          fscore *= rentry.hTarget == hPlayer ? fCombatUnreachableTargetPlayerScoreMult_uValue_str : 1.0f;
           if (fscore > fbestScore) {
             fbestScore = fscore;
             uiBestIndex = i;

@@ -524,7 +524,7 @@ public:
 };
 
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class PipboyDataBase
 {
@@ -620,15 +620,15 @@ void PipboyStatusData::Populate(bool abNewGame)
     PlayerLifeStateChanged_RegisterSink(this);
     PlayerInDialogueChanged_RegisterSink(this);
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->source, this);
-    TESObjectREFR_RegisterInventoryEventSink(pPlayer_2, this);
+    TESObjectREFR_RegisterInventoryEventSink(pPlayer, this);
     LoadingStatusChanged_RegisterForEvent(this);
     VATSEvents_RegisterForModeChange(this);
     BSInputEnableManager_RegisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, this);
 
     rStatusObject->members.Find(PipboyStatusData_IsDataUnavailableKeySC)->Set(false);
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     rStatusObject->members.Find(PipboyStatusData_IsPlayerDeadKeySC)->Set(player->IsDead(0));
-    bool flag = (pPlayer_2->flags440 >> 3) & 1;
+    bool flag = (pPlayer->flags440 >> 3) & 1;
     rStatusObject->members.Find(PipboyStatusData_IsPlayerInDialogueKeySC)->Set(flag);
     PipboyBoolValue* v = rStatusObject->members.Find(PipboyStatusData_IsInAnimationKeySC);
     v->Set(IsInAnimation());
@@ -830,7 +830,7 @@ struct RegistryHolder {
 };
 
 extern RegistryHolder* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void PlayerLifeStateChanged_UnregisterSink(uint64_t* slot);
@@ -846,7 +846,7 @@ void PipboyStatusData_DoClearSink(PipboyStatusData* owner)
     PlayerLifeStateChanged_UnregisterSink(owner ? &owner->unk98 : 0);
     PlayerInDialogueChanged_UnregisterSink(owner ? &owner->unka0 : 0);
     BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk18, owner ? &owner->unka8 : 0);
-    TESObjectREFR_UnregisterInventoryEventSink(pPlayer_2, owner ? &owner->unkb0 : 0);
+    TESObjectREFR_UnregisterInventoryEventSink(pPlayer, owner ? &owner->unkb0 : 0);
     LoadingStatusChanged_UnregisterForEvent(owner ? &owner->unkb8 : 0);
     VATSEvents_UnregisterForModeChange(owner ? &owner->unkc0 : 0);
     BSInputEnableManager_UnregisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, owner ? &owner->unkc8 : 0);
@@ -1614,7 +1614,7 @@ public:
 };
 
 // The player.
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // The form of the equipped pip-boy.
 extern TESForm* PipboyDusty_pForm;
@@ -1675,7 +1675,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent:
         UpdatePipboyNotEquipped();
     } else if (arEvent.ChangeType == ::BGSInventoryListEvent::AddNewItem || arEvent.ChangeType == ::BGSInventoryListEvent::RemoveItem) {
         TESBoundObject* pObject = arEvent.pObjAffected;
-        BIPED_OBJECT eSlot = pPlayer_2->TESObjectREFR_GetPipboyObject();
+        BIPED_OBJECT eSlot = pPlayer->TESObjectREFR_GetPipboyObject();
         if (pObject->cFormType == ARMO_ID && pObject->bipedObjectForm.FillsBipedSlot(eSlot) && pObject->iFormID != PipboyDusty_pForm->iFormID) {
             UpdatePipboyNotEquipped();
         }
@@ -2149,7 +2149,7 @@ public:
     unsigned char referenceState[0xf8];
     BGSInventoryList* pInventoryList;
 };
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 enum BIPED_OBJECT : int;
 class PipboyStatusData;
@@ -2273,10 +2273,10 @@ class PipboyStatusData {
 void PipboyStatusData::UpdatePipboyNotEquipped()
 {
     bool bpipboyFound = false;
-    if (pPlayer_2) {
-        const BIPED_OBJECT pipboyObject = TESObjectREFR_GetPipboyObject(pPlayer_2);
+    if (pPlayer) {
+        const BIPED_OBJECT pipboyObject = TESObjectREFR_GetPipboyObject(pPlayer);
         const FindPipboy findPipboy = { this, pipboyObject, bpipboyFound };
-        PlayerCharacter* player = pPlayer_2;
+        PlayerCharacter* player = pPlayer;
         if (BGSInventoryList* list = player->pInventoryList) {
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(list->RWLock);
             BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(&list->inventory, findPipboy);
@@ -2472,14 +2472,14 @@ struct GlobalThing {
     uint32_t value;
 };
 
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 extern GlobalThing* PipboyDusty_pForm;
 
 uint32_t TESObjectREFR_GetPipboyObject(void* arg);
 
 uint8_t PipboyStatusData_IsObjectPipboy(const PipboyStatusData* arg, Object* arObject)
 {
-    uint32_t kind = TESObjectREFR_GetPipboyObject(pPlayer_2);
+    uint32_t kind = TESObjectREFR_GetPipboyObject(pPlayer);
 
     if (arObject->cFormType != 0x1d)
         return 0;
@@ -2581,8 +2581,8 @@ public:
     bool pipboyClosing;
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
@@ -2593,14 +2593,14 @@ class PipboyStatusData {
 // src: PC_PDB_2019 0x140c45ef0
 bool PipboyStatusData::IsInAnimation() const
 {
-    if (!pPlayer_2) {
+    if (!pPlayer) {
         return false;
     }
-    if (pPlayer_2->IsGettingOnOffMount()
-            || BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->IsReferenceInSynchronizedScene(hPlayer_2)
-            || pPlayer_2->GetUnderAIControl()
-            || pPlayer_2->interactingState == PlayerCharacter::kWaitingToInteract
-            || pPlayer_2->interactingState == PlayerCharacter::kWaitingToStopInteracting
+    if (pPlayer->IsGettingOnOffMount()
+            || BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->IsReferenceInSynchronizedScene(hPlayer)
+            || pPlayer->GetUnderAIControl()
+            || pPlayer->interactingState == PlayerCharacter::kWaitingToInteract
+            || pPlayer->interactingState == PlayerCharacter::kWaitingToStopInteracting
             || BSTSingletonSDMBase_pinstanceS_PipboyManager->pipboyOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->pipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->loweringReason != 0) {
         return true;
     }

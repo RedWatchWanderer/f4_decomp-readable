@@ -397,7 +397,7 @@ struct PowerArmor
     static void DrainPlayerBattery(float afAmountToDrain);
 };
 
-extern PlayerCharacter* pPlayer_2;  // pPlayer.m_pObject
+extern PlayerCharacter* pPlayer;  // pPlayer.m_pObject
 
 // src: PDB 1.10.155, BSTSingletonImplicit<ActorValue>::QInstance
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
@@ -410,17 +410,17 @@ ActorValueInfo* PowerArmor_GetBatteryDamageRateValue();
 // src: PC_PDB_2019 0x1409cb800
 void PowerArmor::DrainPlayerBattery(float afAmountToDrain)
 {
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     ActorValueInfo* battery = (*reinterpret_cast<ActorValueInfo**>(reinterpret_cast<char*>(BSTSingletonImplicit_ActorValue_QInstance()) + 0x190));
     if ((*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(player) + 0x58)).GetActorValue(battery) > 0.0f)
     {
         const ActorValueInfo* pbatteryDrainRate = PowerArmor_GetBatteryDamageRateValue();
         if (pbatteryDrainRate)
-            afAmountToDrain = afAmountToDrain * (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer_2) + 0x58)).GetActorValue(pbatteryDrainRate);
+            afAmountToDrain = afAmountToDrain * (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer) + 0x58)).GetActorValue(pbatteryDrainRate);
 
         if (afAmountToDrain > 0.0f)
         {
-            PlayerCharacter* drained = pPlayer_2;
+            PlayerCharacter* drained = pPlayer;
             ActorValueInfo* batteryToDrain = (*reinterpret_cast<ActorValueInfo**>(reinterpret_cast<char*>(BSTSingletonImplicit_ActorValue_QInstance()) + 0x190));
             (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(drained) + 0x58)).ModActorValue(AVM_DAMAGE, batteryToDrain, -afAmountToDrain);
         }
@@ -1007,7 +1007,7 @@ namespace InteractionUtils
 
 extern bool bEnableBorderRegion_uValue_str;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern LoadedReferenceOwner* pLoadedReferenceCollection;
 
@@ -1024,7 +1024,7 @@ bool PowerArmor::IsExitLocationClear(const Actor& arActor, TESObjectREFR** appHi
             else
             {
                 NiPoint3A exitPosition = GetExitLocation(arActor);
-                if (bEnableBorderRegion_uValue_str && (&arActor == TESObjectREFR_pPlayerRefr || arActor.pParentCell == pPlayer_2->pParentCell) && !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_bPlayerCellFullyBorderContained && pPlayer_2->GetWorldspace() && pPlayer_2->GetWorldspace()->GetHasBorderRegion())
+                if (bEnableBorderRegion_uValue_str && (&arActor == TESObjectREFR_pPlayerRefr || arActor.pParentCell == pPlayer->pParentCell) && !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_bPlayerCellFullyBorderContained && pPlayer->GetWorldspace() && pPlayer->GetWorldspace()->GetHasBorderRegion())
                     bblocked = !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->CurrentBorderRegionPointTest(exitPosition);
                 if (!bblocked)
                 {
@@ -1405,7 +1405,7 @@ struct BSSoundHandle
     uint8_t eState; // +0x4
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 void* BSSoundHandle_Play(void*);
 void* BSSoundHandle_SetPosition(void*, void*);
 void* BSAudioManager_QInstance(BGSSoundDescriptorForm*);
@@ -1427,10 +1427,10 @@ void PowerArmor_PlaySoundAtPlayer(BGSSoundDescriptorForm* apArg1)
     }
     void* result = BSAudioManager_QInstance(apArg1);
     BSAudioManager_GetSoundHandle(result, &hsound, value, 0.0f, 0x10, 0);
-    unsigned char result3 = pPlayer_2->Is3rdPersonVisible();
+    unsigned char result3 = pPlayer->Is3rdPersonVisible();
     if (result3 != 0)
     {
-        BSSoundHandle_SetPosition(&hsound, &pPlayer_2->md0);
+        BSSoundHandle_SetPosition(&hsound, &pPlayer->md0);
     }
     BSSoundHandle_Play(&hsound);
 }

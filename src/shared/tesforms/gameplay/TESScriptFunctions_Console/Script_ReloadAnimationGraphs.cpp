@@ -102,7 +102,7 @@ public:
 };
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned uiMaxExpectedLoadedActorSC;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern unsigned AddUnique_Actor(BSTArray<ActorHandle, BSScrapArrayAllocator>&, const ActorHandle&);
 class BGSSaveGameBuffer {
 public:
@@ -184,7 +184,7 @@ extern void BSSystemFileStreamer_UncacheAll(bool);
 namespace BSResource { class Location; }
 extern void BSResource_RegisterPrefix(const char*, const char*, BSResource::Location*);
 class IOManager;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 enum IO_TASK_PRIORITY { queuedAnimationPriority = 5 };
 extern void IOManager_LoadQueuedPriority(IOManager*, IO_TASK_PRIORITY);
 class Script {
@@ -197,7 +197,7 @@ bool Script::ReloadAnimationGraphs(const SCRIPT_PARAMETER*, const char*, TESObje
 {
     BSScrapArray<ActorHandle> loadedActorA(uiMaxExpectedLoadedActorSC);
     ActorHandle playerHandle;
-    loadedActorA.Add(*Actor_GetActorHandle(pPlayer_2, &playerHandle));
+    loadedActorA.Add(*Actor_GetActorHandle(pPlayer, &playerHandle));
     {
         const ActorArray<ActorHandle, BSTArrayHeapAllocator>& list = *BSTSingletonSDMBase_pinstanceS_ProcessLists->processActors[0];
         list.ForEach([&](const ActorHandle& h) { AddUnique_Actor(loadedActorA, h); return true; });
@@ -223,7 +223,7 @@ bool Script::ReloadAnimationGraphs(const SCRIPT_PARAMETER*, const char*, TESObje
         QueuedReference* task = loadingTaskA[i];
         if (task) task->QueueMe();
     }
-    IOManager_LoadQueuedPriority(pIOManager_2, queuedAnimationPriority);
+    IOManager_LoadQueuedPriority(pIOManager, queuedAnimationPriority);
     for (unsigned i=0; i<loadingTaskA.size; ++i) {
         if (!loadingTaskA[i]) continue;
         ExtraDataList* extraList = loadingTaskA[i]->reference->spExtraList.pPtr;

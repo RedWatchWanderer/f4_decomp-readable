@@ -2148,11 +2148,11 @@ struct Entry
     uint8_t unknown008[0x10];
 };
 
-extern Entry kProcedureStayAwayParamTypes_2[];
+extern Entry kProcedureStayAwayParamTypes[];
 
 void* BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes(void* object, uint32_t iparamIndex)
 {
-    return kProcedureStayAwayParamTypes_2[iparamIndex].unknown000;
+    return kProcedureStayAwayParamTypes[iparamIndex].unknown000;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes
 

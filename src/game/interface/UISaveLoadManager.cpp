@@ -670,7 +670,8 @@ void* UISaveLoadManager_GetContinueCharacter()
 }   // namespace ns_UISaveLoadManager_GetContinueCharacter
 
 // @f4 0x1412bca80  game/interface/UISaveLoadManager.cpp:345
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 void BGSSaveLoadManager_SaveGame(void*, int, uint32_t, int, bool);
 
@@ -892,7 +893,8 @@ struct UISaveLoadManager {
     void DeleteSave(int32_t index);
 };
 
-extern GlobalItemList* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 void BGSSaveLoadFileEntry_DeleteGame(void* item);
 

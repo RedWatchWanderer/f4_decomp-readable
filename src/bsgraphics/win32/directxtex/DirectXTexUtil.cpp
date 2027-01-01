@@ -380,14 +380,14 @@ struct _GUID
     uint8_t  Data4[8];
 };
 
-extern "C" const _GUID GUID_ContainerFormatBmp_2; // GUID_ContainerFormatBmp
-extern "C" const _GUID GUID_ContainerFormatJpeg_2; // GUID_ContainerFormatJpeg
-extern "C" const _GUID GUID_ContainerFormatPng_2; // GUID_ContainerFormatPng
-extern "C" const _GUID GUID_ContainerFormatTiff_2; // GUID_ContainerFormatTiff
-extern "C" const _GUID GUID_ContainerFormatGif_2; // GUID_ContainerFormatGif
-extern "C" const _GUID GUID_ContainerFormatWmp_2; // GUID_ContainerFormatWmp
-extern "C" const _GUID GUID_ContainerFormatIco_2; // GUID_ContainerFormatIco
-extern "C" const _GUID GUID_NULL_2; // GUID_NULL
+extern "C" const _GUID GUID_ContainerFormatBmp; // GUID_ContainerFormatBmp
+extern "C" const _GUID GUID_ContainerFormatJpeg; // GUID_ContainerFormatJpeg
+extern "C" const _GUID GUID_ContainerFormatPng; // GUID_ContainerFormatPng
+extern "C" const _GUID GUID_ContainerFormatTiff; // GUID_ContainerFormatTiff
+extern "C" const _GUID GUID_ContainerFormatGif; // GUID_ContainerFormatGif
+extern "C" const _GUID GUID_ContainerFormatWmp; // GUID_ContainerFormatWmp
+extern "C" const _GUID GUID_ContainerFormatIco; // GUID_ContainerFormatIco
+extern "C" const _GUID GUID_NULL; // GUID_NULL
 
 enum WICCodecs
 {
@@ -404,14 +404,14 @@ const _GUID& DirectX_GetWICCodec(WICCodecs codec)
 {
     switch (codec)
     {
-    case WIC_CODEC_BMP:  return GUID_ContainerFormatBmp_2;
-    case WIC_CODEC_JPEG: return GUID_ContainerFormatJpeg_2;
-    case WIC_CODEC_PNG:  return GUID_ContainerFormatPng_2;
-    case WIC_CODEC_TIFF: return GUID_ContainerFormatTiff_2;
-    case WIC_CODEC_GIF:  return GUID_ContainerFormatGif_2;
-    case WIC_CODEC_WMP:  return GUID_ContainerFormatWmp_2;
-    case WIC_CODEC_ICO:  return GUID_ContainerFormatIco_2;
-    default:             return GUID_NULL_2;
+    case WIC_CODEC_BMP:  return GUID_ContainerFormatBmp;
+    case WIC_CODEC_JPEG: return GUID_ContainerFormatJpeg;
+    case WIC_CODEC_PNG:  return GUID_ContainerFormatPng;
+    case WIC_CODEC_TIFF: return GUID_ContainerFormatTiff;
+    case WIC_CODEC_GIF:  return GUID_ContainerFormatGif;
+    case WIC_CODEC_WMP:  return GUID_ContainerFormatWmp;
+    case WIC_CODEC_ICO:  return GUID_ContainerFormatIco;
+    default:             return GUID_NULL;
     }
 }
 }   // namespace ns_DirectX_GetWICCodec
@@ -466,12 +466,12 @@ struct WICTranslate
 };
 
 extern "C" WICTranslate g_WICFormats[17];
-extern "C" const uint64_t GUID_WICPixelFormat32bppRGBA_2[2];
+extern "C" const uint64_t GUID_WICPixelFormat32bppRGBA[2];
 extern "C" const uint64_t GUID_WICPixelFormat32bppGrayFloat[2];
 extern "C" const uint64_t GUID_WICPixelFormat16bppGray[2];
-extern "C" const uint64_t GUID_WICPixelFormat32bppBGRA_2[2];
+extern "C" const uint64_t GUID_WICPixelFormat32bppBGRA[2];
 extern "C" const uint64_t GUID_WICPixelFormat32bppBGR[2];
-extern "C" const uint64_t GUID_NULL_2[2];
+extern "C" const uint64_t GUID_NULL[2];
 
 namespace DirectX
 {
@@ -495,8 +495,8 @@ namespace DirectX
         case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB:
             {
                 uint64_t* dst = (uint64_t*)&guid;
-                dst[0] = GUID_WICPixelFormat32bppRGBA_2[0];
-                dst[1] = GUID_WICPixelFormat32bppRGBA_2[1];
+                dst[0] = GUID_WICPixelFormat32bppRGBA[0];
+                dst[1] = GUID_WICPixelFormat32bppRGBA[1];
             }
             return true;
 
@@ -519,8 +519,8 @@ namespace DirectX
         case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB:
             {
                 uint64_t* dst = (uint64_t*)&guid;
-                dst[0] = GUID_WICPixelFormat32bppBGRA_2[0];
-                dst[1] = GUID_WICPixelFormat32bppBGRA_2[1];
+                dst[0] = GUID_WICPixelFormat32bppBGRA[0];
+                dst[1] = GUID_WICPixelFormat32bppBGRA[1];
             }
             return true;
 
@@ -538,8 +538,8 @@ namespace DirectX
 
         {
             uint64_t* dst = (uint64_t*)&guid;
-            dst[0] = GUID_NULL_2[0];
-            dst[1] = GUID_NULL_2[1];
+            dst[0] = GUID_NULL[0];
+            dst[1] = GUID_NULL[1];
         }
         return false;
     }

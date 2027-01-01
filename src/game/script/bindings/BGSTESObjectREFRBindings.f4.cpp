@@ -1598,8 +1598,8 @@ public:
     bool IsCellLoaded(TESObjectCELL* apCell, bool abIgnoreBuffered);
 };
 
-extern TES* tes_2;
-extern PlayerCharacter* pPlayer_2;
+extern TES* tes;
+extern PlayerCharacter* pPlayer;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const float fMinPlayerMoveToDistForLoadScreen_uValue_str;
 extern BSFixedString IMovementSetWarp_TypeString;
@@ -1627,14 +1627,14 @@ void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUn
         else if (apTargetCell && apTargetCell->IsInterior())
             loc.pInterior = apTargetCell;
         loc.hFurnitureRef = ahDestFurniture;
-        if ((loc.pInterior && loc.pInterior == pPlayer_2->pParentCell) || (loc.pWorld && loc.pWorld == pPlayer_2->GetWorldspace()))
+        if ((loc.pInterior && loc.pInterior == pPlayer->pParentCell) || (loc.pWorld && loc.pWorld == pPlayer->GetWorldspace()))
         {
-            const NiPoint3A& rPlayerPos = pPlayer_2->data.Location;
+            const NiPoint3A& rPlayerPos = pPlayer->data.Location;
             NiPoint3A kDelta(loc.Location.x - rPlayerPos.x, loc.Location.y - rPlayerPos.y, loc.Location.z - rPlayerPos.z);
             if (kDelta.Length() < fMinPlayerMoveToDistForLoadScreen_uValue_str)
                 loc.bPreventLoadMenu = true;
         }
-        if (aObj.pParentCell) pPlayer_2->RequestPositionPlayer(loc); else pPlayer_2->RequestPositionPlayer(loc);
+        if (aObj.pParentCell) pPlayer->RequestPositionPlayer(loc); else pPlayer->RequestPositionPlayer(loc);
     }
     else if (pactorObj)
     {
@@ -1651,7 +1651,7 @@ void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUn
     else
     {
         aObj.SetLocationOnReference(aTargetPosition);
-        if (apTargetCell && tes_2->IsCellLoaded(apTargetCell, false))
+        if (apTargetCell && tes->IsCellLoaded(apTargetCell, false))
         {
             aObj.SetAngleOnReference(aTargetRotation);
             NiAVObject* p3D = aObj.Get3D();
@@ -1677,10 +1677,10 @@ void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUn
             }
         }
         TESObjectREFR::MoveRefToNewSpace(&aObj, apTargetCell, apTargetWorldSpace);
-        if (aObj.pParentCell && tes_2->IsCellLoaded(aObj.pParentCell, false))
+        if (aObj.pParentCell && tes->IsCellLoaded(aObj.pParentCell, false))
             aObj.InitHavok();
     }
-    pPlayer_2->CheckForQuestTargetUpdate(&aObj);
+    pPlayer->CheckForQuestTargetUpdate(&aObj);
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_MoveObjectTo
@@ -2675,8 +2675,8 @@ public:
     bool IsSleepingorResting();
 };
 
-extern PlayerCharacter* pPlayer_2;   // PlayerCharacter singleton (unbound in the shared symbol map)
-extern TES* tes_2;               // TES singleton (unbound in the shared symbol map)
+extern PlayerCharacter* pPlayer;   // PlayerCharacter singleton (unbound in the shared symbol map)
+extern TES* tes;               // TES singleton (unbound in the shared symbol map)
 
 namespace BSStringPool
 {
@@ -2967,7 +2967,7 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
     bool fadeOverridden = formID ? GameScript_GetFadeStatus(formID) != 1 : false;
     if (spobjToEnable && !spobjToEnable->IsDeleted())
     {
-        if (!pPlayer_2->IsSleepingorResting())
+        if (!pPlayer->IsSleepingorResting())
         {
             if (spobjToEnable->IsDisabled())
             {
@@ -2984,7 +2984,7 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
                 {
                     if (p3D)
                         bWaitFor3D = false;
-                    else if (!tes_2->IsCellLoaded(spobjToEnable->GetParentCell(), false)
+                    else if (!tes->IsCellLoaded(spobjToEnable->GetParentCell(), false)
                         || !TESObjectCELL::CheckRefWants3D(spobjToEnable->GetParentCell(), spobjToEnable))
                         bWaitFor3D = false;
                 }
@@ -4429,7 +4429,7 @@ public:
 };
 
 // TES::pinstanceS (no decorated name in the shared symbol map)
-extern TES* tes_2;
+extern TES* tes;
 
 class ModelLoader
 {
@@ -4533,12 +4533,12 @@ BSScript::Variable GameScript::ResetFunctor::operator()()
             TESObjectCELL* pcell = pobjToReset->pParentCell;
             if (pcell)
             {
-                if (pobjToReset->Get3D() && !tes_2->IsCellLoaded(pcell, false))
+                if (pobjToReset->Get3D() && !tes->IsCellLoaded(pcell, false))
                     pobjToReset->Set3D(0, true);
-                else if (!pobjToReset->Get3D() && tes_2->IsCellLoaded(pcell, false) && !pobjToReset->IsDisabled())
+                else if (!pobjToReset->Get3D() && tes->IsCellLoaded(pcell, false) && !pobjToReset->IsDisabled())
                 {
                     ModelLoader* ploader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-                    ploader->QueueReference(pobjToReset, tes_2->GetCellPriority(pcell, 0), false);
+                    ploader->QueueReference(pobjToReset, tes->GetCellPriority(pcell, 0), false);
                 }
             }
         }
@@ -4928,7 +4928,7 @@ public:
     bool IsCellLoaded(TESObjectCELL* apCell, bool abIgnoreBuffered);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace GameScript
 {
@@ -4962,7 +4962,7 @@ BSScript::Variable WaitFor3DFunctor::operator()()
         }
         else
         {
-            bDone = !tes_2->IsCellLoaded(spobjToCheck->pParentCell, false);
+            bDone = !tes->IsCellLoaded(spobjToCheck->pParentCell, false);
         }
     }
     BSScript::Variable kResult(BSScript::TypeInfo::kBool);
@@ -7722,7 +7722,7 @@ struct BoundObjectListCollector
 // BGSListForm::ForEachInList with the bound-object-gathering visitor.
 void BGSListForm_ForEachInList_lambda_f0f57a00(BGSListForm* apList, BoundObjectListCollector& arVisitor);
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace GameScript
 {
@@ -7746,7 +7746,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesOfTy
         if (boundObjects.size)
         {
             BSScrapArray<NiPointer<TESObjectREFR> > outrefA(128);
-            if (tes_2->CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(boundObjects, apSelf->data.Location, arg2, outrefA))
+            if (tes->CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(boundObjects, apSelf->data.Location, arg2, outrefA))
             {
                 BSScrapArray<TESObjectREFR*> temparray(outrefA.size);
                 for (uint32_t i = 0; i < outrefA.size; ++i)
@@ -8118,7 +8118,7 @@ struct KeywordListCollector
 // BGSListForm::ForEachInList with the keyword-gathering visitor.
 void BGSListForm_ForEachInList_lambda_c7f7a956(BGSListForm* apList, KeywordListCollector& arVisitor);
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace GameScript
 {
@@ -8142,7 +8142,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesWith
         if (keywordA.size)
         {
             BSScrapArray<NiPointer<TESObjectREFR> > outrefA(128);
-            if (tes_2->CollectAllReferencesWithKeywordsWithinRadius(keywordA, apSelf->data.Location, arg2, outrefA))
+            if (tes->CollectAllReferencesWithKeywordsWithinRadius(keywordA, apSelf->data.Location, arg2, outrefA))
             {
                 BSScrapArray<TESObjectREFR*> temparray(outrefA.size);
                 for (uint32_t i = 0; i < outrefA.size; ++i)
@@ -14606,7 +14606,7 @@ void TESObjectREFR_SetSayToTopic(TESObjectREFR* apRef, TESTopic* apTopic);
 // TESObjectREFR::SetSayToTopic (dialogue item).
 void TESObjectREFR_SetSayToTopicInfo(TESObjectREFR* apRef, DialogueItem* apItem, void* apA, void* apB);
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle)
 {
@@ -14648,7 +14648,7 @@ void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Ac
                     pactor->UpdateSoundCallBack(true);
                     return;
                 }
-                if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pactor) != PROCESS_TYPE_HIGH
+                if (pPlayer->IsSleepingorResting() || Actor_GetProcessLevel(pactor) != PROCESS_TYPE_HIGH
                     || (pactor->GetEssential(true) && pactor->kActorState.nLifeState == 7 && !(static_cast<bool>((pactor->m_uFlags >> 26) & 1))))
                 {
                     DialogueItem voice;

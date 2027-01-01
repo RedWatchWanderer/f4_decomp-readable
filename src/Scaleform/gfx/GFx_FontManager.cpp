@@ -2744,7 +2744,8 @@ void* Scaleform_Render_Text_FontManagerBase_scalar_deleting_dtor(FontManagerBase
 
 // @f4 0x1422df1c0  Scaleform/gfx/GFx_FontManager.cpp:290
 extern uint8_t str_empty[];
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_dtor(uint64_t);
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
@@ -2778,7 +2779,8 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager(int64_t psearchInfo,uint64_t st
 
 // @f4 0x1422df2c0  Scaleform/gfx/GFx_FontManager.cpp:249
 extern uint8_t str_empty[];
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_dtor(uint64_t);
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
@@ -2806,7 +2808,8 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_2(int64_t psearchInfo,uint64_t 
 
 // @f4 0x1422df370  Scaleform/gfx/GFx_FontManager.cpp:273
 extern uint8_t str_empty[];
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_dtor(uint64_t);
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
@@ -2843,7 +2846,8 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(int64_t psearchInfo,uint64_t 
 
 // @f4 0x1422df4a0  Scaleform/gfx/GFx_FontManager.cpp:260
 extern uint8_t str_empty[];
-extern uint64_t Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_dtor(uint64_t);
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
@@ -3030,7 +3034,8 @@ unsigned char FontManagerStates::CheckStateChange(FontLib* pfontLib, FontMap* pf
 namespace ns_Scaleform_GFx_FontManager_CleanCache {
 // src: PC_PDB_2019 0x1422e00c0
 
-extern "C" void* const Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 namespace GFx {

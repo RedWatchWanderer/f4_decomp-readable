@@ -503,7 +503,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned&) const;
 };
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const char* sDropQuestItemWarning_uValue_str;
 extern const char* sNoKeyDropWarning_uValue_str;
 namespace SendHUDMessage { void ShowHUDMessage(const char*,const char*,bool,bool); }
@@ -526,7 +526,7 @@ void PipboyInventoryMenu::DropItem(unsigned handleID,StackIDs& stackIDs,unsigned
                 BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_c9117b68(stackIDs,visitor);
                 BGSObjectInstance instance(item->pObject,0);
                 DropHandle result;
-                pPlayer_2->methods->Drop(pPlayer_2,&result,instance,stackDataA,auiCount,0,0);
+                pPlayer->methods->Drop(pPlayer,&result,instance,stackDataA,auiCount,0,0);
             }
         }
     }

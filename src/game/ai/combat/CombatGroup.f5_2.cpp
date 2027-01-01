@@ -48,7 +48,7 @@ class PlayerCharacter : public Actor {};
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 template <class T>
 class NiPointer {
@@ -479,7 +479,7 @@ void CombatGroup::UpdateSearch()
             StartTimer(SearchUpdateTimer, fCombatSearchUpdateTime.Float());
 
             uint32_t hasTime = 1;
-            Actor* randomMember = FindRandomMember(pPlayer_2);
+            Actor* randomMember = FindRandomMember(pPlayer);
             if (randomMember != 0)
             {
                 CombatHandlePtr<Actor> sptarget(randomMember->hCurrentCombatTarget);

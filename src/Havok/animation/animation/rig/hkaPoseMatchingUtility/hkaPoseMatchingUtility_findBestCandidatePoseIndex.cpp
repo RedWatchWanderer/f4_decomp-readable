@@ -1,8 +1,6 @@
-// src: rebuilt from the listing and PDB layouts (hkaPoseMatchingUtility.cpp is not in the 2014 SDK or projectanarchy_2013; header decls hkaPoseMatchingUtility.h); prelude constant tables bound to the game copies by #define (g_intVectorConstants = g_intVectorConstants_2, as HK_MASKTOCMP_F and hkSse_*)
+// src: rebuilt from the listing and PDB layouts (hkaPoseMatchingUtility.cpp is not in the 2014 SDK or projectanarchy_2013; header decls hkaPoseMatchingUtility.h); prelude constant tables bound to the game copies by #define (g_intVectorConstants = g_intVectorConstants, as HK_MASKTOCMP_F and hkSse_*)
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaPoseMatchingUtility
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaPoseMatchingUtility[16*4];
-#define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
-#define g_intVectorConstants g_intVectorConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout

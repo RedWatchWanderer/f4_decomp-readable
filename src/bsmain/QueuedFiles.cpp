@@ -241,7 +241,7 @@ namespace ns_QueuedFile_Requeue {
 typedef uint64_t code_t(...);
 
 
-extern uint64_t pIOManager_2;
+extern uint64_t pIOManager;
 void IOManager_RequeueTask(uint64_t, uint64_t, int) throw();
 void QueuedFile_Requeue(int64_t self,uint32_t aeNewPriority)
 {
@@ -269,7 +269,7 @@ void QueuedFile_Requeue(int64_t self,uint32_t aeNewPriority)
       u6 = u6 - 1;
     } while (u6);
   }
-  IOManager_RequeueTask(pIOManager_2,self,aeNewPriority);
+  IOManager_RequeueTask(pIOManager,self,aeNewPriority);
   return;
 }
 }   // namespace ns_QueuedFile_Requeue
@@ -335,7 +335,7 @@ public:
     void CancelTask(IOTask* apTask, void* apTaskOwner);
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 class QueuedFile : public IOTask
 {
@@ -364,7 +364,7 @@ void QueuedFile::Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner)
     if (spParent)
     {
         if (aePreviousState == BS_TASK_STATE_QUEUED)
-            pIOManager_2->AddTask(this);
+            pIOManager->AddTask(this);
         else
             _InterlockedCompareExchange(&eState, aePreviousState, eState);
     }
@@ -375,7 +375,7 @@ void QueuedFile::Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner)
         {
             QueuedFile* child = pChildren->Data()[i];
             if (child)
-                pIOManager_2->CancelTask(child, this);
+                pIOManager->CancelTask(child, this);
         }
     }
     DecRef();

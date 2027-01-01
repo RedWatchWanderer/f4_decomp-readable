@@ -988,7 +988,7 @@ struct lambda_3cc52c5bc63062d21b6b33555d838b96
 }
 
 extern SettingT<INISettingCollection> fVATSInitialTargetAngleWeight;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern bool Actor_GetHostileToActor(Actor* self, Actor* apActor);
 
 static inline __m128 cameraPosition(const NiPoint3& point)
@@ -1019,8 +1019,8 @@ int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigne
 {
     Actor* pactor1 = asActor(__this->GetTarget(auiIndex1));
     Actor* pactor2 = asActor(__this->GetTarget(auiIndex2));
-    int priorityA = pactor1 && !Actor_GetHostileToActor(pactor1, pPlayer_2) ? 1 : 0;
-    int priorityB = pactor2 && !Actor_GetHostileToActor(pactor2, pPlayer_2) ? 1 : 0;
+    int priorityA = pactor1 && !Actor_GetHostileToActor(pactor1, pPlayer) ? 1 : 0;
+    int priorityB = pactor2 && !Actor_GetHostileToActor(pactor2, pPlayer) ? 1 : 0;
     int isortVal = priorityA - priorityB;
     if (!isortVal)
     {

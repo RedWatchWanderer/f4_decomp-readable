@@ -142,7 +142,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x142afb5c0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:59
 extern "C" {
 extern char hkbDockingGeneratorInternalStateClass_Members;
-extern char hkReferencedObjectClass_2;
+extern char hkReferencedObjectClass;
 extern char hkbDockingGeneratorInternalStateClass;
 
 // Registers a Havok behavior type descriptor in the behavior type table.
@@ -156,7 +156,7 @@ void* hkClass_ctor(void* table, const char* name, const void* typeInfo, int size
 // src: STRING "hkbDockingGeneratorInternalState"
 void registerHkbDockingGeneratorInternalState()
 {
-    hkClass_ctor(&hkbDockingGeneratorInternalStateClass, "hkbDockingGeneratorInternalState", &hkReferencedObjectClass_2, 0x20,
+    hkClass_ctor(&hkbDockingGeneratorInternalStateClass, "hkbDockingGeneratorInternalState", &hkReferencedObjectClass, 0x20,
                   nullptr, 0, nullptr, 0, &hkbDockingGeneratorInternalStateClass_Members, 4, nullptr, nullptr, 0, 0);
 }
 

@@ -852,7 +852,8 @@ namespace ns_Scaleform_GFx_SpriteDef_dtor {
 extern "C" {
 void Scaleform_GFx_TimelineDef_Frame_DestroyTags(void* element);
 void Scaleform_HashSetBase_dtor_StringLH_HashNode_uint(void* base);
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern char Scaleform_GFx_SpriteDef_vftable;
 extern char Scaleform_GFx_Resource_vftable;
 }

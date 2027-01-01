@@ -256,7 +256,7 @@ extern const char* sBleedingOutMessage_uValue_str;
 extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 void AIProcess_CloseEyesInstantly(AIProcess* apProcess, Actor& arActor);
 void ExtraDataList_EndCreatureAwakeSound(ExtraDataList* apList);
@@ -320,7 +320,7 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
                         float fDivisor = fBleedoutRate_uValue_str;
                         Actor_SetBleedoutRate(this, AiFormulas::CalcBleedoutHealth(this, pBase, pBase->pClass) / fDivisor);
                     }
-                    if (unresolved_vfunc_254() && (IsInCombatWithActor(pPlayer_2) || GetShouldAttackActor(pPlayer_2, -1)) && pCurrentProcess)
+                    if (unresolved_vfunc_254() && (IsInCombatWithActor(pPlayer) || GetShouldAttackActor(pPlayer, -1)) && pCurrentProcess)
                         AIProcess_SetEssentialDownTimer(pCurrentProcess, fEssentialDeathTime_uValue_str);
                     else if (pCurrentProcess)
                         AIProcess_SetEssentialDownTimer(pCurrentProcess, fEssentialCompanionDeathTime_uValue_str);

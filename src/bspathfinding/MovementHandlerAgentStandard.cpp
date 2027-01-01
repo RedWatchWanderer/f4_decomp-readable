@@ -1699,7 +1699,8 @@ namespace ns_atexit_fMaxAngleToConsiderFacingAndDirectionAlignedS {
 // fMaxAngleToConsiderFacingAndDirectionAlignedS. // src: PDB 1.10.155
 extern const unsigned char SettingT_INISettingCollection_vftable[]; // SettingT vftable
 extern unsigned __int64 fMaxAngleToConsiderFacingAndDirectionAlignedS;      // setting object (vftable slot)
-extern unsigned __int64 SettingT_INISettingCollection_pCollection;      // pointer to the settings collection
+class INISettingCollection;
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;      // pointer to the settings collection
 
 extern void SettingT_INISettingCollection_InitCollection();                       // InitCollection
 extern void Setting_dtor(unsigned __int64* setting); // Setting::~Setting

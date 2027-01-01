@@ -899,7 +899,7 @@ public:
                                        bool recurse, bool compareInterned);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const BSFixedString FixedStrings_strProjectileNode;
 extern const float DEG_1_CombatUtilities;
 extern const float RAD_TO_DEG_CombatUtilities;
@@ -943,16 +943,16 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR
     bool withinStrikeAngle = false;
     TargetActor targetActor;
 
-    if (apAttacker == pPlayer_2 && !apAttacker->IsOnMount())
+    if (apAttacker == pPlayer && !apAttacker->IsOnMount())
     {
         float heading = 0.0f;
         float pitch = 0.0f;
-        NiAVObject* pprojectile3D = BSUtilities::GetObjectByName(pPlayer_2->Get3D(false),
+        NiAVObject* pprojectile3D = BSUtilities::GetObjectByName(pPlayer->Get3D(false),
                                                             FixedStrings_strProjectileNode, true, true);
-        pPlayer_2->ApplyAutoAimActor(nullptr, pprojectile3D, heading, pitch, nullptr,
+        pPlayer->ApplyAutoAimActor(nullptr, pprojectile3D, heading, pitch, nullptr,
                                          1.17549435e-38f, 1.17549435e-38f);
         NiPointer<Actor> spautoAimActor;
-        pPlayer_2->GetAutoAimActor(spautoAimActor);
+        pPlayer->GetAutoAimActor(spautoAimActor);
         if (spautoAimActor)
             fdeltaHeading = heading;
     }

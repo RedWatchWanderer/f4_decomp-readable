@@ -938,7 +938,7 @@ struct TESObjectREFR
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 bool PlayerCharacter_HasLOSToTarget(Actor* actor, TESObjectREFR* target, bool& valid);
 bool Actor_RequestLOS(Actor* actor, Actor* target, uint32_t interaction);
@@ -950,7 +950,7 @@ bool GameScript_DetectionLOSToTarget(Actor* apActorViewer, TESObjectREFR* apTarg
     {
         if (apActorViewer == TESObjectREFR_pPlayerRefr)
         {
-            return PlayerCharacter_HasLOSToTarget(pPlayer_2, apTargetRefr, arbPickPerformed);
+            return PlayerCharacter_HasLOSToTarget(pPlayer, apTargetRefr, arbPickPerformed);
         }
         Actor* pactor = apTargetRefr->AsActor();
         if (pactor)

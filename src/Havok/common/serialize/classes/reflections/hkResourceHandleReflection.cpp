@@ -444,7 +444,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkResourceBaseClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassEnum const hkResourceBaseEnums[];
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
@@ -458,7 +458,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkResourceBase"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkResourceBase()
 {
-    hkClass_ctor(&hkResourceBaseClass, "hkResourceBase", &hkReferencedObjectClass_2, 0x10, 0, 0, hkResourceBaseEnums, 1, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(&hkResourceBaseClass, "hkResourceBase", &hkReferencedObjectClass, 0x10, 0, 0, hkResourceBaseEnums, 1, 0, 0, 0, 0, 0, 0);
 }
 
 // @f4 0x142b011a0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:291

@@ -387,14 +387,15 @@ void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 }
 
 // @f4 0x14056eb60  shared/tesforms/character/BGSNote.cpp:331
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void PlayerCharacter_AddNote(void*);
 
 bool BGSNote_Activate(void*, void*, void* apActionRef)
 {
-    if (apActionRef == pPlayer_2) {
-        PlayerCharacter_AddNote(pPlayer_2);
+    if (apActionRef == pPlayer) {
+        PlayerCharacter_AddNote(pPlayer);
         return true;
     }
     return false;

@@ -402,7 +402,8 @@ namespace ns_BGSDynamicPersistenceManager_Destroy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-extern void* pDynamicPersistenceManager;
+class BGSDynamicPersistenceManager;
+extern BGSDynamicPersistenceManager* pDynamicPersistenceManager;
 
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*);
 void MemoryManager_Deallocate(void*, void*, int);
@@ -463,7 +464,7 @@ public:
     bool AddTask(IOTask* a_task);
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 // src: PC_PDB_2019 0x14018c460
 // Keeps a new reference to the task in the queue (under its lock), then hands it to the IO manager unless suspended.
@@ -477,7 +478,7 @@ void BGSDynamicPersistenceManager::QueueTask(QueuedPromoteReferencesTask* apTask
     }
     TaskArrayLock.Unlock();
     if (!iPauseCount) {
-        pIOManager_2->AddTask(apTask);
+        pIOManager->AddTask(apTask);
     }
 }
 }   // namespace ns_BGSDynamicPersistenceManager_QueueTask
@@ -583,7 +584,7 @@ public:
     bool AddTask(IOTask* apTask);
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 struct BSTArray_NiPointer_QueuedPromoteReferencesTask
 {
@@ -612,7 +613,7 @@ void BGSDynamicPersistenceManager::QueuePausedTasks()
         if (task)
             _InterlockedIncrement(&task->iRefCount);
         if (task->eState == 0)
-            pIOManager_2->AddTask(task);
+            pIOManager->AddTask(task);
         if (AtomicDecrement(&task->iRefCount) == 0)
             task->DeleteThis(1);
     }

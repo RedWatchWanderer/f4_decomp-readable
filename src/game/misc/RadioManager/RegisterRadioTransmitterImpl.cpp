@@ -717,9 +717,9 @@ struct StaticObjectCache {
 
 using namespace A0xa30a2e76;
 
-extern BSTHashMap<ObjectRefHandle, TransmitterData*, BSTDefaultScatterTable> TransmitterMap_2; // TransmitterMap
-extern BSTHashMap<ObjectRefHandle, ReceiverData*, BSTDefaultScatterTable> ReceiverMap_2; // ReceiverMap
-extern BSTHashMap<ObjectRefHandle, RepeaterData*, BSTDefaultScatterTable> RepeaterMap_2; // RepeaterMap
+extern BSTHashMap<ObjectRefHandle, TransmitterData*, BSTDefaultScatterTable> TransmitterMap; // TransmitterMap
+extern BSTHashMap<ObjectRefHandle, ReceiverData*, BSTDefaultScatterTable> ReceiverMap; // ReceiverMap
+extern BSTHashMap<ObjectRefHandle, RepeaterData*, BSTDefaultScatterTable> RepeaterMap; // RepeaterMap
 extern ReceiverData* pPipboyReceiver; // pPipboyReceiver
 extern StaticObjectCache<TransmitterData, 64> TransmitterDataCache; // TransmitterDataCache
 extern BSReadWriteLock RadioStateLock; // RadioStateLock
@@ -743,31 +743,31 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
     if (apTransmitterToRepeat) {
         {
           RepeaterData* pnewRepeaterData;
-          if (!RepeaterMap_2.GetAt(hrepeatRef, pnewRepeaterData)) {
+          if (!RepeaterMap.GetAt(hrepeatRef, pnewRepeaterData)) {
               pnewRepeaterData = RepeaterDataCache.StaticObjectCache_RepeaterData_16_Acquire();
-              RepeaterMap_2.SetAtRepeater(hrepeatRef, pnewRepeaterData);
+              RepeaterMap.SetAtRepeater(hrepeatRef, pnewRepeaterData);
           }
           pnewRepeaterData->kTransmitters.Insert(hnewTransRef);
         }
         TransmitterData* prepeatTransData;
-        if (!TransmitterMap_2.GetAt(hrepeatRef, prepeatTransData))
+        if (!TransmitterMap.GetAt(hrepeatRef, prepeatTransData))
             return;
     }
 
     const float fnewTransFreq = radioData.fRadioStation;
     TransmitterData* pnewTransData = 0;
-    TransmitterMap_2.GetAt(hnewTransRef, pnewTransData);
+    TransmitterMap.GetAt(hnewTransRef, pnewTransData);
     if (pnewTransData) {
         if (pnewTransData->hRepeaterSource.handle && pnewTransData->hRepeaterSource != hrepeatRef) {
             RepeaterData* poldRepeaterData;
-            if (RepeaterMap_2.GetAt(pnewTransData->hRepeaterSource, poldRepeaterData))
+            if (RepeaterMap.GetAt(pnewTransData->hRepeaterSource, poldRepeaterData))
                 poldRepeaterData->kTransmitters.RemoveAt(hnewTransRef);
         }
     } else {
         pnewTransData = TransmitterDataCache.StaticObjectCache_TransmitterData_64_Acquire();
         pnewTransData->hRef = hnewTransRef;
         pnewTransData->fFreq = fnewTransFreq;
-        TransmitterMap_2.SetAtTransmitter(hnewTransRef, pnewTransData);
+        TransmitterMap.SetAtTransmitter(hnewTransRef, pnewTransData);
     }
     pnewTransData->hRepeaterSource = hrepeatRef;
     // Q14: equal arms, kept for register allocation
@@ -777,7 +777,7 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
         pnewTransData->usRegCount = apTransmitterToRepeat ? 1 : pnewTransData->usRegCount + 1;
 
     RepeaterData* prepeaterData;
-    if (RepeaterMap_2.Lookup(hnewTransRef, prepeaterData)) {
+    if (RepeaterMap.Lookup(hnewTransRef, prepeaterData)) {
         RegisterRepeatedLambda kRegister = { arTransmitterRef };
         prepeaterData->kTransmitters.ForEach(kRegister);
     } else if (apTransmitterToRepeat && pPipboyReceiver) {
@@ -790,6 +790,6 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
 
     if (aUpdateReceivers) {
         ReceiverUpdateFunctor kUpdate = { hnewTransRef, &radioData, hrepeatRef, fnewTransFreq };
-        ReceiverMap_2.ForEach(kUpdate, apTransmitterToRepeat);
+        ReceiverMap.ForEach(kUpdate, apTransmitterToRepeat);
     }
 }

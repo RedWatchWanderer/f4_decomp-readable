@@ -64,7 +64,7 @@ public:
     Actor* GetActorDoingPlayerCommand();
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& ahHandle, NiPointer<TESObjectREFR>& aspObject);
 
@@ -174,7 +174,7 @@ bool PathingLockData::CanTraverse(const BSTSmartPointer<BSPathingDoor>& aspDoor,
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
         if (spactor && spdoor && !spdoor->GetInaccessible() && !spdoor->IsInitiallyDisabled())
         {
-            arRetCommandMode = pPlayer_2->GetActorDoingPlayerCommand() == spactor;
+            arRetCommandMode = pPlayer->GetActorDoingPlayerCommand() == spactor;
             bool bdummy = false;
             DoorLock tempDoorLock;
             tempDoorLock.SetFromDoorRef(spdoor);

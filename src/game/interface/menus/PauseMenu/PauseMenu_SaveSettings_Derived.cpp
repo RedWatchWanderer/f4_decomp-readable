@@ -43,7 +43,7 @@ namespace PowerArmor
 
 
 // PlayerCharacter::pPlayer (src: PDB 1.10.155), the game's singleton smart pointer the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PDB 1.10.155 (members, QValue, QHasValue, ClearValue)
 template <class T>
@@ -153,7 +153,7 @@ void PauseMenu::SaveSettings_Derived()
     if (CurrentDisplayDifficultyLevel.QHasValue())
     {
         DifficultyLevel newInGameDifficulty = CurrentDisplayDifficultyLevel.QValue();
-        DifficultyLevel currentInGameDifficulty = pPlayer_2->GetDifficultyLevel();
+        DifficultyLevel currentInGameDifficulty = pPlayer->GetDifficultyLevel();
         if (currentInGameDifficulty <= DIFFICULTY_VERY_HARD && newInGameDifficulty == DIFFICULTY_TRUE_SURVIVAL)
         {
             BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SetToSurvivalConfirmMessage", new DefaultMessageBoxCallback(SetToSurvivalConfirm),
@@ -166,13 +166,13 @@ void PauseMenu::SaveSettings_Derived()
         }
         else
         {
-            pPlayer_2->SetDifficultyLevel(newInGameDifficulty, false, true);
+            pPlayer->SetDifficultyLevel(newInGameDifficulty, false, true);
         }
         CurrentDisplayDifficultyLevel.ClearValue();
     }
-    if (pPlayer_2 && !PowerArmor::QActorInPowerArmor(*pPlayer_2) && pPlayer_2->IsPipboyLightOn())
+    if (pPlayer && !PowerArmor::QActorInPowerArmor(*pPlayer) && pPlayer->IsPipboyLightOn())
     {
-        pPlayer_2->ShowPipboyLight(false, false);
-        pPlayer_2->ShowPipboyLight(true, false);
+        pPlayer->ShowPipboyLight(false, false);
+        pPlayer->ShowPipboyLight(true, false);
     }
 }

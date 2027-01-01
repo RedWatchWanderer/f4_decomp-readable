@@ -400,7 +400,7 @@ public:
     T* m_pObject;                          // 0x00
 };
 
-extern PlayerHolder<PlayerCharacter> pPlayer_2;      // the player
+extern PlayerHolder<PlayerCharacter> pPlayer;      // the player
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;         // PlayerCamera::pinstanceS
 extern const float DEG_180_ViewCaster;           // src: PC_PDB_2019 (const float DEG_180): half a turn
 extern float fMaxActivateHeadingDiff_G_uValue_str;                 // largest angle between the view and the reference
@@ -463,7 +463,7 @@ __forceinline bool IsTerminalUsable(const TESObjectREFR* apRef)
     const float fDirY = pRot[0].y * kAxis.x + pRot[1].y * kAxis.y + pRot[2].y * kAxis.z;
 
     NiPoint3 kvec;
-    kvec = Actor_GetLocationOnActor(pPlayer_2) - apRef->data.Location;
+    kvec = Actor_GetLocationOnActor(pPlayer) - apRef->data.Location;
     kvec.Unitize();
 
     // The terminal's front is its negative Y axis, so the sign of the dot product is turned.
@@ -530,7 +530,7 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
         // In command mode a teammate that cannot be told to heal is activatable only if the second test passes.
         const bool teammateUnderWater = (IsTeammateFlag(*pact) || Actor_GetCanDoFavor(pact, false)) &&
                                     IsCommandState(*pact);
-        if (IsCommandState(*pPlayer_2) || teammateUnderWater)
+        if (IsCommandState(*pPlayer) || teammateUnderWater)
         {
             if (IsTeammateFlag(*pact) && !ActorUtils::PlayerCanCommandHealTarget(*pact))
                 bCanActivate = ActorUtils::PlayerCanCommandHealTarget(*pact);
@@ -543,10 +543,10 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
     // Water is not activated while the player commands a follower.
     if (apRef->IsWater())
     {
-        if (pPlayer_2->GetActorDoingPlayerCommand())
+        if (pPlayer->GetActorDoingPlayerCommand())
             goto Fail;
 
-        if (IsCommandState(*pPlayer_2))
+        if (IsCommandState(*pPlayer))
             goto Fail;
     }
 
@@ -554,21 +554,21 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
     bResult = true;
     if (!apRef->IsWater())
     {
-        const __m128 kDelta = _mm_sub_ps(_mm_load_ps(&apRef->data.Location.x), _mm_load_ps(&pPlayer_2->data.Location.x));
+        const __m128 kDelta = _mm_sub_ps(_mm_load_ps(&apRef->data.Location.x), _mm_load_ps(&pPlayer->data.Location.x));
         NiPoint3 displacementVec;
         displacementVec.x = _mm_cvtss_f32(kDelta);
         displacementVec.y = _mm_cvtss_f32(_mm_shuffle_ps(kDelta, kDelta, 0x55));
         displacementVec.z = _mm_cvtss_f32(_mm_shuffle_ps(kDelta, kDelta, 0xaa));
 
         float fCompassDirection = BSTSingletonSDMBase_pinstanceS_PlayerCamera->fCameraHeading;
-        if (pPlayer_2->pParentCell)
-            fCompassDirection += pPlayer_2->pParentCell->GetNorthRotation();
+        if (pPlayer->pParentCell)
+            fCompassDirection += pPlayer->pParentCell->GetNorthRotation();
 
         if ((displacementVec.x != 0.0f) || (displacementVec.y != 0.0f))
         {
             float fRefAngle = displacementVec.GetUnclampedZAngleFromVector();
-            if (pPlayer_2->pParentCell)
-                fRefAngle += pPlayer_2->pParentCell->GetNorthRotation();
+            if (pPlayer->pParentCell)
+                fRefAngle += pPlayer->pParentCell->GetNorthRotation();
 
             const float fAngle = ClampAngle(-DEG_180_ViewCaster, fRefAngle - fCompassDirection, DEG_180_ViewCaster);
             if (fabsf(fAngle) > fMaxActivateHeadingDiff_G_uValue_str)
@@ -596,7 +596,7 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
             if (!reinterpret_cast<const KeywordFormSlots*>(static_cast<const IKeywordFormBase*>(apRef))->HasKeyword(pKeyword, false))
                 bResult = TESObjectREFR_QIsUpright(apRef);
             else
-                bResult = !TESObjectREFR_HasUsersOtherThan(apRef, pPlayer_2, false);
+                bResult = !TESObjectREFR_HasUsersOtherThan(apRef, pPlayer, false);
 
             if (bResult && formID == FORM_ID_TERMINAL)
                 bResult = IsTerminalUsable(apRef);

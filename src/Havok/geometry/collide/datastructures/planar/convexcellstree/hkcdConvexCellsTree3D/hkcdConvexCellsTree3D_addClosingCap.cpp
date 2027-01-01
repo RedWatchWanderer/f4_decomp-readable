@@ -1,8 +1,7 @@
 // src: PC_PDB_2019 0x141fdbfc0
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D[16*4];
-extern "C" const unsigned char hkVector4Comparison_maskToFirstIndex_2[16];
+extern "C" const unsigned char hkVector4Comparison_maskToFirstIndex[16];
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D
-#define hkVector4Comparison_maskToFirstIndex hkVector4Comparison_maskToFirstIndex_2
 #include "hkPlanarPrelude.h"
 class hkBitField;
 struct hkGeometry;

@@ -77,14 +77,14 @@ void * hkbGeneratorTransitionEffectInternalState::operator new(unsigned __int64,
 
 // @f4 0x142afc900  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:70
 extern unsigned char hkbGeneratorTransitionEffectInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbGeneratorTransitionEffectInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbGeneratorTransitionEffectInternalStateClass()
 {
-    hkClass_ctor(hkbGeneratorTransitionEffectInternalStateClass, "hkbGeneratorTransitionEffectInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbGeneratorTransitionEffectInternalStateClass_Members, 10, 0, 0, 0, 1);
+    hkClass_ctor(hkbGeneratorTransitionEffectInternalStateClass, "hkbGeneratorTransitionEffectInternalState", hkReferencedObjectClass, 40, 0, 0, 0, 0, hkbGeneratorTransitionEffectInternalStateClass_Members, 10, 0, 0, 0, 1);
 }
 
 // @f4 0x142afc970  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:48

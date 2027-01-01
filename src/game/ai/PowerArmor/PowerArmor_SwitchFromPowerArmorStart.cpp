@@ -248,7 +248,7 @@ extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern bool ImageSpaceEffectModMenu_UsePowerArmorColor;
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -315,7 +315,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
     if (&arWearer == TESObjectREFR_pPlayerRefr) {
         BSInputDeviceManager_SetInputDeviceLightState(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager, DEVICE_LIGHT_STATE_POWER_ARMOR, false);
         ImageSpaceEffectModMenu_UsePowerArmorColor = false;
-        PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, nullptr);
+        PlayerCharacter_SetActorDoingPlayerCommand(pPlayer, nullptr);
     }
 
     // Q14: The two requests occupy adjoining, independently aligned storage.

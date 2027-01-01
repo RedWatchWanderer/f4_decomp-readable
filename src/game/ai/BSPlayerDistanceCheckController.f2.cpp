@@ -84,15 +84,15 @@ public:
     PlayerDistanceCallback pfnCallback;  // 0x58
 };
 
-extern PlayerCharacter* pPlayer_2;
-extern GameStateObject* tes_2;
+extern PlayerCharacter* pPlayer;
+extern GameStateObject* tes;
 extern const NiRTTI NiAVObject_ms_RTTI;
 extern const __m128 DirectX_g_XMInfinity;
 
 // src: PC_PDB_2019 0x140e91510
 void BSPlayerDistanceCheckController::Update(NiUpdateData& __formal)
 {
-    if (pfnCallback && pPlayer_2 && tes_2 && !tes_2->bFlagC5 && !tes_2->bFlagC6)
+    if (pfnCallback && pPlayer && tes && !tes->bFlagC5 && !tes->bFlagC6)
     {
         NiAVObject* ptarget = static_cast<NiAVObject*>(NiObject::DynamicCast(&NiAVObject_ms_RTTI, m_pTarget));
         if (ptarget)
@@ -102,7 +102,7 @@ void BSPlayerDistanceCheckController::Update(NiUpdateData& __formal)
             objectPos.y = ptarget->worldTranslate.y;
             objectPos.z = ptarget->worldTranslate.z;
 
-            __m128 delta = _mm_sub_ps(pPlayer_2->location.m_quad, objectPos.m_quad);
+            __m128 delta = _mm_sub_ps(pPlayer->location.m_quad, objectPos.m_quad);
             delta = _mm_mul_ps(delta, delta);
             __m128 zy = _mm_shuffle_ps(delta, delta, _MM_SHUFFLE(1, 2, 1, 2));
             delta = _mm_add_ss(delta, zy);

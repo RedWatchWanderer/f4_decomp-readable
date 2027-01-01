@@ -554,7 +554,7 @@ namespace BSRandom
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
-extern ActorHandle hPlayer_2;
+extern ActorHandle hPlayer;
 extern float appTimer_fDelta;
 extern float AITimer_fTimer;
 extern float fAIEscortStartStopDelayTime_uValue_str;
@@ -693,7 +693,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     uint32_t playerIndex = 0xFFFFFFFF;
     for (uint32_t i = 0; i < escorted.size && playerIndex == 0xFFFFFFFF; ++i)
     {
-        if (static_cast<ActorHandle*>(escorted.data)[i] == hPlayer_2)
+        if (static_cast<ActorHandle*>(escorted.data)[i] == hPlayer)
             playerIndex = i;
     }
     bool bforceWalkForEscortedActor = playerIndex != 0xFFFFFFFF;

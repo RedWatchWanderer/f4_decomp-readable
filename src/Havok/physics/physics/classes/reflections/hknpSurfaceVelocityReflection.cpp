@@ -16,12 +16,12 @@ void* hknpSurfaceVelocity_staticClass()
 
 // @f4 0x142ae8770  Havok/physics/physics/classes/reflections/hknpSurfaceVelocityReflection.cpp:66
 extern char hknpSurfaceVelocityEnums[];
-extern char hkReferencedObjectClass_2[];
+extern char hkReferencedObjectClass[];
 extern char hknpSurfaceVelocityClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
 
 // Registers the reflection class hknpSurfaceVelocity (hkClass_ctor).
 void init_hknpSurfaceVelocityClass()
 {
-    hkClass_ctor(hknpSurfaceVelocityClass, "hknpSurfaceVelocity", hkReferencedObjectClass_2, 0x10, 0, 0, hknpSurfaceVelocityEnums, 1, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hknpSurfaceVelocityClass, "hknpSurfaceVelocity", hkReferencedObjectClass, 0x10, 0, 0, hknpSurfaceVelocityEnums, 1, 0, 0, 0, 0, 0, 0);
 }

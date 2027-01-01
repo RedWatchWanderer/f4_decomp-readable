@@ -832,7 +832,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct RefBlock {
     uint64_t unk00;
@@ -882,7 +883,8 @@ void Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_HashsetCach
 namespace ns_Scaleform_GFx_DefaultFontLibNameState_dtor {
 extern void* Scaleform_GFx_DefaultFontLibNameState_vftable;
 extern void* Scaleform_GFx_State_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImplCore_dtor(void* self);
 
@@ -1316,7 +1318,8 @@ DefaultFontLibNameState* Scaleform_GFx_DefaultFontLibNameState_scalar_deleting_d
 namespace ns_Scaleform_GFx_FontLib_scalar_deleting_dtor {
 extern void* Scaleform_GFx_FontLib_vftable;
 extern void* Scaleform_GFx_State_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_FontLibImpl_dtor(void* state);
 void Scaleform_RefCountImplCore_dtor(void* state);
@@ -1473,7 +1476,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct RefBlock {
     uint64_t unk00;

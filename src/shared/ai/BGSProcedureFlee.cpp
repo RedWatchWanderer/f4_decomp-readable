@@ -2669,7 +2669,7 @@ struct BGSProcedureFleeExecState
     void StartFleeDialogue(Owner*** ref);
 };
 
-extern Settings* pPlayer_2;
+extern Settings* pPlayer;
 extern float fCombatDialogueFleeMaxElapsedTime_uValue_str;
 extern float fCombatDialogueFleeMinElapsedTime_uValue_str;
 
@@ -2683,11 +2683,11 @@ void BGSProcedureFleeExecState::StartFleeDialogue(Owner*** arContext)
     void* pproc = ractor->pCurrentProcess;
     if (pproc && fDialogueTimer <= 0.0f)
     {
-        if (!PlayerCharacter_IsImportantConversationRunning(pPlayer_2) && !(pPlayer_2->flags & 0x10))
+        if (!PlayerCharacter_IsImportantConversationRunning(pPlayer) && !(pPlayer->flags & 0x10))
         {
             fDialogueTimer = CombatFormulas_GetRandomBetween(fCombatDialogueFleeMinElapsedTime_uValue_str, fCombatDialogueFleeMaxElapsedTime_uValue_str);
             if (!bQuiet)
-                AIProcess_ProcessGreet_DIALOGUE_TYPE(pproc, ractor, DT_COMBAT, DST_COMBAT_FLEE, pPlayer_2, 0, 0, 0, 0, 0);
+                AIProcess_ProcessGreet_DIALOGUE_TYPE(pproc, ractor, DT_COMBAT, DST_COMBAT_FLEE, pPlayer, 0, 0, 0, 0, 0);
         }
     }
 }
@@ -3691,11 +3691,11 @@ void IMovementState_GetMovementRadius(__int64 self)
 
 // @f4 0x1406d85a0  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes {
-extern const BGSProcedureParamInfo kProcedureFleeParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFleeParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFleeParamTypes_2[iparamIndex].type;
+    return kProcedureFleeParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes
 
@@ -3729,11 +3729,11 @@ void* IMovementQueryPathFollowing_QClassType()
 
 // @f4 0x1406d85e0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFleeParamTypes {
-extern const BGSProcedureParamInfo kProcedureFleeParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFleeParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureFleeParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFleeParamTypes_2[iparamIndex].name;
+    return kProcedureFleeParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFleeParamTypes
 
@@ -4484,7 +4484,7 @@ struct PackageParameter {
 };
 
 extern int atexit_atonexit(void (*cleanup)());
-extern PackageParameter kProcedureFleeParamTypes_2[];
+extern PackageParameter kProcedureFleeParamTypes[];
 
 typedef BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList> TargetListCheck;
 extern TargetListCheck BGSPackageDataTypeCheck_Instance_IAITarget;
@@ -4520,38 +4520,38 @@ inline Checker* getPackageChecker(Checker& instance, unsigned& initialized, void
 
 void init_kProcedureFleeParamTypes()
 {
-    kProcedureFleeParamTypes_2[0].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_IAITarget, BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataObjectList, atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList);
-    kProcedureFleeParamTypes_2[0].required = false;
-    kProcedureFleeParamTypes_2[1].name = "FleeTo";
-    kProcedureFleeParamTypes_2[1].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
-    kProcedureFleeParamTypes_2[1].required = false;
-    kProcedureFleeParamTypes_2[2].name = "UseDynamicGoalInstead";
-    kProcedureFleeParamTypes_2[2].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
-    kProcedureFleeParamTypes_2[2].required = true;
-    kProcedureFleeParamTypes_2[3].name = "GoalRadius";
-    kProcedureFleeParamTypes_2[3].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
-    kProcedureFleeParamTypes_2[3].required = true;
-    kProcedureFleeParamTypes_2[4].name = "AvoidNodeRadius";
-    kProcedureFleeParamTypes_2[4].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
-    kProcedureFleeParamTypes_2[4].required = true;
-    kProcedureFleeParamTypes_2[5].name = "FleeDist";
-    kProcedureFleeParamTypes_2[5].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
-    kProcedureFleeParamTypes_2[5].required = true;
-    kProcedureFleeParamTypes_2[6].name = "RideHorseIfPossible";
-    kProcedureFleeParamTypes_2[6].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
-    kProcedureFleeParamTypes_2[6].required = false;
-    kProcedureFleeParamTypes_2[7].name = "ForgetDeadThreats";
-    kProcedureFleeParamTypes_2[7].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
-    kProcedureFleeParamTypes_2[7].required = false;
-    kProcedureFleeParamTypes_2[8].name = "Quiet";
-    kProcedureFleeParamTypes_2[8].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
-    kProcedureFleeParamTypes_2[8].required = false;
-    kProcedureFleeParamTypes_2[9].name = "CountsAsIsFleeing";
-    kProcedureFleeParamTypes_2[9].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
-    kProcedureFleeParamTypes_2[9].required = false;
-    kProcedureFleeParamTypes_2[10].name = "FaceFleeTarget";
-    kProcedureFleeParamTypes_2[10].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
-    kProcedureFleeParamTypes_2[10].required = false;
+    kProcedureFleeParamTypes[0].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_IAITarget, BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataObjectList, atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList);
+    kProcedureFleeParamTypes[0].required = false;
+    kProcedureFleeParamTypes[1].name = "FleeTo";
+    kProcedureFleeParamTypes[1].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
+    kProcedureFleeParamTypes[1].required = false;
+    kProcedureFleeParamTypes[2].name = "UseDynamicGoalInstead";
+    kProcedureFleeParamTypes[2].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
+    kProcedureFleeParamTypes[2].required = true;
+    kProcedureFleeParamTypes[3].name = "GoalRadius";
+    kProcedureFleeParamTypes[3].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
+    kProcedureFleeParamTypes[3].required = true;
+    kProcedureFleeParamTypes[4].name = "AvoidNodeRadius";
+    kProcedureFleeParamTypes[4].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
+    kProcedureFleeParamTypes[4].required = true;
+    kProcedureFleeParamTypes[5].name = "FleeDist";
+    kProcedureFleeParamTypes[5].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
+    kProcedureFleeParamTypes[5].required = true;
+    kProcedureFleeParamTypes[6].name = "RideHorseIfPossible";
+    kProcedureFleeParamTypes[6].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
+    kProcedureFleeParamTypes[6].required = false;
+    kProcedureFleeParamTypes[7].name = "ForgetDeadThreats";
+    kProcedureFleeParamTypes[7].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
+    kProcedureFleeParamTypes[7].required = false;
+    kProcedureFleeParamTypes[8].name = "Quiet";
+    kProcedureFleeParamTypes[8].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
+    kProcedureFleeParamTypes[8].required = false;
+    kProcedureFleeParamTypes[9].name = "CountsAsIsFleeing";
+    kProcedureFleeParamTypes[9].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
+    kProcedureFleeParamTypes[9].required = false;
+    kProcedureFleeParamTypes[10].name = "FaceFleeTarget";
+    kProcedureFleeParamTypes[10].checker = getPackageChecker(BGSPackageDataTypeCheck_Instance_BGSPackageDataBool, BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool, atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
+    kProcedureFleeParamTypes[10].required = false;
 }
 }   // namespace ns_init_kProcedureFleeParamTypes
 

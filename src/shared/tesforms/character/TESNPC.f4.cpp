@@ -1708,7 +1708,7 @@ class PlayerCharacter {
     char actorState[0xd00];
     Entries *pTintingData;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 class TESActorBase : public TESForm {
   public:
@@ -1740,8 +1740,8 @@ void TESNPC::CalculateBodyTintColor(NiColorA &arResult, Entry *apSkinToneTinting
         if (apSkinToneTintingEntry) {
             tint = apSkinToneTintingEntry;
         } else {
-            if (pPlayer_2 && isPlayer)
-                BGSCharacterTint_Entries_CopyFrom(&tintingArray, *pPlayer_2->pTintingData);
+            if (pPlayer && isPlayer)
+                BGSCharacterTint_Entries_CopyFrom(&tintingArray, *pPlayer->pTintingData);
             else if (pTintingData)
                 BGSCharacterTint_Entries_CopyFrom(&tintingArray, *pTintingData);
             TESRace *race = pFormRace;
@@ -2846,7 +2846,7 @@ public:
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // TESDataHandler singleton
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 int PresetIndexSortFunction(TESNPC* const& arA, TESNPC* const& arB);
 
@@ -2861,7 +2861,7 @@ void TESNPC::FillCharGenPresetList(TESRace* apRace, SEX aeSex, BSScrapArray<TESN
         {
             TESNPC* pNPC = *it;
             if (pNPC && pNPC->GetRace() == apRace && pNPC->GetSex() == aeSex && (!bcheckflag || pNPC->IsCharGenFacePreset()) &&
-                pNPC != pPlayer_2->GetBaseObject())
+                pNPC != pPlayer->GetBaseObject())
                 arOutList.push_back(pNPC);
         }
         if (arOutList.QSize() != 0 || !bcheckflag)

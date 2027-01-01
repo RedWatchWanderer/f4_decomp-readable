@@ -65,7 +65,7 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* actor, ...);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern SettingT<GameSettingCollection> fAVDCharismaMultEasy; // fAVDCharismaMultEasy
 extern SettingT<GameSettingCollection> fAVDCharismaBaseEasy; // fAVDCharismaBaseEasy
 extern SettingT<GameSettingCollection> fAVDCharismaMultMedium; // fAVDCharismaMultMedium
@@ -113,7 +113,7 @@ float AiFormulas::GetSpeechChallengeChance(float afCharisma, CHARISMA_CHALLENGE_
     if (chance >= fAVDCharismaMax.uValue.f)
         chance = fAVDCharismaMax.uValue.f;
     BGSObjectInstance instance(apRefTarget, nullptr);
-    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer_2, &instance, &chance);
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer, &instance, &chance);
     return chance;
 }
 }   // namespace ns_AiFormulas_GetSpeechChallengeChance
@@ -124,7 +124,8 @@ extern float fBarterMax_uValue_str;               // src: PDB 1.10.155  fBarterM
 extern float fBarterMin_uValue_str;               // src: PDB 1.10.155  fBarterMin
 extern float fBarterBuyMax_uValue_str;               // src: PDB 1.10.155  fBarterBuyMax
 extern float fBarterSellMax_uValue_str;               // src: PDB 1.10.155  fBarterSellMax
-extern unsigned __int64 pPlayer_2;    // src: PDB 1.10.155  pPlayer.m_pObject
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;    // src: PDB 1.10.155  pPlayer.m_pObject
 
 
 class TBO_InstanceData                    // src: PDB 1.10.155
@@ -193,7 +194,7 @@ float AiFormulas::GetBarterValue(float afBaseValue, float afCharisma, bool abSel
     BGSObjectInstance instance(apRefTarget, nullptr);
     BGSEntryPoint::HandleEntryPoint(
         abSelling ? BGSEntryPoint::eBarterSell : BGSEntryPoint::eBarterBuy,
-        reinterpret_cast<Actor*>(pPlayer_2), &instance, &fnewPrice);
+        reinterpret_cast<Actor*>(pPlayer), &instance, &fnewPrice);
 
     float fResult = fnewPrice;
     float fRatio = fnewPrice / afBaseValue;

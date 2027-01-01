@@ -2648,7 +2648,7 @@ class BGSEncounterZone;
 class TESWorldSpace;
 
 extern BGSEncounterZone* BGSEncounterZone_pNoZone;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern unsigned short ileveladjust;
 extern int iCalcLevelAdjustUp_uValue_str;
 extern unsigned short iCalcLevelAdjustDown_uValue_str;
@@ -2707,7 +2707,7 @@ unsigned short TESObjectREFR::GetCalcLevel(bool abAllowShift) const
         if (pWorld && pWorld->pLvlDataCellA)
             usLevel = (unsigned short)pWorld->GetDefaultLevelForCell(WorldToCellCoord(data_Location_x), WorldToCellCoord(data_Location_y));
         else
-            usLevel = pPlayer_2->GetLevel();
+            usLevel = pPlayer->GetLevel();
     }
 
     if (abAllowShift)
@@ -3903,8 +3903,9 @@ struct NiRefObject
 };
 
 
-extern void* pBoundMarker;
-extern void* pRoomMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
+extern TESObjectSTAT* pRoomMarker;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* ExtraDataList_GetMultiBound(void*);
 void* ExtraDataList_SetMultiBound(void*, void*);
@@ -4204,8 +4205,9 @@ void TESObjectREFR::TESObjectREFR_GetMultiBoundRef()
 
 // @f4 0x140480b20  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2526
 namespace ns_TESObjectREFR_SetMultiBoundRef {
-extern void* pBoundMarker;
-extern void* pRoomMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
+extern TESObjectSTAT* pRoomMarker;
 
 void ExtraDataList_SetMultiBoundRef(void* arg);
 
@@ -6325,7 +6327,8 @@ struct NiRefObject
     int m_uiRefCount;
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void TESObjectREFR_GetMarkerUser(void*, void*, int, unsigned char);
 void TaskQueueInterface_QueueStopInteractingQuick(void*, void*, unsigned char, int);

@@ -221,7 +221,7 @@ class TES {
 public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
-extern TES* tes_2;
+extern TES* tes;
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int edge;
@@ -298,7 +298,7 @@ __forceinline bool CheckNavmeshLineOfSight(BSPathingLocation& arStart, const NiP
         BSFastNavmeshEdgeLocation hit;
         clear = Cast(raycast, arMatcher, arFilter, hit);
         if (hit.navmesh->Triangles_pBuffer[hit.triangle].ucTraversalFlags & 4) {
-            hit.Location.z = NiMax(hit.Location.z, NiMin(arEnd.z, tes_2->GetWaterHeight(hit.Location)));
+            hit.Location.z = NiMax(hit.Location.z, NiMin(arEnd.z, tes->GetWaterHeight(hit.Location)));
         } else if (!clear) {
             hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.Location, hit.Location.z);
         }

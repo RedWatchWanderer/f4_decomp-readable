@@ -993,7 +993,7 @@ BGSTerrainChunk::~BGSTerrainChunk()
 namespace ns_BGSTerrainChunk_Attach {
 extern __declspec(thread) uint32_t etMemContextS;
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-extern void* BGSTerrainManager_spWaterNode;
+extern NiNode* BGSTerrainManager_spWaterNode;
 
 struct AllocationContextScope
 {
@@ -5072,7 +5072,8 @@ struct NiUpdateData
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-extern void* BGSTerrainManager_spWaterNode;
+class NiNode;
+extern NiNode* BGSTerrainManager_spWaterNode;
 void* TESWaterSystem_AddLODWater(void*, void*, void*, void*, void*, unsigned char);
 void* TESWaterSystem_RemoveLODWater(void*, void*, void*, void*);
 void* NiAVObject_Update(void*, void*);

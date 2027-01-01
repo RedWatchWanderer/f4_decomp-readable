@@ -734,8 +734,8 @@ namespace FatmanDeaths { void NotifyOfFatmanDeaths(Actor*); }
 namespace InteractionUtils { const BGSKeyword* GetStayInFurnitureOnDeathKeyword(); }
 extern BGSAction* AnimationSystemUtils_GetDefaultObjectForActionFlinchStart();
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
-extern ReferenceHandle hPlayer_2;
+extern Actor* pPlayer;
+extern ReferenceHandle hPlayer;
 extern BGSListForm* FatManExplosionsFormList_DO_pForm;
 extern unsigned char bDisableAllGore_uValue_str, bPlayerAlwaysStaggered_uValue_str;
 extern BGSAction* ActionLegsCritical_pForm;
@@ -1046,12 +1046,12 @@ void Actor::DoHitMe(const HitData& arData)
                 if (fvalueDrain > 0.0f)
                     DamageActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().actionPoints, fvalueDrain);
             }
-            if (this == pPlayer_2) {
+            if (this == pPlayer) {
                 if (!BSTSingletonSDMBase_pinstanceS_VATS->mode)
                     ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetGetHit(), fGetHitPainMult_uValue_str, 0);
                 if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0))
                     Rumble::AddDiscreteRumble(Rumble::SMALL_MOTOR, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
-            } else if (arData.hAggressor.iBits == hPlayer_2.iBits && !spsourceRef && !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0)) {
+            } else if (arData.hAggressor.iBits == hPlayer.iBits && !spsourceRef && !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0)) {
                 Rumble::AddDiscreteRumble(Rumble::SMALL_MOTOR, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
             }
         } else {
@@ -1161,7 +1161,7 @@ void Actor::DoHitMe(const HitData& arData)
             }
 
             const bool bplayerHit = (this == TESObjectREFR_pPlayerRefr && (!pexplosion || !pexplosion->GetExplosionBase()->GetExplosionFlag(8))) ||
-                (arData.hAggressor.iBits == hPlayer_2.iBits && !spsourceRef);
+                (arData.hAggressor.iBits == hPlayer.iBits && !spsourceRef);
             if (bplayerHit) {
                 float fstrength = fRumbleStruckStrength_uValue_str;
                 float fduration = fRumbleStruckTime_uValue_str;

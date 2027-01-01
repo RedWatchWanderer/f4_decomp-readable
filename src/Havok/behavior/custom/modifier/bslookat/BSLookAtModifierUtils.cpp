@@ -176,7 +176,8 @@ __m128 acos(float r)
 }   // namespace ns_hkMath_acos_BSLookAtModifierUtils
 
 // @f4 0x14200b020  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1122
-extern void* hkSingleton_hkDebugDisplay_s_instance;
+class hkDebugDisplay;
+extern hkDebugDisplay* hkSingleton_hkDebugDisplay_s_instance;
 extern int hkDebugDisplayProcess_m_tag;
 
 void hkDebugDisplay_displayStar(void* manager, void* arg, float radius, int color, int flags, int extra);

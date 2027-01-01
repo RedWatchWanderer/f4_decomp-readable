@@ -62,7 +62,7 @@ public:
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 float BGSAudio_QPipboyRadioMinFrequency();
 float BGSAudio_QPipboyRadioMaxFrequency();
@@ -97,7 +97,7 @@ void PipboyRadioMenu::ToggleRadioMode()
             float freq = BGSAudio_QPipboyRadioMinFrequency() + offset;
             controller.SetRadioStation(freq, false);
         }
-        pPlayer_2->StopHolotape(0);
+        pPlayer->StopHolotape(0);
     }
 
     bRadioModeOn = !bRadioModeOn;

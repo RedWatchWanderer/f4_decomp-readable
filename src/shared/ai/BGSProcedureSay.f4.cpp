@@ -54,7 +54,7 @@ extern void DialogueItem_RunResult(DialogueItem *self, int aeScript, bool abMenu
 extern void BGSProcessContext_SetNodeSucceeded(BGSProcessContext *self);
 
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -251,7 +251,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
         if (sptarget.m_pObject)
           AIProcess_SetActionHeadTrackTarget(pproc, ractor, sptarget.m_pObject);
       }
-      if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && Actor_GetProcessLevel(ractor) == PROCESS_TYPE_HIGH &&
+      if (!PlayerCharacter_IsSleepingorResting(pPlayer) && Actor_GetProcessLevel(ractor) == PROCESS_TYPE_HIGH &&
           !(Actor_GetEssential(ractor, true) &&
             (ractor->movementFlags & 0x1e0000) == 0xe0000)) {
         if (ptargActor)

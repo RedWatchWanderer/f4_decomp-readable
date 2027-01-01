@@ -345,7 +345,8 @@ void RenderQueueProcessor::Flush()
 
 // @f4 0x14232f9c0  Scaleform/render/Render_Queue.cpp:39
 namespace ns_Scaleform_Render_RenderQueue_Initialize {
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 namespace Render {

@@ -662,7 +662,8 @@ bool BGSTerrainManager_QPendingLoads()
 
 // @f4 0x1407c2770  shared/distantterrain/BGSTerrainManager.cpp:659
 namespace ns_BGSTerrainManager_GetCurrentWorldHasLOD {
-extern uint64_t tes_2;
+class TES;
+extern TES* tes;
 uint64_t TES_GetWorldSpace(uint64_t);
 uint64_t TESWorldSpace_GetTerrainManager(uint64_t, uint64_t);
 
@@ -672,7 +673,7 @@ uint8_t BGSTerrainManager_GetCurrentWorldHasLOD(void)
   int64_t terrainManager;
   int64_t value2;
 
-  value2 = TES_GetWorldSpace((uint64_t)(tes_2));
+  value2 = TES_GetWorldSpace((uint64_t)(tes));
   if (value2 != 0) {
     terrainManager = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
     if (terrainManager != 0) {
@@ -1038,7 +1039,7 @@ bool BGSTerrainManager::QNodeIsFromBuffer(uint64_t apNode) const
 
 // @f4 0x1407c2e00  shared/distantterrain/BGSTerrainManager.cpp:1004
 namespace ns_BGSTerrainManager_GetLODWorld {
-extern layout::TES* tes_2;
+extern layout::TES* tes;
 extern void* TES_GetWorldSpace(void* context);
 extern void* ExtraDataList_GetInteriorLODWorldSpace(void* context);
 extern void* TESWorldSpace_GetParentWorld(void* object, unsigned int mode);
@@ -1046,8 +1047,8 @@ extern void* TESWorldSpace_GetParentWorld(void* object, unsigned int mode);
 void* ResolveEffectiveObjectReference(layout::TESObjectCELL* apCurrentCell)
 {
     void* pworld;
-    if (!reinterpret_cast<layout::TESObjectCELL*>(tes_2->pInteriorCell)) {
-        pworld = TES_GetWorldSpace(tes_2);
+    if (!reinterpret_cast<layout::TESObjectCELL*>(tes->pInteriorCell)) {
+        pworld = TES_GetWorldSpace(tes);
     } else if (apCurrentCell) {
         layout::TESObjectCELL* state = apCurrentCell;
         pworld = 0;
@@ -1621,7 +1622,7 @@ uint64_t BGSTerrainNode_Update(uint64_t, uint64_t, uint64_t, uint32_t);
 uint64_t TES_InitDistantTextureBlending(uint64_t);
 
 extern uint8_t BGSTerrainManager_bLoadScreen;
-extern uint64_t tes_2;
+extern uint64_t tes;
 
 uint64_t BGSTerrainManager_RunUpdate_CellGridShift(uint64_t self, uint64_t apNode, uint64_t aViewPos, uint64_t apCurrentCell)
 {
@@ -1630,7 +1631,7 @@ uint64_t BGSTerrainManager_RunUpdate_CellGridShift(uint64_t self, uint64_t apNod
         return apCurrentCell;
     }
     BGSTerrainNode_Update(apNode, aViewPos, apCurrentCell, 0xe2);
-    const uint64_t value3 = tes_2;
+    const uint64_t value3 = tes;
     return TES_InitDistantTextureBlending(value3);
 }
 }   // namespace ns_BGSTerrainManager_RunUpdate_CellGridShift

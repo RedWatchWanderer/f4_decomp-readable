@@ -646,7 +646,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;   // the renderer
 extern SettingT<GameSettingCollection> fSecondsBetweenWindowUpdate;
 extern char* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern bool bdoneUpdating;
-extern TES* tes_2;
+extern TES* tes;
 
 class Sky
 {
@@ -734,7 +734,7 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
         {
             fWindowReflectionTimer = 0.0f;
             const SKY_MODE oldmode = eMode;
-            if (tes_2 && tes_2->pInteriorCell)
+            if (tes && tes->pInteriorCell)
             {
                 eMode = SM_FULL;
                 UpdateColors();
@@ -755,7 +755,7 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
                 NiColor horizon = SkyColor[8] * 0.5f;
                 BSGraphics_gRenderer.SetClearColor(horizon.r, horizon.g, horizon.b, 1.0f);
             }
-            if (tes_2 && tes_2->pInteriorCell)
+            if (tes && tes->pInteriorCell)
             {
                 eMode = oldmode;
                 Update(0.0f);

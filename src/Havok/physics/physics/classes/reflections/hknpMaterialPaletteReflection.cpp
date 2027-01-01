@@ -212,14 +212,14 @@ void* hknpMaterialPalette_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 // @f4 0x142b114a0  Havok/physics/physics/classes/reflections/hknpMaterialPaletteReflection.cpp:60
 namespace ns_init_hknpMaterialPaletteClass {
 extern unsigned char hknpMaterialPalette_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpMaterialPaletteClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpMaterialPaletteClass()
 {
-    hkClass_ctor(hknpMaterialPaletteClass, "hknpMaterialPalette", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hknpMaterialPalette_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hknpMaterialPaletteClass, "hknpMaterialPalette", hkReferencedObjectClass, 32, 0, 0, 0, 0, hknpMaterialPalette_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hknpMaterialPaletteClass
 

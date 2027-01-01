@@ -621,7 +621,7 @@ struct BGSProcessContext {
 };
 
 extern "C" {
-extern void* pPlayer_2;
+extern void* pPlayer;
 Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
 void AIProcess_StartRangeWaypointIdleTimer(void* state);
 }
@@ -636,7 +636,7 @@ void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const BGSProcessContext*
             if (pleader->subobject.DoGetMovementSpeed() > 5.0f ||
                 ractor->vtable[0xFE](ractor) ||
                 pleader->vtable[0xFE](pleader) ||
-                PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) == ractor) {
+                PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) == ractor) {
                 AIProcess_StartRangeWaypointIdleTimer(ractor->pCurrentProcess);
             }
         }
@@ -9471,7 +9471,8 @@ int* BSNavmesh::GetVertex(unsigned short asVertexIndex)
 
 // @f4 0x140023aa0  game/misc/Main.h:228
 // Global pointer this accessor returns.
-extern void* Main_spWorldRoot;
+class SceneGraph;
+extern SceneGraph* Main_spWorldRoot;
 
 // Returns the global pointer.
 void* Main_GetWorldSceneGraph()
@@ -10039,7 +10040,8 @@ void* BSTArrayHeapAllocator::QBuffer()
 }   // namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange
 
 // @f4 0x140024900  bsmain/Setting.h:1131
-extern void* SettingT_GameSettingCollection_pCollection;
+class GameSettingCollection;
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 void SettingT_GameSettingCollection_InitCollection();
 
 void* SettingT_GameSettingCollection_QCollection()
@@ -10050,7 +10052,8 @@ void* SettingT_GameSettingCollection_QCollection()
 
 // @f4 0x140024920  bsmain/Setting.h:1131
 namespace ns_SettingT_INISettingCollection_QCollection {
-extern void* SettingT_INISettingCollection_pCollection;
+class INISettingCollection;
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 void SettingT_INISettingCollection_InitCollection();
 
 void* SettingT_INISettingCollection_QCollection()
@@ -10063,13 +10066,13 @@ void* SettingT_INISettingCollection_QCollection()
 // @f4 0x1400249a0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes {
 
-extern const BGSProcedureParamInfo kProcedureRangeParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureRangeParamTypes_2[iparamIndex].name;
+    return kProcedureRangeParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes
 

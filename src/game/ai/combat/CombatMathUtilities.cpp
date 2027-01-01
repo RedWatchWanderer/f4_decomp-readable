@@ -1631,7 +1631,8 @@ namespace ns_CombatMathUtilities_Shutdown {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t uiShapeTypeCounter;
-extern void* CombatMathUtilities_pShapeDataArray;
+namespace CombatMathUtilities { class ShapeData; }
+extern CombatMathUtilities::ShapeData* CombatMathUtilities_pShapeDataArray;
 extern void* CombatMathUtilities_pCheckIntersectionFunctionArray;
 extern void* CombatMathUtilities_pCalculateDistanceFunctionArray;
 void MemoryManager_UpdateInitState(void*, void*);

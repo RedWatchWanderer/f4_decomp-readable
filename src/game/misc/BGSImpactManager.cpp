@@ -687,7 +687,7 @@ struct FixedStringState {
     uint64_t pData;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern DataHandlerState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint32_t uicrc_BGSImpactManager;
 extern FixedStringState DefaultWaterName;
@@ -727,7 +727,7 @@ static inline uint32_t GetWaterMaterial(Actor* actor)
 
 void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* arLocation)
 {
-    TES* source = tes_2;
+    TES* source = tes;
     CellState* pcell = source->pInteriorCell;
     bool haveCell = pcell != 0;
 
@@ -875,13 +875,14 @@ bool (*keep)(const BGSMaterialType&, BGSMaterialType&, const BGSCollisionSoundEv
 }   // namespace ns_PlayCollisionSound
 
 // @f4 0x140d1bdc0  game/misc/BGSImpactManager.cpp:219
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 float TESObjectREFR_GetDistanceSqFromPoint(void* source, void* target);
 
 bool FootstepParticleDistanceTest(void* arImpactPt, float aMaxDist)
 {
-    return TESObjectREFR_GetDistanceSqFromPoint(pPlayer_2, arImpactPt) <= aMaxDist * aMaxDist;
+    return TESObjectREFR_GetDistanceSqFromPoint(pPlayer, arImpactPt) <= aMaxDist * aMaxDist;
 }
 
 // @f4 0x140d1be10  game/misc/BGSImpactManager.cpp:249

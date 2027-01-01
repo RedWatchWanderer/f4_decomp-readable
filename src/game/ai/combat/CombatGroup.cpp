@@ -3373,7 +3373,7 @@ extern float AITimer_fTimer, fCombatStealthPointKilledMaxValue_uValue_str, fComb
     fCombatGroupMemberKilledGlanceDistance_uValue_str, fCombatGroupMemberKilledGlanceTimeMax_uValue_str, fCombatGroupMemberKilledGlanceTimeMin_uValue_str, fCombatGroupMemberKilledGlanceStartTimeMax_uValue_str, fCombatGroupMemberKilledGlanceStartTimeMin_uValue_str;
 extern unsigned iCombatGroupMemberKilledGlanceCount_uValue_str;
 extern CombatDialogueManager *BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
@@ -3466,7 +3466,7 @@ void CombatGroup::NotifyMemberKilled(Actor *apMember, Actor *apAttacker) {
   }
   MemberArray memberArray;
   collect(memberArray, apMember->TESObjectREFR_GetWorldLocation(), float(fCombatGroupMemberKilledCommentDistance_uValue_str),
-          pPlayer_2);
+          pPlayer);
   if (memberArray.size) {
     Actor *speaker;
     TESTopicInfo *pdialogue =
@@ -4517,7 +4517,7 @@ struct Actor {
     NiTFlags_unsigned_int_Actor m_uFlags;      // +0x2d0
 };
 
-extern PlayerGlobal* pPlayer_2;
+extern PlayerGlobal* pPlayer;
 
 struct IndexHolder {
     unsigned int value;
@@ -4536,7 +4536,7 @@ static void ReleaseRefCount(RefCounted* ref)
 
 void CombatGroup::ChangeGuardCombatToAlarm() // src: PC_PDB_2019 0x14102b4d0
 {
-    if (pPlayer_2->resistArrestCrime == nullptr)
+    if (pPlayer->resistArrestCrime == nullptr)
         return;
 
     unsigned int uitargetCount = TargetArray_iSize;
@@ -4557,18 +4557,18 @@ void CombatGroup::ChangeGuardCombatToAlarm() // src: PC_PDB_2019 0x14102b4d0
         {
             ((::Actor *)actor)->StopCombat();
 
-            if (pPlayer_2->resistArrestCrime != nullptr)
+            if (pPlayer->resistArrestCrime != nullptr)
             {
-                unsigned int crimeHandle = pPlayer_2->resistArrestCrime->hCrimetarget;
+                unsigned int crimeHandle = pPlayer->resistArrestCrime->hCrimetarget;
                 BSPointerHandleSmartPointer spref;
                 spref.spObject.m_pObject = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&crimeHandle, &spref.spObject);
                 TESObjectREFR* ref = spref.spObject.m_pObject;
 
-                unsigned int goldAdded = pPlayer_2->resistArrestCrime->iCrimeGoldAdded;
-                unsigned int crimeType = pPlayer_2->resistArrestCrime->ecrime;
-                if (!Actor_GetIgnoreCrime(actor, crimeType, pPlayer_2, ref, goldAdded))
-                    Actor_InitiateAlarm(actor, pPlayer_2->resistArrestCrime, 0, true, nullptr);
+                unsigned int goldAdded = pPlayer->resistArrestCrime->iCrimeGoldAdded;
+                unsigned int crimeType = pPlayer->resistArrestCrime->ecrime;
+                if (!Actor_GetIgnoreCrime(actor, crimeType, pPlayer, ref, goldAdded))
+                    Actor_InitiateAlarm(actor, pPlayer->resistArrestCrime, 0, true, nullptr);
 
                 if (ref != nullptr)
                 {
@@ -6515,7 +6515,7 @@ public:
     BSPointerHandle<Actor> hCurrentCombatTarget;   // 0x380
 };
 
-extern Actor* pPlayer_2;   // the player
+extern Actor* pPlayer;   // the player
 
 // An actor held through its handle: the looked-up smart pointer and the plain pointer.
 class CombatHandlePtr_Actor
@@ -6582,7 +6582,7 @@ void CombatGroup::UpdateAttackerCounts()
         for (uint32_t j = 0; j < uiMemberCount; ++j)
         {
             CombatHandlePtr_Actor spmember(MemberArray[j].hMember);
-            if (spmember && spmember != pPlayer_2 && spmember->hCurrentCombatTarget == pcombatTarget.hActor)
+            if (spmember && spmember != pPlayer && spmember->hCurrentCombatTarget == pcombatTarget.hActor)
                 ++pcombatTarget.usAttackerCount;
         }
     }

@@ -2019,7 +2019,7 @@ struct LoadProcess
     void* unk418;
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_StringDH_ctor_MemoryHeap_SF_String(Handle* out, void* source);
 void Scaleform_GFx_Stream_ReadString(void* target, Handle* handle);
@@ -3664,7 +3664,7 @@ struct MemoryHeap
     virtual void Free(void* block);
 };
 
-extern Object* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountNTSImplCore_dtor(ImageFileInfo* owner);
 
@@ -5430,7 +5430,7 @@ struct MemoryHeap
     virtual void Free(RefCounted* object) = 0;
 };
 
-extern LocalObject* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_String_ctor_SF_String_2(Local* local);
 void Scaleform_String_operator_assign_char(Local* local, void* value);
@@ -5812,7 +5812,8 @@ public:
 }
 
 extern uint8_t Scaleform_GFx_ImageFileInfo_vftable;
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 uint8_t Scaleform_String_ctor_SF_String_2(uint8_t *);
 void Scaleform_String_operator_assign_char(uint8_t *, char *);

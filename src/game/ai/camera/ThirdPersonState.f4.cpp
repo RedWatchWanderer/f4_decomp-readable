@@ -652,7 +652,7 @@ public:
     uint8_t ucUnknownE01;   // flag bits (meaning unknown)
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 class KinectEvent;
 class DeviceConnectEvent;
@@ -763,12 +763,12 @@ void ThirdPersonState::Begin()
 
     if (!spAnimatedBone && AnimatedBoneName.QLength())
     {
-        NiAVObject* pplayer3D = pPlayer_2->Get3D(false);
+        NiAVObject* pplayer3D = pPlayer->Get3D(false);
         if (pplayer3D)
             spAnimatedBone = BSUtilities::GetObjectByName(pplayer3D, AnimatedBoneName, true, true);
     }
 
-    pPlayer_2->TryDialogueCamera((pPlayer_2->ucUnknownE01 & 0x40) == 0, false);
+    pPlayer->TryDialogueCamera((pPlayer->ucUnknownE01 & 0x40) == 0, false);
 }
 }   // namespace ns_ThirdPersonState_Begin
 

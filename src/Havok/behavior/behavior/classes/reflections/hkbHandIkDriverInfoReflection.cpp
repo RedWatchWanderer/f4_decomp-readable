@@ -439,7 +439,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkbHandIkDriverInfoClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassMember const hkbHandIkDriverInfoClass_Members[];
 extern unsigned char const hkbHandIkDriverInfo_Default[];
 
@@ -454,7 +454,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkbHandIkDriverInfo"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkbHandIkDriverInfo()
 {
-    hkClass_ctor(&hkbHandIkDriverInfoClass, "hkbHandIkDriverInfo", &hkReferencedObjectClass_2, 0x28, 0, 0,
+    hkClass_ctor(&hkbHandIkDriverInfoClass, "hkbHandIkDriverInfo", &hkReferencedObjectClass, 0x28, 0, 0,
                   0, 0, hkbHandIkDriverInfoClass_Members, 2, hkbHandIkDriverInfo_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbHandIkDriverInfoClass

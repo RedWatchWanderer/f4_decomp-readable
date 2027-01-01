@@ -417,7 +417,7 @@ public:
     T* m_pObject;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* hRef, NiPointer<TESObjectREFR>* out) throw();
 void __declspec(noalias) BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* p) throw();
@@ -462,9 +462,9 @@ void HitData::InitializeHitData(const BSTSmartPointer<VATSCommand, BSTSmartPoint
     }
     VATSCommand* current = spVATSCommand.pPtr;
     {
-        BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+        BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         Actor* target = refr->formType == 0x41 ? (Actor*)refr : 0;
-        Actor* player = pPlayer_2;
+        Actor* player = pPlayer;
         InitializeHitData(player, target, weapon, BGSEquipIndex_DEFAULT, ActionPoints_IsMeleeAttackAction(current->eAction));
     }
     if (!(aspVATSCommand.pPtr->flags121 & 0x80)) {

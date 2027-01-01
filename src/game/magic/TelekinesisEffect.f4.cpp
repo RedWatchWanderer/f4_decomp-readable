@@ -151,7 +151,7 @@ public:
     return active;
   }
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float fMagicTelekinesisDistanceMin_uValue_str, fMagicTelekinesiDistanceMult_uValue_str;
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle<TESObjectREFR> &,
                           NiPointer<TESObjectREFR> &);
@@ -169,16 +169,16 @@ protected:
 // src: PC_PDB_2019 0x140c8a470
 void TelekinesisEffect::Update(float afSecondsElapsed) {
   bool valid = false;
-  if (pPlayer_2->HasGrabSpring()) {
+  if (pPlayer->HasGrabSpring()) {
     BSPointerHandleSmartPointer<TESObjectREFR> spgrab(
-        pPlayer_2->hGrabbedObject);
+        pPlayer->hGrabbedObject);
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hTargetRef, spref);
     TESObjectCELL *cell = spgrab.pObject ? spgrab.pObject->pParentCell : 0;
-    TESObjectCELL *pplayerCell = pPlayer_2->pParentCell;
+    TESObjectCELL *pplayerCell = pPlayer->pParentCell;
     bhkWorld *world = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
     bhkWorld *pcasterWorld = pplayerCell ? TESObjectCELL_GetbhkWorld(pplayerCell) : 0;
-    valid = spref.pObject == spgrab.pObject && pPlayer_2->eGrabType == 2 &&
+    valid = spref.pObject == spgrab.pObject && pPlayer->eGrabType == 2 &&
             pcasterWorld && pcasterWorld == world;
   }
   if (!valid) {
@@ -187,7 +187,7 @@ void TelekinesisEffect::Update(float afSecondsElapsed) {
   }
   AdjustMoveVelocity(afSecondsElapsed);
   float fholdDistance =
-      pPlayer_2->fGrabDistance - afSecondsElapsed * fMoveVelocity;
+      pPlayer->fGrabDistance - afSecondsElapsed * fMoveVelocity;
   if (!(fholdDistance >= fMagicTelekinesisDistanceMin_uValue_str)) {
     fholdDistance = fMagicTelekinesisDistanceMin_uValue_str;
     if (!eState) {
@@ -195,12 +195,12 @@ void TelekinesisEffect::Update(float afSecondsElapsed) {
       fThrowVelocity = 0;
     }
   }
-  float maxDistance = fMagicTelekinesiDistanceMult_uValue_str * pPlayer_2->fTelekinesisDistance;
+  float maxDistance = fMagicTelekinesiDistanceMult_uValue_str * pPlayer->fTelekinesisDistance;
   if (fholdDistance > maxDistance)
     fholdDistance = maxDistance;
-  pPlayer_2->fGrabDistance = fholdDistance;
+  pPlayer->fGrabDistance = fholdDistance;
   if (!bFirstUpdate)
-    pPlayer_2->UpdateMouseSprings();
+    pPlayer->UpdateMouseSprings();
   bFirstUpdate = false;
   DoStandardCustomSkillUsage(afSecondsElapsed);
 }

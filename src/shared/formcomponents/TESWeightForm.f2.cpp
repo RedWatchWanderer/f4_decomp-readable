@@ -5,7 +5,7 @@
 
 // @f4 0x14016a290  shared/formcomponents/TESWeightForm.cpp:103
 extern "C" {
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 
 char MenuGameSettings_IsStimpak(__int64);  // MenuGameSettings::IsStimpak
 char MenuGameSettings_IsRepairKit(__int64);  // MenuGameSettings::IsRepairKit
@@ -64,7 +64,7 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
         sub = (const TESForm*)((const char*)apForm + 0x120);
         break;
     case ALCH_ID:
-        if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6 &&
+        if (PlayerCharacter_GetDifficultyLevel(pPlayer) != 6 &&
             (MenuGameSettings_IsStimpak((__int64)apForm) || MenuGameSettings_IsRepairKit((__int64)apForm)))
         {
             fweight = 0.0f;
@@ -92,7 +92,7 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
         sub = (const TESForm*)((const char*)apForm + 0xd0);
         break;
     case AMMO_ID:
-        if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6)
+        if (PlayerCharacter_GetDifficultyLevel(pPlayer) != 6)
         {
             fweight = 0.0f;
             break;

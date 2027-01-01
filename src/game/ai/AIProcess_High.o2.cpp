@@ -581,7 +581,7 @@ public:
 };
 extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern DialogueState *BSTSingletonSDMBase_pinstanceS_VATS;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull, Main_iSceneIsComplex;
 extern float fAIIdleWaitTimeComplexScene_uValue_str, fAIIdleWaitTime_uValue_str, fAITrespassWarningTimer_uValue_str;
 extern __declspec(thread) void *Script_pCrimeVictim;
@@ -661,7 +661,7 @@ extern void AIProcess_AddToProcedureIndexRunning(AIProcess *self, class Actor *a
                           int ainumb) throw();
 
 __forceinline bool CanPlayWarningIdle(AIProcess *process, Actor *actor) {
-  if (!process->pHigh || (actor == pPlayer_2 && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1))
+  if (!process->pHigh || (actor == pPlayer && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1))
     return false;
   BGSSynchronizedAnimationManager *manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
   if (manager->IsReferenceInSynchronizedScene(actor->GetHandle()))
@@ -735,7 +735,7 @@ void AIProcess::ProcessWarning_High(Actor *apActor) throw() {
         apActor->FaceTarget(0);
         if (CanPlayWarningIdle(this, apActor))
           PlayWarningIdle(this, apActor);
-        AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, DT_COMBAT, DST_COMBAT_GUARD_TRESPASS, pPlayer_2, 0, false, false,
+        AIProcess_ProcessGreet_DIALOGUE_TYPE(this, apActor, DT_COMBAT, DST_COMBAT_GUARD_TRESPASS, pPlayer, 0, false, false,
                       false, false);
         trespass->warningTimer += fAITrespassWarningTimer_uValue_str;
         TrespassPackage_ModWarning(trespass, 1);
@@ -1521,7 +1521,7 @@ extern "C" void* TESNPC_GetHeadPart_2(void* aList, int aType);
 extern "C" void* BSUtilities_GetObjectByName(void* aOwner, void* aName, bool aLookup, bool aCreate);
 
 // The engine's global player object.  src: reasoned name
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 // The virtual table of a reference-counted object.  src: reasoned name
 struct RefObjectVtbl
@@ -1578,8 +1578,8 @@ void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
         return;
 
     void* owner;
-    if (self == pPlayer_2)
-        owner = ((GlobalVtbl*)((Self*)pPlayer_2)->m_pVtbl)->m_pfn590(pPlayer_2);
+    if (self == pPlayer)
+        owner = ((GlobalVtbl*)((Self*)pPlayer)->m_pVtbl)->m_pfn590(pPlayer);
     else
         owner = self->m_pVtbl->m_pfn460(self);
 
@@ -1948,7 +1948,7 @@ struct vc4 {
     virtual void s1();
 };
 
-extern unsigned char pPlayer_2[];
+extern unsigned char pPlayer[];
 __int64 TESNPC_GetHeadPart_2(__int64, unsigned int);
 __int64 Actor_GetNPC();
 __int64 BSUtilities_GetObjectByName(__int64, __int64, bool, bool);
@@ -1983,7 +1983,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
         headPart = (__int64)TESNPC_GetHeadPart_2((__int64)(nPC), (unsigned int)((unsigned int)(v1005) + (unsigned int)2));
         v1036 = (__int64)(headPart);
         if (headPart != (__int64)0) {
-            v1037 = (__int64)((__int64)(*(__int64*)pPlayer_2));
+            v1037 = (__int64)((__int64)(*(__int64*)pPlayer));
             if (v1007 == v1037) {
                 (*(__int64*)((char*)(v1037)));
                 v1043 = (__int64)((PlayerCharacter*)(v1037))->GetCurrent3D();
@@ -2829,12 +2829,13 @@ struct Actor {
 uint32_t TES_GetCellPriority(void* manager, void* source, int flags);
 bool BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(Actor* owner, BSTSmallArray_SubgraphHandle_2* list, uint32_t* value);
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 
 // Looks up a value for the owner's source and hands it, with the list, to the next stage; false when the list is empty.
 bool IsSubgraphFinishedLoading(Actor* owner, BSTSmallArray_SubgraphHandle_2* arLoadingSubgraphC)
 {
-    uint32_t epriority = TES_GetCellPriority(tes_2, owner->pParentCell, 0);
+    uint32_t epriority = TES_GetCellPriority(tes, owner->pParentCell, 0);
     if (arLoadingSubgraphC->iSize && BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(owner, arLoadingSubgraphC, &epriority)) {
         return true;
     }
@@ -3603,7 +3604,7 @@ void* GetActorKnowledge_Util(HighProcessData* arData, Actor* apTarget)
 namespace ns_CheckShouldAggro {
 // Global data (from DECLS.txt)
 extern "C" float fTeammateAggroOnDistancefromPlayer_uValue_str;           // fTeammateAggroOnDistancefromPlayer.uValue.f
-extern "C" unsigned __int64 pPlayer_2;  // pPlayer.m_pObject
+extern "C" unsigned __int64 pPlayer;  // pPlayer.m_pObject
 
 // Actor type - fields at offsets used by this function
 struct Actor {
@@ -3638,7 +3639,7 @@ bool CheckShouldAggro(Actor* apOwner, Actor* apTarget)  // src: PDB 1.10.155 ('a
             {
                 float f = fTeammateAggroOnDistancefromPlayer_uValue_str;
                 float fSquared = f * f;
-                float distance = TESObjectREFR_GetDistanceSqFromReference(apTarget, pPlayer_2, 0, 0, 1);
+                float distance = TESObjectREFR_GetDistanceSqFromReference(apTarget, pPlayer, 0, 0, 1);
                 if (distance >= fSquared)
                 {
                     return false;
@@ -3678,7 +3679,7 @@ struct Actor
     uint32_t uiFlags;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 bool Actor_IsInActiveCombat(Actor* entity);
 bool Actor_IsInCombatWithActor(Actor* entity, Actor* other);
@@ -3688,7 +3689,7 @@ bool CheckShouldSpectate(Actor* apOwner, Actor* apTarget)
 {
     bool bflag = false;
 
-    if (apTarget != pPlayer_2) {
+    if (apTarget != pPlayer) {
         if (!((bool (__fastcall *)(Actor*))apOwner->vtable[0x7f0 / 8])(apOwner)) {
             if (Actor_IsInActiveCombat(apTarget)) {
                 if (!((uint8_t)(apTarget->m_uFlags >> 14) & 1)) {
@@ -3760,7 +3761,7 @@ public:
 typedef bool (*VfnTwoArgs)(void*, int);
 typedef bool (*VfnOneArg)(void*);
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* apProcess);
 
@@ -3784,7 +3785,7 @@ bool CheckAggroRadius(Actor* apOwner, Actor* apTarget)
     }
     if ((apTarget->m_stateFlags130 & 0x1e0000) == 0x60000)
         goto done;
-    if (apTarget == pPlayer_2)
+    if (apTarget == pPlayer)
     {
         unsigned int uHighOwner = apOwner->uiFlags >> 11;
         bool bHighOwner = (uHighOwner & 1) != 0;
@@ -4019,12 +4020,12 @@ public:
     bool IsBit12() const { return (uiFlags >> 12) & 1; }
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 namespace {
 bool CheckShouldCallTrespassAlarm(Actor* apOwner, Actor* apTarget)
 {
-    return !(apTarget == pPlayer_2 && apOwner->IsBit26()) && apTarget->IsBit12()
+    return !(apTarget == pPlayer && apOwner->IsBit26()) && apTarget->IsBit12()
         && !apTarget->IsDead(false) && !apOwner->IsProcessingTresPassAlarm();
 }
 }
@@ -4227,7 +4228,7 @@ public:
     uint8_t ucUnknownE00;   // +0xE00 meaning unknown
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 extern SettingT<GameSettingCollection> iArrestOnSightNonViolent;
 extern SettingT<GameSettingCollection> iArrestOnSightViolent;
@@ -4239,20 +4240,20 @@ bool CheckShouldArrest(Actor* apOwner, Actor* apTarget)
 {
     bool bflag = false;
 
-    if ((pPlayer_2->ucUnknownE00 & 2) == 0 && apOwner->m_uFlags.GetBit(30) && !apTarget->IsDead(false) &&
-        !apOwner->IsFightingOrAlarmed() && !apOwner->IsPlayerResistingArrest() && apTarget == pPlayer_2 &&
-        pPlayer_2->uiUnknownA30 <= 0) {
-        if (pPlayer_2->IsInCombat() && pPlayer_2->m_uFlags.GetBit(15)) {
+    if ((pPlayer->ucUnknownE00 & 2) == 0 && apOwner->m_uFlags.GetBit(30) && !apTarget->IsDead(false) &&
+        !apOwner->IsFightingOrAlarmed() && !apOwner->IsPlayerResistingArrest() && apTarget == pPlayer &&
+        pPlayer->uiUnknownA30 <= 0) {
+        if (pPlayer->IsInCombat() && pPlayer->m_uFlags.GetBit(15)) {
             bflag = true;
-            pPlayer_2->m_uFlags.ClearBit(15);
+            pPlayer->m_uFlags.ClearBit(15);
         } else {
             TESFaction* pfaction = apOwner->GetCrimeTrackingFaction();
             if (pfaction) {
-                if (pfaction->GetPCAnEnemy() && pPlayer_2->GetCrimeGoldValue(pfaction) != 0) {
+                if (pfaction->GetPCAnEnemy() && pPlayer->GetCrimeGoldValue(pfaction) != 0) {
                     bflag = true;
                 } else {
-                    uint32_t iviolent = pPlayer_2->GetViolentCrimeGold(pfaction);
-                    uint32_t inonviolent = pPlayer_2->GetNonViolentCrimeGold(pfaction);
+                    uint32_t iviolent = pPlayer->GetViolentCrimeGold(pfaction);
+                    uint32_t inonviolent = pPlayer->GetNonViolentCrimeGold(pfaction);
                     if (iArrestOnSightNonViolent.uValue.i > 0 &&
                         inonviolent > (uint32_t)iArrestOnSightNonViolent.uValue.i) {
                         bflag = true;
@@ -7378,8 +7379,9 @@ namespace BGSAnimationSystemUtils
     void ReleaseSubGraph(Actor const& arActor, BSTSmallArray<SubgraphHandle, 2>& arSubGraphHandle, bool abFlag);
 }
 
-extern void* TESObjectREFR_pPlayerRefr;
-extern TES*  tes_2;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+extern TES*  tes;
 
 bool RequestLoadSubgraphChange(Actor const& arActor,
                    bool (*const& arNeedChangeFunctor)(Actor const&, BSTSmallArray<SubgraphIdentifier, 2> const&),
@@ -7408,7 +7410,7 @@ bool RequestLoadSubgraphChange(Actor const& arActor,
         if ((void*)&arActor == TESObjectREFR_pPlayerRefr)
             epriority = IO_TASK_PRIORITY_INVALID;
         else
-            epriority = tes_2->GetCellPriority(arActor.pParentCell, 0);
+            epriority = tes->GetCellPriority(arActor.pParentCell, 0);
 
         return arRequestFunctor(arActor, epriority, arLoadingSubGraphHandle, arLoadingSubGraphID);
     }
@@ -10430,7 +10432,8 @@ int StandardDetectionListener_DetectionUpdated(void* context, ActorKnowledge* ap
 }   // namespace ns_StandardDetectionListener_DetectionUpdated
 
 // @f4 0x140e6c590  game/ai/AIProcess_High.cpp:7520
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueActorHeadPostLoad(void*, void*);
 
 void AIProcess_PendingActorHeadData_DoOnTaskFinished(void* apArg1)

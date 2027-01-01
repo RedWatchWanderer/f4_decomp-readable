@@ -1220,7 +1220,7 @@ namespace UIUtils { void PlayMenuSound(const char* apSoundName); }
 MagicSystem::CastingSource Actor_GetMagicCastingSource_BGSEquipSlot(Actor* apActor, const BGSEquipSlot* apSlot);   // Actor::GetMagicCastingSource
 
 extern Actor* TESObjectREFR_pPlayerRefr;             // the player as an actor
-extern PlayerCharacter* pPlayer_2;   // the player character singleton
+extern PlayerCharacter* pPlayer;   // the player character singleton
 extern __declspec(thread) void* pSlotCurrentlyBeingReplaced;   // thread-local pointer, meaning unknown
 
 struct MagicEquipParams
@@ -1286,9 +1286,9 @@ void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper,
         if (bRestoreOneHandItems)
         {
             BSScrapArray<EquippedItem> lastOneHandItemsA;
-            for (uint32_t i = 0; i < pPlayer_2->LastOneHandItemArray.size; ++i)
-                lastOneHandItemsA.Add(pPlayer_2->GetLastOneHandItem(i));
-            pPlayer_2->ClearLastOneHandItems();
+            for (uint32_t i = 0; i < pPlayer->LastOneHandItemArray.size; ++i)
+                lastOneHandItemsA.Add(pPlayer->GetLastOneHandItem(i));
+            pPlayer->ClearLastOneHandItems();
             BSScrapArray<EquippedItem>::iterator it(0);
             it = lastOneHandItemsA.begin();
             BSScrapArray<EquippedItem>::iterator itEnd = lastOneHandItemsA.end();

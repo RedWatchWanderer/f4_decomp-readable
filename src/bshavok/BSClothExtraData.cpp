@@ -205,7 +205,7 @@ namespace BSClothUtils
     void Teleport(hclClothInstance*, const hkQsTransformf&, const hkQsTransformf&, const hkBitField*, hkQsTransformf*);
 }
 
-extern hkQsTransformf hkQsTransformf_identityStorage_2;
+extern hkQsTransformf hkQsTransformf_identityStorage;
 
 class BSClothExtraData
 {
@@ -223,7 +223,7 @@ void BSClothExtraData::Teleport(const hkQsTransformf& transform)
     hclClothInstance** current = ClothInstanceA_iSize == 0 ? 0 : ClothInstanceA_pBuffer;
     hclClothInstance** end = ClothInstanceA_iSize == 0 ? 0 : ClothInstanceA_pBuffer + ClothInstanceA_iSize;
     for (; current != end; ++current)
-        BSClothUtils::Teleport(*current, hkQsTransformf_identityStorage_2, transform, 0, 0);
+        BSClothUtils::Teleport(*current, hkQsTransformf_identityStorage, transform, 0, 0);
 }
 
 // @f4 0x141da6eb0  bshavok/BSClothExtraData.cpp:254

@@ -121,7 +121,7 @@ protected:
 extern uint8_t * sNoFastTravelSurvivalMode_uValue_str;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t * pPlayer_2;
+extern uint8_t * pPlayer;
 
 uint64_t FastTravelCommandResult_ctor(uint8_t *, uint32_t, bool, bool, uint8_t *);
 
@@ -145,7 +145,7 @@ PipboyCommandResult const * FastTravelCommand::DoValidate() const
         ((BSString *)((uint8_t *)&fastTravelFailureMessage.f0))->Set((char const *)((char *)(sNoFastTravelSurvivalMode_uValue_str)), 0);
     }
     else {
-        bcanFastTravel = PlayerCharacter_CanFastTravel(pPlayer_2,*(uint32_t *)(self + 0x28), (uint8_t *)&fastTravelFailureMessage.f0);
+        bcanFastTravel = PlayerCharacter_CanFastTravel(pPlayer,*(uint32_t *)(self + 0x28), (uint8_t *)&fastTravelFailureMessage.f0);
         if (bcanFastTravel) goto LAB;
     }
     v3 = "";

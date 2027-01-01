@@ -264,7 +264,8 @@ extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* aSettings)
 // @f4 0x142483910  bsmovie/MoviePlayer.cpp:148
 namespace ns_Movie_Stop {
 extern "C" __declspec(dllimport) int __stdcall BinkClose(void* bink);
-extern "C" void* pMoviePlayer;
+class MoviePlayer;
+extern "C" MoviePlayer* pMoviePlayer;
 
 class BINK;
 class BINKTEXTURESET;

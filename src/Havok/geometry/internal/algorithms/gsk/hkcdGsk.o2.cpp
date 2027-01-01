@@ -21,7 +21,7 @@ namespace ns_hkcdGskImpl_linearCast {
 extern const hkInt8 str_empty_48[];
 extern const hkInt8 hkcdGskBase_maskToIndex[];
 extern const hkInt8 hkcdGskBase_vertexToEdgeLut[];
-extern const hkUint8 hkVector4Comparison_maskToFirstIndex_2[];
+extern const hkUint8 hkVector4Comparison_maskToFirstIndex[];
 
 class hkcdVertex : public hkVector4
 {
@@ -307,7 +307,7 @@ __forceinline int hkcdGskBase::findClosestTriangleBackup( const hkVector4& a0, c
 	}
 	if ( mask & 7 )
 	{
-		return hkVector4Comparison_maskToFirstIndex_2[mask];
+		return hkVector4Comparison_maskToFirstIndex[mask];
 	}
 	return -1;
 }
@@ -1027,7 +1027,7 @@ extern const hkQuadFloat32 g_vectorfConstants_2[];
 extern const hkInt8 str_empty_48[];
 extern const hkInt8 hkcdGskBase_maskToIndex[];
 extern const hkInt8 hkcdGskBase_vertexToEdgeLut[];
-extern const hkUint8 hkVector4Comparison_maskToFirstIndex_2[];
+extern const hkUint8 hkVector4Comparison_maskToFirstIndex[];
 
 class hkcdVertex : public hkVector4
 {
@@ -1313,7 +1313,7 @@ __forceinline int hkcdGskBase::findClosestTriangleBackup( const hkVector4& a0, c
 	}
 	if ( mask & 7 )
 	{
-		return hkVector4Comparison_maskToFirstIndex_2[mask];
+		return hkVector4Comparison_maskToFirstIndex[mask];
 	}
 	return -1;
 }

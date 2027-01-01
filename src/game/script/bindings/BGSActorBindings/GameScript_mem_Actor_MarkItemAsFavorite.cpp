@@ -19,7 +19,7 @@ extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: PDB 1.10.155  TESObjectREFR::pPlayerRefr - the player reference
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155  pPlayer - the player actor
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 // src: RTTI  vftable of BSScript::Internal::CachedErrorMessageImpl<char const *>
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 // the shared empty C string the engine substitutes for a null message
@@ -302,7 +302,7 @@ namespace GameScript
                     HotkeyCapture capture;
                     capture.copenHotkey = &copenHotkey;
 
-                    BGSInventoryList* pInventoryList = pPlayer_2->pInventoryList;
+                    BGSInventoryList* pInventoryList = pPlayer->pInventoryList;
                     if (pInventoryList != nullptr)
                     {
                         BSAutoReadLock lock(pInventoryList->RWLock);
@@ -311,7 +311,7 @@ namespace GameScript
                     }
                     else
                     {
-                        TESContainer* pContainer = TESObjectREFR_HasContainer(pPlayer_2);
+                        TESContainer* pContainer = TESObjectREFR_HasContainer(pPlayer);
                         if (pContainer != nullptr)
                         {
                             ContainerFunctor functor;

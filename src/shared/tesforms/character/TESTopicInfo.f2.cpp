@@ -5,7 +5,7 @@
 class TESTopicInfo;
 class PlayerCharacter;
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 class PlayerCharacter
 {
@@ -72,7 +72,7 @@ void TESTopicInfo::SetAllSaidTrackingData()
     }
 
     if (static_cast<float>(m_Data_usTimeUntilReset) * (1.0f / 65535.0f) != 0.0f || pResetGlobal != 0) {
-        pPlayer_2->AddSayOnceTopicInfo(this);
+        pPlayer->AddSayOnceTopicInfo(this);
     }
 
     TESTopicInfo* pparentgroup = GetParentInfoGroup();

@@ -14,7 +14,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 enum SIT_SLEEP_STATE
 {
@@ -461,7 +461,7 @@ static __forceinline bool EnterChair(Actor& arActor)
     }
 
     if (&arActor == TESObjectREFR_pPlayerRefr)
-        pPlayer_2->SetAIControlledPackage(false);
+        pPlayer->SetAIControlledPackage(false);
     return bResult;
 }
 

@@ -196,14 +196,15 @@ extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
 
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint32_t iCombatUnloadedActorLastSeenTimeLimit_uValue_str;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern SaveLoadManager* pSaveLoadGame;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint8_t FixedStrings_strLimbNodeName;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern void* hkContainerHeapAllocator_s_alloc;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern uint8_t ManualGraphChange;
 
@@ -408,7 +409,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 MemoryManager::Instance().Deallocate(p, false);
             }
             a->pCurrentProcess = 0;
-        } else if (!TESObjectREFR_Get3D(a) && a != pPlayer_2) {
+        } else if (!TESObjectREFR_Get3D(a) && a != pPlayer) {
             if (Level(a) == 0 || Level(a) == 1) {
                 int r = Actor_GetDesiredProcessLevel(a);
                 if ((uint32_t)(r - 2) <= 1) {

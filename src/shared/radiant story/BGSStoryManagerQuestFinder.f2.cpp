@@ -93,7 +93,7 @@ struct ConditionCheckParams {
     void* unk60;
     void* unk68;
 };
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
@@ -272,7 +272,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
             --iCurrentCursorDepth;
     }
     if (eret == 2) {
-        ConditionCheckParams_ctor_TESForm(&paramdata, pPlayer_2, pPlayer_2, 0);
+        ConditionCheckParams_ctor_TESForm(&paramdata, pPlayer, pPlayer, 0);
         paramdata.pStoryEvent = pEvent;
         bool done = false;
         uint32_t maxActive = node->maxActive;

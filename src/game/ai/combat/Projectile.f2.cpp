@@ -219,7 +219,7 @@ public:
   float GetUpdateMult(const TESObjectREFR *) const throw();
 };
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
-extern ObjectRefHandle hPlayer_2;
+extern ObjectRefHandle hPlayer;
 extern float appTimer_fDelta;
 class NiLight {
 public:
@@ -343,7 +343,7 @@ void Projectile::Update(CELLJobs::AnimatedRefJobData &arData) {
   if (!TestFlag(SkipUpdate)) {
     if (Check3DLoaded()) {
       if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1 && !TestFlag(IgnoreVATSTime)) {
-        if (hShooter.value == hPlayer_2.value)
+        if (hShooter.value == hPlayer.value)
           fdelta *= BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
         else {
           NiPointer<TESObjectREFR> spshooter(ObjectRefHandle(this->hShooter));
@@ -1377,7 +1377,7 @@ extern Hazard *Hazard_Spawn(const SpawnData &arSpawnData) throw();
 extern BGSImpactManager *BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 extern float fGunParticleCameraDistance_uValue_str;
 extern float appTimer_fDelta;
-extern unsigned hPlayer_2;
+extern unsigned hPlayer;
 extern float fHitEffectThresholdSevere_uValue_str;
 extern float fHitEffectThresholdMod_uValue_str;
 extern int Main_iSceneIsComplex;
@@ -1478,7 +1478,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   NiPoint3 distance = arContactPoint - Main_WorldRootCamera()->m_kWorld_m_Translate;
   float fmaxDistance = fGunParticleCameraDistance_uValue_str;
   unsigned int uiskip;
-  if (hShooter.uiHandle != hPlayer_2 && appTimer_fDelta >= fHitEffectThresholdSevere_uValue_str)
+  if (hShooter.uiHandle != hPlayer && appTimer_fDelta >= fHitEffectThresholdSevere_uValue_str)
     uiskip = 12;
   else
     uiskip = appTimer_fDelta >= fHitEffectThresholdMod_uValue_str ? 4 : 0;

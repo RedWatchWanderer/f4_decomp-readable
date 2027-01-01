@@ -141,14 +141,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142afb0b0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:61
 extern unsigned char hkbDampingModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbDampingModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbDampingModifierInternalStateClass()
 {
-    hkClass_ctor(hkbDampingModifierInternalStateClass, "hkbDampingModifierInternalState", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbDampingModifierInternalStateClass_Members, 6, 0, 0, 0, 0);
+    hkClass_ctor(hkbDampingModifierInternalStateClass, "hkbDampingModifierInternalState", hkReferencedObjectClass, 80, 0, 0, 0, 0, hkbDampingModifierInternalStateClass_Members, 6, 0, 0, 0, 0);
 }
 
 // @f4 0x142afb120  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:103

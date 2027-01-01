@@ -8,7 +8,8 @@
 // vftables of nsInventory3DManager::WorkshopMenuItemLoadTask (PostFlushNotify and QueuedFile bases)
 extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
 extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile;
-extern uint64_t pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float fWorkshopFadeOut3DAlpha_uValue_str;
 
 
@@ -90,7 +91,7 @@ void WorkshopMenu::AddLoadTask(WorkshopLoadTaskArray& arLoadTaskA, TESForm* apFo
     else
         ptempRef = 0;
     TESForm_SetTemporary(ptempRef);
-    ptempRef->SetOwner(reinterpret_cast<WorkshopOwnerSource*>(pPlayer_2)->owner);
+    ptempRef->SetOwner(reinterpret_cast<WorkshopOwnerSource*>(pPlayer)->owner);
 
     void* taskMemory = MemoryManager::Instance().Allocate(0xf8, 0, false);
     nsInventory3DManager::NewInventoryMenuItemLoadTask* task;

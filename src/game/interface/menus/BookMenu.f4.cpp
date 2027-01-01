@@ -510,7 +510,7 @@ extern NiMatrix3 BookMenu_BookRot;
 extern float BookMenu_fScale;
 extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 struct MemoryContext {
     unsigned previous;
@@ -570,7 +570,7 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
         NiPointer<TESObjectREFR> ref(apBookREFR);
         TESObjectREFR_Events_SendBookRead(ref, usuniqueID, uibaseID);
     }
-    TESObjectBOOK_Read(BookMenu_pBookObject, pPlayer_2);
+    TESObjectBOOK_Read(BookMenu_pBookObject, pPlayer);
 }
 }   // namespace ns_BookMenu_OpenBookMenu
 

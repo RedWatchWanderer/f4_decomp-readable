@@ -609,7 +609,7 @@ public:
     void CancelTask(IOTask* apTask, void* apUserData);
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
@@ -740,7 +740,7 @@ void BGSLocation::UnloadLocation()
     {
         if (spLoadTask)
         {
-            pIOManager_2->CancelTask(spLoadTask, 0);
+            pIOManager->CancelTask(spLoadTask, 0);
             spLoadTask = 0;
         }
         if (PromotedRefsArray.size)

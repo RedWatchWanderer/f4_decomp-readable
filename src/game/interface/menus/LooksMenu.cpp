@@ -574,7 +574,8 @@ bool LooksMenu_ShouldHandleEvent(void* unused, StateRequest* request)
 }
 
 // @f4 0x140b3ef50  game/interface/menus/LooksMenu.cpp:1261
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueLooksMenuPick(void*);
 

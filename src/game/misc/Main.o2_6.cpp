@@ -74,7 +74,7 @@ public:
     TESObjectCELL* GetGridCellCell(int32_t aiX, int32_t aiY);
 };
 
-extern TES* tes_2;   // the TES singleton
+extern TES* tes;   // the TES singleton
 
 typedef BSTPoint2<int32_t> CellCoord;
 
@@ -97,7 +97,7 @@ void PreloadCellAtLocation(const NiPoint3& arLocation, BSScrapArray<CellCoord>& 
     float fX = Floor(arLocation.x);
     int32_t iCellX = static_cast<int32_t>(fX) >> 12;
     int32_t iCellY = static_cast<int32_t>(fY) >> 12;
-    if (tes_2->GetGridCellCell(iCellX, iCellY) || aOutCoordsA.Find(CellCoord(iCellX, iCellY)) != uint32_t(-1))
+    if (tes->GetGridCellCell(iCellX, iCellY) || aOutCoordsA.Find(CellCoord(iCellX, iCellY)) != uint32_t(-1))
         return;
 
     int32_t iGridWidth = iPreloadPlayerFlyMountPathCellsGridSize_uValue_str;
@@ -113,7 +113,7 @@ void PreloadCellAtLocation(const NiPoint3& arLocation, BSScrapArray<CellCoord>& 
             {
                 if (aOutCoordsA.size >= maxCellsToPreload)
                     break;
-                if (!tes_2->GetGridCellCell(x, y) && aOutCoordsA.Find(CellCoord(x, y)) == uint32_t(-1))
+                if (!tes->GetGridCellCell(x, y) && aOutCoordsA.Find(CellCoord(x, y)) == uint32_t(-1))
                     aOutCoordsA.Add(CellCoord(x, y));
             }
         }

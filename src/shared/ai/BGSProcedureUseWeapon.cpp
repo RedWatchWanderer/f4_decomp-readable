@@ -3603,13 +3603,13 @@ void BSTArray_MoveItems_NiPointer(char* apThis, uint32_t aiDestIndex, uint32_t a
 // @f4 0x140713d70  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes {
 
-extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureUseWeaponParamTypes_2[iparamIndex].name;
+    return kProcedureUseWeaponParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes
 
@@ -4206,7 +4206,7 @@ extern const char BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;   // B
 extern PackageDataTypeCheck BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
 extern uint32_t BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation;
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation();
-extern PackageDataParam kProcedureUseWeaponParamTypes_2[20];
+extern PackageDataParam kProcedureUseWeaponParamTypes[20];
 
 int atexit_atonexit(void (*function)());
 
@@ -4218,179 +4218,179 @@ void init_kProcedureUseWeaponParamTypes()
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation.vtable = &BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
-    kProcedureUseWeaponParamTypes_2[0].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
-    kProcedureUseWeaponParamTypes_2[0].unk10 = false;
-    kProcedureUseWeaponParamTypes_2[1].name = "Weapon";
+    kProcedureUseWeaponParamTypes[0].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
+    kProcedureUseWeaponParamTypes[0].unk10 = false;
+    kProcedureUseWeaponParamTypes[1].name = "Weapon";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector.vtable = &BGSPackageDataTypeCheck_vftable_BGSPackageDataTargetSelector;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector);
     }
-    kProcedureUseWeaponParamTypes_2[1].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
-    kProcedureUseWeaponParamTypes_2[1].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[2].name = "Target";
+    kProcedureUseWeaponParamTypes[1].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;
+    kProcedureUseWeaponParamTypes[1].unk10 = true;
+    kProcedureUseWeaponParamTypes[2].name = "Target";
     if (!(BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef |= 1;
         BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance.vtable = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }
-    kProcedureUseWeaponParamTypes_2[2].typeCheck = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
-    kProcedureUseWeaponParamTypes_2[2].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[3].name = "AlwaysHit";
+    kProcedureUseWeaponParamTypes[2].typeCheck = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
+    kProcedureUseWeaponParamTypes[2].unk10 = true;
+    kProcedureUseWeaponParamTypes[3].name = "AlwaysHit";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[3].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[3].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[4].name = "DoHeadtracking";
+    kProcedureUseWeaponParamTypes[3].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[3].unk10 = true;
+    kProcedureUseWeaponParamTypes[4].name = "DoHeadtracking";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[4].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[4].unk10 = false;
-    kProcedureUseWeaponParamTypes_2[5].name = "VolleyFire";
+    kProcedureUseWeaponParamTypes[4].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[4].unk10 = false;
+    kProcedureUseWeaponParamTypes[5].name = "VolleyFire";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[5].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[5].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[6].name = "CrouchReload";
+    kProcedureUseWeaponParamTypes[5].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[5].unk10 = true;
+    kProcedureUseWeaponParamTypes[6].name = "CrouchReload";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[6].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[6].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[7].name = "DoNoDamage";
+    kProcedureUseWeaponParamTypes[6].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[6].unk10 = true;
+    kProcedureUseWeaponParamTypes[7].name = "DoNoDamage";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[7].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[7].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[8].name = "HoldWhenBlocked";
+    kProcedureUseWeaponParamTypes[7].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[7].unk10 = true;
+    kProcedureUseWeaponParamTypes[8].name = "HoldWhenBlocked";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[8].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[8].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[9].name = "VolleyWaitMin";
+    kProcedureUseWeaponParamTypes[8].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[8].unk10 = true;
+    kProcedureUseWeaponParamTypes[9].name = "VolleyWaitMin";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseWeaponParamTypes_2[9].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseWeaponParamTypes_2[9].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[10].name = "VolleyWaitMax";
+    kProcedureUseWeaponParamTypes[9].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseWeaponParamTypes[9].unk10 = true;
+    kProcedureUseWeaponParamTypes[10].name = "VolleyWaitMax";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseWeaponParamTypes_2[10].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseWeaponParamTypes_2[10].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[11].name = "VolleysToFire";
+    kProcedureUseWeaponParamTypes[10].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseWeaponParamTypes[10].unk10 = true;
+    kProcedureUseWeaponParamTypes[11].name = "VolleysToFire";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataInt.vtable = &BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }
-    kProcedureUseWeaponParamTypes_2[11].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
-    kProcedureUseWeaponParamTypes_2[11].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[12].name = "VolleyShotsMin";
+    kProcedureUseWeaponParamTypes[11].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
+    kProcedureUseWeaponParamTypes[11].unk10 = true;
+    kProcedureUseWeaponParamTypes[12].name = "VolleyShotsMin";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataInt.vtable = &BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }
-    kProcedureUseWeaponParamTypes_2[12].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
-    kProcedureUseWeaponParamTypes_2[12].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[13].name = "VolleyShotsMax";
+    kProcedureUseWeaponParamTypes[12].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
+    kProcedureUseWeaponParamTypes[12].unk10 = true;
+    kProcedureUseWeaponParamTypes[13].name = "VolleyShotsMax";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataInt.vtable = &BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }
-    kProcedureUseWeaponParamTypes_2[13].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
-    kProcedureUseWeaponParamTypes_2[13].unk10 = true;
-    kProcedureUseWeaponParamTypes_2[14].name = "AllowCombatStart";
+    kProcedureUseWeaponParamTypes[13].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
+    kProcedureUseWeaponParamTypes[13].unk10 = true;
+    kProcedureUseWeaponParamTypes[14].name = "AllowCombatStart";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[14].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[14].unk10 = false;
-    kProcedureUseWeaponParamTypes_2[15].name = "AimWithoutFiring";
+    kProcedureUseWeaponParamTypes[14].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[14].unk10 = false;
+    kProcedureUseWeaponParamTypes[15].name = "AimWithoutFiring";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[15].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[15].unk10 = false;
-    kProcedureUseWeaponParamTypes_2[16].name = "Stationary";
+    kProcedureUseWeaponParamTypes[15].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[15].unk10 = false;
+    kProcedureUseWeaponParamTypes[16].name = "Stationary";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureUseWeaponParamTypes_2[16].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureUseWeaponParamTypes_2[16].unk10 = false;
-    kProcedureUseWeaponParamTypes_2[17].name = "BlockPercent";
+    kProcedureUseWeaponParamTypes[16].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureUseWeaponParamTypes[16].unk10 = false;
+    kProcedureUseWeaponParamTypes[17].name = "BlockPercent";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseWeaponParamTypes_2[17].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseWeaponParamTypes_2[17].unk10 = false;
-    kProcedureUseWeaponParamTypes_2[18].name = "PowerAttackPercent";
+    kProcedureUseWeaponParamTypes[17].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseWeaponParamTypes[17].unk10 = false;
+    kProcedureUseWeaponParamTypes[18].name = "PowerAttackPercent";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureUseWeaponParamTypes_2[18].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureUseWeaponParamTypes_2[18].unk10 = false;
-    kProcedureUseWeaponParamTypes_2[19].name = "BodyLocation";
+    kProcedureUseWeaponParamTypes[18].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureUseWeaponParamTypes[18].unk10 = false;
+    kProcedureUseWeaponParamTypes[19].name = "BodyLocation";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataInt.vtable = &BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }
-    kProcedureUseWeaponParamTypes_2[19].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
-    kProcedureUseWeaponParamTypes_2[19].unk10 = false;
+    kProcedureUseWeaponParamTypes[19].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
+    kProcedureUseWeaponParamTypes[19].unk10 = false;
 }
 }   // namespace ns_init_kProcedureUseWeaponParamTypes
 

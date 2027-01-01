@@ -2298,21 +2298,21 @@ bool BGSProcedureUnlock_GetMentalOnly(const BGSProcedureUnlock*)
 
 // @f4 0x1406e9f80  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureLockParamTypes {
-extern const BGSProcedureParamInfo kProcedureLockParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureLockParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureLockParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureLockParamTypes_2[iparamIndex].type;
+    return kProcedureLockParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureLockParamTypes
 
 // @f4 0x1406e9fa0  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUnlockParamTypes {
-extern const BGSProcedureParamInfo kProcedureUnlockParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureUnlockParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureUnlockParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureUnlockParamTypes_2[iparamIndex].type;
+    return kProcedureUnlockParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUnlockParamTypes
 
@@ -2332,21 +2332,21 @@ void* FindActorToWarn::QActorToWarn() {
 
 // @f4 0x1406e9fd0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureLockParamTypes {
-extern const BGSProcedureParamInfo kProcedureLockParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureLockParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureLockParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureLockParamTypes_2[iparamIndex].name;
+    return kProcedureLockParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureLockParamTypes
 
 // @f4 0x1406e9ff0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUnlockParamTypes {
-extern const BGSProcedureParamInfo kProcedureUnlockParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureUnlockParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureUnlockParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureUnlockParamTypes_2[iparamIndex].name;
+    return kProcedureUnlockParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUnlockParamTypes
 

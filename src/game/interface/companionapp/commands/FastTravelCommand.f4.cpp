@@ -65,7 +65,7 @@ public:
   void QueueFastTravel(BSPointerHandle<TESObjectREFR> ahTarget, bool abAllowAutoSave);
 };
 
-extern "C" PlayerCharacter *pPlayer_2;
+extern "C" PlayerCharacter *pPlayer;
 
 class PipboyCommandResult {
 public:
@@ -111,7 +111,7 @@ const PipboyCommandResult *FastTravelCommand::DoExecute() {
   BSPointerHandle<TESObjectREFR> locationHandle =
       BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetTravelLocationRefr(uiMarkerId);
   if (locationHandle.iHandle != BSUntypedPointerHandle_21_5_hNull.iHandle)
-    pPlayer_2->QueueFastTravel(locationHandle, true);
+    pPlayer->QueueFastTravel(locationHandle, true);
   return new FastTravelCommandResult(uiCommandId, true, true, BSString());
 }
 }   // namespace ns_FastTravelCommand_DoExecute

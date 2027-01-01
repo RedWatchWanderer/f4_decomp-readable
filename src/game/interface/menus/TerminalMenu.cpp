@@ -695,7 +695,7 @@ struct GlobalRef
     GlobalObject* m_pObject;
 };
 extern GlobalRef TerminalMenuUtils_spTerminalRef;
-extern DataHolder* pPlayer_2;
+extern DataHolder* pPlayer;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -723,7 +723,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
         ptopLevel = TerminalMenuUtils_pDefaultTerminalObj;
         if (ptopLevel == nullptr)
         {
-            BGSNote* note = pPlayer_2->pCurrHolotape;
+            BGSNote* note = pPlayer->pCurrHolotape;
             if (note == nullptr)
                 return;
             ptopLevel = BGSNote_GetNoteTerminal(note);
@@ -846,7 +846,7 @@ struct TerminalReference {
     operator bool() const { return ptr != 0; }
 };
 extern TerminalReference TerminalMenuUtils_spTerminalRef;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern ExtraTextDisplayData* ExtraDataList_GetTextData(const ExtraDataList*);
 template<class Char, int Limit, class Policy>
 class BSStringT {
@@ -895,7 +895,7 @@ void TerminalMenu::SetBodyText() throw()
     const char* text;
     BGSTerminal::BodyTextArray& items = TerminalMenuUtils_pTerminalObj->BodyTextItemA;
     for (BGSTerminal::BodyTextItem *item = items.begin(), *end = items.end(); item != end; ++item) {
-        if (item->conditions.IsTrue(TerminalMenuUtils_spTerminalRef.get(), pPlayer_2)) {
+        if (item->conditions.IsTrue(TerminalMenuUtils_spTerminalRef.get(), pPlayer)) {
             text = BGSLocalizedString_QString(&item->text);
             if (text) {
                 if (*text)
@@ -1542,7 +1542,7 @@ struct Manager {
 
 extern Player* TerminalMenuUtils_spTerminalRef;
 extern void* TerminalMenuUtils_pDefaultTerminalObj;
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 void* BGSNote_GetNoteTerminal(void* handler);
 
 void* TerminalMenuUtils_GetTopLevel()
@@ -1552,7 +1552,7 @@ void* TerminalMenuUtils_GetTopLevel()
     void* v = TerminalMenuUtils_pDefaultTerminalObj;
     if (v)
         return v;
-    void* h = pPlayer_2->handler;
+    void* h = pPlayer->handler;
     if (h)
         return BGSNote_GetNoteTerminal(h);
     return 0;
@@ -1621,9 +1621,11 @@ extern "C" uint32_t BGSTerminal_GetHackDifficultyLockLevel(void* pFirst, void* p
 uint32_t GetClampedSlot(uint32_t uSlot, bool bFlag);
 
 // The first global object.  src: data in the executable
-extern "C" void* TerminalMenuUtils_pTerminalObj;
+class BGSTerminal;
+extern "C" BGSTerminal* TerminalMenuUtils_pTerminalObj;
 // The second global object.  src: data in the executable
-extern "C" void* TerminalMenuUtils_spTerminalRef;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 
 // The object holding the flag word.  src: reasoned name
 struct FlagObject {
@@ -1657,8 +1659,8 @@ extern char TerminalMenuUtils_pcLoginScreenTextA[0x104];
 extern char* sTerminalPasswordRequired_uValue_str;
 extern char* sTerminalLogin_uValue_str;
 extern unsigned __int64 uipwdpos;
-extern void* TerminalMenuUtils_pTerminalObj;
-extern void* TerminalMenuUtils_spTerminalRef;
+extern BGSTerminal* TerminalMenuUtils_pTerminalObj;
+extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 
 int BSsprintf(char* buffer, size_t size, char const* format, ...);
 
@@ -1885,18 +1887,18 @@ void WordBucket::HackingGame_WordBucket_Shuffle()
 // @f4 0x140bcbb70  game/interface/menus/TerminalMenu.cpp:499
 namespace ns_HackingGame_ResetGuesses {
 // Recomputes a count from the player's perks: starts from the default (real_40800000), lets entry point 0x7e adjust
-// it for the perk owner in pPlayer_2 (BGSEntryPoint_HandleEntryPoint), and stores it clamped to 1..5 in HackingGame_uiNumGuesses. Real
+// it for the perk owner in pPlayer (BGSEntryPoint_HandleEntryPoint), and stores it clamped to 1..5 in HackingGame_uiNumGuesses. Real
 // names unknown.
 
 struct Actor;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern uint32_t HackingGame_uiNumGuesses;
 void BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, Actor* perkOwner, float* value);
 
 void UpdateCount()
 {
     float fnumguesses = 4.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_HACKING_GUESSES, pPlayer_2, &fnumguesses);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_HACKING_GUESSES, pPlayer, &fnumguesses);
     uint32_t count = (uint32_t)fnumguesses;
     count = count > 5 ? 5 : count;
     HackingGame_uiNumGuesses = count < 1 ? 1 : count;
@@ -2015,7 +2017,7 @@ extern int HackingGame_uiPasswordIndex, HackingGame_uiCurWordIndex, HackingGame_
 extern unsigned int HackingGame_uiNumGuesses;
 extern unsigned __int64 HackingGame_uiLockout;
 extern unsigned char HackingGame_ucFlags;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 // src: PC_PDB_2019 0x140bcbbd0
 void HackingGame::Reset() {
   HackingGame_GameWordMap.clear();
@@ -2028,7 +2030,7 @@ void HackingGame::Reset() {
   HackingGame_uiPasswordIndex = -1;
   HackingGame_uiCurWordIndex = -1;
   HackingGame_uiBonusEndIndex = -1;
-  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModHackingGuesses, pPlayer_2, &fGuesses);
+  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModHackingGuesses, pPlayer, &fGuesses);
   HackingGame_uiLockout = 0;
   HackingGame_ucFlags = 0;
   HackingGame_uiNumGuesses = Max(Min((unsigned int)fGuesses, 5u), 1u);
@@ -2420,7 +2422,8 @@ struct FormMap;
 extern char PipboyInventoryData_HandleIDKeySC;
 extern char PipboyInventoryData_StackIDKeySC;
 extern FormMap* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern void* TerminalMenuUtils_spTerminalRef;
+class TESObjectREFR;
+extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 
 int32_t PipboyValue_GetId(Element* element);
 PipboyPrimitiveValue_unsigned_int* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(Element* element, const void* name);
@@ -2638,7 +2641,7 @@ struct BGSTerminal_BodyTextItem
     ConditionList* Conditions;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern ConditionReference* TerminalMenuUtils_spTerminalRef;
 
 bool TESCondition_IsTrue_TESObjectREFR(ConditionList** conditions, ConditionReference* reference, PlayerCharacter* player);
@@ -2653,7 +2656,7 @@ struct EligibleNameVisitor
 
 uint32_t EligibleNameVisitor::TerminalMenu_lambda_de62e156_operator_call(BGSTerminal_BodyTextItem* arItem)
 {
-    if (TESCondition_IsTrue_TESObjectREFR(&arItem->Conditions, TerminalMenuUtils_spTerminalRef, pPlayer_2))
+    if (TESCondition_IsTrue_TESObjectREFR(&arItem->Conditions, TerminalMenuUtils_spTerminalRef, pPlayer))
         *pbodyText = BGSLocalizedString_QString(arItem);
     return *pbodyText == 0;
 }
@@ -4051,7 +4054,7 @@ namespace detail {
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& text);
 
 extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // One conditional text entry: the text is used when its conditions hold.
 struct ConditionalText {
@@ -4063,7 +4066,7 @@ struct ConditionalText {
 struct FindConditionalText {
     BSContainer::ForEachResult operator()(const ConditionalText& entry) const
     {
-        if (entry.conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer_2)) {
+        if (entry.conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer)) {
             *result = GetTextAfterLocalizationId(entry.text);
         }
         return (BSContainer::ForEachResult)(*result == 0);
@@ -6532,7 +6535,7 @@ public:
 
 extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;
 extern BGSTerminal* TerminalMenuUtils_pDefaultTerminalObj;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSTerminal* TerminalMenuUtils_pTerminalObj;
 
 namespace TerminalMenuUtils
@@ -6544,8 +6547,8 @@ namespace TerminalMenuUtils
             top = static_cast<BGSTerminal*>(TerminalMenuUtils_spTerminalRef->data.pObjectReference);
         else if (TerminalMenuUtils_pDefaultTerminalObj)
             top = TerminalMenuUtils_pDefaultTerminalObj;
-        else if (pPlayer_2->playingHolotape)
-            top = pPlayer_2->playingHolotape->GetNoteTerminal();
+        else if (pPlayer->playingHolotape)
+            top = pPlayer->playingHolotape->GetNoteTerminal();
         return top;
     }
 

@@ -142,13 +142,13 @@ struct VatsCameraState {
     float CollisionAdjustment_fSpringConstant;
 };
 
-extern CameraContext* pPlayer_2;
+extern CameraContext* pPlayer;
 extern void PlayerCharacter_Show1stPerson(CameraContext*, bool);
 extern void CameraCollisionRig_Init(CameraTransition*);
 
 void VATSCameraState_Begin(VatsCameraState* state)
 {
-    PlayerCharacter_Show1stPerson(pPlayer_2, false);
+    PlayerCharacter_Show1stPerson(pPlayer, false);
     CameraCollisionRig_Init(&state->transition);
     for (unsigned i = 0; i < 4; ++i)
         state->blend[i] = 0.0f;

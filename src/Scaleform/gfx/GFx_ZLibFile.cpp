@@ -212,7 +212,8 @@ struct ZLibFile {
 };
 
 extern "C" void* Scaleform_GFx_ZLibFile_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_GFx_ZLibFile_dtor(ZLibFile* self)
 {

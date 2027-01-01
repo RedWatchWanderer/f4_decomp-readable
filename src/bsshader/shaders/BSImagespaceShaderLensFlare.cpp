@@ -133,7 +133,8 @@ extern "C" {
 extern unsigned __int64 BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
 extern unsigned __int64 BSImagespaceShaderLensFlare_SceneLights;
 extern unsigned BSImagespaceShaderLensFlare_SceneLights_iSize;
-extern unsigned __int64 spLensFlareSprite;
+class BSTriShape;
+extern BSTriShape* spLensFlareSprite;
 void BSLensFlareRenderData_ClearTextures(unsigned __int64 p);
 void BSTArrayHeapAllocator_Deallocate(void* p);
 }
@@ -297,7 +298,8 @@ struct BSImagespaceShader
 extern BSLensFlareRenderData* BSImagespaceShaderLensFlare_pSolarLensFlare_DO; // lens flare used when no light is given
 extern uint32_t SunFrameCount;               // its frame count
 extern uint32_t SunIndex;               // its index
-extern void* spLensFlareSprite;
+class BSTriShape;
+extern BSTriShape* spLensFlareSprite;
 
 struct BSImagespaceShaderLensFlare
 {
@@ -1060,7 +1062,8 @@ extern __declspec(thread) unsigned int etMemContextS;
 // The preference-setting collection: its ensure-singleton helper, the singleton pointer,
 // the setting object being registered, and the setting's atexit destructor.
 void SettingT_INIPrefSettingCollection_InitCollection();
-extern void* SettingT_INIPrefSettingCollection_pCollection;
+class INIPrefSettingCollection;
+extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern unsigned char bLensFlare[];
 void atexit_bLensFlare();
 int atexit_atonexit(void (*fp)());

@@ -173,14 +173,14 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
 // @f4 0x140f5bdf0  game/ai/custompackages/TrespassPackage.cpp:82
 namespace ns_TrespassPackage_dtor {
 extern "C" void* TrespassPackage_vftable;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" void ExtraDataList_ClearTrespassPackage(void* self, void* obj);
 extern "C" void TESPackage_dtor(void* self);
 
 extern "C" void TrespassPackage_dtor(void* self)
 {
     *reinterpret_cast<void**>(self) = &TrespassPackage_vftable;
-    void* global = pPlayer_2;
+    void* global = pPlayer;
     if (global != nullptr) {
         ExtraDataList_ClearTrespassPackage(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x100), self);
     }
@@ -795,7 +795,7 @@ struct Object2
     void* m100; // +0x100
 };
 
-extern Object2* pPlayer_2;
+extern Object2* pPlayer;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TrespassPackage_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -807,9 +807,9 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
 {
     apArg1->m0 = TrespassPackage_vftable;
-    if (pPlayer_2 != 0)
+    if (pPlayer != 0)
     {
-        ExtraDataList_ClearTrespassPackage(pPlayer_2->m100, apArg1);
+        ExtraDataList_ClearTrespassPackage(pPlayer->m100, apArg1);
     }
     TESPackage_dtor(apArg1);
     if ((apArg2 & 1) != 0)

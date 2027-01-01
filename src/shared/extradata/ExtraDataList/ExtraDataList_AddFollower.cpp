@@ -134,7 +134,7 @@ public:
 };
 
 // hPlayer (src: PDB 1.10.155), the player's handle; a global the shared map does not name
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 
 
 // src: PDB 1.10.155 (the default constructor, called out of line as the game does; the element type of the followers
@@ -176,7 +176,7 @@ void ExtraDataList::AddFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21
 {
     AutoMemContext memContext(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> listLock(ExtraRWLock);
-    if (!(ahActor == hPlayer_2))
+    if (!(ahActor == hPlayer))
     {
         ExtraFollower* pFollowerData = static_cast<ExtraFollower*>(GetExtraData(EXTRA_FOLLOWER));
         if (!pFollowerData)

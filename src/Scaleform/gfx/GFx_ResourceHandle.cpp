@@ -146,7 +146,8 @@ typedef void* volatile VolatilePtr;
 typedef volatile uint32_t* VolatileCount;
 
 extern "C" void Scaleform_GFx_Resource_Release(void* pResource);
-extern VolatilePtr Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 inline void releaseList(void* list)
 {

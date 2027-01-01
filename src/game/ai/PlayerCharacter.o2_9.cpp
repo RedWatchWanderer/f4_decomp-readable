@@ -33,7 +33,7 @@ public:
 
 
 // a .data global with no name in the shared map: the game world (tes, src: PDB 1.10.155)
-extern TES* tes_2;
+extern TES* tes;
 
 // a .data global with no name in the shared map: the exterior loader (pExteriorCellLoader, src: PDB 1.10.155)
 extern ExteriorCellLoader* pExteriorCellLoader;
@@ -120,10 +120,10 @@ void lambda_419f76bc90a632146dd129c2b9430481::operator()(TESObjectCELL* apInt) c
 
         if (uiintindex < uimaxints)
         {
-            if (tes_2->IsCellLoaded(apInt, false))
-                tes_2->MoveInteriorCellToBufferPosition(apInt, uiintindex);
+            if (tes->IsCellLoaded(apInt, false))
+                tes->MoveInteriorCellToBufferPosition(apInt, uiintindex);
             else
-                tes_2->PreloadInterior(apInt);
+                tes->PreloadInterior(apInt);
 
             cellA.Add(apInt);
             ++uiintindex;
@@ -131,8 +131,8 @@ void lambda_419f76bc90a632146dd129c2b9430481::operator()(TESObjectCELL* apInt) c
         else
         {
             pExteriorCellLoader->TryCancelInterior(apInt->iFormID);
-            if (tes_2->IsCellLoaded(apInt, false))
-                tes_2->RemoveCellFromInteriorBuffer(apInt);
+            if (tes->IsCellLoaded(apInt, false))
+                tes->RemoveCellFromInteriorBuffer(apInt);
         }
     }
 }

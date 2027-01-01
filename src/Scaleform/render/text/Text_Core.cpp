@@ -1154,7 +1154,8 @@ struct TextFormat
     unsigned short PresentMask; // +0x4a
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_StringDH_ctor_MemoryHeap_SF_String(void*, void*);
 
 TextFormat* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* apArg1, void* pheap)
@@ -3207,7 +3208,8 @@ public:
     virtual void Free(void* handle);
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(ParagraphFormat* object, void* arg);
 

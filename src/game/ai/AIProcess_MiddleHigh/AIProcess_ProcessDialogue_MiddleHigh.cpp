@@ -19,7 +19,7 @@
 class BGSScene;
 class DialoguePackage;
 
-extern unsigned int hPlayer_2;   // hPlayer.iBits
+extern unsigned int hPlayer;   // hPlayer.iBits
 extern float fSandBoxExtraDialogueRange_uValue_str;          // fSandBoxExtraDialogueRange
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -79,7 +79,7 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
     ptarg.m_pObject = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hTarget, &ptarg);
 
-    if (hTarget.iBits == hPlayer_2)
+    if (hTarget.iBits == hPlayer)
     {
         // the dialogue target is the player: with the topic menu closed the dialogue is dropped,
         // with it open the actor turns toward the player

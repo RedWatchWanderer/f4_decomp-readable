@@ -195,7 +195,7 @@ enum STAGGER_MAGNITUDE : int;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;  // the null handle (BSUntypedPointerHandle<21,5>::hNull)
-extern ActorHandle hPlayer_2;
+extern ActorHandle hPlayer;
 extern SettingT<GameSettingCollection> fMagicTelekinesisDamageBase;
 extern NiPointer<PlayerCharacter> pPlayer;
 
@@ -257,7 +257,7 @@ void HitData::InitializeImpactData(TESObjectREFR*, Actor* apTarget, float afDama
 
     if (TESHavokUtilities::IsTelekinesisObject(apImpactData->spColObj))
     {
-        hAggressor = hPlayer_2;
+        hAggressor = hPlayer;
         fHealthDamage += fMagicTelekinesisDamageBase.Float();
         fHealthDamage *= TESHavokUtilities::GetTelekinesisValue(apImpactData->spColObj);
 

@@ -4,7 +4,7 @@
 
 // @f4 0x140bc4b60  game/interface/menus/StatsMenuUtils.cpp:72
 namespace ns_nsStatsMenuUtils_ActorValueDamaged {
-// nsStatsMenuUtils_ActorValueDamaged: asks the manager at pPlayer_2 (its interface at +0x58) for a float about the given object
+// nsStatsMenuUtils_ActorValueDamaged: asks the manager at pPlayer (its interface at +0x58) for a float about the given object
 // and reports whether that value is zero (within 0.0001).
 // src: reasoned (name unknown)
 
@@ -30,10 +30,10 @@ struct Manager {
     Actor source;  // 58
 };
 
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 bool nsStatsMenuUtils_ActorValueDamaged(Subject* arActorValue)
 {
-    return fabsf(pPlayer_2->source.GetActorValue(arActorValue)) <= 0.0001f;
+    return fabsf(pPlayer->source.GetActorValue(arActorValue)) <= 0.0001f;
 }
 }   // namespace ns_nsStatsMenuUtils_ActorValueDamaged
 
@@ -54,14 +54,14 @@ struct Object {
     Actor unknown058;
 };
 
-extern Object* pPlayer_2;
+extern Object* pPlayer;
 extern float fLethalRads_uValue_str;
 
 Source* BSTSingletonImplicit_ActorValue_QInstance();
 
 float nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal()
 {
-    Object* object = pPlayer_2;
+    Object* object = pPlayer;
     float divisor = fLethalRads_uValue_str;
     Source* source = BSTSingletonImplicit_ActorValue_QInstance();
     float value = object->unknown058.GetActorValue(source->unknown1d0);

@@ -1050,8 +1050,9 @@ extern void TESObjectREFR_SetWantsDelete(TESObjectREFR *self, bool abVal);
 extern bool TES_IsCellLoaded(void *self, TESObjectCELL *apCell, bool abIgnorebuffered);
 extern void Explosion_Manager_AddTransientRef(void *self, TESObjectREFR &arRef, float afDelay);
 extern int BSModelDB_Request(char const *apNameText, void *arResult, void *arArgs, unsigned int auiPriority);
-extern Actor *pPlayer_2;
-extern void *tes_2;
+extern Actor *pPlayer;
+class TES;
+extern TES* tes;
 extern void *BSTSingletonSDMBase_pinstanceS_Explosion;
 
 struct ArgsType {
@@ -1134,7 +1135,7 @@ void Explosion::Initialize() {
     INSTANCE_FILTER filter;
     if (pllist) {
         BSScrapArray<CALCED_OBJECT> calcobjA(0x10, 0x58);
-        TESLeveledList_CalculateCurrentFormList(pllist, Actor_GetLevel(pPlayer_2), 1, &calcobjA, DEFAULT, true, &filter, 0);
+        TESLeveledList_CalculateCurrentFormList(pllist, Actor_GetLevel(pPlayer), 1, &calcobjA, DEFAULT, true, &filter, 0);
         TESForm *pCalced;
         if (calcobjA.size && (pCalced = calcobjA[0].pForm))
             INSTANCE_FILTER_operator_assign(&filter, calcobjA[0].filter);
@@ -1172,7 +1173,7 @@ void Explosion::Initialize() {
                 h.p->methods->SetActorCause(h.p, spActorCause);
             if (!pData->Test(9)) {
                 TESObjectREFR_SetWantsDelete(h.p, true);
-                if (TES_IsCellLoaded(tes_2, h.p->pParentCell, false) && pData->fAudioLifetime > 0.0f)
+                if (TES_IsCellLoaded(tes, h.p->pParentCell, false) && pData->fAudioLifetime > 0.0f)
                     Explosion_Manager_AddTransientRef(BSTSingletonSDMBase_pinstanceS_Explosion, *h.p, pData->fAudioLifetime);
             }
             h.p->references.release();
@@ -2950,7 +2951,7 @@ struct BGSSaveLoadManager {
 };
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern BGSSaveLoadManager *pSaveLoadGame;
 extern Setting fExplosionImageSpaceSwapPower, fCameraShakeExplosionDistMult, fExplosionSplashRadius, sExplosionSplashParticles, fExplosionForceClutterUpBias;
 extern bool TESWaterSystem_bReflectExplosions_uValue_str;
@@ -3008,7 +3009,7 @@ bool Explosion::CheckInit3D() {
                 offset.z = cameraLoc.z - data.Location.z;
                 fdistance = offset.Length();
             } else {
-                fdistance = (pPlayer_2->data.Location - data.Location).Length();
+                fdistance = (pPlayer->data.Location - data.Location).Length();
             }
             float fpower = CombatFormulas::CalcExplosionPower(fInnerRadius, fOuterRadius, fdistance);
             if (fpower > fExplosionImageSpaceSwapPower.uValue.f && !GetFlag(4))
@@ -3052,7 +3053,7 @@ bool Explosion::CheckInit3D() {
                     rotation.m_pEntry[0] = spin.rows[0];
                     rotation.m_pEntry[1] = spin.rows[1];
                     rotation.m_pEntry[2] = spin.rows[2];
-                    BSTempEffectParticle::Spawn(pPlayer_2->pParentCell, 1.0f, sExplosionSplashParticles.uValue.str, rotation,
+                    BSTempEffectParticle::Spawn(pPlayer->pParentCell, 1.0f, sExplosionSplashParticles.uValue.str, rotation,
                                                 splashLocation, fScale, 7, 0);
                 }
                 float fBias = fExplosionForceClutterUpBias.uValue.f;

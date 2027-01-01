@@ -60,7 +60,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkbStateListenerClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
 // attributes, flags, version).
@@ -73,7 +73,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkbStateListener"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkbStateListener()
 {
-    hkClass_ctor(&hkbStateListenerClass, "hkbStateListener", &hkReferencedObjectClass_2, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(&hkbStateListenerClass, "hkbStateListener", &hkReferencedObjectClass, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // @f4 0x142ae5970  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:94

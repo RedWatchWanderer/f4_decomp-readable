@@ -1587,7 +1587,7 @@ public:
     NavMeshInfoMap* GetNavMeshInfoMap();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -1613,7 +1613,7 @@ struct ClearPrecomputedPathFlag : BSNavmeshInfoMap::IVisitor {
 BSContainer::ForEachResult ClearPrecomputedPathFlag::Visit(const BSNavmeshInfo& arInfo) {
     unsigned int uiKey = arInfo.NavMeshID;
     NavMeshInfo* pactualInfo = 0;
-    NavMeshInfoMap* pMap = tes_2->GetNavMeshInfoMap();
+    NavMeshInfoMap* pMap = tes->GetNavMeshInfoMap();
     {
         BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> kGuard(pMap->MapLock);
         pMap->GetAt(uiKey, pactualInfo);

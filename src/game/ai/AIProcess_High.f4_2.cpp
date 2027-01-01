@@ -503,7 +503,7 @@ private:
 
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 extern "C" bool Actor_IsPathingComplete(const Actor*); // IsPathingComplete.
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern "C" float fAmbushOverRideRadiusforPlayerDetection_uValue_str; // Maximum distance for starting an ambush against the player.
 extern "C" float appTimer_fDelta; // Frame duration.
@@ -524,11 +524,11 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
     NiPointer<TESObjectREFR> sptarget;
     ObjectRefHandleManager::GetSmartPointer(hTarget, sptarget);
 
-    if (apActor->GetShouldAttackActor(pPlayer_2, -1) &&
-        apActor->RequestDetectionLevel(pPlayer_2, kAmbushDetectionPriority) > 0) {
+    if (apActor->GetShouldAttackActor(pPlayer, -1) &&
+        apActor->RequestDetectionLevel(pPlayer, kAmbushDetectionPriority) > 0) {
         const float alertRadius = fAmbushOverRideRadiusforPlayerDetection_uValue_str;
-        if (!(pPlayer_2->GetDistanceSqFromReference(apActor, false, false, true) > alertRadius * alertRadius)) {
-            apActor->StartCombat(pPlayer_2, nullptr);
+        if (!(pPlayer->GetDistanceSqFromReference(apActor, false, false, true) > alertRadius * alertRadius)) {
+            apActor->StartCombat(pPlayer, nullptr);
             apActor->SetAmbushing(false);
             pHigh->bHiding = false;
         }
@@ -607,7 +607,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
             if (reference->IsActorReference())
                 targetActor = static_cast<Actor*>(reference);
             if (atSecondLocation && targetActor &&
-                (reference != pPlayer_2 || !pPlayer_2->BlocksSleepInterrupt())) {
+                (reference != pPlayer || !pPlayer->BlocksSleepInterrupt())) {
                 Actor_IsPathingComplete(apActor);
                 if (!apActor->GetShouldAttackActor(targetActor, -1)) {
                     apActor->StartCombat(targetActor, nullptr);

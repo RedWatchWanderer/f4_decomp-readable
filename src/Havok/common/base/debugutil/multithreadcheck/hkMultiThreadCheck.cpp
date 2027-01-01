@@ -28,7 +28,8 @@ void hkMultiThreadCheck_disableChecks(FlagsObject* object)
 namespace ns_hkMultiThreadCheck_enableChecks {
 struct hkMultiThreadCheck { unsigned int m_threadId; char pad04[0x4]; unsigned short m_markCount; };   // the members used here
 
-extern uint64_t hkMultiThreadCheck_m_criticalSection;
+class hkCriticalSection;
+extern hkCriticalSection* hkMultiThreadCheck_m_criticalSection;
 
 void hkMultiThreadCheck_enableChecks(hkMultiThreadCheck* self)
 {
@@ -133,7 +134,8 @@ void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
 // @f4 0x14175b0e0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:31
 namespace ns_hkMultiThreadCheck_staticQuit {
 extern void* hkMultiThreadCheck_s_stackTree;
-extern void* hkMultiThreadCheck_m_criticalSection;
+class hkCriticalSection;
+extern hkCriticalSection* hkMultiThreadCheck_m_criticalSection;
 extern int hkMemoryRouter_s_memoryRouter;
 
 void hkStackTracer_CallTree_quit(void* p);

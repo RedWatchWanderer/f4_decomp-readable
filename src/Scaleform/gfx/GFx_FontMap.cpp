@@ -1273,7 +1273,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct Slot {
@@ -1661,7 +1662,8 @@ namespace Scaleform
 namespace ns_Scaleform_GFx_FontMap_scalar_deleting_dtor {
 extern void* Scaleform_GFx_FontMap_vftable;
 extern void* Scaleform_GFx_State_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_FontMap(void* state);
 void Scaleform_RefCountImplCore_dtor(void* state);

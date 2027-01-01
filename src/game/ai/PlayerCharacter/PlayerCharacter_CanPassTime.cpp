@@ -553,7 +553,7 @@ namespace PowerArmor
 }
 
 // Globals whose shared-map names are placeholders, read through their addresses (src: PDB 1.10.155).
-extern NiPointer<PlayerCharacter> pPlayer_2;       // pPlayer
+extern NiPointer<PlayerCharacter> pPlayer;       // pPlayer
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;                    // ProcessLists' QInstancePtr pinstanceS
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 inline BGSSynchronizedAnimationManager* GetSyncMgr() { return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager; } // BGSSynchronizedAnimationManager's QInstancePtr pinstanceS
@@ -651,7 +651,7 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
             SendHUDMessage::ShowHUDMessage(apBedRef ? sNoSleepInAir_uValue_str : sNoWaitInAir_uValue_str, "UIMenuCancel", true, true);
     }
 
-    else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->IsActorTargetingREFinPackage(pPlayer_2, PTYPE_ALARM, false))
+    else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->IsActorTargetingREFinPackage(pPlayer, PTYPE_ALARM, false))
     {
         if (abShowFailureMessage)
             SendHUDMessage::ShowHUDMessage(apBedRef ? sNoSleepWhileAlarm_uValue_str : sNoWaitWhileAlarm_uValue_str, "UIMenuCancel", true, true);
@@ -686,7 +686,7 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
         bsuccess = true;
     else if (!pfurn->CanSitOn() && !pfurn->CanSleepOn())
         ;
-    else if ((pprocess = pPlayer_2->pCurrentProcess) && pprocess->GetOccupiedFurniture() == apBedRef->GetHandle())
+    else if ((pprocess = pPlayer->pCurrentProcess) && pprocess->GetOccupiedFurniture() == apBedRef->GetHandle())
         bsuccess = true;
     else if (!apBedRef->HasFreeMarker(true))
         SendHUDMessage::ShowHUDMessage(sObjectInUse_uValue_str, "UIMenuCancel", true, true);

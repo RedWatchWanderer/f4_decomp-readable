@@ -438,7 +438,7 @@ struct Settings
 extern FixedString FixedStrings_strBip01Spine;
 extern const float fExplosionKnockStateExplodeDownTime_uValue_str;
 extern float appTimer_fDelta;
-extern Settings* pPlayer_2;
+extern Settings* pPlayer;
 extern ActionSource* TaskQueueInterface_pInstance;
 
 void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(AnimationGraph* graph, bool* hasRagdoll);
@@ -537,7 +537,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
         if (!arActor.operations->blocksTransition(&arActor, true) &&
             !arActor.IsHighFlagSet())
         {
-            const uint32_t blockedForm = pPlayer_2->blockedForm;
+            const uint32_t blockedForm = pPlayer->blockedForm;
             uint32_t form;
             if (*TESObjectREFR_GetHandle(&arActor, &form) != blockedForm &&
                 (Actor_IsRagdollAtRest(&arActor) || !(pMiddleHigh->fBleedoutTimer > 0.0f)))

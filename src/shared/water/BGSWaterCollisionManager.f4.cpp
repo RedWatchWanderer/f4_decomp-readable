@@ -440,7 +440,7 @@ extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 // The image space manager.
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
 // The player.
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 
 // Index of the first item the predicate accepts, from auiStart, or -1.
@@ -550,7 +550,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
             if (AffectsCamera())
             {
                 TESWaterForm* pwater = pWaterType;
-                ptarget = pPlayer_2;
+                ptarget = pPlayer;
                 isCamera = true;
                 BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetCurrentWaterType(pwater);
                 if (pwater->pImageSpace)

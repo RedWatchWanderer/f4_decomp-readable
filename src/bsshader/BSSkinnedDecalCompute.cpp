@@ -37,7 +37,8 @@ void BSSkinnedDecalCompute_InitSDM(unsigned __int64 apStream)
 }   // namespace ns_BSSkinnedDecalCompute_InitSDM
 
 // @f4 0x142860520  bsshader/BSSkinnedDecalCompute.cpp:40
-extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
+class BSComputeShader;
+extern BSComputeShader* BSSkinnedDecalCompute_pSkinnedDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
 void BSSkinnedDecalCompute_ReloadShaders()
@@ -46,7 +47,8 @@ void BSSkinnedDecalCompute_ReloadShaders()
 }
 
 // @f4 0x142860540  bsshader/BSSkinnedDecalCompute.cpp:68
-extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
+class BSComputeShader;
+extern BSComputeShader* BSSkinnedDecalCompute_pSkinnedDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
 void BSSkinnedDecalCompute_KillSDM()

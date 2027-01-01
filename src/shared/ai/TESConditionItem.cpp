@@ -298,7 +298,7 @@ public:
 
 
 // The condition function table (indexed by function id).
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 
 class ActorValueInfo {
 public:
@@ -382,7 +382,7 @@ void TESConditionItem::Load(TESFile* apFile)
     Data.uiDataID = saveData.uiDataID;
 
     if (apFile->m_currentform.sFormVersion < 0x4e) {
-        const SCRIPT_PARAMETER* pParams = scriptFunctions_2[Data.FunctionData.iFunction].pParameters;
+        const SCRIPT_PARAMETER* pParams = scriptFunctions[Data.FunctionData.iFunction].pParameters;
         if (pParams && pParams[0].eParamType == 5) {
             const ActorValueInfo* pinfo = ActorValue::RemapActorValueIndex((int)(uintptr_t)Data.FunctionData.pParam[0]);
             Data.FunctionData.pParam[0] = (void*)(uintptr_t)(pinfo ? pinfo->iFormID : 0);

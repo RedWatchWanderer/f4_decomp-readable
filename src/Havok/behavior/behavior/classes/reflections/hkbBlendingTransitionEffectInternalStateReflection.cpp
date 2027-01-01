@@ -127,14 +127,14 @@ void hkbBlendingTransitionEffectInternalState_operator_delete(GameObject* object
 
 // @f4 0x142af9f70  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:72
 extern unsigned char hkbBlendingTransitionEffectInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBlendingTransitionEffectInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbBlendingTransitionEffectInternalStateClass()
 {
-    hkClass_ctor(hkbBlendingTransitionEffectInternalStateClass, "hkbBlendingTransitionEffectInternalState", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hkbBlendingTransitionEffectInternalStateClass_Members, 13, 0, 0, 0, 2);
+    hkClass_ctor(hkbBlendingTransitionEffectInternalStateClass, "hkbBlendingTransitionEffectInternalState", hkReferencedObjectClass, 144, 0, 0, 0, 0, hkbBlendingTransitionEffectInternalStateClass_Members, 13, 0, 0, 0, 2);
 }
 
 // @f4 0x142af9fe0  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:52

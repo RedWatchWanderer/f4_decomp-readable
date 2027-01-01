@@ -1789,7 +1789,8 @@ bool FontLib::FindFont(FontResult *presult,
 
 // @f4 0x1422e9140  Scaleform/kernel/sf_hash.h:1250
 namespace ns_Scaleform_HashsetCachedNodeEntry_Free_String_NoCaseHashFunctor {
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 

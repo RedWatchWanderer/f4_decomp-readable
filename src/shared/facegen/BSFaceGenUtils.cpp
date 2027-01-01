@@ -2333,7 +2333,7 @@ public:
     TESNPC* GetNPC() const;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESRace* DefaultRace_pForm;
 
@@ -2397,9 +2397,9 @@ namespace BSFaceGenUtils {
         {
             const ReplaceActorHair replaceHair = { actor };
             const TESNPC* hairSource = preferredParent == kFirstParent ? &firstParent : &secondParent;
-            if (&firstParent == pPlayer_2->GetNPC()) {
+            if (&firstParent == pPlayer->GetNPC()) {
                 hairSource = &firstParent;
-            } else if (&secondParent == pPlayer_2->GetNPC()) {
+            } else if (&secondParent == pPlayer->GetNPC()) {
                 hairSource = &secondParent;
             }
 
@@ -2488,7 +2488,7 @@ struct PositionVisitor
     const NiColorA* rTintColor;
 };
 
-extern RenderState* pPlayer_2;
+extern RenderState* pPlayer;
 extern SceneTarget* PlayerSpouseMale_pForm;
 extern SceneTarget* PlayerSpouseFemale_pForm;
 
@@ -2499,11 +2499,11 @@ uint32_t BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(Sc
 
 void BSFaceGenUtils_ApplyBlendedSkinTintToObject(SceneNode* ap3D)
 {
-    SceneTarget* pnpcSpouse = Actor_GetSex(pPlayer_2) == SEX_MALE ? PlayerSpouseFemale_pForm : PlayerSpouseMale_pForm;
+    SceneTarget* pnpcSpouse = Actor_GetSex(pPlayer) == SEX_MALE ? PlayerSpouseFemale_pForm : PlayerSpouseMale_pForm;
     if (pnpcSpouse)
     {
         Point3 projected;
-        const Point3* point = BSFaceGenUtils_GetBlendedSkinTone(&projected, Actor_GetNPC(pPlayer_2), pnpcSpouse);
+        const Point3* point = BSFaceGenUtils_GetBlendedSkinTone(&projected, Actor_GetNPC(pPlayer), pnpcSpouse);
         NiColorA blendedColor;
         blendedColor.r = point->x;
         blendedColor.g = point->y;

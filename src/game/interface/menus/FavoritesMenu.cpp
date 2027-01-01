@@ -321,7 +321,8 @@ struct EventSource {
 };
 
 extern EventSource* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct IOTask {
     virtual void Release(int flags) = 0;
@@ -413,7 +414,7 @@ void FavoritesManager_dtor(FavoritesManager* manager)
     if (source)
         BSTEventSource_InventoryInterface_FavoriteChangedEvent_UnregisterSink(&source->sink, &manager->favoriteVtable);
 
-    void* context = pPlayer_2;
+    void* context = pPlayer;
     if (context)
         TESObjectREFR_UnregisterInventoryEventSink(context, &manager->inventoryVtable);
 
@@ -456,7 +457,7 @@ struct FavoritesManager_RegisterPlayer_Part
 {
     uint8_t data[8];
 };
-extern FavoritesManager_RegisterPlayer_Manager* pPlayer_2;
+extern FavoritesManager_RegisterPlayer_Manager* pPlayer;
 void TESObjectREFR_RegisterInventoryEventSink(FavoritesManager_RegisterPlayer_Manager* manager, FavoritesManager_RegisterPlayer_Part* part);
 
 struct FavoritesManager
@@ -469,7 +470,7 @@ struct FavoritesManager
 // Reasoned: hands the object's part (0x20), or none, to the manager.
 void FavoritesManager::RegisterPlayer()
 {
-    TESObjectREFR_RegisterInventoryEventSink(pPlayer_2, this ? &part : NULL);
+    TESObjectREFR_RegisterInventoryEventSink(pPlayer, this ? &part : NULL);
 }
 }   // namespace ns_FavoritesManager_RegisterPlayer
 
@@ -491,7 +492,7 @@ class PlayerCharacter : public TESObjectREFR {
 };
 
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // the player
+extern NiPointer<PlayerCharacter> pPlayer;  // the player
 
 class FavoritesManagerBase {
 public:
@@ -506,8 +507,8 @@ public:
 
 void FavoritesManager::UnregisterPlayer()
 {
-    if (pPlayer_2) {
-        pPlayer_2->UnregisterInventoryEventSink(this);
+    if (pPlayer) {
+        pPlayer->UnregisterInventoryEventSink(this);
     }
 }
 }   // namespace ns_FavoritesManager_UnregisterPlayer
@@ -577,7 +578,7 @@ public:
     uint32_t uiFlags;
 };
 
-extern ObjectRefHandle hPlayer_2;   // the player's handle
+extern ObjectRefHandle hPlayer;   // the player's handle
 extern UI* pSaveLoadGame;
 
 class FavoritesManager : public BSInputEventSingleUser, public BSTEventSink<BGSInventoryListEvent::Event>
@@ -604,7 +605,7 @@ private:
 // re-bind the slot to the object's handle so the favourite is kept.
 BSEventNotifyControl FavoritesManager::ProcessEvent(const BGSInventoryListEvent::Event& arEvent, BSTEventSource<BGSInventoryListEvent::Event>*)
 {
-    if (arEvent.hOwner == hPlayer_2)
+    if (arEvent.hOwner == hPlayer)
     {
         if (!(pSaveLoadGame && pSaveLoadGame->QFlag1()))
         {
@@ -612,7 +613,7 @@ BSEventNotifyControl FavoritesManager::ProcessEvent(const BGSInventoryListEvent:
             {
                 uint32_t uiQuickkey = GetQuickkeyIndex(arEvent.pObjAffected);
                 if (uiQuickkey != 12 && !GetQuickkeyInvEntry(uiQuickkey))
-                    SetQuickkeyItem(InventoryInterface::Handle(hPlayer_2, arEvent.pObjAffected), arEvent.uiStackId, uiQuickkey);
+                    SetQuickkeyItem(InventoryInterface::Handle(hPlayer, arEvent.pObjAffected), arEvent.uiStackId, uiQuickkey);
             }
         }
     }
@@ -2207,7 +2208,8 @@ int FavoritesMenu_lambda_f009e72b_operator_call(Target** slot)
 // @f4 0x141272060  game/interface/menus/FavoritesMenu.cpp:157
 namespace ns_GetCurrentWeaponQuickkey {
 extern uint32_t BGSEquipIndex_DEFAULT;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 extern "C" void Actor_GetCurrentWeapon(void* manager, void* result, uint32_t type);
 extern "C" uint32_t TESObjectREFR_GetInventoryItemStack(void* manager, void* result);
@@ -2231,11 +2233,11 @@ int GetCurrentWeaponQuickkey()
     BGSObjectInstanceT_TESObjectWEAP currentWeapon;
     int status = 12;
 
-    Actor_GetCurrentWeapon(pPlayer_2, &currentWeapon, BGSEquipIndex_DEFAULT);
+    Actor_GetCurrentWeapon(pPlayer, &currentWeapon, BGSEquipIndex_DEFAULT);
     if (currentWeapon.pObject != 0)
     {
-        uint32_t uiweapStack = TESObjectREFR_GetInventoryItemStack(pPlayer_2, &currentWeapon);
-        void* pweapItem = TESObjectREFR_GetInventoryItem(pPlayer_2, currentWeapon.pObject);
+        uint32_t uiweapStack = TESObjectREFR_GetInventoryItemStack(pPlayer, &currentWeapon);
+        void* pweapItem = TESObjectREFR_GetInventoryItem(pPlayer, currentWeapon.pObject);
         if (pweapItem != 0)
             status = (int8_t)BGSInventoryItem_GetQuickkeyIndex(pweapItem, uiweapStack);
     }
@@ -2599,7 +2601,7 @@ struct BGSInventoryItem
     uint64_t pObject;    // 0x00
 };
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 uint32_t BGSInventoryItem_GetStackCount(BGSInventoryItem* source);
@@ -2632,7 +2634,7 @@ int Equipper::FavoritesMenu_lambda_91747953_operator_call(BGSInventoryItem* arIt
         uint32_t bit = 1u << quickkeyIdx;
         if (*quickkeyFoundBitfield & bit)
         {
-            uint32_t key = hPlayer_2;
+            uint32_t key = hPlayer;
             Handle tmp;
             BGSInventoryInterface_SetQuickkeyIndex(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, InventoryInterface_Handle_ctor_TESBoundObject(&tmp, &key, arItem->pObject), i, 0xfe);
             TableId_Lookup((TableId*)&tmp);
@@ -6533,7 +6535,8 @@ void atexit_UserEvents_QQuickkeys_QuickkeysStr() { BSFixedString_dtor(&UserEvent
 namespace ns_atexit_spInputLayer_FavoritesMenu {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* spInputLayer_3;
+class BSInputEnableLayer;
+extern BSInputEnableLayer* spInputLayer;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
@@ -6541,7 +6544,7 @@ uint32_t BSInputEnableLayer_DecRef(void*);
 
 void atexit_spInputLayer_FavoritesMenu()
 {
-    void* value = spInputLayer_3;
+    void* value = spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {

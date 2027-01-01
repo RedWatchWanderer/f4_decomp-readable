@@ -951,7 +951,8 @@ struct Registry {
 };
 
 extern "C" {
-extern Registry* BSScript_Object_pHandlePolicy;
+namespace BSScript { class IObjectHandlePolicy; }
+extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 int BSScript_ObjectTypeInfo_GetVariableCount(void* source);
 int BSScript_Variable_CountRefsToRef(WorkItem* item, void* arg2, void* arg3, uint32_t count);
 }
@@ -1291,7 +1292,8 @@ extern void BSFixedString_ctor(void* str);
 extern void BSFixedString_dtor(void* str);
 extern void BSFixedString_operator_shl(void* str, const char* text);
 extern const char* BSFixedString_QString(void* str);
-extern void* BSScript_Object_pHandlePolicy;
+namespace BSScript { class IObjectHandlePolicy; }
+extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 extern int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* fmt, ...);
 extern int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(char* out, const char* fmt, ...);
 extern uint64_t BSScript_Object_GetHandle(void* obj);

@@ -201,7 +201,7 @@ struct LOADED_CELL_DATA {
 };
 
 extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern TES *tes_2;
+extern TES *tes;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -315,12 +315,12 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
         }
         WaitForGrassCreate();
         if (IsInterior())
-            tes_2->AddToInteriorBuffer(this);
+            tes->AddToInteriorBuffer(this);
         else
-            tes_2->MoveToEndOfExteriorBuffer(this);
+            tes->MoveToEndOfExteriorBuffer(this);
         if (abDetachHavok)
             DetachHavok();
-        tes_2->pObjRoot->DetachChild(Get3D());
+        tes->pObjRoot->DetachChild(Get3D());
         RefArena obstaclesToRemove;
         RefArena doorsToRemove;
         CellRefLockEnter();
@@ -346,7 +346,7 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
         if (!IsInterior() && pWorldSpace) {
             TESWorldSpace *pworld = pWorldSpace;
             pworld->LargeRefData.HandleCellAttachDetach(this, false);
-            if (!tes_2->pInteriorCell && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSaveLoadGame) {
+            if (!tes->pInteriorCell && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSaveLoadGame) {
                 BGSTerrainManager *pterrain = pworld->GetTerrainManager(false);
                 if (pterrain->bInitialUpdateDone)
                     pterrain->Update(Main_spWorldRoot->pCameraNode->m_kWorld.m_Translate, BGSTerrainManager::DetachCell,
