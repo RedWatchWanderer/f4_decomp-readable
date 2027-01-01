@@ -2207,21 +2207,18 @@ uint8_t * Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(uint8_t *, uint8_t *, uint
 uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *pls,uint8_t *pmd,uint32_t loadConstants,uint64_t memoryArena)
 {
     struct { uint8_t *v; } w_v1;
-    uint8_t *createMovieDefImpl;
-    uint8_t *v3;
-    uint8_t *pbp;
 
-    if (pmd != (uint8_t *)0x0) {
+    if (pmd != nullptr) {
         ((Scaleform::GFx::LoadStates *)(pls))->SetRelativePathForDataDef((Scaleform::GFx::MovieDataDef *)(pmd));
     }
-    v3 = (uint8_t *)0x0;
-    pbp = (uint8_t *)0x0;
-    createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&pbp,false,(uint8_t *)0x0, memoryArena);
+    uint8_t *v3 = nullptr;
+    uint8_t *pbp = nullptr;
+    uint8_t *createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&pbp,false,(uint8_t *)0x0, memoryArena);
     w_v1.v = pbp;
-    if (createMovieDefImpl != (uint8_t *)0x0) {
+    if (createMovieDefImpl != nullptr) {
         v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
     }
-    if (w_v1.v != (uint8_t *)0x0) {
+    if (w_v1.v != nullptr) {
         ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
     }
     return v3;
@@ -3885,15 +3882,14 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t self,int64_t 
     if (resultUTF8Len == -1) {
       resultUTF8Len = -1;
       do {
-        resultUTF8Len = resultUTF8Len + 1;
+        ++resultUTF8Len;
       } while (*(char *)(presultTextUTF8 + resultUTF8Len) != '\0');
     }
     length = (int)Scaleform_UTF8Util_GetLength((uint64_t)(presultTextUTF8), (uint64_t)(0xffffffffffffffff));
     Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)((int64_t)(length + 1)));
     Scaleform_UTF8Util_DecodeString((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(presultTextUTF8), (uint64_t)(resultUTF8Len));
-    *(uint8_t *)(self + 0x18) = *(uint8_t *)(self + 0x18) | 1;
+    *(uint8_t *)(self + 0x18) |= 1;
   }
-  return;
 }
 
 // @f4 0x14212f840  Scaleform/gfx/GFx_LoaderImpl.cpp:1768
@@ -3909,9 +3905,8 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t self,int64
     }
     Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(resultLen + 1));
     Scaleform_SFwcsncpy((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(resultLen + 1), (uint64_t)(presultText), (uint64_t)(resultLen));
-    *(uint8_t *)(self + 0x18) = *(uint8_t *)(self + 0x18) | 1;
+    *(uint8_t *)(self + 0x18) |= 1;
   }
-  return;
 }
 
 // @f4 0x142b15dc0  Scaleform/kernel/SF_RefCount.h:422

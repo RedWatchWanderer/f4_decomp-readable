@@ -363,7 +363,6 @@ void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
     ((Scaleform::Heap::SegVisitor *)visitor)->Visit(3, nullptr, (uint64_t)(value1), (uint64_t)(*(uint64_t *)(value1 + 0x10)));
   }
   Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(0x83));
-  return;
 }
 
 // @f4 0x14241e9a0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:50

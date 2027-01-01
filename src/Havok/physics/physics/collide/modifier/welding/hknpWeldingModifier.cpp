@@ -895,8 +895,7 @@ hkResult setupMotionWeldConfigBodyA(const hknpSolverInfo* __restrict solverInfo,
     // Q14: The paired scan updates both cursors and both counts before the individual tails.
     int remainingAlong;
     const hkVector4f* scanAlong = supportVertices + 4;
-    int remainingAgainst;
-    remainingAgainst = remainingAlong = numVerticesA - 4;
+    int remainingAgainst = remainingAlong = numVerticesA - 4;
     const hkVector4f* scanAgainst = supportVertices + 4;
     int jointRemaining = numVerticesA - 4;
 
@@ -999,7 +998,6 @@ hkResult setupMotionWeldConfigBodyA(const hknpSolverInfo* __restrict solverInfo,
 
     return HK_SUCCESS;
 }
-
 }
 }   // namespace ns_setupMotionWeldConfigBodyA
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

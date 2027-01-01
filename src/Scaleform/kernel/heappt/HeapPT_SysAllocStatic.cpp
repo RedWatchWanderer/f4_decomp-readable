@@ -27,15 +27,13 @@ extern uint64_t Scaleform_HeapPT_AllocLite_ctor(uint64_t, uint64_t);
 
 uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *self,int64_t mem1,uint64_t size1,int64_t mem2, uint64_t size2,int64_t mem3,uint64_t size3,int64_t mem4, uint64_t size4)
 {
-  uint64_t value1;
-
   self[1] = 0x1000;
   *self = reinterpret_cast<uint64_t>(Scaleform_SysAllocStatic_vftable);
-  value1 = 0;
+  uint64_t value1 = 0;
   self[2] = 0;
   self[3] = 0;
   self[0x2c] = 0;
-  if (self + 4 != (uint64_t *)0x0) {
+  if (self + 4 != nullptr) {
     value1 = Scaleform_HeapPT_AllocLite_ctor((uint64_t)(self + 4), (uint64_t)(0x1000));
   }
   self[3] = value1;

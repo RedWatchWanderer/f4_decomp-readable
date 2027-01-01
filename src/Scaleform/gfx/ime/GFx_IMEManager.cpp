@@ -869,17 +869,13 @@ void Scaleform_Hash::Scaleform_Hash_Add_Movie(const Key& key, const Value& value
 
 // @f4 0x1422e2d50  Scaleform/gfx/ime/GFx_IMEManager.h:368
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow {
-
 void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
 {
-  int64_t *value1;
-
-  value1 = *(int64_t **)(self + 0x18);
-  if (value1 == (int64_t *)0x0) {
+  int64_t *value1 = *(int64_t **)(self + 0x18);
+  if (value1 == nullptr) {
     return;
   }
                      ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastDisplayStatusWindow("");
-  return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow
 
@@ -928,17 +924,13 @@ void Scaleform::GFx::IMEManagerBase::BroadcastIMEConversion(const wchar_t* pStri
 
 // @f4 0x1422e2d90  Scaleform/gfx/ime/GFx_IMEManager.h:358
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow {
-
 void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
 {
-  int64_t *value1;
-
-  value1 = *(int64_t **)(self + 0x18);
-  if (value1 == (int64_t *)0x0) {
+  int64_t *value1 = *(int64_t **)(self + 0x18);
+  if (value1 == nullptr) {
     return;
   }
                      ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastRemoveStatusWindow("");
-  return;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow
 
@@ -1417,7 +1409,6 @@ void Scaleform_GFx_IMEManagerBase_EnableIME(int64_t *self,char enable)
                      ((Callback0V)(*(uint64_t *)(*self + 0xe0)))();
     return;
   }
-  return;
 }
 
 // @f4 0x1422e3080  Scaleform/kernel/sf_hash.h:1382
@@ -1630,7 +1621,7 @@ void IMEManagerBase::FinalizeComposition(const wchar_t* pstr, uint64_t len)
                     return;
                 }
                 Scaleform_GFx_TextField* value3 = hoist0->m8;
-                hoist0->m8->RefCount = hoist0->m8->RefCount + 1;
+                ++hoist0->m8->RefCount;
                 ++value3->RefCount;
                 Scaleform_RefCountNTSImpl_Release(value3);
                 if (value3->vf81() == 4)
@@ -1780,12 +1771,10 @@ extern uint64_t Scaleform_String_GetLength(uint64_t);
 
 bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t self,int64_t pdest)
 {
-  int64_t length;
-
   if (pdest != 0) {
     Scaleform_String_operator_assign_SF_String((uint64_t)(pdest), (uint64_t)(*(int64_t *)(self + 0x18) + 0x18));
   }
-  length = Scaleform_String_GetLength((uint64_t)(*(int64_t *)(self + 0x18) + 0x18));
+  int64_t length = Scaleform_String_GetLength((uint64_t)(*(int64_t *)(self + 0x18) + 0x18));
   return length != 0;
 }
 
@@ -1971,7 +1960,7 @@ void* Scaleform_GFx_IMEManagerBase_GetCompositionString(IMEManagerBase* apArg1)
                     return 0;
                 }
                 Scaleform_GFx_TextField* value3 = sub->m2978->m8;
-                sub->m2978->m8->RefCount = sub->m2978->m8->RefCount + 1;
+                ++sub->m2978->m8->RefCount;
                 ++value3->RefCount;
                 Scaleform_RefCountNTSImpl_Release(value3);
                 int result2 = value3->vf81();
@@ -2015,14 +2004,12 @@ bool Scaleform_GFx_IMEManagerBase_GetEnabled()
 int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
 {
   int64_t value1;
-  int64_t value2;
-  int64_t value3;
 
-  value2 = 0x1505;
-  value3 = 8;
+  int64_t value2 = 0x1505;
+  int64_t value3 = 8;
   do {
-    value1 = value3 + -1;
-    value3 = value3 + -1;
+    value1 = value3 - 1;
+    --value3;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
   } while (value3 != 0);
   return value2;
@@ -2524,7 +2511,6 @@ void Scaleform_HashSetBase_RemoveAlt_Movie();
 void Scaleform_Hash_Remove_GFx(void)
 {
     Scaleform_HashSetBase_RemoveAlt_Movie();
-    return;
 }
 
 // @f4 0x1422e3840  Scaleform/gfx/ime/GFx_IMEManager.h:387

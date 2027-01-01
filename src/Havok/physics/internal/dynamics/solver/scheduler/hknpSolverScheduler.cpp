@@ -513,11 +513,10 @@ struct JacGridPrioritySorter
 void hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler(unsigned char* pArr, int d, int h, JacGridPrioritySorter cmpLess)
 {
     int i, j;
-    unsigned char zal;
 begin:
     i = h;
     j = d;
-    zal = pArr[(d + h) >> 1];
+    unsigned char zal = pArr[(d + h) >> 1];
     do
     {
         while (cmpLess(pArr[j], zal)) j++;

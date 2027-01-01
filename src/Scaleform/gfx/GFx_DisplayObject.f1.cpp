@@ -2783,9 +2783,8 @@ void Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4(uint32_t *self,uint64_t 
 {
   uint8_t buffer68 [32];
   uint32_t frame48[12];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer68;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer68;
   frame48[0] = *self;
   frame48[1] = self[1];
   frame48[2] = self[2];
@@ -2799,7 +2798,6 @@ void Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4(uint32_t *self,uint64_t 
   frame48[10] = self[10];
   frame48[11] = self[0xb];
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4((uint64_t)(self), (uint64_t)(frame48), (uint64_t)(matrixA));
-  return;
 }
 
 // @f4 0x1421e87f0  Scaleform/gfx/GFx_DisplayObject.cpp:1213

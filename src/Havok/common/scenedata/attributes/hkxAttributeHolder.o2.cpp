@@ -12,14 +12,13 @@ uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name
 {
   int value1;
   uint64_t value2;
-  int index;
   int64_t index2;
   uint64_t *value5;
 
   if (name == 0) {
     return (uint64_t *)0x0;
   }
-  index = 0;
+  int index = 0;
   if (0 < ((fields::hkxAttributeHolder *)self)->m_attributeGroups_m_size) {
     index2 = 0;
     do {
@@ -28,8 +27,8 @@ uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name
       if ((value2 != 0) && (value1 = (int)hkString_strCasecmp((uint64_t)(value2), (uint64_t)(name)), value1 == 0)) {
         return value5;
       }
-      index = index + 1;
-      index2 = index2 + 0x18;
+      ++index;
+      index2 += 0x18;
     } while (index < ((fields::hkxAttributeHolder *)self)->m_attributeGroups_m_size);
   }
   return (uint64_t *)0x0;
@@ -156,8 +155,8 @@ void hkArrayBase_hkxAttributeGroup_copy(unsigned __int64 apArg1, unsigned __int6
         do
         {
             hkxAttributeGroup_operator_assign(cur, (apArg2 - apArg1) + cur);
-            cur = cur + 0x18;
-            cur2 = cur2 - 1;
+            cur += 0x18;
+            --cur2;
         } while ((cur2) != 0);
     }
 }

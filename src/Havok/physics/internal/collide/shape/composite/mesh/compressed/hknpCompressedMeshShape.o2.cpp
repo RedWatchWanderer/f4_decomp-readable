@@ -1400,7 +1400,7 @@ uint32_t hknpCompressedMeshShapeInternals::BaseUnaryQuery::enterSubTree(
           __declspec(align(16)) const hkcdStaticMeshTreeBase::Section* sec = m_section;
           m_packedVertices = (&tree->m_packedVertices.m_data)[0] + sec->m_firstPackedVertex;
           m_decoder_m_sharedVertices = ((&tree->m_sharedVertices.m_data)[0]) + (sec->m_page << 16);
-          m_decoder_m_sharedVerticesIndex = ((tree->m_sharedVerticesIndex.m_data)) + ((&sec->m_sharedVertices)[0] >> 8);
+          m_decoder_m_sharedVerticesIndex = (tree->m_sharedVerticesIndex.m_data) + ((&sec->m_sharedVertices)[0] >> 8);
           m_decoder_m_primitiveDataRuns = (&tree->m_primitiveDataRuns.m_data)[0] + ((&sec->m_dataRuns)[0] >> 8);
           m_decoder_m_firstSharedIndex = (&sec->m_sharedVertices)[0] & 0xff;
           m_primitives = (&tree->m_primitives.m_data)[0] + (sec->m_primitives >> 8);
@@ -2541,11 +2541,10 @@ struct hknpCompressedMeshShapeCinfo {
 
 int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,int vi)
 {
-  int64_t value1;
   int i [4];
 
   reinterpret_cast<hknpCompressedMeshShapeCinfo*>((int64_t *)**(uint64_t **)(self + 8))->getIndices((uint64_t)(ti), (uint64_t)(i));
-  value1 = *(int64_t *)(self + 0x10);
+  int64_t value1 = *(int64_t *)(self + 0x10);
   i[0] = *(int *)(value1 + (int64_t)i[0] * 4);
   i[1] = *(uint32_t *)(value1 + (int64_t)i[1] * 4);
   i[2] = *(uint32_t *)(value1 + (int64_t)i[2] * 4);

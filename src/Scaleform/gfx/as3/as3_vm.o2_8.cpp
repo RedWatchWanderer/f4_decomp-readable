@@ -1148,7 +1148,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_AS3_All(void* apAr
 {
     if ((S9_AS3_All & 1) == 0)
     {
-        S9_AS3_All = S9_AS3_All | 1;
+        S9_AS3_All |= 1;
         v_AS3_All = 0;
         v_Bonus_pWeakProxy_AS3_All = 0;
         atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v, apArg2);
@@ -1264,7 +1264,7 @@ void Scaleform_HashSetBase_setRawCapacity_Function(HashTable** table, void* phea
                 Scaleform_HashSetBase_add_HashNode_ulong_GFx_AS3_All(&newHash.pTable, pheapAddr, entry, hash);
                 if (entry->Second) {
                     if (entry->Second & 1) {
-                        entry->Second = entry->Second - 1;
+                        --entry->Second;
                     } else {
                         RefCountedNode* held = reinterpret_cast<RefCountedNode*>(entry->Second);
                         uint32_t count = held->RefCount;
@@ -3252,7 +3252,7 @@ void Scaleform_HashSetBase_setRawCapacity_SPtr_GASRefCountBase(HashTable** table
                 Scaleform_HashSetBase_add_SPtr_GASRefCountBase(&newHash.pTable, pheapAddr, &node->value, hash);
                 if (node->value) {
                     if (node->value & 1) {
-                        node->value = node->value - 1;
+                        --node->value;
                     } else {
                         Scaleform_GFx_AS3_RefCountBaseGC_328* held = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(node->value);
                         uint32_t count = held->RefCount;
@@ -3364,7 +3364,7 @@ void Scaleform_HashSetBase_setRawCapacity_GlobalObjectScript(HashTable** table, 
                 Scaleform_HashSetBase_add_GlobalObjectScript(&newHash.pTable, pheapAddr, &node->value, hash);
                 if (node->value) {
                     if (node->value & 1) {
-                        node->value = node->value - 1;
+                        --node->value;
                     } else {
                         Scaleform_GFx_AS3_RefCountBaseGC_328* held = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(node->value);
                         uint32_t count = held->RefCount;

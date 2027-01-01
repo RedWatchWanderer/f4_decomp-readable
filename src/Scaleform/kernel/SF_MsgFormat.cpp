@@ -5570,14 +5570,10 @@ Scaleform_StringDataPtr* Scaleform_BoolFormatter_GetResult(Scaleform_BoolFormatt
 
 // @f4 0x1421b8630  Scaleform/kernel/SF_MsgFormat.cpp:1360
 namespace ns_Scaleform_DoubleFormatter_GetResult {
-
 int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value1;
-  int64_t value2;
-
-  value2 = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
-  value1 = argument1[5];
+  int64_t value2 = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
+  int64_t value1 = argument1[5];
   argument2[1] = value2;
   *argument2 = value1;
   return argument2;
@@ -5586,14 +5582,10 @@ int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argume
 
 // @f4 0x1421b8660  Scaleform/kernel/SF_MsgFormat.cpp:934
 namespace ns_Scaleform_LongFormatter_GetResult {
-
 int64_t * Scaleform_LongFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value1;
-  int64_t value2;
-
-  value2 = ((Scaleform::LongFormatter *)argument1)->GetSize();
-  value1 = argument1[5];
+  int64_t value2 = ((Scaleform::LongFormatter *)argument1)->GetSize();
+  int64_t value1 = argument1[5];
   argument2[1] = value2;
   *argument2 = value1;
   return argument2;

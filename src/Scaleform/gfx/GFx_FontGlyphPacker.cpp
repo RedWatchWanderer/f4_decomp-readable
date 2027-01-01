@@ -2184,21 +2184,17 @@ extern void Scaleform_ArrayPagedBase_allocatePage_RectType(uint64_t, uint64_t);
 
 void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t self,uint32_t *val)
 {
-  uint32_t *value1;
-  uint64_t value2;
-
-  value2 = *(uint64_t *)(self + 8) >> 8;
+  uint64_t value2 = *(uint64_t *)(self + 8) >> 8;
   if (value2 >= *(uint64_t *)(self + 0x10)) {
     Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(self), (uint64_t)(value2));
   }
-  value1 = (uint32_t *)
+  uint32_t *value1 = (uint32_t *)
            (*(int64_t *)(*(int64_t *)(self + 0x20) + value2 * 8) +
            (uint64_t)*(uint8_t *)(self + 8) * 0xc);
   *value1 = *val;
   value1[1] = val[1];
   value1[2] = val[2];
-  *(int64_t *)(self + 8) = *(int64_t *)(self + 8) + 1;
-  return;
+  ++*(int64_t *)(self + 8);
 }
 
 // @f4 0x1423a02b0  Scaleform/kernel/sf_array.h:114

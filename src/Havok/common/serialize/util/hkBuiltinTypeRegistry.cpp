@@ -1001,7 +1001,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 void hkStringMap_hkClass_hkContainerHeapAllocator_getNext(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
-    return;
 }
 
 // @f4 0x1415063d0  Havok/common/base/container/array/hkarray.inl:41
@@ -1030,7 +1029,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 void hkStringMap_hkClass_hkContainerHeapAllocator_getValue(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
-    return;
 }
 
 // @f4 0x141506420  Havok/common/base/reflection/hkTypeInfo.h:45
@@ -1098,7 +1096,6 @@ void hkMapBase_getWithDefault_uint64();
 void hkPointerMap_void_hkClass_hkContainerHeapAllocator_getWithDefault(void)
 {
     hkMapBase_getWithDefault_uint64();
-    return;
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getWithDefault
 
@@ -1109,7 +1106,6 @@ void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 void hkStringMap_hkClass_hkContainerHeapAllocator_getWithDefault(void)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
-    return;
 }
 }   // namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_getWithDefault
 

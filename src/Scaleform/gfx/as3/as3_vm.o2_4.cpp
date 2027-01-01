@@ -2111,7 +2111,7 @@ void* VM::GetInternedNamespace(int kind, ASString* uri)
     if ((S9_AS3_All & 1) == 0)
     {
         void* value = TraitsNamespace->ITraits;
-        S9_AS3_All = S9_AS3_All | 1;
+        S9_AS3_All |= 1;
         v_AS3_All = 0;
         v_Bonus_pWeakProxy_AS3_All = 0;
         atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v, kind, uri);
@@ -3071,9 +3071,9 @@ bool Value::ObjectInterface::GetMatrix3D(void* pdata, Render::Matrix3x4<float>* 
 
     const float scale = 0.05f;
     Render::Matrix3x4<float> result = *psrc;
-    result.M[0][3] = result.M[0][3] * scale;
-    result.M[1][3] = result.M[1][3] * scale;
-    result.M[2][3] = result.M[2][3] * scale;
+    result.M[0][3] *= scale;
+    result.M[1][3] *= scale;
+    result.M[2][3] *= scale;
     *pmat = result;
     return true;
 }
@@ -3855,13 +3855,10 @@ void* Object::GetName(void* apArg2)
 // @f4 0x1420a8d90  Scaleform/gfx/as3/as3_instance.cpp:326
 int64_t * Scaleform_GFx_AS3_InstanceTraits_RTraits_GetName(int64_t argument1,int64_t *argument2)
 {
-  int *value1;
-  int64_t value2;
-
-  value2 = *(int64_t *)(argument1 + 0xd0);
+  int64_t value2 = *(int64_t *)(argument1 + 0xd0);
   *argument2 = value2;
-  value1 = (int *)(value2 + 0x18);
-  *value1 = *value1 + 1;
+  int *value1 = (int *)(value2 + 0x18);
+  ++*value1;
   return argument2;
 }
 
@@ -5049,7 +5046,7 @@ void* Scaleform_GFx_AS3_Value_GetNull()
     if ((S10_AS3_All & 1) == 0)
     {
         v_AS3_All_2 = 0xc;
-        S10_AS3_All = S10_AS3_All | 1;
+        S10_AS3_All |= 1;
         v_Bonus_pWeakProxy_AS3_All_2 = 0;
         v_value_VNumber_AS3_All_2 = 0;
         atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetNull_v);
@@ -5244,12 +5241,10 @@ extern void Scaleform_GFx_AS3_Tracer_EmitCode(uint64_t);
 
 int64_t Scaleform_GFx_AS3_VMAbcFile_GetOpCode(int64_t self,int64_t cf)
 {
-  int64_t value1;
-  int64_t value2;
   uint8_t buffer148 [320];
 
-  value1 = *(int64_t *)(self + 0x28);
-  value2 = (int64_t)*(int *)(cf + 0x30) * 0x38 + *(int64_t *)(self + 0xd0);
+  int64_t value1 = *(int64_t *)(self + 0x28);
+  int64_t value2 = (int64_t)*(int *)(cf + 0x30) * 0x38 + *(int64_t *)(self + 0xd0);
   if (*(int64_t *)(value2 + 0x10) == 0) {
     Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), (uint64_t)(*(uint64_t *)(value1 + 0x30)), (uint64_t)(cf), (uint64_t)(value2));
     if (*(char *)(value1 + 0xa8) == '\0') {
@@ -5632,9 +5627,7 @@ uint64_t SlotContainerType::GetPrevInd(__int64 ind)
 // @f4 0x1420aa3b0  Scaleform/gfx/as3/as3_traits.h:201
 uint64_t Scaleform_GFx_AS3_Slots_GetPrevSlotIndex(uint64_t *self,uint64_t ind)
 {
-  uint64_t value1;
-
-  value1 = *self;
+  uint64_t value1 = *self;
   while (ind < value1) {
     self = (uint64_t *)self[1];
     value1 = *self;
@@ -6993,9 +6986,8 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_GetResourceHandle(void*, void*, voi
 
 void MovieDataDef::GetResourceHandle(void* phandle, Scaleform_GFx_ResourceId* rid)
 {
-    int tmp;
     void* value = pData;
-    tmp = rid->Id;
+    int tmp = rid->Id;
     Scaleform_GFx_MovieDataDef_LoadTaskData_GetResourceHandle(value, phandle, &tmp);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetResourceHandle
@@ -10531,7 +10523,7 @@ void* Scaleform_GFx_AS3_Value_GetUndefined()
 {
     if ((S9_AS3_All & 1) == 0)
     {
-        S9_AS3_All = S9_AS3_All | 1;
+        S9_AS3_All |= 1;
         v_AS3_All = 0;
         v_Bonus_pWeakProxy_AS3_All = 0;
         atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v);
@@ -12159,9 +12151,8 @@ Object* Scaleform_GFx_AS3_AbstractLessThan(void*, void*);
 
 void* Scaleform_GFx_AS3_GreaterThanOrEqual(Object3* apArg1, Object2* apArg2)
 {
-    int tmp;
     char tmp2;
-    tmp = 0;
+    int tmp = 0;
     int value = (Scaleform_GFx_AS3_AbstractLessThan(&tmp2, &tmp))->m0;
     apArg2->m0 = (tmp == 2);
     apArg1->m0 = value;
@@ -13105,9 +13096,7 @@ extern uint64_t Scaleform_GFx_TextField_GetCSSData(uint64_t);
 
 uint8_t Scaleform_GFx_AS3_AvmTextField_HasStyleSheet(int64_t self)
 {
-  int64_t cSSData;
-
-  cSSData = Scaleform_GFx_TextField_GetCSSData((uint64_t)(*(uint64_t *)(self + -0x30)));
+  int64_t cSSData = Scaleform_GFx_TextField_GetCSSData((uint64_t)(*(uint64_t *)(self - 0x30)));
   if ((cSSData == 0) || (*(int64_t *)(cSSData + 0x28) == 0)) {
     return 0;
   }
@@ -13405,7 +13394,6 @@ void Scaleform_GFx_AS3_Class_AddConstructor();
 void Scaleform_GFx_AS3_Classes_UDBase_InitPrototype(void)
 {
     Scaleform_GFx_AS3_Class_AddConstructor();
-    return;
 }
 
 // @f4 0x1420b08a0  Scaleform/gfx/as3/as3_object.cpp:2038
@@ -14699,12 +14687,9 @@ bool AvmSprite::IsChildrenCreatedFlagSet() const
 // @f4 0x1420b3200  Scaleform/gfx/as3/as3_slot.cpp:167
 bool Scaleform_GFx_AS3_SlotInfo_IsClass(uint32_t *self)
 {
-  uint64_t value1;
-
-  value1 = (uint64_t)(*self & 0x7c00);
+  uint64_t value1 = (uint64_t)(*self & 0x7c00);
   if (((*self & 0x7c00) == 0x400) ||
-     ((*(uint8_t **)(self + 8) != (uint8_t *)0x0 && (value1 = 0, (**(uint8_t **)(self + 8) & 0xf) == 4))
-     )) {
+     (*(uint8_t **)(self + 8) != nullptr && (value1 = 0, (**(uint8_t **)(self + 8) & 0xf) == 4))) {
     return 1;
   }
   return 0;

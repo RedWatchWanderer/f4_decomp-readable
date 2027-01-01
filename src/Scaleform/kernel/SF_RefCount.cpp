@@ -51,7 +51,7 @@ void Scaleform_RefCountWeakSupportImpl_dtor(RefCountWeakSupportImpl* self)
     if (self->pWeakProxy != 0) {
         self->pWeakProxy->pObject = nullptr;
         v1 = self->pWeakProxy;
-        v1->RefCount = v1->RefCount + -1;
+        --v1->RefCount;
         if (v1->RefCount == 0) {
             ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<int*>(v1));
             *(uint8_t ***)self = &Scaleform_RefCountNTSImplCore_vftable;
@@ -59,7 +59,6 @@ void Scaleform_RefCountWeakSupportImpl_dtor(RefCountWeakSupportImpl* self)
         }
     }
     *(uint8_t ***)self = &Scaleform_RefCountNTSImplCore_vftable;
-    return;
 }
 }   // namespace ns_Scaleform_RefCountWeakSupportImpl_dtor
 

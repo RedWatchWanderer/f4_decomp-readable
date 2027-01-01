@@ -1423,47 +1423,26 @@ uint64_t Scaleform_Render_ContextImpl_Context_createEntryHelper(uint64_t, uint64
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 
 int64_t * Scaleform_GFx_StaticTextCharacter_CreateRenderNode(uint64_t argument1,int64_t *argument2,uint64_t *context)
-
 {
-
   int64_t *destination1;
-
-  int64_t value2;
-
-  value2 = reinterpret_cast<uint64_t>(reinterpret_cast<Scaleform::MemoryHeap*>(*context)->Alloc((uint64_t)(0xb0), nullptr));
+  int64_t value2 = reinterpret_cast<uint64_t>(reinterpret_cast<Scaleform::MemoryHeap*>(*context)->Alloc((uint64_t)(0xb0), nullptr));
 
   if (value2 != 0) {
-
     Scaleform_Render_TreeText_NodeData_ctor_2((uint64_t)(value2));
-
   }
-
   value2 = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(context),(uint64_t)(value2));
-
   if (value2 != 0) {
-
-    *(int64_t *)(value2 + 8) = *(int64_t *)(value2 + 8) + 1;
-
+    ++*(int64_t *)(value2 + 8);
   }
-
   *argument2 = value2;
-
   if (value2 != 0) {
-
     destination1 = (int64_t *)(value2 + 8);
-
-    *destination1 = *destination1 + -1;
-
+    --*destination1;
     if (*destination1 == 0) {
-
       Scaleform_Render_ContextImpl_Entry_destroyHelper((uint64_t)(value2));
-
     }
-
   }
-
   return argument2;
-
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_CreateRenderNode
 
@@ -2058,7 +2037,7 @@ int   StaticTextSnapshotData::FindTextA(UPInt start, const char* query, bool bca
         i++)
     {
         if (i >= startidx &&
-            (( (bcaseSensitive && chr == first)) || (!bcaseSensitive && SFtoupper(chr) == SFtoupper(first))))
+            ((bcaseSensitive && chr == first) || (!bcaseSensitive && SFtoupper(chr) == SFtoupper(first))))
         {
             const char* s1 = string;
             const char* s2 = query;
@@ -2605,7 +2584,6 @@ void Scaleform_ArrayData_PushBack_StaticTextRecord();
 void Scaleform_ArrayBase_PushBack_StaticTextRecord(void)
 {
     Scaleform_ArrayData_PushBack_StaticTextRecord();
-    return;
 }
 
 // @f4 0x142300410  Scaleform/kernel/sf_array.h:503
@@ -3339,9 +3317,8 @@ void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(int64_t *self,uint32_t 
 {
   int64_t value1;
   int64_t value3;
-  uint64_t index;
 
-  index = 0;
+  uint64_t index = 0;
   *(uint32_t *)(self + 4) = *color;
   if ((uint64_t)self[1] > 0) {
     value3 = 0;
@@ -3351,11 +3328,10 @@ void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(int64_t *self,uint32_t 
       if (value1 != 0) {
         Scaleform_Render_Text_Highlighter_SetSelectColor((uint64_t)(value1), (uint64_t)(self + 4));
       }
-      index = index + 1;
+      ++index;
       value3 = 0x10 + value3;
     } while (index < (uint64_t)self[1]);
   }
-  return;
 }
 
 // @f4 0x142301470  Scaleform/gfx/GFx_StaticText.cpp:763

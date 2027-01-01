@@ -99,7 +99,7 @@ namespace Scaleform
         SPInt naturalIndex = index;
         SPInt prevIndex = -1;
 
-        while (e->GetCachedHash(pTable->SizeMask) != static_cast<UPInt>(naturalIndex) || !(e->Value == key))
+        while (e->GetCachedHash(pTable->SizeMask) != static_cast<UPInt>(naturalIndex) || e->Value != key)
         {
             prevIndex = index;
             index = e->NextInChain;
@@ -328,7 +328,7 @@ uint64_t Scaleform_MutexImpl_ctor(uint8_t* self, uint64_t pmutex, bool recursive
     ((uint8_t*)(self + 0x8))[0] = recursive;
     *(uint64_t*)(self + 0x18) = pmutex;
     ((uint16_t*)((uint8_t*)(self + 0xc) + 2))[0] = (uint16_t)0x0; ((uint16_t*)(self + 0xc))[0] = (uint16_t)0x0;
-    if ((*(uint8_t*)(self + 0x8) != (uint8_t)0x0)) {
+    if (*(uint8_t*)(self + 0x8) != (uint8_t)0x0) {
         r0 = CreateMutexA(0, 0, 0);
         *(uint64_t*)(self) = r0;
         return (uint64_t)self;
@@ -465,12 +465,10 @@ extern void Scaleform_WaitCondition_ctor(uint64_t);
 
 uint64_t * Scaleform_ThreadList_ctor(uint64_t *self)
 {
-  uint32_t value1;
-
   *self = 0;
   Scaleform_Mutex_ctor((uint64_t)(self + 1), (uint8_t)(1), (uint64_t)(0));
   Scaleform_WaitCondition_ctor((uint64_t)(self + 6));
-  value1 = GetCurrentThreadId();
+  uint32_t value1 = GetCurrentThreadId();
   self[7] = (uint64_t)value1;
   return self;
 }
@@ -735,7 +733,6 @@ void Scaleform_MutexImpl_dtor(layout::MutexImpl* self)
 {
   CloseHandle((void *)(self->hMutexOrSemaphore));
   *reinterpret_cast<uint64_t*>(&self->AreadyLockedAcquire) = reinterpret_cast<uint64_t>(Scaleform_AcquireInterface_vftable);
-  return;
 }
 }   // namespace ns_Scaleform_MutexImpl_dtor
 
@@ -1117,8 +1114,7 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_Thread_CanAcquire(int64_t self)
 {
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + -0x18) + 8)))((uint64_t)(self + -0x18));
-  return;
+                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(self - 0x18) + 8)))((uint64_t)(self - 0x18));
 }
 
 // @f4 0x14203f480  Scaleform/kernel/sf_hash.h:414
@@ -1245,16 +1241,13 @@ extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, 
 void Scaleform_Mutex_DoLock(Mutex* self)
 {
   int *value1;
-  MutexImpl* value2;
-  int value3;
 
-  value2 = self->pImpl;
-  value3 = WaitForSingleObject((void *)(value2->hMutexOrSemaphore), (uint32_t)(0xffffffff));
+  MutexImpl* value2 = self->pImpl;
+  int value3 = WaitForSingleObject((void *)(value2->hMutexOrSemaphore), (uint32_t)(0xffffffff));
   if (value3 == 0) {
     value1 = (int *)((int64_t)value2 + 0xc);
-    *value1 = *value1 + 1;
+    ++*value1;
   }
-  return;
 }
 }   // namespace ns_Scaleform_Mutex_DoLock
 
@@ -1264,13 +1257,10 @@ extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, 
 
 void Scaleform_MutexImpl_DoLock(layout::MutexImpl* self)
 {
-  int value1;
-
-  value1 = WaitForSingleObject((void *)(self->hMutexOrSemaphore), (uint32_t)(0xffffffff));
+  int value1 = WaitForSingleObject((void *)(self->hMutexOrSemaphore), (uint32_t)(0xffffffff));
   if (value1 == 0) {
-    self->LockCount = self->LockCount + 1;
+    ++self->LockCount;
   }
-  return;
 }
 }   // namespace ns_Scaleform_MutexImpl_DoLock
 
@@ -1307,7 +1297,6 @@ void Scaleform_ThreadList_FinishAllThreads();
 void Scaleform_Thread_FinishAllThreads(void)
 {
     Scaleform_ThreadList_FinishAllThreads();
-    return;
 }
 
 // @f4 0x14203f6a0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:772
@@ -2334,14 +2323,11 @@ extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *);
 
 void Scaleform_WaitConditionImpl_ReleaseEvent(WaitConditionImpl* self,EventPoolEntry* pevent)
 {
-  EventPoolEntry* value1;
-
   ResetEvent((void *)(pevent->hEvent));
-  value1 = self->pFreeEventList;
+  EventPoolEntry* value1 = self->pFreeEventList;
   pevent->pPrev = nullptr;
   pevent->pNext = value1;
   self->pFreeEventList = pevent;
-  return;
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent
 
@@ -2866,7 +2852,7 @@ extern void Scaleform_MutexImpl_Unlock(uint64_t, uint64_t);
 
 uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t self)
 {
-  Scaleform_MutexImpl_Unlock((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(self + -0x18));
+  Scaleform_MutexImpl_Unlock((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(self - 0x18));
   return 1;
 }
 

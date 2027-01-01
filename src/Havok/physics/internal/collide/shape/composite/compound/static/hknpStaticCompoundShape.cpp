@@ -54281,64 +54281,34 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ClosestPoints
 
 // @f4 0x141573400  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:671
 void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
-
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t value1 = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[3] = query;
-
   self[1] = value1;
-
   self[2] = queryContext;
-
   self[6] = targetShapeFilterData;
-
   self[5] = targetShapeInfo;
-
   self[7] = collector;
-
   self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
-  return;
-
 }
 
 // @f4 0x141573440  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:671
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
-
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t value1 = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[3] = query;
-
   self[1] = value1;
-
   self[2] = queryContext;
-
   self[6] = targetShapeFilterData;
-
   self[5] = targetShapeInfo;
-
   self[7] = collector;
-
   self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
-  return;
-
 }
 
 // @f4 0x141573480  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:823
@@ -56372,7 +56342,6 @@ extern uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(uint64
 int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(DynamicStorage* self,layout::hkResult* res)
 {
   int value1;
-  unsigned __int64 newNode;
   int *codecRawUlong;
   uint8_t buffer8 [8];
 
@@ -56387,7 +56356,7 @@ int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(DynamicStor
   else {
     res->m_enum = 0;
   }
-  newNode = self->m_firstFree;
+  unsigned __int64 newNode = self->m_firstFree;
   self->m_firstFree = *(int64_t *)((int64_t)(int)newNode * 0x40 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
   return newNode;
 }

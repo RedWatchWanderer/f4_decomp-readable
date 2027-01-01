@@ -35,7 +35,7 @@ namespace hkcdSimdTreeUtils
 
     BufferedQuery::~BufferedQuery()
     {
-        if (!(m_lanes[0][255] == STACK_GUARD))
+        if (m_lanes[0][255] != STACK_GUARD)
         {
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));
@@ -43,7 +43,7 @@ namespace hkcdSimdTreeUtils
             if (hkError::messageError(0xca3f6c0f, assertBuf, "DataStructures\\SimdTree\\hkcdSimdTreeOutOfLine.cpp", 83))
                 __debugbreak();
         }
-        if (!(m_lanes[1][255] == STACK_GUARD))
+        if (m_lanes[1][255] != STACK_GUARD)
         {
             char assertBuf[512];
             hkErrStream ostr(assertBuf, sizeof(assertBuf));

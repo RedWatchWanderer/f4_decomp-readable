@@ -1772,7 +1772,6 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnUnloading(void)
 {
     Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-    return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnUnloading
 
@@ -1783,7 +1782,6 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnUnloading(void)
 {
     Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-    return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnUnloading
 
@@ -1794,7 +1792,6 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
 void Scaleform_GFx_AS3_AvmSprite_OnUnloading(void)
 {
     Scaleform_GFx_AS3_AvmDisplayObj_OnUnloading();
-    return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnUnloading
 
@@ -2015,7 +2012,6 @@ void Scaleform_GFx_LoadQueueEntry_PConstruct(int64_t self,uint32_t type,uint64_t
   *(uint32_t *)(self + 0x20) = 0xffffffff;
   *(uint8_t *)(self + 0x24) = quietOpen;
   *(uint8_t *)(self + 0x25) = 0;
-  return;
 }
 
 // @f4 0x1420bd260  Scaleform/kernel/SF_File.h:214
@@ -2060,7 +2056,6 @@ namespace ns_Scaleform_File_PRead8 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 namespace Scaleform {
-
 class File
 {
 public:
@@ -2076,13 +2071,11 @@ public:
     virtual int unknown048();
     virtual int Read(unsigned char* buffer, int count);
 };
-
 }
 
 unsigned char Scaleform_File_PRead8(Scaleform::File* const object)
 {
-    unsigned char v;
-    v = 0;
+    unsigned char v = 0;
     object->Read(&v, 1);
     return v;
 }
@@ -2092,9 +2085,7 @@ unsigned char Scaleform_File_PRead8(Scaleform::File* const object)
 
 void Scaleform_File_PWrite32(int64_t *self,uint32_t v)
 {
-
   ((Scaleform::File *)self)->Write((const unsigned char *)&v, 4);
-  return;
 }
 
 // @f4 0x1420bdbc0  Scaleform/gfx/as3/abc/as3_abc_type.h:223
@@ -3201,10 +3192,8 @@ extern void Scaleform_ArrayDataDH_Resize_AllocatorDH_POD_328(uint64_t, uint64_t)
 
 uint64_t Scaleform_ArrayBase_Pop_uint64(ArrayBase* self)
 {
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + -8 + static_cast<int64_t>(self->Data.Size) * 8);
-  Scaleform_ArrayDataDH_Resize_AllocatorDH_POD_328((uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + -1));
+  uint64_t value1 = *(uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 8 + static_cast<int64_t>(self->Data.Size) * 8);
+  Scaleform_ArrayDataDH_Resize_AllocatorDH_POD_328((uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) - 1));
   return value1;
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_uint64
@@ -3384,9 +3373,8 @@ void Scaleform_ArrayPagedBase_PopBack(int64_t self)
     value1 = *(int64_t *)(self + 8) - 1;
     Scaleform_GFx_AS3_CallFrame_dtor((uint64_t)((uint64_t)((uint32_t)value1 & 0x3f) * 0x88 +
                   *(int64_t *)(*(int64_t *)(self + 0x20) + (value1 >> 6) * 8)));
-    *(int64_t *)(self + 8) = *(int64_t *)(self + 8) + -1;
+    --*(int64_t *)(self + 8);
   }
-  return;
 }
 
 // @f4 0x1420be890  Scaleform/gfx/as3/as3_gfxvalueimpl.cpp:863
@@ -4653,7 +4641,6 @@ void Scaleform_ArrayData_PushBack_uchar();
 void Scaleform_ArrayBase_PushBack_uchar(void)
 {
     Scaleform_ArrayData_PushBack_uchar();
-    return;
 }
 
 // @f4 0x1420c1340  Scaleform/kernel/sf_array.h:503
@@ -4662,7 +4649,6 @@ void Scaleform_ArrayData_PushBack_fl_sensors();
 void Scaleform_ArrayBase_PushBack_fl_sensors(void)
 {
     Scaleform_ArrayData_PushBack_fl_sensors();
-    return;
 }
 
 // @f4 0x1420c1350  Scaleform/kernel/sf_array.h:503
@@ -4671,7 +4657,6 @@ void Scaleform_ArrayData_PushBack_fl_external();
 void Scaleform_ArrayBase_PushBack_fl_external(void)
 {
     Scaleform_ArrayData_PushBack_fl_external();
-    return;
 }
 
 // @f4 0x1420c1360  Scaleform/kernel/sf_array.h:503
@@ -4719,7 +4704,6 @@ void Scaleform_ArrayData_PushBack_GlobalObject();
 void Scaleform_ArrayBase_PushBack_GlobalObject(void)
 {
     Scaleform_ArrayData_PushBack_GlobalObject();
-    return;
 }
 
 // @f4 0x1420c1380  Scaleform/kernel/sf_array.h:503
@@ -4876,19 +4860,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Button(uint64_t, uint64_t,
 void Scaleform_ArrayBase_PushBack_Button(ArrayBase* self,CharToRec* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Button((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + -0x10 + static_cast<int64_t>(self->Data.Size) * 0x10);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x10 + static_cast<int64_t>(self->Data.Size) * 0x10);
+  if (value2 != nullptr) {
     if (val->Char.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Char.pObject) + 8);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = reinterpret_cast<int64_t>(val->Char.pObject);
     value2[1] = reinterpret_cast<int64_t>(val->Record);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Button
 
@@ -4946,7 +4928,7 @@ void Scaleform_ArrayBase_PushBack_SlotContainerType(ArrayBase* self,layout::Slot
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_SlotContainerType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
   int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x38 + static_cast<int64_t>(self->Data.Size) * 0x38);
-  if (value2 != (int64_t *)0x0) {
+  if (value2 != nullptr) {
     if (val->Key.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Key.pObject) + 0x18);
       ++*value1;
@@ -4968,20 +4950,18 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Slots(uint64_t, uint64_t, 
 void Scaleform_ArrayBase_PushBack_Slots(ArrayBase* self,layout::Slots_Pair* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Slots((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + -0x38 + static_cast<int64_t>(self->Data.Size) * 0x38);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x38 + static_cast<int64_t>(self->Data.Size) * 0x38);
+  if (value2 != nullptr) {
     if (val->Key.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Key.pObject) + 0x18);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = reinterpret_cast<int64_t>(val->Key.pObject);
     value2[1] = val->Prev;
     Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((uint64_t)(value2 + 2), (uint64_t)(&val->Value));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Slots
 
@@ -4994,19 +4974,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_
 
 void Scaleform_ArrayBase_PushBack_ArrayData_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorGH(ArrayBase* self,int64_t *val)
 {
-  int64_t *value1;
   int64_t value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorGH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = *val;
     *value1 = value2;
     if (value2 != 0) {
       *(uint32_t *)(value2 + 0x20) = *(int *)(value2 + 0x20) + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ArrayData_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorGH
 
@@ -5020,19 +4998,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(uint64_t,
 
 void Scaleform_ArrayBase_PushBack_ASStringNode_340(ArrayBase* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_ASStringNode* val)
 {
-  int64_t *value1;
   layout::ASStringNode* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
-      value2->RefCount = value2->RefCount + 1;
+      ++value2->RefCount;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ASStringNode_340
 
@@ -5045,19 +5021,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_
 
 void Scaleform_ArrayBase_PushBack_ArrayData_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorLH(ArrayBase* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace* val)
 {
-  int64_t *value1;
   layout::AS3_Instances_fl_Namespace* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorLH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ArrayData_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorLH
 
@@ -5071,19 +5045,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ClassTraits_Traits_340(uin
 
 void Scaleform_ArrayBase_PushBack_ClassTraits_Traits_340(ArrayBase* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits* val)
 {
-  int64_t *value1;
   layout::ClassTraits_Traits* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_ClassTraits_Traits_340((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ClassTraits_Traits_340
 
@@ -5098,19 +5070,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_VMAbcFile_AllocatorGH
 
 void Scaleform_ArrayBase_PushBack_SPtr_VMAbcFile_AllocatorGH(ArrayBase* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile* val)
 {
-  int64_t *value1;
   VMAbcFile* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_VMAbcFile_AllocatorGH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_SPtr_VMAbcFile_AllocatorGH
 
@@ -5125,19 +5095,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile(uint64_
 
 void Scaleform_ArrayBase_PushBack_AS3_SPtr_VMAbcFile(ArrayBase* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile* val)
 {
-  int64_t *value1;
   VMAbcFile* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_AS3_SPtr_VMAbcFile
 
@@ -5152,19 +5120,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_340(uint64_t, ui
 
 void Scaleform_ArrayBase_PushBack_VMAbcFile_340(ArrayBase* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile* val)
 {
-  int64_t *value1;
   VMAbcFile* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_340((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_VMAbcFile_340
 
@@ -5176,19 +5142,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(uint64_t, uint
 
 void Scaleform_ArrayBase_PushBack_VMAppDomain(ArrayBase* self,layout::AS3_SPtr_VMAppDomain* val)
 {
-  int64_t *value1;
   layout::AS3_VMAppDomain* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_VMAppDomain
 
@@ -5203,19 +5167,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML(uint
 
 void Scaleform_ArrayBase_PushBack_SPtr_Instances_fl_XML(ArrayBase* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML* val)
 {
-  int64_t *value1;
   XML* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Instances_fl_XML
 
@@ -5228,19 +5190,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject(uint64_t, ui
 
 void Scaleform_ArrayBase_PushBack_WeakPtr(ArrayBase* self,layout::WeakPtr_DisplayObject* val)
 {
-  uint64_t *value1;
   layout::WeakPtrProxy* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pProxy.pObject;
     if (value2 != 0) {
-      value2->RefCount = value2->RefCount + 1;
+      ++value2->RefCount;
     }
     *value1 = reinterpret_cast<uint64_t>(val->pProxy.pObject);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_WeakPtr
 
@@ -5255,14 +5215,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname(uint64_t, uint64
 
 void Scaleform_ArrayBase_PushBack_Multiname(ArrayBase* self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->Data.Data) + -0x30 + self->Data.Size * 0x30;
+  int64_t value1 = reinterpret_cast<int64_t>(self->Data.Data) - 0x30 + self->Data.Size * 0x30;
   if (value1 != 0) {
     Scaleform_GFx_AS3_Multiname_ctor_AS3_All((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Multiname
 
@@ -5277,8 +5234,7 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH(uint64_t
 void Scaleform_ArrayBase_PushBack_Value_AllocatorGH(ArrayBase* self,uint64_t val)
 {
   Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data.Data) + -0x20 + static_cast<int64_t>(self->Data.Size) * 0x20), (uint64_t)(val));
-  return;
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data.Data) - 0x20 + static_cast<int64_t>(self->Data.Size) * 0x20), (uint64_t)(val));
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Value_AllocatorGH
 
@@ -5293,8 +5249,7 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_Value(uint64_t, uint64
 void Scaleform_ArrayBase_PushBack_AS3_Value(ArrayBase* self,uint64_t val)
 {
   Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_Value((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data.Data) + -0x20 + static_cast<int64_t>(self->Data.Size) * 0x20), (uint64_t)(val));
-  return;
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data.Data) - 0x20 + static_cast<int64_t>(self->Data.Size) * 0x20), (uint64_t)(val));
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_AS3_Value
 
@@ -5309,14 +5264,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH_CPP(uint
 
 void Scaleform_ArrayBase_PushBack_Value_AllocatorGH_CPP(ArrayBase* self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH_CPP((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->Data.Data) + -0x20 + self->Data.Size * 0x20;
+  int64_t value1 = reinterpret_cast<int64_t>(self->Data.Data) - 0x20 + self->Data.Size * 0x20;
   if (value1 != 0) {
     Scaleform_GFx_Value_ctor_HUDCompassMarker((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Value_AllocatorGH_CPP
 
@@ -5327,18 +5279,16 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_Allocato
 void Scaleform_ArrayBase_PushBack_InteractiveObject_327(int64_t *self,int64_t *val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_AllocatorDH_327((uint64_t)(self), (uint64_t)(self[3]), (uint64_t)(self[1] + 1));
-  value2 = (int64_t *)(*self + (self[1] + -1) * 8);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(*self + (self[1] - 1) * 8);
+  if (value2 != nullptr) {
     if (*val != 0) {
       value1 = (int *)(*val + 8);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = *val;
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_InteractiveObject_327
 
@@ -5349,8 +5299,7 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(uint64_t
 void Scaleform_ArrayBase_PushBack_Value_AllocatorDH(layout::ArrayBase_ArrayDataDH_Value* self,uint64_t val)
 {
   Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self->Data.pHeap), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data.Data) + -0x20 + static_cast<int64_t>(self->Data.Size) * 0x20), (uint64_t)(val));
-  return;
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data.Data) - 0x20 + static_cast<int64_t>(self->Data.Size) * 0x20), (uint64_t)(val));
 }
 
 // @f4 0x1420c1bb0  Scaleform/kernel/sf_array.h:503
@@ -5838,19 +5787,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Button(uint64_t, uint64_t,
 void Scaleform_ArrayData_PushBack_Button(Scaleform_ArrayData* self,CharToRec* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Button((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + -0x10 + static_cast<int64_t>(self->Size) * 0x10);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x10 + static_cast<int64_t>(self->Size) * 0x10);
+  if (value2 != nullptr) {
     if (val->Char.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Char.pObject) + 8);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = reinterpret_cast<int64_t>(val->Char.pObject);
     value2[1] = reinterpret_cast<int64_t>(val->Record);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Button
 
@@ -5864,20 +5811,18 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SlotContainerType(uint64_t
 void Scaleform_ArrayData_PushBack_SlotContainerType(Scaleform_ArrayData* self,layout::SlotContainerType_Pair* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_SlotContainerType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + -0x38 + static_cast<int64_t>(self->Size) * 0x38);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x38 + static_cast<int64_t>(self->Size) * 0x38);
+  if (value2 != nullptr) {
     if (val->Key.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Key.pObject) + 0x18);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = reinterpret_cast<int64_t>(val->Key.pObject);
     value2[1] = val->Prev;
     Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All((uint64_t)(value2 + 2), (uint64_t)(&val->Value));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_SlotContainerType
 
@@ -5892,7 +5837,7 @@ void Scaleform_ArrayData_PushBack_Slots(layout::ArrayData_Pair* self,layout::Slo
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Slots((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
   int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x38 + static_cast<int64_t>(self->Size) * 0x38);
-  if (value2 != (int64_t *)0x0) {
+  if (value2 != nullptr) {
     if (val->Key.pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->Key.pObject) + 0x18);
       ++*value1;
@@ -5912,19 +5857,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_
 
 void Scaleform_ArrayData_PushBack_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorGH(ArrayData* self,int64_t *val)
 {
-  int64_t *value1;
   int64_t value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorGH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = *val;
     *value1 = value2;
     if (value2 != 0) {
       *(uint32_t *)(value2 + 0x20) = *(int *)(value2 + 0x20) + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorGH
 
@@ -5937,19 +5880,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340(uint64_t,
 
 void Scaleform_ArrayData_PushBack_ASStringNode(ArrayData* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_ASStringNode* val)
 {
-  int64_t *value1;
   layout::ASStringNode* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_340((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
-      value2->RefCount = value2->RefCount + 1;
+      ++value2->RefCount;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ASStringNode
 
@@ -5961,19 +5902,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_
 
 void Scaleform_ArrayData_PushBack_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorLH(layout::ArrayData_Namespace* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace* val)
 {
-  int64_t *value1;
   layout::AS3_Instances_fl_Namespace* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorLH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_GFx_AS3_SPtr_Instances_fl_Namespace_AllocatorLH
 
@@ -5986,19 +5925,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ClassTraits_Traits_340(uin
 
 void Scaleform_ArrayData_PushBack_ClassTraits_Traits_340(ArrayData* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits* val)
 {
-  int64_t *value1;
   layout::ClassTraits_Traits* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_ClassTraits_Traits_340((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ClassTraits_Traits_340
 
@@ -6012,19 +5949,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_VMAbcFile_AllocatorGH
 
 void Scaleform_ArrayData_PushBack_SPtr_VMAbcFile_AllocatorGH(ArrayData* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile* val)
 {
-  int64_t *value1;
   VMAbcFile* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_VMAbcFile_AllocatorGH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_SPtr_VMAbcFile_AllocatorGH
 
@@ -6038,19 +5973,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile(uint64_
 
 void Scaleform_ArrayData_PushBack_AS3_SPtr_VMAbcFile(ArrayData* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile* val)
 {
-  int64_t *value1;
   VMAbcFile* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_SPtr_VMAbcFile((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_AS3_SPtr_VMAbcFile
 
@@ -6064,19 +5997,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_340(uint64_t, ui
 
 void Scaleform_ArrayData_PushBack_VMAbcFile_340(ArrayData* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile* val)
 {
-  int64_t *value1;
   VMAbcFile* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_340((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_VMAbcFile_340
 
@@ -6086,19 +6017,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(uint64_t, uint
 
 void Scaleform_ArrayData_PushBack_VMAppDomain(layout::ArrayData_VMAppDomain* self,layout::AS3_SPtr_VMAppDomain* val)
 {
-  int64_t *value1;
   layout::AS3_VMAppDomain* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_VMAppDomain
 
@@ -6112,19 +6041,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML(uint
 
 void Scaleform_ArrayData_PushBack_XML(ArrayData* self,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML* val)
 {
-  int64_t *value1;
   XML* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pObject;
     *value1 = reinterpret_cast<int64_t>(value2);
     if (value2 != 0) {
       value2->RefCount = value2->RefCount + 1U & 0x8fbfffff;
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_XML
 
@@ -6136,19 +6063,17 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject(uint64_t, ui
 
 void Scaleform_ArrayData_PushBack_WeakPtr(ArrayData* self,layout::WeakPtr_DisplayObject* val)
 {
-  uint64_t *value1;
   layout::WeakPtrProxy* value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayObject((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value1 != nullptr) {
     value2 = val->pProxy.pObject;
     if (value2 != 0) {
-      value2->RefCount = value2->RefCount + 1;
+      ++value2->RefCount;
     }
     *value1 = reinterpret_cast<uint64_t>(val->pProxy.pObject);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_WeakPtr
 
@@ -6239,14 +6164,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname(uint64_t, uint64
 
 void Scaleform_ArrayData_PushBack_Multiname(Scaleform_ArrayData* self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->Data) + -0x30 + self->Size * 0x30;
+  int64_t value1 = reinterpret_cast<int64_t>(self->Data) - 0x30 + self->Size * 0x30;
   if (value1 != 0) {
     Scaleform_GFx_AS3_Multiname_ctor_AS3_All((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_AS3_Multiname
 
@@ -6260,8 +6182,7 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH(uint64_t
 void Scaleform_ArrayData_PushBack_Value_AllocatorGH(Scaleform_ArrayData* self,uint64_t val)
 {
   Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) + -0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
-  return;
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) - 0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Value_AllocatorGH
 
@@ -6275,8 +6196,7 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_Value(uint64_t, uint64
 void Scaleform_ArrayData_PushBack_AS3_Value(Scaleform_ArrayData* self,uint64_t val)
 {
   Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_Value((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) + -0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
-  return;
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) - 0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_AS3_Value
 
@@ -6290,8 +6210,7 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_331(uint64_t, uint64
 void Scaleform_ArrayData_PushBack_Value_331(Scaleform_ArrayData* self,uint64_t val)
 {
   Scaleform_ArrayDataBase_ResizeNoConstruct_Value_331((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) + -0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
-  return;
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) - 0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Value_331
 
@@ -6305,14 +6224,11 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH_CPP(uint
 
 void Scaleform_ArrayData_PushBack_Value_AllocatorGH_CPP(Scaleform_ArrayData* self,uint64_t val)
 {
-  int64_t value1;
-
   Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorGH_CPP((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value1 = reinterpret_cast<int64_t>(self->Data) + -0x20 + self->Size * 0x20;
+  int64_t value1 = reinterpret_cast<int64_t>(self->Data) - 0x20 + self->Size * 0x20;
   if (value1 != 0) {
     Scaleform_GFx_Value_ctor_HUDCompassMarker((uint64_t)(value1), (uint64_t)(val));
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Value_AllocatorGH_CPP
 
@@ -6436,18 +6352,16 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_Allocato
 void Scaleform_ArrayDataDH_PushBack_InteractiveObject(int64_t *self,int64_t *val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_AllocatorDH_327((uint64_t)(self), (uint64_t)(self[3]), (uint64_t)(self[1] + 1));
-  value2 = (int64_t *)(*self + (self[1] + -1) * 8);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(*self + (self[1] - 1) * 8);
+  if (value2 != nullptr) {
     if (*val != 0) {
       value1 = (int *)(*val + 8);
-      *value1 = *value1 + 1;
+      ++*value1;
     }
     *value2 = *val;
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_InteractiveObject
 
@@ -6459,8 +6373,7 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(uint64_t
 void Scaleform_ArrayDataDH_PushBack_AS3_Value(layout::ArrayDataDH_Value* self,uint64_t val)
 {
   Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self->pHeap), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) + -0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
-  return;
+  Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct((uint64_t)(reinterpret_cast<int64_t>(self->Data) - 0x20 + static_cast<int64_t>(self->Size) * 0x20), (uint64_t)(val));
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_AS3_All
 
@@ -8032,7 +7945,7 @@ namespace Scaleform
 int Scaleform_GFx_AS3_SocketBuffer_Read(int64_t self,uint64_t pbufer,int numBytes)
 {
   memcpy((void *)(pbufer), (const void *)((int64_t)*(int *)(self + 0x28) + *(int64_t *)(self + 0x10)), (size_t)((int64_t)numBytes));
-  *(int *)(self + 0x28) = *(int *)(self + 0x28) + numBytes;
+  *(int *)(self + 0x28) += numBytes;
   return numBytes;
 }
 
@@ -9265,7 +9178,6 @@ namespace ns_Scaleform_File_ReadUByte {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 namespace Scaleform {
-
 class File
 {
 public:
@@ -9281,13 +9193,11 @@ public:
     virtual int unknown048();
     virtual int Read(unsigned char* buffer, int count);
 };
-
 }
 
 unsigned char Scaleform_File_ReadUByte(Scaleform::File* const object)
 {
-    unsigned char v;
-    v = 0;
+    unsigned char v = 0;
     object->Read(&v, 1);
     return v;
 }
@@ -9562,10 +9472,9 @@ void Scaleform_GFx_AS3_VM_RegisterClassTraits_AS3_All(void* unused, Scaleform_GF
 {
     Traits* holder = source->ITraits;
     void* nested = holder->Ns;
-    void* local;
     RefObject* output;
     void* result = holder->GetName((void**)&output);
-    local = source;
+    void* local = source;
     Scaleform_GFx_AS3_MultinameHash_Add(&target->unk30, result, nested, &local);
     releaseObject(output);
 }
@@ -9576,11 +9485,8 @@ extern void Scaleform_GFx_AS3_MultinameHash_Add(uint64_t, uint64_t, uint64_t, ui
 
 void Scaleform_GFx_AS3_VM_RegisterClassTraits_ASString(uint64_t self,uint64_t name,uint64_t ns,uint64_t ctr, int64_t appDomain)
 {
-  uint64_t home20;
-
-  home20 = ctr;
+  uint64_t home20 = ctr;
   Scaleform_GFx_AS3_MultinameHash_Add((uint64_t)(appDomain + 0x30), (uint64_t)(name), (uint64_t)(ns), (uint64_t)(&home20));
-  return;
 }
 
 // @f4 0x1420c4e10  Scaleform/gfx/as3/as3_vm.h:1652
@@ -10299,7 +10205,6 @@ void Scaleform_GFx_AS3_RefCountCollector_328_ReinsertToList(RefCountCollector* s
     *(int64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self->pLastPtr) + 0x10) + 0x18) = pchild;
     *(int64_t *)(reinterpret_cast<int64_t>(self->pLastPtr) + 0x10) = pchild;
   }
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_ReinsertToList
 
@@ -13072,20 +12977,16 @@ extern void Scaleform_GFx_AS3_RefCountCollector_328_RemoveFromRoots(uint64_t, ui
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseCall(uint64_t prcc,int64_t *pchild)
 {
-  int *value1;
-  int64_t value2;
-
-  value2 = *pchild;
-  value1 = (int *)(value2 + 0x20);
-  *value1 = *value1 + -1;
+  int64_t value2 = *pchild;
+  int *value1 = (int *)(value2 + 0x20);
+  --*value1;
   if ((*(uint32_t *)(value2 + 0x20) & 0x3fffff) == 0) {
     Scaleform_GFx_AS3_RefCountCollector_328_RemoveFromRoots((uint64_t)(prcc), (uint64_t)(*pchild));
-    *(uint32_t *)(*pchild + 0x20) = *(uint32_t *)(*pchild + 0x20) | 0x800000;
+    *(uint32_t *)(*pchild + 0x20) |= 0x800000;
     Scaleform_GFx_AS3_RefCountCollector_328_AddToList((uint64_t)(prcc), (uint64_t)(*pchild));
     return;
   }
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(*pchild));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseCall
 
@@ -13587,7 +13488,7 @@ void ValueRegisterFile::ReleaseReserved(unsigned short n)
     for (unsigned short slot = 0; slot < n; ++slot)
         pRF[slot].~Value();
 
-    ReservedNum = ReservedNum - n;
+    ReservedNum -= n;
     pRF -= pCurrentPage->PopSize();
 
     if (ReservedNum == 0 && pCurrentPage->pPrev)
@@ -13607,7 +13508,6 @@ void ValueRegisterFile::ReleaseReserved(unsigned short n)
         pRF = pCurrentPage->pCurrent;
     }
 }
-
 }
 }
 }
@@ -14144,11 +14044,11 @@ void memmove_2(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayBase_RemoveAt_InteractiveObject_323(ArrayBase* self, uint64_t index)
 {
-    if ((self->Data.Size == (uint64_t)1)) {
+    if (self->Data.Size == (uint64_t)1) {
         Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_323(reinterpret_cast<uint8_t*>(self), self, (uint64_t)0);
         return;
     } else {
-        if ((*(uint64_t*)(((uint8_t*)(uint8_t*)self->Data.Data + index * 8)) != (uint64_t)0)) {
+        if (*(uint64_t*)(((uint8_t*)(uint8_t*)self->Data.Data + index * 8)) != (uint64_t)0) {
             Scaleform_RefCountNTSImpl_Release((uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)self->Data.Data + index * 8)));
         }
         memmove_2((reinterpret_cast<uint64_t>(self->Data.Data) + (index * (uint64_t)8)), ((reinterpret_cast<uint64_t>(self->Data.Data) + (index * (uint64_t)8)) + (uint64_t)8), (((self->Data.Size - index) * (uint64_t)8) + 0xfffffffffffffff8ull));
@@ -14172,17 +14072,17 @@ void Scaleform_ArrayBase_RemoveAt_VMAppDomain(ArrayBase* self, uint64_t index)
 {
     layout::AS3_SPtr_VMAppDomain* t0;
     uint64_t t1;
-    if ((self->Data.Size == (uint64_t)1)) {
+    if (self->Data.Size == (uint64_t)1) {
         Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(reinterpret_cast<uint8_t*>(self), self, (uint64_t)0);
         return;
     } else {
         t0 = self->Data.Data;
         t1 = *(uint64_t*)(((uint8_t*)(uint8_t*)t0 + index * 8));
-        if ((t1 != (uint64_t)0)) {
-            if (((uint8_t)((uint8_t)t1 & (uint8_t)0x1) != (uint8_t)0x0)) {
+        if (t1 != (uint64_t)0) {
+            if ((uint8_t)((uint8_t)t1 & (uint8_t)0x1) != (uint8_t)0x0) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (index * (uint64_t)8))) = (t1 + 0xffffffffffffffffull);
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x20) & 0x3fffff) != 0)) {
+                if ((*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x20) & 0x3fffff) != 0) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t1);
                 }
@@ -14680,9 +14580,7 @@ extern void Scaleform_GFx_AS3_MultinameHash_RemoveValue(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_VMAppDomain_RemoveClassTraitValue(int64_t self,uint64_t val)
 {
-
   Scaleform_GFx_AS3_MultinameHash_RemoveValue((uint64_t)(self + 0x30), (uint64_t)(&val));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VMAppDomain_RemoveClassTraitValue
 
@@ -14708,9 +14606,8 @@ void Scaleform_GFx_AS3_MultinameHash_RemoveValue(void*, void*);
 
 void VMFile::RemoveClassTraitValue(void* val)
 {
-    void* tmp;
     Object2* value = AppDomain;
-    tmp = val;
+    void* tmp = val;
     Scaleform_GFx_AS3_MultinameHash_RemoveValue(&value->m30, &tmp);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VMFile_RemoveClassTraitValue
@@ -14865,7 +14762,6 @@ __int64 Scaleform_GFx_AS3_EventChains_FindObjectIndexInChain(__int64, __int64, _
 
 void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int64 value2)
 {
-    __int64 ptr;
     __int64 value3;
     __int64 value4;
     __int64 value5;
@@ -14882,7 +14778,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int
     __int64 ptr6;
     __int64 ptr7;
     __int64 ptr8;
-    ptr = *(__int64*)obj;
+    __int64 ptr = *(__int64*)obj;
     if (ptr != 0) {
         value3 = *(__int64*)(ptr + 8);
         value4 = evtId & value3;
@@ -20593,9 +20489,7 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AutoPtr_Reset_Accelerometer(AutoPtr* self,uint64_t *p,char owner)
 {
-  Scaleform_ArrayLH* value1;
-
-  value1 = self->pObject;
+  Scaleform_ArrayLH* value1 = self->pObject;
   if (reinterpret_cast<uint64_t*>(value1) != p) {
     if ((value1 != 0) && ((char)reinterpret_cast<int64_t*>(self)[1] != '\0')) {
       self->Owner = false;
@@ -20604,13 +20498,12 @@ void Scaleform_AutoPtr_Reset_Accelerometer(AutoPtr* self,uint64_t *p,char owner)
     }
     self->pObject = reinterpret_cast<Scaleform_ArrayLH*>(p);
   }
-  if ((p == (uint64_t *)0x0) || (owner == '\0')) {
+  if ((p == nullptr) || (owner == '\0')) {
     self->Owner = false;
   }
   else {
     self->Owner = true;
   }
-  return;
 }
 }   // namespace ns_Scaleform_AutoPtr_Reset_Accelerometer
 
@@ -20625,9 +20518,7 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AutoPtr_Reset_fl_external(AutoPtr* self,uint64_t *p,char owner)
 {
-  Scaleform_ArrayLH* value1;
-
-  value1 = self->pObject;
+  Scaleform_ArrayLH* value1 = self->pObject;
   if (reinterpret_cast<uint64_t*>(value1) != p) {
     if ((value1 != 0) && ((char)reinterpret_cast<int64_t*>(self)[1] != '\0')) {
       self->Owner = false;
@@ -20636,13 +20527,12 @@ void Scaleform_AutoPtr_Reset_fl_external(AutoPtr* self,uint64_t *p,char owner)
     }
     self->pObject = reinterpret_cast<Scaleform_ArrayLH*>(p);
   }
-  if ((p == (uint64_t *)0x0) || (owner == '\0')) {
+  if ((p == nullptr) || (owner == '\0')) {
     self->Owner = false;
   }
   else {
     self->Owner = true;
   }
-  return;
 }
 }   // namespace ns_Scaleform_AutoPtr_Reset_fl_external
 
@@ -20657,9 +20547,7 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AutoPtr_Reset_Geolocation(AutoPtr* self,uint64_t *p,char owner)
 {
-  Scaleform_ArrayLH* value1;
-
-  value1 = self->pObject;
+  Scaleform_ArrayLH* value1 = self->pObject;
   if (reinterpret_cast<uint64_t*>(value1) != p) {
     if ((value1 != 0) && ((char)reinterpret_cast<int64_t*>(self)[1] != '\0')) {
       self->Owner = false;
@@ -20668,13 +20556,12 @@ void Scaleform_AutoPtr_Reset_Geolocation(AutoPtr* self,uint64_t *p,char owner)
     }
     self->pObject = reinterpret_cast<Scaleform_ArrayLH*>(p);
   }
-  if ((p == (uint64_t *)0x0) || (owner == '\0')) {
+  if ((p == nullptr) || (owner == '\0')) {
     self->Owner = false;
   }
   else {
     self->Owner = true;
   }
-  return;
 }
 }   // namespace ns_Scaleform_AutoPtr_Reset_Geolocation
 
@@ -20685,9 +20572,7 @@ extern void Scaleform_ArrayDataBase_dtor_DisplayObject(uint64_t);
 
 void Scaleform_AutoPtr_Reset_WeakPtr(layout::AutoPtr_ArrayLH_WeakPtr_DisplayObject* self,int64_t p,char owner)
 {
-  layout::ArrayLH_WeakPtr_DisplayObject* value1;
-
-  value1 = self->pObject;
+  layout::ArrayLH_WeakPtr_DisplayObject* value1 = self->pObject;
   if (reinterpret_cast<int64_t>(value1) != p) {
     if ((value1 != 0) && ((char)reinterpret_cast<int64_t*>(self)[1] != '\0')) {
       self->Owner = false;
@@ -20702,7 +20587,6 @@ void Scaleform_AutoPtr_Reset_WeakPtr(layout::AutoPtr_ArrayLH_WeakPtr_DisplayObje
   else {
     self->Owner = true;
   }
-  return;
 }
 }   // namespace ns_Scaleform_AutoPtr_Reset_WeakPtr
 
@@ -20950,7 +20834,6 @@ void Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Reset(int64_t self,int64_t *h
   Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_Collect();
   ((Scaleform::MemoryHeap *)heap)->SetLimit((uint64_t)(0x20000));
   *(int64_t *)(self + 0x28) = heap[0xc];
-  return;
 }
 
 // @f4 0x1420c9d20  Scaleform/kernel/sf_array.h:458
@@ -21683,12 +21566,11 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo(uint8_t *, void*, uint
 
 void Scaleform_ArrayData_Resize_MethodInfo(layout::ArrayData_MethodInfo_AllocatorLH_MethodInfo* self,uint64_t newSize)
 {
-    uint64_t v1;
     uint64_t *v2;
     int64_t v3;
     uint64_t *v4;
 
-    v1 = self->Size;
+    uint64_t v1 = self->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo(reinterpret_cast<uint8_t*>(self),self,newSize);
     if (newSize > v1) {
         v4 = (uint64_t *)(v1 * 0x38 + reinterpret_cast<int64_t>(self->Data));
@@ -21696,7 +21578,7 @@ void Scaleform_ArrayData_Resize_MethodInfo(layout::ArrayData_MethodInfo_Allocato
         if (v3 != 0) {
             v2 = v4 + 3;
             do {
-                if (v4 != (uint64_t *)0x0) {
+                if (v4 != nullptr) {
                     *v4 = 0;
                     v2[-2] = 0;
                     v2[-1] = 0;
@@ -21705,13 +21587,12 @@ void Scaleform_ArrayData_Resize_MethodInfo(layout::ArrayData_MethodInfo_Allocato
                     v2[2] = 0;
                     v2[3] = 0;
                 }
-                v4 = v4 + 7;
-                v2 = v2 + 7;
-                v3 = v3 + -1;
+                v4 += 7;
+                v2 += 7;
+                --v3;
             } while (v3 != 0);
         }
     }
-    return;
 }
 
 // @f4 0x1420ca430  Scaleform/kernel/sf_array.h:234
@@ -22059,26 +21940,24 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(uint8_t *, uint8_t *
 void Scaleform_ArrayDataCC_Resize(uint8_t *self,uint64_t newSize)
 {
     int *v1;
-    uint64_t v2;
     int64_t v3;
     int64_t *v4;
     int64_t v5;
 
-    v2 = *(uint64_t *)(self + 8);
+    uint64_t v2 = *(uint64_t *)(self + 8);
     Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(self,self,newSize);
     if (newSize > v2) {
         v4 = (int64_t *)(*(int64_t *)self + v2 * 8);
-        for (v5 = newSize - v2; v5 != 0; v5 = v5 + -1) {
-            if (v4 != (int64_t *)0x0) {
+        for (v5 = newSize - v2; v5 != 0; v5 = v5 - 1) {
+            if (v4 != nullptr) {
                 v3 = *(int64_t *)(self + 0x18);
                 *v4 = v3;
                 v1 = (int *)(v3 + 0x18);
-                *v1 = *v1 + 1;
+                ++*v1;
             }
-            v4 = v4 + 1;
+            ++v4;
         }
     }
-    return;
 }
 }   // namespace ns_Scaleform_ArrayDataCC_Resize
 
@@ -25577,18 +25456,16 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_GetClassTraits(int64_t a
 int64_t Scaleform_GFx_AS3_VM_Resolve2ClassTraits_ASString(int64_t self,uint64_t name,uint64_t ns,int64_t appDomain)
 {
   int64_t *pl1;
-  int64_t classTraits;
-  int64_t h20;
   void *domainPtr = *(void **)(appDomain + 0x28);
 
-  if ((((domainPtr != 0) && (pl1 = (int64_t *)Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString(domainPtr), pl1 != (int64_t *)0x0)) || (pl1 = (int64_t *)Scaleform_GFx_AS3_MultinameHash_Get_ASString((int64_t *)(appDomain + 0x30),(uint64_t *)(name),ns), pl1 != (int64_t *)0x0 )) && (*pl1)) {
+  if ((((domainPtr != 0) && (pl1 = (int64_t *)Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString(domainPtr), pl1 != nullptr)) || (pl1 = (int64_t *)Scaleform_GFx_AS3_MultinameHash_Get_ASString((int64_t *)(appDomain + 0x30),(uint64_t *)(name),ns), pl1 != nullptr )) && (*pl1)) {
     return *pl1;
   }
-  classTraits = Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_GetClassTraits(*(uint64_t *)(0x290 + self),(uint64_t *)(name),ns);
+  int64_t classTraits = Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_GetClassTraits(*(uint64_t *)(0x290 + self),(uint64_t *)(name),ns);
   if (!classTraits) {
     return classTraits;
   }
-  h20 = classTraits;
+  int64_t h20 = classTraits;
   Scaleform_GFx_AS3_MultinameHash_Add(*(int64_t *)(0x198 + self) + 0x30,name,ns,(uint64_t)(&h20));
   return classTraits;
 }
@@ -26105,6 +25982,5 @@ void Context::Scaleform_Hash_Set_MovieImpl(Node** keyPtr, uint64_t* valuePtr)
 
 fail:
     Scaleform_HashSetBase_add_HashNode_GFx_ASString_AS3_All_2(self, self, &e, hash);
-    return;
 }
 }   // namespace ns_Scaleform_Hash_Set_MovieImpl

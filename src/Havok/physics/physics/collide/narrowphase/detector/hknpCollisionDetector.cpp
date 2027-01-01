@@ -485,7 +485,6 @@ void hknpCollisionCacheUtils_getLeafShapeKeys(hknpCollisionCache* cache,uint32_t
   if (static_cast<char>(cache->m_type.m_storage) == '\x02') {
     *shapeKeyA = cache->m_bodyA.m_value;
   }
-  return;
 }
 }   // namespace ns_hknpCollisionCacheUtils_getLeafShapeKeys
 
@@ -730,7 +729,6 @@ void hkBlockStreamBase_Consumer_setToRange();
 void hkBlockStream_Consumer_setToRange(void)
 {
     hkBlockStreamBase_Consumer_setToRange();
-    return;
 }
 
 // @f4 0x14176c160  Havok/common/base/container/blockstream/hkblockstream.inl:69

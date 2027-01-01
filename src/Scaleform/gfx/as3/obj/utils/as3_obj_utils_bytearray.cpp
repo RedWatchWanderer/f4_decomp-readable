@@ -3325,7 +3325,7 @@ extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor();
-  self[0xe] = self[0xe] | 1;
+  self[0xe] |= 1;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_vftable);
   return self;
 }
@@ -3455,7 +3455,7 @@ extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor();
-  self[0xe] = self[0xe] | 1;
+  self[0xe] |= 1;
   *(uint32_t *)(self + 0xf) = 10;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_vftable);
   return self;
@@ -4675,7 +4675,7 @@ Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_Value_HashFunctor(Sc
 {
     if (((int)(apArg1->Second_Flags & 0x1f)) > 9)
     {
-        if ((((uint8_t)(apArg1->Second_Flags >> 9) & 1)) != 0)
+        if (((uint8_t)(apArg1->Second_Flags >> 9) & 1) != 0)
         {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(&apArg1->Second_Flags);
         }
@@ -4686,7 +4686,7 @@ Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_Value_HashFunctor(Sc
     }
     if (((int)(apArg1->First_Flags & 0x1f)) > 9)
     {
-        if ((((uint8_t)(apArg1->First_Flags >> 9) & 1)) != 0)
+        if (((uint8_t)(apArg1->First_Flags >> 9) & 1) != 0)
         {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(apArg1);
         }
@@ -4900,7 +4900,7 @@ void* DictionaryClassTraits_ScalarDeletingDestructor(Scaleform_GFx_AS3_ClassTrai
             if ((self->ITraits->RefCount & 0x3fffff) != 0)
             {
                 void* value2 = self->ITraits;
-                self->ITraits->RefCount = self->ITraits->RefCount - 1;
+                --self->ITraits->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, flags);
             }
         }
@@ -5032,7 +5032,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_scalar_deleting_dtor(Endian*
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
                 void* value2 = apArg1->ITraits;
-                apArg1->ITraits->RefCount = apArg1->ITraits->RefCount - 1;
+                --apArg1->ITraits->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
             }
         }
@@ -5376,7 +5376,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self
   if ((argc != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean((uint64_t)(argv)), value1 != '\0')) {
     *(uint8_t *)(self + 0x40) = 1;
   }
-  return;
 }
 
 // @f4 0x1422a0640  Scaleform/gfx/as3/obj/utils/as3_obj_utils_timer.cpp:155
@@ -5877,7 +5876,6 @@ namespace ns_Scaleform_GFx_AS3_VM_Execute_AS3_Obj_Utils_All {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 class Value;
 class VM;
 
@@ -5909,13 +5907,12 @@ void VM::Execute(Value const& func, Value const& _this, Value& result, unsigned 
     Scaleform_GFx_AS3_Value_Swap(&_result, result);
     if ((_result.Flags & 0x1f) > 9)
     {
-        if (((unsigned char)((unsigned int)_result.Flags >> 9) & 1))
+        if ((unsigned char)((unsigned int)_result.Flags >> 9) & 1)
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(&_result);
         else
             Scaleform_GFx_AS3_Value_ReleaseInternal(&_result);
     }
 }
-
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_VM_Execute_AS3_Obj_Utils_All
 
@@ -6644,14 +6641,12 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*, Object2*);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictionary* apArg1, int ind, void* value, Tag)
 {
-    Object2* sub;
-    Object2* value7;
     void* value2;
     void* value3 = value;
     __int64 cur;
     Object4* cur2;
-    sub = (Object2*)&apArg1->m48;
-    value7 = 0;
+    Object2* sub = (Object2*)&apArg1->m48;
+    Object2* value7 = 0;
     if (sub->m0 != 0)
     {
         value2 = &sub->m0->m10;
@@ -6664,7 +6659,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictiona
             {
                 break;
             }
-            cur = cur + 1;
+            ++cur;
             cur2 = (Object4*)((uint8_t*)cur2 + 0x50);
         } while (((unsigned __int64)(cur)) <= (unsigned __int64)value3);
         value7 = sub;

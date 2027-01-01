@@ -67,15 +67,12 @@ void hkVector4f::unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1)
 // @f4 0x141997cb0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:19
 void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
 {
-  int64_t value1;
-
-  value1 = (int64_t)mxIdx;
+  int64_t value1 = (int64_t)mxIdx;
   *(uint32_t *)(mxJac + 0x70 + value1 * 4) = 0;
   *(uint32_t *)(mxJac + 0x90 + value1 * 4) = 0;
   *(uint32_t *)(mxJac + 0xb0 + value1 * 4) = 0;
   *(uint32_t *)(mxJac + 0xd0 + value1 * 4) = 0;
   *(uint32_t *)(value1 * 0x70 + 0xfc + mxJac) = 0;
-  return;
 }
 
 // @f4 0x141997ce0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:37
@@ -275,12 +272,10 @@ void hknpMxContactJacobianUtil::scaleAngularPart(hknpMxContactJacobianBase<1>* m
     hkMxVectorf<4> angA;
     hkMxVectorf<4> angB;
     hkMxRealf<4> scaleMx;
-    hknpContactFrictionJacobian* fj;
     hkSimdFloat32 fs;
     hkVector4f ang1;
     hkVector4f ang2;
     hkVector4f ang0;
-    hkHalf* angularOut;
     hkMxHalf8<4> packedAngular;
     int offset = 0;
     hkMxVectorf<4>* scaleAng = &angA;
@@ -292,7 +287,7 @@ void hknpMxContactJacobianUtil::scaleAngularPart(hknpMxContactJacobianBase<1>* m
 
     // Unpack the eight halves of each of the four contact points into the two
     // bodies' angular jacobians.
-    angularOut = mxJac->m_contactPointData[0].m_angular[mxId];
+    hkHalf* angularOut = mxJac->m_contactPointData[0].m_angular[mxId];
     hkHalf8Util::unpack<HK_IO_SIMD_ALIGNED>(
         angularOut + 0, &angA.m_vec.v[0], &angB.m_vec.v[0]);
     angularOut = mxJac->m_contactPointData[0].m_angular[mxId];
@@ -315,7 +310,7 @@ void hknpMxContactJacobianUtil::scaleAngularPart(hknpMxContactJacobianBase<1>* m
     packedAngular.scatter<sizeof(hknpContactJacobianTypes::ContactPointData<1>)>(angularOut);
 
     // Scale the two friction directions' angular jacobians as well.
-    fj = &mxJac->m_friction[mxId];
+    hknpContactFrictionJacobian* fj = &mxJac->m_friction[mxId];
     ang0.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_frictionAngularAng01[offset]);
     ang1.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_friction0Ang01[offset]);
     ang2.load<4, HK_IO_SIMD_ALIGNED>(&fj->m_friction1Ang01[offset]);

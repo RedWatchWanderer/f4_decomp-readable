@@ -158,7 +158,6 @@ void hkMemoryAllocator_blockAlloc_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->blockAlloc();
-    return;
 }
 
 // @f4 0x14193b420  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
@@ -404,11 +403,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMemHeapBlockAlloc_char(uint32_t n)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(n);
-  return;
 }
 }   // namespace ns_hkMemHeapBlockAlloc_char
 

@@ -1049,11 +1049,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void Reader_ForwardReferences_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
-  return;
 }
 }   // namespace ns_Reader_ForwardReferences_operator_new
 
@@ -1070,7 +1067,6 @@ void Reader_ForwardReferences_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_Reader_ForwardReferences_operator_delete
 
@@ -1258,16 +1254,13 @@ template void hkArrayBase<ns_hkArrayBase_hkDataClass_Cinfo_Member_setSize::Membe
 
 // @f4 0x1417e5510  Havok/common/serialize/data/hkDataObject.inl:412
 namespace ns_hkDataArray_Value_asArray {
-
 int64_t * hkDataArray_Value_asArray(hkDataArray_Value* argument1,int64_t *argument2)
 {
-  int64_t value1;
-
-  value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->asArray(static_cast<uint32_t>(argument1->m_index));
+  int64_t value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->asArray(static_cast<uint32_t>(argument1->m_index));
   *argument2 = value1;
   if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
+    ++*(short *)(value1 + 8);
+    ++*(int *)(value1 + 0xc);
   }
   return argument2;
 }
@@ -1901,16 +1894,13 @@ template void hkArray<ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocat
 
 // @f4 0x1417e8160  Havok/common/serialize/data/hkDataObject.inl:486
 namespace ns_hkDataArray_swizzleObjectMember {
-
 int64_t * hkDataArray_swizzleObjectMember(hkDataArray* argument1,int64_t *argument2,uint64_t name)
 {
-  int64_t value1;
-
-  value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->swizzleObjectMember((const char *)name);
+  int64_t value1 = (uint64_t)((hkDataArrayImpl *)argument1->m_impl)->swizzleObjectMember((const char *)name);
   *argument2 = value1;
   if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
+    ++*(short *)(value1 + 8);
+    ++*(int *)(value1 + 0xc);
   }
   return argument2;
 }

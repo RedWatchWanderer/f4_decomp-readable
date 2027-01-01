@@ -1609,7 +1609,7 @@ void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(uint8_t*, u
 bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge(uint8_t* self, uint8_t* src)
 {
     uint8_t* allocCommandFromPage = Scaleform_Render_DICommandQueue_allocCommandFromPage(self, 0x40, (self + 0x70));
-    if (((uint64_t)allocCommandFromPage != (uint64_t)0)) {
+    if ((uint64_t)allocCommandFromPage != (uint64_t)0) {
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(allocCommandFromPage, src);
         *(uint64_t*)(allocCommandFromPage) = (uint64_t)Scaleform_Render_DICommand_Merge_vftable;
         *(uint32_t*)(allocCommandFromPage + 0x30) = *(uint32_t*)(src + 0x30);
@@ -4226,7 +4226,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Clear[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Clear_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4283,7 +4283,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_CreateTexture[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_CreateTexture_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4340,7 +4340,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Draw[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Draw_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4397,7 +4397,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_FillRect[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_FillRect_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4454,7 +4454,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_FloodFill[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_FloodFill_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4511,7 +4511,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_GetColorBoundsRe
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetColorBoundsRect_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4568,7 +4568,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixel32[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixel32_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4625,7 +4625,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixels[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixels_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4682,7 +4682,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Histogram[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Histogram_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4739,7 +4739,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_HitTest[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_HitTest_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4796,7 +4796,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Noise[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Noise_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4853,7 +4853,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_PerlinNoise[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_PerlinNoise_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4910,7 +4910,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_PixelDissolve[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_PixelDissolve_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -4967,7 +4967,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixel32[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixel32_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -5024,7 +5024,7 @@ extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixels[];
 uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixels_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -6139,7 +6139,7 @@ extern uint8_t Scaleform_Render_DICommand_Clear_vftable[];
 uint64_t * Scaleform_Render_DICommand_Clear_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *color)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -6692,7 +6692,7 @@ extern uint8_t Scaleform_Render_DICommand_CreateTexture_vftable[];
 uint64_t * Scaleform_Render_DICommand_CreateTexture_ctor_DrawableImage(uint64_t *self,int64_t *image)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -7066,7 +7066,7 @@ extern uint8_t Scaleform_Render_DICommand_GetColorBoundsRect_vftable[];
 uint64_t * Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DrawableImage(uint64_t *self,int64_t *image,unsigned long mask,unsigned long color, bool findColor,uint64_t result)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -7221,19 +7221,15 @@ extern uint8_t Scaleform_Render_DICommand_GetPixels_vftable[];
 
 uint64_t * Scaleform_Render_DICommand_GetPixels_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *srcRect,uint64_t provider, uint64_t result)
 {
-  uint32_t value1;
-  uint32_t value2;
-  uint32_t value3;
-
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_GetPixels_vftable);
-  value1 = srcRect[3];
-  value2 = srcRect[2];
-  value3 = srcRect[1];
+  uint32_t value1 = srcRect[3];
+  uint32_t value2 = srcRect[2];
+  uint32_t value3 = srcRect[1];
   *(uint32_t *)(self + 2) = *srcRect;
   *(uint32_t *)((int64_t)self + 0x14) = value3;
   *(uint32_t *)(self + 3) = value2;
@@ -7309,19 +7305,15 @@ extern uint8_t Scaleform_Render_DICommand_Histogram_vftable[];
 
 uint64_t * Scaleform_Render_DICommand_Histogram_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *srcRect,uint64_t result)
 {
-  uint32_t value1;
-  uint32_t value2;
-  uint32_t value3;
-
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_Histogram_vftable);
-  value1 = srcRect[3];
-  value2 = srcRect[2];
-  value3 = srcRect[1];
+  uint32_t value1 = srcRect[3];
+  uint32_t value2 = srcRect[2];
+  uint32_t value3 = srcRect[1];
   *(uint32_t *)(self + 2) = *srcRect;
   *(uint32_t *)((int64_t)self + 0x14) = value3;
   *(uint32_t *)(self + 3) = value2;
@@ -7371,10 +7363,6 @@ struct Image {
 
 DICommand_HitTest* Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(DICommand_HitTest* self,DICommand_HitTest* a1)
 {
-    uint32_t v1;
-    uint32_t v2;
-    uint32_t v3;
-
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
         reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
@@ -7385,9 +7373,9 @@ DICommand_HitTest* Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(DIC
         reinterpret_cast<Scaleform::Render::Image*>(a1->SecondImage.pObject)->AddRef();
     }
     self->SecondImage.pObject = a1->SecondImage.pObject;
-    v2 = a1->SecondArea.y2;
-    v1 = a1->SecondArea.y1;
-    v3 = a1->SecondArea.x2;
+    uint32_t v2 = a1->SecondArea.y2;
+    uint32_t v1 = a1->SecondArea.y1;
+    uint32_t v3 = a1->SecondArea.x2;
     self->SecondArea.x1 = a1->SecondArea.x1;
     self->SecondArea.y1 = v1;
     self->SecondArea.x2 = v3;
@@ -7463,9 +7451,8 @@ void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableIm
     this->pImage = image;
     this->m0 = Scaleform_Render_DICommand_HitTest_vftable;
     this->SecondImage = 0;
-    int value2;
     int value3 = secondImage->mc;
-    value2 = secondImage->m4;
+    int value2 = secondImage->m4;
     int value4 = secondImage->m8;
     this->SecondArea_x1 = secondImage->m0;
     this->SecondArea_y1 = value2;
@@ -7488,21 +7475,19 @@ extern uint8_t Scaleform_Render_DICommand_HitTest_vftable[];
 
 uint64_t * Scaleform_Render_DICommand_HitTest_ctor_ImageBase(uint64_t *self,int64_t *image,int64_t *secondImage,uint32_t *firstPoint, uint32_t *secondPoint,uint32_t firstThreshold,uint32_t secondThreshold,uint64_t result)
 {
-  uint32_t value1;
-
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_HitTest_vftable);
-  if (secondImage != (int64_t *)0x0) {
+  if (secondImage != nullptr) {
     ((Scaleform::Render::ImageBase *)secondImage)->AddRef();
   }
   self[2] = (uint64_t)secondImage;
   self[3] = 0;
   self[4] = 0;
-  value1 = firstPoint[1];
+  uint32_t value1 = firstPoint[1];
   *(uint32_t *)(self + 5) = *firstPoint;
   *(uint32_t *)((int64_t)self + 0x2c) = value1;
   value1 = secondPoint[1];
@@ -7646,7 +7631,7 @@ extern uint8_t Scaleform_Render_DICommand_Noise_vftable[];
 uint64_t * Scaleform_Render_DICommand_Noise_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t randomSeed,uint32_t low, uint32_t high,uint32_t channelMask,bool grayscale)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
@@ -7944,10 +7929,6 @@ struct DrawableImage {
 
 DICommand_PixelDissolve* Scaleform_Render_DICommand_PixelDissolve_ctor(DICommand_PixelDissolve* self,DICommand_PixelDissolve* a1)
 {
-    uint32_t v1;
-    uint32_t v2;
-    uint32_t v3;
-
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
         reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
@@ -7958,9 +7939,9 @@ DICommand_PixelDissolve* Scaleform_Render_DICommand_PixelDissolve_ctor(DICommand
         reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pSource.pObject)->AddRef();
     }
     self->pSource.pObject = a1->pSource.pObject;
-    v2 = a1->SourceRect.y2;
-    v1 = a1->SourceRect.y1;
-    v3 = a1->SourceRect.x2;
+    uint32_t v2 = a1->SourceRect.y2;
+    uint32_t v1 = a1->SourceRect.y1;
+    uint32_t v3 = a1->SourceRect.x2;
     self->SourceRect.x1 = a1->SourceRect.x1;
     self->SourceRect.y1 = v1;
     self->SourceRect.x2 = v3;
@@ -8139,19 +8120,15 @@ struct DrawableImage {
 
 DICommand_SetPixels* Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(DICommand_SetPixels* self,DICommand_SetPixels* a1)
 {
-    uint32_t v1;
-    uint32_t v2;
-    uint32_t v3;
-
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
         reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
     }
     self->pImage.pObject = a1->pImage.pObject;
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_SetPixels_vftable);
-    v1 = a1->DestRect.y2;
-    v2 = a1->DestRect.x2;
-    v3 = a1->DestRect.y1;
+    uint32_t v1 = a1->DestRect.y2;
+    uint32_t v2 = a1->DestRect.x2;
+    uint32_t v3 = a1->DestRect.y1;
     self->DestRect.x1 = a1->DestRect.x1;
     self->DestRect.y1 = v3;
     self->DestRect.x2 = v2;
@@ -8169,19 +8146,15 @@ extern uint8_t Scaleform_Render_DICommand_SetPixels_vftable[];
 
 uint64_t * Scaleform_Render_DICommand_SetPixels_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *destRect,uint64_t provider, uint64_t result)
 {
-  uint32_t value1;
-  uint32_t value2;
-  uint32_t value3;
-
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (image != (int64_t *)0x0) {
+  if (image != nullptr) {
     ((Scaleform::Render::DrawableImage *)image)->AddRef();
   }
   self[1] = (uint64_t)image;
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_SetPixels_vftable);
-  value1 = destRect[3];
-  value2 = destRect[2];
-  value3 = destRect[1];
+  uint32_t value1 = destRect[3];
+  uint32_t value2 = destRect[2];
+  uint32_t value3 = destRect[1];
   *(uint32_t *)(self + 2) = *destRect;
   *(uint32_t *)((int64_t)self + 0x14) = value3;
   *(uint32_t *)(self + 3) = value2;
@@ -8219,10 +8192,6 @@ struct DrawableImage {
 
 DICommand_SourceRect* Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(DICommand_SourceRect* self,DICommand_SourceRect* a1)
 {
-    uint32_t v1;
-    uint32_t v2;
-    uint32_t v3;
-
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
     if (a1->pImage.pObject != 0) {
         reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pImage.pObject)->AddRef();
@@ -8233,9 +8202,9 @@ DICommand_SourceRect* Scaleform_Render_DICommand_SourceRect_ctor_DICommand_Sourc
         reinterpret_cast<Scaleform::Render::DrawableImage*>(a1->pSource.pObject)->AddRef();
     }
     self->pSource.pObject = a1->pSource.pObject;
-    v2 = a1->SourceRect.y2;
-    v1 = a1->SourceRect.y1;
-    v3 = a1->SourceRect.x2;
+    uint32_t v2 = a1->SourceRect.y2;
+    uint32_t v1 = a1->SourceRect.y1;
+    uint32_t v3 = a1->SourceRect.x2;
     self->SourceRect.x1 = a1->SourceRect.x1;
     self->SourceRect.y1 = v1;
     self->SourceRect.x2 = v3;
@@ -8421,7 +8390,6 @@ struct Vol_8_uint32_t
 
 uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t controlContext, uint64_t commandQueue, uint64_t i)
 {
-    uint32_t h8;
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* v2;
@@ -8431,10 +8399,6 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
     uint64_t r2;
     uint8_t* t3;
     uint8_t* r4;
-    uint64_t t5;
-    uint64_t t6;
-    uint64_t r7;
-    uint8_t* t8;
     uint8_t* r9;
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
@@ -8453,7 +8417,7 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
     *(uint64_t*)(self + 0x1a8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x8);
     *(uint64_t*)(self + 0x1b0) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x10);
     *(uint64_t*)(self + 0x1b8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x18);
-    if (((uint64_t)(self + 0x38) != (uint64_t)0)) {
+    if ((uint64_t)(self + 0x38) != (uint64_t)0) {
         t0 = Scaleform_Memory_pGlobalHeap;
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
         r2 = (uint64_t)((Scaleform::MemoryHeap *)t0)->GetAllocHeap(self);
@@ -8466,12 +8430,12 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
         v1 = 0;
     }
     *(uint64_t*)(self + 0x30) = (uint64_t)v1;
-    t5 = Scaleform_Memory_pGlobalHeap;
-    h8 = 2;
-    t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5);
-    r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70))(t5, self, 0xf0, (uint8_t*)&h8);
-    t8 = *(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70);
-    if ((r7 != (uint64_t)0)) {
+    uint64_t t5 = Scaleform_Memory_pGlobalHeap;
+    uint32_t h8 = 2;
+    uint64_t t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5);
+    uint64_t r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70))(t5, self, 0xf0, (uint8_t*)&h8);
+    uint8_t* t8 = *(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70);
+    if (r7 != (uint64_t)0) {
         r9 = Scaleform_Render_DICommandQueue_ctor((uint8_t*)r7, self);
         v2 = r9;
         v3 = r9;
@@ -8479,11 +8443,11 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
         v2 = 0;
         v3 = 0;
     }
-    if ((*(uint64_t*)(self + 0x198) != (uint64_t)0)) {
+    if (*(uint64_t*)(self + 0x198) != (uint64_t)0) {
         Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x198));
     }
     *(uint64_t*)(self + 0x198) = (uint64_t)v2;
-    if ((((uint64_t*)(self + 0x148))[0] != (uint64_t)0)) {
+    if (((uint64_t*)(self + 0x148))[0] != (uint64_t)0) {
         Scaleform_Render_ContextImpl_Context_AddCaptureNotify((uint8_t*)*(uint64_t*)(self + 0x148), (self + 0x10));
     }
     return (uint64_t)self;

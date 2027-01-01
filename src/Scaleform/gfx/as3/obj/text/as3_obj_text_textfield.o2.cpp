@@ -1699,12 +1699,10 @@ struct Vol_148_uint8_t
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet(TextField* self, uint8_t* result, bool value)
 {
-    layout::DisplayObject* t0;
-    uint64_t t1;
-    t0 = self->pDispObj.pObject;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0xe0);
-    if (((uint8_t)((uint8_t)((uint8_t)((Vol_148_uint8_t*)((uint8_t*)(uint8_t*)t1))->f >> (uint8_t)0x2) & (uint8_t)0x1) != (uint8_t)value)) {
-        if (((uint8_t)value != (uint8_t)0x0)) {
+    layout::DisplayObject* t0 = self->pDispObj.pObject;
+    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0xe0);
+    if ((uint8_t)((uint8_t)((uint8_t)((Vol_148_uint8_t*)((uint8_t*)(uint8_t*)t1))->f >> (uint8_t)0x2) & (uint8_t)0x1) != (uint8_t)value) {
+        if ((uint8_t)value != (uint8_t)0x0) {
             *(uint8_t*)((uint8_t*)(uint8_t*)t1 + 0x148) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)t1 + 0x148) | (uint8_t)0x4);
             Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings(self);
             Scaleform_GFx_TextField_SetDirtyFlag((uint8_t*)t0);
@@ -1742,7 +1740,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS(uint64_t self, uint
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t callResult1 = Scaleform_GFx_Text_StyleManager_ParseCSS((self + 0x58), value3, value2);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x28);
         *reinterpret_cast<uint32_t*>(self + 0x80) = 2;
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x80);
@@ -2457,8 +2455,8 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat(uint8_t* self, 
     uint64_t t4;
     uint64_t t5;
     uint64_t r6;
-    if (((uint64_t)format != (uint64_t)0)) {
-        if (((int32_t)(((uint32_t)beginIndex == 0xffffffffu) ? 0 : (uint32_t)beginIndex) <= (int32_t)(((uint32_t)endIndex == 0xffffffffu) ? 0x7fffffff : (uint32_t)endIndex))) {
+    if ((uint64_t)format != (uint64_t)0) {
+        if ((int32_t)(((uint32_t)beginIndex == 0xffffffffu) ? 0 : (uint32_t)beginIndex) <= (int32_t)(((uint32_t)endIndex == 0xffffffffu) ? 0x7fffffff : (uint32_t)endIndex)) {
             t0 = *(uint64_t*)(self + 0x28);
             t1 = *(uint64_t*)(self + 0x60);
             t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x80);
@@ -3038,7 +3036,7 @@ void TextFormat::tabStopsGet(layout::AS3_SPtr_Array* result)
             } else {
                 Scaleform_GFx_AS3_RefCountBaseGC_328* object = (Scaleform_GFx_AS3_RefCountBaseGC_328*)value;
                 if ((object->RefCount & 0x3fffff) != 0) {
-                    object->RefCount = object->RefCount - 1;
+                    --object->RefCount;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
                 }
             }
@@ -4464,8 +4462,8 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet(uint64_t self, ui
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x148);
-    if (!(((static_cast<uint8_t>(static_cast<uint32_t>(value3)) >> 3) & 1) == static_cast<uint8_t>(value))) {
-        if (!(static_cast<uint8_t>(value) == 0)) {
+    if (((static_cast<uint8_t>(static_cast<uint32_t>(value3)) >> 3) & 1) != static_cast<uint8_t>(value)) {
+        if (static_cast<uint8_t>(value) != 0) {
             const uint64_t callResult1 = Scaleform_Render_Text_DocView_SetWordWrap(value2);
             const uint64_t callResult2 = Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings(self);
             Scaleform_GFx_TextField_SetDirtyFlag(value1);

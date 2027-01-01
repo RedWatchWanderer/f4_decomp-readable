@@ -1709,9 +1709,8 @@ int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::leafLeafCollision(Le
 #else
 	*(__m128i*)&intersectionAabb = _mm_castpd_si128(_mm_load_sd((const double*)&vmax));
 #endif
-	const unsigned short* im;
 	hkAabb16 reducedA[31];
-	im = (const uint16_t*)&intersectionAabb;
+	const unsigned short* im = (const uint16_t*)&intersectionAabb;
 	hkAabb16 reducedB[31];
 	const hkAabb16* aabbDataA = leafDataA.m_aabbs;
 	const hkAabb16* __restrict b = leafDataB.m_aabbs;
@@ -1734,8 +1733,7 @@ int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::leafLeafCollision(Le
 	dest[0].m_min[0] = 0xffff;
 	dest[1].m_min[0] = 0xffff;
 	dest[0].m_max[0] = 0;
-	unsigned int numA;
-	numA = (int)(dest - reducedA);
+	unsigned int numA = (int)(dest - reducedA);
 	while (b->m_max[0] < im[0])
 	{
 		++b;
@@ -1754,8 +1752,7 @@ int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::leafLeafCollision(Le
 	}
 	destB[0].m_min[0] = 0xffff;
 	destB[1].m_min[0] = 0xffff;
-	int numB;
-	numB = (int)(destB - reducedB);
+	int numB = (int)(destB - reducedB);
 	hkPadSpu<int> numPairsSkipped(0);
 	return Sweep::collidePadding2(reducedA, numA, reducedB, numB, (Sweep::KeyPair*)currentPair, capacity, numPairsSkipped);
 }

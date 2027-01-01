@@ -28,7 +28,7 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpRagdollConstraintData(uint64_t *p,int finishing)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpRagdollConstraintData_vftable);
     hkpRagdollConstraintData_Atoms_ctor((uint64_t)(p + 4), (uint32_t)(finishing));
@@ -36,7 +36,6 @@ void finishLoadedObjecthkpRagdollConstraintData(uint64_t *p,int finishing)
       hkpRagdollConstraintData_setConeLimitStabilization((uint64_t)(p), (uint8_t)(1));
     }
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkpRagdollConstraintData
 

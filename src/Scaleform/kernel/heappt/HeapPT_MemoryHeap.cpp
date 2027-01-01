@@ -848,13 +848,11 @@ extern void Scaleform_HeapPT_HeapRoot_ctor(uint64_t, uint64_t);
 
 bool Scaleform_SysAllocPaged_initHeapEngine(uint64_t self,uint64_t heapDesc)
 {
-  int64_t createRootHeapPT;
-
   if ((Scaleform_HeapPT_GlobalPageTable == 0) && (Scaleform_HeapPT_GlobalRoot == 0)) {
     Scaleform_HeapPT_PageTable_Init();
     Scaleform_HeapPT_HeapRoot_ctor((uint64_t)(RootMem), (uint64_t)(self));
   }
-  createRootHeapPT = Scaleform_MemoryHeap_CreateRootHeapPT((uint64_t)(heapDesc));
+  int64_t createRootHeapPT = Scaleform_MemoryHeap_CreateRootHeapPT((uint64_t)(heapDesc));
   return createRootHeapPT != 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_initHeapEngine

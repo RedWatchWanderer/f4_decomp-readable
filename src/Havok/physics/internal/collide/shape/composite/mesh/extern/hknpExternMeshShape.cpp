@@ -1394,7 +1394,6 @@ void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkArray();
 void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(void)
 {
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkArray();
-    return;
 }
 
 // @f4 0x1416617c0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
@@ -1441,7 +1440,6 @@ void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector();
 void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void)
 {
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector();
-    return;
 }
 
 // @f4 0x141661830  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
@@ -17713,11 +17711,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpExternMeshShapeBuildContext_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
-  return;
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_operator_new
 
@@ -17764,7 +17759,6 @@ void hkcdSimdTree_BuildContext_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
-  return;
 }
 }   // namespace ns_hkcdSimdTree_BuildContext_operator_delete
 
@@ -17781,7 +17775,6 @@ void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
   }
-  return;
 }
 }   // namespace ns_hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32
 
@@ -19169,7 +19162,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(uint8_
     uint64_t l38[6];
     uint32_t t0;
     uint32_t t1;
-    if ((*(uint32_t*)(self + 0x20) != 0)) {
+    if (*(uint32_t*)(self + 0x20) != 0) {
         *(uint32_t*)((uint8_t*)l38 + 0x8) = 0;
         *(uint64_t*)(l38) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l38 + 0x10) = 0;
@@ -19184,7 +19177,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(uint8_
         *(uint32_t*)(self + 0x10) = t0;
         *(uint32_t*)((uint8_t*)l38 + 0x8) = 0;
         *(uint32_t*)(self + 0x20) = 1;
-        if (((int32_t)t1 >= 0)) {
+        if ((int32_t)t1 >= 0) {
             ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)(l38)), (((t1 & 0x3fffffff) + ((t1 & 0x3fffffff) * 2)) * 16));
         }
     }
@@ -19201,13 +19194,10 @@ extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(v
 
 void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(DynamicStorage* self,DynamicStorage* other)
 {
-  uint32_t value1;
-
   hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap();
-  value1 = self->m_firstFree;
+  uint32_t value1 = self->m_firstFree;
   self->m_firstFree = other->m_firstFree;
   other->m_firstFree = value1;
-  return;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint
 
@@ -23773,45 +23763,25 @@ extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(hkArray_
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(uint64_t, uint64_t, uint64_t);
 
 int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *self,int *res)
-
 {
-
   int value1;
-
-  int64_t value2;
-
   int *codecRawUint;
 
   uint8_t auStackX_8 [8];
-
   if ((int)self[2] == 0) {
-
     codecRawUint = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(1));
-
     value1 = *codecRawUint;
-
     *res = value1;
-
     if (value1 != 0) {
-
       return 0;
-
     }
-
   }
-
   else {
-
     *res = 0;
-
   }
-
-  value2 = self[2];
-
+  int64_t value2 = self[2];
   *(uint32_t *)(self + 2) = *(uint32_t *)(*self + (int64_t)(int)value2 * 0x30);
-
   return (int64_t)(int)value2;
-
 }
 
 // @f4 0x141696eb0  Havok/common/base/container/array/hkarray.h:350

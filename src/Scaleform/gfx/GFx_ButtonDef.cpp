@@ -449,10 +449,10 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -497,10 +497,10 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_GFx_ButtonRecord_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;

@@ -96,7 +96,6 @@ void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,layout::hknpSimulationT
     hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x500), (uint64_t)(threadContext->m_heapAllocator.m_storage));
     hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x600), (uint64_t)(threadContext->m_jacobianAllocator.m_storage));
   }
-  return;
 }
 
 // @f4 0x1418fb1d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:201
@@ -119,19 +118,16 @@ void hknpNarrowPhaseTask_getName(hknpNarrowPhaseTask* self, void* nameOut)
 // @f4 0x1418fb200  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask(int64_t t,int n)
 {
-  int64_t value1;
-
-  value1 = (int64_t)n;
+  int64_t value1 = (int64_t)n;
   if (0 < n) {
     do {
       if (t != 0) {
         *(uint32_t *)(t + 0xc) = 0;
       }
-      t = t + 0x20;
-      value1 = value1 + -1;
+      t += 0x20;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x1418fb230  Havok/common/base/container/array/hkArrayUtil.inl:15

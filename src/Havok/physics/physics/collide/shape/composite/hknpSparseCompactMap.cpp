@@ -116,12 +116,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        j = h;
-        i = d;
+        int j = h;
+        int i = d;
         str = pArr[(d + h) >> 1];
         do
         {

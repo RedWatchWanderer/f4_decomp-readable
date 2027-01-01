@@ -322,10 +322,9 @@ int64_t Scaleform_Log_GetGlobalLog();
 uint8_t * Scaleform_GFx_StateBag_GetLog(uint8_t *self,uint8_t *a1)
 {
     struct { int64_t v; } w_v1;
-    int64_t v2;
 
     w_v1.v = (int64_t)((::Scaleform::GFx::StateBag *)self)->GetStateAddRef(2);
-    v2 = *(int64_t *)(w_v1.v + 0x20);
+    int64_t v2 = *(int64_t *)(w_v1.v + 0x20);
     if (v2 == 0) {
         v2 = Scaleform_Log_GetGlobalLog();
         if (v2 == 0) goto LAB;

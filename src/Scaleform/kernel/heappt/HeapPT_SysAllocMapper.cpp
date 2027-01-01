@@ -11,9 +11,6 @@ extern uint64_t Scaleform_Alg_UpperBit(uint64_t);
 
 uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *self,uint64_t *mapper,uint64_t segSize,unsigned __int64 granularity, bool bestFit)
 {
-  uint8_t upperBit;
-  int64_t value2;
-
   self[1] = (uint64_t)mapper;
   self[4] = segSize;
   self[0x68] = 0xffffffffffffffff;
@@ -22,7 +19,7 @@ uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *self,uint64_t *mapper,uint64_
   self[0x67] = 0;
   self[0x6a] = 0;
   *self = reinterpret_cast<uint64_t>(Scaleform_SysAllocMapper_vftable);
-  value2 = 1;
+  int64_t value2 = 1;
   if (granularity != 0) {
     value2 = granularity;
   }
@@ -30,12 +27,12 @@ uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *self,uint64_t *mapper,uint64_
   *(uint8_t *)(self + 0x69) = bestFit;
   value2 = ((Scaleform::SysMemMapper *)mapper)->GetPageSize();
   self[2] = value2;
-  upperBit = (uint8_t)Scaleform_Alg_UpperBit((uint64_t)(value2));
+  uint8_t upperBit = (uint8_t)Scaleform_Alg_UpperBit((uint64_t)(value2));
   self[6] = 0;
   self[0x67] = 0;
   self[3] = (uint64_t)upperBit;
   self[0x68] = 0xffffffffffffffff;
-  self[5] = ~(value2 - 1U) & self[5] + -1 + value2;
+  self[5] = ~(value2 - 1U) & self[5] - 1 + value2;
   return self;
 }
 }   // namespace ns_Scaleform_SysAllocMapper_ctor
@@ -70,14 +67,12 @@ extern uint64_t Scaleform_SysAllocMapper_reserveSegment(uint64_t, uint64_t);
 int64_t Scaleform_SysAllocMapper_Alloc(int64_t self,int64_t size,uint64_t alignment)
 {
   char reserveSegment;
-  int64_t sysAllocMapper;
-  uint64_t value3;
 
   if (alignment < *(uint64_t *)(self + 0x10)) {
     alignment = *(uint64_t *)(self + 0x10);
   }
-  value3 = size + -1 + alignment & ~(alignment - 1);
-  sysAllocMapper = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(self), (uint64_t)(value3), (uint64_t)(alignment));
+  uint64_t value3 = size - 1 + alignment & ~(alignment - 1);
+  int64_t sysAllocMapper = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(self), (uint64_t)(value3), (uint64_t)(alignment));
   if (sysAllocMapper == 0) {
     reserveSegment = (char)Scaleform_SysAllocMapper_reserveSegment((uint64_t)(self), (uint64_t)(value3));
     if (reserveSegment == '\0') {
@@ -1151,7 +1146,6 @@ namespace ns_Scaleform_SysAllocMapper_releaseSegment {
 extern "C" void memmove_2(void* dst, const void* src, unsigned __int64 n);
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef unsigned char UByte;
 
@@ -1193,19 +1187,17 @@ class SysAllocMapper {
     char padBest[7];
     UByte* LastUsed;
 };
-
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x1422efe30
 void Scaleform::SysAllocMapper::releaseSegment(UPInt pos)
 {
-    bool t;
     Segment* seg = &Segments[pos];
 
     UPInt* bitSet = (UPInt*)getBitSet(seg->Memory, seg->Size);
     UPInt bitSize = getBitSize(seg->Size);
 
-    t = ((bool (*)(SysMemMapper*, UPInt*, UPInt))pMapper->vtbl[4])(pMapper, bitSet, bitSize);
+    bool t = ((bool (*)(SysMemMapper*, UPInt*, UPInt))pMapper->vtbl[4])(pMapper, bitSet, bitSize);
 
     t = ((bool (*)(SysMemMapper*, UByte*, UPInt))pMapper->vtbl[2])(pMapper, seg->Memory, seg->Size);
 

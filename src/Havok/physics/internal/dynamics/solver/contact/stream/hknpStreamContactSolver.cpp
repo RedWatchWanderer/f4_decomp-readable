@@ -163,7 +163,7 @@ void hknpStreamContactJacobianUtil::scaleFriction(hknpStreamContactJacobian* jh,
         (&jf->m6c)[0] = (effMassFactor * jf->m6c);
         {
             float value6 = rhsFactor * (&jf->m3c)[0];
-            jf->mc = jf->mc * rhsFactor;
+            jf->mc *= rhsFactor;
             (&jf->m3c)[0] = value6;
             jf->m7c = rhsFactor * (&jf->m7c)[0];
         }
@@ -1121,7 +1121,6 @@ void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,ui
 
   bs[0] = 0;
   hknpStreamContactSolver_buildJacobian((uint64_t)(solverInfo), (uint64_t)(manifold), (uint64_t)(buildCfg), (uint64_t)(bs), (uint64_t)(constraintState), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(writer));
-  return;
 }
 
 // @f4 0x1416b68e0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:3023
@@ -1922,11 +1921,9 @@ void hknpStreamContactSolver::moveCrossGridRanges(
                 .m_cellIndex;
     int b = world->m_motions[world->m_bodies[j->m_bodyId[1]].m_motionId]
                 .m_cellIndex;
-    hknpCsContactJacWriter *jacWriter;
-    hknpCsContactJacGrid *jacGrid;
     int linkIdx;
-    jacWriter = fixedWriter;
-    jacGrid = fixedGrid;
+    hknpCsContactJacWriter *jacWriter = fixedWriter;
+    hknpCsContactJacGrid *jacGrid = fixedGrid;
     if (a == 255)
       linkIdx = b;
     else if (b == 255)
@@ -2098,11 +2095,9 @@ void hknpStreamContactSolver::copyCrossGridJacobians(
       int b =
           world->m_motions[world->m_bodies[jacobian->m_bodyId[1]].m_motionId]
               .m_cellIndex;
-      hknpCsContactJacWriter *jacWriter;
-      hknpCsContactJacGrid *jacGrid;
       int linkIdx;
-      jacWriter = fixedWriter;
-      jacGrid = fixedGrid;
+      hknpCsContactJacWriter *jacWriter = fixedWriter;
+      hknpCsContactJacGrid *jacGrid = fixedGrid;
       if (a == 255)
         linkIdx = b;
       else if (b == 255)
@@ -2141,7 +2136,6 @@ void hknpStreamContactSolver::copyCrossGridJacobians(
       rangeCopy.setEndPoint(jacWriter);
       rangeCopy.m_solveStateInfo = jacWriter->m_solveStateInfo;
       if (rangeCopy.m_numElements) {
-
         hknpCsContactJacRange &head = (*jacGrid)[linkIdx];
         if (!head.m_numElements)
           head = rangeCopy;
@@ -2333,7 +2327,7 @@ protected:
 
 public:
   __forceinline const void *advanceAndAccessNext(int thisElemSize) {
-    m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
+    --m_numElementsToReadInThisBlock;
     if (m_numElementsToReadInThisBlock > 0) {
       // Q14: Update the cursor directly. Return the new block directly on the slow path.
       m_currentByteLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
@@ -7638,7 +7632,7 @@ namespace hkBlockStreamBase
 	public:
 		__forceinline const void* advanceAndAccessNext(int thisElemSize)
 		{
-			m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
+			--m_numElementsToReadInThisBlock;
 			if (m_numElementsToReadInThisBlock > 0)
 			{
 				const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
@@ -8656,7 +8650,7 @@ namespace hkBlockStreamBase
 	public:
 		__forceinline const void* advanceAndAccessNext(int thisElemSize)
 		{
-			m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
+			--m_numElementsToReadInThisBlock;
 			if (m_numElementsToReadInThisBlock > 0)
 			{
 				const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
@@ -13808,15 +13802,11 @@ void StreamContactSolver::getJacCrossGridTarget(hknpSimulationThreadContext * tc
     uint8_t ** a7 = (uint8_t **)&writer;
     uint8_t ** a8 = (uint8_t **)&grid;
     int * a9 = (int *)&linkIdx;
-    int cellIdxA;
-    int cellIdxB;
-    int64_t v3;
-    int64_t v4;
 
-    v3 = *(int64_t *)(*(int64_t *)a1 + 0xe0);
-    v4 = *(int64_t *)(*(int64_t *)a1 + 0x20);
-    cellIdxA = *(uint8_t *)((int64_t)*(int *)(v4 + 0x68 + (int64_t)*(int *)(a2 + 8) * 0x90) * 0x80 + 0x3e + v3);
-    cellIdxB = *(uint8_t *)((int64_t)*(int *)(v4 + 0x68 + (int64_t)*(int *)(a2 + 0xc) * 0x90) * 0x80 + 0x3e + v3);
+    int64_t v3 = *(int64_t *)(*(int64_t *)a1 + 0xe0);
+    int64_t v4 = *(int64_t *)(*(int64_t *)a1 + 0x20);
+    int cellIdxA = *(uint8_t *)((int64_t)*(int *)(v4 + 0x68 + (int64_t)*(int *)(a2 + 8) * 0x90) * 0x80 + 0x3e + v3);
+    int cellIdxB = *(uint8_t *)((int64_t)*(int *)(v4 + 0x68 + (int64_t)*(int *)(a2 + 0xc) * 0x90) * 0x80 + 0x3e + v3);
     *a7 = a3;
     *a8 = a4;
     if (cellIdxA != 0xff) {
@@ -13829,7 +13819,6 @@ void StreamContactSolver::getJacCrossGridTarget(hknpSimulationThreadContext * tc
         cellIdxB = (&hknpSpaceSplitter_s_cellPairToLinkIdlookup)[(uint64_t)(cellIdxB + 1 & 0xff) * 0x11 + (uint64_t)(cellIdxA + 1 & 0xff)];
     }
     *a9 = (uint32_t)cellIdxB;
-    return;
 }
 }   // namespace ns_StreamContactSolver_getJacCrossGridTarget
 

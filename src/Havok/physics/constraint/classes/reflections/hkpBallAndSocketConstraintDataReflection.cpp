@@ -24,7 +24,7 @@ extern unsigned char hkpBallAndSocketConstraintData_vftable[];
 
 void finishLoadedObjecthkpBallAndSocketConstraintData(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         hkpConstraintData_ctor(p);
         *reinterpret_cast<uint64_t*>(p) = reinterpret_cast<uintptr_t>(hkpBallAndSocketConstraintData_vftable);
     }

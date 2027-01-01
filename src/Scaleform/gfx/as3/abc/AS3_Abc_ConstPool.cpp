@@ -1037,8 +1037,7 @@ int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, Scaleform_StringDataPtr*)
 
 void* Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(Scaleform_GFx_AS3_Abc_StringView* apArg1, Scaleform_StringDataPtr* __restrict apArg2)
 {
-    void* tmp;
-    tmp = apArg1->Data;
+    void* tmp = apArg1->Data;
     if (apArg1->Data == 0)
     {
         apArg2->pStr = "";

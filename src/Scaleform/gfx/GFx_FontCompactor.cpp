@@ -1060,7 +1060,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 void Scaleform_ArrayPagedBase_dtor_ContourType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
-    return;
 }
 
 // @f4 0x142424da0  Scaleform/kernel/sf_arraypaged.h:143
@@ -1069,7 +1068,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
 void Scaleform_ArrayPagedBase_dtor_GlyphInfoType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
-    return;
 }
 
 // @f4 0x142424db0  Scaleform/kernel/sf_arraypaged.h:143
@@ -1078,7 +1076,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
 void Scaleform_ArrayPagedBase_dtor_KerningPairType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
-    return;
 }
 
 // @f4 0x142424dc0  Scaleform/kernel/sf_arraypaged.h:143
@@ -1087,7 +1084,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 void Scaleform_ArrayPagedBase_dtor_VertexType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
-    return;
 }
 
 // @f4 0x142424dd0
@@ -1096,7 +1092,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 void Scaleform_ArrayPagedPOD_dtor_ContourType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
-    return;
 }
 
 // @f4 0x142424de0
@@ -1105,7 +1100,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
 void Scaleform_ArrayPagedPOD_dtor_GlyphInfoType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
-    return;
 }
 
 // @f4 0x142424df0
@@ -1114,7 +1108,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
 void Scaleform_ArrayPagedPOD_dtor_KerningPairType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
-    return;
 }
 
 // @f4 0x142424e00
@@ -1123,7 +1116,6 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 void Scaleform_ArrayPagedPOD_dtor_VertexType(void)
 {
     Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
-    return;
 }
 
 // @f4 0x142424e10  Scaleform/kernel/sf_hash.h:919
@@ -1629,31 +1621,17 @@ void Scaleform_GFx_FontCompactor_dtor(FontCompactor* object)
 
 // @f4 0x1424252d0  Scaleform/kernel/sf_hash.h:94
 int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64_t data)
-
 {
-
   int64_t value1;
-
-  int64_t value2;
-
-  int64_t value3;
-
-  value2 = 0x1505;
-
-  value3 = 2;
+  int64_t value2 = 0x1505;
+  int64_t value3 = 2;
 
   do {
-
-    value1 = value3 + -1;
-
-    value3 = value3 + -1;
-
+    value1 = value3 - 1;
+    --value3;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
-
   } while (value3 != 0);
-
   return value2;
-
 }
 
 // @f4 0x142425300  Scaleform/gfx/GFx_FontCompactor.h:559
@@ -1989,9 +1967,8 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
-    uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
-    outputValue1 = 0x105;
+    uint32_t outputValue1 = 0x105;
     const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
@@ -4035,7 +4012,6 @@ void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(PathDataEncoder* self, uin
     const uint64_t value14 = reinterpret_cast<uint64_t>(value13->Pages);
     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3)) >> 12) * 8));
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3) & 0xfff)) + value15) = static_cast<uint8_t>((v >> 0x18));
-    return;
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen
 

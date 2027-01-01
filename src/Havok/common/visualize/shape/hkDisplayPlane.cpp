@@ -202,7 +202,6 @@ void hkDisplayGeometry_dtor();
 void hkDisplayPlane_dtor(void)
 {
     hkDisplayGeometry_dtor();
-    return;
 }
 
 // @f4 0x141aaaab0  Havok/common/visualize/shape/hkDisplayPlane.h:17

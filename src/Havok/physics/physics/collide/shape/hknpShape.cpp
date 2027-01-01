@@ -796,8 +796,7 @@ struct hknpShape
 hknpShapeKeyIterator_256* hknpShapeKeyIterator_256_ctor(hknpShapeKeyIterator_256* apArg1, void* shape, GetShapeKeysConfig* config)
 {
     apArg1->m_shape = (hknpShape*)shape;
-    Object3* sub;
-    sub = (Object3*)&apArg1->m8;
+    Object3* sub = (Object3*)&apArg1->m8;
     sub->m_parentShapeKeyPath = config->m_parentShapeKeyPath;
     sub->m_mask = config->m_mask;
     Object4* sub2 = (Object4*)&apArg1->m20;

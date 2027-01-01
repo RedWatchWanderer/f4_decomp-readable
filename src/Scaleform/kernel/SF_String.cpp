@@ -671,20 +671,17 @@ extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 layout::StringBuffer* Scaleform_StringBuffer_ctor_wchar_t(layout::StringBuffer* self,uint8_t *data,uint64_t pheap)
 {
-  uint64_t encodeStringSize;
-  uint8_t *value2;
-
   self->GrowSize = 0x200;
   self->pHeap = reinterpret_cast<layout::MemoryHeap*>(pheap);
   self->pData = nullptr;
   self->Size = 0;
   self->BufferSize = 0;
   self->LengthIsSize = false;
-  value2 = str_empty_69;
-  if (data != (uint8_t *)0x0) {
+  uint8_t *value2 = str_empty_69;
+  if (data != nullptr) {
     value2 = data;
   }
-  encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
+  uint64_t encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(encodeStringSize));
   Scaleform_UTF8Util_EncodeString((uint64_t)(self->pData), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   return self;
@@ -1160,7 +1157,6 @@ StringLH::StringLH(const char* pdata) : String(NoConstructor())
 // @f4 0x142123610  Scaleform/kernel/SF_String.cpp:699
 namespace ns_Scaleform_StringLH_ctor_char_uint64 {
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 
 class MemoryHeap {
@@ -1216,12 +1212,11 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern String::DataDesc Scaleform_String_NullData;
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize) {
-        DataDesc* pdesc;
         if (size == 0) {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;
@@ -1239,7 +1234,6 @@ StringLH::StringLH(const char* pdata, UPInt size) : String(NoConstructor())
     memcpy(pdesc->Data, pdata, size);
     SetDataLcl(pdesc);
 }
-
 }
 }   // namespace ns_Scaleform_StringLH_ctor_char_uint64
 
@@ -1724,13 +1718,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;
@@ -1751,7 +1744,6 @@ namespace Scaleform
         SetData(AllocDataCopy1(GetHeap(), src.GetSize(), 0, src.ToCStr(), src.GetSize()));
         polddata->Release();
     }
-
 }
 }   // namespace ns_Scaleform_String_operator_assign_StringBuffer
 
@@ -1894,13 +1886,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;
@@ -1926,18 +1917,15 @@ extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_operator_assign_SF_String(layout::StringBuffer* argument1,layout::StringBuffer* argument2)
 {
-  uint8_t *value1;
-
   argument1->pHeap = argument2->pHeap;
   argument1->GrowSize = argument2->GrowSize;
   Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument2->Size));
-  value1 = str_empty;
-  if ((uint8_t *)argument2->pData != (uint8_t *)0x0) {
+  uint8_t *value1 = str_empty;
+  if ((uint8_t *)argument2->pData != nullptr) {
     value1 = (uint8_t *)argument2->pData;
   }
   memcpy((void *)(argument1->pData), (const void *)(value1), (size_t)(argument2->Size));
   argument1->LengthIsSize = argument2->LengthIsSize;
-  return;
 }
 
 // @f4 0x142123b10  Scaleform/kernel/SF_String.cpp:1001
@@ -1947,7 +1935,6 @@ void Scaleform_StringBuffer_operator_assign_String(layout::StringBuffer* argumen
 {
   Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   memcpy((void *)(argument1->pData), (const void *)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (size_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
-  return;
 }
 
 // @f4 0x142123b70  Scaleform/kernel/SF_String.cpp:985
@@ -1977,17 +1964,13 @@ extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_operator_assign_wchar_t(layout::StringBuffer* argument1,uint8_t *argument2)
 {
-  uint64_t encodeStringSize;
-  uint8_t *value2;
-
-  value2 = str_empty_69;
-  if (argument2 != (uint8_t *)0x0) {
+  uint8_t *value2 = str_empty_69;
+  if (argument2 != nullptr) {
     value2 = argument2;
   }
-  encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
+  uint64_t encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(encodeStringSize));
   Scaleform_UTF8Util_EncodeString((uint64_t)(argument1->pData), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
-  return;
 }
 
 // @f4 0x142123c50  Scaleform/kernel/SF_String.cpp:381
@@ -2008,11 +1991,9 @@ extern void Scaleform_String_AppendString_char(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_String_operator_add_char(uint64_t argument1,uint64_t argument2,uint8_t *argument3)
 {
-  uint8_t *value1;
-
   Scaleform_String_ctor_SF_String((uint64_t)(argument2), (uint64_t)(argument1));
-  value1 = str_empty;
-  if (argument3 != (uint8_t *)0x0) {
+  uint8_t *value1 = str_empty;
+  if (argument3 != nullptr) {
     value1 = argument3;
   }
   Scaleform_String_AppendString_char((uint64_t)(argument2), (uint64_t)(value1), (uint64_t)(0xffffffffffffffff));
@@ -2272,13 +2253,12 @@ namespace Scaleform
     protected:
         DataDesc* AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
         {
-            String::DataDesc* pdesc;
             if (size == 0)
             {
                 Scaleform_String_NullData.AddRef();
                 return &Scaleform_String_NullData;
             }
-            pdesc = static_cast<DataDesc*>(pheap->Alloc(sizeof(DataDesc) + size));
+            String::DataDesc* pdesc = static_cast<DataDesc*>(pheap->Alloc(sizeof(DataDesc) + size));
             pdesc->Data[size] = 0;
             pdesc->RefCount = 1;
             pdesc->Size = size | lengthIsSize;
@@ -2379,13 +2359,12 @@ namespace Scaleform
     protected:
         DataDesc* AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
         {
-            String::DataDesc* pdesc;
             if (size == 0)
             {
                 Scaleform_String_NullData.AddRef();
                 return &Scaleform_String_NullData;
             }
-            pdesc = static_cast<DataDesc*>(pheap->Alloc(sizeof(DataDesc) + size));
+            String::DataDesc* pdesc = static_cast<DataDesc*>(pheap->Alloc(sizeof(DataDesc) + size));
             pdesc->Data[size] = 0;
             pdesc->RefCount = 1;
             pdesc->Size = size | lengthIsSize;
@@ -2564,13 +2543,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;
@@ -2714,13 +2692,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;
@@ -2756,14 +2733,13 @@ void Scaleform_StringBuffer_AppendString_char(layout::StringBuffer* self,int64_t
     if (utf8StrSz == -1) {
       utf8StrSz = -1;
       do {
-        utf8StrSz = utf8StrSz + 1;
+        ++utf8StrSz;
       } while (*(char *)(putf8str + utf8StrSz) != '\0');
     }
     value1 = self->Size;
     Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(value1 + utf8StrSz));
     memcpy((void *)(reinterpret_cast<int64_t>(self->pData) + value1), (const void *)(putf8str), (size_t)(utf8StrSz));
   }
-  return;
 }
 
 // @f4 0x1421243b0  Scaleform/kernel/SF_String.cpp:957
@@ -2782,7 +2758,6 @@ void Scaleform_StringBuffer_AppendString_wchar_t(layout::StringBuffer* self,int6
     Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(value1 + encodeStringSize));
     Scaleform_UTF8Util_EncodeString((uint64_t)(reinterpret_cast<int64_t>(self->pData) + value1), (uint64_t)(pstr), (uint64_t)(len));
   }
-  return;
 }
 
 // @f4 0x142124420  Scaleform/kernel/SF_String.cpp:299
@@ -2906,13 +2881,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;
@@ -3046,13 +3020,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;
@@ -3227,7 +3200,6 @@ void Scaleform_SFstricmp();
 void Scaleform_String_CompareNoCase_SF_String(void)
 {
     Scaleform_SFstricmp();
-    return;
 }
 
 // @f4 0x1421246e0  Scaleform/kernel/SF_String.cpp:538
@@ -3697,18 +3669,14 @@ extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_String_GetLength(uint64_t *self)
 {
-  uint64_t length;
-  uint64_t *value2;
-  uint64_t value3;
-
-  value2 = (uint64_t *)(*self & 0xfffffffffffffffc);
-  value3 = *value2 & 0x7fffffffffffffff;
+  uint64_t *value2 = (uint64_t *)(*self & 0xfffffffffffffffc);
+  uint64_t value3 = *value2 & 0x7fffffffffffffff;
   if ((*value2 & 0x8000000000000000) != 0) {
     return value3;
   }
-  length = Scaleform_UTF8Util_GetLength((uint64_t)((int64_t)value2 + 0xc), (uint64_t)(value3));
+  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)((int64_t)value2 + 0xc), (uint64_t)(value3));
   if (length == value3) {
-    *value2 = *value2 | 0x8000000000000000;
+    *value2 |= 0x8000000000000000;
   }
   return length;
 }
@@ -3718,12 +3686,10 @@ extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 int64_t Scaleform_StringBuffer_GetLength(layout::StringBuffer* self)
 {
-  int64_t length;
-
   if (static_cast<char>(self->LengthIsSize) != '\0') {
     return self->Size;
   }
-  length = Scaleform_UTF8Util_GetLength((uint64_t)(self->pData), (uint64_t)(self->Size));
+  int64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(self->pData), (uint64_t)(self->Size));
   if (length == self->Size) {
     self->LengthIsSize = true;
   }
@@ -3735,13 +3701,10 @@ extern uint64_t Scaleform_UTF8Util_DecodeNextChar_Advance0(uint64_t);
 
 void Scaleform_String_GetNextChar(uint64_t self,int64_t *offset)
 {
-  int advance;
-
-  advance = (int)Scaleform_UTF8Util_DecodeNextChar_Advance0((uint64_t)(offset));
+  int advance = (int)Scaleform_UTF8Util_DecodeNextChar_Advance0((uint64_t)(offset));
   if (advance == 0) {
-    *offset = *offset + -1;
+    --*offset;
   }
-  return;
 }
 
 // @f4 0x142125020  Scaleform/kernel/SF_String.cpp:1140
@@ -3975,13 +3938,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;

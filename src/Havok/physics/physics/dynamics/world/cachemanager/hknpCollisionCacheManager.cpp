@@ -363,7 +363,6 @@ void hknpCollisionCacheManager_dispatchBodyPairs(int64_t self,int64_t world,uint
   hkBlockStreamBase_Writer_setToEndOfStream((uint64_t)(buffer38), (uint64_t)(threadBlockAllocator), (uint64_t)(self + 0x400));
   hknpCollisionDispatcher_dispatchBodyPairs((uint64_t)(*(uint64_t *)&((fields::hknpWorld *)world)->m_collisionDispatcher), (uint64_t)(world), (uint64_t)(newBodyPairsRange), (uint64_t)(buffer38), (uint64_t)(cacheRangesOut));
   hkBlockStreamBase_Writer_finalize((uint64_t)(buffer38));
-  return;
 }
 
 // @f4 0x14176eeb0  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:73

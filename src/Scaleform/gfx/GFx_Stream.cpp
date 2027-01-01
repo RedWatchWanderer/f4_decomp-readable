@@ -68,25 +68,24 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     uint64_t v0;
     uint32_t v1;
     uint64_t v2;
-    uint32_t t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Stream_vftable;
     *(uint64_t*)((self + 0x30) - 0x10) = (uint64_t)0;
     Scaleform_StringDH_ctor_MemoryHeap_SF_String((self + 0x30), (uint8_t*)pheap);
     *(uint64_t*)(self + 0x60) = pbuffer;
-    if ((pbuffer != (uint64_t)0)) {
+    if (pbuffer != (uint64_t)0) {
         *(uint32_t*)(self + 0x68) = bufSize;
         v0 = pbuffer;
     } else {
         *(uint32_t*)(self + 0x68) = 0;
         v0 = (uint64_t)0;
     }
-    if ((*(uint64_t*)(self + 0x20) != (uint64_t)0)) {
+    if (*(uint64_t*)(self + 0x20) != (uint64_t)0) {
         Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x20));
     }
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
     *(uint64_t*)(self + 0x8) = plog;
     *(uint64_t*)(self + 0x10) = pparseControl;
-    if ((pparseControl != (uint64_t)0)) {
+    if (pparseControl != (uint64_t)0) {
         v1 = ((Scaleform::GFx::ParseControl*)pparseControl)->ParseFlags;
         v2 = pparseControl;
     } else {
@@ -98,7 +97,7 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     Scaleform_String_Clear((self + 0x30));
     *(uint64_t*)(self + 0x44) = (uint64_t)0;
     *(uint32_t*)(self + 0x40) = 0;
-    t0 = ((uint32_t*)(self + 0x68))[0];
+    uint32_t t0 = ((uint32_t*)(self + 0x68))[0];
     *(uint32_t*)(self + 0x4c) = 0;
     *(uint8_t*)(self + 0x58) = (uint8_t)0x0;
     *(uint32_t*)(self + 0x50) = t0;
@@ -2067,31 +2066,28 @@ extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 
 void Scaleform_GFx_Stream_ReadRgb(Stream* self,uint8_t *pc)
 {
-  uint8_t value1;
-
   self->UnusedBits = 0;
   if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
-  self->Pos = self->Pos + 1;
+  uint8_t value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
+  ++self->Pos;
   pc[2] = value1;
   self->UnusedBits = 0;
   if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
   value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
-  self->Pos = self->Pos + 1;
+  ++self->Pos;
   pc[1] = value1;
   self->UnusedBits = 0;
   if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
   value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
-  self->Pos = self->Pos + 1;
+  ++self->Pos;
   *pc = value1;
   pc[3] = 0xff;
-  return;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadRgb
 
@@ -2101,17 +2097,14 @@ extern void Scaleform_GFx_Stream_ReadRgb(void);
 
 void Scaleform_GFx_Stream_ReadRgba(int64_t self,int64_t pc)
 {
-  uint8_t value1;
-
   Scaleform_GFx_Stream_ReadRgb();
   *(uint8_t *)(self + 0x29) = 0;
   if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
-  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  uint8_t value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
+  ++*(uint32_t *)(self + 0x4c);
   *(uint8_t *)(pc + 3) = value1;
-  return;
 }
 
 // @f4 0x1422fb540  Scaleform/gfx/GFx_Stream.h:325
@@ -2444,18 +2437,16 @@ uint8_t * memmove_2(uint8_t *, uint8_t *, uint64_t);
 int Scaleform::GFx::Stream::ReadToBuffer(unsigned char * pdestBuf, unsigned int sz)
 {
     uint8_t *self = (uint8_t *)this;
-    uint32_t v1;
     uint32_t v2;
     int v3;
-    uint32_t v4;
 
-    v4 = 0;
+    uint32_t v4 = 0;
     if (*(int *)(self + 0x50) == 0) {
         v2 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x20)))(*(int64_t **)(self + 0x20)));
         self[0x58] = (uint8_t)0x0;
         *(uint32_t *)(self + 0x54) = v2;
     }
-    v1 = *(uint32_t *)(self + 0x4c);
+    uint32_t v1 = *(uint32_t *)(self + 0x4c);
     if (v1 < *(uint32_t *)(self + 0x50)) {
         v4 = *(uint32_t *)(self + 0x50) - v1;
         if (sz < v4) {
@@ -2463,16 +2454,16 @@ int Scaleform::GFx::Stream::ReadToBuffer(unsigned char * pdestBuf, unsigned int 
         }
         memmove_2(pdestBuf,(uint8_t *)((uint64_t)v1 + *(int64_t *)(self + 0x60)),(uint64_t)v4);
         *(uint32_t *)(self + 0x4c) = *(int *)(self + 0x4c) + v4;
-        sz = sz - v4;
-        pdestBuf = pdestBuf + v4;
+        sz -= v4;
+        pdestBuf += v4;
     }
     if (*(uint32_t *)(self + 0x4c) >= *(uint32_t *)(self + 0x50)) {
         *(uint64_t *)(self + 0x4c) = 0;
     }
     if (sz != 0) {
         v3 = (int)((**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x50)) (*(int64_t **)(self + 0x20),pdestBuf,sz));
-        *(int *)(self + 0x54) = *(int *)(self + 0x54) + v3;
-        v4 = v4 + v3;
+        *(int *)(self + 0x54) += v3;
+        v4 += v3;
         if (v3 < (int)sz) {
             memset(pdestBuf + v3,0,sz - v3);
         }

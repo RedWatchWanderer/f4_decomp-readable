@@ -538,8 +538,7 @@ void hkcdWingedEdge::addTetrahedron()
 	}
 	m_triangles[3].calculateTriangleData();
 	hkcdWingedEdge_Vertex* __restrict v1 = &m_vertex[1];
-	hkcdWingedEdge_Vertex* v0;
-	v0 = &m_vertex[0];
+	hkcdWingedEdge_Vertex* v0 = &m_vertex[0];
 	Triangle* t = m_triangles;
 	hkVector4f v;
 	v.setSub(v0->m_position, v1->m_position);

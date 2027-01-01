@@ -5216,23 +5216,23 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-    if (!(value131 == 0)) {
-        if (!((static_cast<uint8_t>(value131) & 1) == 0)) {
+    if (value131 != 0) {
+        if ((static_cast<uint8_t>(value131) & 1) != 0) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x48) = value131 - 0x1;
         } else {
             const uint32_t value391 = *reinterpret_cast<const uint32_t*>(value131 + 0x20);
-            if (!((value391 & 0x3fffff) == 0)) {
+            if ((value391 & 0x3fffff) != 0) {
                 *reinterpret_cast<uint32_t*>(value131 + 0x20) = (value391 - 1);
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value131);
             }
         }
     }
     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (!(value591 == 0)) {
+    if (value591 != 0) {
         Scaleform_RefCountImpl_Release(value591);
     }
     Scaleform_GFx_AS3_Instance_dtor(arg1);
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
         reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
@@ -7218,7 +7218,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_vftable
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_MakeInstance(uint64_t arg1, uint64_t t)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(t);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, t);
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_vftable);
@@ -7881,7 +7881,7 @@ void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 ob
     float scale = *(float*)(target + 0x3c);
     double ratio = (double)(float)value * 3.14159265358979323846;
     *(float*)(*(__int64*)(obj + 0x40) + 0x3c) = scale;
-    ratio = ratio / 180.0;
+    ratio /= 180.0;
     float f = (float)ratio;
     *(float*)(target + 0x40) = f;
     float x = cosf_2(f, ratio) * scale;
@@ -10593,7 +10593,7 @@ void DisplacementMapFilter::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementM
         if ((uintptr_t)old & 1) {
             *result = (BitmapData*)((uintptr_t)old - 1);
         } else if (old->RefCount & 0x3FFFFF) {
-            old->RefCount = old->RefCount - 1;
+            --old->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(old);
         }
     }
@@ -10641,12 +10641,11 @@ struct DisplayBinding {
 
 void DisplayBinding::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display)
 {
-    RenderBinding* binding;
     MapBitmap.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(display);
     RenderNode* replacement = 0;
     if (MapBitmap.pObject)
         replacement = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(display, display);
-    binding = FilterData;
+    RenderBinding* binding = FilterData;
     binding->SetNode(replacement);
 }
 
@@ -11140,7 +11139,6 @@ void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet(uint64_t self
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(self)->GetBevelFilterData();
     *reinterpret_cast<uint32_t*>(callResult1 + 0x1c) = (static_cast<uint32_t>(value) < 15) ? static_cast<uint32_t>(value) : 15;
-    return;
 }
 
 // @f4 0x1423e0970  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:91

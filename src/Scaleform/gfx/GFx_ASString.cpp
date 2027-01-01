@@ -108,7 +108,6 @@ namespace ns_Scaleform_HashSetBase_RemoveAlt_ASStringNode {
 // collision chain intact.
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef __int64 SPInt;
 
@@ -165,7 +164,7 @@ public:
         SPInt naturalIndex = index;
         SPInt prevIndex = -1;
 
-        while ((e->GetCachedHash(pTable->SizeMask) != (UPInt)naturalIndex) || !(e->Value == key)) {
+        while ((e->GetCachedHash(pTable->SizeMask) != (UPInt)naturalIndex) || e->Value != key) {
             // Keep looking through the chain.
             prevIndex = index;
             index = e->NextInChain;
@@ -197,7 +196,6 @@ public:
 };
 
 namespace GFx {
-
 // src: Scaleform SDK (ASStringNode)
 struct ASStringNode
 {
@@ -216,14 +214,12 @@ class ASStringNodeHashFunc
 public:
     UPInt operator()(const T& data) const { return data->HashFlags; }
 };
-
 }
 
 template void HashSetBase<GFx::ASStringNode*, GFx::ASStringNodeHashFunc<GFx::ASStringNode*>,
                           GFx::ASStringNodeHashFunc<GFx::ASStringNode*>, AllocatorLH<GFx::ASStringNode*, 324>,
                           HashsetEntry<GFx::ASStringNode*, GFx::ASStringNodeHashFunc<GFx::ASStringNode*> > >::
     RemoveAlt<GFx::ASStringNode*>(GFx::ASStringNode* const& key);
-
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_ASStringNode
 
@@ -622,16 +618,13 @@ __int64 strncmp_2(__int64, __int64, __int64, __int64);
 
 __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* obj, ASStringKey* obj2, __int64 value)
 {
-    TableType* ptr;
-    __int64 ptr2;
-    __int64 value2;
     __int64 ptr3;
     __int64 ptr4;
     __int64 value3;
     __int64 result;
-    ptr = obj->pTable;
-    ptr2 = ((value + 1) << 4) + reinterpret_cast<__int64>(ptr);
-    value2 = value;
+    TableType* ptr = obj->pTable;
+    __int64 ptr2 = ((value + 1) << 4) + reinterpret_cast<__int64>(ptr);
+    __int64 value2 = value;
     if (*(__int64*)ptr2 != -2) {
         ptr3 = *(__int64*)(ptr2 + 8);
         if (((unsigned int)*(int*)(ptr3 + 0x1c) & static_cast<__int64>(ptr->SizeMask)) == value2) {
@@ -1714,11 +1707,9 @@ extern layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode
 
 int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int64_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5)
 {
-  layout::ASStringNode* createConstStringNode;
-
-  createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5));
+  layout::ASStringNode* createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5));
   *argument2 = reinterpret_cast<int64_t>(createConstStringNode);
-  createConstStringNode->RefCount = createConstStringNode->RefCount + 1;
+  ++createConstStringNode->RefCount;
   return argument2;
 }
 
@@ -3155,18 +3146,14 @@ extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ASConstString_GetLength(ASConstString* self)
 {
-  uint32_t value1;
-  layout::ASStringNode* value2;
-  uint64_t length;
-
-  value2 = self->pNode;
-  value1 = value2->Size;
+  layout::ASStringNode* value2 = self->pNode;
+  uint32_t value1 = value2->Size;
   if ((static_cast<uint32_t>(value2->HashFlags) & 0x8000000) != 0) {
     return (uint64_t)value1;
   }
-  length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)((uint64_t)value1));
+  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)((uint64_t)value1));
   if ((uint32_t)length == value1) {
-    self->pNode->HashFlags = self->pNode->HashFlags | 0x8000000;
+    self->pNode->HashFlags |= 0x8000000;
   }
   return length;
 }

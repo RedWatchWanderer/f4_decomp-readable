@@ -175,7 +175,7 @@ extern void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(void);
 void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,uint32_t offset)
 {
   if (block == *(int64_t *)(self + 0x18)) {
-    *(int *)(self + 0x20) = *(int *)(self + 0x20) + 1;
+    ++*(int *)(self + 0x20);
     *(uint32_t *)(self + 8) = offset;
     return;
   }
@@ -185,7 +185,6 @@ void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,u
   *(int64_t *)(self + 0x18) = block;
   *(uint32_t *)(self + 0x20) = 1;
   *(uint32_t *)(self + 8) = offset;
-  return;
 }
 
 // @f4 0x14176dfd0  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.h:83
@@ -251,6 +250,6 @@ uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCo
 {
   *argument2 = *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_materialId.m_value * 0x50) |
              *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_materialId.m_value * 0x50) |
-             (reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_flags.m_storage | (reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
+             reinterpret_cast<const layout::hknpBody*>(argument5->m_body)->m_flags.m_storage | reinterpret_cast<const layout::hknpBody*>(argument4->m_body)->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
   return argument2;
 }

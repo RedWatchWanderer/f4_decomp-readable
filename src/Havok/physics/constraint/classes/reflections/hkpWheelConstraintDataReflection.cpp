@@ -23,11 +23,10 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpWheelConstraintData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpWheelConstraintData_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkpWheelConstraintData
 

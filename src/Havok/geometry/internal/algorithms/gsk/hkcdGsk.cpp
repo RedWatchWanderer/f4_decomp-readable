@@ -412,7 +412,6 @@ void hkcdGskBase_ShapeInterface_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkcdGskBase_ShapeInterface_operator_delete
 
@@ -992,6 +991,5 @@ void hkcdGsk_Cache_pack(Cache* self,int dimA,uint8_t dimB,uint8_t status,int64_t
   reinterpret_cast<uint8_t*>(self)[dimA] = *(uint8_t *)(verticesOfBinA + 0xc);
   reinterpret_cast<uint8_t*>(self)[(int64_t)dimA + 1] = *(uint8_t *)(verticesOfBinA + 0x1c);
   self->m_dimAb = ((((char)dimA << 4) | status) << 2) | dimB;
-  return;
 }
 }   // namespace ns_hkcdGsk_Cache_pack

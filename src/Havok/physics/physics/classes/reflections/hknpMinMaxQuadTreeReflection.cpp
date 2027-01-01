@@ -138,7 +138,6 @@ void hknpMinMaxQuadTree_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
-  return;
 }
 }   // namespace ns_hknpMinMaxQuadTree_operator_delete
 

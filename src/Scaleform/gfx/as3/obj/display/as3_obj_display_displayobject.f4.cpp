@@ -3351,7 +3351,6 @@ extern int Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters_at_8;
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 template <int N>
 class RefCountBaseGC
 {
@@ -3371,7 +3370,7 @@ public:
     {
         if (pObject)
         {
-            pObject->RefCount = pObject->RefCount + 1;
+            ++pObject->RefCount;
             pObject->RefCount &= 0x8FBFFFFF;
         }
     }
@@ -3380,7 +3379,7 @@ public:
         T* p = pObject;
         if (p && !((uintptr_t)p & 1) && (p->RefCount & 0x3FFFFF))
         {
-            p->RefCount = p->RefCount - 1;
+            --p->RefCount;
             p->ReleaseInternal();
         }
     }
@@ -3451,7 +3450,6 @@ struct ThunkFunc2
 {
     static void Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* args);
 };
-
 }
 }
 }

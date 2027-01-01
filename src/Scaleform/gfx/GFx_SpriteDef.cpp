@@ -202,7 +202,7 @@ namespace Scaleform
                 UPInt HeapTypeBits;
             } word;
             word.pData = pData;
-            word.HeapTypeBits = word.HeapTypeBits & ~(UPInt)3;
+            word.HeapTypeBits &= ~(UPInt)3;
             return word.pData;
         }
         UPInt GetSize() const { return GetData()->GetSize(); }
@@ -449,14 +449,11 @@ extern uint64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(uint6
 
 uint64_t Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint(int64_t *self,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-  uint64_t uint;
-
   if (*self == 0) {
     return 0xffffffffffffffff;
   }
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  uint = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(self), (uint64_t)(key), (uint64_t)(*(uint64_t *)(*self + 8) & bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
+  uint64_t uint = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(self), (uint64_t)(key), (uint64_t)(*(uint64_t *)(*self + 8) & bernsteinHashFunctionCIS));
   return uint;
 }
 
@@ -692,8 +689,7 @@ SpriteDef* Scaleform_GFx_SpriteDef_ctor(SpriteDef* object, void* pmd)
 
     CounterView_142314690* view = (CounterView_142314690*)object;
     uint32_t first = view->counter.lockCount;
-    uint32_t second;
-    second = view->counter.lockCount;
+    uint32_t second = view->counter.lockCount;
     view->counter.lockCount = 1;
 
     object->pLib = 0;
@@ -3014,9 +3010,8 @@ uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uin
 
 void Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
-    uint32_t outputValue1;
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x8);
-    outputValue1 = 0x40000;
+    uint32_t outputValue1 = 0x40000;
     Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
@@ -4579,7 +4574,6 @@ void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSi
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
-    return;
 }
 
 // @f4 0x142317440  Scaleform/kernel/sf_array.h:176
@@ -4693,9 +4687,8 @@ public:
 
 void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
 }

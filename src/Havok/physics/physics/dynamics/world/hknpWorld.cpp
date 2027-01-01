@@ -3052,9 +3052,9 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
     hknpThreadSafetyCheck_releaseReadAccess(reinterpret_cast<uint64_t>(&self->m_threadSafetyCheck));
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(body) + 0x40);
     const int32_t value4 = body->m_id.m_value;
-    if (!((value3 & 8) == 0)) {
+    if ((value3 & 8) != 0) {
         const uint32_t value5 = body->m_nextAttachedBodyId.m_value;
-        if (!(value5 != static_cast<uint32_t>(static_cast<int64_t>(value4)))) {
+        if (value5 == static_cast<uint32_t>(static_cast<int64_t>(value4))) {
             hknpBodyManager_removeActiveBodyGroup(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(value4)));
             return;
         }
@@ -3063,7 +3063,6 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + ((static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8)) * 8) + 0x78) = 0x7fffffff;
         return;
     }
-    return;
 }
 }   // namespace ns_hknpWorld_unregisterBodyAtActiveList
 
@@ -18135,16 +18134,12 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 // @f4 0x1414d0920  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:129
 void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
 {
-    int v1;
-    int64_t *v2;
     char v3;
-    int v4;
-    uint64_t v5;
     struct { uint16_t f0 [2]; uint32_t f1; uint64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t *f7; } m_s98;
     struct { uint16_t f0 [2]; uint32_t f1; int64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t f7; } m_s60;
 
-    v2 = (int64_t *)*a3;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = (int64_t *)*a3;
+    if (v2 != nullptr) {
         m_s60.f0[0] = (uint16_t)a3[1];
         m_s60.f1 = *(uint32_t *)((int64_t)a3 + 0xc);
         m_s60.f2 = a3[2];
@@ -18166,11 +18161,10 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
             return;
         }
     }
-    v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
-    v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
-    v4 = ((hknpShape *)a5)->getType();
+    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
+    int v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
+    int v4 = ((hknpShape *)a5)->getType();
     (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
-    return;
 }
 
 // @f4 0x1414d0ad0  Havok/common/base/container/array/hkarray.inl:351
@@ -21589,16 +21583,14 @@ int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* b, int c)
 // @f4 0x1414d4580  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.inl:10
 void hknpConstraintManager_Iterator_next(int64_t *self)
 {
-  uint32_t value1;
-
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  uint32_t value1 = *(int *)((int64_t)self + 0xc) + 1;
   *(uint32_t *)((int64_t)self + 0xc) = value1;
   if (value1 < ((uint32_t *)self)[2]) {
     do {
       if (*(int *)((uint64_t)value1 * 0x38 + *self) != 0x7fffffff) {
         return;
       }
-      value1 = value1 + 1;
+      ++value1;
       *(uint32_t *)((int64_t)self + 0xc) = value1;
     } while (value1 < ((uint32_t *)self)[2]);
   }

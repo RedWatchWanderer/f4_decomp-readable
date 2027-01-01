@@ -1708,7 +1708,7 @@ Segment*hknpPhysicsSceneData::getBodySystem(layout::hknpBodyId* offset) const
             }
             ++i;
             base += length;
-            entry = entry + 1;
+            ++entry;
         } while (i < count);
     }
     return 0;

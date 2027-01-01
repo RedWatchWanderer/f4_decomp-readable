@@ -5597,7 +5597,6 @@ namespace Scaleform
 			{
 			public:
 				bool IsException() const { return HandleException; }
-
 				uint8_t unk00[0xA8];
 				bool    HandleException;  // A8
 			};
@@ -5606,7 +5605,6 @@ namespace Scaleform
 			{
 			public:
 				CheckResult Convert2Number(double& a_result) const;
-
 				uint8_t raw[0x20];
 			};
 
@@ -5628,7 +5626,6 @@ namespace Scaleform
 			{
 			public:
 				UnboxArgV2(VM& a_vm, Value& a_result, unsigned a_argc, const Value* a_argv, const DefArgs2<T1, T2>& a_defaults);
-
 				VM*    vm;      // 00
 				Value* result;  // 08
 				R      r;       // 10
@@ -5641,7 +5638,6 @@ namespace Scaleform
 			{
 			public:
 				UnboxArgV3(VM& a_vm, Value& a_result, unsigned a_argc, const Value* a_argv, const DefArgs3<T1, T2, T3>& a_defaults);
-
 				T3 _3;  // 28
 			};
 		}
@@ -5649,7 +5645,6 @@ namespace Scaleform
 }
 
 using namespace Scaleform::GFx::AS3;
-
 template <>
 UnboxArgV3<double, double, double, double>::UnboxArgV3(VM& a_vm, Value& a_result, unsigned a_argc, const Value* a_argv, const DefArgs3<double, double, double>& a_defaults) :
 	UnboxArgV2<double, double, double>(a_vm, a_result, a_argc, a_argv, a_defaults),
@@ -8209,14 +8204,14 @@ extern unsigned char Scaleform_GFx_TextField_CSSHolderBase_vftable[];
 uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 == 0)) {
-        if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
+    if (value1 != 0) {
+        if ((static_cast<uint8_t>(value1) & 1) != 0) {
             *reinterpret_cast<uint64_t*>(self + 0x28) = value1 - 0x1;
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if (!((value2 & 0x3fffff) == 0)) {
+        if ((value2 & 0x3fffff) != 0) {
             *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
@@ -9440,7 +9435,6 @@ struct Object
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -9465,7 +9459,7 @@ Object* Scaleform_GFx_TextField_CSSHolderBase_scalar_deleting_dtor(Object* apThi
 {
 	apThis->p0 = Scaleform_GFx_TextField_CSSHolderBase_vftable;
 	Scaleform_ArrayDataBase_dtor_TextField(&apThis->k8);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -10194,7 +10188,6 @@ struct Scaleform_GFx_AS3_Instances_fl_text_StyleSheet
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -10219,7 +10212,7 @@ Scaleform_GFx_AS3_Instances_fl_text_StyleSheet* Scaleform_GFx_AS3_Instances_fl_t
 {
 	Scaleform_GFx_Text_StyleManager_dtor(&apThis->k58);
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -11493,7 +11486,7 @@ void TextField::AppendText()
 {
 	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(ue0);
 	unsigned __int64 v0 = ue02;
-	ufc = ufc | 0x10000;
+	ufc |= 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendText
 
@@ -11815,7 +11808,6 @@ GFx::DisplayObject* TextField::CreateStageObject()
 // @f4 0x1423af8c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:402
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ForEachChild_GC {
 // src: PC_PDB_2019 0x1423af8c0
-
 namespace Scaleform
 {
     namespace GFx
@@ -11824,7 +11816,6 @@ namespace Scaleform
         {
             template <int Stat>
             class RefCountCollector;
-
             template <int Stat>
             class RefCountBaseGC;
 
@@ -11839,20 +11830,17 @@ namespace Scaleform
                 {
                     return (int)(Flags & 0x1f) > 10 && ((unsigned char)(Flags >> 9) & 1) == 0;
                 }
-
                 unsigned int Flags;     // +0x00
                 char         m_payload[0x1c];
             };
 
             void ForEachChild_GC_Internal(RefCountCollector<328>* prcc, const Value& value,
                 void (*pfnForEach)(RefCountCollector<328>*, const RefCountBaseGC<328>**));
-
             class Object
             {
             public:
                 virtual void ForEachChild_GC(RefCountCollector<328>* prcc,
                     void (*pfnForEach)(RefCountCollector<328>*, const RefCountBaseGC<328>**)) const;
-
             private:
                 char m_padObject[0x38];     // +0x08
             };
@@ -11866,7 +11854,6 @@ namespace Scaleform
                     public:
                         virtual void ForEachChild_GC(RefCountCollector<328>* prcc,
                             void (*pfnForEach)(RefCountCollector<328>*, const RefCountBaseGC<328>**)) const;
-
                     private:
                         Value                      mAlign;          // +0x40
                         Value                      mBlockIndent;    // +0x60
@@ -11901,58 +11888,40 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextFormat::ForEachChild_GC(
         const Scaleform::GFx::AS3::RefCountBaseGC<328>**)) const
 {
     Object::ForEachChild_GC(prcc, op);
-
     if (mAlign.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mAlign, op);
-
     if (mBlockIndent.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mBlockIndent, op);
-
     if (mBullet.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mBullet, op);
-
     if (mBold.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mBold, op);
-
     if (mColor.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mColor, op);
-
     if (mFont.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mFont, op);
-
     if (mItalic.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mItalic, op);
-
     if (mIndent.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mIndent, op);
-
     if (mKerning.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mKerning, op);
-
     if (mLeading.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mLeading, op);
-
     if (mLeftMargin.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mLeftMargin, op);
-
     if (mRightMargin.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mRightMargin, op);
-
     if (mLetterSpacing.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mLetterSpacing, op);
-
     if (mSize.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mSize, op);
-
     if (mTabStops)
         op(prcc, (const Scaleform::GFx::AS3::RefCountBaseGC<328>**)&mTabStops);
-
     if (mTarget.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mTarget, op);
-
     if (mUnderline.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mUnderline, op);
-
     if (mUrl.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mUrl, op);
 }
@@ -11985,7 +11954,7 @@ void Scaleform_HashsetNodeEntry_Free_StyleKey(HashsetNodeEntry* self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10);
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue2 != 0)) {
+    if (atomicValue2 == 0) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         reinterpret_cast<MemoryHeap*>(value3)->Free((value1 & 0xfffffffffffffffcULL));
@@ -11993,7 +11962,6 @@ void Scaleform_HashsetNodeEntry_Free_StyleKey(HashsetNodeEntry* self)
         return;
     }
     self->NextInChain = 0xfffffffffffffffeULL;
-    return;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Free_StyleKey
 
@@ -13157,9 +13125,8 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(uint8_t*, uint8_
 void Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject(uint8_t* self, uint8_t* result, uint8_t* t)
 {
     uint8_t* v0;
-    uint8_t* alloc;
-    alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
-    if (((uint64_t)alloc != (uint64_t)0)) {
+    uint8_t* alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
+    if ((uint64_t)alloc != (uint64_t)0) {
         Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(alloc, t);
         *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable;
         *(uint64_t*)(alloc + 0x58) = (uint64_t)Scaleform_GFx_Text_StyleManager_vftable;
@@ -13383,7 +13350,7 @@ Scaleform_GFx_AS3_SPtr* Scaleform_GFx_AS3_SPtr_SetPtr_fl_text(Scaleform_GFx_AS3_
             if ((reinterpret_cast<uint64_t>(value1) & 1) != 0) {
                 self->pObject = reinterpret_cast<StyleSheet*>(reinterpret_cast<uint64_t>(value1) - 1);
             } else if ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) != 0) {
-                value1->RefCount = value1->RefCount - 1;
+                --value1->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
@@ -13410,7 +13377,7 @@ void ParagraphFormat::SetTabStopsNum()
 {
 	unsigned __int64 allocTabStops = Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
 	unsigned __int64 v0 = allocTabStops;
-	PresentMask = PresentMask | 0x40;
+	PresentMask |= 0x40;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum
 
@@ -13425,7 +13392,7 @@ uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t po)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(po + 0x6d);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(po + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4))->Invoke();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         return (callResult1 + 0xffffffffffffffc8ULL);
     }
     return callResult1;

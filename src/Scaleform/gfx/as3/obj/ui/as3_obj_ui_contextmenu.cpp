@@ -2764,7 +2764,7 @@ Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems* PackageDataOwner_De
         } else {
             Scaleform_GFx_AS3_RefCountBaseGC_328* object = (Scaleform_GFx_AS3_RefCountBaseGC_328*)tagged;
             if ((object->RefCount & 0x3fffff) != 0) {
-                object->RefCount = object->RefCount - 1;
+                --object->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
             }
         }
@@ -3594,7 +3594,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_v
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeInstance(uint64_t arg1, uint64_t t, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(t, t, arg3, arg4);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, t);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = 0x1010101;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_vftable);
@@ -3617,7 +3617,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeInstance(uint64_t arg1, uint64_t t, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(t, t, arg3, arg4);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, t);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_vftable);
@@ -4041,7 +4041,7 @@ void ContextMenu::customItemsGet(Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instan
                 {
                     void* value4 = apArg2->pObject;
                     void* value5 = result->pV;
-                    apArg2->pObject->RefCount = apArg2->pObject->RefCount - 1;
+                    --apArg2->pObject->RefCount;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
                     value7 = value5;
                 }

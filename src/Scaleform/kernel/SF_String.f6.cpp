@@ -190,13 +190,12 @@ namespace Scaleform
 {
     inline String::DataDesc* String::AllocData(MemoryHeap* pheap, UPInt size, UPInt lengthIsSize)
     {
-        DataDesc* pdesc;
         if (size == 0)
         {
             Scaleform_String_NullData.AddRef();
             return &Scaleform_String_NullData;
         }
-        pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
+        DataDesc* pdesc = (DataDesc*)pheap->Alloc(sizeof(DataDesc) + size, 0);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size | lengthIsSize;

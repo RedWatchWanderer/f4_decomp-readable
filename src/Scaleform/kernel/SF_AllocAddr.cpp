@@ -102,7 +102,6 @@ void Scaleform_AllocAddr_destroyAll();
 void Scaleform_AllocAddr_dtor(void)
 {
     Scaleform_AllocAddr_destroyAll();
-    return;
 }
 
 // @f4 0x14243e4f0  Scaleform/kernel/SF_AllocAddr.cpp:265
@@ -111,7 +110,6 @@ void Scaleform_AllocAddr_Free();
 void Scaleform_AllocAddr_AddSegment(void)
 {
     Scaleform_AllocAddr_Free();
-    return;
 }
 
 // @f4 0x14243e500  Scaleform/kernel/SF_AllocAddr.cpp:191
@@ -246,9 +244,8 @@ uint64_t Scaleform_AllocAddr_Alloc(int64_t self,uint64_t size)
 
 {
   uint64_t value1;
-  int64_t value2;
 
-  value2 = Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr((uint64_t)(self + 8));
+  int64_t value2 = Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr((uint64_t)(self + 8));
   if (value2 != 0) {
     value2 = *(int64_t *)(value2 + 8);
     Scaleform_RadixTreeMulti_Remove_AllocAddrNode((uint64_t)(self + 8),(uint64_t)(value2));
@@ -798,8 +795,7 @@ void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(unsigned __int64, unsigned __
 unsigned __int64 Scaleform_RadixTreeMulti_PullBestGrEq_AllocAddrNode(unsigned __int64 auiArg0)
 {
 	Result0* allocAddr = Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr();
-	unsigned __int64 v1;
-	v1 = (unsigned __int64)allocAddr;
+	unsigned __int64 v1 = (unsigned __int64)allocAddr;
 	if (allocAddr)
 	{
 	unsigned __int64 v0 = allocAddr->u8;
@@ -966,14 +962,14 @@ uint64_t Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(uint64_
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(node);
-    if (!(value1 == node)) {
+    if (value1 != node) {
         const uint64_t value81 = *reinterpret_cast<const uint64_t*>(node + 0x8);
         *reinterpret_cast<uint64_t*>(value81) = value1;
         *reinterpret_cast<uint64_t*>(value1 + 0x8) = value81;
         const uint64_t value221 = *reinterpret_cast<const uint64_t*>(node + 0x28);
-        if (!(value221 == 0)) {
+        if (value221 != 0) {
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self);
-            if (!(node != value311)) {
+            if (node == value311) {
                 *reinterpret_cast<uint64_t*>(self) = value1;
             } else {
                 const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value221 + 0x30);
@@ -981,12 +977,12 @@ void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
             }
             *reinterpret_cast<uint64_t*>(value1 + 0x28) = value221;
             const uint64_t value601 = *reinterpret_cast<const uint64_t*>(node + 0x30);
-            if (!(value601 == 0)) {
+            if (value601 != 0) {
                 *reinterpret_cast<uint64_t*>(value1 + 0x30) = value601;
                 *reinterpret_cast<uint64_t*>(value601 + 0x28) = value1;
             }
             const uint64_t value771 = *reinterpret_cast<const uint64_t*>(node + 0x38);
-            if (!(value771 == 0)) {
+            if (value771 != 0) {
                 *reinterpret_cast<uint64_t*>(value1 + 0x38) = value771;
                 *reinterpret_cast<uint64_t*>(value771 + 0x28) = value1;
             }
@@ -1385,8 +1381,7 @@ void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(void*, unsi
 unsigned __int64 AllocAddr::pullBest()
 {
 	Result0* r0 = Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr(&k8);
-	unsigned __int64 v1;
-	v1 = (unsigned __int64)r0;
+	unsigned __int64 v1 = (unsigned __int64)r0;
 	if (r0)
 	{
 	unsigned __int64 v0 = r0->u8;

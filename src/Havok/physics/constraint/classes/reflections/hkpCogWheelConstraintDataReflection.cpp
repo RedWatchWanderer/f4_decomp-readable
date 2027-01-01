@@ -23,11 +23,10 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpCogWheelConstraintData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpCogWheelConstraintData_vftable);
   }
-  return;
 }
 
 // @f4 0x141df1c80  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:131

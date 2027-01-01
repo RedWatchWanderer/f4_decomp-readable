@@ -804,9 +804,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 hkTimeFunctionHelper* hkTimeFunctionHelper_ctor(hkTimeFunctionHelper* self)
 {
-  uint64_t value1;
-
-  value1 = (uint64_t)TlsGetValue((uint32_t)(hkMonitorStream_m_instance));
+  uint64_t value1 = (uint64_t)TlsGetValue((uint32_t)(hkMonitorStream_m_instance));
   self->m_streamPtr = reinterpret_cast<hkMonitorStream*>(value1);
   return self;
 }
@@ -1652,7 +1650,6 @@ void hknpMultithreadedSimulation_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x1a0);
   }
-  return;
 }
 }   // namespace ns_hknpMultithreadedSimulation_operator_delete
 

@@ -11772,7 +11772,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -11813,7 +11813,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -15638,9 +15638,7 @@ namespace Scaleform
             // written after the Scaleform GFx 4.3 source
             AbsoluteIndex Slots::Add(const ASString& k, const SlotInfo& v)
             {
-                unsigned __int64 count;
-
-                count = VArray.GetSize();
+                unsigned __int64 count = VArray.GetSize();
                 VArray.PushBack(Pair(v, k.GetNode()));
 
                 ASStringNode* name = k.GetNode();
@@ -26769,7 +26767,7 @@ namespace Scaleform
                 {
                     if (v.IsNull())
                     {
-                        value = static_cast<ASStringNode*>(0);
+                        value = nullptr;
                         SetKind(kObject);
                     }
                     else
@@ -27356,7 +27354,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -27499,7 +27497,6 @@ namespace Scaleform
 
                 return true;
             }
-
         }
     }
 }
@@ -40129,7 +40126,7 @@ public:
     {
         if (v.IsNull())
         {
-            value = static_cast<ASStringNode*>(0);
+            value = nullptr;
             SetKind(kObject);
         }
         else
@@ -45664,7 +45661,7 @@ protected:
     {
         DataDescUnion bits;
         bits.pData = pData;
-        bits.HeapTypeBits = bits.HeapTypeBits & ~static_cast<unsigned __int64>(3);
+        bits.HeapTypeBits &= ~static_cast<unsigned __int64>(3);
         return bits.pData;
     }
 
@@ -46069,8 +46066,6 @@ public:
         Ptr<AbcDataBuffer> pAbcData;
     };
 };
-
-
 }
 
 // src: PDB 1.10.155 (class, base, the links of the list, the destructor)
@@ -137280,7 +137275,6 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_in {
 // src: PC_PDB_2019 0x1420e7660
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef __int64          SPInt;
 typedef unsigned long    UInt32;
@@ -137342,7 +137336,6 @@ class ArrayDH
 };
 
 namespace GFx {
-
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.h:51 (ASStringNode)
 struct ASStringNode
 {
@@ -137376,7 +137369,6 @@ private:
 };
 
 namespace AS3 {
-
 class Object;
 class Class;
 class VMAppDomain;
@@ -137768,14 +137760,12 @@ namespace Abc {
 }
 
 namespace Instances { namespace fl {
-
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Instance.h (fl::Namespace)
 class Namespace : public GASRefCountBase
 {
 public:
     SPInt Kind;
 };
-
 } }
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.h:97 (Multiname)
@@ -138223,10 +138213,9 @@ void FindObjProperty(PropRef& result, VM& vm, const Value& scope, const Multinam
     }
 
     const Traits& t = vm.GetValueTraits(scope);
-    const SlotInfo* si;
     UPInt slot_index = 0;
 
-    si = FindFixedSlot(vm, t, mn, slot_index, (is_object ? scope.GetObject() : NULL));
+    const SlotInfo* si = FindFixedSlot(vm, t, mn, slot_index, (is_object ? scope.GetObject() : NULL));
 
     if (si)
     {
@@ -138270,7 +138259,6 @@ void FindObjProperty(PropRef& result, VM& vm, const Value& scope, const Multinam
         }
     }
 }
-
 } } } // namespace Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_in
 

@@ -255,7 +255,6 @@ extern void (*imp_DeleteCriticalSection)(void);
 void hkCriticalSection_dtor(void)
 {
     imp_DeleteCriticalSection();
-    return;
 }
 
 // @f4 0x1414b2a30  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:91
@@ -296,7 +295,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void hkCriticalSection_enter(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 
 // @f4 0x1414b2a60  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:79
@@ -304,8 +302,6 @@ extern uint64_t hkThread_getMyThreadId(void);
 
 uint32_t hknpThreadSafetyCheck_getThreadId(void)
 {
-  uint32_t myThreadId;
-
-  myThreadId = (uint32_t)hkThread_getMyThreadId();
+  uint32_t myThreadId = (uint32_t)hkThread_getMyThreadId();
   return myThreadId & 0xffffff;
 }

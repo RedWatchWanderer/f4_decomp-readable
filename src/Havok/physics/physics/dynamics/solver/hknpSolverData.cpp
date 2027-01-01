@@ -38,12 +38,11 @@ void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempA
       hkBlockStreamBase_Stream_clear((uint64_t)(value1), (uint64_t)(tempAllocator));
       hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x300), (uint64_t)(tempAllocator));
       hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x400), (uint64_t)(tempAllocator));
-      index = index + 0x500;
-      value3 = value3 - 1;
+      index += 0x500;
+      --value3;
     } while (value3 != 0);
   }
   hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x40), (uint64_t)(tempAllocator));
-  return;
 }
 
 // @f4 0x1418f43c0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:95
@@ -1758,7 +1757,6 @@ void hknpSingleThreadedSolverData_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x160);
   }
-  return;
 }
 }   // namespace ns_hknpSingleThreadedSolverData_operator_delete
 

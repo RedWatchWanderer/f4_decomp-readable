@@ -875,14 +875,10 @@ extern uint64_t hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(void);
 
 void hknpConvexPolytopeShape_allocateConvexPolytopeShape(uint64_t numVertices,uint64_t numFaces,uint64_t numIndices,uint64_t sizeOfBaseClass,uint32_t * shapeSizeOut)
 {
-  uint32_t calcConvexPolytopeShapeSize;
-  int64_t value2;
-
-  calcConvexPolytopeShapeSize = (uint32_t)hknpConvexPolytopeShape_calcConvexPolytopeShapeSize();
+  uint32_t calcConvexPolytopeShapeSize = (uint32_t)hknpConvexPolytopeShape_calcConvexPolytopeShapeSize();
   *shapeSizeOut = calcConvexPolytopeShapeSize;
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value2 + 0x58))->blockAlloc(*shapeSizeOut);
-  return;
 }
 }   // namespace ns_hknpConvexPolytopeShape_allocateConvexPolytopeShape
 

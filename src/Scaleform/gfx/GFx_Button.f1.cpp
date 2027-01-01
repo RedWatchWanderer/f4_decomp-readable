@@ -1775,13 +1775,11 @@ extern void Scaleform_GFx_DisplayObjectBase_SetScale9Grid(uint64_t, uint64_t);
 void Scaleform_GFx_Button_SetScale9Grid(int64_t *self,float *rect)
 {
   bool value1;
-  float *scale9Grid;
   uint8_t buffer48 [32];
   uint8_t buffer28 [16];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer48;
-  scale9Grid = (float *)Scaleform_GFx_DisplayObjectBase_GetScale9Grid((uint64_t)(self), (uint64_t)(buffer28));
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer48;
+  float *scale9Grid = (float *)Scaleform_GFx_DisplayObjectBase_GetScale9Grid((uint64_t)(self), (uint64_t)(buffer28));
   if ((((*rect == *scale9Grid) && (rect[2] == scale9Grid[2])) && (rect[1] == scale9Grid[1])) &&
      (rect[3] == scale9Grid[3])) {
     value1 = false;
@@ -1791,13 +1789,12 @@ void Scaleform_GFx_Button_SetScale9Grid(int64_t *self,float *rect)
   }
   Scaleform_GFx_DisplayObjectBase_SetScale9Grid((uint64_t)(self), (uint64_t)(rect));
   if ((rect[2] <= *rect) || (rect[3] <= rect[1])) {
-    *(uint16_t *)((int64_t)self + 0x6a) = *(uint16_t *)((int64_t)self + 0x6a) & 0xfffe;
+    *(uint16_t *)((int64_t)self + 0x6a) &= 0xfffe;
   }
   else {
-    *(uint16_t *)((int64_t)self + 0x6a) = *(uint16_t *)((int64_t)self + 0x6a) | 1;
+    *(uint16_t *)((int64_t)self + 0x6a) |= 1;
   }
   if (value1) {
     ((Scaleform::GFx::Button *)self)->PropagateScale9GridExists();
   }
-  return;
 }

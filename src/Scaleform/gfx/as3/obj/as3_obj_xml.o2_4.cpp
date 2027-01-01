@@ -1732,93 +1732,48 @@ extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_39_NamespaceName;
 extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_40_NamespaceName;
 
 void init_Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti(void)
-
 {
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_0_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_1_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_2_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_3_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_6_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_7_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_8_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_9_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_10_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_11_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_12_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_13_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_14_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_15_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_16_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_17_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_18_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_19_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_23_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_24_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_25_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_26_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_27_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_28_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_29_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_30_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_31_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_32_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_33_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_34_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_35_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_36_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_37_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_38_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_39_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_40_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
-  return;
-
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti
 
@@ -2017,89 +1972,46 @@ extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_39_NamespaceName;
 extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_40_NamespaceName;
 
 void init_Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti(void)
-
 {
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_2_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_3_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_6_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_7_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_8_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_9_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_10_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_11_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_12_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_13_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_14_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_15_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_16_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_17_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_18_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_19_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_23_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_24_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_25_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_26_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_27_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_28_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_29_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_30_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_31_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_32_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_33_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_34_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_35_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_36_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_37_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_38_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_39_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_40_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
-  return;
-
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti
 
@@ -2147,89 +2059,46 @@ extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_39_NamespaceName;
 extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_40_NamespaceName;
 
 void init_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti(void)
-
 {
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_2_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_3_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_6_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_7_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_8_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_9_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_10_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_11_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_12_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_13_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_14_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_15_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_16_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_17_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_18_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_19_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_23_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_24_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_25_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_26_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_27_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_28_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_29_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_30_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_31_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_32_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_33_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_34_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_35_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_36_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_37_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_38_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_39_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
   Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_40_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-
-  return;
-
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti
 

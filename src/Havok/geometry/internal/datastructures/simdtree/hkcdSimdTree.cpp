@@ -19,7 +19,6 @@ void powf_2();
 void hkMath_pow(void)
 {
     powf_2();
-    return;
 }
 
 // @f4 0x141837e40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:904
@@ -4646,7 +4645,6 @@ void hkcdSimdTree_IParallelBuild_IRunnable_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkcdSimdTree_IParallelBuild_IRunnable_operator_delete
 

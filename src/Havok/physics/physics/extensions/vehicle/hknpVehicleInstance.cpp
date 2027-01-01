@@ -1115,7 +1115,6 @@ void hknpVehicleInstance::handleFixedGroundAccum(hknpBodyId ground, hkpVelocityA
 
 // @f4 0x141f98860  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:924
 namespace ns_hknpVehicleInstance_simulateVehicle {
-
 struct hknpVehicleInstance;
 struct hknpVehicleAerodynamics
 {
@@ -1234,7 +1233,6 @@ void hknpVehicleInstance::simulateVehicle(
     const hkArray<float, hkContainerHeapAllocator>& totalLinearForceAtWheel,
     StepResults& vehicleResults)
 {
-    hknpWorld* world;
     void* monitor = TlsGetValue(static_cast<unsigned long>(hkMonitorStream_m_instance));
     uint8_t* position = *(uint8_t**)((uint8_t*)monitor + 8);
     if (position < *(uint8_t**)((uint8_t*)monitor + 0x18))
@@ -1289,9 +1287,8 @@ void hknpVehicleInstance::simulateVehicle(
         uint8_t* value;
     };
     PtrHolder groundHolder;
-    int64_t bodyIndex;
-    world = m_world;
-    bodyIndex = (int64_t)m_bodyId;
+    hknpWorld* world = m_world;
+    int64_t bodyIndex = (int64_t)m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess((uint8_t*)m_world + 0x690);
     groundHolder.value = world->m_bodyManager_m_bodies_m_data + bodyIndex * 144;
     hknpThreadSafetyCheck_releaseReadAccess((uint8_t*)world + 0x690);
@@ -1585,7 +1582,6 @@ void hknpVehicleInstance_updateDriverInput(int64_t self,uint64_t deltaTime,int64
   ((Callback5V)(*(uint64_t *)(**(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput + 0x20)))((uint64_t)(*(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput), (uint64_t)(deltaTime), (uint64_t)(self), (uint64_t)(*(uint64_t *)&((fields::hknpVehicleInstance *)self)->m_deviceStatus), (uint64_t)(filteredDriverInputInfo))
   ;
   *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_tryingToReverse_m_bool = *(uint8_t *)(filteredDriverInputInfo + 0xd);
-  return;
 }
 
 // @f4 0x141f98f20  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:302
@@ -1593,9 +1589,7 @@ typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpVehicleInstance_updateTransmission(int64_t self,uint64_t deltaTime,int64_t transmissionInfo)
 {
-  uint8_t value1;
-
-  value1 = *(uint8_t *)(*(int64_t *)&((fields::hknpVehicleInstance *)self)->m_data + 0x20);
+  uint8_t value1 = *(uint8_t *)(*(int64_t *)&((fields::hknpVehicleInstance *)self)->m_data + 0x20);
   *(uint8_t *)(transmissionInfo + 0x10) = value1;
   *(uint8_t *)(transmissionInfo + 0x11) = *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_isReversing_m_bool;
   *(uint8_t *)(transmissionInfo + 0x12) = *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_currentGear;
@@ -1606,7 +1600,6 @@ void hknpVehicleInstance_updateTransmission(int64_t self,uint64_t deltaTime,int6
   *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_currentGear = *(uint8_t *)(transmissionInfo + 0x12);
   *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_delayed_m_bool = *(uint8_t *)(transmissionInfo + 0x13);
   *(uint32_t *)&((fields::hknpVehicleInstance *)self)->m_clutchDelayCountdown = *(uint32_t *)(transmissionInfo + 0x14);
-  return;
 }
 
 // @f4 0x141f98fb0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:320

@@ -3749,7 +3749,7 @@ void hknpWorld::disableBodySpuFlags(hknpBodyId bodyId, hkFlags<hknpBody::SpuFlag
     hknpBody& body = m_bodyManager.m_bodies[(int)bodyId.m_value];
     if (body.m_spuFlags & disabledFlags.m_storage)
     {
-        body.m_spuFlags = body.m_spuFlags & ~disabledFlags.m_storage;
+        body.m_spuFlags &= ~disabledFlags.m_storage;
         if (cacheBehavior == REBUILD_COLLISION_CACHES)
         {
             rebuildBodyCollisionCaches(bodyId);

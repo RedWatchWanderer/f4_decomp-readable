@@ -901,8 +901,8 @@ void hknpCharacterProxyInternals::createConstraintsFromManifold(float timeTravel
         {
             hknpCharacterProxyInternals_createSurfaceConstraint(this, (uint8_t*)m_manifold_m_data + r14v, timeTravelled, (uint8_t*)constraints->m_data + r14v);
             hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, m_maxSlopeCosine, &md0, count, constraints);
-            count = count + 1;
-            r14v = r14v + 0x40;
+            ++count;
+            r14v += 0x40;
         } while (count < value);
         offset = r14v;
     }

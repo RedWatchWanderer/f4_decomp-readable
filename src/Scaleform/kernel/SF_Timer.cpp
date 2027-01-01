@@ -166,7 +166,6 @@ extern void (*imp_GetTickCount64)(void);
 void Scaleform_Timer_GetTicksMs(void)
 {
     imp_GetTickCount64();
-    return;
 }
 
 // @f4 0x1421229a0  Scaleform/kernel/SF_Timer.cpp:365

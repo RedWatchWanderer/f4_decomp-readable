@@ -2555,7 +2555,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getValue(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
-    return;
 }
 
 // @f4 0x141504840  Havok/common/base/container/pointermap/hkpointermap.h:185
@@ -2573,7 +2572,6 @@ void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getWithDefault(void)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
-    return;
 }
 
 // @f4 0x141504860  Havok/common/base/container/array/hkarray.inl:236
@@ -2609,7 +2607,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
 void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_insert(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
-    return;
 }
 
 // @f4 0x1415048b0  Havok/common/serialize/data/hkDataObject.inl:190
@@ -2691,13 +2688,12 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 void hkTypeInfoRegistry_merge(int64_t self,int64_t mergeFrom)
 {
-  uint64_t value1;
   uint64_t value;
   uint64_t key;
   char buffer10 [8];
 
-  mergeFrom = mergeFrom + 0x10;
-  value1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator((uint64_t)(mergeFrom));
+  mergeFrom += 0x10;
+  uint64_t value1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator((uint64_t)(mergeFrom));
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), (uint64_t)(value1));
   while (buffer10[0] != '\0') {
     value = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue((uint64_t)(mergeFrom), (uint64_t)(value1));
@@ -2706,7 +2702,6 @@ void hkTypeInfoRegistry_merge(int64_t self,int64_t mergeFrom)
     value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext((uint64_t)(mergeFrom), (uint64_t)(value1));
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), (uint64_t)(value1));
   }
-  return;
 }
 
 // @f4 0x1415049e0  Havok/common/serialize/util/hkSerializeUtil.cpp:806

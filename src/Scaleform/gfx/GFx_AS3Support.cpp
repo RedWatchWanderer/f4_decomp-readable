@@ -1201,7 +1201,6 @@ void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->Execute();
-    return;
 }
 
 // @f4 0x1422eed00  Scaleform/gfx/GFx_LoadProcess.h:486

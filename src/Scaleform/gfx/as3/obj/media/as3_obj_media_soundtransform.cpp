@@ -3552,7 +3552,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_vft
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeInstance(uint64_t arg1, uint64_t t)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(t);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, t);
         *reinterpret_cast<uint8_t*>(callResult1 + 0x48) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_vftable);

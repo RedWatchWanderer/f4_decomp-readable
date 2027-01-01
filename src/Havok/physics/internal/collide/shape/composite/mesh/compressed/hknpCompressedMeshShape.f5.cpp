@@ -2638,7 +2638,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -3726,7 +3726,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -4903,7 +4903,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -5877,7 +5877,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -6970,7 +6970,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -8069,7 +8069,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -11007,7 +11007,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -12030,7 +12030,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}
@@ -13086,7 +13086,7 @@ namespace hknpCompressedMeshShapeInternals
 			}
 			else
 			{
-				radius = radius * scale(0);
+				radius *= scale(0);
 				shape = 0;
 				vertices = vertexBuffer;
 			}

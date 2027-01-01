@@ -237,10 +237,9 @@ extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
 {
   int strCasecmp;
-  int index;
   int64_t index2;
 
-  index = 0;
+  int index = 0;
   if (0 < ((fields::hkxAttributeGroup *)self)->m_attributes_m_size) {
     index2 = 0;
     do {
@@ -248,8 +247,8 @@ int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
       if (strCasecmp == 0) {
         return index;
       }
-      index = index + 1;
-      index2 = index2 + 0x10;
+      ++index;
+      index2 += 0x10;
     } while (index < ((fields::hkxAttributeGroup *)self)->m_attributes_m_size);
   }
   return -1;

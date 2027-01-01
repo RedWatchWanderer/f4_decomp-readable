@@ -18,11 +18,10 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpFixedConstraintData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpFixedConstraintData_vftable);
   }
-  return;
 }
 
 // @f4 0x141df2070  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:135

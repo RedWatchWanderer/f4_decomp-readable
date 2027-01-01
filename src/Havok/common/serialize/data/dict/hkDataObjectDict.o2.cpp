@@ -147,7 +147,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 void hkStringMap_char_hkContainerHeapAllocator_getValue(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
-    return;
 }
 }   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_getValue
 
@@ -157,7 +156,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 void hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getValue(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
-    return;
 }
 
 // @f4 0x1417d4d30  Havok/common/base/container/stringmap/hkstringmap.h:143
@@ -167,7 +165,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getValue(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
-    return;
 }
 }   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getValue
 
@@ -226,7 +223,6 @@ void hkMapBase_getWithDefault_uint64();
 void hkPointerMap_getWithDefault_hkDataClassDict(void)
 {
     hkMapBase_getWithDefault_uint64();
-    return;
 }
 }   // namespace ns_hkPointerMap_getWithDefault_hkDataClassDict
 
@@ -236,7 +232,6 @@ void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 void hkStringMap_char_hkContainerHeapAllocator_getWithDefault(void)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
-    return;
 }
 
 // @f4 0x1417d4d90  Havok/common/base/container/stringmap/hkstringmap.h:87
@@ -246,7 +241,6 @@ void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 void hkStringMap_getWithDefault(void)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
-    return;
 }
 }   // namespace ns_hkStringMap_getWithDefault
 
@@ -1136,8 +1130,7 @@ unsigned int hkDataObjectDict::isSet(_hkDataObject_MemberHandle const* handle)
     if (count > 0)
     {
         void* key = memberHandle->field00;
-        hkDataObjectDictMemberData* members;
-        members = obj->field18;
+        hkDataObjectDictMemberData* members = obj->field18;
         do
         {
             if (members->field00 == key)
@@ -3160,8 +3153,8 @@ void hkDataClassDict::selfDestruct()
             sub->m14 = 0x80000000;
             Object5* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
             result3->m58->blockFree(sub, 0x18);
-            cur = cur + 8;
-            index = index + 1;
+            cur += 8;
+            ++index;
         } while (index < m_enums_m_size);
     }
     int value14 = m_enums_m_capacityAndFlags;
@@ -4820,7 +4813,7 @@ public:
 void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
         *reinterpret_cast<uint32_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) * 4)) = static_cast<uint32_t>(val);
         *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
@@ -4909,16 +4902,12 @@ struct Object2
 void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
 {
     int value7;
-    int value;
-    __int64 value2;
-    void* value3;
     int cur;
     __int64 cur2;
     Object2* cur3;
-    void* value8;
-    value = m_memberInfo_m_size - 1;
-    value2 = (__int64)value;
-    value3 = (uint8_t*)m_memberInfo_m_data + (value2 << 5);
+    int value = m_memberInfo_m_size - 1;
+    __int64 value2 = (__int64)value;
+    void* value3 = (uint8_t*)m_memberInfo_m_data + (value2 << 5);
     if (value >= 0)
     {
         cur = value;
@@ -4931,14 +4920,14 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
                 value7 = cur;
                 goto L_35;
             }
-            cur = cur - 1;
-            cur2 = cur2 - 1;
+            --cur;
+            --cur2;
             cur3 = (Object2*)((uint8_t*)cur3 - 0x20);
         } while ((cur2) >= 0);
     }
     value7 = -1;
 L_35: ;
-    value8 = m_memberInfo_m_data;
+    void* value8 = m_memberInfo_m_data;
     (*(void**)((uint8_t*)value8 + ((__int64)value7 << 5) + 0x18)) = valuePtr;
 }
 }   // namespace ns_hkDataClassDict_setMemberDefault

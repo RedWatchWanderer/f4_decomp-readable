@@ -1092,11 +1092,11 @@ uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(layout::Render_BundleEntr
     const uint64_t value241 = reinterpret_cast<uint64_t>(self->Key.Data);
     reinterpret_cast<DispatchInterface_24*>(value91)->UpdateBundleEntry(value241, reinterpret_cast<uint64_t>(self), tr, r, ibundles);
     layout::Render_Bundle* value391 = self->pBundle.pObject;
-    if (!(value391 == 0)) {
+    if (value391 != 0) {
         value391->RefCount = (value391->RefCount + 1);
         layout::Render_Bundle* value561 = self->pBundle.pObject;
         const uint8_t value601 = value561->NeedUpdate;
-        if (!(value601 == 0)) {
+        if (value601 != 0) {
             Scaleform_Render_Bundle_UpdateChain(value561, self);
         }
         Scaleform_RefCountNTSImpl_Release(reinterpret_cast<uint64_t>(value561));

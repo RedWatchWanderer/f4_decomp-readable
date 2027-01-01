@@ -698,17 +698,15 @@ extern uint64_t hknpContactJacobianUtil_accessPointEffectiveMass(uint32_t, uint6
 void hknpTriggerModifier_postContactJacobianSetup(uint64_t self,int64_t tl,uint64_t solverInfo,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t cache,int * manifold,uint64_t jac)
 {
   uint32_t *value1;
-  int index;
 
-  index = 0;
+  int index = 0;
   if (0 < *manifold) {
     do {
       value1 = (uint32_t *)hknpContactJacobianUtil_accessPointEffectiveMass((uint32_t)(*(uint32_t *)(tl + 0x40)), (uint64_t)(jac), (uint32_t)(index));
-      index = index + 1;
+      ++index;
       *value1 = 0x3f800000;
     } while (index < *manifold);
   }
-  return;
 }
 
 // @f4 0x14177ed10  Havok/physics/physics/dynamics/modifier/trigger/hknpTriggerModifier.cpp:208

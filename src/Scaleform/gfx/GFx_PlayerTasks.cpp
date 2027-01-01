@@ -90,15 +90,12 @@ extern uint8_t Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
 void Scaleform_GFx_LoadQueueEntryMT_dtor(uint64_t *self)
 {
-  uint64_t *value1;
-
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_LoadQueueEntryMT_vftable);
-  value1 = (uint64_t *)self[4];
-  if (value1 == (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self[4];
+  if (value1 == nullptr) {
     return;
   }
                      delete (Scaleform::GFx::LoadQueueEntry *)value1;
-  return;
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_dtor
 

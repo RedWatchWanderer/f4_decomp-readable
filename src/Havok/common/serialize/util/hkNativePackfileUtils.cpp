@@ -150,19 +150,16 @@ hkPackfileSectionHeader* hkPackfileHeader_getSectionHeader(uint64_t a1,int64_t a
 int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t packfileData, int packfileSize)
 {
   hkPackfileSectionHeader* sectionHeader;
-  uint32_t u2;
-  int32_t i4;
-  uint32_t u3;
 
-  u2 = 0;
-  u3 = 0;
-  i4 = 0;
+  uint32_t u2 = 0;
+  uint32_t u3 = 0;
+  int32_t i4 = 0;
   if (0 < *(int *)(0x14 + packfileData)) {
     do {
       sectionHeader = hkPackfileHeader_getSectionHeader(packfileData,packfileData,i4);
-      u3 = u3 + (sectionHeader->m_exportsOffset - sectionHeader->m_virtualFixupsOffset) / 0xc;
-      u2 = u2 + ((sectionHeader->m_endOffset + sectionHeader->m_localFixupsOffset) - sectionHeader->m_exportsOffset);
-      i4 = i4 + 1;
+      u3 += (sectionHeader->m_exportsOffset - sectionHeader->m_virtualFixupsOffset) / 0xc;
+      u2 += ((sectionHeader->m_endOffset + sectionHeader->m_localFixupsOffset) - sectionHeader->m_exportsOffset);
+      ++i4;
     } while (i4 < *(int *)(20 + packfileData));
   }
   return ((uint64_t)u3 + (uint64_t)*(unsigned int *)(packfileData + 20) * 4 + 3) * 0x10 + (uint64_t)u2
@@ -223,11 +220,10 @@ extern void hkPackfileSectionHeader_getImports(uint64_t, uint64_t, uint64_t);
 void hkNativePackfileUtils_getImportsExports(int64_t loadedBuffer,uint64_t expOut,uint64_t impOut)
 {
   int64_t value1;
-  int index;
   int64_t value3;
   int64_t index2;
 
-  index = 0;
+  int index = 0;
   if (0 < *(int *)(loadedBuffer + 0x20)) {
     index2 = 0;
     do {
@@ -235,11 +231,10 @@ void hkNativePackfileUtils_getImportsExports(int64_t loadedBuffer,uint64_t expOu
       value1 = *(int *)(value3 + 0x14) + loadedBuffer;
       hkPackfileSectionHeader_getExports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(expOut));
       hkPackfileSectionHeader_getImports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(impOut));
-      index = index + 1;
-      index2 = index2 + 0x40;
+      ++index;
+      index2 += 0x40;
     } while (index < *(int *)(loadedBuffer + 0x20));
   }
-  return;
 }
 }   // namespace ns_hkNativePackfileUtils_getImportsExports
 
@@ -423,8 +418,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
     uint8_t t8;
     uint8_t* currentVersion;
     int32_t strCmp;
-    if (((uint64_t)a1 == (uint64_t)0)) {
-        if (((uint64_t)a2 != (uint64_t)0)) {
+    if ((uint64_t)a1 == (uint64_t)0) {
+        if ((uint64_t)a2 != (uint64_t)0) {
             *(uint64_t*)(a2) = (uint64_t)"Pointer is null";
             v0 = a2;
         } else {
@@ -439,11 +434,11 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
         *(uint32_t*)((uint8_t*)l48 + 0x4) = 0x10c0c010;
         *(uint8_t*)((uint8_t*)l48 + 0x28) = (uint8_t)0x0;
         *(uint32_t*)((uint8_t*)l48 + 0x38) = 0;
-        if ((t0 == 0x57e0e057)) {
-            if ((*(uint32_t*)(a1 + 0x4) == 0x10c0c010)) {
+        if (t0 == 0x57e0e057) {
+            if (*(uint32_t*)(a1 + 0x4) == 0x10c0c010) {
                 t1 = hkStructureLayout_HostLayoutRules;
-                if ((*(uint8_t*)(a1 + 0x10) != (uint8_t)t1)) {
-                    if (((uint64_t)a2 != (uint64_t)0)) {
+                if (*(uint8_t*)(a1 + 0x10) != (uint8_t)t1) {
+                    if ((uint64_t)a2 != (uint64_t)0) {
                         *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different pointer size than this platform.";
                         v1 = a2;
                         v2 = str_Trying_to_process_a_binary_file_with_a_d;
@@ -456,8 +451,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                 } else {
                     t2 = hkStructureLayout_HostLayoutRules_m_littleEndian;
                     t3 = *(uint8_t*)(a1 + 0x11);
-                    if ((t3 != (uint8_t)t2)) {
-                        if (((uint64_t)a2 != (uint64_t)0)) {
+                    if (t3 != (uint8_t)t2) {
+                        if ((uint64_t)a2 != (uint64_t)0) {
                             *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different endian than this platform.";
                             v3 = a2;
                             v4 = str_Trying_to_process_a_binary_file_with_a_d_2;
@@ -470,8 +465,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                     } else {
                         t4 = hkStructureLayout_HostLayoutRules_m_reusePaddingOptimization;
                         t5 = *(uint8_t*)(a1 + 0x12);
-                        if ((t5 != (uint8_t)t4)) {
-                            if (((uint64_t)a2 != (uint64_t)0)) {
+                        if (t5 != (uint8_t)t4) {
+                            if ((uint64_t)a2 != (uint64_t)0) {
                                 *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different padding optimization than this platform.";
                                 v5 = a2;
                                 v6 = str_Trying_to_process_a_binary_file_with_a_d_3;
@@ -484,8 +479,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                         } else {
                             t6 = hkStructureLayout_HostLayoutRules_m_emptyBaseClassOptimization;
                             t7 = *(uint8_t*)(a1 + 0x13);
-                            if ((t7 != (uint8_t)t6)) {
-                                if (((uint64_t)a2 != (uint64_t)0)) {
+                            if (t7 != (uint8_t)t6) {
+                                if ((uint64_t)a2 != (uint64_t)0) {
                                     *(uint64_t*)(a2) = (uint64_t)"Trying to process a binary file with a different empty base class optimization than this platform.";
                                     v7 = a2;
                                     v8 = str_Trying_to_process_a_binary_file_with_a_d_4;
@@ -496,8 +491,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                                 *(uint32_t*)(a0) = 1;
                                 return a0;
                             } else {
-                                if (((uint8_t)((uint8_t)a1 & (uint8_t)0x3) != (uint8_t)0x0)) {
-                                    if (((uint64_t)a2 != (uint64_t)0)) {
+                                if ((uint8_t)((uint8_t)a1 & (uint8_t)0x3) != (uint8_t)0x0) {
+                                    if ((uint64_t)a2 != (uint64_t)0) {
                                         *(uint64_t*)(a2) = (uint64_t)"Packfile data source needs to be 4 byte aligned";
                                         v9 = a2;
                                         v10 = str_Packfile_data_source_needs_to_be_4_byte;
@@ -509,8 +504,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                                     return a0;
                                 } else {
                                     t8 = *(uint8_t*)(a1 + 0x28);
-                                    if ((t8 == (uint8_t)0xff)) {
-                                        if (((uint64_t)a2 != (uint64_t)0)) {
+                                    if (t8 == (uint8_t)0xff) {
+                                        if ((uint64_t)a2 != (uint64_t)0) {
                                             *(uint64_t*)(a2) = (uint64_t)"Packfile file format is too old";
                                             v11 = a2;
                                             v12 = str_Packfile_file_format_is_too_old;
@@ -523,8 +518,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                                     } else {
                                         currentVersion = hkVersionUtil_getCurrentVersion();
                                         strCmp = hkString_strCmp((a1 + 0x28), currentVersion);
-                                        if (((uint32_t)strCmp != 0)) {
-                                            if (((uint64_t)a2 != (uint64_t)0)) {
+                                        if ((uint32_t)strCmp != 0) {
+                                            if ((uint64_t)a2 != (uint64_t)0) {
                                                 *(uint64_t*)(a2) = (uint64_t)"Packfile contents are not up to date";
                                                 v13 = a2;
                                                 v14 = str_Packfile_contents_are_not_up_to_date;
@@ -545,7 +540,7 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                     }
                 }
             } else {
-                if (((uint64_t)a2 != (uint64_t)0)) {
+                if ((uint64_t)a2 != (uint64_t)0) {
                     *(uint64_t*)(a2) = (uint64_t)"Missing packfile magic header. Is this from a binary file?";
                     v15 = a2;
                 } else {
@@ -555,7 +550,7 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                 return a0;
             }
         } else {
-            if (((uint64_t)a2 != (uint64_t)0)) {
+            if ((uint64_t)a2 != (uint64_t)0) {
                 *(uint64_t*)(a2) = (uint64_t)"Missing packfile magic header. Is this from a binary file?";
                 v16 = a2;
             } else {
@@ -1628,19 +1623,15 @@ template void hkArray<char, hkContainerHeapAllocator>::setSize(int);
 namespace ns_hkArray_char_hkContainerHeapAllocator_swap {
 void hkArray_char_hkContainerHeapAllocator_swap(layout::hkArray_char* self,layout::hkArray_char* a)
 {
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = reinterpret_cast<uint64_t>(self->m_data);
+  uint64_t value2 = reinterpret_cast<uint64_t>(self->m_data);
   self->m_data = a->m_data;
   a->m_data = reinterpret_cast<char*>(value2);
-  value1 = self->m_size;
+  uint32_t value1 = self->m_size;
   self->m_size = a->m_size;
   a->m_size = value1;
   value1 = self->m_capacityAndFlags;
   self->m_capacityAndFlags = a->m_capacityAndFlags;
   a->m_capacityAndFlags = value1;
-  return;
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_swap
 

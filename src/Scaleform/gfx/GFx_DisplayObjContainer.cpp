@@ -149,13 +149,13 @@ void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
   self[3] = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_LogBase);
   if (self[0x21] != 0) {
     value1 = (int *)(self[0x21] + 0x18);
-    *value1 = *value1 + -1;
+    --*value1;
     value2 = self[0x21];
     if (*(int *)(value2 + 0x18) == 0) {
       *(uint64_t *)(*(int64_t *)(value2 + 8) + 0x10) = *(uint64_t *)(value2 + 0x10);
       *(uint64_t *)(*(int64_t *)(value2 + 0x10) + 8) = *(uint64_t *)(value2 + 8);
       value3 = (uint64_t *)self[0x21];
-      if (value3 != (uint64_t *)0x0) {
+      if (value3 != nullptr) {
         delete (Scaleform::GFx::MovieDefRootNode *)value3;
       }
     }
@@ -163,13 +163,12 @@ void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
   Scaleform_GFx_DisplayList_Clear((uint64_t)(self + 0x1b), (uint64_t)(self));
   Scaleform_GFx_DisplayObjectBase_SetDirtyFlag((uint64_t)(self));
   value3 = (uint64_t *)self[0x1e];
-  if (value3 != (uint64_t *)0x0) {
+  if (value3 != nullptr) {
     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)*value3);
     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value3);
   }
   Scaleform_ArrayDataBase_dtor_DisplayEntry((uint64_t)(self + 0x1b));
   Scaleform_GFx_InteractiveObject_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_dtor
 
@@ -1094,9 +1093,7 @@ extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t);
 
 uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
 {
-  int64_t displayIndex;
-
-  displayIndex = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(self + 0xd8)));
+  int64_t displayIndex = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(self + 0xd8)));
   if (displayIndex == -1) {
     return 0;
   }
@@ -3334,8 +3331,7 @@ void Scaleform_GFx_DisplayList_RemoveDisplayObject_int(void*, void*, int, void*)
 void DisplayObjContainer::RemoveDisplayObject(int depth, Scaleform_GFx_ResourceId* id)
 {
     {
-        int tmp;
-        tmp = id->Id;
+        int tmp = id->Id;
         Scaleform_GFx_DisplayList_RemoveDisplayObject_int(&this->md8, this, depth, &tmp);
     }
     Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(this);

@@ -16,7 +16,6 @@ extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_Ar
 void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(int64_t arr,uint64_t val,uint64_t less)
 {
   Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
-  return;
 }
 
 // @f4 0x1422f7170  Scaleform/kernel/sf_alg.h:564
@@ -25,7 +24,6 @@ extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_Ar
 void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int(int64_t arr,uint64_t val,uint64_t less)
 {
   Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
-  return;
 }
 
 // @f4 0x1422f7190  Scaleform/kernel/sf_alg.h:515
@@ -1248,26 +1246,24 @@ struct KeyMapEntry { int Action; unsigned int KeyCode; unsigned int SpecKeysPres
 
 void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2(uint32_t *p,KeyMapEntry* source)
 {
-  if (p != (uint32_t *)0x0) {
+  if (p != nullptr) {
     *p = source->Action;
     p[1] = source->KeyCode;
     p[2] = source->SpecKeysPressed;
     p[3] = source->mState;
   }
-  return;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2
 
 // @f4 0x1422f78c0  Scaleform/kernel/sf_allocator.h:338
 void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t p,int64_t count)
 {
-  for (; count != 0; count = count + -1) {
+  for (; count != 0; count = count - 1) {
     if (p != 0) {
       *(uint32_t *)(p + 4) = 0xffffffff;
     }
-    p = p + 0x10;
+    p += 0x10;
   }
-  return;
 }
 
 // @f4 0x1422f78e0  Scaleform/gfx/GFx_Loader.h:1008
@@ -1559,7 +1555,6 @@ void Scaleform_GFx_TextKeyMap_InitWindowsKeyMap();
 void Scaleform_GFx_TextKeyMap_InitMacKeyMap(void)
 {
     Scaleform_GFx_TextKeyMap_InitWindowsKeyMap();
-    return;
 }
 
 // @f4 0x1422f8e10  Scaleform/kernel/sf_array.h:597
@@ -1946,15 +1941,12 @@ extern void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t);
 
 void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
 {
-  uint8_t *value1;
-
   Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(self + 3));
-  value1 = str_empty_69;
-  if ((uint8_t *)self[3] != (uint8_t *)0x0) {
+  uint8_t *value1 = str_empty_69;
+  if ((uint8_t *)self[3] != nullptr) {
     value1 = (uint8_t *)self[3];
   }
                      ((Scaleform::GFx::Clipboard *)self)->OnTextStore((const wchar_t *)value1, (uint64_t)(self[4]));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_SetPlainText
 

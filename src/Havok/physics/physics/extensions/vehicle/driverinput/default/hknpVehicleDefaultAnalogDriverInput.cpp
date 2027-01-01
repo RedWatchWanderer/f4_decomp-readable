@@ -63,19 +63,13 @@ extern "C" __declspec(dllimport) uint64_t __stdcall TlsGetValue(uint32_t);
 uint8_t* hknpVehicleDriverInputAnalogStatus_clone(uint8_t* self)
 {
     uint64_t v0;
-    uint32_t t0;
-    uint64_t r1;
-    uint64_t t2;
-    uint64_t t3;
-    uint64_t r4;
-    uint8_t* t5;
-    t0 = hkMemoryRouter_s_memoryRouter;
-    r1 = TlsGetValue(t0);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)r1 + 0x58);
-    t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-    r4 = (uint64_t)((hkMemoryAllocator *)t2)->blockAlloc(0x20);
-    t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8);
-    if ((r4 != (uint64_t)0)) {
+    uint32_t t0 = hkMemoryRouter_s_memoryRouter;
+    uint64_t r1 = TlsGetValue(t0);
+    uint64_t t2 = *(uint64_t*)((uint8_t*)(uint8_t*)r1 + 0x58);
+    uint64_t t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
+    uint64_t r4 = (uint64_t)((hkMemoryAllocator *)t2)->blockAlloc(0x20);
+    uint8_t* t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8);
+    if (r4 != (uint64_t)0) {
         *(uint32_t*)((uint8_t*)(uint8_t*)r4 + 0x8) = 0xffff0001u;
         *(uint64_t*)((uint8_t*)(uint8_t*)r4) = (uint64_t)hknpVehicleDriverInputAnalogStatus_vftable;
         v0 = r4;

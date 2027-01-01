@@ -719,11 +719,10 @@ void Scaleform::GFx::MovieImpl::SetGeolocationInterval(int geolocationId, int in
     struct { int64_t *v; } w_v1;
 
     w_v1.v = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(self + 0x10) + 0x18)))(self + 0x10,0xb);
-    if (w_v1.v != (int64_t *)0x0) {
+    if (w_v1.v != nullptr) {
         (*(vfunc_t *)(*(vfunc_t **)(*w_v1.v + 0x28)))(w_v1.v,geolocationId,interval);
         Scaleform_RefCountImpl_Release(w_v1.v);
     }
-    return;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetGeolocationInterval
 
@@ -1411,11 +1410,9 @@ struct Scaleform__GFx__MovieImpl
 
 void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__MovieImpl* arLocation)
 {
-    Scaleform__GFx__MovieImpl* pThis;
-    pThis = (Scaleform__GFx__MovieImpl*)apThis;
-    float x;
-    x = ((float*)arLocation)[0];
-    pThis->SetSafeRect(x, ((((float*)arLocation))[1]), (((float*)arLocation)[2]), (((float*)arLocation)[3]));
+    Scaleform__GFx__MovieImpl* pThis = (Scaleform__GFx__MovieImpl*)apThis;
+    float x = ((float*)arLocation)[0];
+    pThis->SetSafeRect(x, (((float*)arLocation)[1]), (((float*)arLocation)[2]), (((float*)arLocation)[3]));
 }
 
 // @f4 0x142109fd0  Scaleform/gfx/GFx_PlayerImpl.h:1216
@@ -2332,7 +2329,7 @@ void Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t ch)
 {
     layout::InteractiveObject* value1 = self->CurrentDragStates[0].pCharacter;
-    if (!(reinterpret_cast<uint64_t>(value1) != ch)) {
+    if (reinterpret_cast<uint64_t>(value1) == ch) {
         self->CurrentDragStates[0].MouseIndex = 0xffffffffu;
         self->CurrentDragStates[0].pCharacter = nullptr;
         self->CurrentDragStates[0].pTopmostEntity = nullptr;

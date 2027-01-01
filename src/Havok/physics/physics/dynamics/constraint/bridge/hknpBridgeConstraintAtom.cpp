@@ -427,7 +427,7 @@ void hknpSolverBuildJacobianFromAtomsNotContact(const hkpConstraintAtom* atoms, 
 void hknpMalleableConstraintData::buildJacobian(const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out)
 {
     hkpConstraintQueryIn min = in;
-    min.m_virtMassFactor = min.m_virtMassFactor * m_strength;
+    min.m_virtMassFactor *= m_strength;
 
     ConstraintInfo info;
     m_constraintData->getConstraintInfo(info);

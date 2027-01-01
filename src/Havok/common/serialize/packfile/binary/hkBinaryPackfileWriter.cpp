@@ -296,11 +296,10 @@ void hkArrayUtil_construct_hkPackfileSectionHeader(int64_t t,uint32_t n)
       if (t != 0) {
         hkString_memSet((uint64_t)(t), (uint64_t)(0), (uint64_t)(8));
       }
-      t = t + 0x40;
-      value1 = value1 - 1;
+      t += 0x40;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x1417e13f0  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -832,7 +831,6 @@ void hkRelocationInfo_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x48);
   }
-  return;
 }
 }   // namespace ns_hkRelocationInfo_operator_delete
 
@@ -1551,9 +1549,7 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t findKey;
-
-  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }

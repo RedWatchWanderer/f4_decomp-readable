@@ -237,7 +237,6 @@ void hknpFirstPersonGun_quitGun(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->reset();
-    return;
 }
 
 // @f4 0x141f8bc10  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:42

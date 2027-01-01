@@ -249,7 +249,6 @@ void hkDataClass_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkDataClass_operator_delete
 
@@ -560,22 +559,19 @@ struct hkMapBase_hkDataObject_Handle { Pair* m_elem; int m_numElems; int m_hashM
 
 void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(hkMapBase_hkDataObject_Handle* self)
 {
-  int value1;
   int64_t index;
-  int64_t value3;
 
-  value1 = self->m_hashMod + 1;
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      value3 = value3 + -1;
-      index = index + 0x18;
+      --value3;
+      index += 0x18;
     } while (value3 != 0);
   }
-  self->m_numElems = self->m_numElems & 0x80000000;
-  return;
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clear
 

@@ -17,12 +17,10 @@ extern uint8_t hkObjectCopier_vftable[];
 
 uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layoutOut,uint32_t flags)
 {
-  uint32_t value1;
-
   *(uint32_t *)(self + 1) = 0xffff0001;
   *self = reinterpret_cast<uint64_t>(hkObjectCopier_vftable);
   *(uint32_t *)(self + 2) = *layoutIn;
-  value1 = *layoutOut;
+  uint32_t value1 = *layoutOut;
   *(uint32_t *)(self + 3) = flags;
   *(uint32_t *)((int64_t)self + 0x14) = value1;
   *(bool *)&((fields::hkObjectCopier *)self)->m_byteSwap_m_bool =
@@ -56,8 +54,8 @@ struct hkClassMember { char pad00[0x18]; hkEnum_hkClassMember_Type_unsigned_char
 uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,hkClassMember* src,hkClassMember* dst)
 {
   if ((static_cast<char>(src->m_type.m_storage) == static_cast<char>(dst->m_type.m_storage)) &&
-     ((static_cast<char>(src->m_subtype.m_storage) == static_cast<char>(dst->m_subtype.m_storage) ||
-      (static_cast<char>(src->m_type.m_storage) == '\x18')))) {
+     (static_cast<char>(src->m_subtype.m_storage) == static_cast<char>(dst->m_subtype.m_storage) ||
+      (static_cast<char>(src->m_type.m_storage) == '\x18'))) {
     return 1;
   }
   return 0;

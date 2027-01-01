@@ -2614,7 +2614,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 			m_firstSharedIndex = m_section->m_sharedVertices.getFirstLocal();
 			m_primitives = m_mesh->m_primitives.begin() + m_section->m_primitives.getFirst();
 			m_packedParms.load(m_section->m_codecParms);
-			m_sharedVerticesIndex = m_sharedVerticesIndex - m_section->m_sharedVertices.getFirstLocal();
+			m_sharedVerticesIndex -= m_section->m_sharedVertices.getFirstLocal();
 		}
 		__forceinline void setSection(const Section*& section)
 		{
@@ -2791,7 +2791,7 @@ namespace hknpCompressedMeshShapeInternals
 		{
 			hkSimdFloat32 maxDistSq;
 			maxDistSq.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), m_collector->m_earlyOutThreshold);
-			maxDistSq = maxDistSq * maxDistSq;
+			maxDistSq *= maxDistSq;
 			hkAabb transformedAabb;
 			hkAabbUtil::calcAabb(m_targetToQuery, context.m_aabb, transformedAabb);
 			hkSimdFloat32 est;
@@ -2803,7 +2803,7 @@ namespace hknpCompressedMeshShapeInternals
 		{
 			hkSimdFloat32 maxDistSq;
 			maxDistSq.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), m_collector->m_earlyOutThreshold);
-			maxDistSq = maxDistSq * maxDistSq;
+			maxDistSq *= maxDistSq;
 			hkAabb aabb0, aabb1;
 			hkAabbUtil::calcAabb(m_targetToQuery, children[0].m_aabb, aabb0);
 			hkAabbUtil::calcAabb(m_targetToQuery, children[1].m_aabb, aabb1);
@@ -2838,7 +2838,6 @@ struct HkcdUnaryLeafDispatch<hknpCompressedMeshShapeTree>
 
 namespace hknpCompressedMeshShapeInternals
 {
-
 	struct GetClosestPointsToConvexQueryScaled : public GetClosestPointsToConvexQueryBase
 	{
 		hkTransformf m_targetToWorldWithScale;
@@ -2862,7 +2861,7 @@ namespace hknpCompressedMeshShapeInternals
 		{
 			hkSimdFloat32 maxDistSq;
 			maxDistSq.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), m_collector->m_earlyOutThreshold);
-			maxDistSq = maxDistSq * maxDistSq;
+			maxDistSq *= maxDistSq;
 			hkAabb transformedAabb;
 			hkAabbUtil::calcAabb(m_targetToWorldWithScale, context.m_aabb, transformedAabb);
 			return aabbAabbDistanceSquared(m_queryAabb, transformedAabb).isLessEqual(maxDistSq);
@@ -2874,7 +2873,6 @@ namespace hknpCompressedMeshShapeInternals
 		}
 		__forceinline int select() const { return 0; }
 	};
-
 }
 
 namespace hknpExternMeshShapeInternals

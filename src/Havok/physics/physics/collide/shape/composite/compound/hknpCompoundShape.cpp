@@ -94,17 +94,15 @@ void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short instanceId,uint8_t
 {
     char v1;
     struct { uint8_t v; } w_v2;
-    uint32_t v3;
-    int64_t instances_m_elements_m_data;
 
-    instances_m_elements_m_data = (int64_t)instanceId * 0x80 + *(int64_t *)&((fields::hknpCompoundShape *)self)->m_instances_m_elements_m_data;
-    v3 = *(uint32_t *)(instances_m_elements_m_data + 0xc);
+    int64_t instances_m_elements_m_data = (int64_t)instanceId * 0x80 + *(int64_t *)&((fields::hknpCompoundShape *)self)->m_instances_m_elements_m_data;
+    uint32_t v3 = *(uint32_t *)(instances_m_elements_m_data + 0xc);
     if (((uint8_t)(v3 >> 6) & 1) != isEnabled) {
         if (isEnabled != 0) {
             v3 = v3 & 0xc0ffffff | 0x40;
         }
         else {
-            v3 = v3 & 0xc0ffffbf;
+            v3 &= 0xc0ffffbf;
         }
         *(uint32_t *)(instances_m_elements_m_data + 0xc) = v3 | 0x3f000000;
         v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0xf0)))(self));
@@ -114,7 +112,6 @@ void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short instanceId,uint8_t
         }
         hkSignal1_unsigned_char_fire((uint8_t *)(self + 0xa8),w_v2.v);
     }
-    return;
 }
 
 // @f4 0x14165a050  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:716

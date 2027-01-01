@@ -260,9 +260,8 @@ void Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(uint32_t *self,uint6
 {
   uint8_t buffer68 [32];
   uint32_t frame48[12];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer68;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer68;
   frame48[0] = *self;
   frame48[1] = self[1];
   frame48[2] = self[2];
@@ -276,7 +275,6 @@ void Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(uint32_t *self,uint6
   frame48[10] = self[10];
   frame48[11] = self[0xb];
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), (uint64_t)(matrixA), (uint64_t)(frame48));
-  return;
 }
 
 // @f4 0x1420fd950  Scaleform/render/Render_Matrix3x4.h:233
@@ -287,9 +285,8 @@ void Scaleform_Render_Matrix3x4_float_Append_Matrix2x4(uint32_t *self,uint64_t m
 {
   uint8_t buffer68 [32];
   uint32_t frame48[12];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer68;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer68;
   frame48[0] = *self;
   frame48[1] = self[1];
   frame48[2] = self[2];
@@ -303,7 +300,6 @@ void Scaleform_Render_Matrix3x4_float_Append_Matrix2x4(uint32_t *self,uint64_t m
   frame48[10] = self[10];
   frame48[11] = self[0xb];
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4_2((uint64_t)(self), (uint64_t)(matrixA), (uint64_t)(frame48));
-  return;
 }
 
 // @f4 0x1420fdad0  Scaleform/gfx/GFx_PlayerImpl.cpp:1758
@@ -3609,9 +3605,8 @@ void Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(uint32_t *self,uint
 {
   uint8_t buffer68 [32];
   uint32_t frame48[12];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer68;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer68;
   frame48[0] = *self;
   frame48[1] = self[1];
   frame48[2] = self[2];
@@ -3625,7 +3620,6 @@ void Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(uint32_t *self,uint
   frame48[10] = self[10];
   frame48[11] = self[0xb];
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), (uint64_t)(frame48), (uint64_t)(matrixA));
-  return;
 }
 
 // @f4 0x14210b1b0  Scaleform/gfx/GFx_PlayerImpl.cpp:4895

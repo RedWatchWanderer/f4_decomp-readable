@@ -165,7 +165,6 @@ void hkDisplayGeometry_dtor();
 void hkDisplayCylinder_dtor(void)
 {
     hkDisplayGeometry_dtor();
-    return;
 }
 
 // @f4 0x141aabe50  Havok/common/visualize/shape/hkDisplayCylinder.h:17

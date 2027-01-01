@@ -385,8 +385,7 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
     Object2* sub = (Object2*)((uint8_t*)value + (__int64)geomSourceId * 24);
     hkcdPlanarGeometry_getAllPolygons(sub->m0, &srcPolyIds, geomRes);
     void* value4 = sub->m0;
-    void* value5;
-    value5 = sub->m0->m18;
+    void* value5 = sub->m0->m18;
     if (value5 != (void*)(hkcdPlanarCsgOperand_getPlanesCollection(this)))
     {
         void* result3 = hkcdPlanarCsgOperand_getPlanesCollection(this);

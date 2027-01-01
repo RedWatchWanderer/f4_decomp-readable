@@ -4633,7 +4633,6 @@ struct hknpHeightFieldShape {
 void hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo(uint64_t *self,uint64_t x,uint64_t z)
 {
   reinterpret_cast<hknpHeightFieldShape*>((int64_t *)*self)->getQuadInfoAt((uint64_t)(x), (uint64_t)(z), (uint64_t)(self + 2), (uint64_t)(self + 4), (uint64_t)((int64_t)self + 0x24));
-  return;
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT
 

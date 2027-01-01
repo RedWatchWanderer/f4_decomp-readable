@@ -619,7 +619,6 @@ void hknpActionManagerEx_unsubscribeFromWorld();
 void hknpActionManagerEx_onWorldDestroyed(void)
 {
     hknpActionManagerEx_unsubscribeFromWorld();
-    return;
 }
 
 // @f4 0x1414d5960  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:178
@@ -727,12 +726,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        i = d;
-        j = h;
+        int i = d;
+        int j = h;
         str = pArr[(d + h) >> 1];
         do
         {

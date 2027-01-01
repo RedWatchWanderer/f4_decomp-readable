@@ -98,19 +98,19 @@ uint64_t Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(uint8_t* self, ui
     *(uint32_t*)((self + 0x20) - 0x8) = overridenFontFlags;
     Scaleform_StringLH_ctor_SF_String((self + 0x20));
     *(uint32_t*)(self + 0x28) = 0x3f800000;
-    if ((pfont != (uint64_t)0)) {
+    if (pfont != (uint64_t)0) {
         Scaleform_RefCountImpl_AddRef((uint8_t*)pfont);
         v0 = pfont;
     } else {
         v0 = (uint64_t)0;
     }
     *(uint64_t*)(self + 0x30) = v0;
-    if ((pfontName != (uint64_t)0)) {
+    if (pfontName != (uint64_t)0) {
         t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0);
         r1 = (uint64_t)((Scaleform::Render::Font *)v0)->GetName();
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8);
         string = Scaleform_String_CompareNoCase_SF_String((uint8_t*)r1, (uint8_t*)pfontName);
-        if (((uint32_t)string != 0)) {
+        if ((uint32_t)string != 0) {
             Scaleform_String_operator_assign_char((self + 0x20), (uint8_t*)pfontName);
         }
         v1 = pfontName;
@@ -1196,8 +1196,7 @@ extern void Scaleform_GFx_Sprite_ExecuteFrameTags(uint64_t, uint64_t);
 void Scaleform_GFx_Sprite_DefaultOnEventLoad(layout::Sprite* self)
 {
   Scaleform_GFx_Sprite_ExecuteFrameTags((uint64_t)(self), (uint64_t)(0));
-  self->Flags = self->Flags | 0x20;
-  return;
+  self->Flags |= 0x20;
 }
 
 // @f4 0x14226bb10  Scaleform/gfx/GFx_Sprite.cpp:1025
@@ -1319,11 +1318,11 @@ void Scaleform::GFx::Sprite::ExecuteFrameTags(unsigned int frame)
     struct { int64_t f0; uint32_t f1; } playlist;
 
     if ((bit_11(*(uint16_t *)(self + 0x6a))) || (frame == 0)) {
-        *(int *)(self + 8) = *(int *)(self + 8) + 1;
+        ++*(int *)(self + 8);
         v2 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x378)))(self));
         if (frame < v2) {
             (*(void (**)(int64_t *, int64_t *, uint32_t))(**(int64_t **)(self + 0x110) + 0x58))(*(int64_t **)(self + 0x110),&playlist.f0,frame);
-            for (v2 = 0; v2 < playlist.f1; v2 = v2 + 1) {
+            for (v2 = 0; v2 < playlist.f1; ++v2) {
                 v3 = *(int64_t **)(playlist.f0 + (uint64_t)v2 * 8);
                 (*(void (**)(int64_t *, uint8_t *, uint64_t))(*v3 + 0x10))(v3,self,4);
             }
@@ -1335,7 +1334,6 @@ void Scaleform::GFx::Sprite::ExecuteFrameTags(unsigned int frame)
         }
         ((Scaleform::RefCountNTSImpl *)(self))->Release();
     }
-    return;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_ExecuteFrameTags
 
@@ -1412,18 +1410,16 @@ extern void Scaleform_GFx_DisplayObjContainer_ForceShutdown(void);
 
 void Scaleform_GFx_Sprite_ForceShutdown(int64_t self)
 {
-  uint8_t value1;
   int64_t *value2;
 
   Scaleform_GFx_DisplayObjContainer_ForceShutdown();
-  value1 = ((Scaleform::GFx::Sprite*)self)->AvmObjOffset;
+  uint8_t value1 = ((Scaleform::GFx::Sprite*)self)->AvmObjOffset;
   if (value1 != 0) {
     value2 = (int64_t *)
              ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x10)))((uint64_t)(self + (uint64_t)value1 * 4));
     ((Callback1V)(*(uint64_t *)(*value2 + 0xe0)))((uint64_t)(value2));
   }
   Scaleform_GFx_InteractiveObject_RemoveFromPlayList((uint64_t)(self));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_ForceShutdown
 
@@ -1986,15 +1982,14 @@ extern uint64_t Scaleform_GFx_InteractiveObject_GetRenderContainer(void);
 
 uint64_t Scaleform_GFx_Sprite_GetRenderContainer(layout::Sprite* self)
 {
-  uint64_t value1;
   uint64_t *value2;
 
-  value1 = Scaleform_GFx_InteractiveObject_GetRenderContainer();
+  uint64_t value1 = Scaleform_GFx_InteractiveObject_GetRenderContainer();
   if (self->pDrawingAPI.pObject != 0) {
     value2 = (uint64_t *)
              (*(int64_t *)
                (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8
+               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8
                ) + 0x90);
     if ((*(uint8_t *)value2 & 1) != 0) {
       value2 = (uint64_t *)((*value2 & 0xfffffffffffffffe) + 0x10);
@@ -3276,9 +3271,8 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(void*, con
 
 bool Sprite::GotoLabeledFrame(void* label, int offset)
 {
-    unsigned int targetFrame;
     TimelineDef* value = pDef;
-    targetFrame = 0xffffffff;
+    unsigned int targetFrame = 0xffffffff;
     if ((value->GetLabeledFrame(label, &targetFrame, 0)) != 0)
     {
         vf110(targetFrame + offset);
@@ -5017,16 +5011,12 @@ extern uint64_t Scaleform_GFx_DisplayList_UnloadAll(uint64_t, uint64_t);
 
 void Scaleform_GFx_Sprite_OnUnloading(layout::Sprite* self)
 {
-  int64_t *value1;
-  uint8_t unloadAll;
-
-  unloadAll = (uint8_t)Scaleform_GFx_DisplayList_UnloadAll((uint64_t)(&self->mDisplayList), (uint64_t)(self));
+  uint8_t unloadAll = (uint8_t)Scaleform_GFx_DisplayList_UnloadAll((uint64_t)(&self->mDisplayList), (uint64_t)(self));
   if (self->AvmObjOffset == 0) {
     return;
   }
-  value1 = (int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)self->AvmObjOffset * 4);
+  int64_t *value1 = (int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)self->AvmObjOffset * 4);
                      ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(unloadAll));
-  return;
 }
 
 // @f4 0x14226d430  Scaleform/gfx/GFx_Sprite.cpp:1606
@@ -6038,7 +6028,6 @@ void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoad
     }
     *(uint32_t *)(*(int64_t *)(self + 0x108) + 0x28) = loadingFrame;
   }
-  return;
 }
 
 // @f4 0x14226db20  Scaleform/gfx/GFx_DisplayObject.h:229

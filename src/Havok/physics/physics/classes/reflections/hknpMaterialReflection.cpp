@@ -22,7 +22,6 @@ void hkStringPtr_dtor();
 void cleanupLoadedObjecthknpMaterial(void)
 {
     hkStringPtr_dtor();
-    return;
 }
 
 // @f4 0x141a5e4b0  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:189

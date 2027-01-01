@@ -1184,7 +1184,6 @@ void Scaleform_GFx_DrawTextManager_Capture(int64_t self,char onChangeOnly)
     }
   }
   Scaleform_Render_ContextImpl_Context_Capture((uint64_t)(*(int64_t *)(self + 0x18) + 0x70));
-  return;
 }
 
 // @f4 0x1422eafc0  Scaleform/gfx/GFx_DrawText.cpp:314
@@ -2448,9 +2447,8 @@ void Scaleform_Render_TreeText_SetColor(void*, void*);
 
 void Scaleform_GFx_DrawTextImpl_SetColor(DrawTextImpl* apArg1, Object* c)
 {
-    int tmp;
     void* value = apArg1->m18;
-    tmp = c->m0;
+    int tmp = c->m0;
     Scaleform_Render_TreeText_SetColor(value, &tmp);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetColor
@@ -2933,10 +2931,9 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_String(DrawTextImpl* context, String
 {
     Scaleform_GFx_DrawTextManager_CheckFontStatesChange(context->pDrawTextCtxt);
 
-    void* obj18;
     uint64_t raw = str->pData;
     uint64_t extra = context->pDrawTextCtxt->pHeap;
-    obj18 = context->pTextNode;
+    void* obj18 = context->pTextNode;
 
     Scaleform_ArrayDH imgInfoArr;
     imgInfoArr.Data_Data = 0;
@@ -3147,7 +3144,6 @@ void Scaleform_GFx_DrawTextImpl_SetText_String(int64_t self,uint64_t *str)
 {
   Scaleform_GFx_DrawTextManager_CheckFontStatesChange((uint64_t)(*(uint64_t *)(self + 0x10)));
   Scaleform_Render_TreeText_SetText_char((uint64_t)(*(uint64_t *)(self + 0x18)), (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff));
-  return;
 }
 
 // @f4 0x1422ed350  Scaleform/gfx/GFx_DrawText.cpp:92

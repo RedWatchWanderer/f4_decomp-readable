@@ -12,7 +12,6 @@
 namespace ns_Scaleform_UTF8Util_DecodeNextChar_Advance0 {
 namespace Scaleform {
 namespace UTF8Util {
-
 // Decodes one UTF-8 character from *putf8Buffer, advancing the pointer past it.
 // Returns 0 at a NUL byte without advancing, 0xFFFD for an invalid or overlong
 // sequence, and the code point otherwise.
@@ -20,9 +19,8 @@ namespace UTF8Util {
 unsigned long DecodeNextChar_Advance0(char const** putf8Buffer)
 {
     unsigned long uc;
-    char c;
 
-    c = **putf8Buffer;
+    char c = **putf8Buffer;
     (*putf8Buffer)++;
     if (c == 0)
         return 0;  // End of buffer.
@@ -182,7 +180,6 @@ unsigned long DecodeNextChar_Advance0(char const** putf8Buffer)
         return 0xFFFD;
     }
 }
-
 }  // namespace UTF8Util
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_UTF8Util_DecodeNextChar_Advance0
@@ -191,16 +188,14 @@ unsigned long DecodeNextChar_Advance0(char const** putf8Buffer)
 namespace ns_Scaleform_UTF8Util_DecodeString {
 namespace Scaleform {
 namespace UTF8Util {
-
 // The unbounded path below decodes one character per iteration. The original
 // unit let the compiler inline the decoder there, while the bounded path keeps
 // a call to the shared helper; this local copy reproduces that inlining.
 static unsigned long DecodeNextCharInline(char const** putf8Buffer)
 {
     unsigned long uc;
-    char c;
 
-    c = **putf8Buffer;
+    char c = **putf8Buffer;
     (*putf8Buffer)++;
     if (c == 0)
         return 0;  // End of buffer.
@@ -397,7 +392,6 @@ unsigned __int64 DecodeString(wchar_t* pbuff, char const* putf8str, __int64 byte
     *pbuff = 0;
     return pbuff - pbegin;
 }
-
 }  // namespace UTF8Util
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_UTF8Util_DecodeString
@@ -523,9 +517,8 @@ namespace Scaleform
         inline UInt32 DecodeNextChar_Advance0(const char** putf8Buffer)
         {
             UInt32 uc;
-            char c;
 
-            c = **putf8Buffer;
+            char c = **putf8Buffer;
             (*putf8Buffer)++;
             if (c == 0)
                 return 0;
@@ -725,9 +718,8 @@ UInt32 Scaleform_UTF8Util_DecodeNextChar_Advance0(const char** putf8Buffer);
 static inline UInt32 DecodeNextChar(const char** putf8Buffer)
 {
     UInt32 uc;
-    char c;
 
-    c = **putf8Buffer;
+    char c = **putf8Buffer;
     (*putf8Buffer)++;
     if (c == 0)
         return 0;  // End of buffer.
@@ -938,9 +930,8 @@ namespace Scaleform
         inline UInt32 DecodeNextChar_Advance0(const char** putf8Buffer)
         {
             UInt32 uc;
-            char c;
 
-            c = **putf8Buffer;
+            char c = **putf8Buffer;
             (*putf8Buffer)++;
             if (c == 0)
                 return 0;

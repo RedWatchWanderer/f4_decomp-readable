@@ -1617,17 +1617,12 @@ void Scaleform::Render::ContextImpl::Entry::destroyHelper()
 {
     uint8_t *self = (uint8_t *)this;
     uint64_t *v1;
-    int64_t v2;
-    uint64_t *v3;
-    int64_t v4;
-    int64_t *v5;
-    uint64_t v6;
 
-    v3 = *(uint64_t **)self;
-    v6 = (uint64_t)self & 0xfffffffffffff000;
-    v4 = *(int64_t *)(v6 + 0x18);
-    v2 = ((int64_t)(self + (-0x38 - v6)) / 0x38 & 0xffffffffU) * 8 + 0x28;
-    v5 = *(int64_t **)(v2 + *(int64_t *)(v6 + 0x20));
+    uint64_t *v3 = *(uint64_t **)self;
+    uint64_t v6 = (uint64_t)self & 0xfffffffffffff000;
+    int64_t v4 = *(int64_t *)(v6 + 0x18);
+    int64_t v2 = ((int64_t)(self + (-0x38 - v6)) / 0x38 & 0xffffffffU) * 8 + 0x28;
+    int64_t *v5 = *(int64_t **)(v2 + *(int64_t *)(v6 + 0x20));
     (*(void (**)(int64_t *))(*v5 + 0x18))(v5);
     if (*(int64_t *)(self + 0x28) != 0) {
         *(uint64_t *)(*(int64_t *)(self + 0x28) + 8) = *(uint64_t *)(self + 0x30);
@@ -1635,7 +1630,7 @@ void Scaleform::Render::ContextImpl::Entry::destroyHelper()
         *(uint64_t *)(self + 0x30) = 0;
         *(uint64_t *)(self + 0x28) = 0;
     }
-    if (v3 != (uint64_t *)0x0) {
+    if (v3 != nullptr) {
         (*(void (**)(int64_t *))(*v5 + 0x20))(v5);
         if (bit_31(*(uint32_t *)(v3 + 1))) {
             if (((uint8_t)self[0x10] & 1) != 0) {
@@ -1648,7 +1643,7 @@ void Scaleform::Render::ContextImpl::Entry::destroyHelper()
         else {
             v5 = (int64_t *)(v4 + 0x50);
             v1 = (uint64_t *)(v2 + *(int64_t *)(v6 + 0x20));
-            *v1 = *v1 | 1;
+            *v1 |= 1;
             v2 = *v5;
             *(int64_t **)(self + 8) = v5;
             *(int64_t *)self = v2;
@@ -1662,14 +1657,13 @@ void Scaleform::Render::ContextImpl::Entry::destroyHelper()
     else {
         v5 = (int64_t *)(v4 + 0x50);
         v1 = (uint64_t *)(v2 + *(int64_t *)(v6 + 0x20));
-        *v1 = *v1 | 1;
+        *v1 |= 1;
         v2 = *v5;
         *(int64_t **)(self + 8) = v5;
         *(int64_t *)self = v2;
         *(uint8_t **)(*v5 + 8) = self;
         *v5 = (int64_t)self;
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_destroyHelper
 

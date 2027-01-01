@@ -23,9 +23,8 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(layout::fl_
   uint8_t buffer448 [32];
   uint64_t buffer428 [2];
   uint8_t buffer418 [1024];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer448;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer448;
   if (self->pContentLoaderInfo.pObject != 0) {
     Scaleform_SFsprintf((uint64_t)(buffer418), (uint64_t)(0x400), (uint64_t)("Error reading %s"), (uint64_t)(url));
     value1 = self->pContentLoaderInfo.pObject;
@@ -35,11 +34,10 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(layout::fl_
     uint64_t last = buffer428[0];
     if (((last != 0) && ((last & 1) == 0)) &&
        ((*(uint32_t *)(last + 0x20) & 0x3fffff) != 0)) {
-      *(uint32_t *)(last + 0x20) = *(uint32_t *)(last + 0x20) - 1;
+      --*(uint32_t *)(last + 0x20);
       Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
     }
   }
-  return;
 }
 
 // @f4 0x142256ee0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:266
@@ -2686,18 +2684,14 @@ extern uint64_t security_cookie;
 
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet(Stage* self,int *result)
 {
-  int64_t *value1;
-  float *value2;
   uint8_t buffer48 [32];
   uint8_t buffer28 [16];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer48;
-  value1 = *(int64_t **)
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer48;
+  int64_t *value1 = *(int64_t **)
             (*(int64_t *)(reinterpret_cast<int64_t>(self->pTraits.pObject->pVM) + 0x2d0) + 0x10);
-  value2 = (float *)((Callback2R)(*(uint64_t *)(*value1 + 0x90)))((uint64_t)(value1), (uint64_t)(buffer28));
+  float *value2 = (float *)((Callback2R)(*(uint64_t *)(*value1 + 0x90)))((uint64_t)(value1), (uint64_t)(buffer28));
   *result = (int)(value2[2] - *value2);
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet
 

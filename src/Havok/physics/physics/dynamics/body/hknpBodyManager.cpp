@@ -1974,7 +1974,6 @@ void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((hkMemoryAllocator*)((__int64)(self)))->blockAlloc();
-    return;
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
 
@@ -1991,7 +1990,6 @@ void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((hkMemoryAllocator*)((__int64)(self)))->blockFree();
-    return;
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
 
@@ -2338,41 +2336,21 @@ template void hkArrayBase<hkAabb16>::_setSize(hkMemoryAllocator&, int);
 namespace ns_hkMapBase_clear_ushort {
 struct Pair;
 struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
-
 void hkMapBase_clear_ushort(hkMapBase* self)
-
 {
-
-  int value1;
-
   int64_t index;
-
-  int64_t value3;
-
-  value1 = self->m_hashMod + 1;
-
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
 
   if (0 < value1) {
-
     index = 0;
-
     do {
-
       *(uint16_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffff;
-
-      value3 = value3 + -1;
-
-      index = index + 0x10;
-
+      --value3;
+      index += 0x10;
     } while (value3 != 0);
-
   }
-
-  self->m_numElems = self->m_numElems & 0x80000000;
-
-  return;
-
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_ushort
 

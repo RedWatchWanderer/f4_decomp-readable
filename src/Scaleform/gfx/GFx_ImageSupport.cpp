@@ -337,7 +337,7 @@ uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue171 != 0)) {
+    if (atomicValue171 == 0) {
         const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
@@ -391,12 +391,12 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
 {
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (!(value91 == 0)) {
+    if (value91 != 0) {
         Scaleform_RefCountImpl_Release(value91);
     }
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue311 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value231 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue311 != 0)) {
+    if (atomicValue311 == 0) {
         const uint64_t value371 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371);
         reinterpret_cast<MemoryHeap*>(value371)->Free((value231 & 0xfffffffffffffffcULL));
@@ -527,12 +527,12 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_GFx_MemoryBufferZlibImage_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
     const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>((value291 & 0xfffffffffffffffcULL))->value));
-    if (!(atomicValue371 != 0)) {
+    if (atomicValue371 == 0) {
         const uint64_t value431 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value431);
         reinterpret_cast<MemoryHeap*>(value431)->Free((value291 & 0xfffffffffffffffcULL));
@@ -541,7 +541,7 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_scalar_deleting_dtor(uint64_t arg1,
     const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
     reinterpret_cast<DispatchInterface_46*>(value561)->Free(value631);
     Scaleform_Render_Image_dtor(arg1);
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
         reinterpret_cast<DispatchInterface_64*>(value871)->Free(arg1);
@@ -564,7 +564,6 @@ struct ZlibImageSource
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -595,7 +594,7 @@ ZlibImageSource* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(ZlibImageSou
 	Scaleform_RefCountImpl_Release(u382);
 	}
 	Scaleform_Render_FileImageSource_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)((unsigned int)auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}

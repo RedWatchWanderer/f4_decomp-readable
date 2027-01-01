@@ -1675,9 +1675,8 @@ extern "C" void Scaleform_GFx_AS3_Class_ctor(void* object, void* first);
 // Creates the two paired objects, links them, and registers a third helper.  src: reasoned name (call site).
 Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits(Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* __restrict result, Scaleform_GFx_AS3_VM* __restrict vm)
 {
-    void* first;
     MemoryHeap* allocator = vm->MHeap;
-    first = allocator->Allocate(0xd0, 0);
+    void* first = allocator->Allocate(0xd0, 0);
     if (first)
     {
         Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(first, vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DCI);
@@ -1690,8 +1689,7 @@ Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_Class
 
     result->pV = first;
 
-    void* second;
-    second = allocator->Allocate(0xf0, 0);
+    void* second = allocator->Allocate(0xf0, 0);
     if (second)
     {
         Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(second, vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DCI);
@@ -1784,7 +1782,7 @@ inline bool IsPointerTagged(const void* p) { return ((uintptr_t)p & 1) != 0; }
 inline void ReleaseRef(Counted* object)
 {
     if (object && !IsPointerTagged(object) && (object->RefCount & 0x3fffff) != 0) {
-        object->RefCount = object->RefCount - 1;
+        --object->RefCount;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
     }
 }
@@ -1812,12 +1810,12 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_SPtr(void* context, VM* target, Value* ob
         Counted* object = result.r;
         void* link = result.link;
         if (object) {
-            object->RefCount = object->RefCount + 1;
+            ++object->RefCount;
             object->RefCount &= 0x8fbfffff;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(link, object);
         if (object && !IsPointerTagged(object) && (object->RefCount & 0x3fffff) != 0) {
-            object->RefCount = object->RefCount - 1;
+            --object->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }
@@ -5070,8 +5068,7 @@ static inline void release_ref(Object4*& ref, void* __restrict newValue)
             }
             else
             {
-                uint32_t count;
-                count = (&old->RefCount)[0];
+                uint32_t count = (&old->RefCount)[0];
                 if (0 != (count & 0x3fffff))
                 {
                     (&old->RefCount)[0] = count - 1;
@@ -5134,7 +5131,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(inst, traits);
         ((void**)inst)[0] = (void*)&Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         ((Object3*)inst)->m40 = 0;
-        ((((Object3*)inst)))->m48 = 0;
+        (((Object3*)inst))->m48 = 0;
         ((Object3*)inst)->m50 = 0;
         ((Object3*)inst)->m58 = 0;
         value = inst;
@@ -7204,7 +7201,7 @@ uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::AS
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
     const uint32_t atomicValue591 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue591 != 0)) {
+    if (atomicValue591 == 0) {
         const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value651);
         reinterpret_cast<MemoryHeap*>(value651)->Free((value501 & 0xfffffffffffffffcULL));
@@ -9290,7 +9287,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_v
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInstance(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x58) = 0;
         const double value4 = 0.4799655442984406;
@@ -9477,7 +9474,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable[];
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeInstance(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x40) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable);
@@ -13028,7 +13025,6 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(layout::fl_geom_Vect
     self->y = (value7 / value9);
     const double value12 = *reinterpret_cast<const double*>(result);
     self->z = (value10 / value12);
-    return;
 }
 
 // @f4 0x1423d1690  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:116
@@ -13272,7 +13268,7 @@ void Vector3D::project(const Scaleform::GFx::AS3::Value& result)
 {
     double value = m58;
     double value2 = m48 / m58;
-    m40 = m40 / m58;
+    m40 /= m58;
     double value3 = m50;
     m48 = value2;
     m50 = value3 / value;
