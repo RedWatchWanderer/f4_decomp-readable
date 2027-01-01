@@ -1630,7 +1630,8 @@ void hknpRagdollPenetrationHitCollector_operator_delete(void* p)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct bhkRagdollSystem {
+class bhkRagdollSystem {
+public:
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
