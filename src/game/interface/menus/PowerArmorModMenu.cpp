@@ -4361,7 +4361,14 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
             v1047 = (unsigned int)((unsigned int)(v1007));
             LCopy:;
             v1048 = (unsigned int)(*(unsigned char*)((char*)(v1045) + 3));
-            if ((unsigned char)(v1048) == (unsigned char)0) goto L140ba723c;
+            if ((unsigned char)(v1048) == (unsigned char)0) {
+                v1105 = (unsigned int)(*(int*)((char*)(v1045)));
+                v1106 = (unsigned int)(v1046);
+                v1107 = (unsigned int)(v1105 >> (unsigned char)4);
+                v1051 = (__int64)(v1106 + v1040);
+                v1052 = (unsigned int)(v1107 & (unsigned int)1048575);
+                goto LType;
+            }
             if ((unsigned char)(v1048) != (unsigned char)255) {
                 v1049 = (unsigned int)(*(int*)((char*)(v1045)));
                 v1047 = (unsigned int)(v1047 + (unsigned int)1);
@@ -4397,13 +4404,6 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     v1088 = (__int64)((__int64)&lframe + (__int64)40);
     BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator((__int64)(v1088));
     return;
-    L140ba723c:;
-    v1105 = (unsigned int)(*(int*)((char*)(v1045)));
-    v1106 = (unsigned int)(v1046);
-    v1107 = (unsigned int)(v1105 >> (unsigned char)4);
-    v1051 = (__int64)(v1106 + v1040);
-    v1052 = (unsigned int)(v1107 & (unsigned int)1048575);
-    goto LType;
 }
 }   // namespace ns_BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac
 

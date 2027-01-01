@@ -8972,15 +8972,10 @@ extern "C" int hash_memory(int hash, const unsigned char* in,
         return 13;
     }
 
-    if ((err = hash_descriptor_2[hash].init(md)) != 0) {
-        goto LBL_ERR;
+    if ((err = hash_descriptor_2[hash].init(md)) == 0 && (err = hash_descriptor_2[hash].process(md, in, inlen)) == 0) {
+        err = hash_descriptor_2[hash].done(md, out);
+        *outlen = hash_descriptor_2[hash].hashsize;
     }
-    if ((err = hash_descriptor_2[hash].process(md, in, inlen)) != 0) {
-        goto LBL_ERR;
-    }
-    err = hash_descriptor_2[hash].done(md, out);
-    *outlen = hash_descriptor_2[hash].hashsize;
-LBL_ERR:
     ((void (__cdecl*)(void*))imp_free)(md);
     return err;
 }

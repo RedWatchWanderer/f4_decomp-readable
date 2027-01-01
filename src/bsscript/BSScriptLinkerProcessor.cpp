@@ -3195,10 +3195,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0683644a(BSTScatterTableBase* table,
     while (current != end)
     {
         BSTBTreePolicy_Node* pRoot = aFunctor->alreadyHandledVars->pRoot;
-        if (pRoot == nullptr)
-            goto call_add;
-
-        while (true)
+        while (pRoot != nullptr)
         {
             uint32_t used = pRoot->uiUsedEntries;
             uint32_t low = 0;
@@ -3219,11 +3216,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0683644a(BSTScatterTableBase* table,
                     goto advance;
             }
             pRoot = pRoot->pNodes[high];
-            if (pRoot == nullptr)
-                goto call_add;
         }
-
-    call_add:
         BSScriptLinkerProcessor_lambda_084677c3_operator_call(aFunctor->addVarFunctor, &current->Key, &current->Value);
     advance:
         do

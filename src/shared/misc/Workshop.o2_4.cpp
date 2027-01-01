@@ -9174,16 +9174,11 @@ struct TESObjectREFR
 float Workshop_GetRestrictedBuildRadius(TESObjectREFR* arItem)
 {
     Actor* pActor;
-    if (arItem == nullptr)
-        goto clearActor;
-    pActor = arItem->IsActor();
-    if (pActor == nullptr)
-        goto clearActor;
-    if (!pActor->IsImmobile() || Workshop_IsMannequin(arItem))
-        goto clearActor;
-    goto haveActor;
-
-clearActor:
+    if (arItem != nullptr)
+    {
+        pActor = arItem->IsActor();
+        if (pActor != nullptr && pActor->IsImmobile() && !Workshop_IsMannequin(arItem)) goto haveActor;
+    }
     pActor = nullptr;
 
 haveActor:

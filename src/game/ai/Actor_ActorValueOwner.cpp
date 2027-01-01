@@ -3182,25 +3182,20 @@ SetMovementState:
         ++ppKeyword;
     }
 
-    if (uiprevNumInjured < 2)
+    if (uiprevNumInjured < 2 && uicurrentNumInjured == 2)
     {
-        if (uicurrentNumInjured == 2)
+        if (apActor != TESObjectREFR_pPlayerRefr
+            && !Actor_IsKnockedOut(apActor)
+            && apActor->State.nLifeState != 7)
         {
-            if (apActor != TESObjectREFR_pPlayerRefr
-                && !Actor_IsKnockedOut(apActor)
-                && apActor->State.nLifeState != 7)
-            {
-                Actor_ClearPath(apActor);
-                apActor->State.uFlags &= 0xFEFFFFFF;
-                apActor->State.uFlags |= 0xE00000;
-            }
-            IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
-                          (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
-            goto UpdateAnimations;
+            Actor_ClearPath(apActor);
+            apActor->State.uFlags &= 0xFEFFFFFF;
+            apActor->State.uFlags |= 0xE00000;
         }
+        IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
+                      (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
     }
-
-    if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
+    else if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
     {
         if (apActor != TESObjectREFR_pPlayerRefr && Actor_IsKnockedDown(apActor))
             apActor->State.nKnockState = 0;
@@ -3225,8 +3220,6 @@ SetMovementState:
         BSFixedString_dtor(&action.AnimEvent);
         ActionInput_dtor(&action);
     }
-
-UpdateAnimations:
     Actor_HandleDefaultAnimationsSwitch(apActor);
     Actor_HandleItemEquip(apActor, false);
     Actor_ForceUpdateCachedMovementType(apActor);

@@ -22843,15 +22843,14 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj
         if (ptr2 != 0) {
             if (((unsigned char)ptr2 & 1) != 0) {
                 *(__int64*)(obj + 0x78) = ptr2 + -1;
-                goto done;
-            }
-            value5 = *(int*)(ptr2 + 0x20);
-            if ((value5 & 4194303) != 0) {
-                *(int*)(ptr2 + 0x20) = value5 - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr2);
+            } else {
+                value5 = *(int*)(ptr2 + 0x20);
+                if ((value5 & 4194303) != 0) {
+                    *(int*)(ptr2 + 0x20) = value5 - 1;
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr2);
+                }
             }
         }
-        done:
         *(__int64*)(obj + 0x78) = obj2;
     }
     return;

@@ -1931,14 +1931,11 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                 if (v1014 != (__int64)0) {
                     v1015 = (unsigned int)(*(int*)((char*)(v1013) + 8));
                     uisoundFormID = (unsigned int)(*(int*)((char*)(v1014) + 20));
-                    if (v1015 == (unsigned int)1) {
-                        if ((unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) == (unsigned char)(v1012)) {
-                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
-                            goto LCopy;
-                        }
+                    if (v1015 != (unsigned int)1 || (unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) != (unsigned char)(v1012)) {
+                        baddSound = (unsigned char)((unsigned char)1);
+                    } else {
+                        std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
                     }
-                    baddSound = (unsigned char)((unsigned char)1);
-                    LCopy:;
                     if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
                     if ((unsigned char)(baddSound) != (unsigned char)0) {
                         LType:;
@@ -1951,12 +1948,10 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                                 } else {
                                     v1020 = (unsigned int)((unsigned int)(v1012));
                                 }
-                                if (v1020 == uisoundFormID) {
-                                    if ((__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
-                                        if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
-                                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
-                                            goto L1406548bb;
-                                        }
+                                if (v1020 == uisoundFormID && (__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
+                                    if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
+                                        std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
+                                        goto L1406548bb;
                                     }
                                 }
                                 baddSound = (unsigned char)((unsigned char)1);

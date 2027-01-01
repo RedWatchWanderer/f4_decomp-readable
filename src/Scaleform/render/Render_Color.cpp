@@ -673,52 +673,53 @@ void Color::SetHSV(float h, float s, float v)
     {
         // achromatic (gray)
         r = g = b = v;
-        goto convert_rgb;
     }
-    // sector 0 to 5
-    if (h == 1.0)
-        h = 0.0;
     else
-        h *= 6.0;
-    // factorial part of hue
-    f = h - (int)h;
-    p = v * (1.0f - s);
-    q = v * (1.0f - s * f);
-    t = v * (1.0f - s * (1.0f - f));
-    switch ((int)h)
     {
-    case 0:
-        r = v;
-        g = t;
-        b = p;
-        break;
-    case 1:
-        r = q;
-        g = v;
-        b = p;
-        break;
-    case 2:
-        r = p;
-        g = v;
-        b = t;
-        break;
-    case 3:
-        r = p;
-        g = q;
-        b = v;
-        break;
-    case 4:
-        r = t;
-        g = p;
-        b = v;
-        break;
-    default:
-        r = v;
-        g = p;
-        b = q;
-        break;
+        // sector 0 to 5
+        if (h == 1.0)
+            h = 0.0;
+        else
+            h *= 6.0;
+        // factorial part of hue
+        f = h - (int)h;
+        p = v * (1.0f - s);
+        q = v * (1.0f - s * f);
+        t = v * (1.0f - s * (1.0f - f));
+        switch ((int)h)
+        {
+        case 0:
+            r = v;
+            g = t;
+            b = p;
+            break;
+        case 1:
+            r = q;
+            g = v;
+            b = p;
+            break;
+        case 2:
+            r = p;
+            g = v;
+            b = t;
+            break;
+        case 3:
+            r = p;
+            g = q;
+            b = v;
+            break;
+        case 4:
+            r = t;
+            g = p;
+            b = v;
+            break;
+        default:
+            r = v;
+            g = p;
+            b = q;
+            break;
+        }
     }
-convert_rgb:
     SetRGBFloat(r, g, b);
 }
 

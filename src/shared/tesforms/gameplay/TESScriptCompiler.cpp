@@ -537,19 +537,17 @@ uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t
     compileData.eCompilerIndex = index;
     compileData.bIsPartialScript = 1;
     compileData.pCurrentScript = saved;
-    if (index != SYSTEM_WINDOW_COMPILER)
+    if (index != SYSTEM_WINDOW_COMPILER && (((::Script *)saved)->GetFormEditorIDLength()) != 0)
     {
-        if ((((::Script *)saved)->GetFormEditorIDLength()) != 0)
-        {
-            void* str = (void *)((::Script *)compileData.pCurrentScript)->GetFormEditorID();
-            BSStringT_char_1_DynamicMemoryManagementPol_Set((&compileData.m10)[0], str, 0);
-            goto done;
-        }
+        void* str = (void *)((::Script *)compileData.pCurrentScript)->GetFormEditorID();
+        BSStringT_char_1_DynamicMemoryManagementPol_Set((&compileData.m10)[0], str, 0);
     }
-    int idx = compileData.eCompilerIndex;
-    void* str = (void*)compilerNames[idx];
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(compileData.m10, str, 0);
-done:
+    else
+    {
+        int idx = compileData.eCompilerIndex;
+        void* str = (void*)compilerNames[idx];
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(compileData.m10, str, 0);
+    }
     compileData.input = (void *)(*(uint64_t*)((uint8_t*)saved + 0x38));
     uint8_t bret = ScriptCompiler_Compile(self, saved, &compileData);
     ScriptCompileData_dtor(&compileData);

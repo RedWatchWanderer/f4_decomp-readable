@@ -2173,28 +2173,21 @@ void BSTScatterTableBase_ForEachImpl_lambda_989cd099(BSTScatterTableBase* table,
         loopEnd = begin + table->uiSize;
 
     int keepGoing = 1;
-    if (it == loopEnd)
-        goto finished;
-
-process:
-    if (keepGoing != 1)
-        goto finished;
+    while (it != loopEnd)
     {
-        uint64_t object = it->Key;
-        uint64_t base = *(uint64_t*)((char*)aFunctor->__this + 0x78);
-        keepGoing = BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(aFunctor->aFunctor, (void*)object, base + (uint64_t)it->Value * 40);
+        if (keepGoing != 1)
+            break;
+        {
+            uint64_t object = it->Key;
+            uint64_t base = *(uint64_t*)((char*)aFunctor->__this + 0x78);
+            keepGoing = BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(aFunctor->aFunctor, (void*)object, base + (uint64_t)it->Value * 40);
+        }
+
+        do
+        {
+            ++it;
+        } while (it < scanEnd && it->pNext == 0);
     }
-
-    do
-    {
-        ++it;
-    } while (it < scanEnd && it->pNext == 0);
-
-    if (it != loopEnd)
-        goto process;
-
-finished:
-    ;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_989cd099
 

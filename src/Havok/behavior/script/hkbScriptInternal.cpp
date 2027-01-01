@@ -12212,16 +12212,15 @@ void hkbInternal::hks::GarbageCollector::finalizeUserdataWorker(lua_State* calli
             stepsLeft = m_stepsLeft - m_costs_m_traverseUserdata;
         }
         m_activeUD = next;
-        if (stepsLeft < m_target) goto finish;
+        if (stepsLeft < m_target)
+        {
+            stack = callingState->m_apistack_top;
+            *(unsigned int*)((char*)stack + 8) = 0;
+            goto common;
+        }
         m_stepsLeft = stepsLeft;
         ud = (UserData*)next;
-        if (next) continue;
-        goto tail;
-
-    finish:
-        stack = callingState->m_apistack_top;
-        *(unsigned int*)((char*)stack + 8) = 0;
-        goto common;
+        if (!next) break;
     }
 
 tail:

@@ -4927,16 +4927,21 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(BGSObjectInstanc
 parse_loop:
     {
         uint8_t tag = cursor[3];
-        if (tag == 0)
-            goto parse_zero;
-        if (tag == 0xff)
-            goto empty;
-        uint32_t word = *(uint32_t*)cursor;
-        ++passes;
-        cursor += 4;
-        sum += word & 0xffffff;
-        if (passes < 1)
-            goto parse_loop;
+        if (tag == 0) {
+            uint32_t packed = *(uint32_t*)cursor;
+            uint32_t shifted = packed >> 3;
+            items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
+            count = shifted & 0x1fffff;
+            goto loop_check;
+        }
+        if (tag != 0xff) {
+            uint32_t word = *(uint32_t*)cursor;
+            ++passes;
+            cursor += 4;
+            sum += word & 0xffffff;
+            if (passes < 1)
+                goto parse_loop;
+        }
     }
 
 empty:
@@ -4951,32 +4956,21 @@ loop_check:
             uint32_t value = *(uint32_t*)entry;
             void* resolved = BGSObjectInstanceExtra_GetModFromID(value);
             if (!resolved)
-                goto next_item;
+                continue;
             void** node = (void**)*arFunctor;
             if (cur[2] != 0)
-                goto next_item;
+                continue;
             if (*(uint8_t*)node[0] != 0) {
                 uint32_t flags = *(uint32_t*)((uint8_t*)resolved + 0x10);
                 bool check = (flags >> 7) & 1;
                 if (check)
-                    goto next_item;
+                    continue;
             }
             if (!Inventory3DManager_lambda_69226b11_operator_call(node[1], resolved, cur[0]))
                 return;
-        next_item:
-            ;
         }
     }
     return;
-
-parse_zero:
-    {
-        uint32_t packed = *(uint32_t*)cursor;
-        uint32_t shifted = packed >> 3;
-        items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
-        count = shifted & 0x1fffff;
-        goto loop_check;
-    }
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84
 

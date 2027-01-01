@@ -3618,21 +3618,21 @@ bool PrimitiveFillData::CheckVertexFormat(PrimitiveFillType fill, const VertexFo
     const VertexElement* e = format->pElements;
     unsigned int field = e->field;
     for (; field; ++e, field = e->field) {
-        if ((field & 0xf00) == 0x100) goto found;
-    }
-    return false;
-found:
-    const char* s = Scaleform_Render_PrimitiveFill_FormatCheck[(int)fill];
-    for (; *s; ++s) {
-        switch (*s) {
-        case 'C': if (!format->HasUsage((VertexElementType)::Scaleform::Render::VET_Color)) return false; break;
-        case 'E': if (!format->GetElement((unsigned int)0x1211, (unsigned int)0xffff)) return false; break;
-        case 'U': if (!format->HasUsage((VertexElementType)::Scaleform::Render::VET_TexCoord)) return false; break;
-        case 'W': if (!format->GetElement((unsigned int)0x2211, (unsigned int)0xffff)) return false; break;
-        default: break;
+        if ((field & 0xf00) == 0x100) {
+            const char* s = Scaleform_Render_PrimitiveFill_FormatCheck[(int)fill];
+            for (; *s; ++s) {
+                switch (*s) {
+                case 'C': if (!format->HasUsage((VertexElementType)::Scaleform::Render::VET_Color)) return false; break;
+                case 'E': if (!format->GetElement((unsigned int)0x1211, (unsigned int)0xffff)) return false; break;
+                case 'U': if (!format->HasUsage((VertexElementType)::Scaleform::Render::VET_TexCoord)) return false; break;
+                case 'W': if (!format->GetElement((unsigned int)0x2211, (unsigned int)0xffff)) return false; break;
+                default: break;
+                }
+            }
+            return true;
         }
     }
-    return true;
+    return false;
 }
 } }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_CheckVertexFormat
@@ -5711,11 +5711,36 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     LocalL:;
     if (v1016 == (unsigned int)(v1014)) {
         if (v1015 != (__int64)0) {
-            if ((int)*(int*)((char*)(v1015) + 40) == (int)3) goto LCopy;
+            if ((int)*(int*)((char*)(v1015) + 40) == (int)3) {
+                *(int*)((char*)(v1015) + 72) += (int)1;
+                goto L14232d8c7;
+            }
         }
         v1046 = (__int64)(v1009 + (__int64)40);
-        if (v1008 == v1046) goto LType;
-        if ((int)*(int*)((char*)(v1008) + 40) != (int)3) goto LType;
+        if (v1008 == v1046 || (int)*(int*)((char*)(v1008) + 40) != (int)3) {
+            v1051 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
+            v1052 = (unsigned int)((unsigned int)0);
+            v1053 = (__int64)(v1009);
+            v1054 = (__int64)(*(__int64*)((char*)(v1051)));
+            v1055 = (unsigned int)(v1052 + (unsigned int)80);
+            v1060 = (__int64)((MemoryHeap*)(v1051))->s14((__int64)(v1053), (int)((int)(v1055)), (int)((int)(v1052)));
+            *(__int64*)((char*)(v1060) + 32) = (__int64)((__int64)0);
+            *(int*)((char*)(v1060) + 40) = (int)((int)3);
+            *(__int64*)((char*)(v1060) + 48) = (__int64)((__int64)0);
+            *(unsigned char*)((char*)(v1060) + 56) = (unsigned char)((unsigned char)0);
+            *(__int64*)((char*)(v1060) + 64) = (__int64)(v1009);
+            *(int*)((char*)(v1060) + 72) = (int)((int)1);
+            *(int*)((char*)(v1060) + 76) = (int)(v1016);
+            v1069 = (__int64)(*(__int64*)((char*)(v1008) + 8));
+            v1070 = (__int64)(*(__int64*)((char*)(v1069)));
+            *(__int64*)((char*)(v1060) + 8) = (__int64)(v1070);
+            v1071 = (__int64)(*(__int64*)((char*)(v1008)));
+            *(__int64*)((char*)(v1060)) = (__int64)(v1071);
+            v1072 = (__int64)(*(__int64*)((char*)(v1008)));
+            *(__int64*)((char*)(v1072) + 8) = (__int64)(v1060);
+            *(__int64*)((char*)(v1008)) = (__int64)(v1060);
+            goto L14232d8c7;
+        }
     }
     v1047 = (__int64)(v1009 + (__int64)40);
     if (v1008 == v1047) goto L14232d8c7;
@@ -5727,32 +5752,6 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     v1008 = (__int64)(*(__int64*)((char*)(v1008) + 8));
     v1016 = (unsigned int)(v1016 + v1048);
     goto LocalL;
-    LCopy:;
-    *(int*)((char*)(v1015) + 72) += (int)1;
-    goto L14232d8c7;
-    LType:;
-    v1051 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-    v1052 = (unsigned int)((unsigned int)0);
-    v1053 = (__int64)(v1009);
-    v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-    v1055 = (unsigned int)(v1052 + (unsigned int)80);
-    v1060 = (__int64)((MemoryHeap*)(v1051))->s14((__int64)(v1053), (int)((int)(v1055)), (int)((int)(v1052)));
-    *(__int64*)((char*)(v1060) + 32) = (__int64)((__int64)0);
-    *(int*)((char*)(v1060) + 40) = (int)((int)3);
-    *(__int64*)((char*)(v1060) + 48) = (__int64)((__int64)0);
-    *(unsigned char*)((char*)(v1060) + 56) = (unsigned char)((unsigned char)0);
-    *(__int64*)((char*)(v1060) + 64) = (__int64)(v1009);
-    *(int*)((char*)(v1060) + 72) = (int)((int)1);
-    *(int*)((char*)(v1060) + 76) = (int)(v1016);
-    v1069 = (__int64)(*(__int64*)((char*)(v1008) + 8));
-    v1070 = (__int64)(*(__int64*)((char*)(v1069)));
-    *(__int64*)((char*)(v1060) + 8) = (__int64)(v1070);
-    v1071 = (__int64)(*(__int64*)((char*)(v1008)));
-    *(__int64*)((char*)(v1060)) = (__int64)(v1071);
-    v1072 = (__int64)(*(__int64*)((char*)(v1008)));
-    *(__int64*)((char*)(v1072) + 8) = (__int64)(v1060);
-    *(__int64*)((char*)(v1008)) = (__int64)(v1060);
-    goto L14232d8c7;
     L14232d868:;
     *(int*)((char*)(v1008) + 72) += (int)1;
     v1073 = (unsigned int)(*(int*)((char*)(v1008) + 72));

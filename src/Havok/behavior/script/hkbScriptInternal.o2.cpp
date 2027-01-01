@@ -13930,14 +13930,13 @@ void vm_call_internal(lua_State* s, void* nargs, int nresults, const hksInstruct
         if (type == TIFUNCTION) {
             goto call_lua;
         }
-        if (type == TCFUNCTION) {
-            goto call_c;
+        if (type != TCFUNCTION) {
+            hksi_luaL_error(s, "Attempt to call a %s value", hksi_lua_typename(s, type));
+            break;
         }
-        hksi_luaL_error(s, "Attempt to call a %s value", hksi_lua_typename(s, type));
-        break;
     }
     case TCFUNCTION:
-    call_c: {
+    {
         HksObject* curTop = s->m_apistack.top;
         const cclosure* c = func->v.cClosure;
         CallStack::ActivationRecord& rec = s->m_callStack.pushRecord(s);
@@ -26863,60 +26862,57 @@ int hkbInternal::hks::base_getfenv(lua_State* s)
     int count = static_cast<int>(s->m_apistack_top - s->m_apistack_base);
     if (count > 0)
     {
-        if (s->m_apistack_base >= s->m_apistack_top)
-            goto noNumber;
-        if (!hkbInternal_hks_obj_isnumber(s, s->m_apistack_base))
-            goto noNumber;
-
-        if (s->m_apistack_base >= s->m_apistack_top)
-            level = 0;
-        else
-            level = static_cast<int>(hkbInternal_hks_obj_tonumber(s, s->m_apistack_base));
-
-        HksObject* start = s->m_apistack_top;
-        HksObject* finish = s->m_apistack_base;
-        while (start < finish)
-        {
-            start->t = 0;
-            ++start;
-        }
-        s->m_apistack_top = finish;
-
-        if (level == 0)
-        {
-            finish->v = s;
-            finish->t = 8;
-            s->m_apistack_top = finish + 1;
-            goto pushResult;
-        }
-
-        hkbInternal_luaL_argcheck(s, level >= 0, 1, "level must be non-negative");
-        if (!hkbInternal_lua_getstack(s, level, &db))
-            return hkbInternal_luaL_error(s, "invalid level %d", level);
-        hkbInternal_lua_getinfo(s, "f", &db);
-
-        HksObject* last = s->m_apistack_top - 1;
-        if (last < s->m_apistack_base)
-            goto pushResult;
-        if ((last->t & 0xf) != 0)
-            goto pushResult;
-        return hkbInternal_luaL_error(s, "no function environment for tail call at level %d", level);
-
-    noNumber:
+        if (s->m_apistack_base >= s->m_apistack_top || !hkbInternal_hks_obj_isnumber(s, s->m_apistack_base))
         {
             HksObject* base = s->m_apistack_base;
             HksObject* top = s->m_apistack_top;
-            if (top > base && (base->t & 0xf) == 9)
-                goto pushResult;
-            for (HksObject* scan = top; scan < base; ++scan)
+            if (!(top > base) || (base->t & 0xf) != 9)
             {
-                scan->t = 0;
+                for (HksObject* scan = top; scan < base; ++scan)
+                {
+                    scan->t = 0;
+                }
+                HksObject* slot = base;
+                slot->v = s;
+                slot->t = 8;
+                s->m_apistack_top = slot + 1;
             }
-            HksObject* slot = base;
-            slot->v = s;
-            slot->t = 8;
-            s->m_apistack_top = slot + 1;
-            goto pushResult;
+        }
+        else
+        {
+            if (s->m_apistack_base >= s->m_apistack_top)
+                level = 0;
+            else
+                level = static_cast<int>(hkbInternal_hks_obj_tonumber(s, s->m_apistack_base));
+
+            HksObject* start = s->m_apistack_top;
+            HksObject* finish = s->m_apistack_base;
+            while (start < finish)
+            {
+                start->t = 0;
+                ++start;
+            }
+            s->m_apistack_top = finish;
+
+            if (level == 0)
+            {
+                finish->v = s;
+                finish->t = 8;
+                s->m_apistack_top = finish + 1;
+            }
+            else
+            {
+                hkbInternal_luaL_argcheck(s, level >= 0, 1, "level must be non-negative");
+                if (!hkbInternal_lua_getstack(s, level, &db))
+                    return hkbInternal_luaL_error(s, "invalid level %d", level);
+                hkbInternal_lua_getinfo(s, "f", &db);
+
+                HksObject* last = s->m_apistack_top - 1;
+                if (!(last < s->m_apistack_base) && (last->t & 0xf) == 0)
+                {
+                    return hkbInternal_luaL_error(s, "no function environment for tail call at level %d", level);
+                }
+            }
         }
     }
     else
@@ -26926,7 +26922,6 @@ int hkbInternal::hks::base_getfenv(lua_State* s)
         hkbInternal_lua_getinfo(s, "f", &db);
     }
 
-pushResult:
     {
         HksObject* base = s->m_apistack_base;
         HksObject* top = s->m_apistack_top;

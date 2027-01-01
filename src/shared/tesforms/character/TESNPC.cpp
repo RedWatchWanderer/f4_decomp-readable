@@ -10598,17 +10598,16 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
             {
                 tmp4 = 0;
                 result4 = BSGraphics_Utility_ApplyExtraDataRemapBones(pcustomTriShape, &tmp4);
-                if (result4 == 0)
+                if (result4 != 0)
                 {
-                    goto L_116;
+                    if (tmp4 != 0)
+                    {
+                        auto t1 = pcustomTriShape->spSkinInstance;
+                        result5 = TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
+                    }
+                    result6 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
+                    value15 = result3;
                 }
-                if (tmp4 != 0)
-                {
-                    auto t1 = pcustomTriShape->spSkinInstance;
-                    result5 = TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
-                }
-                result6 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
-                value15 = result3;
             }
             else
             {
@@ -10622,7 +10621,6 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
                 result10 = MemoryManager_AutoScrapBuffer_dtor(&tmp4);
                 value15 = value10;
             }
-            L_116: ;
         }
         if (ptriShape)
         {

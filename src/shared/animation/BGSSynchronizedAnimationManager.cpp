@@ -6983,19 +6983,19 @@ void BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(BSTA
         {
             unsigned __int64 remaining = count;
             CharacterData* cursor = element;
-        loop_top:
-            BSFixedString_dtor(&cursor->AnimationName);
-            if (cursor->allocator.data != nullptr)
+            do
             {
-                BSTArrayHeapAllocator_Deallocate(&cursor->allocator);
-                cursor->base.size = 0;
-            }
-            BSTArrayBase_dtor(&cursor->base);
-            BSTArrayHeapAllocator_dtor(&cursor->allocator);
-            BSFixedString_dtor(&cursor->sEventName);
-            ++cursor;
-            if (--remaining)
-                goto loop_top;
+                BSFixedString_dtor(&cursor->AnimationName);
+                if (cursor->allocator.data != nullptr)
+                {
+                    BSTArrayHeapAllocator_Deallocate(&cursor->allocator);
+                    cursor->base.size = 0;
+                }
+                BSTArrayBase_dtor(&cursor->base);
+                BSTArrayHeapAllocator_dtor(&cursor->allocator);
+                BSFixedString_dtor(&cursor->sEventName);
+                ++cursor;
+            } while (--remaining);
         }
         if (abFreeMemory)
             BSTAlignedHeapArrayAllocatorBase_Deallocate(this_);

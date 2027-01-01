@@ -1797,16 +1797,15 @@ BSContainer::ForEachResult TargetsUpdater::operator()(TESQuestTarget* apTarget)
 			if (uiCount != 0)
 			{
 				size_t uiOffset = 0;
-			scan:
-				if (uiIndex != 0xFFFFFFFF)
-					goto remove;
-				if (*(TESQuestTarget**)((char*)pTargets->pData + uiOffset) == pTarget)
-					uiIndex = uiPos;
-				++uiPos;
-				uiOffset += sizeof(TESQuestTarget*);
-				if (uiPos < uiCount)
-					goto scan;
-			remove:
+				do
+				{
+				    if (uiIndex != 0xFFFFFFFF)
+				    	break;
+				    if (*(TESQuestTarget**)((char*)pTargets->pData + uiOffset) == pTarget)
+				    	uiIndex = uiPos;
+				    ++uiPos;
+				    uiOffset += sizeof(TESQuestTarget*);
+				} while (uiPos < uiCount);
 				if (uiIndex != 0xFFFFFFFF)
 					BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast(pTargets, uiIndex, 1);
 			}

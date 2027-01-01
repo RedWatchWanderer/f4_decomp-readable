@@ -1712,17 +1712,14 @@ extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(StopActorsRespo
         if (pbasepack != nullptr && static_cast<uint8_t>(pbasepack->PackData.cPackType) == 0x15) {
             void* rdx = self->pCrime;
             void** node = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pbasepack) + 0xc8);
-            if (node != nullptr) {
-                do {
-                    if (node[0] == rdx) {
-                        AlarmPackage_RemoveCrime(pbasepack, rdx, ptr);
-                        goto done;
-                    }
-                    node = reinterpret_cast<void**>(node[1]);
-                } while (node != nullptr);
+            while (node != nullptr) {
+                if (node[0] == rdx) {
+                    AlarmPackage_RemoveCrime(pbasepack, rdx, ptr);
+                    break;
+                }
+                node = reinterpret_cast<void**>(node[1]);
             }
         }
-    done:
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }

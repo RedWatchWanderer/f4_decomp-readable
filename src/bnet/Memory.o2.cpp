@@ -7448,10 +7448,12 @@ void* bnet_impl_Memory_PlacementNew_bnet_VCCS_Fulfillment_Entitlement(Object* ap
         (&apArg1->m1f0)[0] = 0;
         Help_2(apArg1);
         apArg1->m1f0 = (&apArg1->m1e8)[0];
-        ret_p2 = apArg1; goto exit_p2;
+        ret_p2 = apArg1;
     }
-    ret_p2 = 0;
-    exit_p2:
+    else
+    {
+        ret_p2 = 0;
+    }
     return ret_p2;
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_Fulfillment_Entitlement

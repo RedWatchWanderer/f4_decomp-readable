@@ -87,19 +87,7 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
     if (cancelFlag == 0)
         return;
 
-    if (0.0f == info->unk38)
-    {
-        if (0.0f > info->unk3c)
-            goto retry;
-        if (info->strUserEvent_pData == UserEvents_QPipboy()->pData)
-            goto finish;
-    }
-    else
-    {
-        goto retry;
-    }
-
-retry:
+    if (0.0f == info->unk38 && !(0.0f > info->unk3c) && info->strUserEvent_pData == UserEvents_QPipboy()->pData) goto finish;
     InitCancel();
     if (info->strUserEvent_pData != UserEvents_QCancel_CancelStr.pData)
         return;

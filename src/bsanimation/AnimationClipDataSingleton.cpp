@@ -2221,15 +2221,14 @@ void BSLinearInterpolate(const BSTInterpolatorData<NiQuaternion>& arData, float 
     bool bfound = false;
     unsigned int uifirstGreater = 0;
     float ffirstGreaterTime = 0.0f;
-search_loop:
-    if (uifirstGreater >= arData.uiSize)
-        goto search_done;
-    ffirstGreaterTime = BSUtilities_ConvertHalfToFloat(*(const unsigned short*)(timeBase + (uint64_t)uifirstGreater * 2));
-    bfound = ffirstGreaterTime >= time;
-    ++uifirstGreater;
-    if (!bfound)
-        goto search_loop;
-search_done:
+    do
+    {
+        if (uifirstGreater >= arData.uiSize)
+            break;
+        ffirstGreaterTime = BSUtilities_ConvertHalfToFloat(*(const unsigned short*)(timeBase + (uint64_t)uifirstGreater * 2));
+        bfound = ffirstGreaterTime >= time;
+        ++uifirstGreater;
+    } while (!bfound);
 
     if (bfound)
     {
@@ -2268,7 +2267,6 @@ search_done:
             const NiQuaternion* to = (const NiQuaternion*)localBase + uifirstGreater;
             arOutData.Slerp(fpercent, *from, *to);
         }
-
     }
     else
     {
@@ -2287,9 +2285,7 @@ search_done:
         arOutData.m_fX = source->m_fX;
         arOutData.m_fY = source->m_fY;
         arOutData.m_fZ = source->m_fZ;
-
     }
-
 }
 }   // namespace ns_BSLinearInterpolate_NiQuaternion_SlerpCalculationPolicy
 

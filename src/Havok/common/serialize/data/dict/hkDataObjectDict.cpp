@@ -6894,44 +6894,42 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     if (value != 0) {
         ptr = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(value2 + 120, value, 0, ptr2);
         value3 = ptr;
-        if (ptr != 0) goto done;
-        strDup = hkString_strDup(value);
-        value5 = value2 + 120;
-        value6 = strDup;
-        value7 = strDup;
-        value3 = strDup;
-        ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value5, value7, value6);
-        goto done;
+        if (ptr == 0) {
+            strDup = hkString_strDup(value);
+            value5 = value2 + 120;
+            value6 = strDup;
+            value7 = strDup;
+            value3 = strDup;
+            ptr = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value5, value7, value6);
+        }
+    } else {
+        value3 = 0;
     }
-    value3 = 0;
-    done:
     ptr3 = *(__int64*)(obj + 0x10);
-    if (ptr3 != 0) {
-        do {
-            value8 = *(int*)(ptr3 + 0x48);
-            index = 0;
-            index2 = 0;
-            if (value8 > 0) {
-                cursor = *(__int64*)(ptr3 + 0x40);
-                do {
-                    if (*(__int64*)cursor == value3) goto done2;
-                    ++index2;
-                    ++index;
-                    cursor += 32;
-                } while (index2 < value8);
-            }
-            ptr3 = *(__int64*)(ptr3 + 0x28);
-        } while (ptr3 != 0);
+    while (ptr3 != 0) {
+        value8 = *(int*)(ptr3 + 0x48);
+        index = 0;
+        index2 = 0;
+        if (value8 > 0) {
+            cursor = *(__int64*)(ptr3 + 0x40);
+            do {
+                if (*(__int64*)cursor == value3) {
+                    value9 = ((__int64)(int)index << 5) + *(__int64*)(ptr3 + 0x40);
+                    if (value9 == 0) goto again;
+                    *(__int64*)(obj2 + 8) = value9;
+                    *(__int64*)obj2 = obj;
+                    return obj2;
+                }
+                ++index2;
+                ++index;
+                cursor += 32;
+            } while (index2 < value8);
+        }
+        ptr3 = *(__int64*)(ptr3 + 0x28);
     }
     again:
     *(__int64*)obj2 = 0;
     *(__int64*)(obj2 + 8) = 0;
-    return obj2;
-    done2:
-    value9 = ((__int64)(int)index << 5) + *(__int64*)(ptr3 + 0x40);
-    if (value9 == 0) goto again;
-    *(__int64*)(obj2 + 8) = value9;
-    *(__int64*)obj2 = obj;
     return obj2;
 }
 

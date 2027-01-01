@@ -9748,16 +9748,21 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(BGSObjectInstanc
 parse_loop:
     {
         uint8_t tag = cursor[3];
-        if (tag == 0)
-            goto parse_zero;
-        if (tag == 0xff)
-            goto empty;
-        uint32_t word = *(uint32_t*)cursor;
-        ++passes;
-        cursor += 4;
-        sum += word & 0xffffff;
-        if (passes < 1)
-            goto parse_loop;
+        if (tag == 0) {
+            uint32_t packed = *(uint32_t*)cursor;
+            uint32_t shifted = packed >> 3;
+            items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
+            count = shifted & 0x1fffff;
+            goto loop_check;
+        }
+        if (tag != 0xff) {
+            uint32_t word = *(uint32_t*)cursor;
+            ++passes;
+            cursor += 4;
+            sum += word & 0xffffff;
+            if (passes < 1)
+                goto parse_loop;
+        }
     }
 
 empty:
@@ -9771,37 +9776,26 @@ loop_check:
             uint32_t value = *(uint32_t*)entry;
             layout::Attachment_Mod* resolved = BGSObjectInstanceExtra_GetModFromID(value);
             if (!resolved)
-                goto next_item;
+                continue;
             const lambda_1e44b046* node = arFunctor->arFunctor;
             if (entry[6] != 0)
-                goto next_item;
+                continue;
             if (*(uint8_t*)node->abIgnoreCollections != 0) {
                 uint8_t bit = (uint8_t)(resolved->iFormFlags >> 7);
                 if ((bit & 1) != 0)
-                    goto next_item;
+                    continue;
             }
             const lambda_aabeb3da* sink = node->arFunctor;
             BGSConstructibleObject* next = BGSConstructibleObject_FindRecipe(resolved);
             if (!next)
-                goto next_item;
+                continue;
             uint8_t bit2 = (uint8_t)(next->iFormFlags >> 5);
-            if ((bit2 & 1) != 0)
-                goto next_item;
-            Workshop_lambda_b620b0be_operator_call(sink->_processConstructibleObject, next);
-        next_item:
-            ;
+            if ((bit2 & 1) == 0) {
+                Workshop_lambda_b620b0be_operator_call(sink->_processConstructibleObject, next);
+            }
         }
     }
     return;
-
-parse_zero:
-    {
-        uint32_t packed = *(uint32_t*)cursor;
-        uint32_t shifted = packed >> 3;
-        items = (uint8_t*)((uintptr_t)sum + (uintptr_t)base);
-        count = shifted & 0x1fffff;
-        goto loop_check;
-    }
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f
 

@@ -4887,19 +4887,16 @@ void Scaleform_ArrayData_Resize_RangeData_2(ArrayData* pThis, unsigned __int64 n
     unsigned __int64 Size = pThis->Size;
     if (newSize < Size)
     {
-        if (newSize >= pThis->Capacity >> 1)
+        if (!(newSize >= pThis->Capacity >> 1))
         {
-            goto skip_reserve;
+            Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(pThis, pThis, newSize);
         }
-        Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(pThis, pThis, newSize);
-        goto skip_reserve;
     }
-    if (newSize > pThis->Capacity)
+    else if (newSize > pThis->Capacity)
     {
         unsigned __int64 v5 = newSize + (newSize >> 2);
         Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(pThis, pThis, v5);
     }
-skip_reserve:
     pThis->Size = newSize;
     if (newSize > Size)
     {

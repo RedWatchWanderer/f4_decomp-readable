@@ -4731,16 +4731,14 @@ unsigned int BSScript_Internal_WriteEventRelayFunctor_operator_call(Object* apAr
 {
     int value;
     int value2;
-    if (apArg1->bSuccess != 0)
+    if (apArg1->bSuccess != 0 && (apArg1->kHandleReaderWriter->WriteHandle(apArg1->rkStorage, ahCObj)) != 0)
     {
-        if ((apArg1->kHandleReaderWriter->WriteHandle(apArg1->rkStorage, ahCObj)) != 0)
-        {
-            value = 0 + 1;
-            goto L_3e;
-        }
+        value = 0 + 1;
     }
-    value = 0;
-    L_3e: ;
+    else
+    {
+        value = 0;
+    }
     apArg1->bSuccess = value;
     value2 = 0 + 1;
     if ((uint8_t)value == 0 || (BSScript_Internal_EventRelay_Save(akRelay->pPtr, apArg1->rkStorage, apArg1->kSaveLoadInterface)) == 0)

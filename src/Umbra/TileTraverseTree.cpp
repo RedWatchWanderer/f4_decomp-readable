@@ -805,30 +805,27 @@ int32_t Umbra_TileTraverseTree_getTraversableTile(CoverageMap* map, int32_t valu
     uint16_t highMask;
     uint16_t lowMask;
 
-    if (total == 0)
-        goto finish;
-
-    highMask = 0x7fff;
-    lowMask = 0x3fff;
-
-    while (true)
+    if (total != 0)
     {
-        int64_t currentWord = wordCursor;
-        int32_t bitsAvail = 32 - product;
-        ++wordCursor;
-        int32_t stride = table->stride;
-        int32_t* chosen = (bitsAvail <= remaining) ? &bitsAvail : &remaining;
-        int32_t shift = product;
-        int32_t bitCount = *chosen;
-        uint8_t* bits = table->bits;
-        int64_t offset = stride * currentWord;
-        uint32_t word = *reinterpret_cast<uint32_t*>(bits + offset);
-        remaining -= bitCount;
-        word >>= shift;
+        highMask = 0x7fff;
+        lowMask = 0x3fff;
 
-        if (bitCount != 0)
+        do
         {
-            do
+            int64_t currentWord = wordCursor;
+            int32_t bitsAvail = 32 - product;
+            ++wordCursor;
+            int32_t stride = table->stride;
+            int32_t* chosen = (bitsAvail <= remaining) ? &bitsAvail : &remaining;
+            int32_t shift = product;
+            int32_t bitCount = *chosen;
+            uint8_t* bits = table->bits;
+            int64_t offset = stride * currentWord;
+            uint32_t word = *reinterpret_cast<uint32_t*>(bits + offset);
+            remaining -= bitCount;
+            word >>= shift;
+
+            while (bitCount != 0)
             {
                 --bitCount;
                 uint16_t* output = map->output;
@@ -850,15 +847,11 @@ int32_t Umbra_TileTraverseTree_getTraversableTile(CoverageMap* map, int32_t valu
                 }
                 found |= bit;
                 word >>= 1;
-            } while (bitCount != 0);
-        }
+            }
 
-        product = 0;
-        if (remaining == 0)
-            break;
+            product = 0;
+        } while (remaining != 0);
     }
-
-finish:
     map->results[map->count].index = static_cast<uint16_t>(resultIndex);
     return resultIndex;
 }

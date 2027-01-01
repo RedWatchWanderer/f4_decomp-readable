@@ -4032,11 +4032,18 @@ struct NiAVObject : NiObjectNET {
 void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
                    NiRefObject* apMap, NiRefObject* apNormals, float afScale)
 {
-    if (!apObj->IsTriShape())
-        goto fallback;
+    if (!apObj->IsTriShape() || (apSubObjectName && !operator_eq_BSFixedString_char(apObj->name, apSubObjectName)))
+    {
+        SubObjectList* list;
+        list = apObj->IsNode();
+        if (!list)
+            return;
 
-    if (apSubObjectName && !operator_eq_BSFixedString_char(apObj->name, apSubObjectName))
-        goto fallback;
+        list = apObj->IsNode();
+        for (uint32_t index = 0; index < list->count; ++index)
+            SetEnv((NiAVObject *)(list->entries[index]), apSubObjectName, apMap, apNormals, afScale);
+        return;
+    }
 
     TESForm* form;
     form = apObj->IsTriShape();
@@ -4112,16 +4119,6 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
     }
 
     return;
-
-fallback:
-    SubObjectList* list;
-    list = apObj->IsNode();
-    if (!list)
-        return;
-
-    list = apObj->IsNode();
-    for (uint32_t index = 0; index < list->count; ++index)
-        SetEnv((NiAVObject *)(list->entries[index]), apSubObjectName, apMap, apNormals, afScale);
 }
 }   // namespace ns_SetEnv
 

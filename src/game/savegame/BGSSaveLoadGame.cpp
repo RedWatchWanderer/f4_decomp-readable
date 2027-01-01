@@ -1953,22 +1953,19 @@ uint32_t BGSSaveLoadGame_GetConvertedFormID(FormTable* self, uint32_t key)
     if (high == 0xfe) {
         uint32_t index = (key >> 12) & 0xfff;
         if (index >= self->SavedFiles_SmallFileA_iSize)
-            goto fail;
+            return 0;
         entry = self->SavedFiles_SmallFileA_pBuffer[index];
     } else {
         if (high >= self->SavedFiles_FileA_iSize)
-            goto fail;
+            return 0;
         entry = self->SavedFiles_FileA_pBuffer[high];
     }
 
-    if (!entry)
-        goto fail;
-
-    result = key;
-    TESFile_AdjustFormIDFileIndex(entry, &result);
-    return result;
-
-fail:
+    if (entry) {
+        result = key;
+        TESFile_AdjustFormIDFileIndex(entry, &result);
+        return result;
+    }
     return 0;
 }
 

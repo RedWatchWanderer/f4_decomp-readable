@@ -3781,11 +3781,10 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
             ui = (unsigned int)(ui + (unsigned int)1);
             v1017 = (__int64)(v1017 + (__int64)8);
             if (ui < v1009) goto LocalL;
-            goto LCopy;
+        } else {
+            v1015 = (__int64)(v1018);
         }
-        v1015 = (__int64)(v1018);
     }
-    LCopy:;
     v1019 = (unsigned char)((unsigned char)0);
     if (v1015 == (__int64)0) {
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
