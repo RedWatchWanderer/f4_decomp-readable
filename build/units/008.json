@@ -110223,7 +110223,7 @@
 },
 {
 "address":"0x141744cf0",
-"symbol":"?clearAndDeallocate@?$hkArray@UElem@ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAAXXZ",
+"symbol":"?clearAndDeallocate@?$hkArray@UElem@ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_dtor@@UhkContainerTempAllocator@@@@QEAAXXZ",
 "size":96
 },
 {
@@ -110266,7 +110266,7 @@
 "?hkbNodeInternalStateInfo_vftable@ns_hkbNodeInternalStateInfo_ctor_hkbBehaviorGraph@@3PAEA":"0x142dc3030",
 "?init@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@ns_hkLocalPointerMap_ctor_short@@QEAAXPEAXH@Z":"0x1416dca00",
 "?init@?$hkMapBase@_K_KU?$hkMapOperations@_K@ns_hkLocalPointerMap_ctor_short@@@ns_hkLocalPointerMap_ctor_short@@QEAAXPEAXH@Z":"0x1416dca00",
-"?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4c8",
+"?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A":"0x14382a4c8",
 "__imp_TlsGetValue":"0x142c175d0",
 "hkContainerHeapAllocator_s_alloc":"0x14382a4d0",
 "hkContainerTempAllocator_s_alloc":"0x14382a4c8"

@@ -242,8 +242,8 @@ struct Writer
     uint8_t pad39[0x1f];
     unsigned char m58;
     uint8_t pad59[0xf];
-    hkArray<uint8_t> m_bitfieldBuf;
-    hkArray<Elem24> m_details;
+    hkArray<uint8_t, hkContainerTempAllocator> m_bitfieldBuf;
+    hkArray<Elem24, hkContainerTempAllocator> m_details;
     unsigned char m_listenerCache[0x28];
 };
 

@@ -1414,8 +1414,8 @@ public:
     {
         void addPointer(const hkDataObject& obj, void* addr, hkBool32 isOwning);
 
-        hkArray<PointerInfo> pointersOut;
-        hkArray<Alloc> allocs;
+        hkArray<PointerInfo, hkContainerTempAllocator> pointersOut;
+        hkArray<Alloc, hkContainerTempAllocator> allocs;
     };
 };
 
