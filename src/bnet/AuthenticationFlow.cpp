@@ -41,7 +41,7 @@ struct Cls {
     uint8_t unk00[8];
     void* field08;
     uint8_t unk10[4];
-    uint32_t field14;
+    uint32_t m_httpCode;
     uint8_t unk18[0x18];
     uint8_t field30[0x108];
     uint8_t field138[0x28];
@@ -50,7 +50,7 @@ struct Cls {
 extern "C" void bnet_AuthenticationFlow_AssignSystem(Cls* self, void* a2, uint8_t* a3)
 {
     self->field08 = a2;
-    self->field14 = *reinterpret_cast<uint32_t*>(a3 + 4);
+    self->m_httpCode = *reinterpret_cast<uint32_t*>(a3 + 4);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = *reinterpret_cast<uint32_t*>(a3);
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x18;
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;

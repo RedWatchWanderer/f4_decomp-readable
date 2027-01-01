@@ -8706,7 +8706,7 @@ namespace ns_BSTHashMapBase_CopyTo_BSTTuple {
 // The 16-byte element walked by the clear loop.
 struct Entry {
     uint32_t field00;
-    uint32_t field04;
+    uint32_t Value;
     void*    pNext;
 };
 
@@ -8740,7 +8740,7 @@ void BSTHashMapBase_CopyTo_BSTTuple(Container* self, Container* arRhs)
         while (count != 0) {
             --count;
             if (entry->pNext != 0) {
-                BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->field04);
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->Value);
                 entry->pNext = 0;
             }
             ++entry;
@@ -11819,8 +11819,8 @@ struct Object3
 {
     float m0;
     uint8_t pad4[0x54];
-    Object4* m58;
-    Object5* m60;
+    Object4* ppPrevNode;
+    Object5* pNextNode;
 };
 
 struct Object4
@@ -11862,16 +11862,16 @@ int AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_CopyConstructNodeHe
         else
         {
             Object3* value3 = apArg5->m0;
-            if (value3->m58 != 0)
+            if (value3->ppPrevNode != 0)
             {
-                value3->m58->m0 = value3->m60;
+                value3->ppPrevNode->m0 = value3->pNextNode;
             }
-            if (value3->m60 != 0)
+            if (value3->pNextNode != 0)
             {
-                value3->m60->m58 = value3->m58;
+                value3->pNextNode->m58 = value3->ppPrevNode;
             }
-            value3->m58 = 0;
-            value3->m60 = 0;
+            value3->ppPrevNode = 0;
+            value3->pNextNode = 0;
             apArg5->m0->m0 = arHelper;
             value7 = 1;
         }

@@ -77,7 +77,7 @@ struct ExporterInfoImpl
     int SI_ExportFlags; // +0x1c
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
+    unsigned char SWFName; // +0x28
     uint8_t pad29[0x7];
     void* CodeOffsets_Data_Data; // +0x30
     void* CodeOffsets_Data_Size; // +0x38
@@ -89,7 +89,7 @@ void Scaleform_String_ctor_SF_String_2(void*);
 void* Scaleform_GFx_ExporterInfoImpl_ctor(ExporterInfoImpl* apArg1)
 {
     Scaleform_String_ctor_SF_String_2(&apArg1->m20);
-    Scaleform_String_ctor_SF_String_2(&apArg1->m28);
+    Scaleform_String_ctor_SF_String_2(&apArg1->SWFName);
     apArg1->CodeOffsets_Data_Data = 0;
     apArg1->CodeOffsets_Data_Size = 0;
     apArg1->CodeOffsets_Data_Policy = 0;
@@ -361,7 +361,7 @@ struct MovieHeaderData
     int mExporterInfo_SI_ExportFlags; // +0x4c
     unsigned char m50; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char mExporterInfo_SWFName; // +0x58
     uint8_t pad59[0x7];
     void* mExporterInfo_CodeOffsets_Data_Data; // +0x60
     void* mExporterInfo_CodeOffsets_Data_Size; // +0x68
@@ -379,7 +379,7 @@ MovieHeaderData* Scaleform_GFx_MovieHeaderData_ctor(MovieHeaderData* apArg1)
     (&apArg1->FPS)[0] = 0x3f800000;
     apArg1->SWFFlags = 0;
     Scaleform_String_ctor_SF_String_2(&apArg1->m50);
-    Scaleform_String_ctor_SF_String_2(&apArg1->m58);
+    Scaleform_String_ctor_SF_String_2(&apArg1->mExporterInfo_SWFName);
     apArg1->mExporterInfo_CodeOffsets_Data_Data = 0;
     apArg1->mExporterInfo_CodeOffsets_Data_Size = 0;
     apArg1->mExporterInfo_CodeOffsets_Data_Policy = 0;

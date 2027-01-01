@@ -814,7 +814,7 @@ struct Object
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
-    virtual void* vf66(Object*);
+    virtual void* GetResourceMovieDef(Object*);
     uint8_t pad8[0x18];
     Object2* pASRoot; // +0x20
 };
@@ -934,7 +934,7 @@ void* memmove_2(void*, void*, unsigned __int64);
 void DisplayList::Clear(Object* owner)
 {
     void* value = owner->pASRoot->pMovieImpl;
-    void* result = owner->vf66(owner);
+    void* result = owner->GetResourceMovieDef(owner);
     Scaleform_GFx_MovieImpl_AddMovieDefToKillList(value, result);
     void* value12 = value;
     if (this->DisplayObjectArray_Data_Size != 0)
@@ -2756,7 +2756,7 @@ struct DisplayList
 
 struct Object2
 {
-    void* m0;
+    void* pCharacter;
 };
 
 void* Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(DisplayList*, void*, __int64, void*);
@@ -2773,7 +2773,7 @@ bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
         cur2 = (Object2*)DisplayObjectArray_Data_Data;
         do
         {
-            if (cur2->m0 == ch)
+            if (cur2->pCharacter == ch)
             {
                 if (cur >= 0)
                 {

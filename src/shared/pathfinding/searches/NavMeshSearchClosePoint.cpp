@@ -423,8 +423,8 @@ struct Object3
 {
     float m0;
     uint8_t pad4[0x4c];
-    Object4* m50;
-    Object5* m58;
+    Object4* ppPrevNode;
+    Object5* pNextNode;
 };
 
 struct Object4
@@ -460,16 +460,16 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
         else
         {
             Object3* value3 = apArg5->m0;
-            if (value3->m50 != 0)
+            if (value3->ppPrevNode != 0)
             {
-                value3->m50->m0 = value3->m58;
+                value3->ppPrevNode->m0 = value3->pNextNode;
             }
-            if (value3->m58 != 0)
+            if (value3->pNextNode != 0)
             {
-                value3->m58->m50 = value3->m50;
+                value3->pNextNode->m50 = value3->ppPrevNode;
             }
-            value3->m50 = 0;
-            value3->m58 = 0;
+            value3->ppPrevNode = 0;
+            value3->pNextNode = 0;
             apArg5->m0->m0 = arHelper;
             result = 1;
         }

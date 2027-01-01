@@ -14,15 +14,15 @@ struct NiPSysSpawnModifier;
 struct Object
 {
 	char pad00[0x30];
-	unsigned short u30;
+	unsigned short m_usNumSpawnGenerations;
 	char pad32[0x2];
 	unsigned int m_fPercentageSpawned;
-	unsigned short u38;
-	unsigned short u3a;
+	unsigned short m_usMinNumToSpawn;
+	unsigned short m_usMaxNumToSpawn;
 	unsigned int m_fSpawnSpeedChaos;
 	unsigned int m_fSpawnDirChaos;
 	unsigned int m_fLifeSpan;
-	unsigned int u48;
+	unsigned int m_fLifeSpanVar;
 };
 
 struct NiPSysSpawnModifier
@@ -44,14 +44,14 @@ void NiPSysModifier_CopyMembers();
 void NiPSysSpawnModifier_CopyMembers(Object* apThis, NiPSysSpawnModifier* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->m_usNumSpawnGenerations = apThis->u30;
+	pkDest->m_usNumSpawnGenerations = apThis->m_usNumSpawnGenerations;
 	pkDest->m_fPercentageSpawned = apThis->m_fPercentageSpawned;
-	pkDest->m_usMinNumToSpawn = apThis->u38;
-	pkDest->m_usMaxNumToSpawn = apThis->u3a;
+	pkDest->m_usMinNumToSpawn = apThis->m_usMinNumToSpawn;
+	pkDest->m_usMaxNumToSpawn = apThis->m_usMaxNumToSpawn;
 	pkDest->m_fSpawnSpeedChaos = apThis->m_fSpawnSpeedChaos;
 	pkDest->m_fSpawnDirChaos = apThis->m_fSpawnDirChaos;
 	pkDest->m_fLifeSpan = apThis->m_fLifeSpan;
-	unsigned int u482 = apThis->u48;
+	unsigned int u482 = apThis->m_fLifeSpanVar;
 	pkDest->m_fLifeSpanVar = u482;
 }
 

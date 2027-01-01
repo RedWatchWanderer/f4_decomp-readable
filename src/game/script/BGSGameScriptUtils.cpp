@@ -2113,7 +2113,7 @@ struct BSScript_Variable {
 
 struct Info {
     uint8_t field_00[0x10];
-    uint8_t field_10[8];
+    uint8_t sName[8];
 };
 
 struct IObjectHandlePolicy {
@@ -2223,9 +2223,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(voi
         Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         ObjectTypeInfo* pnewObj = 0;
         void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
-        void* key = BSFixedString_QString(&info->field_10);
+        void* key = BSFixedString_QString(&info->sName);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
-            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
+            if (arVM->CreateObject(&info->sName, &pnewObj)) {
                 if (pnewObj != 0)
                     BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptUtils(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }
@@ -6395,10 +6395,10 @@ extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_
 
 
 struct Dst {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t Arg1Converter;
+    uint32_t Arg2Converter;
+    uint32_t Arg3Converter;
+    uint32_t Arg4Converter;
     uint32_t unk10;
     uint8_t unk14[4];
     BGSStoryEvent* unk18;
@@ -6414,28 +6414,28 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self
     int b1 = asArg1Name[0];
     uint32_t key0 = (uint32_t)((b0 << 8) + b1);
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
+    self->Arg1Converter = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
     uint32_t v1 = aEvent->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
+    self->Arg2Converter = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
     uint32_t v2 = aEvent->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
+    self->Arg3Converter = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
     uint32_t v3 = aEvent->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
+    self->Arg4Converter = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
     uint32_t v4 = aEvent->uiIndex;
     int f0 = asArg5Name[1];
@@ -6669,10 +6669,10 @@ extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_
 
 
 struct Dst {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t Arg1Converter;
+    uint32_t Arg2Converter;
+    uint32_t Arg3Converter;
+    uint32_t Arg4Converter;
     uint32_t unk10;
     uint8_t unk14[4];
     BGSStoryEvent* unk18;
@@ -6688,28 +6688,28 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* se
     int b1 = asArg1Name[0];
     uint32_t key0 = (uint32_t)((b0 << 8) + b1);
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
+    self->Arg1Converter = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
     uint32_t v1 = aEvent->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
+    self->Arg2Converter = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
     uint32_t v2 = aEvent->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
+    self->Arg3Converter = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
     uint32_t v3 = aEvent->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
+    self->Arg4Converter = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
     uint32_t v4 = aEvent->uiIndex;
     int f0 = asArg5Name[1];
@@ -6732,10 +6732,10 @@ extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_
 
 
 struct Dst {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t Arg1Converter;
+    uint32_t Arg2Converter;
+    uint32_t Arg3Converter;
+    uint32_t Arg4Converter;
     uint32_t unk10;
     uint8_t unk14[4];
     BGSStoryEvent* unk18;
@@ -6751,28 +6751,28 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* se
     int b1 = asArg1Name[0];
     uint32_t key0 = (uint32_t)((b0 << 8) + b1);
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
+    self->Arg1Converter = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
     uint32_t v1 = aEvent->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
+    self->Arg2Converter = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
     uint32_t v2 = aEvent->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
+    self->Arg3Converter = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
     uint32_t v3 = aEvent->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
+    self->Arg4Converter = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
     uint32_t v4 = aEvent->uiIndex;
     int f0 = asArg5Name[1];
@@ -7927,9 +7927,9 @@ struct BSScrapArray_BSScript_Variable
 struct Invocation
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t Arg2Converter;
     uint32_t Arg3Converter;
-    uint32_t unk0c;
+    uint32_t Arg4Converter;
     uint32_t unk10;
     uint32_t unk14;
     StoryEvent* TheEvent;
@@ -7982,7 +7982,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_7(Invocatio
     GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->TheEvent, invocation->rVM, arArgs->pBuffer);
 
     if (invocation->uiArgCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->Arg2Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
 
     if (invocation->uiArgCount > 2)
     {
@@ -8009,7 +8009,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_7(Invocatio
     }
 
     if (invocation->uiArgCount > 3)
-        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 3);
+        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->Arg4Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 3);
 
     if (invocation->uiArgCount > 4)
     {
@@ -8068,9 +8068,9 @@ struct BSScrapArray_BSScript_Variable
 struct Invocation
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t Arg2Converter;
     uint32_t Arg3Converter;
-    uint32_t unk0c;
+    uint32_t Arg4Converter;
     uint32_t unk10;
     uint32_t unk14;
     StoryEvent* TheEvent;
@@ -8123,7 +8123,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_8(Invocatio
     GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->TheEvent, invocation->rVM, arArgs->pBuffer);
 
     if (invocation->uiArgCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->Arg2Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
 
     if (invocation->uiArgCount > 2)
     {
@@ -8150,7 +8150,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_8(Invocatio
     }
 
     if (invocation->uiArgCount > 3)
-        GameScript_BoolStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 3);
+        GameScript_BoolStoryEventArgConverter_ConvertVariable(&invocation->Arg4Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 3);
 
     if (invocation->uiArgCount > 4)
     {
@@ -8209,7 +8209,7 @@ struct BSScrapArray_BSScript_Variable
 struct Invocation
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t Arg2Converter;
     uint32_t Arg3Converter;
     uint32_t Arg4Converter;
     uint32_t unk10;
@@ -8266,7 +8266,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_10(Invocati
     GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->TheEvent, invocation->rVM, arArgs->pBuffer);
 
     if (invocation->uiArgCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->Arg2Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
 
     Variable temp;
 
@@ -8373,7 +8373,7 @@ struct BSScrapArray_BSScript_Variable
 struct Invocation
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t Arg2Converter;
     uint32_t Arg3Converter;
     uint32_t Arg4Converter;
     uint32_t unk10;
@@ -8430,7 +8430,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_11(Invocati
     GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->TheEvent, invocation->rVM, arArgs->pBuffer);
 
     if (invocation->uiArgCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->Arg2Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
 
     Variable temp;
 
@@ -8674,9 +8674,9 @@ struct BSScrapArray_BSScript_Variable
 struct Invocation
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t Arg2Converter;
     uint32_t Arg3Converter;
-    uint32_t unk0c;
+    uint32_t Arg4Converter;
     uint32_t unk10;
     uint32_t unk14;
     BGSStoryEvent* TheEvent;
@@ -8729,7 +8729,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_13(Invocati
     GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk00, invocation->TheEvent, invocation->rVM, arArgs->pBuffer);
 
     if (invocation->uiArgCount > 1)
-        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->unk04, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
+        GameScript_RefStoryEventArgConverter_ConvertVariable(&invocation->Arg2Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 1);
 
     if (invocation->uiArgCount > 2)
     {
@@ -8756,7 +8756,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_13(Invocati
     }
 
     if (invocation->uiArgCount > 3)
-        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->unk0c, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 3);
+        GameScript_UIntStoryEventArgConverter_ConvertVariable(&invocation->Arg4Converter, invocation->TheEvent, invocation->rVM, arArgs->pBuffer + 3);
 
     if (invocation->uiArgCount > 4)
     {

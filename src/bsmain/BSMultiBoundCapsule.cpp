@@ -98,8 +98,8 @@ extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
 struct Cls {
     uint8_t unk00[0x18];
-    uint8_t unk18[0xc];
-    uint8_t unk24[0xc];
+    uint8_t PointA[0xc];
+    uint8_t PointB[0xc];
     uint8_t unk30[0x8];
 };
 
@@ -111,8 +111,8 @@ struct Cls_arg {
 extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
 {
     BSMultiBoundShape_LoadBinary(self);
-    NiPoint3_LoadBinary(self->unk18, arg);
-    NiPoint3_LoadBinary(self->unk24, arg);
+    NiPoint3_LoadBinary(self->PointA, arg);
+    NiPoint3_LoadBinary(self->PointB, arg);
     void* p = arg->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(p);
     uint64_t r = reinterpret_cast<uint64_t (__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, self->unk30, 4);

@@ -1868,13 +1868,13 @@ template void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::DestructItems(un
 struct BSOcclusionPlane_GetChildSide_Struct
 {
     uint8_t unk00[0x118];
-    uint64_t unk118;
+    uint64_t pLinkedPlanes_1;
 };
 
 extern "C" uint32_t BSOcclusionPlane_GetChildSide(BSOcclusionPlane_GetChildSide_Struct* self)
 {
     uint32_t result = 3;
-    if (self->unk118 != 0)
+    if (self->pLinkedPlanes_1 != 0)
     {
         result = 1;
     }

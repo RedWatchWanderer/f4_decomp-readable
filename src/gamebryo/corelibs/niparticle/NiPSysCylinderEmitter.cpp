@@ -17,7 +17,7 @@ struct Object
 {
 	char pad00[0x78];
 	unsigned int m_fEmitterRadius;
-	unsigned int u7c;
+	unsigned int m_fEmitterHeight;
 };
 
 struct NiPSysCylinderEmitter
@@ -33,7 +33,7 @@ void NiPSysCylinderEmitter_CopyMembers(Object* apThis, NiPSysCylinderEmitter* ap
 {
 	NiPSysVolumeEmitter_CopyMembers();
 	apArg1->m_fEmitterRadius = apThis->m_fEmitterRadius;
-	unsigned int u7c2 = apThis->u7c;
+	unsigned int u7c2 = apThis->m_fEmitterHeight;
 	apArg1->m_fEmitterHeight = u7c2;
 }
 

@@ -622,7 +622,7 @@ struct StateMachineDefaultConstruction;
 struct StateMachineDefaultConstruction
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char SwapStateMachineTemplate; // +0x8
     uint8_t pad9[0x147];
     unsigned char m150; // +0x150
 };
@@ -634,7 +634,7 @@ void* hkbGenerator_dtor(void*, int);
 void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultConstruction* apArg1, int apArg2)
 {
     hkbGenerator_dtor(&apArg1->m150, apArg2);
-    hkbStateMachine_dtor(&apArg1->m8);
+    hkbStateMachine_dtor(&apArg1->SwapStateMachineTemplate);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     if ((apArg2 & 1) != 0)
     {

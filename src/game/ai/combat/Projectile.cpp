@@ -369,24 +369,24 @@ struct ImpactData
 {
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     uint8_t pad0[0xc];
-    unsigned char mc; // +0xc
+    unsigned char kNormal; // +0xc
     uint8_t padd[0x13];
-    unsigned char m20; // +0x20
+    unsigned char hCollidee; // +0x20
     uint8_t pad21[0xf];
     void* pMaterialType; // +0x30
-    unsigned char m38; // +0x38
+    unsigned char eDamageLimb; // +0x38
     uint8_t pad39[0x3];
-    unsigned char m3c; // +0x3c
+    unsigned char eCollisionLayer; // +0x3c
     uint8_t pad3d[0xb];
-    unsigned char m48; // +0x48
+    unsigned char eResultOverride; // +0x48
     uint8_t pad49[0x3];
-    unsigned char m4c; // +0x4c
+    unsigned char fDecalSize; // +0x4c
     uint8_t pad4d[0x3];
-    unsigned char m50; // +0x50
+    unsigned char iCollisionShapeKey; // +0x50
     uint8_t pad51[0x3];
-    unsigned char m54; // +0x54
+    unsigned char sTargetWorldObjectCount; // +0x54
     uint8_t pad55[0x1];
-    unsigned char m56; // +0x56
+    unsigned char sTargetWorldObjectIndex; // +0x56
     uint8_t pad57[0x1];
     unsigned char bProcessed; // +0x58
     unsigned char bSpellCast; // +0x59
@@ -406,7 +406,7 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void ImpactData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, this, 4 + 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->mc, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->kNormal, 4 + 8, 4);
     void* form;
     {
         int tmp = 0;
@@ -415,18 +415,18 @@ void ImpactData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
     void* result5 = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, BGSMaterialType_RTTI_Type_Descriptor, 0);
     this->pMaterialType = result5;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m38, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eDamageLimb, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bProcessed, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m54, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m56, 2, 2);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &this->m20);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m3c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m48, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->sTargetWorldObjectCount, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->sTargetWorldObjectIndex, 2, 2);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &this->hCollidee);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eCollisionLayer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eResultOverride, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bSpellCast, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->fDecalSize, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bEffectSpawned, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bBackface, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m50, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->iCollisionShapeKey, 4, 4);
 }
 }   // namespace ns_Projectile_ImpactData_LoadGame
 

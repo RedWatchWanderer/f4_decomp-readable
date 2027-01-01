@@ -225,7 +225,7 @@ struct Actor
     uint8_t unk00[0x28];
     uint32_t m_uiRefCount;
     uint8_t unk2c[0xa4];
-    uint8_t unkd0;
+    uint8_t data_Location;
 };
 
 struct BSPointerHandle_TESObjectREFR
@@ -262,7 +262,7 @@ uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* apActo
     uint8_t bvalid = PatrolActorPackageData_BuildReferenceArray(state, &local, abRepeatable);
     PatrolActorPackageData_SetCurrentReference(state, 0, abWaitForOccupiedPoints);
     if (bvalid && abStartAtNearestPoint)
-        PatrolActorPackageData_StartAtNearestPoint(state, &apActor->unkd0, abRepeatable, abWaitForOccupiedPoints);
+        PatrolActorPackageData_StartAtNearestPoint(state, &apActor->data_Location, abRepeatable, abWaitForOccupiedPoints);
     return bvalid;
 }
 }   // namespace ns_PatrolActorPackageData_Init

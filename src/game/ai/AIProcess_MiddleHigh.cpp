@@ -367,7 +367,7 @@ struct EquippedWeaponData
     AimModel* pAimModel; // +0x20
     MuzzleFlash* pMuzzleFlash; // +0x28
     uint8_t pad30[0x10];
-    unsigned char m40; // +0x40
+    unsigned char FireLocationArray; // +0x40
     uint8_t pad41[0x17];
     IOTask* spWeaponPreload; // +0x58
     QueuedFile* spProjectilePreload; // +0x60
@@ -461,7 +461,7 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
             weaponPreload->vf0(1);
         }
     }
-    BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(&apArg1->m40);
+    BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(&apArg1->FireLocationArray);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     return NiRefObject_vftable;
@@ -555,7 +555,7 @@ struct EquippedWeaponData
 struct Object2
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
@@ -575,11 +575,11 @@ void EquippedWeaponData::ClearFireLocationData()
     {
         Object2* sub = (Object2*)&FireLocationArray_pBuffer;
         void* value6 = FireLocationArray_pBuffer;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             void* value2 = FireLocationArray_pBuffer->Second;
             void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
                 AnimationStanceFireLocationData_NiPoint3_dtor(cur);
@@ -589,7 +589,7 @@ void EquippedWeaponData::ClearFireLocationData()
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value7 = value6;
         value8 = sub;
     }
@@ -4808,7 +4808,7 @@ struct AIProcess
 struct SubObject
 {
     uint8_t unk00[0x68];
-    uint64_t unk68;
+    uint64_t RunOncePackage_pPackage;
 };
 
 extern "C" void* AIProcess_GetActorPackageThatIsRunning(AIProcess* self)
@@ -4818,7 +4818,7 @@ extern "C" void* AIProcess_GetActorPackageThatIsRunning(AIProcess* self)
     if (ptr != nullptr)
     {
         SubObject* sub = (SubObject*)ptr;
-        if (sub->unk68 != 0)
+        if (sub->RunOncePackage_pPackage != 0)
         {
             return (void*)((uintptr_t)ptr + 0x60);
         }
@@ -6499,7 +6499,7 @@ struct AIProcess
 struct DataStruct
 {
     uint8_t unk00[0x496];
-    uint16_t unk496;
+    uint16_t usUpdate3DModel;
 };
 
 extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(const AIProcess* self)
@@ -6509,7 +6509,7 @@ extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(const AIProcess* self)
     if (data_ptr != nullptr)
     {
         DataStruct* data = (DataStruct*)data_ptr;
-        return data->unk496;
+        return data->usUpdate3DModel;
     }
 
     return 0;
@@ -9791,21 +9791,21 @@ struct Object2
     virtual void vf0();
     virtual void DeleteThis();
     uint8_t pad8[0x20];
-    void* m28; // +0x28
+    void* pMuzzleFlash; // +0x28
 };
 
 struct Object3
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* pMuzzleFlash; // +0x28
 };
 
 struct Object4
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x1c];
-    void* m28; // +0x28
+    void* pMuzzleFlash; // +0x28
 };
 
 
@@ -9827,7 +9827,7 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
     {
         void* value9 = 0;
         Object4* value10 = (Object4*)spequippedWeaponData;
-        if (spequippedWeaponData->m28 == 0)
+        if (spequippedWeaponData->pMuzzleFlash == 0)
         {
             Object3* value5 = (Object3*)spequippedWeaponData;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -9842,12 +9842,12 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
             {
                 value8 = MuzzleFlash_ctor(memory, apArg2, apParentRef);
             }
-            value5->m28 = value8;
+            value5->pMuzzleFlash = value8;
             value9 = value8;
             value10 = (Object4*)value5;
         }
-        void* value11 = value10->m28;
-        long count0 = _InterlockedDecrement((long*)&value10->m8);
+        void* value11 = value10->pMuzzleFlash;
+        long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
         if (count0 == 0)
         {
             spequippedWeaponData->DeleteThis();
@@ -12857,13 +12857,13 @@ public:
     void SetBumperEnabled(bool b);
 
     char pad008[0x160 - 8];
-    char unk160[0x10];      // +0x160
+    char OutVelocity[0x10];      // +0x160
     char pad170[0x10];
-    char unk180[0x10];      // +0x180
+    char VelocityMod[0x10];      // +0x180
     char pad190[0x1e0 - 0x190];
     hkVector4f hkSupportNorm;      // +0x1e0
     char pad1f0[0x250 - 0x1f0];
-    char unk250[0xc];       // +0x250
+    char CachedLinearVelocity[0xc];       // +0x250
     char pad25c[0x300 - 0x25c];
     uint32_t iFlags;         // +0x300
     uint32_t eWantState;     // +0x304
@@ -12987,9 +12987,9 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             if (pactor && pactor->state.DoGetSitSleepState() == 0)
                 pactor->SetChaseBip(false);
 
-            apLoadGameBuffer->LoadDataEndian(pController->unk160, 16, 4);
-            apLoadGameBuffer->LoadDataEndian(pController->unk180, 16, 4);
-            apLoadGameBuffer->LoadDataEndian(pController->unk250, 12, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->OutVelocity, 16, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->VelocityMod, 16, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->CachedLinearVelocity, 12, 4);
 
             NiPoint3 linearVelocity;
             apLoadGameBuffer->LoadDataEndian(&linearVelocity, 12, 4);
@@ -13186,7 +13186,7 @@ struct AIProcess
 struct DataStruct
 {
     uint8_t unk00[0x498];
-    uint8_t unk498;
+    uint8_t ucWeaponCullCounter;
 };
 
 extern "C" uint8_t AIProcess_QCodeWeaponCulled(const AIProcess* self)
@@ -13196,7 +13196,7 @@ extern "C" uint8_t AIProcess_QCodeWeaponCulled(const AIProcess* self)
     if (data_ptr != nullptr)
     {
         DataStruct* data = (DataStruct*)data_ptr;
-        return data->unk498;
+        return data->ucWeaponCullCounter;
     }
 
     return 1;
@@ -17113,13 +17113,13 @@ bool NiObject::CompareSubGraphIdleRootDataByID(const NiObject* arSubGraphID)
 struct TargetStruct
 {
     uint8_t unk00[0x10];
-    uint8_t unk10;
-    uint8_t unk11;
+    uint8_t cCount;
+    uint8_t cActiveCount;
 };
 
 extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, TargetStruct* rdx)
 {
-    if (rdx->unk10 != 0 && rdx->unk11 != 0)
+    if (rdx->cCount != 0 && rdx->cActiveCount != 0)
     {
         return true;
     }
@@ -17205,12 +17205,12 @@ uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(lambda_78bb82ff* sel
 // @f4 0x140e86250  game/ai/AIProcess_MiddleHigh.cpp:2204
 namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call {
 struct A { void* arActor; };
-struct B { uint8_t unknown0[0x18]; uint32_t f18; void* f20; };
+struct B { uint8_t unknown0[0x18]; uint32_t EquipIndex; void* spData; };
 void EquippedWeaponData_GenerateFireLocationData(void* a, void* b, B* c, uint32_t d);
 // Dispatches the pair through the resolver.
 int AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call(A* a, B* arEquippedWeapon)
 {
-    EquippedWeaponData_GenerateFireLocationData(arEquippedWeapon->f20, a->arActor, arEquippedWeapon, arEquippedWeapon->f18);
+    EquippedWeaponData_GenerateFireLocationData(arEquippedWeapon->spData, a->arActor, arEquippedWeapon, arEquippedWeapon->EquipIndex);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call
@@ -17367,7 +17367,7 @@ extern void* BGSActionData_vftable[];
 
 struct GameState {
     uint8_t unk00[0x358];
-    void* field358;
+    void* pObjectArray_103;
 };
 
 union FloatBits {
@@ -17408,7 +17408,7 @@ void DoKnockAction(void* arg)
     FloatBits zeroBits;
     zeroBits.f = 0.0f;
 
-    ActionInput_ctor(&knockdownAction, 2, arg, state->field358, 0, zeroBits.u);
+    ActionInput_ctor(&knockdownAction, 2, arg, state->pObjectArray_103, 0, zeroBits.u);
 
     BSFixedString_ctor(&knockdownAction.string28);
     BSFixedString_ctor(&knockdownAction.TargetAnimEvent);
@@ -17441,7 +17441,7 @@ extern "C" float fHk2BSScaleSC_AIProcess_MiddleHigh;
 
 struct Cls {
     uint8_t unk00[0x2a0];
-    uint8_t unk2a0[0x18];
+    uint8_t Context[0x18];
     void* Context_m_stateManager;
     uint8_t unk2c0[0x40];
     uint32_t iFlags;
@@ -17527,7 +17527,7 @@ extern "C" void SetupKnockOutCharController()
     __m128 o2 = _mm_or_ps(s2, o1);
     float scale = _mm_cvtss_f32(o2) * fHk2BSScaleSC_AIProcess_MiddleHigh;
     self->fFallStartHeight = scale;
-    uint32_t idx = hknpCharacterContext_getState(&self->unk2a0);
+    uint32_t idx = hknpCharacterContext_getState(&self->Context);
     void* res = hknpCharacterStateManager_getState(rbx, idx);
     void** vtbl2 = *reinterpret_cast<void***>(res);
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(res, self);

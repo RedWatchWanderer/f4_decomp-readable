@@ -297,7 +297,7 @@ extern "C" void* imp_strtoi64;
 struct BSUserContent {
     uint8_t unk00[0x48];
     uint8_t unk48[0x10];
-    uint32_t unk58;
+    uint32_t iContentId;
 };
 
 extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self, const char* apContentId)
@@ -305,12 +305,12 @@ extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self,
     if (apContentId != nullptr && *apContentId != 0) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, apContentId, 0);
         typedef long long (__cdecl *StrToI64Fn)(const char*, char**, int);
-        self->unk58 = static_cast<uint32_t>(
+        self->iContentId = static_cast<uint32_t>(
             reinterpret_cast<StrToI64Fn>(imp_strtoi64)(apContentId, nullptr, 10));
         return;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, "", 0);
-    self->unk58 = 0;
+    self->iContentId = 0;
 }
 }   // namespace ns_BSPlatform_BSUserContent_SetContentIdString
 
@@ -2373,12 +2373,12 @@ struct BSSearchParams
 struct Object2
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pString; // +0x0
 };
 
 void operator_delete_array(void*);
@@ -2392,16 +2392,16 @@ void BSSearchParams::ClearCategories()
     {
         Object2* sub = (Object2*)&Categories_pBuffer;
         Object3* value6 = (Object3*)Categories_pBuffer;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             Object3* cur = (Object3*)Categories_pBuffer;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->pString != 0)
                 {
-                    operator_delete_array(cur->m0);
-                    cur->m0 = 0;
+                    operator_delete_array(cur->pString);
+                    cur->pString = 0;
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x10);
                 --cur2;
@@ -2409,7 +2409,7 @@ void BSSearchParams::ClearCategories()
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value7 = value6;
         value8 = sub;
     }
@@ -3239,14 +3239,14 @@ namespace ns_BSPlatform_BNetImage_operator_assign {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
 
 struct Cls {
-    void* unk00;
+    void* sImageURL_pString;
     uint64_t unk08;
     uint64_t unk10;
 };
 
 extern "C" Cls* BSPlatform_BNetImage_operator_assign(Cls* self, Cls* src)
 {
-    void* str = src->unk00;
+    void* str = src->sImageURL_pString;
     void* p = str != nullptr ? str : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, p, 0);
     self->unk10 = src->unk10;

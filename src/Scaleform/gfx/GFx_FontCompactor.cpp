@@ -4028,25 +4028,25 @@ namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
 struct Cls {
-    void* unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    void* Data;
+    uint64_t Size;
+    uint64_t NumPages;
     uint64_t unk18;
     void* unk20;
 };
 
 extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t v)
 {
-    Cls* obj = static_cast<Cls*>(self->unk00);
-    uint64_t index = obj->unk08 >> 12;
-    if (index >= obj->unk10) {
+    Cls* obj = static_cast<Cls*>(self->Data);
+    uint64_t index = obj->Size >> 12;
+    if (index >= obj->NumPages) {
         Scaleform_ArrayPagedBase_allocatePage_uchar(obj, index);
     }
-    uint32_t offset = static_cast<uint32_t>(obj->unk08) & 0xFFF;
+    uint32_t offset = static_cast<uint32_t>(obj->Size) & 0xFFF;
     uint8_t* block = static_cast<uint8_t*>(obj->unk20);
     uint8_t* slot = *reinterpret_cast<uint8_t**>(block + index * 8);
     slot[offset] = v;
-    ++obj->unk08;
+    ++obj->Size;
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar
 

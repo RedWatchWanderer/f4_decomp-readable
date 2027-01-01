@@ -1149,9 +1149,9 @@ struct BSTScatterTableBase {
 
 struct Elem {
     uint8_t unk00[8];
-    uint32_t unk08;
+    uint32_t Value;
     uint8_t unk0c[0xc];
-    void* unk18;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_ByteCode(BSTScatterTableBase* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
@@ -1159,11 +1159,11 @@ extern "C" void BSTScatterTableBase_KillTable_ByteCode(BSTScatterTableBase* self
     Elem* pentry = static_cast<Elem*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk18 != nullptr) {
-                aFunctor(pentry, &pentry->unk08);
-                pentry->unk18 = nullptr;
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = nullptr;
                 std::atomic_signal_fence(std::memory_order_seq_cst);
-                uint32_t v = pentry->unk08;
+                uint32_t v = pentry->Value;
                 uint32_t d = v - 1;
                 if (d <= 1 || v == 8) {
                     BSFixedString_dtor(&pentry->unk0c);
@@ -1204,8 +1204,8 @@ struct BSTScatterTableBase {
 
 struct Elem {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BSContainer(BSTScatterTableBase* self, void* aFunctor, uint8_t abFreeMemory)
@@ -1215,13 +1215,13 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BS
     uint8_t r15b = abFreeMemory;
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
-                void* rbp = pentry->unk08;
+            if (pentry->pNext != nullptr) {
+                void* rbp = pentry->Value;
                 if (rbp != nullptr) {
                     BSScript_UnlinkedTypes_Function_dtor(rbp);
                     ScrapHeap_Deallocate(*reinterpret_cast<void**>(static_cast<uint8_t*>(rbp) - 8), static_cast<uint8_t*>(rbp) - 8);
                 }
-                pentry->unk10 = nullptr;
+                pentry->pNext = nullptr;
                 BSFixedString_dtor(pentry);
             }
             pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
@@ -4859,8 +4859,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -4881,9 +4881,9 @@ void BSTScatterTableBase_dtor_ObjStruct(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_ObjStruct(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_ObjStruct(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -4909,8 +4909,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -4931,9 +4931,9 @@ void BSTScatterTableBase_dtor_Property(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_Property(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_Property(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -4959,8 +4959,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -4981,9 +4981,9 @@ void BSTScatterTableBase_dtor_BSTScrapHashMap_Function(BSTScatterTableBase* cont
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_Function(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_Function(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -5009,8 +5009,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -5031,9 +5031,9 @@ void BSTScatterTableBase_dtor_UnlinkedTypes_Function(BSTScatterTableBase* contai
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -8608,7 +8608,7 @@ struct BSScript_UnlinkedTypes_Function;
 struct Function
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char sDocString;
     uint8_t pad9[0x7];
     unsigned char bNative;
     unsigned char bStatic;
@@ -8646,7 +8646,7 @@ struct Function
 struct BSScript_UnlinkedTypes_Function
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char sDocString;
     uint8_t pad9[0x7];
     unsigned char bNative;
     unsigned char bStatic;
@@ -8694,9 +8694,9 @@ void BSScript_UnlinkedTypes_Function_Swap(BSScript_UnlinkedTypes_Function* apArg
         BSFixedString_operator_assign_2(arOther, apArg1);
         BSFixedString_operator_assign_2(apArg1, &tmp);
         BSFixedString_dtor(&tmp);
-        BSFixedString_ctor_3(&tmp, &arOther->m8);
-        BSFixedString_operator_assign_2(&arOther->m8, &apArg1->m8);
-        BSFixedString_operator_assign_2(&apArg1->m8, &tmp);
+        BSFixedString_ctor_3(&tmp, &arOther->sDocString);
+        BSFixedString_operator_assign_2(&arOther->sDocString, &apArg1->sDocString);
+        BSFixedString_operator_assign_2(&apArg1->sDocString, &tmp);
         BSFixedString_dtor(&tmp);
     }
     int value = arOther->bNative;
@@ -8790,11 +8790,11 @@ struct BSScript_UnlinkedTypes_FunctionDebugInfo
 {
     int eFunctionType; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char sObjectName; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char sStateName; // +0x10
     uint8_t pad11[0x7];
-    unsigned char m18; // +0x18
+    unsigned char sFunctionName; // +0x18
     uint8_t pad19[0x7];
     void* InstructionLineNumberA_pScrapHeap; // +0x20
     void* InstructionLineNumberA_pBuffer; // +0x28
@@ -8813,16 +8813,16 @@ void FunctionDebugInfo::Swap(BSScript_UnlinkedTypes_FunctionDebugInfo* arOther)
     int value = arOther->eFunctionType;
     arOther->eFunctionType = eFunctionType;
     eFunctionType = value;
-    BSFixedString_ctor_3(&tmp, &arOther->m8);
-    BSFixedString_operator_assign_2(&arOther->m8, &m8);
+    BSFixedString_ctor_3(&tmp, &arOther->sObjectName);
+    BSFixedString_operator_assign_2(&arOther->sObjectName, &m8);
     BSFixedString_operator_assign_2(&m8, &tmp);
     BSFixedString_dtor(&tmp);
-    BSFixedString_ctor_3(&tmp, &arOther->m10);
-    BSFixedString_operator_assign_2(&arOther->m10, &m10);
+    BSFixedString_ctor_3(&tmp, &arOther->sStateName);
+    BSFixedString_operator_assign_2(&arOther->sStateName, &m10);
     BSFixedString_operator_assign_2(&m10, &tmp);
     BSFixedString_dtor(&tmp);
-    BSFixedString_ctor_3(&tmp, &arOther->m18);
-    BSFixedString_operator_assign_2(&arOther->m18, &m18);
+    BSFixedString_ctor_3(&tmp, &arOther->sFunctionName);
+    BSFixedString_operator_assign_2(&arOther->sFunctionName, &m18);
     BSFixedString_operator_assign_2(&m18, &tmp);
     BSFixedString_dtor(&tmp);
     int oldInstructionLineNumberSize = arOther->InstructionLineNumberA_iSize;

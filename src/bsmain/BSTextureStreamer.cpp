@@ -63,14 +63,14 @@
 // @f4 0x141caeb30  bsmain/BSTextureStreamer.cpp:90
 struct TargetStruct
 {
-    uint64_t unk00;
+    uint64_t uiDataFileOffset;
     uint64_t unk08;
     uint32_t unk10;
 };
 
 extern "C" TargetStruct* BSTextureStreamer_ChunkDesc_ctor(TargetStruct* self)
 {
-    self->unk00 = 0;
+    self->uiDataFileOffset = 0;
     self->unk08 = 0;
     self->unk10 = 0;
 

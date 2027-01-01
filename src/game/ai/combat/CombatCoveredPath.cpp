@@ -2399,7 +2399,7 @@ class CombatCoverSearch;
 struct CombatPathingRequestCovered {
     char pad00[0x168];
     CombatCoverSearch* spCoverSearch;         // +0x168
-    char field170[8];        // +0x170
+    char spPath[8];        // +0x170
     char field178[8];        // +0x178
     char field180[8];        // +0x180
     uint32_t uiPathNode;       // +0x188
@@ -2432,7 +2432,7 @@ void CombatPathingRequestCovered_SaveGame(CombatPathingRequestCovered* self, BGS
 
     DispatchGuard stream;
     PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
-    ((DispatchFn)stream.vtable[13])(&stream, self->field170);
+    ((DispatchFn)stream.vtable[13])(&stream, self->spPath);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, 0);
     PathingStreamSaveGame_dtor(&stream);
 }

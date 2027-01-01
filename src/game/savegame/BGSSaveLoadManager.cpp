@@ -2861,7 +2861,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x18];
-    Object4* m18; // +0x18
+    Object4* pEffectList_m_pBase; // +0x18
 };
 
 struct Object4
@@ -3023,9 +3023,9 @@ void BGSSaveLoadManager::StartLoadGame()
     }
     GameVM_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_GameVM);
     BSInputEnableManager_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager);
-    if (ImageSpaceManager_pInstance->m18->m30 != 0)
+    if (ImageSpaceManager_pInstance->pEffectList_m_pBase->m30 != 0)
     {
-        ImageSpaceEffectDepthOfField_DoStandard(ImageSpaceManager_pInstance->m18->m30);
+        ImageSpaceEffectDepthOfField_DoStandard(ImageSpaceManager_pInstance->pEffectList_m_pBase->m30);
     }
 }
 }   // namespace ns_BGSSaveLoadManager_StartLoadGame
@@ -3370,12 +3370,12 @@ struct BGSSaveLoadManager {
     uint8_t bReturnedFromSysUtil;
     uint8_t bSysUtilLoadDataComplete;
     uint8_t unk13a[0xe];
-    void (*unk148)(int, void*);
+    void (*pSysUtilLoadCompleteCallback)(int, void*);
 };
 
 struct Sub {
     uint8_t unk00[0x108];
-    void* unk108;
+    void* pFile;
 };
 
 struct Inner {
@@ -3398,7 +3398,7 @@ extern "C" void BGSSaveLoadManager_SysUtilLoadCompleteCallback(int aeResult, voi
             void* r = q->pSaveLoadFile;
             if (r != nullptr) {
                 Sub* s = static_cast<Sub*>(r);
-                void* t = s->unk108;
+                void* t = s->pFile;
                 if (t != nullptr) {
                     Inner* u = static_cast<Inner*>(t);
                     q->bSavingAllowed = u->unk_a80;
@@ -3410,7 +3410,7 @@ extern "C" void BGSSaveLoadManager_SysUtilLoadCompleteCallback(int aeResult, voi
     BSSystemUtility_SetLostFocus(owner, 0);
     BGSSaveLoadManager* p = static_cast<BGSSaveLoadManager*>(pSaveLoadManager);
     if (p != nullptr) {
-        void (*cb)(int, void*) = p->unk148;
+        void (*cb)(int, void*) = p->pSysUtilLoadCompleteCallback;
         if (cb != nullptr) {
             cb(aeResult, apSaveDataFile);
             p = static_cast<BGSSaveLoadManager*>(pSaveLoadManager);
@@ -8332,7 +8332,7 @@ extern "C" void BSFixedString_dtor(void* self);
 struct BoundScript {
     volatile long uiRefCount;
     uint8_t unk04[4];
-    uint8_t unk08[0x10];
+    uint8_t sType[0x10];
 };
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release(BoundScript* apPtr)
@@ -8342,7 +8342,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release(Bo
     }
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_BoundScript_ClearProperties();
-        BSFixedString_dtor(&apPtr->unk08);
+        BSFixedString_dtor(&apPtr->sType);
         MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
@@ -8420,7 +8420,7 @@ struct AsyncRequest {
     uint8_t unk04[4];
     void* Savefile;
     void* TaskFinishedCB;
-    uint8_t unk18[8];
+    uint8_t PreviousSaveToDelete[8];
 };
 
 extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPop(BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8* self, AsyncRequest* aMessage)
@@ -8437,8 +8437,8 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
         aMessage->TaskTypeID = src->TaskTypeID;
         aMessage->Savefile = src->Savefile;
         aMessage->TaskFinishedCB = src->TaskFinishedCB;
-        BSFixedString_operator_assign(&aMessage->unk18, &src->unk18);
-        BSFixedString_dtor(&src->unk18);
+        BSFixedString_operator_assign(&aMessage->PreviousSaveToDelete, &src->PreviousSaveToDelete);
+        BSFixedString_dtor(&src->PreviousSaveToDelete);
         BSTLocklessQueue_PtrMultiProdCons_Add_BGSSaveLoadThread(self->pLLQueue + 0x380, pmessage);
     }
     return bresult;
@@ -8461,7 +8461,7 @@ struct AsyncRequest {
     uint32_t unk04;
     void* Savefile;
     void* TaskFinishedCB;
-    uint8_t unk18[0x18];
+    uint8_t PreviousSaveToDelete[0x18];
 };
 
 extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush(BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8* self, AsyncRequest* aMessage)
@@ -8475,7 +8475,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Try
             rbx->TaskTypeID = aMessage->TaskTypeID;
             rbx->Savefile = aMessage->Savefile;
             rbx->TaskFinishedCB = aMessage->TaskFinishedCB;
-            BSFixedString_ctor_2(&rbx->unk18, &aMessage->unk18);
+            BSFixedString_ctor_2(&rbx->PreviousSaveToDelete, &aMessage->PreviousSaveToDelete);
         } else {
             rbx = nullptr;
         }

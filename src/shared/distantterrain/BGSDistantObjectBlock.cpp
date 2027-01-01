@@ -978,9 +978,9 @@ struct BGSDistantObjectBlock {
 
 struct Sub {
     uint8_t unk00[0x128];
-    void** unk128;
+    void** m_kChildren_m_pBase;
     uint8_t unk130[4];
-    uint16_t unk134;
+    uint16_t m_kChildren_m_usESize;
 };
 
 struct BSShaderProperty {
@@ -991,12 +991,12 @@ struct BSShaderProperty {
 extern "C" void BGSDistantObjectBlock_UpdateLODFade(BGSDistantObjectBlock* self, float afFade, bool abInvertedFadePattern)
 {
     Sub* sub = static_cast<Sub*>(self->spNode);
-    uint32_t count = sub->unk134;
+    uint32_t count = sub->m_kChildren_m_usESize;
     uint32_t i = 0;
     if (count != 0) {
         do {
             if (i < count) {
-                void* obj = sub->unk128[i];
+                void* obj = sub->m_kChildren_m_pBase[i];
                 void* r = reinterpret_cast<NiObject*>(obj)->IsNode();
                 void* r2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x128);
                 void* r3 = *reinterpret_cast<void**>(r2);
@@ -1009,7 +1009,7 @@ extern "C" void BGSDistantObjectBlock_UpdateLODFade(BGSDistantObjectBlock* self,
             }
             sub = static_cast<Sub*>(self->spNode);
             ++i;
-            count = sub->unk134;
+            count = sub->m_kChildren_m_usESize;
         } while (i < count);
     }
 }
@@ -3430,7 +3430,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3443,7 +3443,7 @@ void* BSTObjectArena_ctor_BGSDistantObjectBlock(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3457,8 +3457,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -3466,8 +3466,8 @@ void* BSResource_Entry_ctor_BGSDistantObjectBlock(void* apArg1, const BSResource
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -3804,10 +3804,10 @@ struct Cls {
     uint64_t unk00;
     uint32_t unk08;
     uint32_t unk0c;
-    void* unk10;
-    void* unk18;
+    void* UserArgs_Diffuse;
+    void* UserArgs_Normal;
     void* unk20;
-    uint8_t unk28[0x10];
+    uint8_t NameText[0x10];
 };
 
 extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_ArgsType(Cls* self, void* aNameText, Cls* arUserArgs)
@@ -3818,14 +3818,14 @@ extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_ArgsType(Cls* self,
     uint64_t zero = 0;
     void* p10 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arUserArgs) + 0x10);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arUserArgs) + 0x10) = zero;
-    self->unk10 = p10;
+    self->UserArgs_Diffuse = p10;
     void* p18 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arUserArgs) + 0x18);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arUserArgs) + 0x18) = zero;
-    self->unk18 = p18;
+    self->UserArgs_Normal = p18;
     void* p20 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arUserArgs) + 0x20);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arUserArgs) + 0x20) = zero;
     self->unk20 = p20;
-    BSFixedString_ctor_2(&self->unk28);
+    BSFixedString_ctor_2(&self->NameText);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_ArgsType

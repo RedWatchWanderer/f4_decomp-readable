@@ -1700,7 +1700,7 @@ struct Inner
     uint64_t unk30;
     uint64_t unk38;
     void* unk40;
-    void* unk48;
+    void* pAS2Support;
 };
 
 struct ASSupport
@@ -1728,7 +1728,7 @@ void Scaleform_GFx_GFx_DoActionLoader(LoadProcess* p, void* tagInfo)
     if (!(flags->flags & 8))
     {
         Inner* inner = (Inner*)p->pLoadStates;
-        ASSupport* handler = (ASSupport*)inner->unk48;
+        ASSupport* handler = (ASSupport*)inner->pAS2Support;
         if (handler == 0)
         {
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, "GFx_DoActionLoader - AS2 support is not installed. Tag is skipped.");
@@ -1963,7 +1963,7 @@ struct LoadProcess
     OutParam unk20;
     LoadTaskData* pLoadData;
     uint8_t unk40[0x10];
-    uint8_t unk50[0x368];
+    uint8_t ProcessInfo[0x368];
     uint32_t unk3b8;
     uint8_t unk3bc[4];
     TimelineIODef* pTimelineDef;
@@ -1984,7 +1984,7 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::Ta
 
     void* target = p->pAltStream;
     if (!target)
-        target = &p->unk50;
+        target = &p->ProcessInfo;
     Scaleform_GFx_Stream_ReadString(target, &name);
 
     LoadStates* holder = p->pLoadStates;

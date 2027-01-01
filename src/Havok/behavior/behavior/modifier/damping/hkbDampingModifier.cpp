@@ -150,7 +150,7 @@ struct Object2
     uint8_t pad38[0x18];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char m_kP; // +0x58
     uint8_t pad59[0x13];
     float m_dampedValue; // +0x6c
     uint8_t pad70[0x10];
@@ -177,7 +177,7 @@ void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* that)
     (&apArg1->m_vecPreviousError)[0] = g_vectorfConstants_2_m128_f32_0;
     apArg1->m_userData |= 1;
     apArg1->mb0 = 0;
-    hkString_memCpy(&apArg1->m58, &that->m_kP, 0x28);
+    hkString_memCpy(&apArg1->m_kP, &that->m_kP, 0x28);
     apArg1->m_dampedVector = _mm_setzero_ps();
     apArg1->m_dampedValue = 0;
     return apArg1;

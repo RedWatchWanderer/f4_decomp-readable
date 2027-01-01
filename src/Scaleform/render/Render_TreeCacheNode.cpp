@@ -623,7 +623,7 @@ struct TreeCacheNode {
     void* unk10;
     uint8_t unk18[0x18];
     void* pParent;
-    uint8_t unk38[8];
+    uint8_t Effects[8];
     void* pMask;
 };
 
@@ -650,7 +650,7 @@ extern "C" void Scaleform_Render_TreeCacheNode_dtor(TreeCacheNode* self)
     if (r != nullptr) {
         Scaleform_Render_TreeCacheNode_RemoveFromParent(r);
     }
-    Scaleform_Render_CacheEffectChain_dtor(&self->unk38);
+    Scaleform_Render_CacheEffectChain_dtor(&self->Effects);
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_dtor
 
@@ -1470,7 +1470,7 @@ struct Stream
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint8_t unk70;
+    uint8_t SorterShapeNode;
     uint8_t unk71;
     uint8_t unk72;
     uint8_t unk73;
@@ -1502,7 +1502,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scalefor
         return false;
     }
 
-    uint8_t* buffer = &stream->unk70;
+    uint8_t* buffer = &stream->SorterShapeNode;
     result->Length = 1;
     result->end = buffer;
     result->begin = buffer;

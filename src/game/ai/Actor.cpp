@@ -12934,7 +12934,7 @@ struct Actor;
 
 struct VTable {
     void* unk00[0x460 / sizeof(void*)];
-    Actor* (*unk460)(Actor* object);
+    Actor* (*Get3D)(Actor* object);
 };
 
 
@@ -12984,7 +12984,7 @@ void Actor::HandleSkyCellLoadedAreaChange()
             flag = (uint8_t)holder->flags & 1;
         if (!flag)
         {
-            if (!vtable->unk460(this))
+            if (!vtable->Get3D(this))
                 return;
             void* target = TaskQueueInterface_pInstance;
             TaskQueueInterface_QueueHavokInit(target, this);
@@ -12998,7 +12998,7 @@ void Actor::HandleSkyCellLoadedAreaChange()
             flag = (uint8_t)holder->flags & 1;
         if (flag)
         {
-            if (((uint8_t)(pRace->Data_iFlags >> 7) & 1) && vtable->unk460(this))
+            if (((uint8_t)(pRace->Data_iFlags >> 7) & 1) && vtable->Get3D(this))
                 return;
             void* target = TaskQueueInterface_pInstance;
             TaskQueueInterface_QueueHavokDetach(target, this);
@@ -21777,7 +21777,7 @@ struct ItemModel {
     uint64_t field_0090;
     uint64_t field_0098;
     uint64_t field_00a0;
-    void* field_00a8;
+    void* pDAMAGE_RESISTANCE;
 };
 
 ItemModel* BSTSingletonImplicit_ActorValue_QInstance(Actor* object);
@@ -21788,7 +21788,7 @@ void Actor::ResetArmorRating()
     fArmorRating = -1.0f;
     fArmorBaseFactorSum = -1.0f;
     ItemModel* model = BSTSingletonImplicit_ActorValue_QInstance(this);
-    ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->field_00a8);
+    ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->pDAMAGE_RESISTANCE);
 }
 }   // namespace ns_Actor_ResetArmorRating
 
@@ -23308,7 +23308,7 @@ void Actor::PlayListenIdle(TESIdleForm* apResponseListenerIdle) {
 namespace ns_Actor_HeavyBreath {
 struct RelatedObject {
     uint8_t unk00[0xb0];
-    void* unkB0;
+    void* pTemplateScene;
     uint32_t flags;
 };
 
@@ -23433,8 +23433,8 @@ void Actor::HeavyBreath(uint32_t aeSubType, bool abInterrupt)
     {
         RelatedObject* related = GetCurrentScene();
         bool blocked;
-        if (related->unkB0 != 0)
-            blocked = BGSScene_QPlayerDialogueScene(related->unkB0);
+        if (related->pTemplateScene != 0)
+            blocked = BGSScene_QPlayerDialogueScene(related->pTemplateScene);
         else
             blocked = ((uint8_t)(related->flags >> 5) & 1) != 0;
         if (blocked)
@@ -24897,7 +24897,7 @@ extern "C" void Actor_CalcArmorRating(void* self);
 
 struct Actor {
     uint8_t unk00[0x338];
-    uint8_t unk338[0x144];
+    uint8_t AVStorage[0x144];
     float fArmorRating;
     float fArmorBaseFactorSum;
 };
@@ -24908,7 +24908,7 @@ extern "C" float Actor_GetArmorBaseFactorSum(Actor* self)
         self->fArmorRating = -1.0f;
         self->fArmorBaseFactorSum = -1.0f;
         void* rax = BSTSingletonImplicit_ActorValue_QInstance();
-        ActorValueStorage_RemoveBaseActorValue(&self->unk338, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xa8));
+        ActorValueStorage_RemoveBaseActorValue(&self->AVStorage, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xa8));
         Actor_CalcArmorRating(self);
     }
     return self->fArmorBaseFactorSum;

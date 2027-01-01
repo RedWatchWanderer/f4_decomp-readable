@@ -865,7 +865,7 @@ struct TESObjectREFR
 struct Object5
 {
     uint8_t pad0[0xb8];
-    void* mb8;
+    void* pParentCell;
 };
 
 struct Object6
@@ -922,18 +922,18 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
             value8->Set3D(0, 1);
             value10 = (Object5*)value8;
         }
-        if (value10->mb8 != 0)
+        if (value10->pParentCell != 0)
         {
-            TESObjectCELL_DecQueuedRefCount(value10->mb8);
+            TESObjectCELL_DecQueuedRefCount(value10->pParentCell);
             unsigned char result6 = TESObjectREFR_Is3DCritical(value10);
             if (result6 != 0)
             {
-                TESObjectCELL_DecCriticalQueuedRefCount(value10->mb8);
+                TESObjectCELL_DecCriticalQueuedRefCount(value10->pParentCell);
             }
             unsigned char result8 = TESObjectREFR_GetVisibleDistant(value10);
             if (result8 != 0)
             {
-                TESObjectCELL_DecQueuedDistantRefCount(value10->mb8, value10);
+                TESObjectCELL_DecQueuedDistantRefCount(value10->pParentCell, value10);
             }
         }
         value16 = (Object6*)value10;
@@ -1930,7 +1930,7 @@ struct TaskCounters
     uint8_t  unk1360[0x28];
     volatile uint32_t iRunningCount;  // 1388
     uint8_t  unk138c[0xa4];
-    volatile uint32_t unk1430;  // 1430: tasks queued
+    volatile uint32_t uiQueuedCount;  // 1430: tasks queued
 };
 
 // The main window (only its handle is used here).
@@ -1978,7 +1978,7 @@ void ModelLoader::ModelLoader_DisplayDebugLoadingText()
 
     TaskCounters* counters = pBackgroundProcessThread;
     uint32_t ibackgroundProcessingCount = counters->iRunningCount + counters->ProcessTaskQueue_uiCount;
-    uint32_t iqueuedCount = pIOManager->unk1430;
+    uint32_t iqueuedCount = pIOManager->uiQueuedCount;
     uint32_t ipostProcessingCount = pIOManager->ProcessTaskQueue_uiCount;
     if (iqueuedCount == 0 && ibackgroundProcessingCount == 0 && iqueuedReferenceCount == 0 && ipostProcessingCount == 0) {
         if (bjustDisplayedDebugText) {
@@ -6441,11 +6441,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -6456,9 +6456,9 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ctor(void* apArg
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;

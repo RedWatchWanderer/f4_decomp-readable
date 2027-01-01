@@ -2364,13 +2364,13 @@ bool PlayerCamera_QCameraEquals(void*, int);
 
 struct Obj {
     char pad[0x4c];
-    char field4c;
+    char bMenuOpen;
 };
 
 bool IsPlayerInDialogue()
 {
     Obj* p = (Obj*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-    if (p->field4c != 0 || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc))
+    if (p->bMenuOpen != 0 || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc))
         return true;
     return false;
 }

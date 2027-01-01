@@ -4229,7 +4229,7 @@ struct MsgFormat {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pLocaleProvider;
 };
 
 struct LocaleProvider {
@@ -4258,7 +4258,7 @@ void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
     MsgFormat* source = pParentFmt;
     if (source != 0)
     {
-        LocaleProvider* inner = (LocaleProvider*)source->unk20;
+        LocaleProvider* inner = (LocaleProvider*)source->pLocaleProvider;
         if (inner != 0)
         {
             uint8_t* info = (uint8_t*)inner->GetLocale();
@@ -4312,8 +4312,8 @@ struct Value {
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint32_t PositiveSign;
+    uint32_t NegativeSign;
 };
 
 struct LongFormatter {
@@ -4340,12 +4340,12 @@ void LongFormatter::AppendSignCharLeft(bool negative)
             Value* value = (Value*)source->GetLocale();
             if (negative)
             {
-                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->unk24);
+                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->NegativeSign);
                 return;
             }
             if (flags & 0x80)
             {
-                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->unk20);
+                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->PositiveSign);
                 return;
             }
             return;

@@ -6845,9 +6845,9 @@ struct Lock {
 struct Cls {
     uint8_t unk00[8];
     uint8_t unk08[0x10];
-    uint8_t unk18;
+    uint8_t hasValue;
     uint8_t unk19[0xf];
-    uint8_t unk28;
+    uint8_t EventDataStruct_EventReceived;
     uint8_t unk29[7];
     Lock lock30;
 };
@@ -6858,7 +6858,7 @@ extern "C" void BSTValueEventSink_HUDMessageDisplayDataEvent_OnEventReceived(Cls
     BSSpinLock_Lock(reinterpret_cast<BSSpinLock*>(lock), 0);
     uint8_t* dst = self->unk08;
     if (arRHS != reinterpret_cast<Cls*>(dst)) {
-        if (arRHS->unk18 != 0) {
+        if (arRHS->hasValue != 0) {
             BSTOptional_ShowHUDMessageEvent_SetValue(dst, arRHS);
         } else if (dst[0x18] != 0) {
             BSFixedString_dtor(dst + 8);
@@ -6866,7 +6866,7 @@ extern "C" void BSTValueEventSink_HUDMessageDisplayDataEvent_OnEventReceived(Cls
             dst[0x18] = 0;
         }
     }
-    self->unk28 = 1;
+    self->EventDataStruct_EventReceived = 1;
     if (lock != nullptr) {
         long count = lock->uiLockCount;
         long next = count - 1;

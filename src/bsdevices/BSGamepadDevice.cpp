@@ -65,16 +65,16 @@ extern volatile float fThumbstickRepeatShort_uValue_str;
 extern volatile float fThumbstickRepeatLong_uValue_str;
 struct BSGamepadDevice {
     uint8_t pad0[0x70];
-    float f70, LTDirectionHandler_fLongRepeatRate, LTDirectionHandler_fShortRepeatRate;
+    float LTDirectionHandler, LTDirectionHandler_fLongRepeatRate, LTDirectionHandler_fShortRepeatRate;
     uint8_t pad7c[0x10];
-    float f8c, RTDirectionHandler_fLongRepeatRate, RTDirectionHandler_fShortRepeatRate;
+    float RTDirectionHandler, RTDirectionHandler_fLongRepeatRate, RTDirectionHandler_fShortRepeatRate;
     void RestoreDirectionRepeatRates(bool b);
 };
 
 void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
 {
-    float* p = &this->f70;
-    if (!b) p = &this->f8c;
+    float* p = &this->LTDirectionHandler;
+    if (!b) p = &this->RTDirectionHandler;
     float y = fThumbstickRepeatLong_uValue_str;
     float x = fThumbstickRepeatShort_uValue_str;
     p[2] = x;

@@ -145,7 +145,7 @@ struct TESObjectCELL
 	uint8_t pad00[0x40];
 	uint8_t flags;				// 0x40
 	uint8_t pad41[0xC8 - 0x41];
-	uintptr_t unkC8;			// 0xC8
+	uintptr_t pWorldSpace;			// 0xC8
 	void GetDataXandY(int& outX, int& outY) const;
 };
 
@@ -172,7 +172,7 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 	if (apCell->flags & 1)
 		cellLand = 0;
 	else
-		cellLand = (TESObjectCELL*)apCell->unkC8;
+		cellLand = (TESObjectCELL*)apCell->pWorldSpace;
 	if (this->pWorldSpace != (uintptr_t)cellLand)
 		return false;
 	int icellx;

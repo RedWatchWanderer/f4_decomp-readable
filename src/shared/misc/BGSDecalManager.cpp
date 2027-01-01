@@ -2598,7 +2598,7 @@ extern "C" void BGSDecalEmitter_scalar_deleting_dtor(void* self, int flag);
 struct Cls {
     void* unk00;
     uint8_t unk08[0x08];
-    void* unk10;
+    void* spParticleData;
     uint8_t unk18[0xd0];
     uint64_t unkE8;
 };
@@ -2607,7 +2607,7 @@ extern "C" int BGSDecalManager_lambda_5b5d2d1a_operator_call(void** self, Cls* p
 {
     Cls* r10 = pemitter;
     if (pemitter != nullptr) {
-        void* r9 = pemitter->unk10;
+        void* r9 = pemitter->spParticleData;
         if (r9 != nullptr) {
             void* v = *self;
             void* v2 = *static_cast<void**>(v);
@@ -3169,9 +3169,9 @@ public:
     void* unk110;
     void* unk118;
     void* unk120;
-    ChildPointer* unk128;
+    ChildPointer* m_kChildren_m_pBase;
     short unk130;
-    ChildCount unk132;
+    ChildCount m_kChildren_m_usSize;
 };
 
 // Called for every leaf; a result of 1 stops the walk.
@@ -3188,9 +3188,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* apAVObject,
         } else {
             Unknown_Node* pnode = apAVObject->IsNode();
             if (pnode) {
-                unsigned int icount = pnode->unk132;
+                unsigned int icount = pnode->m_kChildren_m_usSize;
                 for (unsigned int i = 0; i < icount && econtrol != 1; ++i) {
-                    NiAVObject* child = pnode->unk128[i];
+                    NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                     econtrol = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, visitor);
                 }
             }
@@ -7088,12 +7088,12 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -7113,16 +7113,16 @@ void BGSDecalManager::RemoveAllPermanentDecals()
     if (sub->m0 != 0)
     {
         Object3* value8 = (Object3*)sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             Object3* cur = (Object3*)sub->m0;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -7134,7 +7134,7 @@ void BGSDecalManager::RemoveAllPermanentDecals()
             value8 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value10 = value8;
     }
 }

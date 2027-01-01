@@ -556,10 +556,10 @@ struct RelArrayFixup
 
 struct Object3
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* memberIn; // +0x0
+    void* memberOut; // +0x8
     void* m10; // +0x10
-    void* m18; // +0x18
+    void* pointer; // +0x18
     void* m20; // +0x20
 };
 
@@ -574,10 +574,10 @@ void hkArrayBase_RelArrayFixup_pushBack(Object* apArg1, void* alloc, RelArrayFix
     if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
-        sub->m0 = t->memberIn;
-        sub->m8 = t->memberOut;
+        sub->memberIn = t->memberIn;
+        sub->memberOut = t->memberOut;
         sub->m10 = t->m10;
-        sub->m18 = t->pointer;
+        sub->pointer = t->pointer;
         sub->m20 = t->m20;
     }
     ++apArg1->m_size;

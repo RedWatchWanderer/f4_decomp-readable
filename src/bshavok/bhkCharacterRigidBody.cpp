@@ -1255,7 +1255,7 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     int iAllocSize; // +0x8
     uint32_t mpad; // +0xc
     unsigned char m10; // +0x10
@@ -1293,7 +1293,7 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
     unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x30);
     if (iindex != -1)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)iindex * 0x30));
+        Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + ((uint64_t)iindex * 0x30));
         if (sub != 0)
         {
             sub->m0 = aValue->pCharRb;

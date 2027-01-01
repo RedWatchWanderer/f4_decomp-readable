@@ -372,7 +372,7 @@ struct ConstraintTree
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -411,7 +411,7 @@ void hknpRagdollUtils_ConstraintTree_dtor(ConstraintTree* __restrict apArg1)
                 void* value = constraint;
                 hknpRagdollUtils_ConstraintTreeNode_dtor(value);
                 Object2* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                (&tls->m58)[0]->blockFree(value, 0x30);
+                (&tls->m_heap)[0]->blockFree(value, 0x30);
             }
             i++;
             offset++;
@@ -1181,9 +1181,9 @@ struct hknpConstraintCinfo
 struct Object3
 {
     void* m_constraintData; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
+    int m_bodyA; // +0x8
+    int m_bodyB; // +0xc
+    unsigned char m_flags; // +0x10
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1220,9 +1220,9 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack(hkArray_hknpC
             value6 = (Object3*)value4;
         }
         value6->m_constraintData = e->m_constraintData_m_pntr;
-        value6->m8 = e->m_bodyA_m_value;
-        value6->mc = e->m_bodyB_m_value;
-        value6->m10 = e->m_flags_m_storage;
+        value6->m_bodyA = e->m_bodyA_m_value;
+        value6->m_bodyB = e->m_bodyB_m_value;
+        value6->m_flags = e->m_flags_m_storage;
     }
     ++apArg1->m_size;
 }

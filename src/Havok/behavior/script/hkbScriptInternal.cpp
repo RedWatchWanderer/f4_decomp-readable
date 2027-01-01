@@ -903,7 +903,7 @@ struct HksGlobal
     uint8_t unk10[0x48];
     uint8_t unk58;
     uint8_t unk59[0x14f];
-    uint8_t unk1a8[0x30];
+    uint8_t m_stringTable[0x30];
     void* m_protoList_m_protoList;
     uint8_t unk1e0[2];
     uint16_t m_protoList_m_protoAllocSize;
@@ -936,7 +936,7 @@ void hkbInternal_lua_close(lua_State* s)
     hkbInternal_hks_MemoryManager_release(s->m_global, s->m_global->m_protoList_m_protoList, (uint64_t)s->m_global->m_protoList_m_protoAllocSize << 3, hkbInternal::hks::Alloc_Struct_Proto_List);
 
     HksGlobal* inner = s->m_global;
-    hkbInternal_hks_StringTable_shutdown(&inner->unk1a8, s);
+    hkbInternal_hks_StringTable_shutdown(&inner->m_stringTable, s);
 
     void* arg = inner->m_memory_m_allocatorUd;
     void (*callback)(void*, HksGlobal*, int, int) = inner->m_memory_m_allocator;
@@ -5076,7 +5076,7 @@ struct Inner {
     uint64_t unk568;
     uint64_t unk570;
     uint64_t unk578;
-    void (*unk580)(lua_State*);
+    void (*m_panicFunction)(lua_State*);
 };
 
 void hkbInternal_hks_GarbageCollector_clearTableValue(void* target);
@@ -5093,7 +5093,7 @@ void hkbInternal_hksi_hks_error(lua_State* s, int errorCode)
         longjmp(*(jmp_buf*)jmpBuf, errorCode);
     }
     Inner* inner2 = (Inner*)s->m_global;
-    void (*callback)(lua_State*) = inner2->unk580;
+    void (*callback)(lua_State*) = inner2->m_panicFunction;
     if (callback != 0)
         callback(s);
     hkbInternal_hksDefaultPanic(s);
@@ -15057,7 +15057,7 @@ namespace ns_hkbInternal_hks_obj_gc_write_barrier {
 struct Inner
 {
     char pad00[0x60];
-    int unk60;
+    int m_phase;
 };
 
 struct lua_State
@@ -15071,7 +15071,7 @@ void hkbInternal_hks_GarbageCollector_writeBarrier(void* arg);
 void hkbInternal_hks_obj_gc_write_barrier(lua_State* s)
 {
     Inner* inner = (Inner*)(s->m_global + 0x58);
-    if (inner->unk60 == 1)
+    if (inner->m_phase == 1)
         hkbInternal_hks_GarbageCollector_writeBarrier(inner);
 }
 }   // namespace ns_hkbInternal_hks_obj_gc_write_barrier

@@ -1518,9 +1518,9 @@ struct RawProfileCallQuery
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    unsigned char m18; // +0x18
+    unsigned char sScriptName; // +0x18
     uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
+    unsigned char sStateName; // +0x20
     uint8_t pad21[0x7];
     void* sFunctionName; // +0x28
 };
@@ -1543,8 +1543,8 @@ void* GameScript_RawProfileCallQuery_ctor(RawProfileCallQuery* apArg1, void* akS
     (*(int*)&sub->m0) = 0;
     (&sub->m8)[0] = 0;
     BSScript_Variable_Assign(sub, akSelfVar, asScriptName, asStateName);
-    BSFixedString_ctor_2(&apArg1->m18, asScriptName);
-    BSFixedString_ctor_2(&apArg1->m20, asStateName);
+    BSFixedString_ctor_2(&apArg1->sScriptName, asScriptName);
+    BSFixedString_ctor_2(&apArg1->sStateName, asStateName);
     BSFixedString_ctor_2(&apArg1->sFunctionName, asFunctionName);
     return apArg1;
 }

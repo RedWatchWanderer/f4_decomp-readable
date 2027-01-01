@@ -337,7 +337,7 @@ struct hknpBodyId;
 struct Result0
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int m_flags;
 };
 
 struct Local10
@@ -359,7 +359,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigne
 {
 	Local10 kLocal10;
 	Result0* body = bhkNPCollisionObject_GetBody();
-	if (body->u40 & 0x100)
+	if (body->m_flags & 0x100)
 	{
 	hknpBodyId* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal10);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);

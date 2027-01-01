@@ -322,8 +322,8 @@ struct FreeCameraState {
     float Translation_x;
     float Translation_y;
     float Translation_z;
-    uint8_t unk34[8];
-    uint8_t unk3c[0x18];
+    uint8_t Rotation[8];
+    uint8_t UpDown[0x18];
     uint16_t iWorldZDirection;
     uint8_t bRunInput;
     uint8_t bLockToZPlane;
@@ -351,8 +351,8 @@ extern "C" void FreeCameraState_SaveGame(FreeCameraState* src, BGSSaveFormBuffer
     *reinterpret_cast<float*>(p + 8) = f30;
     apSaveGameBuffer->iBufferPosition = idx;
 
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->unk34, 8, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->unk3c, 8, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->Rotation, 8, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->UpDown, 8, 4, 0);
 
     uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
     uint16_t u542 = src->iWorldZDirection;

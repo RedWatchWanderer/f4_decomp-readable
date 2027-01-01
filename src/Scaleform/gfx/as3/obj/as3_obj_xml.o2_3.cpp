@@ -9216,7 +9216,7 @@ struct XML {
     virtual void unkb8() = 0;
     virtual void ToString(void* arg, uint32_t value) = 0;
     virtual void unkc8() = 0;
-    virtual uint32_t unkd0() = 0;
+    virtual uint32_t GetKind() = 0;
 };
 
 struct XMLElement {
@@ -9259,7 +9259,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString(XMLElement* object, void
         uint64_t count = object->Children_Data_Size;
         for (uint64_t index = 0; index < count; ++index) {
             XML* child = object->Children_Data_Data[index];
-            if (child->unkd0() == 2)
+            if (child->GetKind() == 2)
                 child->ToString(buf, ident);
         }
     } else {
@@ -9591,14 +9591,14 @@ struct XMLAttr;
 struct XMLAttr
 {
     uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+    unsigned char Data; // +0x58
 };
 
 void Scaleform_GFx_AS3_Instances_fl_XML_EscapeAttributeValue(void*, void*);
 
 void Scaleform_GFx_AS3_Instances_fl_XMLAttr_ToXMLString(XMLAttr* apArg1, void* buf)
 {
-    Scaleform_GFx_AS3_Instances_fl_XML_EscapeAttributeValue(buf, &apArg1->m58);
+    Scaleform_GFx_AS3_Instances_fl_XML_EscapeAttributeValue(buf, &apArg1->Data);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_ToXMLString
 
@@ -17019,7 +17019,7 @@ struct Inner {
     uint64_t unk10;
     uint32_t refCount;
     uint8_t unk1c[0x1ec];
-    void* unk208;
+    void* pStringManager;
 };
 
 struct Scaleform_GFx_AS3_VM {
@@ -17068,7 +17068,7 @@ Scaleform_GFx_ASString* Scaleform_GFx_AS3_Instances_fl_RegExp_sourceGet_AS3_Obj_
     Scaleform_GFx_AS3_Traits* outer = self->pTraits;
     Scaleform_GFx_AS3_VM* mid = outer->pVM;
     Inner* inner = mid->StringManagerRef;
-    Inner* target = (Inner*)((uint8_t*)inner->unk208 + 0x40);
+    Inner* target = (Inner*)((uint8_t*)inner->pStringManager + 0x40);
     result->pNode = target;
     ++target->refCount;
     Scaleform_GFx_AS3_Instances_fl_RegExp_sourceGet_ASString(self, result);
@@ -18105,7 +18105,7 @@ struct Inner {
     uint64_t unk10;
     uint32_t refCount;
     uint8_t unk1c[0x1ec];
-    void* unk208;
+    void* pStringManager;
 };
 
 struct VM {
@@ -18154,7 +18154,7 @@ ASString* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_urlGet_AS3_Obj_All(URLRe
     Traits* outer = self->pTraits;
     VM* mid = outer->pVM;
     Inner* inner = mid->StringManagerRef;
-    Inner* target = (Inner*)((uint8_t*)inner->unk208 + 0x40);
+    Inner* target = (Inner*)((uint8_t*)inner->pStringManager + 0x40);
     result->pNode = target;
     ++target->refCount;
     Scaleform_GFx_AS3_Instances_fl_net_URLRequest_urlGet_ASString(self, result);

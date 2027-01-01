@@ -112,7 +112,7 @@ struct ModelReferenceEffect
     bhkWorld* HitEffectArtData_pHavokWorld; // +0x98
     int HitEffectArtData_uiCollisionGroup; // +0xa0
     uint8_t pada4[0x4];
-    unsigned char ma8; // +0xa8
+    unsigned char HitEffectArtData_TechniqueSuffix; // +0xa8
     uint8_t pada9[0x7];
     void* LoadedDataSubBuffer; // +0xb0
     BGSArtObject* pArtObject; // +0xb8
@@ -144,7 +144,7 @@ void* ModelReferenceEffect_ctor(ModelReferenceEffect* apArg1)
     apArg1->HitEffectArtData_pHavokWorld = 0;
     apArg1->HitEffectArtData_uiCollisionGroup = 0;
     apArg1->m68 = RefAttachTechniqueInput_vftable;
-    BSFixedString_ctor(&apArg1->ma8);
+    BSFixedString_ctor(&apArg1->HitEffectArtData_TechniqueSuffix);
     apArg1->LoadedDataSubBuffer = 0;
     apArg1->pArtObject = 0;
     apArg1->spCloneTask = 0;

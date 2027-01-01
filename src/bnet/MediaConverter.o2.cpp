@@ -90,13 +90,13 @@ struct Object
 
 struct Object2
 {
-    void* m0;
+    void* m_name_m_dynamicBuffer__Myfirst;
     void* m8;
     uint8_t pad10[0x8];
-    void* m18;
-    unsigned char m20;
+    void* m_name_m_length;
+    unsigned char m_name_m_buffer_0;
     uint8_t pad21[0x4f];
-    unsigned char m70;
+    unsigned char m_url;
 };
 
 struct Object3
@@ -128,9 +128,9 @@ void bnet_MediaConverter_ConvertLink(Object* apArg1, Object2* apArg2, Object3* a
     StackObj20 tmp;
     void* value = apArg1->m8;
     void* value2 = apArg1->m10;
-    apArg2->m18 = 0;
-    (&apArg2->m20)[0] = 0;
-    apArg2->m8 = apArg2->m0;
+    apArg2->m_name_m_length = 0;
+    (&apArg2->m_name_m_buffer_0)[0] = 0;
+    apArg2->m8 = apArg2->m_name_m_dynamicBuffer__Myfirst;
     bnet_impl_detail_FixedString_Append_70_uint64(apArg2, value, value2, apArg4);
     tmp.m0 = 0;
     tmp.m8 = 0;
@@ -145,7 +145,7 @@ void bnet_MediaConverter_ConvertLink(Object* apArg1, Object2* apArg2, Object3* a
     }
     else
     {
-        bnet_JsonSubString_CopyTo_300_1(&tmp, &apArg2->m70);
+        bnet_JsonSubString_CopyTo_300_1(&tmp, &apArg2->m_url);
     }
 }
 }   // namespace ns_bnet_MediaConverter_ConvertLink

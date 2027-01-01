@@ -761,7 +761,7 @@ void CombatBehaviorLand::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_CombatBehaviorLand_CheckDistance {
 struct Cls {
     uint8_t unk00[0x10];
-    float f10;
+    float fDistance;
     uint8_t unk14[0xbc];
     __m128 v0d0;
 };
@@ -777,7 +777,7 @@ extern "C" bool CombatBehaviorLand_CheckDistance(Cls* self, Cls* apLandMarker, N
     p.m128_f32[2] = z;
     __m128 diff = _mm_sub_ps(apLandMarker->v0d0, p);
     p.m128_f32[3] = 0.0f;
-    float f102 = self->f10 * self->f10;
+    float f102 = self->fDistance * self->fDistance;
     float dx = diff.m128_f32[0];
     float dy = diff.m128_f32[1];
     float sum = dx * dx + dy * dy;
@@ -8176,14 +8176,14 @@ extern "C" void CombatBehaviorThread_Ascend(void* self);
 struct CombatBehaviorTreeConditionalNode {
     uint8_t unk00[0x28];
     bool (*Condition_Value_Value1_Function)(void*, void*);
-    uint8_t unk30[8];
+    uint8_t Condition_Value_Value1_Data1[8];
     uint8_t bFail;
 };
 
 extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorUnaryExpression_CombatBehaviorFunc2(CombatBehaviorTreeConditionalNode* self, CombatBehaviorThread* apThread)
 {
-    void* rbx = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(&self->unk30[1]);
-    void* rax = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(&self->unk30[0]);
+    void* rbx = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(&self->Condition_Value_Value1_Data1[1]);
+    void* rax = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(&self->Condition_Value_Value1_Data1[0]);
     if (!self->Condition_Value_Value1_Function(rax, rbx)) {
         CombatBehaviorThread_Descend_uint(apThread, 0);
         return;
@@ -8244,7 +8244,7 @@ struct CombatBehaviorThread {
 
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorLand_float {
     uint8_t unk00[0x28];
-    float unk28;
+    float Data1;
 };
 
 struct Entry_141159a40 {
@@ -8261,7 +8261,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_CombatBehaviorLand_float_Enter(Com
     apThread->Stack_uiSize = newOffset;
     Entry_141159a40* entry = (Entry_141159a40*)(apThread->Stack_pBuffer + oldOffset);
     if (entry != nullptr) {
-        float value = self->unk28;
+        float value = self->Data1;
         ++CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
         entry->unk00 = 0;
         entry->unk08 = 0;
@@ -8289,7 +8289,7 @@ struct CombatBehaviorThread {
 
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorLandNearby_float {
     uint8_t unk00[0x28];
-    float unk28;
+    float Data1;
 };
 
 struct Entry_141159a40 {
@@ -8306,7 +8306,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_CombatBehaviorLandNearby_float_Ent
     apThread->Stack_uiSize = newOffset;
     Entry_141159a40* entry = (Entry_141159a40*)(apThread->Stack_pBuffer + oldOffset);
     if (entry != nullptr) {
-        float value = self->unk28;
+        float value = self->Data1;
         ++CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
         entry->unk00 = 0;
         entry->unk08 = 0;
@@ -10539,7 +10539,7 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 struct Cls {
     uint8_t unk00[0x08];
     void* data;
-    uint32_t unk10;
+    uint32_t iBufferSize;
     uint32_t size;
 };
 
@@ -10550,7 +10550,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_WeightedRandomChildSel
     WeightedRandomChildSelector_SaveGame(base + 4, apSaveGameBuffer);
     uint32_t value = *reinterpret_cast<uint32_t*>(base + 8);
     uint32_t newSize = apSaveGameBuffer->size + 4;
-    if (newSize > apSaveGameBuffer->unk10) {
+    if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
     uint32_t pos = apSaveGameBuffer->size;

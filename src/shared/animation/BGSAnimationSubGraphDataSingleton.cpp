@@ -3089,14 +3089,14 @@ S* BSTSmallArray_BGSKeyword_1_ctor_BGSAnimationSubGraphDataSingleton_2(S* self)
 namespace ns_SubGraphDataArray_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
-struct SubGraphDataArray { char b10[0x10]; char f10; char b11[7]; char f18; char b19[0xf]; char f28; };
+struct SubGraphDataArray { char b10[0x10]; char f10; char b11[7]; char ActorKeywordCountStartIndexA; char b19[0xf]; char f28; };
 
 SubGraphDataArray* SubGraphDataArray_ctor(SubGraphDataArray* self)
 {
     char* sub = (char*)self + 0x10;
     BSTArrayHeapAllocator_ctor(sub - 0x10);
     BSTArrayBase_ctor(sub);
-    BSTArrayHeapAllocator_ctor(&self->f18);
+    BSTArrayHeapAllocator_ctor(&self->ActorKeywordCountStartIndexA);
     BSTArrayBase_ctor(&self->f28);
     return self;
 }

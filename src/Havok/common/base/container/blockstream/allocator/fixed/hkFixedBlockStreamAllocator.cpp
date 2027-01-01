@@ -314,7 +314,7 @@ struct hkFixedBlockStreamAllocator
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_criticalSection; // +0x10
     uint8_t pad11[0x37];
     void* m_freeList_m_data; // +0x48
     int m_freeList_m_size; // +0x50
@@ -348,7 +348,7 @@ void* hkFixedBlockStreamAllocator_dtor(hkFixedBlockStreamAllocator* apArg1)
     }
     apArg1->m_freeList_m_data = 0;
     apArg1->m_freeList_m_capacityAndFlags = 0x80000000;
-    DeleteCriticalSection(&apArg1->m10);
+    DeleteCriticalSection(&apArg1->m_criticalSection);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

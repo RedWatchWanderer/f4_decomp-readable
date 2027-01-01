@@ -567,9 +567,9 @@ void BGSDecalManager_ProcessQueuedSkinnedDecals(void*);
 
 struct DismembermentManager {
     uint8_t pad0[0x82c0];
-    volatile uint64_t field82c0; // +0x82c0
+    volatile uint64_t StateRing_Committed; // +0x82c0
     uint8_t pad1[0x78];
-    volatile uint64_t field8340; // +0x8340
+    volatile uint64_t StateRing_PostProcessCursor; // +0x8340
 };
 
 void JobListManager_Dismemberments(void*)
@@ -580,8 +580,8 @@ void JobListManager_Dismemberments(void*)
         if (BSTSingletonSDMBase_pinstanceS_BGSDecalManager != 0) {
             std::atomic_signal_fence(std::memory_order_seq_cst);
             DismembermentManager* mgr = (DismembermentManager*)BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
-            uint64_t a = mgr->field8340;
-            uint64_t b = mgr->field82c0;
+            uint64_t a = mgr->StateRing_PostProcessCursor;
+            uint64_t b = mgr->StateRing_Committed;
             if (a == b) {
                 return BGSDecalManager_ProcessQueuedSkinnedDecals(BSTSingletonSDMBase_pinstanceS_BGSDecalManager);
             }

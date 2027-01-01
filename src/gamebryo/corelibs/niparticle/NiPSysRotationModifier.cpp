@@ -230,7 +230,7 @@ struct NiPSysRotationModifier {
     uint32_t m_fInitialRotSpeedVar;
     uint32_t m_fInitialRotAngle;
     uint32_t m_fInitialRotAngleVar;
-    uint64_t unk40;
+    uint64_t m_kInitialAxis;
     uint8_t unk48[4];
     uint8_t m_bRandomInitialAxis;
     uint8_t m_bRandomRotSpeedSign;
@@ -248,7 +248,7 @@ void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream& k
     WriteBytes(&kStream, &self->m_fInitialRotAngleVar, 4);
     WriteByte(&kStream, self->m_bRandomRotSpeedSign);
     WriteByte(&kStream, self->m_bRandomInitialAxis);
-    NiPoint3_SaveBinary((Record*)&self->unk40, (LocalStream*)&kStream);
+    NiPoint3_SaveBinary((Record*)&self->m_kInitialAxis, (LocalStream*)&kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_SaveBinary
 

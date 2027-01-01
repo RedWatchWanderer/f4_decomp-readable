@@ -39,7 +39,7 @@ struct Inner {
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_userData;
 };
 
 struct bhkNPCollisionObject {
@@ -56,7 +56,7 @@ extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(bhkNPColli
     if (p != nullptr && *(void**)((uint8_t*)p + 0x18) != nullptr) {
         if (bhkNPCollisionObject_GetBody(arColObj) != nullptr) {
             Inner* r = static_cast<Inner*>(bhkNPCollisionObject_AccessBody(arColObj));
-            r->unk88 = 0;
+            r->m_userData = 0;
         }
     }
     return BSContainer::Continue;
@@ -284,8 +284,8 @@ struct BSTScatterTableBase
 
 struct Object2
 {
-    NiRefObject* m0;
-    void* m8;
+    NiRefObject* Item;
+    void* pNext;
 };
 
 struct NiRefObject
@@ -303,11 +303,11 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableB
     {
         for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            if (pentry->m8 != zero)
+            if (pentry->pNext != zero)
             {
                 ((void (*)(void*, void*))aFunctor)(pentry, pentry);
-                NiRefObject* value = pentry->m0;
-                pentry->m8 = zero;
+                NiRefObject* value = pentry->Item;
+                pentry->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
@@ -727,8 +727,8 @@ struct NiRefObject
 
 struct Object2
 {
-    NiRefObject* m0;
-    void* m8;
+    NiRefObject* Item;
+    void* pNext;
 };
 
 struct BSTScatterTableBase
@@ -751,11 +751,11 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* 
     {
         for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            if (pTable->m8 != zero)
+            if (pTable->pNext != zero)
             {
                 BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(pTable, pTable);
-                NiRefObject* value = pTable->m0;
-                pTable->m8 = zero;
+                NiRefObject* value = pTable->Item;
+                pTable->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);

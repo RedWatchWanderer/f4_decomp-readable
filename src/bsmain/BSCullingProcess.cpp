@@ -2843,11 +2843,11 @@ struct BSEventFlag;
 struct BatchCull
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char BatchParamA; // +0x8
     uint8_t pad9[0x17];
     unsigned char m20; // +0x20
     uint8_t pad21[0x17];
-    unsigned char m38; // +0x38
+    unsigned char BatchCompleteEvent; // +0x38
     uint8_t pad39[0x7];
     unsigned char m40; // +0x40
     uint8_t pad41[0x7];
@@ -2892,8 +2892,8 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
     StackObj50 tmp;
     __int64 tmp2;
     BSTSingletonSDMBase_pinstanceS_BatchCull = apArg1;
-    BSTArrayHeapAllocator_ctor(&apArg1->m8);
-    Object2* sub = (Object2*)&apArg1->m8;
+    BSTArrayHeapAllocator_ctor(&apArg1->BatchParamA);
+    Object2* sub = (Object2*)&apArg1->BatchParamA;
     BSTArrayBase_ctor(&sub->m10);
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = sub;
@@ -2904,7 +2904,7 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = sub2;
     BSTArrayBase_InitialReserve(&sub2->m10, &tmp, 0x100, 0x28);
-    BSEventFlag* sub3 = (BSEventFlag*)&apArg1->m38;
+    BSEventFlag* sub3 = (BSEventFlag*)&apArg1->BatchCompleteEvent;
     sub3->hEvent = CreateEventA(0, 0 + 1, 0, 0);
     BSJobs_JobList_ctor(&apArg1->m40, BSFixedString_ctor_char(&tmp2, "BatchCull"), 0, 4, 0x4000, 0x800, 0, sub3, 1);
     BSFixedString_dtor(&tmp2);
@@ -2943,7 +2943,7 @@ extern "C" void ScrapHeap_ctor(void* self, uint32_t count, uint32_t itemSize);
 
 struct SubGroupScrapHeap {
     uint8_t unk00[8];
-    uint8_t unk08[0x90];
+    uint8_t SGScrapHeap[0x90];
     uint32_t Lock;
 };
 
@@ -2951,7 +2951,7 @@ extern "C" SubGroupScrapHeap* CullingJob_SubGroupScrapHeap_ctor(SubGroupScrapHea
 {
     BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = self;
     uint32_t count = ScrapHeap_QMaxMemory(self);
-    ScrapHeap_ctor(&self->unk08, count, 0x10000);
+    ScrapHeap_ctor(&self->SGScrapHeap, count, 0x10000);
     self->Lock = 0;
     return self;
 }

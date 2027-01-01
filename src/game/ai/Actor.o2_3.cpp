@@ -5712,7 +5712,7 @@ struct Object2
 
 struct Object3
 {
-    TBO_InstanceData* m0; // +0x0
+    TBO_InstanceData* pPtr; // +0x0
     uint8_t pad8[0x10];
     NiRefObject* m18; // +0x18
 };
@@ -5756,10 +5756,10 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_dtor(BSTArray_EquippedWeapon_
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->pPtr != 0)
                 {
-                    TBO_InstanceData* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
+                    TBO_InstanceData* value6 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -8383,20 +8383,20 @@ extern "C" void BGSInventoryItem_ForEachExtraList_FindObjRefIDFunctor(void* self
 
 struct FindObjRefIDFunctor_operator_call_BGSInventoryItem_Struct {
     uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+    uint32_t iID;
+    uint8_t bFound;
 };
 
 extern "C" bool FindObjRefIDFunctor_operator_call_BGSInventoryItem(FindObjRefIDFunctor_operator_call_BGSInventoryItem_Struct* self, FindObjRefIDFunctor_operator_call_BGSInventoryItem_Struct* arItem)
 {
     if (arItem->unk00 == self->unk00) {
-        if (self->unk08 != 0) {
+        if (self->iID != 0) {
             BGSInventoryItem_ForEachExtraList_FindObjRefIDFunctor(arItem, self);
         } else {
-            self->unk0c = 1;
+            self->bFound = 1;
         }
     }
-    return self->unk0c == 0;
+    return self->bFound == 0;
 }
 }   // namespace ns_FindObjRefIDFunctor_operator_call_BGSInventoryItem
 

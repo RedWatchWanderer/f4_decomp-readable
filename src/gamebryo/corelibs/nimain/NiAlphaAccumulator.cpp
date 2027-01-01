@@ -14,8 +14,8 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x50];
-	unsigned char u50;
-	unsigned char u51;
+	unsigned char m_bObserveNoSortHint;
+	unsigned char m_bSortByClosestPoint;
 };
 
 struct Arg1
@@ -30,8 +30,8 @@ void NiBackToFrontAccumulator_CopyMembers();
 void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBackToFrontAccumulator_CopyMembers();
-	apArg1->m_bObserveNoSortHint = apThis->u50;
-	unsigned char u512 = apThis->u51;
+	apArg1->m_bObserveNoSortHint = apThis->m_bObserveNoSortHint;
+	unsigned char u512 = apThis->m_bSortByClosestPoint;
 	apArg1->m_bSortByClosestPoint = u512;
 }
 

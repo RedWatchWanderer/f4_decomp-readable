@@ -281,7 +281,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* sp3D; // +0x0
 };
 
 struct NiRefObject
@@ -309,10 +309,10 @@ void CELLJobs_Clear(bool abFreeMemory)
             unsigned __int64 cur2 = (unsigned int)CELLJobs_AnimatedRefJobDataA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->sp3D != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->sp3D;
+                    long count0 = _InterlockedDecrement((long*)&cur->sp3D->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -5900,7 +5900,7 @@ extern bool bUseCombinedObjects_uValue_str; // whether the feature is enabled
 struct LocalSky
 {
     uint8_t unk00[0x58];
-    void*   unk58; // 0x58
+    void*   pInteriorCell; // 0x58
 };
 
 extern LocalSky* tes;
@@ -5934,7 +5934,7 @@ void TESObjectCELL::TESObjectCELL_QueueCombinedObjectArt()
     MemoryContextScope scope(0x67);
     if (bUseCombinedObjects_uValue_str)
     {
-        uint32_t mode = ((flags & 1) || tes->unk58) ? 3 : 1;
+        uint32_t mode = ((flags & 1) || tes->pInteriorCell) ? 3 : 1;
         BGSCombinedCellGeometryDB_UpdateRequest(&pLoadedData->hCombinedGeometry, &pLoadedData->spCombinedGeometryTask, this, mode);
     }
     if (!pLoadedData->hCombinedGeometry)
@@ -6273,7 +6273,7 @@ public:
     virtual void Unk18();
     virtual void Unk20();
     virtual void Unk28();
-    virtual void* Unk30();
+    virtual void* IsFadeNode();
 
     uint64_t unk08;
     uint64_t unk10;
@@ -6346,7 +6346,7 @@ public:
     uint64_t unkB0;
     uint64_t RefMultiboundMap_pTable;
     BSTArrayHeapAllocator unkC0;
-    BSTArrayBase unkD0;
+    BSTArrayBase PreCombinedA_iSize;
     uint32_t unkD4;
     uint64_t AttachedTransitionCellA_pBuffer;
     uint64_t unkE0;
@@ -6395,7 +6395,7 @@ public:
     Unknown_Iterator begin()
     {
         Unknown_Element** first = nullptr;
-        if (unkD0.size) {
+        if (PreCombinedA_iSize.size) {
             first = Data();
         }
         return Unknown_Iterator(first);
@@ -6403,10 +6403,10 @@ public:
     Unknown_Iterator end()
     {
         Unknown_Element** last;
-        if (unkD0.size == 0) {
+        if (PreCombinedA_iSize.size == 0) {
             last = nullptr;
         } else {
-            last = Data() + unkD0.size;
+            last = Data() + PreCombinedA_iSize.size;
         }
         return Unknown_Iterator(last);
     }
@@ -6462,7 +6462,7 @@ public:
 void Unknown::TESObjectCELL_UnregisterCombinedObjectVisibility()
 {
     Unknown_Owner* owner = unkD0;
-    if (!owner || !owner->bCombinedObjectsRegistered || !owner->unkD0.size) {
+    if (!owner || !owner->bCombinedObjectsRegistered || !owner->PreCombinedA_iSize.size) {
         return;
     }
     int x = GetCellX();
@@ -6472,7 +6472,7 @@ void Unknown::TESObjectCELL_UnregisterCombinedObjectVisibility()
     Unknown_Iterator it = list->begin();
     Unknown_Iterator last = list->end();
     for (; it.pos != last.pos; ++it.pos) {
-        Unknown_Element* element = *it.pos;       if (element->IsFlag14Set() && element->Unk30()) {
+        Unknown_Element* element = *it.pos;       if (element->IsFlag14Set() && element->IsFadeNode()) {
             uint32_t id = (index & 0x3fff) | 0xfd000000;
             int cellX = x % 32;
             int cellY = y % 32;
@@ -6535,7 +6535,7 @@ struct TESObjectCELL
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* spExteriorWorld; // +0x0
 };
 
 extern Object2* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
@@ -6554,7 +6554,7 @@ void TESObjectCELL::SetupCellHfCollision()
     }
     else
     {
-        value3 = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->m0;
+        value3 = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->spExteriorWorld;
     }
     void* result2 = ExtraDataList_GetCellHfCollision(spExtraList);
     if (value3 != 0 && result2 != 0)
@@ -7098,7 +7098,7 @@ struct LOADED_CELL_DATA {
 
 struct Global_3b50f0 {
     uint8_t unk00[0x50];
-    void* unk50;
+    void* MyData_pLastKnownRegionMusic;
 };
 
 struct TESObjectCELL {
@@ -7148,7 +7148,7 @@ void* __fastcall LocalTarget(TESObjectCELL* self) {
         }
     }
     if (!(self->flags40 & 1)) {
-        presultType = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->unk50;
+        presultType = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownRegionMusic;
         if (presultType) {
             return presultType;
         }
@@ -11882,7 +11882,7 @@ namespace ns_TESObjectCELL_LoadedVisibleDistantRef {
 struct Target
 {
     uint8_t  unk000[0x1b8];
-    uint32_t unk1B8; // 0x1b8
+    uint32_t fCurrentShaderLODLevel; // 0x1b8
 };
 
 struct Data
@@ -11917,7 +11917,7 @@ void TESObjectCELL::TESObjectCELL_LoadedVisibleDistantRef(TESObjectREFR* apRef)
         Target* pfn = data->IsFadeNode();
         if (pfn)
         {
-            pfn->unk1B8 = 0;
+            pfn->fCurrentShaderLODLevel = 0;
         }
     }
 }
@@ -13243,7 +13243,7 @@ struct TESObjectCELL {
 
 struct TargetStruct {
     uint8_t unk00[0x204];
-    uint32_t unk204;
+    uint32_t iQueuedRefCount;
 };
 
 extern "C" uint32_t TESObjectCELL_GetQueuedRefCount(const TESObjectCELL* self)
@@ -13253,7 +13253,7 @@ extern "C" uint32_t TESObjectCELL_GetQueuedRefCount(const TESObjectCELL* self)
     if (target != nullptr)
     {
         TargetStruct* data = (TargetStruct*)target;
-        return data->unk204;
+        return data->iQueuedRefCount;
     }
 
     return 0;
@@ -13343,7 +13343,7 @@ struct TESObjectCELL {
 
 struct DataStruct {
     uint8_t unk00[0x200];
-    uint32_t unk200;
+    uint32_t iCriticalQueuedRefCount;
 };
 
 extern "C" uint32_t TESObjectCELL_GetCriticalQueuedRefCount(const TESObjectCELL* self)
@@ -13353,7 +13353,7 @@ extern "C" uint32_t TESObjectCELL_GetCriticalQueuedRefCount(const TESObjectCELL*
     if (data != nullptr)
     {
         DataStruct* d = (DataStruct*)data;
-        return d->unk200;
+        return d->iCriticalQueuedRefCount;
     }
 
     return 0;
@@ -13528,7 +13528,7 @@ struct TESObjectCELL {
 
 struct TargetStruct {
     uint8_t unk00[0x208];
-    uint32_t unk208;
+    uint32_t iQueuedDistantRefCount;
 };
 
 extern "C" uint32_t TESObjectCELL_GetQueuedDistantRefCount(const TESObjectCELL* self)
@@ -13538,7 +13538,7 @@ extern "C" uint32_t TESObjectCELL_GetQueuedDistantRefCount(const TESObjectCELL* 
     if (target != nullptr)
     {
         TargetStruct* data = (TargetStruct*)target;
-        return data->unk208;
+        return data->iQueuedDistantRefCount;
     }
 
     return 0;
@@ -14849,7 +14849,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* sp3D; // +0x0
 };
 
 struct NiRefObject
@@ -14878,10 +14878,10 @@ void TESObjectCELL_KillSDM()
             unsigned __int64 cur2 = (unsigned int)CELLJobs_AnimatedRefJobDataA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->sp3D != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->sp3D;
+                    long count0 = _InterlockedDecrement((long*)&cur->sp3D->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

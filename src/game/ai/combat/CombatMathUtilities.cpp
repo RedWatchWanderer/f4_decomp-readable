@@ -10341,7 +10341,7 @@ namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Box {
     uint64_t u00;
     uint64_t u08;
-    uint64_t u10;
+    uint64_t mShape;
     uint64_t u18;
     uint64_t u20;
     uint64_t u28;
@@ -10369,7 +10369,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(NiPoint3* o
     float ny = -arDirection->y;
     float nz = -arDirection->z;
     NiPoint3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->u10, &negDir);
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->mShape, &negDir);
     if (arShape2->Translation.x * nx + arShape2->Translation.y * ny + arShape2->Translation.z * nz > 0.0f) {
         support2.x += arShape2->Translation.x;
         support2.y += arShape2->Translation.y;

@@ -10430,8 +10430,8 @@ int CombatPathingSearchPolicyStandard_SaveGame(void* member, void* key);
 
 struct CombatPathRequestGeneric {
     BSTSmartPointer_CombatPathingRequest spRequest;      // +0x00
-    uint8_t unk_08[0x18];        // +0x08
-    uint8_t unk_20[0x10];        // +0x20
+    uint8_t GoalData[0x18];        // +0x08
+    uint8_t SearchData[0x10];        // +0x20
 };
 
 struct PathingStreamSaveGame {
@@ -10474,8 +10474,8 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(CombatPath
 
         PathingStreamSaveGame_dtor(&scope);
     }
-    CombatPathingGoalPolicyRetreat_SaveGame(&owner->unk_08, apSaveGameBuffer);
-    CombatPathingSearchPolicyStandard_SaveGame(&owner->unk_20, apSaveGameBuffer);
+    CombatPathingGoalPolicyRetreat_SaveGame(&owner->GoalData, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(&owner->SearchData, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat
 

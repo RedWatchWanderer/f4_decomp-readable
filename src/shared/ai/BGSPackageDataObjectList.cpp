@@ -800,10 +800,10 @@ void ObjectListItem_InitLoadGame()
 struct SourceObject
 {
     uint8_t unk00[0x20];
-    uint64_t unk20;
+    uint64_t Array_pBuffer;
     uint32_t unk28;
     uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t Array_iSize;
 };
 
 
@@ -812,13 +812,13 @@ extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64
     ContainerObject* pSelf = self;
     SourceObject* pObj = (SourceObject*)*(void**)pSelf;
 
-    if (pObj->unk30 == 0)
+    if (pObj->Array_iSize == 0)
     {
         *dest = 0;
     }
     else
     {
-        uint64_t val = pObj->unk20;
+        uint64_t val = pObj->Array_pBuffer;
         *dest = val;
     }
     return dest;
@@ -1093,7 +1093,7 @@ struct SubStruct
     uint64_t unk10;
     uint64_t unk18;
     uint32_t unk20;
-    uint32_t unk24;
+    uint32_t uiAcquireType;
 };
 
 extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
@@ -1104,7 +1104,7 @@ extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
     }
 
     SubStruct* sub = (SubStruct*)self->Array_pBuffer;
-    return (int32_t)sub->unk24;
+    return (int32_t)sub->uiAcquireType;
 }
 
 // @f4 0x1406af430  shared/ai/BGSPackageDataObjectList.cpp:544

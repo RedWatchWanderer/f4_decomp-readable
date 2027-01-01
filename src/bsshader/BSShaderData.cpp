@@ -2145,7 +2145,7 @@ extern "C" void BSShaderData_dtor(void* self);
 
 struct BSGeometry {
     uint8_t unk00[0x138];
-    void* unk138;
+    void* spProperties_1;
 };
 
 struct Vtbl {
@@ -2158,7 +2158,7 @@ extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* apTarget)
     if (apTarget == nullptr) {
         return;
     }
-    void* psprop = apTarget->unk138;
+    void* psprop = apTarget->spProperties_1;
     if (psprop == nullptr) {
         return;
     }

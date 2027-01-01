@@ -2707,22 +2707,22 @@ extern "C" void* std_Func_impl_vftable_lambda_d254e71f;
 struct Cls {
     void* vtable;
     uint8_t unk08[0x10];
-    void* unk18;
+    void* _Impl;
 };
 
 extern "C" Cls* std_function_bool_cdecl_float_float_operator_assign_lambda_d254e71f(Cls* self)
 {
-    void* p = self->unk18;
+    void* p = self->_Impl;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         bool flag = (p != self);
         reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
-        self->unk18 = nullptr;
+        self->_Impl = nullptr;
     }
     void* vtable = &std_Func_impl_vftable_lambda_d254e71f;
     self->vtable = vtable;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk18 = self;
+    self->_Impl = self;
     return self;
 }
 }   // namespace ns_std_function_bool_cdecl_float_float_operator_assign_lambda_d254e71f

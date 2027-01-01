@@ -1279,7 +1279,7 @@ struct OutputSetup
 {
     uint8_t pad0[0x14];
     int m_numTracks; // +0x14
-    unsigned char m18; // +0x18
+    unsigned char m_enabledTracks; // +0x18
 };
 
 struct hkbCharacter
@@ -1291,10 +1291,10 @@ struct hkbCharacter
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_storage_m_words_m_data; // +0x0
     int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
+    int m_storage_m_words_m_capacityAndFlags; // +0xc
+    int m_storage_m_numBits; // +0x10
 };
 
 struct Object4
@@ -1311,12 +1311,12 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
 {
     __int64 tmp;
     setup->m_numTracks = 0;
-    hkBitFieldBase_setSizeAndFill(&setup->m18, 0, 0 + 0x17, 0);
-    Object3* value4 = (Object3*)&setup->m18;
+    hkBitFieldBase_setSizeAndFill(&setup->m_enabledTracks, 0, 0 + 0x17, 0);
+    Object3* value4 = (Object3*)&setup->m_enabledTracks;
     if ((this->md4 & 0x80) != 0)
     {
-        Object3* sub = (Object3*)&setup->m18;
-        Object4* value3 = sub->m0;
+        Object3* sub = (Object3*)&setup->m_enabledTracks;
+        Object4* value3 = sub->m_storage_m_words_m_data;
         setup->m_numTracks = 0x17;
         value3->m0 |= 0x600000;
         value4 = sub;
@@ -1327,7 +1327,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0x15;
         }
-        value4->m0->m0 |= 0x100000;
+        value4->m_storage_m_words_m_data->m0 |= 0x100000;
     }
     if ((this->md4 & 0x20) != 0)
     {
@@ -1335,7 +1335,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0x14;
         }
-        value4->m0->m0 |= 0xfe000;
+        value4->m_storage_m_words_m_data->m0 |= 0xfe000;
     }
     if ((this->md4 & 0x10) != 0)
     {
@@ -1343,7 +1343,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0xd;
         }
-        value4->m0->m0 |= 0x1000;
+        value4->m_storage_m_words_m_data->m0 |= 0x1000;
     }
     if ((this->md4 & 8) != 0)
     {
@@ -1351,7 +1351,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0xc;
         }
-        value4->m0->m0 |= 0xf00;
+        value4->m_storage_m_words_m_data->m0 |= 0xf00;
     }
     if ((this->md4 & 4) != 0)
     {
@@ -1359,18 +1359,18 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 8;
         }
-        value4->m0->m0 |= 0x80;
+        value4->m_storage_m_words_m_data->m0 |= 0x80;
     }
     if (setup->m_numTracks == 0)
     {
         setup->m_numTracks = 7;
     }
-    value4->m0->m0 |= 0x7f;
+    value4->m_storage_m_words_m_data->m0 |= 0x7f;
     int value11 = setup->m_numTracks + 0x1f;
-    value4->m10 = setup->m_numTracks;
-    if ((value4->mc & 0x3fffffff) < (value11 >> 5))
+    value4->m_storage_m_numBits = setup->m_numTracks;
+    if ((value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) < (value11 >> 5))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, value4, ((value11 >> 5) < ((value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff)) ? (value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff) : value11 >> 5), 4);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, value4, ((value11 >> 5) < ((value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) + (value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff)) ? (value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) + (value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) : value11 >> 5), 4);
     }
     value4->m8 = value11 >> 5;
 }
@@ -1482,7 +1482,7 @@ struct hkaBoneAttachment {
     uint8_t unk0c[4];
     uint8_t unk10[0x50];
     uint64_t m_attachment;
-    uint8_t unk68[8];
+    uint8_t m_name[8];
     int16_t m_boneIndex;
 };
 
@@ -1493,7 +1493,7 @@ hkaBoneAttachment* hkaBoneAttachment_ctor(hkaBoneAttachment* object)
     object->vtable = vtable;
     hkStringPtr_ctor_char(&object->unk10, 0);
     object->m_attachment = 0;
-    hkStringPtr_ctor_char(&object->unk68, 0);
+    hkStringPtr_ctor_char(&object->m_name, 0);
     object->m_boneIndex = -1;
     return object;
 }

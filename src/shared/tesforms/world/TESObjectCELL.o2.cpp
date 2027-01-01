@@ -3629,11 +3629,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3644,9 +3644,9 @@ void* BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_ctor(void* 
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3660,11 +3660,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3675,9 +3675,9 @@ void* BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_ctor(void
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -5014,9 +5014,9 @@ struct LOADED_CELL_DATA
     uint8_t pad69[0x2f];
     unsigned char m98;
     uint8_t pad99[0x27];
-    unsigned char mc0;
+    unsigned char PreCombinedA;
     uint8_t padc1[0x17];
-    unsigned char md8;
+    unsigned char AttachedTransitionCellA;
     uint8_t padd9[0x17];
     void* AnimatedRefA_pBuffer;
     uint8_t padf8[0x8];
@@ -5044,9 +5044,9 @@ struct LOADED_CELL_DATA
     uint8_t pad17c[0xc];
     void* hCombinedGeometry_pEntry;
     QueuedFile* spCombinedGeometryTask_m_pObject;
-    unsigned char m198;
+    unsigned char ActivatingRefs;
     uint8_t pad199[0xf];
-    unsigned char m1a8;
+    unsigned char WaterRefs;
     uint8_t pad1a9[0xf];
     BSPortalGraph* spPortalGraph_m_pObject;
     Object7* spCell3D_m_pObject;
@@ -5118,7 +5118,7 @@ struct Object10
     uint8_t pad0[0x980];
     uint8_t queues[0x78 * 0x18];
     uint8_t pad14c0[0xc0];
-    uint32_t m1580;
+    uint32_t ReleaseQueue_uiStep;
 };
 
 extern "C" Object10* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
@@ -5199,8 +5199,8 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
             oldPortalGraph->DeleteThis();
         }
     }
-    BSSimpleList_dtor(&apThis->m1a8);
-    BSSimpleList_dtor(&apThis->m198);
+    BSSimpleList_dtor(&apThis->WaterRefs);
+    BSSimpleList_dtor(&apThis->ActivatingRefs);
     if (apThis->spCombinedGeometryTask_m_pObject != 0)
     {
         QueuedFile* combinedGeometryTask = apThis->spCombinedGeometryTask_m_pObject;
@@ -5218,7 +5218,7 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
         unsigned char result11 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(apThis->hCombinedGeometry_pEntry);
         if (result11 != 0)
         {
-            const uint32_t& q = value20->m1580 + 0x7f;
+            const uint32_t& q = value20->ReleaseQueue_uiStep + 0x7f;
             uint32_t index = q & 0x7f;
             EntryQueue* queue = (EntryQueue*)((uint8_t*)value20 + (uint64_t)index * 3 * 8 + 0x980);
             BSResource_EntryQueue_Push_Data(queue, (Entry*)combinedGeometryHandleEntry);
@@ -5267,8 +5267,8 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
     }
     BSTArrayBase_dtor(&apThis->AnimatedRefA_iSize);
     BSTArrayHeapAllocator_dtor(&apThis->AnimatedRefA_pBuffer);
-    BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&apThis->md8);
-    BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&apThis->mc0);
+    BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&apThis->AttachedTransitionCellA);
+    BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&apThis->PreCombinedA);
     BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle(&apThis->m98);
     BSTScatterTableBase_dtor_BSPointerHandle_BSMultiBoundNode(&apThis->m68);
     BSTScatterTableBase_dtor_BSPointerHandle_NiNode(&apThis->m38);

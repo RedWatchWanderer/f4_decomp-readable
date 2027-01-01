@@ -305,10 +305,10 @@ struct MovementPlannerArbiter
 
 struct Globals
 {
-    RefObject* field00;
+    RefObject* spVectorAdd;
     void* field08;
-    RefObject* field10;
-    RefObject* field18;
+    RefObject* spVectorMaxWeight;
+    RefObject* spParametersMaxWeight;
 };
 
 extern Globals* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
@@ -331,17 +331,17 @@ void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
     context->MyID = context->pMovementState->DoGetNumericID();
 
     RefObject* ref1;
-    retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field00);
+    retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spVectorAdd);
     context->embedded.SetTranslationArbitration(&ref1);
     releaseRef(ref1);
 
     RefObject* ref2;
-    retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field10);
+    retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spVectorMaxWeight);
     context->embedded.SetAngleArbitration(&ref2);
     releaseRef(ref2);
 
     RefObject* ref3;
-    retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field18);
+    retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spParametersMaxWeight);
     context->embedded.SetMovementParametersArbitration(&ref3);
     releaseRef(ref3);
 }

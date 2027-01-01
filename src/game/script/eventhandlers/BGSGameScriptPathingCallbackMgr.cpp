@@ -142,7 +142,7 @@ struct GlobalHolder
     void* unk98;  // 0x98
     void* unkA0;  // 0xA0
     void* unkA8;  // 0xA8
-    RefObject* fieldB0; // 0xB0
+    RefObject* pImpl; // 0xB0
 };
 
 extern GlobalHolder* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -168,7 +168,7 @@ struct BSStorage
 bool GameScript_Internal_LatentPathingCallback_Load(LatentPathingCallback* self, BSStorage* akStorage)
 {
     RefObject* old = self->spVM;
-    RefObject* np = BSTSingletonSDMBase_pinstanceS_GameVM->fieldB0;
+    RefObject* np = BSTSingletonSDMBase_pinstanceS_GameVM->pImpl;
 
     if (np != old)
     {

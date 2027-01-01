@@ -181,7 +181,7 @@ class BSFile;
 struct Type
 {
 	char pad00[0x3c];
-	unsigned char u3c;
+	unsigned char bSimulatedMode;
 };
 
 struct BGSSaveLoadFile
@@ -212,7 +212,7 @@ extern unsigned int NiFile_ms_iSeekSet;
 
 void BGSSaveLoadFile::SeekSet(int aiPosition)
 {
-	if (pSaveLoadManager->u3c)
+	if (pSaveLoadManager->bSimulatedMode)
 	{
 	iSimulatedFilePosition = (unsigned int)aiPosition;
 	return;
@@ -230,7 +230,7 @@ class BSFile;
 struct Type
 {
 	char pad00[0x3c];
-	unsigned char u3c;
+	unsigned char bSimulatedMode;
 };
 
 struct BGSSaveLoadFile
@@ -260,7 +260,7 @@ extern unsigned int NiFile_ms_iSeekCur;
 
 void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 {
-	if (pSaveLoadManager->u3c)
+	if (pSaveLoadManager->bSimulatedMode)
 	{
 	iSimulatedFilePosition += (unsigned int)aiPosition;
 	return;

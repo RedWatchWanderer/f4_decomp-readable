@@ -2389,9 +2389,9 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* CombatGroups_m_pBase;
     uint8_t pad18[0x2];
-    unsigned short m1a;
+    unsigned short CombatGroups_m_usSize;
 };
 
 struct Object2
@@ -2418,7 +2418,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
     Object2 ftor;
     ftor.bCombatingAGuard = 0;
     int cur = 0;
-    if (cur < (&value10->m1a)[0])
+    if (cur < (&value10->CombatGroups_m_usSize)[0])
     {
         do
         {
@@ -2426,7 +2426,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
             {
                 break;
             }
-            void* value7 = *(void**)((uint8_t*)value10->m10 + ((unsigned __int64)(unsigned int)cur) * 8);
+            void* value7 = *(void**)((uint8_t*)value10->CombatGroups_m_pBase + ((unsigned __int64)(unsigned int)cur) * 8);
             if (value7 != 0)
             {
                 unsigned char result2 = CombatGroup_IsTarget(value7, apArg1);
@@ -2444,7 +2444,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
                 value11 = 1;
             }
             ++cur;
-        } while (((unsigned int)cur) < (&value10->m1a)[0]);
+        } while (((unsigned int)cur) < (&value10->CombatGroups_m_usSize)[0]);
     }
     pPlayer->mdfe_b3 = ftor.bCombatingAGuard;
 }
@@ -2851,7 +2851,7 @@ struct BSTSmartPointer_MovementControllerNPC
 struct Object2
 {
     uint8_t pad0[0x88];
-    unsigned char m88;
+    unsigned char Data_bAutoMove;
 };
 
 struct PlayerCharacter
@@ -3181,7 +3181,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             BSTSmartPointer_MovementControllerNPC* movementControllerNPC = Actor_QMovementControllerNPC(this);
             MovementControllerNPC_SetAIDriven(movementControllerNPC->pPtr);
             Actor_StopSprinting(this);
-            BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
+            BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_bAutoMove = 0;
             this->mdfe |= 2;
             PlayerCamera_StartTempForced3rdPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
             tmp = _mm_sub_ps(apArg2->data_Location, this->md0);
@@ -6177,9 +6177,9 @@ struct Object_140ea0ce0
 {
     void* vtable;
     uint8_t unk08[0xa8 - 0x08];
-    float unka8;
+    float m_kWorld_m_Translate_z;
     uint8_t unkac[0xd8 - 0xac];
-    float unkd8;
+    float data_Location_z;
 };
 
 extern "C" float Actor_GetCurrentEyeLevel(Object_140ea0ce0* actor);
@@ -6188,17 +6188,17 @@ extern "C" Object_140ea0ce0* Main_WorldRootCamera();
 struct Vtable_140ea0ce0
 {
     void* unk00[0x470 / sizeof(void*)];
-    bool (*unk470)(Object_140ea0ce0* actor);
+    bool (*Is3rdPersonVisible)(Object_140ea0ce0* actor);
 };
 
 float PlayerCharacter_GetCurrentEyeLevel(Object_140ea0ce0* actor)
 {
     Vtable_140ea0ce0* vtable = (Vtable_140ea0ce0*)actor->vtable;
-    if (vtable->unk470(actor))
+    if (vtable->Is3rdPersonVisible(actor))
         return Actor_GetCurrentEyeLevel(actor);
 
     Object_140ea0ce0* other = Main_WorldRootCamera();
-    return other->unka8 - actor->unkd8;
+    return other->m_kWorld_m_Translate_z - actor->data_Location_z;
 }
 
 // @f4 0x140ea0d30  game/ai/PlayerCharacter.cpp:14085
@@ -6444,7 +6444,7 @@ struct Type_1458d0898;
 struct Type_1458d0898
 {
 	char pad00[0x1e0];
-	unsigned int u1e0;
+	unsigned int uiMenuMode;
 };
 
 extern Type_1458d0898* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -6455,7 +6455,7 @@ unsigned char PlayerCharacter_ShouldHandleEquipNow()
 	unsigned char equipReady = Actor_IsEquipReady();
 	if (equipReady)
 	{
-	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->u1e0 <= 0)
+	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode <= 0)
 	{
 	return 1;
 	}
@@ -11770,7 +11770,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x25];
-    unsigned char m25; // +0x25
+    unsigned char bResetGame; // +0x25
 };
 
 extern Object* appMain;
@@ -11788,7 +11788,7 @@ void PlayerCharacter_DeathMenu(char acButtonPressed)
     }
     if (acButtonPressed == 2)
     {
-        appMain->m25 = 1;
+        appMain->bResetGame = 1;
     }
 }
 }   // namespace ns_PlayerCharacter_DeathMenu
@@ -23109,7 +23109,7 @@ struct Element {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* spObjectGraphManager;
     uint64_t unk48;
     uint64_t unk50;
 };
@@ -23320,15 +23320,15 @@ void PlayerCharacter::UpdatePipboyRadNeedle()
     if (r1stPBiped->data != 0) {
         Container* second = unk508(true);
         Element* element = second->data->element + epipboyObject;
-        if (element != 0 && element->unk40 != 0) {
-            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, frads);
+        if (element != 0 && element->spObjectGraphManager != 0) {
+            IAnimationGraphManagerHolder_SetGraphVariable_float(element->spObjectGraphManager, &strRadLevelVar, frads);
         }
     }
     Container* r3rdPBiped = unk508(false);
     if (r3rdPBiped->data != 0) {
         Element* element = r3rdPBiped->data->element + epipboyObject;
-        if (element != 0 && element->unk40 != 0) {
-            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, frads);
+        if (element != 0 && element->spObjectGraphManager != 0) {
+            IAnimationGraphManagerHolder_SetGraphVariable_float(element->spObjectGraphManager, &strRadLevelVar, frads);
         }
     }
 }
@@ -25216,12 +25216,12 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* First; // +0x0
 };
 
 struct NiRefObject
@@ -25241,16 +25241,16 @@ void PlayerCharacter::RemovePlayerLights()
     if (sub->m0 != 0)
     {
         Object3* value8 = (Object3*)sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             Object3* cur = (Object3*)sub->m0;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->First != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->First;
+                    long count0 = _InterlockedDecrement((long*)&cur->First->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -25262,7 +25262,7 @@ void PlayerCharacter::RemovePlayerLights()
             value8 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value10 = value8;
     }
 }

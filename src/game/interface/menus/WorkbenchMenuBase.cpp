@@ -118,13 +118,13 @@ struct WorkbenchMenuBase
     uint8_t pad51[0x8f];
     TESObjectREFR* spSharedContainerRef_m_pObject; // +0xe0
     Object9* spWorkbenchContainerRef_m_pObject; // +0xe8
-    unsigned char mf0; // +0xf0
+    unsigned char SharedContainersA; // +0xf0
     uint8_t padf1[0x1f];
-    unsigned char m110; // +0x110
+    unsigned char _3DModelManager; // +0x110
     uint8_t pad111[0x13f];
-    unsigned char m250; // +0x250
+    unsigned char OptimizedAutoBuildInv; // +0x250
     uint8_t pad251[0x7f];
-    unsigned char m2d0; // +0x2d0
+    unsigned char ModChoiceArray; // +0x2d0
     uint8_t pad2d1[0x22];
     unsigned char VATSWasEnabled; // +0x2f3
     uint8_t pad2f4[0x4];
@@ -142,9 +142,9 @@ struct WorkbenchMenuBase
 struct Object3
 {
     uint8_t pad0[0x18];
-    Object4* m18; // +0x18
+    Object4* pEffectList_m_pBase; // +0x18
     uint8_t pad20[0x190];
-    int m1b0; // +0x1b0
+    int ForceNoBokehDepthOfField; // +0x1b0
 };
 
 struct Object4
@@ -264,8 +264,8 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     void* result14 = TESImageSpaceModifier_GetInspectIMod(BSFixedString_QString(&apThis->m50));
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(result14);
-    ImageSpaceManager_pInstance->m18->m50->m8 = bMotionBlurActive;
-    --ImageSpaceManager_pInstance->m1b0;
+    ImageSpaceManager_pInstance->pEffectList_m_pBase->m50->m8 = bMotionBlurActive;
+    --ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;
     if (apThis->VATSWasEnabled != 0)
     {
         VatsEffectControl_Enable(0, 0);
@@ -315,10 +315,10 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
             sub->DeleteThis();
         }
     }
-    BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(&apThis->m2d0);
-    BGSInventoryList_dtor(&apThis->m250);
-    Inventory3DManager_dtor(&apThis->m110);
-    BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&apThis->mf0);
+    BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(&apThis->ModChoiceArray);
+    BGSInventoryList_dtor(&apThis->OptimizedAutoBuildInv);
+    Inventory3DManager_dtor(&apThis->_3DModelManager);
+    BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&apThis->SharedContainersA);
     if (apThis->spWorkbenchContainerRef_m_pObject != 0)
     {
         NiRefObject* sub2 = (NiRefObject*)&apThis->spWorkbenchContainerRef_m_pObject->m20;

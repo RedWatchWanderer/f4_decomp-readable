@@ -9487,7 +9487,7 @@ struct Scaleform_GFx_AS3_ClassTraits_Traits
 struct VMAppDomain
 {
     uint8_t unk00[0x30];
-    uint64_t unk30;
+    uint64_t ClassTraitsSet;
 };
 
 void Scaleform_GFx_AS3_MultinameHash_Add(void* target, void* result, void* nested, void** local);
@@ -9506,7 +9506,7 @@ void Scaleform_GFx_AS3_VM_RegisterClassTraits_AS3_All(void* unused, Scaleform_GF
     RefObject* output;
     void* result = holder->GetName((void**)&output);
     void* local = source;
-    Scaleform_GFx_AS3_MultinameHash_Add(&target->unk30, result, nested, &local);
+    Scaleform_GFx_AS3_MultinameHash_Add(&target->ClassTraitsSet, result, nested, &local);
     releaseObject(output);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_RegisterClassTraits_AS3_All

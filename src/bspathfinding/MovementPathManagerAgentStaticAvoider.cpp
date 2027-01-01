@@ -602,8 +602,8 @@ public:
 struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
-    uint8_t unk78[0x38];   // 78
-    uint8_t unkB0[8];      // B0 (a handle)
+    uint8_t AvoidNodes[0x38];   // 78
+    uint8_t spRequest[8];      // B0 (a handle)
     float fErrorDistanceThreshold;           // B8
     float fErrorTimeThreshold;           // BC
     uint32_t eState;        // C0
@@ -617,8 +617,8 @@ void BSPathingStream_Trait_Write_BSPathingAvoidNode(BSPathingStreamWrite* stream
 void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamWrite* arStream)
 {
     MovementErrorTracker_Write(agent->unk40, arStream);
-    BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->unk78);
-    arStream->DoWritePathingRequest(agent->unkB0);
+    BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->AvoidNodes);
+    arStream->DoWritePathingRequest(agent->spRequest);
     arStream->WriteFloat(agent->fErrorDistanceThreshold);
     arStream->WriteFloat(agent->fErrorTimeThreshold);
     arStream->WriteUInt32(agent->eState);
@@ -651,8 +651,8 @@ public:
 struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
-    uint8_t unk78[0x38];   // 78
-    uint8_t unkB0[8];      // B0 (a handle)
+    uint8_t AvoidNodes[0x38];   // 78
+    uint8_t spRequest[8];      // B0 (a handle)
     float fErrorDistanceThreshold;           // B8
     float fErrorTimeThreshold;           // BC
     uint32_t eState;        // C0
@@ -667,8 +667,8 @@ void BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* stream, 
 void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead& arStream)
 {
     MovementErrorTracker_Read(agent->unk40, &arStream);
-    BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->unk78);
-    arStream.DoReadPathingRequest(agent->unkB0);
+    BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->AvoidNodes);
+    arStream.DoReadPathingRequest(agent->spRequest);
     arStream.ReadFloat(&agent->fErrorDistanceThreshold);
     arStream.ReadFloat(&agent->fErrorTimeThreshold);
     uint32_t value;

@@ -76,7 +76,7 @@ struct ValueHandle;
 struct MapEntry
 {
     uint64_t Name_HeapTypeBits;
-    uint64_t unk08;
+    uint64_t Value;
     uint64_t unk10[16];
     MapEntry* next;
 };
@@ -103,7 +103,7 @@ void BSTScatterTableBase_dtor_SavedDirectAtModifierData(BSTScatterTableBase* map
     if (entry != 0) {
         for (uint32_t remaining = map->uiSize; remaining-- != 0;) {
             if (entry->next != 0) {
-                BSTScatterTableKernel_NoOpFunctor_SavedDirectAtModifierData(entry, &entry->unk08);
+                BSTScatterTableKernel_NoOpFunctor_SavedDirectAtModifierData(entry, &entry->Value);
                 entry->next = 0;
                 BSFixedString_dtor((ValueHandle*)entry);
             }
@@ -131,8 +131,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -153,9 +153,9 @@ void BSTScatterTableBase_dtor_SavedLayerGeneratorData(BSTScatterTableBase* conta
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -4834,11 +4834,11 @@ struct SavedActiveTransitionInfo;
 struct SavedActiveTransitionInfo
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char FromStateName; // +0x8
     uint8_t pad9[0xf];
-    unsigned char m18; // +0x18
+    unsigned char ToStateName; // +0x18
     uint8_t pad19[0xf];
-    unsigned char m28; // +0x28
+    unsigned char StateMachineTransitionHeldName; // +0x28
     uint8_t pad29[0x7];
     void* EventName; // +0x30
 };
@@ -4848,9 +4848,9 @@ void* BSFixedString_dtor(void*);
 void* BShkbUtils_SavedActiveTransitionInfo_scalar_deleting_dtor(SavedActiveTransitionInfo* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->EventName);
-    BSFixedString_dtor(&apArg1->m28);
-    BSFixedString_dtor(&apArg1->m18);
-    BSFixedString_dtor(&apArg1->m8);
+    BSFixedString_dtor(&apArg1->StateMachineTransitionHeldName);
+    BSFixedString_dtor(&apArg1->ToStateName);
+    BSFixedString_dtor(&apArg1->FromStateName);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);
@@ -5119,7 +5119,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 struct TlsBlock
 {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* m_heap;
 };
 
 
@@ -5131,13 +5131,13 @@ hkbGeneratorOutput* hkbGeneratorOutput_scalar_deleting_dtor(hkbGeneratorOutput* 
     {
         void* value = object->m_tracks;
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter_easyFree(tls->unk58, value);
+        hkMemoryRouter_easyFree(tls->m_heap, value);
     }
 
     if (flags & 1)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ((hkMemoryAllocator *)tls->unk58)->blockFree(object, 0x10);
+        ((hkMemoryAllocator *)tls->m_heap)->blockFree(object, 0x10);
     }
 
     return object;

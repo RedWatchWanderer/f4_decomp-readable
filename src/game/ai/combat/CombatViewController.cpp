@@ -258,8 +258,8 @@ struct CombatViewController {
     float ViewLocation_y;
     float ViewLocation_z;
     uint8_t unk1c[0xc];
-    uint8_t unk28[4];
-    uint8_t unk2c[4];
+    uint8_t ePriority[4];
+    uint8_t Flags[4];
 };
 
 struct BGSSaveGameBuffer {
@@ -284,8 +284,8 @@ extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSav
     *reinterpret_cast<float*>(dst + 4) = f1;
     *reinterpret_cast<float*>(dst + 8) = f2;
     apSaveGameBuffer->iBufferPosition = newSize;
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->unk28, 4, 4, 0);
-    CombatFlagsT_int_SaveGame(self->unk2c, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->ePriority, 4, 4, 0);
+    CombatFlagsT_int_SaveGame(self->Flags, apSaveGameBuffer);
 }
 }   // namespace ns_CombatViewController_SaveGame
 
@@ -299,8 +299,8 @@ struct CombatViewController {
     uint8_t unk00[0x10];
     uint8_t unk10[0x10];
     CombatController* pCombatController;
-    uint8_t unk28[4];
-    uint8_t unk2c[4];
+    uint8_t ePriority[4];
+    uint8_t Flags[4];
 };
 
 extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoadGameBuffer* apLoadGameBuffer)
@@ -308,8 +308,8 @@ extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoa
     CombatObjectT_LoadGame_CombatObject(self);
     self->pCombatController = nullptr;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->unk10, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->unk28, 4, 4);
-    CombatFlagsT_int_LoadGame(self->unk2c, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->ePriority, 4, 4);
+    CombatFlagsT_int_LoadGame(self->Flags, apLoadGameBuffer);
 }
 }   // namespace ns_CombatViewController_LoadGame
 

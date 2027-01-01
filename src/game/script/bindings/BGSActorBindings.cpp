@@ -3714,7 +3714,7 @@ struct Actor
 struct Object2
 {
     uint8_t pad0[0xd0];
-    unsigned char md0;
+    unsigned char data_Location;
 };
 
 struct IVirtualMachine
@@ -3816,7 +3816,7 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor
         {
             if (arg2 != 0)
             {
-                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, 1.17549435e-38f, 1.0f, 1.0f);
+                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->data_Location, 1.17549435e-38f, 1.0f, 1.0f);
                 void* currentProcess = apSelf->pCurrentProcess;
                 AIProcess_SetPathLookAtTarget(currentProcess, TESObjectREFR_GetHandle(apArg4, &tmp));
                 TESObjectREFR_SetTargeted(apArg4, 1);
@@ -4917,7 +4917,7 @@ struct Data {
 
 struct DefaultObjectManager {
     unsigned char field_0000[0x1a0];
-    void* field_01a0;
+    void* pObjectArray_48;
 };
 
 struct TESActionData {
@@ -4950,7 +4950,7 @@ void GameScript_mem_Actor_StartSneaking(VirtualMachine* apVM, unsigned int auiSt
     Data zero;
     zero.fData = 0.0f;
     TESActionData actionData;
-    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apSelf, manager->field_01a0, nullptr, zero);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apSelf, manager->pObjectArray_48, nullptr, zero);
     BSFixedString_ctor(&actionData.field_28);
     BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.field_40 = _mm_setzero_si128();

@@ -1882,7 +1882,7 @@ struct BSTSmartPointer_BSAnimationGraphManager;
 struct LoadingIdleAnimData
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char AnimationFilename; // +0x8
     uint8_t pad9[0x7];
     void* IdleHandle; // +0x10
     BShkbAnimationGraph* spAnimGraph; // +0x18
@@ -1917,7 +1917,7 @@ void BSFixedString_ctor_2(void*, void*);
 void* LoadingIdleAnimData_ctor_BSFixedString(LoadingIdleAnimData* apArg1, void* arEventName, void* arAnimationFilename, BSResource_RHandleType* arIdleHandle, BSTSmartPointer_BShkbAnimationGraph* aspAnimationGraph, BSTSmartPointer_BSAnimationGraphManager* aspManager)
 {
     BSFixedString_ctor_2(apArg1, arEventName);
-    BSFixedString_ctor_2(&apArg1->m8, arAnimationFilename);
+    BSFixedString_ctor_2(&apArg1->AnimationFilename, arAnimationFilename);
     void* value = arIdleHandle->pEntry;
     arIdleHandle->pEntry = 0;
     apArg1->IdleHandle = value;

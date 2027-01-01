@@ -64,7 +64,7 @@ struct NiRefObject;
 struct BGSAutoWater
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char MultiBoundsA; // +0x8
     uint8_t pad9[0x17];
     NiAVObject* spDefaultCellWaterObject; // +0x20
     NiRefObject* spDefaultCellWaterRipplesObject; // +0x28
@@ -125,7 +125,7 @@ void BGSAutoWater_dtor(BGSAutoWater* apArg1)
             oldDefaultCellWaterObject->DeleteThis();
         }
     }
-    BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->MultiBoundsA);
     BSTSingletonSDMBase_pinstanceS_BGSAutoWater = 0;
 }
 }   // namespace ns_BGSAutoWater_dtor

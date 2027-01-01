@@ -1257,15 +1257,15 @@ struct hkbCustomTestGenerator;
 struct hkbCustomTestGenerator
 {
     uint8_t pad0[0x5c8];
-    unsigned char m5c8; // +0x5c8
+    unsigned char m_annotatedTypeHkStringPtrFilename; // +0x5c8
     uint8_t pad5c9[0xf];
-    unsigned char m5d8; // +0x5d8
+    unsigned char m_annotatedTypeHkStringPtrScript; // +0x5d8
     uint8_t pad5d9[0xf];
-    unsigned char m5e8; // +0x5e8
+    unsigned char m_annotatedTypeHkStringPtrBoneAttachment; // +0x5e8
     uint8_t pad5e9[0xf];
-    unsigned char m5f8; // +0x5f8
+    unsigned char m_annotatedTypeHkStringPtrLocalFrame; // +0x5f8
     uint8_t pad5f9[0x57];
-    unsigned char m650; // +0x650
+    unsigned char m_annotatedHiddenTypeHkStringPtr1; // +0x650
     uint8_t pad651[0xf];
     void* m_annotatedHiddenTypeHkStringPtr2; // +0x660
 };
@@ -1276,11 +1276,11 @@ void hkbCustomTestGeneratorBoneTypes_dtor(void*);
 void hkbCustomTestGenerator_dtor(hkbCustomTestGenerator* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr2);
-    hkStringPtr_dtor(&apArg1->m650);
-    hkStringPtr_dtor(&apArg1->m5f8);
-    hkStringPtr_dtor(&apArg1->m5e8);
-    hkStringPtr_dtor(&apArg1->m5d8);
-    hkStringPtr_dtor(&apArg1->m5c8);
+    hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr1);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrLocalFrame);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrBoneAttachment);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrScript);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrFilename);
     hkbCustomTestGeneratorBoneTypes_dtor(apArg1);
 }
 }   // namespace ns_hkbCustomTestGenerator_dtor
@@ -1292,15 +1292,15 @@ struct hkbCustomTestGeneratorAnnotatedTypes;
 struct hkbCustomTestGeneratorAnnotatedTypes
 {
     uint8_t pad0[0x5c8];
-    unsigned char m5c8; // +0x5c8
+    unsigned char m_annotatedTypeHkStringPtrFilename; // +0x5c8
     uint8_t pad5c9[0xf];
-    unsigned char m5d8; // +0x5d8
+    unsigned char m_annotatedTypeHkStringPtrScript; // +0x5d8
     uint8_t pad5d9[0xf];
-    unsigned char m5e8; // +0x5e8
+    unsigned char m_annotatedTypeHkStringPtrBoneAttachment; // +0x5e8
     uint8_t pad5e9[0xf];
-    unsigned char m5f8; // +0x5f8
+    unsigned char m_annotatedTypeHkStringPtrLocalFrame; // +0x5f8
     uint8_t pad5f9[0x57];
-    unsigned char m650; // +0x650
+    unsigned char m_annotatedHiddenTypeHkStringPtr1; // +0x650
     uint8_t pad651[0xf];
     void* m_annotatedHiddenTypeHkStringPtr2; // +0x660
 };
@@ -1311,11 +1311,11 @@ void hkbCustomTestGeneratorBoneTypes_dtor(void*);
 void hkbCustomTestGeneratorAnnotatedTypes_dtor(hkbCustomTestGeneratorAnnotatedTypes* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr2);
-    hkStringPtr_dtor(&apArg1->m650);
-    hkStringPtr_dtor(&apArg1->m5f8);
-    hkStringPtr_dtor(&apArg1->m5e8);
-    hkStringPtr_dtor(&apArg1->m5d8);
-    hkStringPtr_dtor(&apArg1->m5c8);
+    hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr1);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrLocalFrame);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrBoneAttachment);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrScript);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrFilename);
     hkbCustomTestGeneratorBoneTypes_dtor(apArg1);
 }
 }   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_dtor
@@ -2413,7 +2413,7 @@ struct hkbNode
 {
     uint8_t pad0[0x30];
     void* m_userData; // +0x30
-    unsigned char m38; // +0x38
+    unsigned char m_name; // +0x38
     uint8_t pad39[0x7];
     unsigned short m_id; // +0x40
     unsigned char m_cloneState; // +0x42
@@ -2429,7 +2429,7 @@ void* hkbNode_operator_assign(hkbNode* apArg1, Object* apArg2)
 {
     hkbBindable_operator_assign(apArg1, apArg2);
     apArg1->m_userData = apArg2->m_userData;
-    hkStringPtr_operator_assign(&apArg1->m38, &apArg2->m38);
+    hkStringPtr_operator_assign(&apArg1->m_name, &apArg2->m38);
     apArg1->m_id = apArg2->m_id;
     apArg1->m_cloneState = apArg2->m_cloneState;
     apArg1->m_type = apArg2->m_type;

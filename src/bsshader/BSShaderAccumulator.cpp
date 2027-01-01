@@ -1985,7 +1985,7 @@ namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug {
 struct BSShaderAccumulator {
     uint8_t unk00[0x4a0];
     void* BatchRenderer_pGeometryGroupsA_16;
-    void* unk4a8;
+    void* BatchRenderer_pGeometryGroupsA_17;
 };
 
 struct FlagObject {
@@ -2009,7 +2009,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(BSShaderAccumulator* a
 
     BSShaderManager_SetRenderMode(0x22);
 
-    FlagObject* flagObject = (FlagObject*)apAccumulator->unk4a8;
+    FlagObject* flagObject = (FlagObject*)apAccumulator->BatchRenderer_pGeometryGroupsA_17;
     if (flagObject)
     {
         if ((flagObject->flags & 1) > 0)
@@ -2021,8 +2021,8 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(BSShaderAccumulator* a
         }
     }
 
-    if (apAccumulator->unk4a8)
-        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->unk4a8, 0xd);
+    if (apAccumulator->BatchRenderer_pGeometryGroupsA_17)
+        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->BatchRenderer_pGeometryGroupsA_17, 0xd);
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug
 

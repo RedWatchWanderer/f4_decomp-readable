@@ -399,7 +399,7 @@ public:
 class Settings {
 public:
     uint8_t unk000[0x1a5];
-    bool unk1a5;  // 1A5
+    bool bBowZoomedIn;  // 1A5
 };
 
 class Actor;
@@ -424,7 +424,7 @@ void Actor::RestoreStamina(float afSecondsElapsed)
     bool bdelay = UpdateRegenDelay(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
     if (pCurrentProcess && pCurrentProcess->GetRegenStamina() && !bdelay) {
         if (!actorState.DoGetSprinting() || IsOnMount()) {
-            if (this != TESObjectREFR_pPlayerRefr || !BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1a5) {
+            if (this != TESObjectREFR_pPlayerRefr || !BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoomedIn) {
                 HandleRestoreActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
             }
         }
@@ -5192,7 +5192,7 @@ struct GameObjVTable {
     uint64_t unk330;
     uint64_t unk338;
     uint64_t unk340;
-    int (*slot348)(MagicItem* self);
+    int (*GetCastingType)(MagicItem* self);
 };
 
 // The object carries its dispatch table at offset 0.
@@ -5307,7 +5307,7 @@ bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, ActorMagic
         return true;
 
     GameObjVTable* vt = obj->vtable;
-    if (vt->slot348(obj) != 2)
+    if (vt->GetCastingType(obj) != 2)
         return true;
 
     ActorValue* table = BSTSingletonImplicit_ActorValue_QInstance();

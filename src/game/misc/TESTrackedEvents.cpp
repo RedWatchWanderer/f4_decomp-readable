@@ -3864,7 +3864,7 @@ struct NiRefObject;
 struct Object
 {
     uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
+    void* pParentCell; // +0xb8
 };
 
 struct Object2
@@ -3872,7 +3872,7 @@ struct Object2
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
     uint8_t pad41[0x87];
-    void* mc8; // +0xc8
+    void* pWorldSpace; // +0xc8
 };
 
 struct Event
@@ -3908,7 +3908,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
     Object2* value2;
     if (tmp != 0)
     {
-        value2 = (Object2*)tmp->mb8;
+        value2 = (Object2*)tmp->pParentCell;
     }
     else
     {
@@ -3917,7 +3917,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
     void* pworld = 0;
     if (value2 != 0 && (value2->m40 & 1) == 0)
     {
-        pworld = value2->mc8;
+        pworld = value2->pWorldSpace;
     }
     Object4* value8 = (Object4*)tmp;
     if (apArg2->Discovered != 0)

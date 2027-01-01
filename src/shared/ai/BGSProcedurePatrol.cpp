@@ -1745,7 +1745,7 @@ struct BGSProcedurePatrolExecState {
     PatrolActorPackageData* pPatrolData;
     uint64_t pUseIdleMarkerExecState;
     BGSProcedureSitSleepExecState* pSitSleepExecState;
-    uint64_t unk28;
+    uint64_t FurnTarget;
     uint64_t unk30;
     uint64_t FurnTarget_NameAndFlags;
     PackageTarget* FurnTarget_Pointer;
@@ -1783,7 +1783,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
             PackageTarget_SetTargType(ppackTarget, PTT_REFERENCE);
             Handle second;
             PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, *task->pPatrolData->PatrolActorPackageData_GetCurrentReference(&second));
-            BGSProcedureSitSleepExecState_SetExternalTarget(task->pSitSleepExecState, &task->unk28);
+            BGSProcedureSitSleepExecState_SetExternalTarget(task->pSitSleepExecState, &task->FurnTarget);
         }
         else
         {

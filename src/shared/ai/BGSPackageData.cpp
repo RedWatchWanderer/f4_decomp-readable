@@ -628,7 +628,7 @@ struct Object2
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
     uint8_t pad21[0xbf];
-    void* me0; // +0xe0
+    void* data_pObjectReference; // +0xe0
 };
 
 struct NiRefObject
@@ -649,7 +649,7 @@ void* BGSPackageDataRefOLD_GetObjectA(const BGSPackageDataRefOLD* apArg1, Tag)
     if (spRef != 0)
     {
         NiRefObject* sub = (NiRefObject*)&spRef->m20;
-        void* value = (&spRef->me0)[0];
+        void* value = (&spRef->data_pObjectReference)[0];
         long previous = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((previous - 1) & 0x3ff) == 0)
         {

@@ -780,10 +780,10 @@ struct Settings_142314750
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
+    uint32_t Pos_Matrix_1_M_1_0;
     uint32_t unk34;
     uint32_t unk38;
-    uint32_t unk3c;
+    uint32_t Pos_Matrix_1_M_1_3;
     uint64_t Pos_pFilters;
     uint64_t unk48;
     uint32_t Pos_CharacterId;
@@ -799,8 +799,8 @@ Settings_142314750* Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor(Settings_
     Scaleform_Render_Cxform_ctor(self);
 
     self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk3c = 0;
+    self->Pos_Matrix_1_M_1_0 = 0;
+    self->Pos_Matrix_1_M_1_3 = 0;
     self->Pos_pFilters = 0;
     self->unk20 = 0x3f800000;
     *(uint64_t*)&self->unk34 = 0x3f800000;

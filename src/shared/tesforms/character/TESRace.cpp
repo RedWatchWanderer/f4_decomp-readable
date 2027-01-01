@@ -7830,8 +7830,8 @@ void BSTScatterTableBase_KillTable_TESRace(PoolOwner* owner, void (*aFunctor)(Po
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BGSCharacterMorph_BONE_MODIFIER_MIN_MAX {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -7852,9 +7852,9 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSCharacterMorph_BONE_MODIFIER
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
@@ -7877,8 +7877,8 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSCharacterMorph_BONE_MODIFIER
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BGSCharacterMorph_BoneBaseScales {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -7899,9 +7899,9 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSCharacterMorph_BoneBaseScale
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
@@ -9272,17 +9272,17 @@ extern "C" void* memset_2(void* dest, int value, size_t count);
 
 struct MOVEMENT_SPEED_OVERRIDE {
     uint64_t pMoveType;
-    uint8_t unk08[0x70];
+    uint8_t OverrideData[0x70];
 };
 
 extern "C" MOVEMENT_SPEED_OVERRIDE* TESRace_MOVEMENT_SPEED_OVERRIDE_ctor(MOVEMENT_SPEED_OVERRIDE* self)
 {
     self->pMoveType = 0;
-    uint32_t* p = reinterpret_cast<uint32_t*>(self->unk08);
+    uint32_t* p = reinterpret_cast<uint32_t*>(self->OverrideData);
     for (int i = 0; i < 0x1C; ++i) {
         p[i] = 0;
     }
-    memset_2(self->unk08, 0, 0x70);
+    memset_2(self->OverrideData, 0, 0x70);
     return self;
 }
 }   // namespace ns_TESRace_MOVEMENT_SPEED_OVERRIDE_ctor
@@ -12571,8 +12571,8 @@ struct FacialBoneRegion {
 
 struct Elem {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 extern "C" void BGSCharacterMorph_FacialBoneRegion_RemoveAllBones(FacialBoneRegion* self)
@@ -12580,9 +12580,9 @@ extern "C" void BGSCharacterMorph_FacialBoneRegion_RemoveAllBones(FacialBoneRegi
     Elem* rbx = static_cast<Elem*>(self->BoneMinMaxMap_pTable);
     if (rbx != nullptr) {
         for (uint32_t edi = self->BoneMinMaxMap_uiSize; edi-- != 0;) {
-            if (rbx->unk10 != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_TransformMinMax(rbx, &rbx->unk08);
-                rbx->unk10 = nullptr;
+            if (rbx->pNext != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_TransformMinMax(rbx, &rbx->Value);
+                rbx->pNext = nullptr;
                 BSFixedString_dtor(rbx);
             }
             rbx = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(rbx) + 0x18);

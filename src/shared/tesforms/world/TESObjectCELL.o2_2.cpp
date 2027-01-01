@@ -1250,7 +1250,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* sp3D; // +0x0
 };
 
 struct NiRefObject
@@ -1280,10 +1280,10 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
             unsigned __int64 cur2 = (unsigned int)CELLJobs_AnimatedRefJobDataA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->sp3D != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->sp3D;
+                    long count0 = _InterlockedDecrement((long*)&cur->sp3D->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

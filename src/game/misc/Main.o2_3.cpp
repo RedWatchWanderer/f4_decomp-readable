@@ -210,7 +210,7 @@ extern IOManager* pIOManager;
 
 struct Flags940_FUN {
     char unk000[0x940];
-    bool unk940;
+    bool kQueuedTargetLoc_bIsValid;
 };
 extern Flags940_FUN* pPlayer;
 extern bool bPipboyCompanionEnabled_uValue_str;
@@ -658,7 +658,7 @@ bool Main_StartUp()
         SendState(2);
 
         if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
-            if (!pPlayer->unk940) {
+            if (!pPlayer->kQueuedTargetLoc_bIsValid) {
                 void* pstartcell = 0;
                 startGame = Main_InitStartCell(&pstartcell);
                 if (!startGame) {

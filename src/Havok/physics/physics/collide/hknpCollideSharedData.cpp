@@ -11,7 +11,7 @@ struct Source
     uint8_t unk000[0x170];
     void* m_spaceSplitter;
     uint8_t unk178[0x1e0 - 0x178];
-    uint8_t unk1e0[16];
+    uint8_t m_collisionTolerance[16];
     uint8_t unk1f0[0x330 - 0x1f0];
     unsigned char m_solverInfo[0x140];
 };
@@ -22,15 +22,15 @@ struct Result
     void* m_spaceSplitter;
     uint8_t unk10[8];
     void* m_solverInfo;
-    uint8_t unk20[16];
+    uint8_t m_collisionTolerance[16];
 };
 
 void hknpModifierSharedData_initSt(Result* result, Source* source)
 {
-    __m128 value = *(__m128*)source->unk1e0;
+    __m128 value = *(__m128*)source->m_collisionTolerance;
     result->m_solverInfo = source->m_solverInfo;
     result->m_spaceSplitter = source->m_spaceSplitter;
-    *(__m128*)result->unk20 = value;
+    *(__m128*)result->m_collisionTolerance = value;
 }
 
 // @f4 0x1418f22c0  Havok/physics/physics/collide/hknpCollideSharedData.cpp:16
@@ -52,7 +52,7 @@ struct Object
     uint8_t pad1f0[0x18];
     unsigned char m_contactCachingEnabled; // +0x208
     uint8_t pad209[0x7];
-    unsigned char m210; // +0x210
+    unsigned char m_lastFrameContactData; // +0x210
     uint8_t pad211[0x11f];
     unsigned char m_solverInfo[0x140]; // +0x330
 };
@@ -81,7 +81,7 @@ hknpInternalCollideSharedData* hknpInternalCollideSharedData_ctor(hknpInternalCo
     apArg1->m_spaceSplitter = spaceSplitter;
     apArg1->m_intSpaceUtil = &apArg2->m180;
     auto t2 = apArg2->m_contactCachingEnabled;
-    auto t1 = t2 ? &apArg2->m210 : 0;
+    auto t1 = t2 ? &apArg2->m_lastFrameContactData : 0;
     apArg1->m_lastFrameContactData = t1;
     void* value4 = apArg2->m_bodyManager_m_bodies_m_data;
     apArg1->m_enableRebuildCollisionCaches1 = 0xffffffff;

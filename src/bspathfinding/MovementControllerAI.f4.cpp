@@ -305,12 +305,12 @@ struct LockGuard {
 struct MovementControllerAI {
     char unk000[0x48];
     char Interfaces[0xc0];
-    char unk108[0x08];
+    char InterfacesLock[0x08];
 };
 
 bool MovementControllerAI_RegisterInterface(MovementControllerAI* self, void* arInterfaceType, void* arInterface)
 {
-    LockGuard guard(&self->unk108);
+    LockGuard guard(&self->InterfacesLock);
     BSTArray_Add_IMovementInterface(&self->Interfaces, arInterfaceType, arInterface);
     return true;
 }

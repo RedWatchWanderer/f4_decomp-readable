@@ -658,7 +658,7 @@ struct FontGlyphPacker
     int Packer_Width; // +0x48
     int Packer_Height; // +0x4c
     uint8_t pad50[0xd8];
-    unsigned char m128; // +0x128
+    unsigned char Ras; // +0x128
     uint8_t pad129[0x2cf];
     void* GlyphGeometryHash; // +0x3f8
     unsigned char ThreadedLoading; // +0x400
@@ -702,7 +702,7 @@ FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, voi
     (&apArg1->pLog)[0] = plog;
     apArg1->pFontHeap = fontHeap;
     Scaleform_Render_RectPacker_ctor(&apArg1->Packer_Width);
-    Scaleform_Render_Rasterizer_ctor(&apArg1->m128, Scaleform_Memory_pGlobalHeap);
+    Scaleform_Render_Rasterizer_ctor(&apArg1->Ras, Scaleform_Memory_pGlobalHeap);
     apArg1->GlyphGeometryHash = 0;
     FontPackParams* fontPackParams = (&apArg1->pFontPackParams)[0];
     apArg1->ThreadedLoading = threadedLoading;

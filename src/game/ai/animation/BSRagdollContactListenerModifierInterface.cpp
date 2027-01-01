@@ -1556,7 +1556,7 @@ struct Object5
 
 struct StackObj20
 {
-    void* m0; // +0x0
+    void* releasedRagdoll; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
     void* __restrict m18; // +0x18
@@ -1576,7 +1576,7 @@ bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Obje
     (&tmp.m8)[0] = arbRemove;
     void* value = apArg1->releasedRagdoll;
     void* value2 = (&apArg1->ap3d)[0];
-    (&tmp.m0)[0] = value;
+    (&tmp.releasedRagdoll)[0] = value;
     (&tmp.m10)[0] = arContactListenerData;
     tmp.m18 = value2;
     void* tmp2 = &tmp;

@@ -1974,7 +1974,7 @@ void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabbs(SubTas
 namespace ns_hknpHybridAabbTree_NodeManager_removeAt {
 struct IntArray {
     int32_t* data;
-    uint32_t unk08;
+    uint32_t m_size;
     uint32_t unk0c;
 };
 
@@ -1997,11 +1997,11 @@ void hknpHybridAabbTree_NodeManager_removeAt(IntArrayOwner* owner, int32_t nodeI
 {
     IntArray* array = (IntArray*)&owner->unk10;
 
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
+    if (array->m_size == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = nodeIdx;
-    array->unk08++;
+    array->data[(int64_t)(int32_t)array->m_size] = nodeIdx;
+    array->m_size++;
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_removeAt
 

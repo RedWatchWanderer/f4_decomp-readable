@@ -42,7 +42,7 @@ struct DebrisInstanceGroup
     uint8_t pad8[0x178];
     NiRefObject* m_visibleInstances; // +0x180
     BSGeometry* m_geometry; // +0x188
-    unsigned char m190; // +0x190
+    unsigned char m_instanceNodes; // +0x190
 };
 
 struct BSGeometry
@@ -69,7 +69,7 @@ void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
 {
     apArg1->m0 = NVFlex_DebrisInstanceGroup_vftable;
     NVFlex_DebrisInstanceGroup_RemoveAll(apArg1);
-    BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor(&apArg1->m190);
+    BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor(&apArg1->m_instanceNodes);
     BSGeometry* hoist0 = apArg1->m_geometry;
     if (hoist0 != 0)
     {

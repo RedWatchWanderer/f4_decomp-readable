@@ -3898,16 +3898,16 @@ extern "C" {
 struct TargetObject {
     uint64_t field_00;
     uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
+    uint64_t EntriesA_pBuffer;
+    uint32_t iSize;
 };
 
 void InteractionUtils_MarkerData_dtor(TargetObject* self) {
     TargetObject* sub_obj = reinterpret_cast<TargetObject*>(reinterpret_cast<uint8_t*>(self) + 8);
 
-    if (self->field_10 != 0) {
+    if (self->EntriesA_pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
+        sub_obj->iSize = 0;
     }
 
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));

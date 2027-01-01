@@ -115,7 +115,7 @@ struct BGSFootIkRaycastInterfaceDB {
     void* CharacterCastM_pTerminator;
     uint8_t unk30[8];
     void* CharacterCastM_pTable;
-    uint8_t unk40[0x10];
+    uint8_t CachedRaycastA[0x10];
     uint8_t unk50[0x10];
 };
 
@@ -160,9 +160,9 @@ extern "C" BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB_ctor(BGSFoot
             } while (count != 0);
         }
     }
-    BSTArrayHeapAllocator_ctor(&self->unk40);
+    BSTArrayHeapAllocator_ctor(&self->CachedRaycastA);
     BSTArrayBase_ctor(&self->unk50);
-    BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(&self->unk40, 0x32);
+    BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(&self->CachedRaycastA, 0x32);
     return self;
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_ctor
@@ -2642,7 +2642,7 @@ struct BSTHashMap
 struct CachedRaycastData
 {
     uint64_t unk00;
-    uint32_t field08;
+    uint32_t hRefr;
     uint32_t unk0c;
     uint64_t pWorld;
     uint32_t uiGroup;
@@ -2712,7 +2712,7 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
                 element->bUseWorldRaycast = 1;
                 element->bFree = 1;
                 uint32_t interfId = BSUntypedPointerHandle_21_5_hNull;
-                (&element->field08)[0] = interfId;
+                (&element->hRefr)[0] = interfId;
                 element->pWorld = 0;
                 element->uiGroup = 0;
             }

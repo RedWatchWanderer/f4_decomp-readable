@@ -61,7 +61,7 @@ struct SceneData
     uintptr_t unk58;
     uintptr_t unk60;
     uintptr_t unk68;
-    uintptr_t unk70;
+    uintptr_t m_kWorld;
 };
 
 struct OBBContext
@@ -124,13 +124,13 @@ bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pk
 
     if (uiChangeStamp0 != this->m_uiChangeStamp)
     {
-        this->context.NiOBBox_Transform(&pkObj0->unk70);
+        this->context.NiOBBox_Transform(&pkObj0->m_kWorld);
         this->m_uiChangeStamp = uiChangeStamp0;
     }
 
     if (uiChangeStamp1 != pTestNode->m_uiChangeStamp)
     {
-        pTestNode->context.NiOBBox_Transform(&pkObj1->unk70);
+        pTestNode->context.NiOBBox_Transform(&pkObj1->m_kWorld);
         pTestNode->m_uiChangeStamp = uiChangeStamp1;
     }
 

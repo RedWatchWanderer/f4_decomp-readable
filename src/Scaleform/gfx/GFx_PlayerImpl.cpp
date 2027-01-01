@@ -1752,9 +1752,9 @@ struct Scaleform_ArrayDataBase {
 };
 
 struct Elem {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* TransformParent;
+    void* Obj;
+    void* OriginalParent;
 };
 
 extern "C" void Scaleform_ArrayDataBase_dtor_IndirectTransPair(Scaleform_ArrayDataBase* self)
@@ -1762,15 +1762,15 @@ extern "C" void Scaleform_ArrayDataBase_dtor_IndirectTransPair(Scaleform_ArrayDa
     Elem* elem = reinterpret_cast<Elem*>(
         reinterpret_cast<uint8_t*>(self->Data) - 0x20 + (self->Size << 5));
     for (uint64_t n = self->Size; n != 0; --n) {
-        void* p10 = elem->unk10;
+        void* p10 = elem->OriginalParent;
         if (p10 != nullptr) {
             Scaleform_RefCountNTSImpl_Release(p10);
         }
-        void* p08 = elem->unk08;
+        void* p08 = elem->Obj;
         if (p08 != nullptr) {
             Scaleform_RefCountNTSImpl_Release(p08);
         }
-        void* p00 = elem->unk00;
+        void* p00 = elem->TransformParent;
         if (p00 != nullptr) {
             if (--*reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p00) + 8) == 0) {
                 Scaleform_Render_ContextImpl_Entry_destroyHelper(p00);
@@ -9682,9 +9682,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -9694,8 +9694,8 @@ Arg1* Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_GFx_PlayerImpl(void*, Arg1*
 {
 	apArg1->u0 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	apArg1->u14 = 0x3f800000;
 	Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_Render();
 	return apArg1;
@@ -12922,17 +12922,17 @@ unsigned Scaleform_GFx_MovieImpl_IsMovieFocused(MovieImpl* self) { return (self-
 // @f4 0x142103850  Scaleform/render/render_types2d.h:408
 struct TargetStruct
 {
-    float field_00;
-    float field_04;
-    float field_08;
-    float field_0c;
+    float x1;
+    float y1;
+    float x2;
+    float y2;
 };
 
 extern "C" bool Scaleform_Render_Rect_float_IsNormal(const TargetStruct* self)
 {
-    if (self->field_08 >= self->field_00)
+    if (self->x2 >= self->x1)
     {
-        if (self->field_0c >= self->field_04)
+        if (self->y2 >= self->y1)
         {
             return true;
         }

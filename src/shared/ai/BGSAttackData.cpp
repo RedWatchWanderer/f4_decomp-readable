@@ -473,8 +473,8 @@ struct BGSAttackDataMap
 struct Object2
 {
     uint8_t pad0[0x8];
-    NiRefObject* m8;
-    void* m10;
+    NiRefObject* Value;
+    void* pNext;
 };
 
 struct NiRefObject
@@ -501,11 +501,11 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
             do
             {
                 --cur2;
-                if (cur->m10)
+                if (cur->pNext)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BGSAttackData(cur, 8u + ((uint8_t*)cur));
-                    value6 = (&cur->m8)[0];
-                    cur->m10 = 0;
+                    value6 = (&cur->Value)[0];
+                    cur->pNext = 0;
                     if (value6)
                     {
                         int count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);

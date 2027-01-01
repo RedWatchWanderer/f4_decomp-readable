@@ -15573,7 +15573,7 @@ public:
     const HitData* arData;
     const BGSObjectInstance* arDeathObject;
     bool* bbloodymess;
-    Actor* m48;
+    Actor* dismemberBodyPart;
 };
 
 class BGSBodyPartData {
@@ -15637,7 +15637,7 @@ void BGSBodyPartData::ForEachPart(const Visitor& arFunctor) {
                 *arFunctor.bdismember = *arFunctor.bexplodetorso;
                 CheckLimbExplodeOrDismember(arFunctor.__this, part, *arFunctor.arData, *arFunctor.arDeathObject,
                                             *arFunctor.bbloodymess, *arFunctor.bdismember, *arFunctor.bexplode);
-                Actor_lambda_7773402c_operator_call(arFunctor.m48, part, *arFunctor.bdismember, *arFunctor.bexplode,
+                Actor_lambda_7773402c_operator_call(arFunctor.dismemberBodyPart, part, *arFunctor.bdismember, *arFunctor.bexplode,
                               *arFunctor.bexplodetorso, *arFunctor.bbloodymess);
             }
         }

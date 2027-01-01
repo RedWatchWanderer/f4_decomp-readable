@@ -594,7 +594,7 @@ struct ObjectTypeInfo
 	virtual ~ObjectTypeInfo();
 	int uiRefCount;
 	int unk0C;
-	int unk10;
+	int sName;
 };
 
 struct Object
@@ -689,7 +689,7 @@ void BSTSmartPointer_BSScript_Object::BSScript_Internal_BindCObject_TESQuest_BGS
 		obj = pPtr->pType;
 		_InterlockedIncrement((long*)&obj->uiRefCount);
 	}
-	if (arVM->GetTypeIDForScriptObject(&obj->unk10, &id)) {
+	if (arVM->GetTypeIDForScriptObject(&obj->sName, &id)) {
 		void* value = akHandlePolicy->GetHandleForObject(0x50, akCObj);
 		if (akHandlePolicy->HandleIsType(id, value) || value == akHandlePolicy->EmptyHandle()) {
 			BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), this, value);

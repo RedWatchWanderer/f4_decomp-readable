@@ -72,7 +72,7 @@ struct BSParticleSystemManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    unsigned char m140; // +0x140
+    unsigned char AddQueue; // +0x140
 };
 
 struct Object2
@@ -92,8 +92,8 @@ void* ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(void*, 
 void BSParticleSystemManager_dtor(BSParticleSystemManager* apArg1)
 {
     apArg1->m0 = BSParticleSystemManager_vftable;
-    ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(&apArg1->m140, 1);
-    Object2* sub = (Object2*)&apArg1->m140;
+    ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(&apArg1->AddQueue, 1);
+    Object2* sub = (Object2*)&apArg1->AddQueue;
     if (sub->m0 != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);

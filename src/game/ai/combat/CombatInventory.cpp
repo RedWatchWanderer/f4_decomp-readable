@@ -3298,7 +3298,7 @@ struct Result0;
 struct Result0
 {
 	char pad00[0xa8];
-	unsigned __int64 ua8;
+	unsigned __int64 pObjectArray_17;
 };
 
 Result0* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -3309,7 +3309,7 @@ unsigned char CombatInventory_AddItem_CombatInventoryItem(unsigned __int64, unsi
 unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int64 apPotion)
 {
 	Result0* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-	unsigned __int64 ua82 = instance->ua8;
+	unsigned __int64 ua82 = instance->pObjectArray_17;
 	unsigned char checkSlot = CombatInventory_CheckSlot(auiArg0, ua82);
 	if (checkSlot)
 	{
@@ -6759,7 +6759,7 @@ struct BSTScatterTableEntry_BGSObjectInstance_unsigned_int
     uint32_t unk00;
     uint32_t unk04;
     RefCounted* Key_spInstanceData;
-    uint64_t unk10;
+    uint64_t Value;
     uint64_t pNext;
 };
 
@@ -6783,7 +6783,7 @@ void BSTScatterTableBase_KillTable_BGSObjectInstance_uint(BSTScatterTableBase* m
     if (entry != 0) {
         for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
             if (entry->pNext != 0) {
-                aFunctor(entry, &entry->unk10);
+                aFunctor(entry, &entry->Value);
                 RefCounted* ref = entry->Key_spInstanceData;
                 entry->pNext = 0;
                 if (ref != 0) {

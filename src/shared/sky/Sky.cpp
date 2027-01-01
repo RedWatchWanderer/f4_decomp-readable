@@ -529,7 +529,7 @@ struct Sky
 struct TESClimate
 {
     uint8_t pad0[0x85];
-    unsigned char m85; // +0x85
+    unsigned char ucData_5; // +0x85
 };
 
 struct Moon
@@ -573,7 +573,7 @@ void Sky::InitMoons()
     void* value12;
     if (pCurrentClimate != 0)
     {
-        if ((pCurrentClimate->m85 & 0x80) != 0)
+        if ((pCurrentClimate->ucData_5 & 0x80) != 0)
         {
             if (pMasser == 0)
             {
@@ -605,7 +605,7 @@ void Sky::InitMoons()
             }
             pMasser = 0;
         }
-        if ((pCurrentClimate->m85 & 0x40) != 0)
+        if ((pCurrentClimate->ucData_5 & 0x40) != 0)
         {
             if (pSecunda != 0)
             {
@@ -638,7 +638,7 @@ namespace ns_Sky_SetWeatherExternal {
 // src: reasoned name
 struct GlobalObject {
     uint8_t pad000[0x48];
-    void*   field48;   // +0x48
+    void*   MyData_pLastKnownWeatherRegion;   // +0x48
 };
 
 // The object being attached / detached.  src: reasoned name
@@ -674,7 +674,7 @@ void Sky::SetWeatherExternal(TESWeather* apWeather, bool abOverride, bool abAcce
         else
         {
             pDefaultWeather = apWeather;
-            BSTSingletonSDMBase_pinstanceS_PlayerRegionState->field48 = NULL;
+            BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = NULL;
             pCurrentRegion = NULL;
         }
 
@@ -729,7 +729,7 @@ struct Sky
 struct TESWeather
 {
 	char pad00[0xdb8];
-	unsigned __int64 udb8;
+	unsigned __int64 WeatherSpellData_1_pSpell;
 };
 
 struct Member110_Type
@@ -773,7 +773,7 @@ void Sky::ResetWeather()
 	TESWeather* p502 = pLastWeather;
 	if (p502)
 	{
-	unsigned __int64 udb82 = p502->udb8;
+	unsigned __int64 udb82 = p502->WeatherSpellData_1_pSpell;
 	if (udb82)
 	{
 	unsigned char spellTarget = MagicTarget_IsSpellTarget(&pPlayer->k110, udb82);
@@ -838,7 +838,7 @@ struct Sky
 struct Type
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
+	unsigned __int64 MyData_pLastKnownWeatherRegion;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
@@ -862,7 +862,7 @@ unsigned int Sky::ForceWeather(unsigned __int64 apWeather, bool abOverride)
 	}
 	pLastWeather = 0;
 	fCurrentWeatherPct = 0x3f800000;
-	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48 = 0;
+	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = 0;
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
 	unsigned int u3942 = uiFlags;
 	fCurrentGameHour = hour;
@@ -3464,7 +3464,7 @@ struct Unknown_Singleton {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
+    void* MyData_pLastKnownWeatherRegion;
 };
 
 Unknown_Globals* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -3639,7 +3639,7 @@ void Sky::Sky_PreloadWorldMapSkyTextures()
     fCurrentWeatherPct = 1.0f;
     pOverrideWeather = nullptr;
     pLastWeather = nullptr;
-    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->unk48 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = nullptr;
     float scale = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     fCurrentGameHour = scale;
     fLastWeatherUpdate = scale;

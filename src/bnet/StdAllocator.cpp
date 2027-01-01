@@ -492,18 +492,18 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_accountId_m_dynamicBuffer__Myfirst;
+    void* m_accountId_m_dynamicBuffer__Mylast;
+    void* m_accountId_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_externalId_m_dynamicBuffer__Myfirst;
+    void* m_externalId_m_dynamicBuffer__Mylast;
+    void* m_externalId_m_dynamicBuffer__Myend;
 };
 
 extern "C" void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
@@ -511,22 +511,22 @@ extern "C" void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy(std_Wr
     if (obj == nullptr)
         return;
 
-    void* p48 = obj->unk48;
+    void* p48 = obj->m_externalId_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p48);
-        obj->unk48 = nullptr;
-        obj->unk50 = nullptr;
-        obj->unk58 = nullptr;
+        obj->m_externalId_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_externalId_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_externalId_m_dynamicBuffer__Myend = nullptr;
     }
 
-    void* p00 = obj->unk00;
+    void* p00 = obj->m_accountId_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p00);
-        obj->unk00 = nullptr;
-        obj->unk08 = nullptr;
-        obj->unk10 = nullptr;
+        obj->m_accountId_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_accountId_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_accountId_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy
@@ -587,18 +587,18 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_key_m_dynamicBuffer__Myfirst;
+    void* m_key_m_dynamicBuffer__Mylast;
+    void* m_key_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_value_m_dynamicBuffer__Myfirst;
+    void* m_value_m_dynamicBuffer__Mylast;
+    void* m_value_m_dynamicBuffer__Myend;
 };
 
 extern "C" void bnet_impl_StdAllocator_destroy_VCCS(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
@@ -606,22 +606,22 @@ extern "C" void bnet_impl_StdAllocator_destroy_VCCS(std_Wrap_alloc_destroy_Exter
     if (obj == nullptr)
         return;
 
-    void* p48 = obj->unk48;
+    void* p48 = obj->m_value_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p48);
-        obj->unk48 = nullptr;
-        obj->unk50 = nullptr;
-        obj->unk58 = nullptr;
+        obj->m_value_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_value_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_value_m_dynamicBuffer__Myend = nullptr;
     }
 
-    void* p00 = obj->unk00;
+    void* p00 = obj->m_key_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p00);
-        obj->unk00 = nullptr;
-        obj->unk08 = nullptr;
-        obj->unk10 = nullptr;
+        obj->m_key_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_key_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_key_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_bnet_impl_StdAllocator_destroy_VCCS

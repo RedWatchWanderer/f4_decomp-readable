@@ -827,7 +827,7 @@ struct CombatBehaviorTreeNodeObject3
 {
     uint8_t pad0[0x28];
     int m28;
-    volatile int m2c;
+    volatile int Data2;
     void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAnimate(CombatBehaviorThread* apArg2);
     uint8_t m30;
 
@@ -858,7 +858,7 @@ void CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3_Enter_CombatBe
     if (sub)
     {
         unsigned char value4 = this->m30;
-        int value3 = this->m2c;
+        int value3 = this->Data2;
         int value5 = (&this->m28)[0];
         auto t4 = (uint64_t*)sub;
         sub->m10 = 0xff7fffff;

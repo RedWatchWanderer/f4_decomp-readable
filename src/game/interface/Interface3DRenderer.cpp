@@ -656,7 +656,7 @@ struct Object2
 
 struct Object3
 {
-    NiAVObject* m0; // +0x0
+    NiAVObject* m_pObject; // +0x0
     NiRefObject* m8; // +0x8
 };
 
@@ -702,11 +702,11 @@ void Renderer::MainScreen_ClearLights()
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
                     NiAVObject* __restrict value7;
-                    value7 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m_uiRefCount) == 0)
+                    value7 = cur->m_pObject;
+                    if (_InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount) == 0)
                     {
                         value7->DeleteThis();
                     }
@@ -1044,7 +1044,7 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    Object5* m_pObject; // +0x0
     NiRefObject* m8; // +0x8
 };
 
@@ -1088,10 +1088,10 @@ void Renderer::Offscreen_ClearLights()
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    Object5* value7 = cur->m0;
-                    if (0 == _InterlockedDecrement((long*)&cur->m0->m8))
+                    Object5* value7 = cur->m_pObject;
+                    if (0 == _InterlockedDecrement((long*)&cur->m_pObject->m8))
                     {
                         value7->DeleteThis();
                     }
@@ -1737,19 +1737,19 @@ struct Renderer
     NiRefObject* spCamera_NativeAspect;
     NiRefObject* spCamera_NativeAspect_LongRange;
     uint8_t pad1c0[0x8];
-    unsigned char m1c8;
+    unsigned char MainLightsA;
     uint8_t pad1c9[0x17];
-    unsigned char m1e0;
+    unsigned char OffscreenLightsA;
     uint8_t pad1e1[0x27];
-    unsigned char m208;
+    unsigned char strName;
     uint8_t pad209[0x7];
-    unsigned char m210;
+    unsigned char strScreenGeomName;
     uint8_t pad211[0x7];
-    unsigned char m218;
+    unsigned char strScreenMaterialName;
     uint8_t pad219[0x7];
-    unsigned char m220;
+    unsigned char strMaskedGeomName;
     uint8_t pad221[0x7];
-    unsigned char m228;
+    unsigned char strMaskedMaterialName;
     uint8_t pad229[0xf];
     NiRefObject* spScreenSSN;
     NiRefObject* spOffscreenSSN;
@@ -1781,13 +1781,13 @@ void Renderer::Interface3D_Renderer_dtor()
     Interface3D_Renderer_Reset(this);
     DecRef(this->spOffscreenSSN);
     DecRef(this->spScreenSSN);
-    BSFixedString_dtor(&this->m228);
-    BSFixedString_dtor(&this->m220);
-    BSFixedString_dtor(&this->m218);
-    BSFixedString_dtor(&this->m210);
-    BSFixedString_dtor(&this->m208);
-    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->m1e0);
-    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->m1c8);
+    BSFixedString_dtor(&this->strMaskedMaterialName);
+    BSFixedString_dtor(&this->strMaskedGeomName);
+    BSFixedString_dtor(&this->strScreenMaterialName);
+    BSFixedString_dtor(&this->strScreenGeomName);
+    BSFixedString_dtor(&this->strName);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->OffscreenLightsA);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->MainLightsA);
     DecRef(this->spCamera_NativeAspect_LongRange);
     DecRef(this->spCamera_NativeAspect);
     DecRef(this->spCamera_PipboyAspect);
@@ -1862,13 +1862,13 @@ struct Renderer
     int fMenuDiffuseIntensityWA;
     int fMenuEmitIntensityWA;
     uint8_t pad208[0x8];
-    unsigned char m210;
+    unsigned char strScreenGeomName;
     uint8_t pad211[0x7];
-    unsigned char m218;
+    unsigned char strScreenMaterialName;
     uint8_t pad219[0x7];
-    unsigned char m220;
+    unsigned char strMaskedGeomName;
     uint8_t pad221[0x7];
-    unsigned char m228;
+    unsigned char strMaskedMaterialName;
     uint8_t pad229[0x7];
     void* pDirectionalLight;
     void Reset();
@@ -1898,8 +1898,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 extern Object5* Interface3D_spOffscreenMenuDebugModeGeom;
@@ -1945,7 +1945,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m210, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strScreenGeomName, BSFixedString_QEmptyString_empty);
 
     int guard2 = BSFixedString_QEmptyString_local_static_guard;
     if ((guard2 & 1) == 0)
@@ -1954,7 +1954,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m218, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strScreenMaterialName, BSFixedString_QEmptyString_empty);
 
     int guard3 = BSFixedString_QEmptyString_local_static_guard;
     if ((guard3 & 1) == 0)
@@ -1963,7 +1963,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m220, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strMaskedGeomName, BSFixedString_QEmptyString_empty);
 
     int guard4 = BSFixedString_QEmptyString_local_static_guard;
     if ((guard4 & 1) == 0)
@@ -1972,7 +1972,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m228, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strMaskedMaterialName, BSFixedString_QEmptyString_empty);
 
     if (thisPtr->spWorldAttachedElementRoot != 0)
     {
@@ -2016,10 +2016,10 @@ void Renderer::Reset()
         {
             Object5* value22 = Interface3D_spOffscreenMenuDebugModeGeom;
             (&Interface3D_spOffscreenMenuDebugModeGeom)[0] = 0;
-            long count22 = _InterlockedDecrement((long*)&value22->m8);
+            long count22 = _InterlockedDecrement((long*)&value22->m_uiRefCount);
             if (count22 == 0)
             {
-                value22->vf1();
+                value22->DeleteThis();
             }
         }
     }
@@ -3079,12 +3079,12 @@ struct Object3
 {
     void* m0;
     uint8_t pad8[0x8];
-    int m10;
+    int iSize;
 };
 
 struct Object4
 {
-    NiRefObject* m0;
+    NiRefObject* m_pObject;
 };
 
 struct NiRefObject
@@ -3115,16 +3115,16 @@ void Renderer::DisableDisplays()
     {
         unsigned __int64 value11 = (unsigned __int64)this;
         Object4* value12 = (Object4*)sub2->m0;
-        if (sub2->m10 != 0)
+        if (sub2->iSize != 0)
         {
             Object4* cur2 = (Object4*)sub2->m0;
-            unsigned __int64 cur3 = (unsigned int)sub2->m10;
+            unsigned __int64 cur3 = (unsigned int)sub2->iSize;
             do
             {
-                if (cur2->m0 != 0)
+                if (cur2->m_pObject != 0)
                 {
-                    NiRefObject* value10 = cur2->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur2->m0->m_uiRefCount);
+                    NiRefObject* value10 = cur2->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur2->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value10->DeleteThis();
@@ -3137,7 +3137,7 @@ void Renderer::DisableDisplays()
             value12 = cur2;
         }
         BSTArrayHeapAllocator_Deallocate(sub2);
-        sub2->m10 = 0;
+        sub2->iSize = 0;
         value13 = value11;
         value14 = value12;
     }
@@ -3544,9 +3544,9 @@ struct Object2
     uint8_t pad0[0xbc];
     int mbc;
     uint8_t padc0[0x48];
-    unsigned __int64 m108;
+    unsigned __int64 m_uFlags;
     uint8_t pad110[0x90];
-    int m1a0;
+    int fCurrentFade;
 };
 
 int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, NiNode* apNode)
@@ -3557,8 +3557,8 @@ int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, NiNode* apNo
         Object2* result = apNode->IsFadeNode(apNode);
         if (result != 0)
         {
-            result->m1a0 = 0x3f800000;
-            (&result->m108)[0] |= 0x800;
+            result->fCurrentFade = 0x3f800000;
+            (&result->m_uFlags)[0] |= 0x800;
             result->mbc = 0x3f800000;
         }
     }

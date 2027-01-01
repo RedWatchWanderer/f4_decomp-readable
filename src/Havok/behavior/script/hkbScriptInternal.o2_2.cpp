@@ -2590,7 +2590,7 @@ struct lua_State
 
 struct Object2
 {
-    int m0;
+    int t;
 };
 
 extern "C" FileUserdata* hkbInternal_luaL_checkudata(lua_State*, int, const char*);
@@ -2609,7 +2609,7 @@ int hkbInternal_hks_io_tostring(lua_State* s)
         Object2* current = (Object2*)beginValue;
         do
         {
-            current->m0 = 0;
+            current->t = 0;
             current = (Object2*)((uint8_t*)current + 0x10);
         } while (current < finalValue);
         endValue = finalValue;
@@ -20330,7 +20330,7 @@ namespace ns_hkbInternal_LuaPlus_KeyValue_ctor {
 struct KeyValue
 {
     uint8_t unk00[0x28];
-    uint8_t unk28[0x28];
+    uint8_t value[0x28];
 };
 
 void hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(void* dest, void* src);
@@ -20338,7 +20338,7 @@ void hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(void* dest, void* src)
 KeyValue* hkbInternal_LuaPlus_KeyValue_ctor(KeyValue* dest, KeyValue* src)
 {
     hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(dest, src);
-    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(dest->unk28, src->unk28);
+    hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(dest->value, src->value);
     return dest;
 }
 }   // namespace ns_hkbInternal_LuaPlus_KeyValue_ctor
@@ -20357,7 +20357,7 @@ struct LuaTableIterator
 {
     void* m_table_m_state; // +0x0
     uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
+    unsigned char m_key; // +0x28
     uint8_t pad29[0x27];
     unsigned char m50; // +0x50
     uint8_t pad51[0x27];
@@ -20372,11 +20372,11 @@ void hkbInternal_LuaPlus_LuaTableIterator_Next(void*);
 void* hkbInternal_LuaPlus_LuaTableIterator_ctor(LuaTableIterator* apArg1, LuaObject* table)
 {
     hkbInternal_LuaPlus_LuaObject_ctor_hkbScriptInternal(apArg1, table);
-    hkbInternal_LuaPlus_LuaObject_ctor_LuaState(&apArg1->m28, table->m_state);
+    hkbInternal_LuaPlus_LuaObject_ctor_LuaState(&apArg1->m_key, table->m_state);
     hkbInternal_LuaPlus_LuaObject_ctor_LuaState(&apArg1->m50, table->m_state);
     void* value = apArg1->m_table_m_state;
     apArg1->m_finished = 0;
-    hkbInternal_LuaPlus_LuaObject_AssignNil(&apArg1->m28, value);
+    hkbInternal_LuaPlus_LuaObject_AssignNil(&apArg1->m_key, value);
     hkbInternal_LuaPlus_LuaTableIterator_Next(apArg1);
     return apArg1;
 }
@@ -21702,9 +21702,9 @@ struct CompilerFuncObject
     uint8_t pad0[0x30];
     void* m30; // +0x30
     uint8_t pad38[0x20];
-    unsigned char m58; // +0x58
+    unsigned char m_lexer_m_currentBuffer; // +0x58
     uint8_t pad59[0x8f];
-    unsigned char me8; // +0xe8
+    unsigned char m_generator; // +0xe8
     uint8_t pade9[0x931f];
     unsigned char m_preprocessor[0x1a08]; // +0x9408
 };
@@ -21717,8 +21717,8 @@ void hkbInternal_hks_Preprocessor_dtor(void*);
 void* hkbInternal_hks_CompilerFuncObject_dtor(CompilerFuncObject* apArg1)
 {
     hkbInternal_hks_Preprocessor_dtor(apArg1->m_preprocessor);
-    hkbInternal_hks_CodeGenerator_dtor(&apArg1->me8);
-    hkbInternal_hks_HksCharacterBuffer_dtor(&apArg1->m58);
+    hkbInternal_hks_CodeGenerator_dtor(&apArg1->m_generator);
+    hkbInternal_hks_HksCharacterBuffer_dtor(&apArg1->m_lexer_m_currentBuffer);
     apArg1->m30 = hkbInternal_hks_CompilerStateInterface_vftable;
     return hkbInternal_hks_CompilerStateInterface_vftable;
 }
@@ -21840,7 +21840,7 @@ struct LuaTableIterator;
 struct LuaTableIterator
 {
     uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
+    unsigned char m_key; // +0x28
     uint8_t pad29[0x27];
     unsigned char m_value[0x28]; // +0x50
 };
@@ -21850,7 +21850,7 @@ void hkbInternal_LuaPlus_LuaObject_dtor(void*);
 void hkbInternal_LuaPlus_LuaTableIterator_dtor(LuaTableIterator* apArg1)
 {
     hkbInternal_LuaPlus_LuaObject_dtor(apArg1->m_value);
-    hkbInternal_LuaPlus_LuaObject_dtor(&apArg1->m28);
+    hkbInternal_LuaPlus_LuaObject_dtor(&apArg1->m_key);
     hkbInternal_LuaPlus_LuaObject_dtor(apArg1);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaTableIterator_dtor
@@ -22640,9 +22640,9 @@ struct CompilerFuncObject
     uint8_t pad0[0x30];
     void* m30; // +0x30
     uint8_t pad38[0x20];
-    unsigned char m58; // +0x58
+    unsigned char m_lexer_m_currentBuffer; // +0x58
     uint8_t pad59[0x8f];
-    unsigned char me8; // +0xe8
+    unsigned char m_generator; // +0xe8
     uint8_t pade9[0x931f];
     unsigned char m_preprocessor[0x1a08]; // +0x9408
 };
@@ -22656,8 +22656,8 @@ void hkbInternal_hks_Preprocessor_dtor(void*, int);
 void* hkbInternal_hks_CompilerFuncObject_scalar_deleting_dtor(CompilerFuncObject* apArg1, int apArg2)
 {
     hkbInternal_hks_Preprocessor_dtor(apArg1->m_preprocessor, apArg2);
-    hkbInternal_hks_CodeGenerator_dtor(&apArg1->me8);
-    hkbInternal_hks_HksCharacterBuffer_dtor(&apArg1->m58);
+    hkbInternal_hks_CodeGenerator_dtor(&apArg1->m_generator);
+    hkbInternal_hks_HksCharacterBuffer_dtor(&apArg1->m_lexer_m_currentBuffer);
     apArg1->m30 = hkbInternal_hks_CompilerStateInterface_vftable;
     if ((apArg2 & 1) != 0)
     {

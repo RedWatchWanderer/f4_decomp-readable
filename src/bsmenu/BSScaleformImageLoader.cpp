@@ -101,7 +101,7 @@ void BSScaleformImageLoader_dtor(BSScaleformImageLoader* object)
 // @f4 0x1422e5ab0  bsmenu/BSScaleformImageLoader.cpp:98
 struct GlobalState {
     uint8_t unk000[0x1e0];
-    uint32_t unk1e0;
+    uint32_t uiMenuMode;
 };
 
 extern GlobalState* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -110,7 +110,7 @@ uint32_t Scaleform_GFx_ImageCreator_CreateImage();
 
 uint32_t BSScaleformImageLoader_CreateImage()
 {
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1e0 > 0)
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0)
         return Scaleform_GFx_ImageCreator_CreateImage();
     return 0;
 }

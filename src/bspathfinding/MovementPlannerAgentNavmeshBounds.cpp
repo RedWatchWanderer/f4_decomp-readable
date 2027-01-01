@@ -495,8 +495,8 @@ struct MovementPlannerAgentNavmeshBounds {
     float fNormalizedDeceleration;              // 44
     float fTimeSinceLastRequest;              // 48
     uint8_t unk04C[0xc];
-    uint8_t unk058[0x2b0];    // 58
-    uint8_t unk308[8];        // 308 (a handle)
+    uint8_t CurrentObstacles[0x2b0];    // 58
+    uint8_t spPath[8];        // 308 (a handle)
     float fNormalizedPathSpeed;             // 310
 };
 
@@ -509,8 +509,8 @@ void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBound
     arStream->WriteUInt32(agent->eState);
     arStream->WriteFloat(agent->fNormalizedDeceleration);
     arStream->WriteFloat(agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->unk058);
-    arStream->DoWritePathingSolution(agent->unk308);
+    BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->CurrentObstacles);
+    arStream->DoWritePathingSolution(agent->spPath);
     arStream->WriteFloat(agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame
@@ -545,8 +545,8 @@ struct MovementPlannerAgentNavmeshBounds {
     float fNormalizedDeceleration;              // 44
     float fTimeSinceLastRequest;              // 48
     uint8_t unk04C[0xc];
-    uint8_t unk058[0x2b0];    // 58
-    uint8_t unk308[8];        // 308 (a handle)
+    uint8_t CurrentObstacles[0x2b0];    // 58
+    uint8_t spPath[8];        // 308 (a handle)
     float fNormalizedPathSpeed;             // 310
 };
 
@@ -563,8 +563,8 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
     }
     arStream.ReadFloat(&agent->fNormalizedDeceleration);
     arStream.ReadFloat(&agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->unk058);
-    arStream.DoReadPathingSolution(agent->unk308);
+    BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->CurrentObstacles);
+    arStream.DoReadPathingSolution(agent->spPath);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }

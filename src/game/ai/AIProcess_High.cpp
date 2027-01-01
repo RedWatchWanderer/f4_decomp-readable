@@ -152,11 +152,11 @@ struct AIProcess
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
-    unsigned char m18;
+    unsigned char CurrentPackage;
     uint8_t pad19[0x3f];
     CachedValues* pCachedValues;
     uint8_t pad60[0x8];
-    unsigned char m68;
+    unsigned char ObjectList;
     uint8_t pad69[0xf];
     TESObjectREFR* GenericLocationsList_m_item;
     BSSimpleList_TESObjectREFR_ptr* GenericLocationsList_m_pkNext;
@@ -219,7 +219,7 @@ void AIProcess_dtor(AIProcess* apArg1)
     {
         free_memory(baseData);
     }
-    ActorPackage_NullOut(&apArg1->m18);
+    ActorPackage_NullOut(&apArg1->CurrentPackage);
     AIProcess_ClearData(apArg1);
     void* cached = apArg1->pCachedValues;
     if (cached != 0)
@@ -246,8 +246,8 @@ void AIProcess_dtor(AIProcess* apArg1)
         } while (next != 0);
     }
     (&apArg1->GenericLocationsList_m_item)[0] = 0;
-    BSSimpleList_ObjectstoAcquire_dtor(&apArg1->m68);
-    ActorPackage_dtor(&apArg1->m18);
+    BSSimpleList_ObjectstoAcquire_dtor(&apArg1->ObjectList);
+    ActorPackage_dtor(&apArg1->CurrentPackage);
 }
 }   // namespace ns_AIProcess_dtor
 
@@ -2426,11 +2426,11 @@ struct AIProcess
 struct MiddleHighProcessData
 {
     uint8_t pad0[0x2b8];
-    Object3* __restrict m2b8;
+    Object3* __restrict SubGraphHandleA_pBuffer;
     uint8_t pad2c0[0x10];
     unsigned char m2d0;
     bool pad2d1[0x1f];
-    unsigned char m2f0;
+    unsigned char RequestedDefaultSubGraphID;
 };
 
 struct Object3
@@ -2447,7 +2447,7 @@ struct Object4
     int8_t pad4[4];
     void* m8;
     uint8_t pad10[0x8];
-    int m18;
+    int iSize;
 };
 
 struct Actor
@@ -2469,8 +2469,8 @@ char AIProcess::RequestLoadAnimationsForDefaultChange(Actor* __restrict arActor)
 
     if ((&pMiddleHigh)[0] != 0)
     {
-        Object3* value = (&pMiddleHigh->m2b8)[0];
-        Object4* value2 = (Object4*)&pMiddleHigh->m2f0;
+        Object3* value = (&pMiddleHigh->SubGraphHandleA_pBuffer)[0];
+        Object4* value2 = (Object4*)&pMiddleHigh->RequestedDefaultSubGraphID;
         unsigned char result = IsDefaultAnimationChangeNecessary(arActor, &pMiddleHigh->m2d0);
         if (0 != result)
         {
@@ -2497,7 +2497,7 @@ char AIProcess::RequestLoadAnimationsForDefaultChange(Actor* __restrict arActor)
                 if (value6 != 0)
                 {
                     BSTSmallArrayHeapAllocatorCore_Deallocate(value2);
-                    (&value2->m18)[0] = 0;
+                    (&value2->iSize)[0] = 0;
                 }
             }
             if (arActor == TESObjectREFR_pPlayerRefr)
@@ -2560,7 +2560,7 @@ struct MiddleHighProcessData
 struct Type2_2b8
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int iSize;
 	char pad1c[0x1c];
 	unsigned int u38;
 };
@@ -2570,7 +2570,7 @@ unsigned char AIProcess::HasDefaultAnimationSet()
 	if (pMiddleHigh)
 	{
 	Type2_2b8* p2b82 = pMiddleHigh->SubGraphHandleA_pBuffer;
-	if (p2b82->u18 || p2b82->u38)
+	if (p2b82->iSize || p2b82->u38)
 	{
 	return 1;
 	}
@@ -6434,8 +6434,8 @@ struct SomeData
 {
     char pad00[0x190];
     uint32_t field190;
-    uint32_t field194;
-    uint32_t field198;
+    uint32_t uiCRCA_1;
+    uint32_t uiCRCA_2;
 };
 
 struct SomeOwner
@@ -6449,9 +6449,9 @@ void AIProcess_AddDynamicIdleCRCImpl(SomeOwner* owner, uint32_t value)
     SomeData* data = owner->pHigh;
     if (data != 0)
     {
-        data->field198 = data->field194;
+        data->uiCRCA_2 = data->uiCRCA_1;
         data = owner->pHigh;
-        data->field194 = data->field190;
+        data->uiCRCA_1 = data->field190;
         owner->pHigh->field190 = value;
     }
 }
@@ -13717,7 +13717,7 @@ struct AIProcess
 struct DataStruct
 {
     uint8_t unk00[0x580];
-    uint8_t unk580;
+    uint8_t bAllowDeathForce;
 };
 
 extern "C" uint8_t AIProcess_GetAllowDeathForce(const AIProcess* self)
@@ -13727,7 +13727,7 @@ extern "C" uint8_t AIProcess_GetAllowDeathForce(const AIProcess* self)
     if (data_ptr != nullptr)
     {
         DataStruct* data = (DataStruct*)data_ptr;
-        return data->unk580;
+        return data->bAllowDeathForce;
     }
 
     return 1;

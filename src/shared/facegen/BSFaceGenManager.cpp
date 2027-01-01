@@ -105,11 +105,11 @@ struct BSFaceGenManager
     uint8_t pad88[0x3078];
     void* PendingCustomizationQueue_pLLQueue; // +0x3100
     uint8_t pad3108[0x78];
-    unsigned char m3180; // +0x3180
+    unsigned char PendingCustomizationOverflowA; // +0x3180
     uint8_t pad3181[0x37];
-    unsigned char m31b8; // +0x31b8
+    unsigned char CurrentPendingCustomization; // +0x31b8
     uint8_t pad31b9[0x37];
-    unsigned char m31f0; // +0x31f0
+    unsigned char NextPendingCustomization; // +0x31f0
     uint8_t pad31f1[0x3f];
     void* pCustomizationBuffer; // +0x3230
     int OwnCustomizationData_uiRefCount; // +0x3238
@@ -119,7 +119,7 @@ struct BSFaceGenManager
     uint8_t pad3488[0x8];
     int CachedNPCsA_iSize; // +0x3490
     uint8_t pad3494[0x1c];
-    unsigned char m34b0; // +0x34b0
+    unsigned char ModelMap; // +0x34b0
 };
 
 struct FaceGenData
@@ -158,7 +158,7 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         value5 = value3;
     }
     _InterlockedDecrement((long*)&apThis->OwnCustomizationData_uiRefCount);
-    BSFaceGenModelMap_dtor(&apThis->m34b0);
+    BSFaceGenModelMap_dtor(&apThis->ModelMap);
     if (apThis->CachedNPCsA_pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(&apThis->CachedNPCsA_pBuffer);
@@ -178,9 +178,9 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         value14 = oldCachedFaceGenData;
     }
     BSFaceGenUtils_FaceGenData_dtor(&apThis->OwnCustomizationData_uiRefCount);
-    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31f0);
-    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31b8);
-    BSTObjectArena_dtor_BSFaceGenManager(&apThis->m3180);
+    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->NextPendingCustomization);
+    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->CurrentPendingCustomization);
+    BSTObjectArena_dtor_BSFaceGenManager(&apThis->PendingCustomizationOverflowA);
     apThis->PendingCustomizationQueue_pLLQueue = 0;
     apThis->m80 = BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable;
     BSTSingletonSDMBase_pinstanceS_BSFaceGenManager = 0;

@@ -39,7 +39,7 @@ struct NavMeshInfo_dtor_Object
 struct NavMeshInfo_dtor_Target
 {
     uint8_t unk00[0x1e8];
-    uint64_t unk1e8;
+    uint64_t pNavmeshInfo;
 };
 
 extern "C" void BSNavmeshInfo_dtor();
@@ -51,7 +51,7 @@ extern "C" void NavMeshInfo_dtor(NavMeshInfo_dtor_Object* rcx)
     if (target != nullptr)
     {
         NavMeshInfo_dtor_Target* obj = (NavMeshInfo_dtor_Target*)target;
-        obj->unk1e8 = 0;
+        obj->pNavmeshInfo = 0;
         return BSNavmeshInfo_dtor();
     }
     else

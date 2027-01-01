@@ -67,7 +67,7 @@ struct hkbSetWorldFromModelModifier
     char pad08[0x48];
     unsigned char m_enable;
     char pad51[0xf];
-    unsigned char m60;
+    unsigned char m_translation;
     char pad61[0x7];
 };
 
@@ -83,7 +83,7 @@ void* hkbSetWorldFromModelModifier_ctor(hkbSetWorldFromModelModifier* apArg1, hk
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m_enable = that->m_enable;
     apArg1->m0 = hkbSetWorldFromModelModifier_vftable;
-    hkString_memCpy(&apArg1->m60, &that->m60, 0x22);
+    hkString_memCpy(&apArg1->m_translation, &that->m_translation, 0x22);
     return apArg1;
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_ctor_2

@@ -1259,7 +1259,7 @@ struct hkbStateMachine
 struct Object2
 {
     uint8_t pad0[0x68];
-    int32_t m68;
+    int32_t m_stateId;
 };
 
 struct Object3
@@ -1269,7 +1269,7 @@ struct Object3
 
 struct Object4
 {
-    void* m0;
+    void* pBuffer;
     uint8_t pad8[0x8];
     unsigned int iSize;
 };
@@ -1293,7 +1293,7 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
             do
             {
                 Object2* sub = (Object2*)(*(void**)((uint8_t*)apStateMachineCloneC->m_states_m_data + cur2));
-                value6 = sub->m68;
+                value6 = sub->m_stateId;
                 if (value6 > 0)
                 {
                     int value4 = value6;
@@ -1316,8 +1316,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
         {
             do
             {
-                Object5* sub2 = (Object5*)(((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]);
-                if ((((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
+                Object5* sub2 = (Object5*)(((void**)arSubA->pBuffer)[((unsigned __int64)cur3) * 9 + 1]);
+                if ((((void**)arSubA->pBuffer)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
                 {
                     Object3* result2 = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(arIndexLookupA);
                     if (result2 != 0)
@@ -4084,7 +4084,7 @@ struct BehaviorGraphSwapData;
 struct BehaviorGraphSwapData
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char SymbolMapA; // +0x10
     uint8_t pad11[0x2f];
     unsigned char ucUseCount; // +0x40
     unsigned char bWaitingForRemove; // +0x41
@@ -4100,7 +4100,7 @@ BehaviorGraphSwapData* BehaviorGraphSwapData_scalar_deleting_dtor(BehaviorGraphS
     {
         BSSubBehaviorGraphSingleton_RemoveSubGraph(BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton, apArg1);
     }
-    BSTArray_dtor_hkbBehaviorGraph(&apArg1->m10);
+    BSTArray_dtor_hkbBehaviorGraph(&apArg1->SymbolMapA);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);

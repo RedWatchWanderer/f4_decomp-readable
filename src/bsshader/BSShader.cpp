@@ -2811,7 +2811,7 @@ struct BSTScatterTableBase {
 
 struct Node {
     void* unk00;
-    void* unk08;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_dtor_ComputeShader(BSTScatterTableBase* self)
@@ -2819,11 +2819,11 @@ extern "C" void BSTScatterTableBase_dtor_ComputeShader(BSTScatterTableBase* self
     Node* node = static_cast<Node*>(self->pTable);
     if (node != nullptr) {
         for (uint32_t count = self->uiSize; count-- != 0;) {
-            if (node->unk08 != nullptr) {
+            if (node->pNext != nullptr) {
                 void* p = node->unk00;
                 uint32_t val = *reinterpret_cast<uint32_t*>(p);
                 BSTScatterTableKernel_NoOpFunctor_ComputeShader(&val, &p);
-                node->unk08 = nullptr;
+                node->pNext = nullptr;
             }
             node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
         }
@@ -2946,7 +2946,7 @@ struct BSTScatterTableBase {
 
 struct Node {
     void* unk00;
-    void* unk08;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_dtor_PixelShader(BSTScatterTableBase* self)
@@ -2954,11 +2954,11 @@ extern "C" void BSTScatterTableBase_dtor_PixelShader(BSTScatterTableBase* self)
     Node* node = static_cast<Node*>(self->pTable);
     if (node != nullptr) {
         for (uint32_t count = self->uiSize; count-- != 0;) {
-            if (node->unk08 != nullptr) {
+            if (node->pNext != nullptr) {
                 void* p = node->unk00;
                 uint32_t val = *reinterpret_cast<uint32_t*>(p);
                 BSTScatterTableKernel_NoOpFunctor_PixelShader(&val, &p);
-                node->unk08 = nullptr;
+                node->pNext = nullptr;
             }
             node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
         }

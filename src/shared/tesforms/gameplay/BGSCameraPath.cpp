@@ -38,7 +38,7 @@ struct BGSCameraPath
     uint8_t pad8[0x12];
     unsigned char cFormType; // +0x1a
     uint8_t pad1b[0x5];
-    unsigned char m20; // +0x20
+    unsigned char Conditions; // +0x20
     uint8_t pad21[0x7];
     BGSCameraShot* ShotList_m_item; // +0x28
     void* ShotList_m_pkNext; // +0x30
@@ -57,7 +57,7 @@ void* BGSCameraPath_ctor(BGSCameraPath* apArg1)
 {
     TESForm_ctor(apArg1);
     apArg1->m0 = BGSCameraPath_vftable;
-    TESCondition_ctor(&apArg1->m20);
+    TESCondition_ctor(&apArg1->Conditions);
     apArg1->ShotList_m_item = 0;
     apArg1->ShotList_m_pkNext = 0;
     apArg1->pChildPaths = 0;

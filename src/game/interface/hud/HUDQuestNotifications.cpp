@@ -123,8 +123,8 @@ struct HUDObjectiveUpdates
     BSGFxObject ObjectiveDataV;
     BSGFxObject ShownObjectivesV;
     BSGFxObject ObjectiveItemPoolV;
-    uint8_t unk1a0[0x18];
-    uint8_t unk1b8[0x18];
+    uint8_t CanShowNextObjective[0x18];
+    uint8_t BlockingXPArea[0x18];
     DisplaySink CurrentObjective;
     uint8_t unk1f0[0x10];
     BSTValueEventSink_ShowingExperienceEvent ShowingExperience;
@@ -169,8 +169,8 @@ void HUDObjectiveUpdates_dtor(HUDObjectiveUpdates* hud)
     }
 
     display->vptr = &BSTEventSink_HUDObjectiveDisplayEvent_vftable;
-    BSTValueEventSource_ObjectivesInWayOfXP_dtor(&hud->unk1b8);
-    BSTValueEventSource_CanDisplayNextHUDObjective_dtor(&hud->unk1a0);
+    BSTValueEventSource_ObjectivesInWayOfXP_dtor(&hud->BlockingXPArea);
+    BSTValueEventSource_CanDisplayNextHUDObjective_dtor(&hud->CanShowNextObjective);
 
     ResetBlock(&hud->ObjectiveItemPoolV);
     ResetBlock(&hud->ShownObjectivesV);

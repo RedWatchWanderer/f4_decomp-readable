@@ -1037,13 +1037,13 @@ namespace TRI {
 struct TriData {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t Data;
 };
 }
 }
 
 void* BSFaceGenDB_TRI_TriData_QData(BSFaceGenDB::TRI::TriData* self) {
-    return &self->unk10;
+    return &self->Data;
 }
 
 // @f4 0x14067fd40  shared/facegen/BSFaceGenModel.h:80
@@ -1093,13 +1093,13 @@ struct BSFaceGenModelMeshData
 struct Type1_18
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
+	unsigned __int64 Data;
 };
 
 unsigned __int64 BSFaceGenModelMeshData::QTriData()
 {
 
-	return hTri->u20 + 0x10;
+	return hTri->Data + 0x10;
 }
 }   // namespace ns_BSFaceGenModelMeshData_QTriData
 

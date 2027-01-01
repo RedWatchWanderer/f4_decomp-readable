@@ -2643,7 +2643,7 @@ namespace ns_RANK_DATA_ctor {
 struct RANK_DATA
 {
     uint8_t pad000[8];
-    uint8_t field08[8];   // +0x08
+    uint8_t FemaleRankTitle[8];   // +0x08
     uint8_t field10[8];   // +0x10
 };
 
@@ -2656,7 +2656,7 @@ extern "C" void TESTexture_ctor(void* member);
 RANK_DATA* RANK_DATA_ctor(RANK_DATA* self)
 {
     BGSLocalizedString_ctor(self);
-    BGSLocalizedString_ctor(self->field08);
+    BGSLocalizedString_ctor(self->FemaleRankTitle);
     TESTexture_ctor(self->field10);
     return self;
 }

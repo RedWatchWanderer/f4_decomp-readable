@@ -75,26 +75,26 @@ struct Object5;
 struct Object
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object2
 {
     virtual void vf0();
     virtual void* DeleteThis();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_pObject; // +0x0
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     unsigned int m8; // +0x8
 };
 
@@ -102,7 +102,7 @@ struct Object5
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -143,17 +143,17 @@ void BSShaderManager::Free(bool apArg1)
         {
             Object* value2 = BSShaderManager_St_spPipboyFXTexture_m_pObject;
             BSShaderManager_St_spPipboyFXTexture_m_pObject = 0;
-            long count0 = _InterlockedDecrement((long*)&value2->m8);
+            long count0 = _InterlockedDecrement((long*)&value2->m_uiRefCount);
             if (!count0)
             {
-                value2->vf1();
+                value2->DeleteThis();
             }
         }
         if (BSShaderManager_St_spClipVolumeGeom_m_pObject != 0)
         {
             Object2* value4 = BSShaderManager_St_spClipVolumeGeom_m_pObject;
             BSShaderManager_St_spClipVolumeGeom_m_pObject = 0;
-            if (_InterlockedDecrement((long*)&value4->m8) == 0)
+            if (_InterlockedDecrement((long*)&value4->m_uiRefCount) == 0)
             {
                 value4->DeleteThis();
             }
@@ -172,19 +172,19 @@ void BSShaderManager::Free(bool apArg1)
         Object3* cur = (Object3*)BSShaderManager_pspShader;
         do
         {
-            if (cur->m0 != 0)
+            if (cur->m_pObject != 0)
             {
-                if (1 < cur->m0->m8)
+                if (1 < cur->m_pObject->m8)
                 {
-                    BSsprintf_char_uint64(tmp, 0xff, "Shader %i is leaking.  There are %u references to it on shutdown.", i, cur->m0->m8);
+                    BSsprintf_char_uint64(tmp, 0xff, "Shader %i is leaking.  There are %u references to it on shutdown.", i, cur->m_pObject->m8);
                 }
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    Object4* value14 = cur->m0;
-                    (&cur->m0)[0] = 0;
+                    Object4* value14 = cur->m_pObject;
+                    (&cur->m_pObject)[0] = 0;
                     if (_InterlockedDecrement((long*)&value14->m8) == 0)
                     {
-                        value14->vf1();
+                        value14->DeleteThis();
                     }
                 }
             }
@@ -204,7 +204,7 @@ void BSShaderManager::Free(bool apArg1)
     {
         Object5* value21 = BSShaderManager_spMainCamera;
         BSShaderManager_spMainCamera = 0;
-        if (_InterlockedDecrement((long*)&value21->m8) == 0)
+        if (_InterlockedDecrement((long*)&value21->m_uiRefCount) == 0)
         {
             value21->DeleteThis();
         }
@@ -2891,7 +2891,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -2921,10 +2921,10 @@ void atexit_BSShaderManager_InstanceGroups()
             unsigned __int64 cur2 = (unsigned int)BSShaderManager_InstanceGroups_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

@@ -1413,7 +1413,7 @@ struct HUDData {
     void* vtable;
     uint64_t Menu_pData;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t MessageType;
     uint32_t unk1c;
     uint32_t eClassType;
     uint8_t unk24[0x4];
@@ -1430,7 +1430,7 @@ extern "C" HUDData* HUDData_ctor(HUDData* self)
 {
     UIMessage_ctor(self);
     self->vtable = &HUDDataBase_vftable;
-    BSFixedString_ctor_char(&self->unk18, 0);
+    BSFixedString_ctor_char(&self->MessageType, 0);
     self->vtable = &HUDData_vftable;
     self->eClassType = HUD_DATA;
     BSFixedStringCS_ctor(&self->String_pData);

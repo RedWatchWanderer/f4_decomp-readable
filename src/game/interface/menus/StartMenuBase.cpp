@@ -308,9 +308,9 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* pUIMovie; // +0x40
     uint8_t pad48[0x1b8];
-    unsigned char m200; // +0x200
+    unsigned char SaveLoadPanelObj; // +0x200
 };
 
 extern Object* StartMenuBase_pMenu_S;
@@ -319,7 +319,7 @@ void UISaveLoadManager_StartSaveLoadListLoading(void*, void*, void*, int);
 
 void StartMenuBase_PopulateSaveLoadList()
 {
-    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->m40, &StartMenuBase_pMenu_S->m200, 0);
+    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->pUIMovie, &StartMenuBase_pMenu_S->SaveLoadPanelObj, 0);
 }
 }   // namespace ns_StartMenuBase_PopulateSaveLoadList
 
@@ -332,9 +332,9 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* pUIMovie; // +0x40
     uint8_t pad48[0x1b8];
-    unsigned char m200; // +0x200
+    unsigned char SaveLoadPanelObj; // +0x200
 };
 
 extern Object* StartMenuBase_pMenu_S;
@@ -343,7 +343,7 @@ void UISaveLoadManager_StartSaveLoadListLoading(void*, void*, void*, unsigned ch
 
 void StartMenuBase_PopulateSaveLoadListForContinueCharacter()
 {
-    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->m40, &StartMenuBase_pMenu_S->m200, 1);
+    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->pUIMovie, &StartMenuBase_pMenu_S->SaveLoadPanelObj, 1);
 }
 }   // namespace ns_StartMenuBase_PopulateSaveLoadListForContinueCharacter
 

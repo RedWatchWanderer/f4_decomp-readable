@@ -165,7 +165,7 @@ struct Sub {
 struct Node {
     uint8_t unk00[0x10];
     uint8_t unk10[8];
-    void* unk18;
+    void* pNext;
 };
 
 extern "C" void PipboyQuestData_DoClearData(PipboyQuestData* self)
@@ -182,9 +182,9 @@ extern "C" void PipboyQuestData_DoClearData(PipboyQuestData* self)
             void* zero = nullptr;
             do {
                 --count;
-                if (node->unk18 != nullptr) {
+                if (node->pNext != nullptr) {
                     BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(node, &node->unk10);
-                    node->unk18 = zero;
+                    node->pNext = zero;
                 }
                 node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x20);
             } while (count != 0);

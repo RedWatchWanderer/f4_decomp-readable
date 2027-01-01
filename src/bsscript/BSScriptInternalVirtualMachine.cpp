@@ -2509,9 +2509,9 @@ struct RawFuncCallQuery
     void* m0; // +0x0
     uint8_t pad8[0x10];
     ObjectTypeInfo* pObjType; // +0x18
-    unsigned char m20; // +0x20
+    unsigned char sName; // +0x20
     uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
+    unsigned char kSelf; // +0x28
     uint8_t pad29[0xf];
     void* kArgs_pBuffer; // +0x38
     uint8_t pad40[0x8];
@@ -2557,8 +2557,8 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
     }
     BSTArrayBase_dtor(&apArg1->kArgs_iSize);
     BSTArrayHeapAllocator_dtor(&apArg1->kArgs_pBuffer);
-    BSScript_Variable_Cleanup(&apArg1->m28);
-    BSFixedString_dtor(&apArg1->m20);
+    BSScript_Variable_Cleanup(&apArg1->kSelf);
+    BSFixedString_dtor(&apArg1->sName);
     ObjectTypeInfo* hoist0 = apArg1->pObjType;
     if (hoist0 != 0)
     {
@@ -2690,7 +2690,7 @@ struct BSTPointerAndFlags
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 uiPtrAndFlagsStorage;
 };
 
 void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsigned __int64);
@@ -2698,9 +2698,9 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 Object* BSTPointerAndFlags_operator_assign(Object* apThis, BSTPointerAndFlags* arOther)
 {
 	unsigned __int64 uiotherValue = arOther->uiPtrAndFlagsStorage;
-	apThis->u0 &= 0xfffffffffffffffe;
+	apThis->uiPtrAndFlagsStorage &= 0xfffffffffffffffe;
 	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, uiotherValue & 0xfffffffffffffffe);
-	apThis->u0 = uiotherValue;
+	apThis->uiPtrAndFlagsStorage = uiotherValue;
 	return apThis;
 }
 }   // namespace ns_BSTPointerAndFlags_operator_assign
@@ -3150,7 +3150,7 @@ struct BSScript_Internal_AttachedScript
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 uiPtrAndFlagsStorage;
 };
 
 void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsigned __int64);
@@ -3158,9 +3158,9 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 Object* BSScript_Internal_AttachedScript_operator_assign(Object* apThis, BSScript_Internal_AttachedScript* apArg1)
 {
 	unsigned __int64 ptrAndFlagsStorage = apArg1->uiPtrAndFlagsStorage;
-	apThis->u0 &= 0xfffffffffffffffe;
+	apThis->uiPtrAndFlagsStorage &= 0xfffffffffffffffe;
 	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, ptrAndFlagsStorage & 0xfffffffffffffffe);
-	apThis->u0 = ptrAndFlagsStorage;
+	apThis->uiPtrAndFlagsStorage = ptrAndFlagsStorage;
 	return apThis;
 }
 }   // namespace ns_BSScript_Internal_AttachedScript_operator_assign
@@ -7684,8 +7684,8 @@ struct BSTArray_BSScript_Internal_SuspendedStack
 
 struct Object2
 {
-    Object4* m0; // +0x0
-    IFuncCallQuery* m8; // +0x8
+    Object4* pStack; // +0x0
+    IFuncCallQuery* pFuncCallQuery; // +0x8
 };
 
 struct IFuncCallQuery
@@ -7718,19 +7718,19 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Clear(BSTAr
             void* value11;
             do
             {
-                if (cur->m8 != 0)
+                if (cur->pFuncCallQuery != 0)
                 {
-                    IFuncCallQuery* value5 = cur->m8;
-                    if (_InterlockedDecrement((long*)&cur->m8->m8) == 0)
+                    IFuncCallQuery* value5 = cur->pFuncCallQuery;
+                    if (_InterlockedDecrement((long*)&cur->pFuncCallQuery->m8) == 0)
                     {
                         value5->vf0(1);
                     }
                 }
-                value11 = cur->m0;
-                if (cur->m0 != 0)
+                value11 = cur->pStack;
+                if (cur->pStack != 0)
                 {
-                    void* value7 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
+                    void* value7 = cur->pStack;
+                    if (_InterlockedDecrement((long*)&cur->pStack->m0) == 0)
                     {
                         BSScript_Stack_dtor(value7);
                         MemoryManager::Instance().Deallocate(value7, false);
@@ -11315,9 +11315,9 @@ struct RawFuncCallQuery {
     uint32_t eCallType;
     uint8_t unk14[4];
     void* pObjType;
-    uint8_t unk20[8];
-    uint8_t unk28[0x10];
-    uint8_t unk38[8];
+    uint8_t sName[8];
+    uint8_t kSelf[0x10];
+    uint8_t kArgs[8];
 };
 
 extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(RawFuncCallQuery* self, uint32_t* areCallType, void** arkObjectType, void* arsName, void* arkSelf, void* arkArguments)
@@ -11336,9 +11336,9 @@ extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(RawFuncCa
             }
         }
     }
-    BSFixedString_operator_assign(arsName, &self->unk20);
-    BSScript_Variable_Assign(arkSelf, &self->unk28);
-    BSTArray_CopyTo_BSScriptInternalVirtualMachine(&self->unk38, arkArguments);
+    BSFixedString_operator_assign(arsName, &self->sName);
+    BSScript_Variable_Assign(arkSelf, &self->kSelf);
+    BSTArray_CopyTo_BSScriptInternalVirtualMachine(&self->kArgs, arkArguments);
     return true;
 }
 }   // namespace ns_BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo

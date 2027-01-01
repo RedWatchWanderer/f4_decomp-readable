@@ -6094,7 +6094,7 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 struct Cls {
     uint8_t unk00[0x08];
     void* data;
-    uint32_t unk10;
+    uint32_t iBufferSize;
     uint32_t size;
 };
 
@@ -6105,7 +6105,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallback
     RandomChanceChildSelector_SaveGame(base + 4, apSaveGameBuffer);
     uint32_t value = *reinterpret_cast<uint32_t*>(base + 8);
     uint32_t newSize = apSaveGameBuffer->size + 4;
-    if (newSize > apSaveGameBuffer->unk10) {
+    if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
     uint32_t pos = apSaveGameBuffer->size;

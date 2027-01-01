@@ -2376,7 +2376,7 @@ struct Vtable
     void* unk18;
     void* unk20;
     void* unk28;
-    bool (*unk30)(void* component, void* data, float value);
+    bool (*CheckLocation)(void* component, void* data, float value);
 };
 
 struct CombatArea
@@ -2404,7 +2404,7 @@ bool CombatController::CheckCombatArea(Actor* apActor)
         float value = Actor_GetRadius(apActor);
         Local local;
         void* data = TESObjectREFR_GetWorldLocation(apActor, &local);
-        if (!vtable->unk30(pActiveCombatArea, data, value))
+        if (!vtable->CheckLocation(pActiveCombatArea, data, value))
             bresult = false;
     }
     return bresult;
@@ -6723,8 +6723,8 @@ template void BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateB
 namespace ns_BSTScatterTableBase_KillTable_CombatController {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -6745,9 +6745,9 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
@@ -6770,8 +6770,8 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
 namespace ns_BSTScatterTableBase_KillTable_CombatController_2 {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -6792,9 +6792,9 @@ void BSTScatterTableBase_KillTable_CombatController_2(BSTScatterTableBase* conta
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;

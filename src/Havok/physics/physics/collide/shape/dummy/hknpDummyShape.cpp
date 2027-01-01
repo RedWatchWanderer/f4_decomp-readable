@@ -279,12 +279,12 @@ struct hknpDummyShape
     uint64_t unk38; // 038
     uint64_t unk40; // 040
     uint64_t unk48; // 048
-    uint64_t unk50; // 050
+    uint64_t m_signals; // 050
 };
 
 uint64_t* hknpDummyShape_getMutationSignals(hknpDummyShape* object)
 {
-    return &object->unk50;
+    return &object->m_signals;
 }
 
 // @f4 0x141e25380  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:48

@@ -801,11 +801,11 @@ struct BGSListForm {
 
 struct Sub {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
 struct List {
-    uint32_t* unk00;
+    uint32_t* pBuffer;
     uint32_t unk08;
     uint8_t unk0c[4];
     uint32_t iSize;
@@ -816,7 +816,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
     for (uint32_t i = 0; i < self->ArrayOfForms_iSize; ++i) {
         void** arr = self->ArrayOfForms_pBuffer;
         Sub* pform = static_cast<Sub*>(arr[i]);
-        if (pform != nullptr && pform->unk1a == 4) {
+        if (pform != nullptr && pform->cFormType == 4) {
             void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
             if (r != nullptr) {
                 *static_cast<void**>(r) = pform;
@@ -828,9 +828,9 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
         uint32_t j = 0;
         do {
             List* l = static_cast<List*>(self->pScriptAddedTempFormA);
-            uint32_t id = l->unk00[j];
+            uint32_t id = l->pBuffer[j];
             Sub* sub = static_cast<Sub*>(TESForm_GetFormByNumericID(id));
-            if (sub != nullptr && sub->unk1a == 4) {
+            if (sub != nullptr && sub->cFormType == 4) {
                 void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
                 if (r != nullptr) {
                     *static_cast<void**>(r) = sub;

@@ -1129,7 +1129,7 @@ struct Global
     uint64_t m_toClass;
     uint64_t unk18;
     uint64_t unk20;
-    ShadowSceneNode* unk28;
+    ShadowSceneNode* pShadowNode;
 };
 
 extern Global* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
@@ -1144,13 +1144,13 @@ void MenuLight_ClearLights(MenuLight* object)
     if (object->spLight)
     {
         Global* global = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
-        ShadowSceneNode_RemoveLight_NiPointer(global->unk28, &object->spLight);
+        ShadowSceneNode_RemoveLight_NiPointer(global->pShadowNode, &object->spLight);
 
         ShadowSceneNode* manager;
         if (object->bAttachedToNode && object->pNode)
             manager = object->pNode;
         else
-            manager = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->unk28;
+            manager = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->pShadowNode;
 
         manager->DetachChild(object->spLight->spLight_m_pObject);
 

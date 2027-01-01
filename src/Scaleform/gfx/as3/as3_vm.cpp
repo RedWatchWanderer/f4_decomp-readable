@@ -470,14 +470,14 @@ extern "C" {
 }
 
 struct TargetObject {
-    uint32_t field_0;
-    uint64_t field_8;
+    uint32_t Flags;
+    uint64_t Bonus;
 };
 
 void* Scaleform_GFx_AS3_Value_ctor_UserDefinedFunction(void* self) {
     TargetObject* obj = (TargetObject*)self;
-    obj->field_0 = 0;
-    obj->field_8 = 0;
+    obj->Flags = 0;
+    obj->Bonus = 0;
     Scaleform_GFx_AS3_Value_PickUnsafe_FunctionBase(self);
     return self;
 }
@@ -10975,8 +10975,8 @@ namespace ns_Scaleform_HashNode_ctor_GFx_MovieDefImpl_AS3_MovieRoot_LoadedMovieD
 extern "C" void Scaleform_GFx_Resource_AddRef(void* ptr);
 
 struct Src {
-    void* unk00;
-    void* unk08;
+    void* pFirst;
+    void* pSecond;
     uint32_t unk10;
     uint32_t unk14;
 };
@@ -10990,9 +10990,9 @@ struct Scaleform_HashNode {
 
 extern "C" Scaleform_HashNode* Scaleform_HashNode_ctor_GFx_MovieDefImpl_AS3_MovieRoot_LoadedMovieDefInfo_IdentityHash_NodeRef(Scaleform_HashNode* self, Src* src)
 {
-    void* v = *reinterpret_cast<void**>(src->unk00);
+    void* v = *reinterpret_cast<void**>(src->pFirst);
     self->First = v;
-    void* p = src->unk08;
+    void* p = src->pSecond;
     void* q = *reinterpret_cast<void**>(p);
     if (q != nullptr) {
         Scaleform_GFx_Resource_AddRef(q);
@@ -11247,14 +11247,14 @@ struct Inner {
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t RefCount;
     uint32_t unk1c;
     uint32_t unk20;
 };
 
 struct Mid {
     Inner* unk00;
-    Inner* unk08;
+    Inner* pNs;
 };
 
 struct Scaleform_HashNode_NodeRef {
@@ -11273,8 +11273,8 @@ extern "C" Scaleform_HashNode* Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_AS3
     Mid* mid = src->pFirst;
     Inner* a = mid->unk00;
     self->First_Name = a;
-    ++a->unk18;
-    Inner* b = mid->unk08;
+    ++a->RefCount;
+    Inner* b = mid->pNs;
     self->First_pNs = b;
     if (b != nullptr) {
         uint32_t v = b->unk20;
@@ -11365,7 +11365,7 @@ struct Scaleform_HashNode_ctor_ASStringNode_Src {
 
 struct Scaleform_HashNode_ctor_ASStringNode_Ref {
     uint8_t unk00[0x18];
-    uint32_t unk18;
+    uint32_t RefCount;
 };
 
 extern "C" Scaleform_HashNode_ctor_ASStringNode_Src* Scaleform_HashNode_ctor_ASStringNode(Scaleform_HashNode_ctor_ASStringNode_Src* self, Scaleform_HashNode_ctor_ASStringNode_Src* src)
@@ -11374,7 +11374,7 @@ extern "C" Scaleform_HashNode_ctor_ASStringNode_Src* Scaleform_HashNode_ctor_ASS
     if (ptr != 0)
     {
         Scaleform_HashNode_ctor_ASStringNode_Ref* ref = reinterpret_cast<Scaleform_HashNode_ctor_ASStringNode_Ref*>(ptr);
-        ++ref->unk18;
+        ++ref->RefCount;
     }
 
     self->First = src->First;
@@ -12533,7 +12533,7 @@ struct Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2_Inner {
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t RefCount;
 };
 
 struct Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2_Outer {
@@ -12555,7 +12555,7 @@ extern "C" Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2_Oute
     Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_AS3_All_2_Inner* other = slot[1];
     self->Value_First_pNs = other;
     if (other != nullptr) {
-        other->unk20 = (other->unk20 + 1) & 0x8FBFFFFF;
+        other->RefCount = (other->RefCount + 1) & 0x8FBFFFFF;
     }
     uint8_t* flag = *(uint8_t**)((uint8_t*)src + 8);
     self->Value_Second = *flag;
@@ -12739,7 +12739,7 @@ struct Scaleform_HashsetEntry_ctor_AS3_All_Src {
 
 struct Scaleform_HashsetEntry_ctor_AS3_All_Ref {
     uint8_t unk00[0x18];
-    uint32_t unk18;
+    uint32_t RefCount;
 };
 
 extern "C" Scaleform_HashsetEntry_ctor_AS3_All_Src* Scaleform_HashsetEntry_ctor_AS3_All(Scaleform_HashsetEntry_ctor_AS3_All_Src* self, Scaleform_HashsetEntry_ctor_AS3_All_Src* src)
@@ -12750,7 +12750,7 @@ extern "C" Scaleform_HashsetEntry_ctor_AS3_All_Src* Scaleform_HashsetEntry_ctor_
     if (ptr != nullptr)
     {
         Scaleform_HashsetEntry_ctor_AS3_All_Ref* ref = reinterpret_cast<Scaleform_HashsetEntry_ctor_AS3_All_Ref*>(ptr);
-        ++ref->unk18;
+        ++ref->RefCount;
     }
     ptr = src->Value;
     self->Value = ptr;
@@ -16316,7 +16316,7 @@ struct Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src {
 
 struct Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Ref {
     uint8_t unk00[0x8];
-    uint32_t unk08;
+    uint32_t RefCount;
 };
 
 extern "C" Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src* Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All(Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src* self, Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src* src)
@@ -16326,7 +16326,7 @@ extern "C" Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Src* Scaleform_GFx_Mov
     if (ptr != nullptr)
     {
         Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Ref* ref = reinterpret_cast<Scaleform_GFx_MovieImpl_LevelInfo_ctor_AS3_All_Ref*>(ptr);
-        ++ref->unk08;
+        ++ref->RefCount;
     }
     ptr = src->pSprite;
     self->pSprite = ptr;
@@ -16552,13 +16552,13 @@ struct LoadQueueEntry
     void* pNext;
     int Type;
     int Method;
-    unsigned char m18;
+    unsigned char URL;
     uint8_t pad19[0x7];
     unsigned int EntryTime;
     unsigned char QuietOpen;
     unsigned char Canceled;
     uint8_t pad26[0x2];
-    unsigned char m28;
+    unsigned char mLoader;
     uint8_t pad29[0x7];
     void* mURLLoader;
     void* mURLRequest;
@@ -16628,13 +16628,13 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_net_URLRequest(LoadQueueEntry* ap
     }
     Scaleform_String_ctor_char_SF_String_2(&tmp, value2);
     apArg1->m0 = Scaleform_GFx_LoadQueueEntry_vftable;
-    Scaleform_String_ctor_SF_String_2(&apArg1->m18);
+    Scaleform_String_ctor_SF_String_2(&apArg1->URL);
     int zero = 0;
     unsigned __int64 val = ((unsigned __int64)tmp.m0 & 0xfffffffffffffffcULL) + 0xc;
     apArg1->Type = (val == 0) ? 1 : zero;
     apArg1->Method = method;
     apArg1->pNext = (void *)(zero);
-    Scaleform_String_operator_assign_SF_String(&apArg1->m18, &tmp);
+    Scaleform_String_operator_assign_SF_String(&apArg1->URL, &tmp);
     apArg1->EntryTime = 0xffffffff;
     apArg1->QuietOpen = quietOpen;
     apArg1->Canceled = 0;
@@ -16644,7 +16644,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_net_URLRequest(LoadQueueEntry* ap
         Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     apArg1->m0 = Scaleform_GFx_AS3_LoadQueueEntry_vftable;
-    Scaleform_GFx_AS3_SPtr* sub2 = (Scaleform_GFx_AS3_SPtr*)&apArg1->m28;
+    Scaleform_GFx_AS3_SPtr* sub2 = (Scaleform_GFx_AS3_SPtr*)&apArg1->mLoader;
     sub2->pObject = 0;
     apArg1->mURLLoader = 0;
     apArg1->mURLRequest = 0;
@@ -16689,14 +16689,14 @@ struct LoadQueueEntry
     void* pNext; // +0x8
     int Type; // +0x10
     int Method; // +0x14
-    unsigned char m18; // +0x18
+    unsigned char URL; // +0x18
     uint8_t pad19[0x7];
     unsigned int EntryTime; // +0x20
     unsigned char QuietOpen; // +0x24
     unsigned char Canceled; // +0x25
     uint8_t pad26[0x2];
     void* mLoader; // +0x28
-    unsigned char m30; // +0x30
+    unsigned char mURLLoader; // +0x30
     uint8_t pad31[0x7];
     void* mURLRequest; // +0x38
     void* mBytes_pObject; // +0x40
@@ -16766,11 +16766,11 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_URLLoader(LoadQueueEntry* apArg1, vo
     }
     Scaleform_String_ctor_char_SF_String_2(&tmp, value2);
     apArg1->m0 = Scaleform_GFx_LoadQueueEntry_vftable;
-    Scaleform_String_ctor_SF_String_2(&apArg1->m18);
+    Scaleform_String_ctor_SF_String_2(&apArg1->URL);
     apArg1->Method = method;
     apArg1->pNext = 0;
     apArg1->Type = 4;
-    Scaleform_String_operator_assign_SF_String(&apArg1->m18, &tmp);
+    Scaleform_String_operator_assign_SF_String(&apArg1->URL, &tmp);
     apArg1->EntryTime = 0xffffffff;
     apArg1->QuietOpen = quietOpen;
     apArg1->Canceled = 0;
@@ -16781,7 +16781,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_URLLoader(LoadQueueEntry* apArg1, vo
     }
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_LoadQueueEntry_vftable;
     apArg1->mLoader = 0;
-    Scaleform_GFx_AS3_SPtr* sub2 = (Scaleform_GFx_AS3_SPtr*)&apArg1->m30;
+    Scaleform_GFx_AS3_SPtr* sub2 = (Scaleform_GFx_AS3_SPtr*)&apArg1->mURLLoader;
     sub2->pObject = 0;
     apArg1->mURLRequest = 0;
     apArg1->mBytes_pObject = 0;
@@ -16949,7 +16949,7 @@ struct ArrayPOD
 {
     uint64_t f0;
     uint64_t f8;
-    uint64_t f10;
+    uint64_t Data_Policy;
 };
 
 struct MethodInfo
@@ -16966,12 +16966,12 @@ MethodInfo::MethodInfo(const MethodInfo& that)
     ArrayPOD* dst = &this->OpCode;
     dst->f0 = 0;
     dst->f8 = 0;
-    dst->f10 = 0;
+    dst->Data_Policy = 0;
     Scaleform_ArrayData_Append_AllocatorLH_POD_338(dst, (void*)that.OpCode.f0, (void*)that.OpCode.f8);
     dst = &this->Exception;
     dst->f0 = 0;
     dst->f8 = 0;
-    dst->f10 = 0;
+    dst->Data_Policy = 0;
     Scaleform_ArrayData_Append_Abc(dst, (void*)that.Exception.f0, (void*)that.Exception.f8);
 }
 }   // namespace ns_Scaleform_GFx_AS3_MethodInfo_ctor
@@ -17082,27 +17082,27 @@ struct MovieRoot
     uint8_t pad68[0x10];
     void* m78;
     void* pInvokeAliases;
-    void* m88;
-    void* m90;
-    void* m98;
-    void* ma0;
-    void* ma8;
-    void* mb0;
-    void* mb8;
-    void* mc0;
-    void* mc8;
-    void* md0;
-    void* md8;
-    void* me0;
-    void* me8;
-    void* mf0;
-    void* mf8;
-    void* m100;
-    void* m108;
-    void* m110;
-    void* m118;
-    void* m120;
-    void* m128;
+    void* ActionQueue_Entries_0_pActionRoot;
+    void* ActionQueue_Entries_0_pInsertEntry;
+    void* ActionQueue_Entries_0_pLastEntry;
+    void* ActionQueue_Entries_1_pActionRoot;
+    void* ActionQueue_Entries_1_pInsertEntry;
+    void* ActionQueue_Entries_1_pLastEntry;
+    void* ActionQueue_Entries_2_pActionRoot;
+    void* ActionQueue_Entries_2_pInsertEntry;
+    void* ActionQueue_Entries_2_pLastEntry;
+    void* ActionQueue_Entries_3_pActionRoot;
+    void* ActionQueue_Entries_3_pInsertEntry;
+    void* ActionQueue_Entries_3_pLastEntry;
+    void* ActionQueue_Entries_4_pActionRoot;
+    void* ActionQueue_Entries_4_pInsertEntry;
+    void* ActionQueue_Entries_4_pLastEntry;
+    void* ActionQueue_Entries_5_pActionRoot;
+    void* ActionQueue_Entries_5_pInsertEntry;
+    void* ActionQueue_Entries_5_pLastEntry;
+    void* ActionQueue_Entries_6_pActionRoot;
+    void* ActionQueue_Entries_6_pInsertEntry;
+    void* ActionQueue_Entries_6_pLastEntry;
     int ActionQueue_ModId;
     uint8_t pad134[0x4];
     void* ActionQueue_pFreeEntry;
@@ -17111,12 +17111,12 @@ struct MovieRoot
     void* ActionQueue_pHeap;
     void* mEventChains;
     void* pStage;
-    unsigned char m160;
+    unsigned char BuiltinsMgr;
     uint8_t pad161[0x217];
     int ASFramesToExecute;
     uint8_t pad37c[0x4];
-    void* m380;
-    void* m388;
+    void* mMouseState_0_RolloverStack_Data_Data;
+    void* mMouseState_0_RolloverStack_Data_Size;
     void* m390;
     void* m398;
     unsigned char m3a0;
@@ -17168,36 +17168,36 @@ MovieRoot* MovieRoot::Scaleform_GFx_AS3_MovieRoot_ctor(MemoryContextImpl* memCon
     self.ExternalIntfRetVal_Bonus = 0;
     self.m78 = 0;
     void* heap = memContext->Heap;
-    self.m90 = 0;
-    self.m98 = 0;
-    self.m88 = 0;
-    self.ma8 = 0;
-    self.mb0 = 0;
-    self.ma0 = 0;
-    self.mc0 = 0;
-    self.mc8 = 0;
-    self.mb8 = 0;
-    self.md8 = 0;
-    self.me0 = 0;
-    self.md0 = 0;
-    self.mf0 = 0;
-    self.mf8 = 0;
-    self.me8 = 0;
-    self.m108 = 0;
-    self.m110 = 0;
-    self.m100 = 0;
-    self.m120 = 0;
-    self.m128 = 0;
-    self.m118 = 0;
+    self.ActionQueue_Entries_0_pInsertEntry = 0;
+    self.ActionQueue_Entries_0_pLastEntry = 0;
+    self.ActionQueue_Entries_0_pActionRoot = 0;
+    self.ActionQueue_Entries_1_pInsertEntry = 0;
+    self.ActionQueue_Entries_1_pLastEntry = 0;
+    self.ActionQueue_Entries_1_pActionRoot = 0;
+    self.ActionQueue_Entries_2_pInsertEntry = 0;
+    self.ActionQueue_Entries_2_pLastEntry = 0;
+    self.ActionQueue_Entries_2_pActionRoot = 0;
+    self.ActionQueue_Entries_3_pInsertEntry = 0;
+    self.ActionQueue_Entries_3_pLastEntry = 0;
+    self.ActionQueue_Entries_3_pActionRoot = 0;
+    self.ActionQueue_Entries_4_pInsertEntry = 0;
+    self.ActionQueue_Entries_4_pLastEntry = 0;
+    self.ActionQueue_Entries_4_pActionRoot = 0;
+    self.ActionQueue_Entries_5_pInsertEntry = 0;
+    self.ActionQueue_Entries_5_pLastEntry = 0;
+    self.ActionQueue_Entries_5_pActionRoot = 0;
+    self.ActionQueue_Entries_6_pInsertEntry = 0;
+    self.ActionQueue_Entries_6_pLastEntry = 0;
+    self.ActionQueue_Entries_6_pActionRoot = 0;
     (&self.ActionQueue_pHeap)[0] = heap;
     self.ActionQueue_ModId = 1;
     self.ActionQueue_pFreeEntry = 0;
     self.ActionQueue_FreeEntriesCount = 0;
     self.mEventChains = 0;
     (&self.pStage)[0] = 0;
-    Scaleform_GFx_AS3_StringManager_ctor(&self.m160, self.MemContext->StringMgr);
-    self.m380 = 0;
-    (&self.m388)[0] = 0;
+    Scaleform_GFx_AS3_StringManager_ctor(&self.BuiltinsMgr, self.MemContext->StringMgr);
+    self.mMouseState_0_RolloverStack_Data_Data = 0;
+    (&self.mMouseState_0_RolloverStack_Data_Size)[0] = 0;
     auto* fieldPtr1 = &self.m390;
     (fieldPtr1)[0] = 0;
     self.m398 = 0;
@@ -18205,7 +18205,7 @@ struct ReadArgsMnObject
     uint8_t pad0[0x8];
     ValueStack* OpStack;
     uint8_t pad10[0x128];
-    unsigned char m138;
+    unsigned char ArgMN;
     uint8_t pad139[0x2f];
     unsigned char ArgObject[0x20];
 };
@@ -18241,8 +18241,8 @@ extern "C" void Scaleform_GFx_AS3_StackReader_CheckObject(void*, Object5*, void*
 void* Scaleform_GFx_AS3_ReadArgsMnObject_ctor(ReadArgsMnObject* apArg1, VMFile* file, void* arg_count, void* mn)
 {
     Scaleform_GFx_AS3_ReadArgs_ctor(apArg1, file->VMRef, arg_count, mn);
-    Scaleform_GFx_AS3_Multiname_ctor_VMFile(&apArg1->m138, file, mn);
-    Scaleform_GFx_AS3_StackReader_Read(apArg1, &apArg1->m138);
+    Scaleform_GFx_AS3_Multiname_ctor_VMFile(&apArg1->ArgMN, file, mn);
+    Scaleform_GFx_AS3_StackReader_Read(apArg1, &apArg1->ArgMN);
     Object5* sub = (Object5*)apArg1->ArgObject;
     ValueStack* value3 = apArg1->OpStack;
     sub->m0 = value3->pCurrent->Flags;
@@ -18648,7 +18648,7 @@ struct ReadMn : TR::StackReader
     State* volatile StateRef;            // 0x08
     int volatile Num;              // 0x10
     uint8_t pad[4];
-    VMAbcFile* volatile f18;       // 0x18
+    VMAbcFile* volatile File;       // 0x18
     Multiname mn;                  // 0x20
     ReadMn(VMAbcFile& file, State& s, unsigned long mn_index);
 };
@@ -18659,7 +18659,7 @@ ReadMn::ReadMn(VMAbcFile& file, State& s, unsigned long mn_index)
     this->StateRef = &s;
     this->Num = 0;
     this->VMRef = f28;
-    this->f18 = &file;
+    this->File = &file;
     uint8_t* base = *(uint8_t**)((uint8_t*)&file + 0x98);
     uint64_t idx = mn_index;
     Abc::File* elem = (Abc::File*)(*(uint8_t**)(base + 0xb0) + idx * 16);
@@ -18684,7 +18684,7 @@ struct VMAbcFile
 struct State
 {
     uint8_t pad0[0x38];
-    uint8_t f38[8];     // 0x38
+    uint8_t OpStack[8];     // 0x38
 };
 struct Value { uint8_t data[0x20]; };
 
@@ -18712,7 +18712,7 @@ ReadMnCtValue::ReadMnCtValue(VMAbcFile& file, State& s, unsigned long mn_index)
     this->f18 = &file;
     void* arr = file.File;
     this->f20 = (uint8_t*)*(void**)((uint8_t*)arr + 0xb0) + (uint64_t)mn_index * 16;
-    Scaleform_ArrayBase_Pop_AS3(&s.f38, &this->value);
+    Scaleform_ArrayBase_Pop_AS3(&s.OpStack, &this->value);
     ++this->f10;
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_ReadMnCtValue_ctor
@@ -18753,7 +18753,7 @@ struct ReadMnObject : TR::StackReader
     State* volatile StateRef;            // 0x08
     int volatile Num;              // 0x10
     uint8_t pad[4];
-    VMAbcFile* volatile f18;       // 0x18
+    VMAbcFile* volatile File;       // 0x18
     Multiname mn;                  // 0x20
     uint8_t pad2[0x20];            // 0x30 .. 0x4f
     Value ArgObject;               // 0x50
@@ -18766,7 +18766,7 @@ ReadMnObject::ReadMnObject(VMAbcFile& file, State& s, unsigned long mn_index)
     this->StateRef = &s;
     this->Num = 0;
     this->VMRef = f28;
-    this->f18 = &file;
+    this->File = &file;
     uint8_t* base = *(uint8_t**)((uint8_t*)&file + 0x98);
     uint64_t idx = mn_index;
     Abc::File* elem = (Abc::File*)(*(uint8_t**)(base + 0xb0) + idx * 16);

@@ -12065,7 +12065,7 @@ struct Tessellator {
 
 struct Entry {
     uint8_t unk00[0x10];
-    uint32_t unk10;
+    uint32_t vertex;
 };
 
 extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* self, uint32_t below, uint32_t above, uint32_t vertex)
@@ -12092,18 +12092,18 @@ extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* 
     }
     if (r10 != nullptr) {
         if (r11 != nullptr) {
-            if (r10->unk10 == r11->unk10) {
+            if (r10->vertex == r11->vertex) {
                 return 0;
             }
         }
     }
     if (r11 != nullptr) {
-        if (r11->unk10 == vertex) {
+        if (r11->vertex == vertex) {
             return 2;
         }
     }
     if (r10 != nullptr) {
-        if (r10->unk10 == vertex) {
+        if (r10->vertex == vertex) {
             return 3;
         }
     }

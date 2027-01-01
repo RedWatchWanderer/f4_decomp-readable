@@ -5237,7 +5237,7 @@ struct WaitFor3DFunctor {
     void* vtable;
     long refCount;
     int uiStackID;
-    uint64_t unk10;
+    uint64_t RefToCheck;
     RefCounted* pVM;
     uint8_t bDone;
 };
@@ -5252,7 +5252,7 @@ WaitFor3DFunctor* GameScript_WaitFor3DFunctor_ctor(WaitFor3DFunctor* self, void*
     *refSlot = 0;
     self->uiStackID = auiStackID;
     self->vtable = &GameScript_WaitFor3DFunctor_vftable;
-    TESObjectREFR_GetHandle(arRef, &self->unk10, apVM);
+    TESObjectREFR_GetHandle(arRef, &self->RefToCheck, apVM);
     self->pVM = apVM;
     if (apVM)
         _InterlockedIncrement(&apVM->refCount);

@@ -13507,19 +13507,19 @@ struct Object {
 struct Sub {
     void* vtable;
     uint8_t unk08[0x80];
-    void* field88;
+    void* pConstructor;
 };
 
 extern "C" void Scaleform_GFx_AS3_Object_constructor(Object* self, void* result)
 {
     Sub* obj = static_cast<Sub*>(self->pTraits);
-    if (obj->field88 == nullptr) {
+    if (obj->pConstructor == nullptr) {
         void** vt = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*);
         Fn fn = reinterpret_cast<Fn>(vt[0x50 / 8]);
         fn(obj);
     }
-    Scaleform_GFx_AS3_Value_Assign_Class(result, obj->field88);
+    Scaleform_GFx_AS3_Value_Assign_Class(result, obj->pConstructor);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Object_constructor
 
@@ -15490,7 +15490,7 @@ struct VM;
 
 struct Object
 {
-    uint32_t m0;
+    uint32_t RefCount;
     uint8_t pad4[0x4];
     Object2* m8;
     void* m10;
@@ -15553,7 +15553,7 @@ void VM::exec_equals()
     uint8_t dummy;
 
     Object* value = OpStack_pCurrent;
-    uint32_t flags = value->m0;
+    uint32_t flags = value->RefCount;
     stack.m0 = flags;
     stack.m8 = *(Object**)((uint8_t*)value + 0x8);
     stack.m10 = *(void**)((uint8_t*)value + 0x10);
@@ -15573,7 +15573,7 @@ void VM::exec_equals()
         if (((uint8_t)(valueFlags >> 9) & 1) != 0)
         {
             Object* ref = stack.m8;
-            if (--ref->m0 != 0)
+            if (--ref->RefCount != 0)
             {
                 return;
             }

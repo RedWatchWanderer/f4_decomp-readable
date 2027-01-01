@@ -5295,7 +5295,7 @@ struct Inner {
     uint64_t unk10;
     uint32_t refCount;
     uint8_t unk1c[0x1ec];
-    void* unk208;
+    void* pStringManager;
 };
 
 struct VM {
@@ -5344,7 +5344,7 @@ ASString* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3toXMLString_AS3_All(XMLList*
     Traits* outer = self->pTraits;
     VM* mid = outer->pVM;
     Inner* inner = mid->StringManagerRef;
-    Inner* target = (Inner*)((uint8_t*)inner->unk208 + 0x40);
+    Inner* target = (Inner*)((uint8_t*)inner->pStringManager + 0x40);
     result->pNode = target;
     ++target->refCount;
     Scaleform_GFx_AS3_Instances_fl_XMLList_AS3toXMLString_ASString(self, result);
@@ -6012,7 +6012,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x1c];
-    int m1c; // +0x1c
+    int HashFlags; // +0x1c
 };
 
 void Scaleform_HashSetBase_add_HashNode_GFx_ASStringNode_AS3_All_2(void*, void*, void*, int);
@@ -6023,7 +6023,7 @@ void Scaleform_Hash_Add_int64(void* apArg1, Object* key, void* apArg3)
     Object2* value = key->m0;
     e.pSecond = apArg3;
     e.pFirst = key;
-    Scaleform_HashSetBase_add_HashNode_GFx_ASStringNode_AS3_All_2(apArg1, apArg1, &e, value->m1c);
+    Scaleform_HashSetBase_add_HashNode_GFx_ASStringNode_AS3_All_2(apArg1, apArg1, &e, value->HashFlags);
 }
 }   // namespace ns_Scaleform_Hash_Add_int64
 
@@ -12119,10 +12119,10 @@ struct Node
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
-    Node* unk1f0;
-    Node* unk1f8;
-    Node* unk200;
-    Node* unk208;
+    Node* TraitsBoolean;
+    Node* TraitsNumber;
+    Node* TraitsInt;
+    Node* TraitsUint;
 };
 
 int Scaleform_GFx_AS3_TR_State_CanBeNull(Node* root, uint64_t tr)
@@ -12133,10 +12133,10 @@ int Scaleform_GFx_AS3_TR_State_CanBeNull(Node* root, uint64_t tr)
     Node* fourth = third->unk28;
 
     int matched;
-    if (tr == fourth->unk200->value ||
-        tr == fourth->unk208->value ||
-        tr == fourth->unk1f8->value ||
-        tr == fourth->unk1f0->value)
+    if (tr == fourth->TraitsInt->value ||
+        tr == fourth->TraitsUint->value ||
+        tr == fourth->TraitsNumber->value ||
+        tr == fourth->TraitsBoolean->value)
         matched = 1;
     else
         matched = 0;
@@ -19716,8 +19716,8 @@ struct Object5
 
 struct Object6
 {
-    int32_t m0;
-    Object6(const Object6& rhs_) { m0 = rhs_.m0; }
+    int32_t RefCount;
+    Object6(const Object6& rhs_) { RefCount = rhs_.RefCount; }
     Object6() {}
 };
 
@@ -19789,7 +19789,7 @@ void MovieRoot::Scaleform_GFx_AS3_MovieRoot_CreateFunction(void* pvalue, void* p
         if (((uint8_t)(tmp.m0 >> 9) & 1) != 0)
         {
             Object6* p = tmp.m8;
-            if (--p->m0 != 0)
+            if (--p->RefCount != 0)
             {
                 return;
             } else {
@@ -20113,7 +20113,7 @@ struct ResultObject
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t EmptyStringNode;
     uint64_t unk48;
     uint64_t unk50;
     uint32_t counter;
@@ -20215,7 +20215,7 @@ uint64_t** Scaleform_GFx_AS3_Stage_CreateNewInstanceName(Scaleform_GFx_AS3_Stage
     ASMovieRootBase* interfaceObject = level1->pMovieImpl->pASMovieRoot;
     ResultObject* result = interfaceObject->GetStringManager();
     bool reachedZero = (++result->counter == 0);
-    uint64_t* slot = &result->unk40;
+    uint64_t* slot = &result->EmptyStringNode;
     *out = slot;
     if (reachedZero)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefTarget*)slot);

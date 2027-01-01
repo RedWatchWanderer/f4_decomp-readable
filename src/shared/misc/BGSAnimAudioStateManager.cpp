@@ -1571,8 +1571,8 @@ struct Cls {
 
 struct Entry {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
@@ -1580,10 +1580,10 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
-                aFunctor(pentry, &pentry->unk08);
-                RefCounted* rbx = static_cast<RefCounted*>(pentry->unk08);
-                pentry->unk10 = nullptr;
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                RefCounted* rbx = static_cast<RefCounted*>(pentry->Value);
+                pentry->pNext = nullptr;
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&rbx->refCount) == 0) {
                         BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);

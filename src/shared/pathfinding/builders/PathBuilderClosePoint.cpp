@@ -20,7 +20,7 @@ struct Object2;
 
 struct Object
 {
-    void* m0;
+    void* pBuffer;
     int m8;
     uint8_t padc[0x4];
     unsigned char m10;
@@ -66,7 +66,7 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
         tmp3.z = value4;
         void* result2 = BSPathingLocation_ctor_2(tmp2, aP1);
         uint64_t idx = iindex;
-        void* target = (uint8_t*)aP0->m0 + idx * 72;
+        void* target = (uint8_t*)aP0->pBuffer + idx * 72;
         if (target != 0)
         {
             BSPathingNode_ctor_BSPathingLocation_NiPoint3(target, result2, &tmp3);

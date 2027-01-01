@@ -1706,7 +1706,7 @@ struct Object
 
 struct Object2
 {
-    int m0; // +0x0
+    int m_value; // +0x0
 };
 
 void* hknpHybridBroadPhaseInternals_assignBodiesToTrees(void*, void*, void*, int, void*);
@@ -1718,7 +1718,7 @@ void DirtyBodyDispatcher_256_onBitSet(Object* apArg1, int bitIndex)
         if (((uint8_t*)apArg1->m_bodyIds_m_data + (__int64)apArg1->m_bodyIds_m_size * 4) != 0)
         {
             Object2* sub = (Object2*)((uint8_t*)apArg1->m_bodyIds_m_data + (__int64)apArg1->m_bodyIds_m_size * 4);
-            sub->m0 = bitIndex;
+            sub->m_value = bitIndex;
         }
         ++apArg1->m_bodyIds_m_size;
         if (apArg1->m_bodyIds_m_size == 0x100)

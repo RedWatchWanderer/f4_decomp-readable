@@ -3404,7 +3404,7 @@ struct Impl {
     void* spTask;
     uint32_t uiState;
     uint32_t uiInitialTargetPriority;
-    uint64_t unk78;
+    uint64_t uiCurrentPriority;
 };
 
 extern "C" void BSResource_CacheDrive_Impl_Begin(Impl* self)
@@ -3416,7 +3416,7 @@ extern "C" void BSResource_CacheDrive_Impl_Begin(Impl* self)
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, uint32_t, void*);
         Func fn = reinterpret_cast<Func>(vtable[1]);
-        fn(obj, id, &self->unk78);
+        fn(obj, id, &self->uiCurrentPriority);
     }
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_Begin

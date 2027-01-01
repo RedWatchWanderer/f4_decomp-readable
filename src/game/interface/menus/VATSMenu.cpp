@@ -3006,7 +3006,7 @@ struct VATSCommand
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x1c];
-    unsigned char m20; // +0x20
+    unsigned char hitData; // +0x20
     uint8_t pad21[0x100];
     unsigned char m121; // +0x121
 };
@@ -3034,7 +3034,7 @@ void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, V
             arCommand->m121 |= -0x80;
         }
         tmp = arCommand;
-        HitData* sub = (HitData*)&arCommand->m20;
+        HitData* sub = (HitData*)&arCommand->hitData;
         sub->uiFlags |= 0x3000;
         if (arCommand != 0)
         {
@@ -3403,7 +3403,7 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_uiRefCount; // +0x28
 };
 
 struct Object7
@@ -3482,7 +3482,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         value8 = value6;
         if (value6 != 0)
         {
-            _InterlockedIncrement((long*)&value6->m28);
+            _InterlockedIncrement((long*)&value6->m_uiRefCount);
             value8 = sptarget;
         }
         value9 = apArg1->__this;
@@ -3782,7 +3782,7 @@ struct Target {
     uint64_t SavedSegmentStates_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    void* unk88;
+    void* OcclusionQueries_0;
     void* unk90;
 };
 
@@ -3809,7 +3809,7 @@ struct Handler {
 uint32_t Handler::VATSMenu_lambda_d8db24ab_operator_call(VATSMenuPrivate_PartInfo* arpart)
 {
     Target* target = arpart->spVatsEffectTarget;
-    if (!target->unk88 && !target->unk90) {
+    if (!target->OcclusionQueries_0 && !target->unk90) {
         target->VatsEffectTarget_CreateOcclusionQueries();
         TaskQueueInterface_pInstance->TaskQueueInterface_QueueVATSOcclusionQuery(&arpart->spVatsEffectTarget);
     }
@@ -9215,7 +9215,7 @@ struct PartInfoInit
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
     uint8_t pade1[0x7];
-    unsigned char me8; // +0xe8
+    unsigned char instanceName; // +0xe8
     uint8_t pade9[0xf];
     void* initArgs_Data_Data; // +0xf8
     void* initArgs_Data_Size; // +0x100
@@ -9253,7 +9253,7 @@ void VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor(PartInfoInit* apAr
     {
         Scaleform_Memory_pGlobalHeap->Free(apArg1->initArgs_Data_Data);
     }
-    BSFixedStringCS_dtor(&apArg1->me8);
+    BSFixedStringCS_dtor(&apArg1->instanceName);
     BSFixedStringCS_dtor(&apArg1->me0);
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor

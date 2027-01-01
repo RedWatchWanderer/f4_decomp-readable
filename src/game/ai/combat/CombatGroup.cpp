@@ -1312,7 +1312,7 @@ struct CombatCluster {
     uint8_t unk00[0x10];
     BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 MemberArray;   // 10
     uint8_t unk28[0x8];
-    uint8_t unk30[0x60];              // 30 (an area shape)
+    uint8_t Box[0x60];              // 30 (an area shape)
     uint32_t fHeading;                   // 90
 };
 
@@ -1328,7 +1328,7 @@ void CombatCluster_LoadGame(CombatCluster* cluster, CombatClusterLoadBuffer* apL
     for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &cluster->MemberArray.pBuffer[i]);
     }
-    CombatMathUtilities_Load_Shape(apLoadGameBuffer, cluster->unk30);
+    CombatMathUtilities_Load_Shape(apLoadGameBuffer, cluster->Box);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &cluster->fHeading, 4, 4);
 }
 }   // namespace ns_CombatCluster_LoadGame
@@ -2020,7 +2020,7 @@ struct Object4
 
 struct Object5
 {
-    CombatCluster* m0; // +0x0
+    CombatCluster* m_pObject; // +0x0
 };
 
 struct CombatCluster
@@ -2086,10 +2086,10 @@ void CombatGroup::RemoveAllMembers()
             unsigned __int64 cur4 = (uint32_t)((&MemberArray_iSize)[0]);
             do
             {
-                if ((&cur3->m0)[0] != 0)
+                if ((&cur3->m_pObject)[0] != 0)
                 {
-                    CombatCluster* value16 = cur3->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur3->m0->m_uiRefCount);
+                    CombatCluster* value16 = cur3->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur3->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value16->DeleteThis();
@@ -5024,7 +5024,7 @@ struct DoorTeleportData
 struct Object2
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_uiRefCount; // +0x28
 };
 
 struct CombatGroup
@@ -5068,7 +5068,7 @@ void CombatGroup::AddSearchDoor(TESObjectREFR* apDoor)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkedDoor, linkedDoorHandle);
         if (splinkedDoor != 0)
         {
-            _InterlockedIncrement((long*)&splinkedDoor->m28);
+            _InterlockedIncrement((long*)&splinkedDoor->m_uiRefCount);
         }
         tmp3 = splinkedDoor;
         Object4* value5 = (Object4*)splinkedDoor;

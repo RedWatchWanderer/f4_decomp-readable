@@ -83,7 +83,7 @@ struct hknpBSWorld
 struct Object3
 {
     uint8_t pad0[0x4e8];
-    unsigned char m4e8; // +0x4e8
+    unsigned char m_signals_m_bodyDestroyed; // +0x4e8
 };
 
 void hkSignal_unsubscribeAll(void*, void*);
@@ -139,7 +139,7 @@ void hknpUniqueBodyIdHitCollector::registerAsLatentCollector(Object3* arWorld)
         HkRemoveReference(spLatentWorld);
     }
     spLatentWorld = (hknpBSWorld*)arWorld;
-    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&arWorld->m4e8, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
+    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&arWorld->m_signals_m_bodyDestroyed, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_registerAsLatentCollector
 

@@ -164,7 +164,7 @@ struct MeshKeySet
     uint8_t pad8[0x10];
     void* pManager; // +0x18
     void* pDelegate; // +0x20
-    unsigned char m28; // +0x28
+    unsigned char Meshes; // +0x28
 };
 
 struct Object2
@@ -185,8 +185,8 @@ void* Scaleform_Render_MeshKeySet_ctor(MeshKeySet* apArg1, void* manager, void* 
     }
     (&apArg1->pManager)[0] = manager;
     apArg1->pDelegate = provider;
-    Object2* sub = (Object2*)&apArg1->m28;
-    sub->m0 = &apArg1->m28;
+    Object2* sub = (Object2*)&apArg1->Meshes;
+    sub->m0 = &apArg1->Meshes;
     sub->m8 = sub;
     return apArg1;
 }

@@ -439,7 +439,7 @@ struct Object2
 
 struct Object3
 {
-    NiRefObject* m0;
+    NiRefObject* spObj;
 };
 
 struct NiRefObject
@@ -507,10 +507,10 @@ void MultiCellVisibilityData::ClearAllData()
             Object3* cur4 = (Object3*)PendingDynamicObjectUpdatesA_pBuffer;
             while (cur3 != 0)
             {
-                if (cur4->m0 != 0)
+                if (cur4->spObj != 0)
                 {
-                    NiRefObject* value17 = cur4->m0;
-                    if (_InterlockedDecrement((long*)&cur4->m0->m_uiRefCount) == 0)
+                    NiRefObject* value17 = cur4->spObj;
+                    if (_InterlockedDecrement((long*)&cur4->spObj->m_uiRefCount) == 0)
                     {
                         value17->DeleteThis();
                     }

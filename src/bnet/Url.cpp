@@ -20,19 +20,19 @@ extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_he
 
 struct Object
 {
-    void* field1;
-    void* field2;
-    void* field3;
+    void* m_url_m_dynamicBuffer__Myfirst;
+    void* m_url_m_dynamicBuffer__Mylast;
+    void* m_url_m_dynamicBuffer__Myend;
 };
 
 void bnet_Url_dtor(Object* apArg1)
 {
-    void* ptr = apArg1->field1;
+    void* ptr = apArg1->m_url_m_dynamicBuffer__Myfirst;
     if (ptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        apArg1->field1 = nullptr;
-        apArg1->field2 = nullptr;
-        apArg1->field3 = nullptr;
+        apArg1->m_url_m_dynamicBuffer__Myfirst = nullptr;
+        apArg1->m_url_m_dynamicBuffer__Mylast = nullptr;
+        apArg1->m_url_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_bnet_Url_dtor
@@ -52,7 +52,7 @@ struct Arg1
 struct Object
 {
 	char pad00[0xfc0];
-	unsigned char ufc0;
+	unsigned char m_queryStarted;
 	unsigned char ufc1;
 };
 
@@ -61,7 +61,7 @@ void bnet_impl_detail_FixedString_ctor_4000_0();
 Object* bnet_Url_ctor(Object* apThis, Arg1* apArg1)
 {
 	bnet_impl_detail_FixedString_ctor_4000_0();
-	apThis->ufc0 = apArg1->ufc0;
+	apThis->m_queryStarted = apArg1->ufc0;
 	apThis->ufc1 = apArg1->ufc1;
 	return apThis;
 }

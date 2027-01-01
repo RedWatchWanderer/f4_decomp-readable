@@ -1269,7 +1269,7 @@ struct Localm28
 struct Result0
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char ucIterating;
 };
 
 unsigned __int64 BSTArray_ForEach_lambda_aeb720c5(Result0*, void*);
@@ -1284,9 +1284,9 @@ unsigned __int64 MagicTarget::Dispel(unsigned __int64 apSetting, unsigned __int6
 	unsigned __int64 result = (unsigned __int64)r0;
 	if (r0)
 	{
-	++r0->u18;
+	++r0->ucIterating;
 	unsigned __int64 aeb720c = BSTArray_ForEach_lambda_aeb720c5(r0, &kLocalm28);
-	--r0->u18;
+	--r0->ucIterating;
 	result = aeb720c;
 	}
 	return result;
@@ -1417,7 +1417,7 @@ struct Localm28
 struct Result0
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char ucIterating;
 };
 
 unsigned __int64 BSTArray_ForEach_lambda_f184e560(Result0*, void*);
@@ -1432,9 +1432,9 @@ unsigned __int64 MagicTarget::Dispel(unsigned int aeID, unsigned __int64 apCaste
 	unsigned __int64 result = (unsigned __int64)r0;
 	if (r0)
 	{
-	++r0->u18;
+	++r0->ucIterating;
 	unsigned __int64 f184e = BSTArray_ForEach_lambda_f184e560(r0, &kLocalm28);
-	--r0->u18;
+	--r0->ucIterating;
 	result = f184e;
 	}
 	return result;
@@ -3919,7 +3919,7 @@ public:
 struct Result0
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char ucIterating;
 };
 
 void BSTArray_ForEach_lambda_02bc31ec(Result0*, void*);
@@ -3935,9 +3935,9 @@ unsigned __int64 MagicTarget::FindEffect(unsigned int aeID, bool abIncludeInacti
 	Result0* r0 = GetActiveEffectList();
 	if (r0)
 	{
-	++r0->u18;
+	++r0->ucIterating;
 	BSTArray_ForEach_lambda_02bc31ec(r0, &kLocalm28);
-	--r0->u18;
+	--r0->ucIterating;
 	}
 	return pfound.u0;
 }
@@ -8756,10 +8756,10 @@ struct Object6
 struct Object7
 {
     uint8_t pad0[0x48];
-    void* m48;
+    void* pSpell;
     void* m50;
     uint8_t pad58[0x2c];
-    uint32_t m84;
+    uint32_t uiFlags;
 };
 
 extern "C" bool EffectItem_IsUsageMonitorEffect(void* obj);
@@ -8789,9 +8789,9 @@ int BSTArray_ForEach_lambda_fcde67ea(BSTArray* arr, Object3* functor)
             Object7* effect = (Object7*)it->ptr;
             if (effect != nullptr)
             {
-                if (effect->m48 == functor->apSpell->m0)
+                if (effect->pSpell == functor->apSpell->m0)
                 {
-                    uint8_t bit = (uint8_t)(effect->m84 >> 15);
+                    uint8_t bit = (uint8_t)(effect->uiFlags >> 15);
                     bit = ~bit;
                     if ((bit & 1) != 0)
                     {

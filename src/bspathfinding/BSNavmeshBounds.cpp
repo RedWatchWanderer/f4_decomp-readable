@@ -314,8 +314,8 @@ struct BSPathingStreamWrite {
 
 struct NavMeshBoundsTriangle {
     uint16_t unk00;
-    uint16_t unk02;
-    uint16_t unk04;
+    uint16_t Vertices_1;
+    uint16_t Vertices_2;
 };
 
 extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(NavMeshBoundsTriangle* src, BSPathingStreamWrite& aStream)
@@ -323,9 +323,9 @@ extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(NavMeshBoundsTriangl
     VTable* vt = aStream.vtable;
     vt->DoWrite(&aStream, src->unk00);
     vt = aStream.vtable;
-    vt->DoWrite(&aStream, src->unk02);
+    vt->DoWrite(&aStream, src->Vertices_1);
     vt = aStream.vtable;
-    vt->DoWrite(&aStream, src->unk04);
+    vt->DoWrite(&aStream, src->Vertices_2);
 }
 }   // namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Write
 

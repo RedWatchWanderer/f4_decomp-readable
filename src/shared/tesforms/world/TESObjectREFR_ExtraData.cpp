@@ -371,7 +371,7 @@ struct TESBoundObject {
 
 struct ExtraDataList {
     uint8_t unk00[0x08];
-    uint8_t unk08[0x18];
+    uint8_t ExtraData[0x18];
     BSReadWriteLock ExtraRWLock;
 };
 
@@ -406,7 +406,7 @@ void TESObjectREFR::Fn() {
         }
         ExtraDataList* s = spExtraList;
         AutoWriteLock guard(&s->ExtraRWLock);
-        BaseExtraList_RemoveExtra_uchar(s->unk08, EXTRA_USEDMARKERS);
+        BaseExtraList_RemoveExtra_uchar(s->ExtraData, EXTRA_USEDMARKERS);
     }
 }
 }   // namespace ns_TESObjectREFR_FreeUpAllMarkers
@@ -3652,7 +3652,7 @@ extern "C" uint8_t TESObjectREFR_IsValidLeveledItemBase(Cls* self, Cls* other)
 namespace ns_TESObjectREFR_QBoundInsideMultibound {
 struct Cls_b {
     uint8_t unk00[0xb0];
-    uint32_t unk0b0;
+    uint32_t m_kWorldBound;
     uint8_t unk0b4[0x8];
     uint32_t unk0bc;
 };
@@ -3669,7 +3669,7 @@ extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMult
     if (p3D == nullptr || p3D->unk0bc == 0) {
         return false;
     }
-    int r = apBound->spShape->CheckBound(*reinterpret_cast<const NiBound*>(&p3D->unk0b0));
+    int r = apBound->spShape->CheckBound(*reinterpret_cast<const NiBound*>(&p3D->m_kWorldBound));
     return r == 2;
 }
 }   // namespace ns_TESObjectREFR_QBoundInsideMultibound
@@ -4746,7 +4746,7 @@ struct TESBoundObject
 struct Object3
 {
     uint8_t pad0[0xe0];
-    TESBoundObject* me0;
+    TESBoundObject* data_pObjectReference;
 };
 
 struct BSPointerHandle_TESObjectREFR
@@ -4792,7 +4792,7 @@ void TESObjectREFR::SetAcousticParent(BSPointerHandle_TESObjectREFR aParentSpace
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&aParentSpace, &tmp);
         Object3* spref = tmp;
         Object6* value5 = (Object6*)spref;
-        if (spref != 0 && spref->me0 != 0 && spref->me0->cFormType == ASPC_ID)
+        if (spref != 0 && spref->data_pObjectReference != 0 && spref->data_pObjectReference->cFormType == ASPC_ID)
         {
             ExtraDataList_SetAcousticParent(spExtraList_pPtr, aParentSpace);
         }
@@ -6102,7 +6102,7 @@ extern "C" void* ExtraDataList_GetPackageStartLocation(void* self);
 class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0xd0];
-    uint64_t unkD0;
+    uint64_t data_Location;
     uint8_t unkD8[0x28];
     ExtraDataList* spExtraList;
 };
@@ -6113,7 +6113,7 @@ extern "C" void* TESObjectREFR_GetPackageStartLocationCoord(TESObjectREFR* self)
     if (pLoc != nullptr) {
         return reinterpret_cast<uint8_t*>(pLoc) + 8;
     }
-    return &self->unkD0;
+    return &self->data_Location;
 }
 }   // namespace ns_TESObjectREFR_GetPackageStartLocationCoord
 
@@ -6185,7 +6185,7 @@ struct LookupObject
     uint8_t pad030[0x104];
     uint32_t field134;      // +0x134
     uint8_t pad138[0x1c8];
-    void* field300;         // +0x300
+    void* pCurrentProcess;         // +0x300
 };
 
 // The holder whose byte at +0x08 accumulates the result.  src: reasoned name
@@ -6226,8 +6226,8 @@ int32_t CheckFurnitureInteractingStateFunctor_operator_call(Holder* self, uint32
     if (ptr.p)
     {
         LookupObject* object = ptr.p;
-        bool matched = object->field300 != NULL
-                    && !AIProcess_IsInstantInteractionInProgress(object->field300)
+        bool matched = object->pCurrentProcess != NULL
+                    && !AIProcess_IsInstantInteractionInProgress(object->pCurrentProcess)
                     && (object->field134 & 0xc0000) == 0x80000;
         self->AllActorsReadyAndMarkersFull &= matched;
         return BSContainer::Continue;
@@ -6253,7 +6253,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0xb8];
-    Object3* mb8;
+    Object3* pParentCell;
 };
 
 struct Object3
@@ -6291,9 +6291,9 @@ int TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call(Object* apArg1, int ai
     if (spuser != 0)
     {
         Object4* value6 = (Object4*)spuser;
-        if (spuser->mb8 != 0)
+        if (spuser->pParentCell != 0)
         {
-            if (((uint8_t)(spuser->mb8->m44 - 4) & 0xfb) == 0)
+            if (((uint8_t)(spuser->pParentCell->m44 - 4) & 0xfb) == 0)
             {
                 tmp = huser;
                 TaskQueueInterface_QueueStopInteractingQuick(TaskQueueInterface_pInstance, &tmp, 1, 0);

@@ -954,8 +954,8 @@ void BSTScatterTableBase_KillTable_uint_BSFixedStringCS(HashMap_1401b4910* map, 
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Container {
@@ -976,9 +976,9 @@ void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container*
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
@@ -1001,8 +1001,8 @@ void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container*
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Container {
@@ -1023,9 +1023,9 @@ void BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo(Container* conta
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;

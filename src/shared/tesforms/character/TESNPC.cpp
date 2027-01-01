@@ -10420,7 +10420,7 @@ struct NiObject
 struct Object2
 {
     uint8_t pad0[0x140];
-    void* m140; // +0x140
+    void* spSkinInstance; // +0x140
 };
 
 struct Object3
@@ -10485,7 +10485,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
     Object2* result = apArg2->IsTriShape();
     BSTriShape* ptriShape = (BSTriShape*)result;
     Object4* __restrict srcFaceNode;
-    if (result && result->m140 != 0)
+    if (result && result->spSkinInstance != 0)
     {
         srcFaceNode = this->apSrcFaceNode;
         Object6* pcustomTriShape = 0;
@@ -12912,7 +12912,7 @@ namespace ns_BSTHashMapBase_CopyTo_float {
 // The 16-byte element walked by the clear loop.
 struct Entry {
     uint32_t field00;
-    uint32_t field04;
+    uint32_t Value;
     void*    pNext;
 };
 
@@ -12946,7 +12946,7 @@ void BSTHashMapBase_CopyTo_float(Container* self, Container* arRhs)
         while (count != 0) {
             --count;
             if (entry->pNext != 0) {
-                BSTScatterTableKernel_NoOpFunctor_uint_float(entry, &entry->field04);
+                BSTScatterTableKernel_NoOpFunctor_uint_float(entry, &entry->Value);
                 entry->pNext = 0;
             }
             ++entry;

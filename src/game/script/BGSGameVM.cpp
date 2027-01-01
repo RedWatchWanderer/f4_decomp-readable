@@ -6780,7 +6780,7 @@ struct BSTScatterTableEntry {
 
 struct EntryObject {
     long refCount;
-    uint64_t unk08;
+    uint64_t sType;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -6805,7 +6805,7 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTab
                     if (_InterlockedDecrement(&object->refCount) == 0)
                     {
                         BSScript_BoundScript_ClearProperties(object);
-                        BSFixedString_dtor((RefSlot*)&object->unk08);
+                        BSFixedString_dtor((RefSlot*)&object->sType);
                         MemoryManager::Instance().Deallocate(object, false);
                     }
                 }
@@ -7162,8 +7162,8 @@ void BSTScatterTableBase_KillTable_TerminalFragments(EntryTable* table, EntryCal
 namespace ns_BSTScatterTableBase_KillTable_BSScript_ErrorLogger {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -7184,9 +7184,9 @@ void BSTScatterTableBase_KillTable_BSScript_ErrorLogger(BSTScatterTableBase* con
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
@@ -8462,11 +8462,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -8477,9 +8477,9 @@ void* BSTObjectArena_ctor_Object(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11325,14 +11325,14 @@ struct Type;
 struct Type
 {
 	char pad00[0x25];
-	unsigned char u25;
+	unsigned char bResetGame;
 };
 
 extern Type* appMain;
 
 void ExitToMainMenuCallback_operator_call()
 {
-	appMain->u25 = 1;
+	appMain->bResetGame = 1;
 }
 }   // namespace ns_ExitToMainMenuCallback_operator_call
 

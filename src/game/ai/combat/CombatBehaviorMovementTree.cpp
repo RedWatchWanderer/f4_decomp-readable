@@ -2333,7 +2333,7 @@ struct CombatBehaviorThread {
 
 struct CombatBehaviorTreeNodeObject1 {
     uint8_t unk00[0x28];
-    float unk28;
+    float Data1;
 };
 
 extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget(CombatBehaviorTreeNodeObject1* self, CombatBehaviorThread* apThread)
@@ -2344,7 +2344,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget(Co
     apThread->Stack_uiSize = ebx;
     uint8_t* rbx = reinterpret_cast<uint8_t*>(apThread->Stack_pBuffer) + eax;
     if (rbx != nullptr) {
-        CombatBehaviorIdle_ctor(rbx, self->unk28);
+        CombatBehaviorIdle_ctor(rbx, self->Data1);
         CombatBehaviorTrackTarget_ctor(rbx + 8, FLT_MAX, true);
     }
     CombatBehaviorMovementIdle_Enter(reinterpret_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition);

@@ -2729,7 +2729,7 @@ struct Object
 struct BSGeometry
 {
     uint8_t pad0[0x138];
-    NiObject* m138; // +0x138
+    NiObject* spProperties_1; // +0x138
 };
 
 struct NiObject
@@ -2758,11 +2758,11 @@ int BSDismember_lambda_d67a0c70_operator_call(Object* apArg1, BSGeometry* apGeom
     StackObj20 tmp2;
     void* pextra = NiObjectNET_GetOrCreateExtraData_lambda_fef31736(apGeometry, BSDismember_BSShaderDismembermentExtraData_sTag, &tmp);
     BSDismember_BSShaderDismembermentExtraData_AddHitData(pextra, apArg1->arHitData);
-    void* value6 = apGeometry->m138;
-    if (apGeometry->m138 != 0)
+    void* value6 = apGeometry->spProperties_1;
+    if (apGeometry->spProperties_1 != 0)
     {
-        void* pprop = apGeometry->m138;
-        void* rtti = apGeometry->m138->GetRTTI();
+        void* pprop = apGeometry->spProperties_1;
+        void* rtti = apGeometry->spProperties_1->GetRTTI();
         if (rtti == BSLightingShaderProperty_ms_RTTI)
         {
             tmp2.abMeatCollar = apArg1->abMeatCollar;

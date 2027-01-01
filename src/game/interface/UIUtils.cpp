@@ -1206,7 +1206,7 @@ struct UIUtils_GetSPECIALActorValueInfoByFormID_Struct {
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" void* UIUtils_GetSPECIALActorValueInfoByFormID(uint32_t auiActorValueFormID)
@@ -1221,7 +1221,7 @@ extern "C" void* UIUtils_GetSPECIALActorValueInfoByFormID(uint32_t auiActorValue
         }
 
         UIUtils_GetSPECIALActorValueInfoByFormID_Struct* item = reinterpret_cast<UIUtils_GetSPECIALActorValueInfoByFormID_Struct*>(array[i]);
-        if (item->unk14 == auiActorValueFormID) {
+        if (item->iFormID == auiActorValueFormID) {
             idx = i;
         }
 
@@ -1561,7 +1561,7 @@ struct Task {
 
 struct BGSInventoryList {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* DataA;
     uint8_t unk60[0x18];
     void* RWLock;
 };
@@ -1591,7 +1591,7 @@ bool PlayerHasWeapons(void* apWorkbenchRef)
     {
         void* listener = &context->RWLock;
         BSReadWriteLock_LockForRead(listener);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&context->unk58, &query);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&context->DataA, &query);
         if (listener)
             BSReadWriteLock_UnlockRead(listener);
     }
@@ -2006,7 +2006,7 @@ struct BGSInventoryItem_Stack
 struct Object10
 {
     uint8_t pad0[0xb18];
-    void* mb18;
+    void* pObjectArray_351;
 };
 
 struct Object11
@@ -2052,7 +2052,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                     void* hoist0 = apArg1->apItem->m0->spStackData->spExtra;
                     unsigned char canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, apArg1->apItem->m0->pObject, hoist0);
                     Object10* result6 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-                    unsigned char isNullMod = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->mb18);
+                    unsigned char isNullMod = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->pObjectArray_351);
                     if ((busable != 0 && canBeUsedOnForm != 0) && isNullMod == 0)
                     {
                         apArg1->bretVal->m0 = 1;
@@ -3318,8 +3318,8 @@ template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::GetAt(
 namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_char {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -3340,9 +3340,9 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_char(BSTScatterTableBase* con
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedStringCS_dtor(pentry);
             }
             ++pentry;

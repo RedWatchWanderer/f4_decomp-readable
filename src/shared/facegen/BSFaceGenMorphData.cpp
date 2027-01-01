@@ -85,7 +85,7 @@ struct BSFaceGenMorphDataHead
 struct Object2
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pfData;
 };
 
 struct Object3
@@ -117,7 +117,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
             Object2* entry = (Object2*)(*(void**)((uint8_t*)apThis->pWrinkleWeightData + index));
             if (entry != 0)
             {
-                void* block = entry->m8;
+                void* block = entry->pfData;
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     void* savedBlock = block;
@@ -125,7 +125,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
                     block = savedBlock;
                 }
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
-                entry->m8 = 0;
+                entry->pfData = 0;
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

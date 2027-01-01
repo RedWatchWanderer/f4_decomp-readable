@@ -975,7 +975,7 @@ struct BGSReverbParameters {
 
 struct Holder {
     uint8_t unk0[0x78];
-    BGSReverbParameters* m_78;
+    BGSReverbParameters* pReverbType;
 };
 
 extern "C" {
@@ -990,7 +990,7 @@ uint32_t __fastcall TESAudio_QCurrentReverbClass() {
     BGSReverbParameters* p = pReverbOverride;
     if (!p) {
         Holder* h = pCurrentSpace;
-        if (!h || (p = h->m_78) == nullptr) {
+        if (!h || (p = h->pReverbType) == nullptr) {
             p = BGSAudio_QDefaultReverb();
         }
     }
@@ -11983,7 +11983,7 @@ struct BSTArray
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    Object3* pPtr; // +0x0
 };
 
 struct Object3
@@ -12008,11 +12008,11 @@ void BSTArray_Clear_TESAudio(BSTArray* apArg1, unsigned char abFreeMemory)
             void* value6;
             do
             {
-                value6 = cur->m0;
-                if (cur->m0 != 0)
+                value6 = cur->pPtr;
+                if (cur->pPtr != 0)
                 {
-                    void* value5 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
+                    void* value5 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->m0) == 0)
                     {
                         MemoryManager::Instance().Deallocate(value5, false);
                     }
@@ -13516,13 +13516,13 @@ struct TargetStruct
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t HeapArray_iSize;
     uint32_t unk14;
 };
 
 extern "C" bool BSTPriorityQueue_Peek_TESAudio(TargetStruct* self, SnapshotEntry* arElement)
 {
-    if (self->unk10 == 0)
+    if (self->HeapArray_iSize == 0)
     {
         return false;
     }
@@ -13543,13 +13543,13 @@ struct TargetStruct
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t HeapArray_iSize;
     uint32_t unk14;
 };
 
 extern "C" bool BSTBinaryHeap_PeekImpl_TESAudio(TargetStruct* self, SnapshotEntry* arElement)
 {
-    if (self->unk10 == 0)
+    if (self->HeapArray_iSize == 0)
     {
         return false;
     }

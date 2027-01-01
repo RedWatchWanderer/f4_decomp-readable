@@ -706,13 +706,13 @@ struct TESQuest
     virtual void GetChild();
     virtual void* QConditions();
     uint8_t pad8[0x30];
-    unsigned char m38; // +0x38
+    unsigned char InstanceDataA; // +0x38
     uint8_t pad39[0xaf];
-    unsigned char me8; // +0xe8
+    unsigned char cSWFFile; // +0xe8
     uint8_t pade9[0x17];
-    unsigned char m100; // +0x100
+    unsigned char m_listStages; // +0x100
     uint8_t pad101[0x17];
-    unsigned char m118; // +0x118
+    unsigned char m_listObjectives; // +0x118
     uint8_t pad119[0x1f];
     void* StageTable_pTableA; // +0x138
     int StageTable_uiSize; // +0x140
@@ -726,7 +726,7 @@ struct TESQuest
     int ObjectiveTable_uiAvail; // +0x168
     int ObjectiveTable_uiLastFree; // +0x16c
     uint8_t pad170[0x28];
-    unsigned char m198; // +0x198
+    unsigned char StoryManagerConditions; // +0x198
     uint8_t pad199[0x10f];
     Object2* pTextGlobalA; // +0x2a8
     uint8_t pad2b0[0x18];
@@ -765,15 +765,15 @@ void TESQuest_ClearData(TESQuest* apArg1)
 {
     void* result = apArg1->QConditions();
     TESCondition_ClearAllConditionItems(result);
-    TESCondition_ClearAllConditionItems(&apArg1->m198);
-    ClearArray_TESQuestStage_BSTArrayHeapAllocator(&apArg1->m100, 1);
+    TESCondition_ClearAllConditionItems(&apArg1->StoryManagerConditions);
+    ClearArray_TESQuestStage_BSTArrayHeapAllocator(&apArg1->m_listStages, 1);
     if (apArg1->StageTable_pTableA != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
     {
         BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(apArg1->StageTable_pTableA, apArg1->StageTable_uiSize);
         apArg1->StageTable_uiAvail = apArg1->StageTable_uiSize;
         apArg1->StageTable_uiLastFree = apArg1->StageTable_uiSize - 1;
     }
-    ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(&apArg1->m118, 1);
+    ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(&apArg1->m_listObjectives, 1);
     if (apArg1->ObjectiveTable_pTableA != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
     {
         BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(apArg1->ObjectiveTable_pTableA, apArg1->ObjectiveTable_uiSize);
@@ -804,7 +804,7 @@ void TESQuest_ClearData(TESQuest* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->me8, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->cSWFFile, BSFixedString_QEmptyString_empty);
     void* value22 = apArg1->pStartEventData;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -814,7 +814,7 @@ void TESQuest_ClearData(TESQuest* apArg1)
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value22, 0);
     apArg1->pStartEventData = 0;
-    ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(&apArg1->m38, 1);
+    ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(&apArg1->InstanceDataA, 1);
 }
 }   // namespace ns_TESQuest_ClearData
 

@@ -4278,11 +4278,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -4293,9 +4293,9 @@ void* BSTObjectArena_ctor_BSResourceAssetLoader(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4761,7 +4761,7 @@ struct WeightedClipData
     void* ulIdentifier; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char AnimationFilename; // +0x10
     uint8_t pad11[0x7];
     float fPlaybackSpeed; // +0x18
     float fWeight; // +0x1c
@@ -4778,7 +4778,7 @@ void* AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier(WeightedClipDa
 {
     apArg1->ulIdentifier = arulIdentifier.ulIdentifier;
     BSFixedString_ctor_char(&apArg1->m8, apClipGeneratorName);
-    BSFixedString_ctor_char(&apArg1->m10, apAnimationFilename);
+    BSFixedString_ctor_char(&apArg1->AnimationFilename, apAnimationFilename);
     apArg1->fPlaybackSpeed = afPlaybackSpeed;
     apArg1->fWeight = afWeight;
     apArg1->bMirroredAnimation = abMirrored;
@@ -5587,7 +5587,7 @@ struct Trailer
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t m_transitions;
 };
 
 class hkbBehaviorGraph;
@@ -5668,7 +5668,7 @@ bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbCon
         Trailer* ptransitions = item->m_transitions;
         void* pstateGenerator = item->m_generator;
         if (ptransitions)
-            hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, &ptransitions->unk10);
+            hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, &ptransitions->m_transitions);
         if (pstateGenerator)
         {
             CapView* capView = (CapView*)&arNodesToRecurse->allocator.capacity;
@@ -5697,7 +5697,7 @@ bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbCon
     Trailer* tail = arStateMachine->m_wildcardTransitions;
     void* pending = 0;
     if (tail)
-        pending = &tail->unk10;
+        pending = &tail->m_transitions;
     if (pending)
         hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, pending);
     return true;

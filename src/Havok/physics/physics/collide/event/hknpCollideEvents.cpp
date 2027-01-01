@@ -84,14 +84,14 @@ extern "C" void* hkOstream_operator_shl_uint(void* self, uint32_t value);
 
 struct hknpManifoldStatusEvent {
     uint8_t unk00[8];
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_bodyIds_0;
+    uint32_t m_bodyIds_1;
 };
 
 extern "C" void* hknpManifoldStatusEvent_printCommand(hknpManifoldStatusEvent* self, hknpWorld* world, void* out)
 {
-    uint32_t v0c = self->unk0c;
-    uint32_t v08 = self->unk08;
+    uint32_t v0c = self->m_bodyIds_1;
+    uint32_t v08 = self->m_bodyIds_0;
     void* rbx = hknpManifoldStatusEvent_getStatusAsString(self);
     void* r = hkOstream_operator_shl_char_2(out, "hknpManifoldStatusEvent ");
     r = hkOstream_operator_shl_char_2(r, static_cast<const char*>(rbx));

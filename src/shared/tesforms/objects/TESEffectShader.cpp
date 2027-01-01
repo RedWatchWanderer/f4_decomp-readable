@@ -785,7 +785,7 @@ struct BSEffectShaderData {
 
 struct ChildObject {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* m_kName;
     uint8_t unk18[0x110];
     NiAVObject** items;
     uint16_t unk130;
@@ -893,7 +893,7 @@ checkFlag:
         {
             if (apEffectShaderData->pNodeFilterFunction != 0)
             {
-                if (apEffectShaderData->pNodeFilterFunction(&pnode->unk10))
+                if (apEffectShaderData->pNodeFilterFunction(&pnode->m_kName))
                     goto done;
             }
         }
@@ -1926,7 +1926,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spBlockOutTexture;
 };
 
 
@@ -1935,7 +1935,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
     RefObject* self = rcx;
     RefObject* other = apTex;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spBlockOutTexture;
 
     if (current_ptr == other)
     {
@@ -1947,7 +1947,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spBlockOutTexture = other;
 
     if (current_ptr != nullptr)
     {

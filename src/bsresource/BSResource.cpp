@@ -1111,7 +1111,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSources;
 
 struct Traverser {
     uint8_t unk00[8];
-    uint8_t unk08[8];
+    uint8_t SD2Writer[8];
     void* pPrefixSkip;
     void* rTable;
 };
@@ -1125,7 +1125,7 @@ extern "C" void BSResource_RegisterPrefix_Traverser_ProcessName(Traverser* self,
     void* r = BSResource_SkipPrefix_RemapTable(apNameText, self->pPrefixSkip, self->rTable);
     LocalID id;
     BSResource_ID_ctor_char_BSResourceID(&id, static_cast<const char*>(r));
-    BSResource_SDirectory2_Register(self->unk08, &id, apNameText, arSource);
+    BSResource_SDirectory2_Register(self->SD2Writer, &id, apNameText, arSource);
     void* base = BSTSingletonSDMBase_pinstanceS_EventSources;
     void* args[3];
     args[0] = apNameText;

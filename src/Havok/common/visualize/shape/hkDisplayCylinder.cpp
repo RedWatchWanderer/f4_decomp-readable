@@ -80,7 +80,7 @@ struct hkDisplayCylinder;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -124,7 +124,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkDisplayCylinder_buildGeometry(hkDisplayCylinder* apArg1)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkGeometry* result2 = result->m58->blockAlloc(0x30);
+    hkGeometry* result2 = result->m_heap->blockAlloc(0x30);
     hkGeometry* value3;
     if (result2 != 0)
     {

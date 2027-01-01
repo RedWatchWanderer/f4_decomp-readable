@@ -34,11 +34,11 @@ struct BGSMaterialType {
     uint8_t unk08[0x12];
     uint8_t cFormType;
     uint8_t unk1b[0x5];
-    uint64_t unk20;
+    uint64_t BreakableFXModel;
     uint8_t unk28[0x28];
     uint64_t pParentType;
     uint64_t pHavokImpactDataSet;
-    uint8_t unk60[0x8];
+    uint8_t MaterialName[0x8];
     uint32_t uiMaterialID;
     uint32_t MaterialColor_r;
     uint32_t MaterialColor_g;
@@ -51,10 +51,10 @@ extern "C" BGSMaterialType* BGSMaterialType_ctor(BGSMaterialType* self)
 {
     TESForm_ctor(self);
     self->vtable = &BGSMaterialType_vftable;
-    TESModel_ctor(&self->unk20);
+    TESModel_ctor(&self->BreakableFXModel);
     self->pParentType = 0;
     self->pHavokImpactDataSet = 0;
-    BSFixedString_ctor(&self->unk60);
+    BSFixedString_ctor(&self->MaterialName);
     self->uiMaterialID = 0;
     self->MaterialColor_r = NiColor_WHITE;
     self->MaterialColor_g = NiColor_WHITE_g;
@@ -783,7 +783,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
+    unsigned char MaterialName; // +0x60
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -800,7 +800,7 @@ bool BGSMaterialType_GetMaterialName(void* auiMaterialCRC, void* arMaterialName)
     void* value4;
     if (result != 0)
     {
-        value4 = &result->m60;
+        value4 = &result->MaterialName;
     }
     else
     {

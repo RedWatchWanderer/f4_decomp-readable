@@ -186,7 +186,7 @@ struct Object2;
 struct Object
 {
     int8_t pad0[0x8];
-    void* __restrict m8; // +0x8
+    void* __restrict pElements; // +0x8
 };
 
 struct Object2
@@ -201,10 +201,10 @@ extern "C" __declspec(dllimport) void __stdcall ResetEvent(void*);
 
 void BSThreadStagesManager_ResetThreadStages()
 {
-    auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[uiThreadStageIndex]))
+    auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->pElements;
+    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->pElements)[uiThreadStageIndex]))
     {
-        auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
+        auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->pElements;
         Object2* sub = (Object2*)((t3)[uiThreadStageIndex]);
         for (uint32_t cur = 0; cur < sub->m8; ++cur)
         {

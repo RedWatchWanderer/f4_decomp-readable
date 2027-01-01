@@ -4426,7 +4426,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -4439,7 +4439,7 @@ void* BSTObjectArena_ctor_Data(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4457,7 +4457,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -4470,7 +4470,7 @@ void* BSTObjectArena_ctor_ModelDB(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4488,7 +4488,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -4501,7 +4501,7 @@ void* BSTObjectArena_ctor_CDXInfoKey(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4558,8 +4558,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -4567,8 +4567,8 @@ void* BSResource_Entry_ctor_Data(void* apArg1, const BSResource::ID& arNameID)
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -5449,7 +5449,7 @@ struct BGSCombinedCellGeometryDB_CDX {
     uint32_t unk08;         // 0x08
     uint32_t unk0c;         // 0x0c
     uint32_t RWLock_uiLock;         // 0x10
-    uint32_t unk14;         // 0x14
+    uint32_t Pg;         // 0x14
     void* volatile Tr_pFPol; // 0x18
     void* volatile Tr_pRoot; // 0x20
     void* Tr_uiRootPageIndex;          // 0x28
@@ -5465,7 +5465,7 @@ void* ConstructCombinedCellGeometryView(BGSCombinedCellGeometryDB_CDX* self)
 
     self->vtable = &BGSCombinedCellGeometryDB_CDX_vftable;
     void* made = BSReadWriteLock_ctor(&self->unk0c);
-    void* store = &self->unk14;
+    void* store = &self->Pg;
     void* observed = *(observed_ptr*)made;
     (void)observed;
     BSBTreeFile_MemoryPager_ctor(store, 1, 0x1000);
@@ -5704,7 +5704,7 @@ struct TextureIDs {
     uint8_t unk00[0xc];
     uint8_t unk0c[0xc];
     uint8_t unk18[0xc];
-    uint8_t unk24[0xc];
+    uint8_t EmptyID[0xc];
 };
 
 extern "C" TextureIDs* BSTextureDB_TextureIDs_ctor(TextureIDs* self)
@@ -5712,7 +5712,7 @@ extern "C" TextureIDs* BSTextureDB_TextureIDs_ctor(TextureIDs* self)
     BSResource_ID_ctor_char_BSResourceID(self, ".dds");
     BSResource_ID_ctor_char_BSResourceID(self->unk0c, ".ddx");
     BSResource_ID_ctor_char_BSResourceID(self->unk18, ".btx");
-    BSResource_ID_ctor_char_BSResourceID(self->unk24, "");
+    BSResource_ID_ctor_char_BSResourceID(self->EmptyID, "");
     return self;
 }
 }   // namespace ns_BSTextureDB_TextureIDs_ctor
@@ -12856,7 +12856,7 @@ extern uint32_t BSPrecomputedVisibility_BSVisDB_VisID_uiExt;
 // Stand-in (Q5 flagged until include/ has the class).
 struct LocalRt {
     uint32_t f00;        // +0x00
-    uint32_t f04;        // +0x04
+    uint32_t DDSID_uiExt;        // +0x04
 };
 
 extern LocalRt* BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
@@ -12865,7 +12865,7 @@ int BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(int aExt)
 {
     int r = 8;
     LocalRt* t = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    if (aExt == (int)t->f04) {
+    if (aExt == (int)t->DDSID_uiExt) {
         return r - 5;
     }
     if (aExt == (int)BSMaterialDB_MaterialIDBGSM_uiExt) {

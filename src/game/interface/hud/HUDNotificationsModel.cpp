@@ -476,8 +476,8 @@ struct HUDNotificationsModel {
 struct Sub {
     uint8_t unk00[0x30];
     uint8_t unk30[0x18];
-    uint64_t unk48;
-    uint8_t unk50;
+    uint64_t WaitTime_EndTime;
+    uint8_t WaitTime_IsActive;
 };
 
 extern "C" void HUDNotificationsModel_UpdateNotificationVignette(HUDNotificationsModel* self)
@@ -486,7 +486,7 @@ extern "C" void HUDNotificationsModel_UpdateNotificationVignette(HUDNotification
     BSFixedString_ctor_2(buf, self->NotificationsA_pBuffer + 0x30);
     Sub* sub = reinterpret_cast<Sub*>(self->NotificationsA_pBuffer);
     bool waitTimeComplete;
-    if (sub->unk50 != 0 && appTimer_uiLastTime >= sub->unk48) {
+    if (sub->WaitTime_IsActive != 0 && appTimer_uiLastTime >= sub->WaitTime_EndTime) {
         waitTimeComplete = true;
     } else {
         waitTimeComplete = false;

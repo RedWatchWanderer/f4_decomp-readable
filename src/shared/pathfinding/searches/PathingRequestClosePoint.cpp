@@ -103,7 +103,7 @@ extern "C" void* PathingRequestClosePoint_vftable;
 struct Cls {
     uint8_t unk00[0x140];
     void* spValidGoalFunc;
-    uint8_t unk148[0x30];
+    uint8_t MinDistLoc[0x30];
     float fMinDistance;
     float fMaxDistance;
     uint8_t bPreferredTrisOnly;
@@ -121,7 +121,7 @@ extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    BSPathingLocation_ctor_2(&self->unk148, &other->unk148);
+    BSPathingLocation_ctor_2(&self->MinDistLoc, &other->MinDistLoc);
     self->fMinDistance = other->fMinDistance;
     self->fMaxDistance = other->fMaxDistance;
     self->bPreferredTrisOnly = other->bPreferredTrisOnly;

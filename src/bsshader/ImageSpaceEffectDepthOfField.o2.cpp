@@ -28,7 +28,7 @@ struct ImageSpaceEffectDepthOfField
     void* mb0;
     void* pEffectOn_m_pBase;
     uint8_t padc0[0x8];
-    unsigned char mc8;
+    unsigned char MaskBuffer;
     uint8_t padc9[0x9f];
     unsigned char UseFog;
 };
@@ -158,7 +158,7 @@ void ImageSpaceEffectDepthOfField_dtor(ImageSpaceEffectDepthOfField* apArg1)
         ImageSpaceTexture_dtor(cur);
         --cur2;
     } while ((cur2) >= 0);
-    ImageSpaceTexture_dtor(&apArg1->mc8);
+    ImageSpaceTexture_dtor(&apArg1->MaskBuffer);
     void* value13 = apArg1->pEffectOn_m_pBase;
     apArg1->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
     NiFree_NiMemoryDefines(value13);
@@ -294,10 +294,10 @@ struct Object3;
 struct ImageSpaceEffectDepthOfField
 {
     uint8_t pad0[0x48];
-    Object2* m48;
+    Object2* pTextures_m_pBase;
     uint8_t pad50[0x2];
-    uint16_t m52;
-    uint16_t m54;
+    uint16_t pTextures_m_usSize;
+    uint16_t pTextures_m_usESize;
     uint8_t pad56[0x62];
     Object3* mb8;
     uint8_t padb9[0xf];
@@ -336,124 +336,124 @@ void ImageSpaceEffectDepthOfField_BorrowTextures(ImageSpaceEffectDepthOfField* p
     uint16_t index1 = 2;
     uint16_t next1 = (uint16_t)(index1 + 1);
     uint16_t minus1 = (uint16_t)-1;
-    if (index1 >= value->m52)
+    if (index1 >= value->pTextures_m_usSize)
     {
-        value->m52 = next1;
+        value->pTextures_m_usSize = next1;
         if (tex1 != 0)
         {
-            value->m54++;
+            value->pTextures_m_usESize++;
         }
     }
     else
     {
-        Object2* obj = value->m48;
+        Object2* obj = value->pTextures_m_pBase;
         if (tex1 != 0)
         {
             if (obj->m10 == 0)
             {
-                value->m54++;
+                value->pTextures_m_usESize++;
             }
         }
         else if (obj->m10 != 0)
         {
-            value->m54 = (uint16_t)(value->m54 + minus1);
+            value->pTextures_m_usESize = (uint16_t)(value->pTextures_m_usESize + minus1);
         }
     }
-    (&value->m48->m10)[0] = tex1;
+    (&value->pTextures_m_pBase->m10)[0] = tex1;
     ImageSpaceTexture* tex2 = (ImageSpaceTexture*)((uint8_t*)value + 0x118);
     ImageSpaceTexture_SetTextureRenderTarget(tex2, 0x44);
     uint16_t index2 = 4;
-    if (next1 >= value->m52)
+    if (next1 >= value->pTextures_m_usSize)
     {
-        value->m52 = index2;
+        value->pTextures_m_usSize = index2;
         if (tex2 != 0)
         {
-            value->m54++;
+            value->pTextures_m_usESize++;
         }
     }
     else
     {
-        Object2* obj = value->m48;
+        Object2* obj = value->pTextures_m_pBase;
         if (tex2 != 0)
         {
             if (obj->m18 == 0)
             {
-                value->m54++;
+                value->pTextures_m_usESize++;
             }
         }
         else if (obj->m18 != 0)
         {
-            value->m54 = (uint16_t)(value->m54 + minus1);
+            value->pTextures_m_usESize = (uint16_t)(value->pTextures_m_usESize + minus1);
         }
     }
-    (&value->m48->m18)[0] = tex2;
+    (&value->pTextures_m_pBase->m18)[0] = tex2;
     uint16_t index3 = 5;
     if (value->mb8->m3 != 0)
     {
         ImageSpaceEffectDepthOfField* tex3 = (ImageSpaceEffectDepthOfField*)((uint8_t*)value + 0xc8);
-        if (index3 >= value->m52)
+        if (index3 >= value->pTextures_m_usSize)
         {
-            value->m52 = 6;
+            value->pTextures_m_usSize = 6;
             if (tex3 != 0)
             {
-                value->m54++;
+                value->pTextures_m_usESize++;
             }
         }
         else
         {
-            Object2* obj = value->m48;
+            Object2* obj = value->pTextures_m_pBase;
             if (tex3 != 0)
             {
                 if (obj->m28 == 0)
                 {
-                    value->m54++;
+                    value->pTextures_m_usESize++;
                 }
             }
             else if (obj->m28 != 0)
             {
-                value->m54 = (uint16_t)(value->m54 + minus1);
+                value->pTextures_m_usESize = (uint16_t)(value->pTextures_m_usESize + minus1);
             }
         }
-        (&value->m48->m28)[0] = tex3;
+        (&value->pTextures_m_pBase->m28)[0] = tex3;
     }
     else
     {
-        if (index3 >= value->m52)
+        if (index3 >= value->pTextures_m_usSize)
         {
-            value->m52 = 6;
+            value->pTextures_m_usSize = 6;
         }
-        else if (value->m48->m28 != 0)
+        else if (value->pTextures_m_pBase->m28 != 0)
         {
-            value->m54 = (uint16_t)(value->m54 + minus1);
+            value->pTextures_m_usESize = (uint16_t)(value->pTextures_m_usESize + minus1);
         }
-        (&value->m48->m28)[0] = 0;
+        (&value->pTextures_m_pBase->m28)[0] = 0;
     }
     ImageSpaceTexture* tex4 = (ImageSpaceTexture*)((uint8_t*)value + 0x140);
     ImageSpaceTexture_SetTextureDepthBuffer(tex4, 1);
-    if (index2 >= value->m52)
+    if (index2 >= value->pTextures_m_usSize)
     {
-        value->m52 = index3;
+        value->pTextures_m_usSize = index3;
         if (tex4 != 0)
         {
-            value->m54++;
+            value->pTextures_m_usESize++;
         }
     }
     else
     {
-        Object2* obj = value->m48;
+        Object2* obj = value->pTextures_m_pBase;
         if (tex4 != 0)
         {
             if (obj->m20 == 0)
             {
-                value->m54++;
+                value->pTextures_m_usESize++;
             }
         }
         else if (obj->m20 != 0)
         {
-            value->m54 = (uint16_t)(value->m54 + minus1);
+            value->pTextures_m_usESize = (uint16_t)(value->pTextures_m_usESize + minus1);
         }
     }
-    (&value->m48->m20)[0] = tex4;
+    (&value->pTextures_m_pBase->m20)[0] = tex4;
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_BorrowTextures
 

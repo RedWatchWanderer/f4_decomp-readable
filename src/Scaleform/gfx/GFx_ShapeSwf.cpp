@@ -1964,7 +1964,7 @@ struct LoadProcess
 struct LoadTaskData
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 pPathAllocator;
 };
 
 struct Scaleform_GFx_ShapeSwfReader
@@ -1988,7 +1988,7 @@ unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Lo
 	Scaleform_GFx_ShapeSwfReader reader;
 	LoadTaskData* p382 = p->pLoadData;
 	reader.Shape = auiArg0;
-	unsigned __int64 u302 = p382->u30;
+	unsigned __int64 u302 = p382->pPathAllocator;
 	reader.FillStyles_Data_Data = 0;
 	reader.FillStyles_Data_Size = 0;
 	reader.FillStyles_Data_Policy = 0;

@@ -7349,7 +7349,7 @@ struct Object2;
 struct PAFinder
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char SearchNamesA; // +0x8
     uint8_t pad9[0x17];
     unsigned int SearchNamesA_iSize; // +0x20
     uint8_t pad24[0x4];
@@ -7387,7 +7387,7 @@ PAFinder* PAFinder_ctor(PAFinder* apArg1, void* arSearchName, void* arOutDisplay
 {
     StackObj20 tmp;
     apArg1->m0 = PAFinder_vftable;
-    Object2* sub = (Object2*)&apArg1->m8;
+    Object2* sub = (Object2*)&apArg1->SearchNamesA;
     sub->pScrapHeap = 0;
     sub->pBuffer = 0;
     sub->uiAllocSize = 0;

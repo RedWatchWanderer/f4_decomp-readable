@@ -64,7 +64,7 @@ struct BSScrapNavmeshInfoPath
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
+    unsigned char Doors; // +0x20
 };
 
 struct Object2
@@ -93,7 +93,7 @@ void* BSScrapNavmeshInfoPath_ctor(BSScrapNavmeshInfoPath* apArg1)
     apArg1->Infos_pBuffer = 0;
     apArg1->Infos_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m18);
-    Object2* sub = (Object2*)&apArg1->m20;
+    Object2* sub = (Object2*)&apArg1->Doors;
     sub->m0 = 0;
     sub->m8 = 0;
     sub->m10 = 0;
@@ -186,8 +186,8 @@ struct BSPathing
     uint8_t pad19[0xf];
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
-    unsigned char m30; // +0x30
-    __forceinline BSPathing(const BSPathing& rhs_) : m0(rhs_.m0), m8(rhs_.m8), m18(rhs_.m18), m28(rhs_.m28), m30(rhs_.m30) { memcpy(pad9, rhs_.pad9, sizeof(pad9)); memcpy(pad19, rhs_.pad19, sizeof(pad19)); memcpy(pad29, rhs_.pad29, sizeof(pad29)); }
+    unsigned char ExpiredNavmeshLock; // +0x30
+    __forceinline BSPathing(const BSPathing& rhs_) : m0(rhs_.m0), m8(rhs_.m8), m18(rhs_.m18), m28(rhs_.m28), ExpiredNavmeshLock(rhs_.ExpiredNavmeshLock) { memcpy(pad9, rhs_.pad9, sizeof(pad9)); memcpy(pad19, rhs_.pad19, sizeof(pad19)); memcpy(pad29, rhs_.pad29, sizeof(pad29)); }
     BSPathing() {}
 };
 
@@ -195,8 +195,8 @@ struct Object2
 {
     void* m0; // +0x0
     int m8; // +0x8
-    int mc; // +0xc
-    Object2(const Object2& rhs_) { m0 = rhs_.m0; m8 = rhs_.m8; mc = rhs_.mc; }
+    int fMaxDistBelow; // +0xc
+    Object2(const Object2& rhs_) { m0 = rhs_.m0; m8 = rhs_.m8; fMaxDistBelow = rhs_.fMaxDistBelow; }
     Object2() {}
 };
 
@@ -237,10 +237,10 @@ BSPathing* BSPathing_ctor(BSPathing* apArg1)
       Object2* sub = (Object2*)hoist0;
       sub->m8 = 0x43340000;
       sub->m0 = FindTriangleForLocationFilterCheckDeltaZ_vftable;
-      sub->mc = 0x42800000;
+      sub->fMaxDistBelow = 0x42800000;
     }
     ((Array*)&apArg1->m18)->Array::Array();
-    ((Lock*)&apArg1->m30)->Lock::Lock();
+    ((Lock*)&apArg1->ExpiredNavmeshLock)->Lock::Lock();
     return apArg1;
 }
 }   // namespace ns_BSPathing_ctor
@@ -909,12 +909,12 @@ struct BSPathing
 struct Object2
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    BSNavmesh* m0; // +0x0
+    BSNavmesh* pPtr; // +0x0
 };
 
 struct BSNavmesh
@@ -941,16 +941,16 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
         {
             Object2* sub = (Object2*)&ExpiredNavmeshArray_pBuffer;
             Object3* value7 = (Object3*)ExpiredNavmeshArray_pBuffer;
-            if (sub->m10 != 0)
+            if (sub->iSize != 0)
             {
                 Object3* cur = (Object3*)ExpiredNavmeshArray_pBuffer;
-                unsigned __int64 cur2 = (unsigned int)sub->m10;
+                unsigned __int64 cur2 = (unsigned int)sub->iSize;
                 do
                 {
-                    if (cur->m0 != 0)
+                    if (cur->pPtr != 0)
                     {
-                        BSNavmesh* value6 = cur->m0;
-                        if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
+                        BSNavmesh* value6 = cur->pPtr;
+                        if (_InterlockedDecrement((long*)&cur->pPtr->uiRefCount) == 0)
                         {
                             value6->vf0(1);
                         }
@@ -961,7 +961,7 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
                 value7 = cur;
             }
             BSTArrayHeapAllocator_Deallocate(sub);
-            sub->m10 = 0;
+            sub->iSize = 0;
             value8 = value7;
             value9 = sub;
         }
@@ -3406,7 +3406,7 @@ struct PathSmootherRayCastBuildNodesForLargeZDelta
     uint8_t pad8[0x1];
     unsigned char EdgeFunctor; // +0x9
     uint8_t pada[0x6];
-    unsigned char m10; // +0x10
+    unsigned char ucTraversalFlags; // +0x10
     uint8_t pad11[0x4f];
     void* FilterAdapter; // +0x60
 };
@@ -3424,7 +3424,7 @@ PathSmootherRayCastBuildNodesForLargeZDelta* PathSmootherRayCastBuildNodesForLar
 {
     apArg1->m0 = PathSmootherRayCastBuildNodesForLargeZDelta_vftable;
     apArg1->EdgeFunctor = arParams.ucTraversalFlags;
-    PathSmootherAddNodeForLargeZDeltaFunctor_ctor(&apArg1->m10, arOutNodes, arStartEdge, arEndEdge, arUnitDelta, afRadius, afHeight, abCanFloat);
+    PathSmootherAddNodeForLargeZDeltaFunctor_ctor(&apArg1->ucTraversalFlags, arOutNodes, arStartEdge, arEndEdge, arUnitDelta, afRadius, afHeight, abCanFloat);
     apArg1->FilterAdapter = arFilter;
     return apArg1;
 }

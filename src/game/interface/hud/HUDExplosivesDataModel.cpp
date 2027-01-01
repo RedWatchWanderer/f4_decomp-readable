@@ -138,7 +138,7 @@ extern "C" void* HUDExplosivesDataModel_vftable;
 struct HUDExplosivesDataModel {
     void* vftable;
     uint8_t unk08[0x30];
-    uint8_t unk38[0x8];
+    uint8_t ValidHUDModes[0x8];
 };
 
 extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
@@ -146,7 +146,7 @@ extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
     self->vftable = &HUDExplosivesDataModel_vftable;
     BSTValueEventSource_ExplosiveIndicatorResultEvent_ctor(&self->unk08);
     void* r = nsHUDModes_QExplosiveIndicatorsModesA();
-    HUDModes_ctor(&self->unk38, r);
+    HUDModes_ctor(&self->ValidHUDModes, r);
     void* ev = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
     if (ev == nullptr) {
         ev = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);

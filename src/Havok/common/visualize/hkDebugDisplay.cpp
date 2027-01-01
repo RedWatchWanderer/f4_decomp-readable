@@ -1218,7 +1218,7 @@ struct hkQsTransformf;
 struct hkQsTransformf
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_rotation; // +0x10
 };
 
 void hkVector4f_setRotatedDir_hkQuaternionf(void*, void*, void*);
@@ -1230,7 +1230,7 @@ void hkDebugDisplay_displayRayModelSpace(hkDebugDisplay* apArg1, hkQsTransformf*
     unsigned char startWorld[16];
     unsigned char directionWorld[16];
     hkVector4f_setTransformedPos_hkQsTransformf(startWorld, worldFromModel, start, direction);
-    hkVector4f_setRotatedDir_hkQuaternionf(directionWorld, &worldFromModel->m10, direction);
+    hkVector4f_setRotatedDir_hkQuaternionf(directionWorld, &worldFromModel->m_rotation, direction);
     hkDebugDisplay_displayRay(apArg1, startWorld, directionWorld, color, id, tag);
 }
 }   // namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf

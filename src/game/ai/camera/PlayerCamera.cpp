@@ -2467,7 +2467,7 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x2a];
-    unsigned char m2a;
+    unsigned char bFreezeTime;
 };
 
 extern "C" Object4* appMain;
@@ -2511,10 +2511,10 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
     }
     if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == mf8 && abFreezeTime)
     {
-        appMain->m2a = 1;
+        appMain->bFreezeTime = 1;
         return;
     }
-    appMain->m2a = 0;
+    appMain->bFreezeTime = 0;
 }
 }   // namespace ns_PlayerCamera_ToggleFreeCameraMode
 
@@ -4529,13 +4529,13 @@ struct PlayerCamera {
     uint8_t unk30[0x34];
     int hCameraTarget_iBits;
     uint8_t unk68[0x80];
-    void* unk_e8;
+    void* CameraStatesA_1;
 };
 
 extern "C" void PlayerCamera_StopAutoVanityMode(PlayerCamera* self)
 {
     void* rax = self->spCurrentState_pPtr;
-    if (rax != nullptr && rax == self->unk_e8) {
+    if (rax != nullptr && rax == self->CameraStatesA_1) {
         if (Actor_IsOnMount(pPlayer)) {
             void* out;
             void* p = Actor_GetMountHandle(pPlayer, &out);

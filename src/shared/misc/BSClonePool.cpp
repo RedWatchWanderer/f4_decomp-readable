@@ -1573,8 +1573,8 @@ extern "C" void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void* s
 struct ClonePool {
     volatile long uiRefCount;
     uint8_t unk04[4];
-    uint8_t unk08[0x18];
-    uint8_t unk20[0x18];
+    uint8_t AvailableClones[0x18];
+    uint8_t UsedClones[0x18];
     void* spBaseObject;
 };
 
@@ -1596,8 +1596,8 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->unk20);
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->unk08);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->UsedClones);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->AvailableClones);
     MemoryManager::Instance().Deallocate(self, false);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release

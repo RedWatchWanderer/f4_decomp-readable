@@ -7312,7 +7312,7 @@ struct Object3
 {
     int m0;
     uint8_t pad4[0x4];
-    void* m8;
+    void* m_payload;
 };
 
 extern "C" void hkArrayUtil_reserveMore(void*, hkArrayBase_hkbEventProperty*, int);
@@ -7361,7 +7361,7 @@ void hkArrayBase_hkbEventProperty_pushBack(hkArrayBase_hkbEventProperty* apArg1,
     if (value7 != 0)
     {
         int id = t->m_id;
-        (&value7->m8)[0] = 0;
+        (&value7->m_payload)[0] = 0;
         (&value7->m0)[0] = id;
         void* value5 = t->m_payload;
         if (t->m_payload != 0)
@@ -7370,11 +7370,11 @@ void hkArrayBase_hkbEventProperty_pushBack(hkArrayBase_hkbEventProperty* apArg1,
             HkAddReference(t->m_payload);
             value5 = payload;
         }
-        if (value7->m8 != 0)
+        if (value7->m_payload != 0)
         {
-            HkRemoveReference(value7->m8);
+            HkRemoveReference(value7->m_payload);
         }
-        value7->m8 = value5;
+        value7->m_payload = value5;
     }
     ++apArg1->m_size;
 }

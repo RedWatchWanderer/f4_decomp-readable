@@ -2393,9 +2393,9 @@ struct NavMesh;
 struct OperationRecord
 {
     uint8_t pad0[0x70];
-    NavMesh* m70; // +0x70
+    NavMesh* spNavmeshToInject; // +0x70
     uint8_t pad78[0x18];
-    unsigned char m90; // +0x90
+    unsigned char spObstaclesA; // +0x90
     uint8_t pad91[0x17];
     unsigned char ma8; // +0xa8
 };
@@ -2413,11 +2413,11 @@ void* BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(void*)
 void* DynamicNavmesh_OperationRecord_scalar_deleting_dtor(OperationRecord* apArg1, int apArg2)
 {
     BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&apArg1->ma8);
-    BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&apArg1->m90);
-    if (apArg1->m70 != 0)
+    BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&apArg1->spObstaclesA);
+    if (apArg1->spNavmeshToInject != 0)
     {
-        NavMesh* value3 = apArg1->m70;
-        if (_InterlockedDecrement((long*)&apArg1->m70->uiRefCount) == 0)
+        NavMesh* value3 = apArg1->spNavmeshToInject;
+        if (_InterlockedDecrement((long*)&apArg1->spNavmeshToInject->uiRefCount) == 0)
         {
             value3->vf0(1);
         }
@@ -3133,7 +3133,7 @@ struct BSTScatterTableBase {
 
 struct Node {
     uint8_t unk00[8];
-    void* unk08;
+    void* pNext;
 };
 
 extern "C" uint32_t BSTScatterTableBase_ClearImpl_ushort(BSTScatterTableBase* self, uint8_t abFreeMemory)
@@ -3141,9 +3141,9 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_ushort(BSTScatterTableBase* se
     Node* node = static_cast<Node*>(self->pTable);
     if (node != nullptr) {
         for (uint32_t count = self->uiSize; count-- != 0;) {
-            if (node->unk08 != nullptr) {
+            if (node->pNext != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(node, reinterpret_cast<uint8_t*>(node) + 2);
-                node->unk08 = nullptr;
+                node->pNext = nullptr;
             }
             node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
         }

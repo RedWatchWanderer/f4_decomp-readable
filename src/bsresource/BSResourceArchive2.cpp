@@ -1840,7 +1840,7 @@ struct Cursor
     uint32_t uiPosA[16];
     uint32_t uiDepth;
     uint32_t unk144;
-    uint64_t unk148;
+    uint64_t E;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
@@ -1877,7 +1877,7 @@ bool BSResource_SDirectory2_Exists(Cursor* arCursor, void* arID)
             uint32_t level = treeDepth - 1;
             TreeEntry* entry;
             if (arCursor->GetEntry(level, entry))
-                BSResource_Archive2_Index_Entry_operator_assign(&arCursor->unk148, entry);
+                BSResource_Archive2_Index_Entry_operator_assign(&arCursor->E, entry);
         }
     }
     return bresult;
@@ -2042,7 +2042,7 @@ struct Stream {
     virtual void unk20() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual int unk38(int8_t* success, int count, uint64_t value, uint64_t* outValue) = 0;
+    virtual int DoReadAt(int8_t* success, int count, uint64_t value, uint64_t* outValue) = 0;
     uint32_t unk08Data;
     uint8_t state;
 };
@@ -2072,7 +2072,7 @@ int BSResourceArchive2_lambda_09e90382_operator_call(Context* context)
     if (inner->state & 1)
         result = 8;
     else
-        result = inner->unk38(&success, 1, value, &nread);
+        result = inner->DoReadAt(&success, 1, value, &nread);
     context->__this->CurrentRelativeOffset += success + 1;
     return result;
 }
@@ -2089,7 +2089,7 @@ struct Stream
     virtual void unk20() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual uint32_t unk38(uint32_t* value, int count, uint64_t offset, uint64_t* resultCount) = 0;
+    virtual uint32_t DoReadAt(uint32_t* value, int count, uint64_t offset, uint64_t* resultCount) = 0;
     uint32_t unk08Value;
     uint8_t flags;
 };
@@ -2124,7 +2124,7 @@ uint32_t BSResourceArchive2_lambda_3026cdb7_operator_call(Context* context)
     if (sub->flags & 1)
         eresult = 8;
     else
-        eresult = sub->unk38(value, 4, offset, &resultCount);
+        eresult = sub->DoReadAt(value, 4, offset, &resultCount);
 
     context->__this->CurrentRelativeOffset += 4;
     context->__this->CompressedSize -= context->__this->CurrentRelativeOffset;
@@ -3250,11 +3250,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3265,9 +3265,9 @@ void* BSTObjectArena_ctor_Archive2(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;

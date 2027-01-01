@@ -3239,8 +3239,8 @@ int CombatPathingSearchPolicyStandard_SaveGame(void* member, void* key);
 
 struct CombatPathRequestGeneric {
     BSTSmartPointer_CombatPathingRequest spRequest;      // +0x00
-    uint8_t unk_08[0x18];        // +0x08
-    uint8_t unk_20[0x10];        // +0x20
+    uint8_t GoalData[0x18];        // +0x08
+    uint8_t SearchData[0x10];        // +0x20
 };
 
 struct PathingStreamSaveGame {
@@ -3283,8 +3283,8 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(CombatPathReq
 
         PathingStreamSaveGame_dtor(&scope);
     }
-    CombatPathingGoalPolicyRetreat_SaveGame(&owner->unk_08, apSaveGameBuffer);
-    CombatPathingSearchPolicyStandard_SaveGame(&owner->unk_20, apSaveGameBuffer);
+    CombatPathingGoalPolicyRetreat_SaveGame(&owner->GoalData, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(&owner->SearchData, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee
 
@@ -4332,21 +4332,21 @@ extern "C" void CombatBehaviorThread_Ascend(void* self);
 
 struct Cls {
     uint8_t unk00[0x138];
-    void* f138;
+    void* pCurrentNode;
     uint8_t unk140[0x8];
     uint32_t f148;
 };
 
 extern "C" void CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorUnaryExpression(Cls* self, Cls* apThread)
 {
-    void* pcurrentNode = apThread->f138;
+    void* pcurrentNode = apThread->pCurrentNode;
     void* result = CombatBehaviorController_GetCurrentCombatState(self);
     bool ok = reinterpret_cast<bool(__fastcall*)(void*)>(
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x28))(result);
     if (ok) {
         apThread->f148 = 1;
     }
-    if (pcurrentNode == apThread->f138) {
+    if (pcurrentNode == apThread->pCurrentNode) {
         CombatBehaviorThread_Ascend(apThread);
     }
 }

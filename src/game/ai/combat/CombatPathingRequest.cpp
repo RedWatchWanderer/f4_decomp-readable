@@ -4022,7 +4022,7 @@ struct Object
 
 struct Object2
 {
-    CombatNavmeshSearch* m0; // +0x0
+    CombatNavmeshSearch* pSearch; // +0x0
     void* __restrict m8; // +0x8
     int m10; // +0x10
     unsigned char m14; // +0x14
@@ -4066,7 +4066,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
     CombatNavmeshSearch_ctor(apArg1);
     apArg1->pSearch = 0;
     Object2* sub = (Object2*)&apArg1->m1f8;
-    sub->m0 = 0;
+    sub->pSearch = 0;
     sub->m8 = 0;
     sub->m10 = 0x10000;
     sub->m14 = 0;
@@ -4092,7 +4092,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
         apArg1->Goal_Location_z = value8;
     }
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
-    auto t1 = sub->m0->spRequest;
+    auto t1 = sub->pSearch->spRequest;
     float result4 = CombatTunnelPathController_CalculateTunnelCost(t1);
     sub->bTunneled = 0;
     (*(float*)&sub->m18) = result4;
@@ -4641,7 +4641,7 @@ struct Object2;
 struct CombatPathingRequestMultiGoal
 {
     uint8_t pad0[0x168];
-    unsigned char m168; // +0x168
+    unsigned char GoalArray; // +0x168
     uint8_t pad169[0x17];
     void* GoalLocationArray_pBuffer; // +0x180
     uint8_t pad188[0x8];
@@ -4670,7 +4670,7 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
     }
     BSTArrayBase_dtor(&apArg1->GoalLocationArray_iSize);
     BSTArrayHeapAllocator_dtor(&apArg1->GoalLocationArray_pBuffer);
-    Object2* sub = (Object2*)&apArg1->m168;
+    Object2* sub = (Object2*)&apArg1->GoalArray;
     void* value12 = sub->pBuffer;
     if (sub->pBuffer != 0)
     {

@@ -27,7 +27,7 @@ struct hkbModifierGenerator
     uint8_t pad8[0x28];
     __int64 m_userData;
     uint8_t pad38[0x18];
-    unsigned char m50;
+    unsigned char m_partitionInfo;
     uint8_t pad51[0x27];
     void* m_syncInfo;
     uint8_t pad80[0x8];
@@ -59,7 +59,7 @@ void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, hkbMod
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_MODIFIER_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m_syncInfo = 0;
     apArg1->m0 = hkbModifierGenerator_vftable;
     if (modifier != 0)

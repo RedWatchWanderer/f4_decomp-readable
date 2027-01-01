@@ -1136,7 +1136,7 @@ struct Entry {
 
 struct Owner {
     uint8_t unk00[0x50];
-    Entry* unk50;
+    Entry* pCollisionRoot;
     uint8_t unk58[0x08];
     uint32_t unk60;
     uint32_t unk64;
@@ -1164,7 +1164,7 @@ void TESObjectREFR_lambda_4d9bb533_operator_call(lambda_4d9bb533* context, Entry
     Entry* pbody = bhkNPCollisionObject_GetBody(arColObj);
 
     owner = reinterpret_cast<Owner*>(context->arHavokSaveData);
-    if (arColObj == owner->unk50)
+    if (arColObj == owner->pCollisionRoot)
         owner->flags70 |= 2;
 
     if (pbody->flags40 & 8) {
@@ -13286,7 +13286,7 @@ struct TESContainer {
 struct Elem {
     uint32_t unk00;
     uint8_t unk04[4];
-    void* unk08;
+    void* pObj;
 };
 
 struct Outer {
@@ -13306,7 +13306,7 @@ extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_c493f158(TESConta
             if (elem != nullptr) {
                 uint32_t edx = elem->unk00;
                 void* rcx = arFunc->ritem;
-                void* rax = elem->unk08;
+                void* rax = elem->pObj;
                 *static_cast<void**>(rcx) = rax;
                 void* rax2 = *reinterpret_cast<void**>(static_cast<uint8_t*>(rcx) + 8);
                 if (rax2 != nullptr) {
@@ -17384,7 +17384,7 @@ struct GetKeywordItemCountFunctor {
     void* pOutObjectsA;               // 0x00
     void* pBaseKeywords;                 // 0x08
     void* pKeyword;                 // 0x10
-    char field18[8];            // 0x18
+    char pCurrObject[8];            // 0x18
     uint32_t uiCount;             // 0x20
     char pad24[4];
     uint8_t bEquippedOnly;           // 0x28
@@ -17415,7 +17415,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(G
                 {
                     arFunctor->uiCount += pstack->uiCount;
                     if (arFunctor->pOutObjectsA)
-                        AddUnique_TESForm_BSScrapArrayAllocator(arFunctor->pOutObjectsA, arFunctor->field18);
+                        AddUnique_TESForm_BSScrapArrayAllocator(arFunctor->pOutObjectsA, arFunctor->pCurrObject);
                 }
             }
             pstack = pstack->spNextStack;
@@ -17957,7 +17957,7 @@ struct Blob2
 	unsigned int u0;
 	unsigned int u4;
 	unsigned int u8;
-	unsigned int uc;
+	unsigned int m_fZ;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
@@ -17974,7 +17974,7 @@ void BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
 	u142->u4 = aData->m_fX;
 	u142->u8 = aData->m_fY;
 	unsigned int v2 = aData->m_fZ;
-	u142->uc = v2;
+	u142->m_fZ = v2;
 	iBufferPosition = v0;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion

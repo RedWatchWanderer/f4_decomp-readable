@@ -3360,7 +3360,7 @@ struct EventHandler {
 };
 
 struct RefCount {
-    volatile long unk00;
+    volatile long OwningThread;
     volatile long refCount;
 };
 
@@ -3379,7 +3379,7 @@ extern "C" void PowerArmor_EventHandler_RemoveListener(EventHandler* self)
         long val = rc->refCount;
         long next = val - 1;
         if (next == 0) {
-            rc->unk00 = next;
+            rc->OwningThread = next;
             _mm_mfence();
             _InterlockedCompareExchange(&rc->refCount, next, val);
         } else {

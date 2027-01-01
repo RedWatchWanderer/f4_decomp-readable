@@ -13330,7 +13330,7 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_bool {
 
 struct Item {
     void* unk00;
-    void* unk08;
+    void* uiValue;
 };
 
 struct StackFrame {
@@ -13381,7 +13381,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
     {
         Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
         if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::BOOL)
-            p2 = item->unk08 != 0;
+            p2 = item->uiValue != 0;
         else
             p2 = false;
     }
@@ -15164,7 +15164,7 @@ struct Element {
     union {
         void* pointer;
         float number;
-    } unk08;
+    } uiValue;
 };
 
 struct StackFrame {
@@ -15221,7 +15221,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
     if (arStackFrame->uiSize > 1) {
         Element* second = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame), 1, uipageHint));
         if (BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(second)) == BSScript::TypeInfo_RawType::BOOL) {
-            p2 = second->unk08.pointer != 0;
+            p2 = second->uiValue.pointer != 0;
         } else {
             p2 = false;
         }
@@ -15232,7 +15232,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
     float p3;
     if (arStackFrame->uiSize > 2) {
         Element* third = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame), 2, uipageHint));
-        p3 = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == BSScript::TypeInfo_RawType::FLOAT ? third->unk08.number : 0.0f;
+        p3 = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == BSScript::TypeInfo_RawType::FLOAT ? third->uiValue.number : 0.0f;
     } else {
         p3 = 0.0f;
     }

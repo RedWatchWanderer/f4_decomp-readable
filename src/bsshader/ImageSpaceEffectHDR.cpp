@@ -21,14 +21,14 @@ struct ImageSpaceEffectHDR {
     void* vtable;
     uint8_t bIsActive;
     uint8_t unk09[0x37];
-    uint8_t unk40[0x10];
+    uint8_t pTextures[0x10];
 };
 
 extern "C" ImageSpaceEffectHDR* ImageSpaceEffectHDR_ctor(ImageSpaceEffectHDR* self)
 {
     ImageSpaceEffect_ctor(self);
     self->vtable = &ImageSpaceEffectHDR_vftable;
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->unk40, 3);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->pTextures, 3);
     self->bIsActive = (bHDRinCS_uValue_str == 0) ? 1 : 0;
     return self;
 }

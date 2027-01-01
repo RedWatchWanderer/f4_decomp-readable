@@ -6480,7 +6480,7 @@ struct BSTArray
 
 struct Object2
 {
-    BSScript_BoundScript* m0; // +0x0
+    BSScript_BoundScript* pPtr; // +0x0
 };
 
 struct BSScript_BoundScript
@@ -6509,11 +6509,11 @@ void BSTArray_Clear_BSScript_BoundScript(BSTArray* apArg1, unsigned char abFreeM
             void* value10;
             do
             {
-                value10 = cur->m0;
-                if (cur->m0 != 0)
+                value10 = cur->pPtr;
+                if (cur->pPtr != 0)
                 {
-                    BSScript_BoundScript* value5 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
+                    BSScript_BoundScript* value5 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->uiRefCount) == 0)
                     {
                         BSScript_BoundScript_ClearProperties(value5);
                         BSFixedString_dtor(&value5->sType);

@@ -334,14 +334,14 @@ struct BSFile {
     void* vtable;
     uint8_t unk08[0x190];
     PageCache* spPageCache;
-    uint8_t unk_1a0[0x10];
+    uint8_t PathID[0x10];
 };
 
 extern "C" void BSFile_dtor(BSFile* self)
 {
     self->vtable = &BSFile_vftable;
     BSFile_Close(self);
-    BSSystemFileStreamer_ID_dtor(&self->unk_1a0);
+    BSSystemFileStreamer_ID_dtor(&self->PathID);
     PageCache* rbx = self->spPageCache;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {

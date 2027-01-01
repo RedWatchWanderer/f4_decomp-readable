@@ -4941,7 +4941,7 @@ struct Handler {
 
 struct Big {
     uint8_t pad[0x100];
-    void* field100;
+    void* spExtraList;
 };
 
 struct Ctx {
@@ -4986,7 +4986,7 @@ int FUN_0x(BSTArray_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16* arr,
             if (p2 != p1) {
                 uint32_t v = *(uint32_t*)h->hthis;
                 Big* big = (Big*)p1;
-                ExtraDataList_RemoveLinkedRefChild(big->field100, &v, rec);
+                ExtraDataList_RemoveLinkedRefChild(big->spExtraList, &v, rec);
             }
         }
     }

@@ -339,7 +339,7 @@ struct TextureManagerLocks
     uint64_t ImageLock_cs_OwningThread;
     uint64_t ImageLock_cs_LockSemaphore;
     uint64_t ImageLock_cs_SpinCount;
-    uint64_t unk40;
+    uint64_t TextureMutex;
     uint64_t unk48;
     uint64_t TextureMutex_pHandlers;
     uint64_t unk58;
@@ -358,7 +358,7 @@ void* Scaleform_Render_TextureManagerLocks_ctor(TextureManagerLocks* object, voi
     object->RefCount = 1;
     object->vtable = &Scaleform_Render_TextureManagerLocks_vftable;
     Scaleform_Lock_ctor(&object->ImageLock_cs_DebugInfo, 0);
-    Scaleform_Mutex_ctor(&object->unk40, 1, 0);
+    Scaleform_Mutex_ctor(&object->TextureMutex, 1, 0);
     Scaleform_WaitCondition_ctor(&object->TextureInitWC);
     return object;
 }
@@ -6097,7 +6097,7 @@ struct TextureManager
     virtual void processInitTextures();
     uint8_t pad8[0x40];
     TextureManagerLocks* pLocks; // +0x48
-    unsigned char m50; // +0x50
+    unsigned char ImageUpdates; // +0x50
 };
 
 struct TextureManagerLocks
@@ -6116,7 +6116,7 @@ void Scaleform_Render_TextureManager_ProcessQueues(TextureManager* apArg1)
     Scaleform_Mutex_DoLock(&apArg1->pLocks->m40);
     apArg1->processTextureKillList();
     apArg1->processInitTextures();
-    Scaleform_Render_ImageUpdateQueue_ProcessUpdates(&apArg1->m50, apArg1);
+    Scaleform_Render_ImageUpdateQueue_ProcessUpdates(&apArg1->ImageUpdates, apArg1);
     Scaleform_Mutex_Unlock(&value->m40);
 }
 }   // namespace ns_Scaleform_Render_TextureManager_ProcessQueues

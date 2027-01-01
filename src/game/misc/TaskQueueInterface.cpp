@@ -7575,8 +7575,8 @@ struct NiRefObject
 
 struct Object2
 {
-    NiRefObject* m0;
-    void* m8;
+    NiRefObject* Item;
+    void* pNext;
 };
 
 struct Object
@@ -7599,11 +7599,11 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
     {
         for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            if (pTable->m8 != zero)
+            if (pTable->pNext != zero)
             {
                 BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
-                NiRefObject* value = pTable->m0;
-                pTable->m8 = zero;
+                NiRefObject* value = pTable->Item;
+                pTable->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);

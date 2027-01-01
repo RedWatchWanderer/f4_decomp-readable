@@ -6343,7 +6343,7 @@ template void BSTEventSource<SpellAttack::Event>::UnregisterSink(BSTEventSink<Sp
 struct TargetStruct
 {
     uint8_t unk00[0x20];
-    uint8_t unk20;
+    uint8_t bHeldStateActive;
     uint8_t unk21[0x51];
 };
 
@@ -6351,11 +6351,11 @@ extern "C" void AttackBlockHandler_UpdateHeldStateActive(TargetStruct* self)
 {
     if (self->unk21[0x51] == 0 && self->unk21[0x52] == 0)
     {
-        self->unk20 = 0;
+        self->bHeldStateActive = 0;
     }
     else
     {
-        self->unk20 = 1;
+        self->bHeldStateActive = 1;
     }
 }
 

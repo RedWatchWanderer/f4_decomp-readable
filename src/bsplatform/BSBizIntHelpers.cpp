@@ -516,7 +516,7 @@ extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void
 
 struct BSBizIntEventManager {
     uint8_t unk00[0x38];
-    uint8_t unk38[0x38];
+    uint8_t sPersistentUuid[0x38];
     uint8_t unk70[0x14];
     uint8_t bDidInitialDauEvent;
 };
@@ -525,7 +525,7 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(BS
 {
     self->bDidInitialDauEvent = 0;
     BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, "", 0);
-    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self->unk38, "", 0);
+    BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self->sPersistentUuid, "", 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self->unk70, "", 0);
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut

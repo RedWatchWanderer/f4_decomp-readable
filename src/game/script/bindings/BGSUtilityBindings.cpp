@@ -3878,7 +3878,7 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFi
 
 struct Item {
     void* unk00;
-    void* unk08;
+    void* uiValue;
 };
 
 struct StackFrame {
@@ -3929,7 +3929,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
     {
         Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
         if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::BOOL)
-            flag = item->unk08 != 0;
+            flag = item->uiValue != 0;
         else
             flag = false;
     }

@@ -168,13 +168,13 @@ extern "C" {
 struct TESActorBase_SetAutoCalc_Object
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x4d];
 };
 
 extern "C" void TESActorBase_SetAutoCalc(TESActorBase_SetAutoCalc_Object* self, uint8_t rdx)
 {
-    if (self->unk1a == 0x2d)
+    if (self->cFormType == 0x2d)
     {
         TESActorBase_SetAutoCalc_Object* arg_rcx = (TESActorBase_SetAutoCalc_Object*)((uint8_t*)self + 0x68);
         int32_t arg_rdx = rdx;

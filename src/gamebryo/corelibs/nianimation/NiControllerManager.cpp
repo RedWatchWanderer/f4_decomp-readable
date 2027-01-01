@@ -299,7 +299,7 @@ struct NiControllerManager;
 struct NiControllerManager
 {
     uint8_t pad0[0x48];
-    unsigned char m48; // +0x48
+    unsigned char m_kSequenceArray; // +0x48
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -317,7 +317,7 @@ void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* kStream)
 {
     NiTimeController_LinkObject(apArg1, kStream);
     int result2 = NiStream_GetNumberOfLinkIDs(kStream);
-    NiTArray_SetSize_NiControllerSequence(&apArg1->m48, result2);
+    NiTArray_SetSize_NiControllerSequence(&apArg1->m_kSequenceArray, result2);
     unsigned __int64 value9 = result2;
     if (result2 != 0)
     {
@@ -3188,9 +3188,9 @@ struct RefCounted {
 
 struct Inner {
     uint8_t unk00[0x18];
-    uint32_t unk18;
+    uint32_t m_uiArraySize;
     uint8_t unk1c[4];
-    uint8_t* unk20;
+    uint8_t* m_pkInterpArray;
     uint8_t unk28[0x40];
     uint32_t unk68;
 };
@@ -3217,10 +3217,10 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
             }
             if (!skip) {
                 Inner* inner = reinterpret_cast<Inner*>(rbx);
-                uint32_t count = inner->unk18;
+                uint32_t count = inner->m_uiArraySize;
                 uint32_t i = 0;
                 if (count != 0) {
-                    uint8_t* rax = inner->unk20;
+                    uint8_t* rax = inner->m_pkInterpArray;
                     do {
                         void* pint = *reinterpret_cast<void**>(rax);
                         if (pint != nullptr) {
@@ -4246,7 +4246,7 @@ struct NiTSet
 
 struct Object2
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiPointer_NiControllerSequence
@@ -4274,20 +4274,20 @@ void NiTSet_Add(NiTSet* apArg1, NiPointer_NiControllerSequence* element)
     Object2* value4 = (Object2*)((int8_t*)apArg1->m_pBase + ((unsigned __int64)(unsigned int)apArg1->m_uiUsed) * 8);
     auto t1 = apArg1->m_uiUsed;
     apArg1->m_uiUsed = t1 + 1;
-    if ((void*)value4->m0 != element->m_pObject)
+    if ((void*)value4->m_pObject != element->m_pObject)
     {
         void* value7 = (&element->m_pObject)[0];
 
-        NiRefObject* value8 = value4->m0;
+        NiRefObject* value8 = value4->m_pObject;
         if (element->m_pObject != 0)
         {
-            void* value5 = value4->m0;
+            void* value5 = value4->m_pObject;
             void* value6 = element->m_pObject;
             _InterlockedIncrement((long*)&element->m_pObject->m_uiRefCount);
             value7 = value6;
             value8 = (NiRefObject*)value5;
         }
-        value4->m0 = (NiRefObject*)value7;
+        value4->m_pObject = (NiRefObject*)value7;
         if (0 != value8)
         {
             unsigned long count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);

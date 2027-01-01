@@ -483,7 +483,7 @@ struct BGSChargenUtils
 struct Global
 {
     uint8_t unknown000[0x349c];
-    uint32_t field349c;
+    uint32_t uiPresetPreloadingPivot;
 };
 
 extern "C" Global* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
@@ -505,7 +505,7 @@ void BGSChargenUtils::CopyFromCharacterPreset(uint32_t auiIndex)
 
     uiLastCharacterPreset = auiIndex;
     bNeedsFullUpdate = (uint8_t)result;
-    BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->field349c = auiIndex;
+    BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->uiPresetPreloadingPivot = auiIndex;
 }
 }   // namespace ns_BGSChargenUtils_CopyFromCharacterPreset
 
@@ -1738,7 +1738,7 @@ struct BSTArray_BGSTextureSet_ptr
 
 struct Object4
 {
-    int m0; // +0x0
+    int iSize; // +0x0
 };
 
 unsigned char BGSHeadPart_GetMustHeadPartBeUnique(int);
@@ -1788,9 +1788,9 @@ void BGSChargenUtils::RandomizeHead()
         if (mustHeadPartBeUnique != 0)
         {
             int value13;
-            if (cur2->m0 != 0)
+            if (cur2->iSize != 0)
             {
-                value13 = BSRandom_UnsignedInt_uint_2(0, cur2->m0);
+                value13 = BSRandom_UnsignedInt_uint_2(0, cur2->iSize);
             }
             else
             {
@@ -5409,7 +5409,7 @@ struct Object
     uint64_t unkc40, unkc48, unkc50, unkc58, unkc60, unkc68, unkc70, unkc78;
     uint64_t unkc80, unkc88, unkc90, unkc98, unkca0, unkca8, unkcb0, unkcb8;
     uint64_t unkcc0, unkcc8, unkcd0, unkcd8, unkce0, unkce8, unkcf0, unkcf8;
-    TintEntries* unkD00;
+    TintEntries* pTintingData;
 };
 
 struct TESNPC
@@ -5477,7 +5477,7 @@ float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEnt
                 {
                     TESNPC* target = pTargetNPC;
                     if (Actor_GetNPC(pPlayer) == target)
-                        pentries = pPlayer->unkD00;
+                        pentries = pPlayer->pTintingData;
                     else
                         pentries = target->pTintingData;
                 }
@@ -10092,7 +10092,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -10105,7 +10105,7 @@ void* BSTObjectArena_ctor_NiTexture(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -10119,8 +10119,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -10128,8 +10128,8 @@ void* BSResource_Entry_ctor_NiPointer_NiTexture_BSTextureDB(void* apArg1, const 
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }

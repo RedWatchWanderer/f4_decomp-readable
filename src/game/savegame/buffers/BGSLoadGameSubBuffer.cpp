@@ -523,23 +523,23 @@ struct BSTHashMap_TESForm_BGSLoadGameSubBuffer_BSTDefau_85e4
     uint32_t unk0C;   // 0C
     uint32_t unk10;   // 10
     uint32_t unk14;   // 14
-    void* unk18;   // 18
+    void* QueuedSubBuffers_0_pTerminator;   // 18
     uint8_t pad20[0x8];
-    uint64_t unk28;   // 28
+    uint64_t QueuedSubBuffers_0_pTable;   // 28
     uint8_t pad30[0xc];
     uint32_t unk3C;   // 3C
     uint32_t unk40;   // 40
-    uint32_t unk44;   // 44
-    void* unk48;   // 48
+    uint32_t QueuedSubBuffers_1_uiLastFree;   // 44
+    void* QueuedSubBuffers_1_pTerminator;   // 48
     uint8_t pad50[0x8];
-    uint64_t unk58;   // 58
+    uint64_t QueuedSubBuffers_1_pTable;   // 58
     uint8_t pad60[0xc];
     uint32_t unk6C;   // 6C
     uint32_t unk70;   // 70
-    uint32_t unk74;   // 74
-    void* unk78;   // 78
+    uint32_t QueuedSubBuffers_2_uiLastFree;   // 74
+    void* QueuedSubBuffers_2_pTerminator;   // 78
     uint8_t pad80[0x8];
-    uint64_t unk88;   // 88
+    uint64_t QueuedSubBuffers_2_pTable;   // 88
 };
 
 class BGSSaveLoadQueuedSubBufferMap
@@ -555,18 +555,18 @@ BGSSaveLoadQueuedSubBufferMap::BGSSaveLoadQueuedSubBufferMap()
     QueuedSubBuffers.unk0C = 0;
     QueuedSubBuffers.unk10 = 0;
     QueuedSubBuffers.unk14 = 0;
-    QueuedSubBuffers.unk18 = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
-    QueuedSubBuffers.unk28 = 0;
+    QueuedSubBuffers.QueuedSubBuffers_0_pTerminator = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.QueuedSubBuffers_0_pTable = 0;
     QueuedSubBuffers.unk3C = 0;
     QueuedSubBuffers.unk40 = 0;
-    (&QueuedSubBuffers.unk44)[0] = 0;
-    QueuedSubBuffers.unk48 = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
-    QueuedSubBuffers.unk58 = 0;
+    (&QueuedSubBuffers.QueuedSubBuffers_1_uiLastFree)[0] = 0;
+    QueuedSubBuffers.QueuedSubBuffers_1_pTerminator = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.QueuedSubBuffers_1_pTable = 0;
     QueuedSubBuffers.unk6C = 0;
     QueuedSubBuffers.unk70 = 0;
-    QueuedSubBuffers.unk74 = 0;
-    (&QueuedSubBuffers.unk78)[0] = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
-    QueuedSubBuffers.unk88 = 0;
+    QueuedSubBuffers.QueuedSubBuffers_2_uiLastFree = 0;
+    (&QueuedSubBuffers.QueuedSubBuffers_2_pTerminator)[0] = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.QueuedSubBuffers_2_pTable = 0;
 }
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_ctor
 

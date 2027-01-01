@@ -752,7 +752,7 @@ struct NiNode {
     uint64_t m_uFlags;
     uint64_t uiUserData;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t m_kChildren;
     NiAVObject** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;
     uint16_t m_kChildren_m_usSize;
@@ -784,7 +784,7 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* pkChild, NiAVObject** aspAV
             NiAVObject_DetachParent(child);
 
             NiPointerConv_141b98ba0 removed;
-            NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->unk120, &removed.m_pObject, index);
+            NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->m_kChildren, &removed.m_pObject, index);
             if (removed && _InterlockedDecrement(&removed->m_uiRefCount) == 0)
                 removed->DeleteThis();
 

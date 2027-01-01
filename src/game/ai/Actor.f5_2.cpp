@@ -134,9 +134,9 @@ public:
 };
 struct PlayerControlState_Actor_CanRun {
     uint8_t unk000[0xb48];
-    int32_t unkb48;
+    int32_t GrabSpringA_iSize;
     uint32_t unkb4c, unkb50, unkb54, unkb58, unkb5c;
-    float unkb60;
+    float fGrabObjectWeight;
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -162,7 +162,7 @@ bool Actor::CanRun() const
 
     if (bretVal)
     {
-        if ((IsOverEncumbered() && foverEncumberedRunAllowed == 0.0f) || (this == TESObjectREFR_pPlayerRefr && pPlayer->unkb48 != 0 && fZKeyHeavyWeight_uValue_str < pPlayer->unkb60))
+        if ((IsOverEncumbered() && foverEncumberedRunAllowed == 0.0f) || (this == TESObjectREFR_pPlayerRefr && pPlayer->GrabSpringA_iSize != 0 && fZKeyHeavyWeight_uValue_str < pPlayer->fGrabObjectWeight))
             bretVal = false;
     }
     if (bretVal)

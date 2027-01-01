@@ -137,21 +137,21 @@ extern "C" void BSJobs_JobList_dtor(void* self);
 
 struct BSTaskJobber {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* pJobListA_0;
+    void* pJobListA_1;
 };
 
 extern "C" void BSTaskJobber_Shutdown(BSTaskJobber* self)
 {
     BSTaskJobber_Reset(self);
 
-    void* p1 = self->unk08;
+    void* p1 = self->pJobListA_0;
     if (p1 != nullptr) {
         BSJobs_JobList_dtor(p1);
         MemoryManager::Instance().Deallocate(p1, false);
     }
 
-    void* p2 = self->unk10;
+    void* p2 = self->pJobListA_1;
     if (p2 != nullptr) {
         BSJobs_JobList_dtor(p2);
         MemoryManager::Instance().Deallocate(p2, false);

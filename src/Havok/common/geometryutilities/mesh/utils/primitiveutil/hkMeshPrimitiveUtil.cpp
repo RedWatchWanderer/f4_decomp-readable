@@ -503,7 +503,7 @@ struct Object
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5(void*, unsigned char, void*);
+    virtual void lockSection(void*, unsigned char, void*);
     virtual void unlockSection(void*);
 };
 
@@ -512,7 +512,7 @@ void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(void*, void*);
 void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape(Object* apArg1, void* apArg2, void* apArg3)
 {
     unsigned char tmp[64];
-    apArg1->vf5(apArg2, 1, tmp);
+    apArg1->lockSection(apArg2, 1, tmp);
     hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(tmp, apArg3);
     apArg1->unlockSection(tmp);
 }

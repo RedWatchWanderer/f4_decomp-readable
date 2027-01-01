@@ -119,7 +119,7 @@ struct TESImageSpace
 {
     void* m0; // +0x0
     uint8_t pad8[0x70];
-    unsigned char m78; // +0x78
+    unsigned char LutTexture; // +0x78
     uint8_t pad79[0xf];
     NiTexture* spLutTexture; // +0x88
 };
@@ -159,7 +159,7 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
             oldLutTexture->DeleteThis();
         }
     }
-    TESTexture_dtor(&apArg1->m78);
+    TESTexture_dtor(&apArg1->LutTexture);
     TESForm_dtor(apArg1);
 }
 }   // namespace ns_TESImageSpace_dtor

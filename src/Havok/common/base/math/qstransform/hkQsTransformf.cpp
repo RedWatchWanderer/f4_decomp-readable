@@ -46,7 +46,7 @@ struct Vec4 {
 
 struct Src {
     Vec4 m_translation;
-    uint64_t unk10;
+    uint64_t m_rotation;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -66,7 +66,7 @@ void hkRotationf_set(Dst* dst, uint64_t* src);
 
 void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* dst)
 {
-    hkRotationf_set(dst, &src->unk10);
+    hkRotationf_set(dst, &src->m_rotation);
     __m128 v = *(__m128*)&src->m_translation;
     *(__m128*)&dst->m_translation = v;
 }

@@ -371,14 +371,14 @@ struct ImageSpaceManager_SetupEffects_Object {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    ImageSpaceManager_SetupEffects_Object** unk18;
+    ImageSpaceManager_SetupEffects_Object** pEffectList_m_pBase;
 };
 
 extern "C" void ImageSpaceManager_SetupEffects(ImageSpaceManager_SetupEffects_Object* self)
 {
     for (int64_t offset = 0; offset < 0x240; offset += 8) {
         ImageSpaceManager_SetupEffects_Object* peffect = *reinterpret_cast<ImageSpaceManager_SetupEffects_Object**>(
-            reinterpret_cast<uint8_t*>(self->unk18) + offset);
+            reinterpret_cast<uint8_t*>(self->pEffectList_m_pBase) + offset);
         if (peffect != nullptr) {
             ImageSpaceManager_SetupEffects_VTable* vtable = *reinterpret_cast<ImageSpaceManager_SetupEffects_VTable**>(peffect);
             vtable->unk18(peffect, self, 0);

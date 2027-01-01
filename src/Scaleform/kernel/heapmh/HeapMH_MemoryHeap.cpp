@@ -363,7 +363,7 @@ struct Scaleform_MemoryHeapMH
 struct Object3
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char RootLock;
 };
 
 struct Object4
@@ -427,26 +427,26 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
     else
     {
         value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
-        ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
+        ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->RootLock);
         grEq = Scaleform_RadixTree_FindGrEq_HeapMH((uint8_t*)Scaleform_HeapMH_GlobalRootMH + 0x48, ptr);
         sub = (Object5*)(((uintptr_t)grEq->pHeap) & 0xfffffffffffffffc);
-        ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
+        ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->RootLock);
 
         if (sub->mc0 != 0)
         {
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&sub->m98);
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
-            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->RootLock);
             Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, grEq, ptr, true);
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->RootLock);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&sub->m98);
         }
         else
         {
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
-            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->RootLock);
             Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, grEq, ptr, true);
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->RootLock);
         }
         value24 = sub;
     }

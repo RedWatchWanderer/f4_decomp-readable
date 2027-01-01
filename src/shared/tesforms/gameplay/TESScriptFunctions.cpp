@@ -13673,7 +13673,7 @@ public:
 // stand-in: the singleton at pPlayer
 struct FactionManager {
     uint8_t pad00[0xb8];
-    TESObjectCELL* m_b8;           // b8
+    TESObjectCELL* pParentCell;           // b8
 };
 
 extern FactionManager* pPlayer;
@@ -13692,7 +13692,7 @@ bool Cmd_SetPCExpelled_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (pfaction) {
         if (ivalue) {
             pfaction->SetFlag(4, true);
-            TESObjectCELL* pcell = pPlayer->m_b8;
+            TESObjectCELL* pcell = pPlayer->pParentCell;
             if (pcell) {
                 pcell->TESObjectCELL_GetOwner();
                 return true;

@@ -3708,7 +3708,7 @@ struct bhkWorld
 struct Result1
 {
 	char pad00[0x58];
-	unsigned __int64 u58;
+	unsigned __int64 m_heap;
 };
 
 struct Result3
@@ -3732,7 +3732,7 @@ void bhkWorld::ResizeClothBuffer()
 	if (u1502)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	hkMemoryRouter_alignedFree(r1->u58, u1502);
+	hkMemoryRouter_alignedFree(r1->m_heap, u1502);
 	}
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, (unsigned int)bufferSize, 0x10);

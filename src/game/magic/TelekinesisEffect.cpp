@@ -975,7 +975,7 @@ extern PlayerCharacter* pPlayer;       // the player character (modding communit
 // src: reasoned layout from this function: the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance gives (a pointer at +0x728)
 struct TelekinesisState {
     uint8_t unk000[0x728];
-    void* unk728;   // 728
+    void* pObjectArray_225;   // 728
 };
 
 // src: RTTI (.?AVTelekinesisEffect@@, an ActiveEffect); fields from this function
@@ -1002,8 +1002,8 @@ void TelekinesisEffect_Start(TelekinesisEffect* effect)
         effect->hTargetRef = *ViewCasterBase_QTelekinesisPickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &handle);
         if (TelekinesisEffect_CreateSpring(effect)) {
             TelekinesisState* state = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-            if (state->unk728) {
-                Actor_PlayASound(pPlayer, &handle, state->unk728, true);
+            if (state->pObjectArray_225) {
+                Actor_PlayASound(pPlayer, &handle, state->pObjectArray_225, true);
             }
             effect->bFirstUpdate = false;
             return;

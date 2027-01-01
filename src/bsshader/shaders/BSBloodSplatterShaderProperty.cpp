@@ -118,7 +118,7 @@ struct BloodSplatterShaderPropertyView {
     void* unk68;
     void* unk70;
     void* unk78;
-    void* unk80;                      // 80 (when set, the pass uses technique 1)
+    void* spTexture_2;                      // 80 (when set, the pass uses technique 1)
 };
 
 // src: modding community (BSShaderProperty::GetRenderPasses(geometry, renderMode, accumulator), slot 43) and RTTI.
@@ -129,7 +129,7 @@ BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property
     if (property->iLastRenderPassState != idebugPasses) {
         BSShaderProperty_RenderPassArray_Clear(&property->kRenderPassList);
         BloodSplatterRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&property->kRenderPassList, BSBloodSplatterShader_pInstance, property, geometry,
-                                                      property->unk80 != 0, false, 0, 0, 0, 0);
+                                                      property->spTexture_2 != 0, false, 0, 0, 0, 0);
         pass->eAccumulationHint = 0x13;
         property->iLastRenderPassState = idebugPasses;
     }
@@ -224,11 +224,11 @@ struct BSBloodSplatterShaderProperty {
     uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
-    void* unk70;
+    void* spTexture_0;
 };
 
 void* BSBloodSplatterShaderProperty_GetBaseTexture(BSBloodSplatterShaderProperty* self) {
-    return self->unk70;
+    return self->spTexture_0;
 }
 
 // @f4 0x142832af0  bsshader/shaders/BSBloodSplatterShaderProperty.h:32

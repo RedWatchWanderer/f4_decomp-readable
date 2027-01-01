@@ -150,7 +150,7 @@ struct hkbLookAtModifier
     char pad08[0x48];
     unsigned char m_enable;
     char pad51[0xf];
-    unsigned char m60;
+    unsigned char m_targetWS;
     char pad61[0x75];
     unsigned char m_isTargetInsideLimitCone;
     char padd7[0x9];
@@ -176,7 +176,7 @@ void* hkbLookAtModifier_ctor(hkbLookAtModifier* apArg1, hkbLookAtModifier* mod)
     (&apArg1->m_isTargetInsideLimitCone)[0] = 0;
     apArg1->m_lookAtLastTargetWS = g_vectorfConstants_2_m128_f32_0;
     (&apArg1->m_lookAtWeight)[0] = 0;
-    hkString_memCpy(&apArg1->m60, &mod->m60, 0x76);
+    hkString_memCpy(&apArg1->m_targetWS, &mod->m_targetWS, 0x76);
     return apArg1;
 }
 }   // namespace ns_hkbLookAtModifier_ctor_2

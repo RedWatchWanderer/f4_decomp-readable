@@ -5605,7 +5605,7 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     unsigned int iAllocSize; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
@@ -5645,7 +5645,7 @@ int BSTArray_BSTTuple3_unsigned_int_float_NiPoint3_BSTArrayHeapAllocator_Add(Obj
     uint64_t index = iindex;
     if (iindex != -1)
     {
-        Object3* sub = (Object3*)((uint8_t*)aValue->m0 + index * 20);
+        Object3* sub = (Object3*)((uint8_t*)aValue->pBuffer + index * 20);
         if (sub != 0)
         {
             sub->m0 = apArg1->First;

@@ -168,7 +168,7 @@ struct CombatArea {
     void* unk08;
     CombatController* pCombatController;
     TESForm* pOwner;        // 18
-    uint8_t unk20[8];   // 20
+    uint8_t UpdateTimer[8];   // 20
     uint32_t ePriority;     // 28
     uint8_t bEnabled;      // 2C
     uint8_t bActive;      // 2D
@@ -185,7 +185,7 @@ void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* apSaveGameBuffer)
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &area->ePriority, 4, 4, 0);
     CombatAreaBaseWrite(apSaveGameBuffer, area->bEnabled);
     CombatAreaBaseWrite(apSaveGameBuffer, area->bActive);
-    AITimer_SaveGame(area->unk20, apSaveGameBuffer);
+    AITimer_SaveGame(area->UpdateTimer, apSaveGameBuffer);
 }
 }   // namespace ns_CombatArea_SaveGame
 
@@ -205,7 +205,7 @@ struct CombatArea {
     void* unk08;
     CombatController* pCombatController;        // 10 (cleared on load)
     void* pOwner;        // 18 (a form)
-    uint8_t unk20[8];   // 20
+    uint8_t UpdateTimer[8];   // 20
     uint32_t ePriority;     // 28
     uint8_t bEnabled;      // 2C
     uint8_t bActive;      // 2D
@@ -227,7 +227,7 @@ void CombatArea_LoadGame(CombatArea* area, BGSLoadGameBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->ePriority, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bEnabled, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bActive, 1, 1);
-    AITimer_LoadGame(area->unk20, apLoadGameBuffer);
+    AITimer_LoadGame(area->UpdateTimer, apLoadGameBuffer);
 }
 }   // namespace ns_CombatArea_LoadGame
 
@@ -936,7 +936,7 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form,
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
-    uint8_t unk30[0xa0];  // 30
+    uint8_t Shape[0xa0];  // 30
     TESForm* pSpace;          // D0
     float fBaseRadius;          // D8
 };
@@ -948,7 +948,7 @@ void CombatArea_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer);  
 void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatArea_SaveGame(area, apSaveGameBuffer);
-    CombatMathUtilities_Save_Shape(apSaveGameBuffer, area->unk30);
+    CombatMathUtilities_Save_Shape(apSaveGameBuffer, area->Shape);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, area->pSpace, 0);
     CombatAreaWrite(apSaveGameBuffer, area->fBaseRadius);
 }
@@ -966,7 +966,7 @@ void* TESForm_GetFormByNumericID(uint32_t formID);                              
 class TESForm;
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
-    uint8_t unk30[0xa0];  // 30
+    uint8_t Shape[0xa0];  // 30
     void* pSpace;          // D0
     float fBaseRadius;          // D8
 };
@@ -978,7 +978,7 @@ void CombatArea_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* buffer);  
 void CombatAreaStandard_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatArea_LoadGame(area, apLoadGameBuffer);
-    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->unk30);
+    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->Shape);
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
@@ -1199,14 +1199,14 @@ struct BGSSaveGameBuffer;
 struct CombatAreaHoldPosition
 {
     uint8_t pad0[0xe8];
-    unsigned char me8; // +0xe8
+    unsigned char HoldAreaArray; // +0xe8
     int8_t pade9[0xf];
     int HoldAreaArray_iSize; // +0xf8
     uint8_t padfc[0x4];
-    unsigned char m100; // +0x100
+    unsigned char InvalidateAreaTimer; // +0x100
     uint8_t pad101[0x7];
     int iActiveAreaIndex; // +0x108
-    __forceinline CombatAreaHoldPosition(const CombatAreaHoldPosition& rhs_) { me8 = rhs_.me8; HoldAreaArray_iSize = rhs_.HoldAreaArray_iSize; m100 = rhs_.m100; iActiveAreaIndex = rhs_.iActiveAreaIndex; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
+    __forceinline CombatAreaHoldPosition(const CombatAreaHoldPosition& rhs_) { HoldAreaArray = rhs_.HoldAreaArray; HoldAreaArray_iSize = rhs_.HoldAreaArray_iSize; InvalidateAreaTimer = rhs_.InvalidateAreaTimer; iActiveAreaIndex = rhs_.iActiveAreaIndex; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
     CombatAreaHoldPosition() {}
 };
 
@@ -1273,7 +1273,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
 
     CombatAreaReference_SaveGame(apArg1, apSaveGameBuffer);
     int holdAreaArraySize;
-    if (&apArg1->me8 != 0)
+    if (&apArg1->HoldAreaArray != 0)
     {
         holdAreaArraySize = apArg1->HoldAreaArray_iSize;
     }
@@ -1291,7 +1291,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
         __int64 cur2 = 0;
         do
         {
-            Object2* sub = (Object2*)&apArg1->me8;
+            Object2* sub = (Object2*)&apArg1->HoldAreaArray;
             auto t3 = (uint8_t*)sub->m0;
             Object3* areaData = (Object3*)(t3 + cur2);
             BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, (uint8_t*)sub->m0 + cur2, 4, 4, 0);
@@ -1316,7 +1316,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
             --cur;
         } while ((cur) != 0);
     }
-    AITimer_SaveGame(&apArg1->m100, apSaveGameBuffer);
+    AITimer_SaveGame(&apArg1->InvalidateAreaTimer, apSaveGameBuffer);
     auto t1 = apSaveGameBuffer->iBufferPosition;
     int value22 = t1 + 4;
     int value23 = apArg1->iActiveAreaIndex;
@@ -1341,7 +1341,7 @@ struct CombatAreaHoldPosition
     uint8_t pad0[0xe8];
     void* HoldAreaArray_pBuffer;
     uint8_t padf0[0x10];
-    unsigned char m100;
+    unsigned char InvalidateAreaTimer;
     uint8_t pad101[0x7];
     int32_t iActiveAreaIndex;
 };
@@ -1387,7 +1387,7 @@ void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGame
             --remaining;
         } while (remaining != 0);
     }
-    AITimer_LoadGame((NiObject*)&apThis->m100, apLoadGameBuffer);
+    AITimer_LoadGame((NiObject*)&apThis->InvalidateAreaTimer, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->iActiveAreaIndex, 4, 4);
 }
 }   // namespace ns_CombatAreaHoldPosition_LoadGame

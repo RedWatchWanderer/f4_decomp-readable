@@ -323,8 +323,8 @@ class BSShaderMaterial;
 struct BSShaderProperty {
     void* vtable;
     uint8_t unk08[0x30];
-    uint8_t unk38[8];
-    uint8_t unk40[0x10];
+    uint8_t kRenderPassList[8];
+    uint8_t kDebugRenderPassList[0x10];
     BSEffectShaderData* pEffectData;
     BSShaderMaterial* pMaterial;
 };
@@ -347,8 +347,8 @@ extern "C" void BSShaderProperty_dtor(BSShaderProperty* self)
             }
         }
     }
-    BSShaderProperty_RenderPassArray_Clear(&self->unk40);
-    BSShaderProperty_RenderPassArray_Clear(&self->unk38);
+    BSShaderProperty_RenderPassArray_Clear(&self->kDebugRenderPassList);
+    BSShaderProperty_RenderPassArray_Clear(&self->kRenderPassList);
     NiObjectNET_dtor(self);
 }
 }   // namespace ns_BSShaderProperty_dtor

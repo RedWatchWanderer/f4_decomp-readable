@@ -557,7 +557,7 @@ struct NiAVObject
     uint8_t pad0[0x28];
     NiNode* m_pkParent; // +0x28
     uint8_t pad30[0xd8];
-    unsigned char m108; // +0x108
+    unsigned char m_uFlags; // +0x108
 };
 
 struct Object2
@@ -571,17 +571,17 @@ struct Object2
 
 void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
 {
-    if ((apArg1->m108 & 1) != bAppCulled)
+    if ((apArg1->m_uFlags & 1) != bAppCulled)
     {
         if (bAppCulled != 0)
         {
-            (*(__int64*)&apArg1->m108) |= 1;
+            (*(__int64*)&apArg1->m_uFlags) |= 1;
         }
         else
         {
-            (*(__int64*)&apArg1->m108) &= -2;
+            (*(__int64*)&apArg1->m_uFlags) &= -2;
         }
-        (*(__int64*)&apArg1->m108) |= 0x20000000;
+        (*(__int64*)&apArg1->m_uFlags) |= 0x20000000;
         if ((&apArg1->m_pkParent)[0] != 0)
         {
             Object2* cur = (Object2*)apArg1->m_pkParent;

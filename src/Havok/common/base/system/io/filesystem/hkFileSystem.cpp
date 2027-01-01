@@ -577,11 +577,11 @@ struct Entry
 struct Object3
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char m_path; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
 void hkStringPtr_ctor_2(void*, void*);
@@ -598,10 +598,10 @@ void hkArrayBase_hkFileSystem_Entry_pushBack(hkArrayBase_hkFileSystem_Entry* apA
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
         sub->m0 = t->m_fs;
-        hkStringPtr_ctor_2(&sub->m8, &t->m8);
-        sub->m10 = t->m_mtime;
-        sub->m18 = t->m_size;
-        sub->m20 = t->m_flags;
+        hkStringPtr_ctor_2(&sub->m_path, &t->m8);
+        sub->m_mtime = t->m_mtime;
+        sub->m_size = t->m_size;
+        sub->m_flags = t->m_flags;
         value4 = sub;
     }
     ++apArg1->m_size;
@@ -661,11 +661,11 @@ struct Entry
 struct Object3
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char m_path; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -683,10 +683,10 @@ void DirectoryListing::addEntry(Entry* ent)
     {
         Object3* sub = (Object3*)((uint8_t*)m_entries_m_data + (__int64)m_entries_m_size * 40);
         sub->m0 = ent->m_fs;
-        hkStringPtr_ctor_2(&sub->m8, &ent->m8);
-        sub->m10 = ent->m_mtime;
-        sub->m18 = ent->m_size;
-        sub->m20 = ent->m_flags;
+        hkStringPtr_ctor_2(&sub->m_path, &ent->m8);
+        sub->m_mtime = ent->m_mtime;
+        sub->m_size = ent->m_size;
+        sub->m_flags = ent->m_flags;
         value4 = sub;
     }
     ++m_entries_m_size;
@@ -722,11 +722,11 @@ struct Entry
 struct Object3
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char m_path; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -744,10 +744,10 @@ void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(hkArray_hkFile
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
         sub->m0 = e->m_fs;
-        hkStringPtr_ctor_2(&sub->m8, &e->m8);
-        sub->m10 = e->m_mtime;
-        sub->m18 = e->m_size;
-        sub->m20 = e->m_flags;
+        hkStringPtr_ctor_2(&sub->m_path, &e->m8);
+        sub->m_mtime = e->m_mtime;
+        sub->m_size = e->m_size;
+        sub->m_flags = e->m_flags;
         value4 = sub;
     }
     ++apArg1->m_size;

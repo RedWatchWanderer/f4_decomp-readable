@@ -248,7 +248,7 @@ struct Object
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 class NiColorKey;
@@ -294,7 +294,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     NiRefObject* value8 = (NiRefObject*)spDeepCopy;
     if (spDeepCopy != 0)
     {
-        _InterlockedIncrement((long*)&spDeepCopy->m8);
+        _InterlockedIncrement((long*)&spDeepCopy->m_uiRefCount);
     }
     if (m_uiNumKeys != 0)
     {
@@ -332,7 +332,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     if (spDeepCopy != 0)
     {
         NiRefObject* value12 = (NiRefObject*)spDeepCopy;
-        if (_InterlockedDecrement((long*)&spDeepCopy->m8) == 0)
+        if (_InterlockedDecrement((long*)&spDeepCopy->m_uiRefCount) == 0)
         {
             value12->DeleteThis();
         }

@@ -170,7 +170,7 @@ struct Object2
     uint8_t pad0[0x8];
     unsigned char m8;
     uint8_t pad9[0x7];
-    void* m10;
+    void* pNext;
 };
 
 struct Table
@@ -204,10 +204,10 @@ void BGSAudio_KillSDM()
             do
             {
                 --value2;
-                if ((&cur->m10)[0] != 0)
+                if ((&cur->pNext)[0] != 0)
                 {
                     BSTScatterTableKernel_NoOpFunctor_uint_TESForm(cur, &cur->m8);
-                    cur->m10 = 0;
+                    cur->pNext = 0;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x18);
             } while (value2 != 0);

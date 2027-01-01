@@ -5501,7 +5501,7 @@ struct Cls {
     uint64_t unk00;
     uint64_t unk08;
     BSTArrayHeapAllocator allocator;
-    uint32_t unk20;
+    uint32_t EntriesA_iSize;
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2c;
@@ -5511,9 +5511,9 @@ extern "C" Cls* BGSCharacterTint_Template_Group_scalar_deleting_dtor(Cls* self, 
 {
     if (self->allocator.data != nullptr) {
         BSTArrayHeapAllocator_Deallocate(&self->allocator);
-        self->unk20 = 0;
+        self->EntriesA_iSize = 0;
     }
-    BSTArrayBase_dtor(&self->unk20);
+    BSTArrayBase_dtor(&self->EntriesA_iSize);
     BSTArrayHeapAllocator_dtor(&self->allocator);
     BSFixedStringCS_dtor(self);
     if (flags & 1) {

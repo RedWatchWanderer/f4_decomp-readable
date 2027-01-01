@@ -3412,7 +3412,7 @@ struct Object3;
 
 struct Object
 {
-    void* m0;
+    void* pBuffer;
     uint32_t iAllocSize;
     uint8_t padc[0x4];
     uint8_t m10;
@@ -3453,7 +3453,7 @@ uint32_t BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(Object* aValu
     if (iindex != 0xFFFFFFFF)
     {
         uint64_t offset = ((uint64_t)iindex + (uint64_t)iindex * 2) * 16;
-        void* dst = (uint8_t*)aValue->m0 + offset;
+        void* dst = (uint8_t*)aValue->pBuffer + offset;
         if (dst != 0)
         {
             Object3* sub = (Object3*)dst;

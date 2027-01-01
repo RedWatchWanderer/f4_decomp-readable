@@ -1822,9 +1822,9 @@ struct Node
     uint8_t unk00[0x600];
     Node* m_buffer;
     uint8_t unk608[0x18];
-    Node* unk620;
+    Node* m_firstNode;
     uint8_t unk628[8];
-    void* unk630;
+    void* m_bufferCurrentPlace;
 };
 
 struct hkbInternal_hks_HksDynamicVector_iterator
@@ -1839,9 +1839,9 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
 {
     result->m_container = node;
 
-    if (node->unk630 != 0)
+    if (node->m_bufferCurrentPlace != 0)
     {
-        Node* parent = node->unk620;
+        Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
         result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
@@ -1973,7 +1973,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Statement {
 struct Node
 {
     uint8_t unk00[0x1960];
-    Node* unk1960;
+    Node* m_buffer;
     uint8_t unk1968[0x18];
     Node* m_firstNode;
     uint8_t unk1988[8];
@@ -1996,7 +1996,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
     {
         Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk1960;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2063,9 +2063,9 @@ struct Node
     uint8_t unk00[0x440];
     Node* m_buffer;
     uint8_t unk448[0x18];
-    Node* unk460;
+    Node* m_firstNode;
     uint8_t unk468[8];
-    void* unk470;
+    void* m_bufferCurrentPlace;
 };
 
 struct hkbInternal_hks_HksDynamicVector_iterator
@@ -2079,9 +2079,9 @@ struct hkbInternal_hks_HksDynamicVector_iterator
 hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getStartIterator_ConstructorState(Node* __restrict node, hkbInternal_hks_HksDynamicVector_iterator* result)
 {
     result->m_container = node;
-    if (node->unk470 != 0)
+    if (node->m_bufferCurrentPlace != 0)
     {
-        Node* parent = node->unk460;
+        Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
         result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
@@ -2101,7 +2101,7 @@ namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_4 
 struct Node
 {
     uint8_t unk00[0x1c0];
-    void* unk1c0;
+    void* m_buffer;
     uint8_t unk1c8[0x18];
     Node* m_firstNode;
     uint8_t unk1e8[8];
@@ -2123,7 +2123,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
         result->m_container = node;
         Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
-        result->m_iterPos = parent->unk1c0;
+        result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
     }
     else
@@ -2187,9 +2187,9 @@ struct Node
     uint8_t unk00[0x560];
     void* m_buffer;
     uint8_t unk568[0x18];
-    Node* unk580;
+    Node* m_firstNode;
     uint8_t unk588[8];
-    void* unk590;
+    void* m_bufferCurrentPlace;
 };
 
 struct hkbInternal_hks_HksDynamicVector_iterator
@@ -2203,9 +2203,9 @@ struct hkbInternal_hks_HksDynamicVector_iterator
 hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getStartIterator_ExpListEntry(Node* __restrict node, hkbInternal_hks_HksDynamicVector_iterator* result)
 {
     result->m_container = node;
-    if (node->unk590 != 0)
+    if (node->m_bufferCurrentPlace != 0)
     {
-        Node* parent = node->unk580;
+        Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
         result->m_iterPos = parent->m_buffer;
         result->m_index = 0;
@@ -2227,9 +2227,9 @@ struct Node
     uint8_t unk00[0x7840];
     Node* m_buffer;
     uint8_t unk7848[0x18];
-    Node* unk7860;
+    Node* m_firstNode;
     uint8_t unk7868[8];
-    Node* unk7870;
+    Node* m_bufferCurrentPlace;
 };
 
 struct hkbInternal_hks_HksDynamicVector_iterator
@@ -2243,9 +2243,9 @@ struct hkbInternal_hks_HksDynamicVector_iterator
 hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGenerationState_4(Node* __restrict node, hkbInternal_hks_HksDynamicVector_iterator* result)
 {
     result->m_container = node;
-    if (node->unk7870 != 0)
+    if (node->m_bufferCurrentPlace != 0)
     {
-        Node* parent = node->unk7860;
+        Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
         result->m_iterPos = parent->m_buffer;
         result->m_index = 0;

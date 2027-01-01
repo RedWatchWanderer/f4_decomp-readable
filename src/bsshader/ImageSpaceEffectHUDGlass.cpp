@@ -308,7 +308,7 @@ struct ImageSpaceEffectHUDGlass;
 struct ImageSpaceEffectHUDGlass
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char pTextures; // +0x40
 };
 
 extern unsigned char fDownSample1024[];
@@ -320,7 +320,7 @@ void* ImageSpaceEffectHUDGlass_SetupHelper(void*, void*, int, int, int, int, int
 void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apManager)
 {
     ImageSpaceEffect_SetEffectCount(apArg1, 8);
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->m40, 4);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->pTextures, 4);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0, 0x9d, 0, 1, -1);
     void* pdownparam = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 1, 0 + 0x66, 2, 0, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 2, 0x9e, 3, 2, -1);

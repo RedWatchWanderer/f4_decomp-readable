@@ -1848,7 +1848,7 @@ struct Function;
 struct Function
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sDocString; // +0x8
     uint8_t pad9[0x7];
     uint8_t bNative;
     uint8_t bStatic; // +0x10
@@ -1901,7 +1901,7 @@ void* BSScript_UnlinkedTypes_Function_ctor(Function* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_ctor_2(&apArg1->m8, BSFixedString_QEmptyString_empty);
+    BSFixedString_ctor_2(&apArg1->sDocString, BSFixedString_QEmptyString_empty);
     apArg1->bNative = 0x0; apArg1->bStatic = 0x0;
     (&apArg1->eFunctionType)[0] = 0;
     apArg1->ArgumentNamesA_pScrapHeap = 0;
@@ -1954,8 +1954,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -1976,9 +1976,9 @@ void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(B
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;

@@ -884,16 +884,16 @@ extern "C" uint8_t TextureUpdateStage_bRoundToggleS;
 
 struct Cls {
     uint8_t unk00[0x128];
-    void** unk128;
+    void** m_kChildren_m_pBase;
     uint8_t unk130[2];
-    uint16_t unk132;
+    uint16_t m_kChildren_m_usSize;
     uint8_t unk134[0x104];
-    void* unk238;
+    void* pBSPortalGraph;
 };
 
 struct Cls_b {
     uint8_t unk00[0x60];
-    Cls* unk60;
+    Cls* spGrassNode;
 };
 
 extern "C" void ResetAllToggles()
@@ -904,13 +904,13 @@ extern "C" void ResetAllToggles()
     Cls* psn = static_cast<Cls*>(BSShaderManager_St);
     uint32_t i = 0;
     if (psn != nullptr) {
-        if (psn->unk132 > 8) {
-            ResetToggle(psn->unk128[8]);
+        if (psn->m_kChildren_m_usSize > 8) {
+            ResetToggle(psn->m_kChildren_m_pBase[8]);
         }
-        if (psn->unk132 > 9) {
-            ResetToggle(psn->unk128[9]);
+        if (psn->m_kChildren_m_usSize > 9) {
+            ResetToggle(psn->m_kChildren_m_pBase[9]);
         }
-        void* pgraph = psn->unk238;
+        void* pgraph = psn->pBSPortalGraph;
         if (pgraph != nullptr) {
             uint32_t I = i;
             if (BSPortalGraph_GetAlwaysRenderArrayCount(pgraph) != 0) {
@@ -924,12 +924,12 @@ extern "C" void ResetAllToggles()
     }
 
     Cls_b* rax = static_cast<Cls_b*>(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
-    Cls* proot = rax->unk60;
-    if (static_cast<uint16_t>(i) < proot->unk132) {
+    Cls* proot = rax->spGrassNode;
+    if (static_cast<uint16_t>(i) < proot->m_kChildren_m_usSize) {
         uint32_t count;
         do {
-            ResetToggle(proot->unk128[i]);
-            count = proot->unk132;
+            ResetToggle(proot->m_kChildren_m_pBase[i]);
+            count = proot->m_kChildren_m_usSize;
             ++i;
         } while (i < count);
     }

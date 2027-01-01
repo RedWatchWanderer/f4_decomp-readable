@@ -3681,7 +3681,7 @@ struct BGSProcedureTreeRandomExecState
     uint8_t pad0[0x10];
     unsigned int iPermutationArrayIndex; // +0x10
     uint8_t pad14[0x4];
-    unsigned char m18; // +0x18
+    unsigned char iPermutationA; // +0x18
     uint8_t pad19[0xf];
     int iPermutationA_iSize; // +0x28
 };
@@ -3711,7 +3711,7 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
     (*(int*)((uint8_t*)apSaveGameBuffer->Buffer_pBuffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value6;
     apSaveGameBuffer->iBufferPosition = value5;
     int permutationSize;
-    if (&apThis->m18 != 0)
+    if (&apThis->iPermutationA != 0)
     {
         permutationSize = apThis->iPermutationA_iSize;
     }
@@ -3731,7 +3731,7 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
         int value18;
         do
         {
-            Object3* sub = (Object3*)&apThis->m18;
+            Object3* sub = (Object3*)&apThis->iPermutationA;
             value17 = apSaveGameBuffer->iBufferPosition + 4;
             value18 = (*(int*)((uint8_t*)sub->pBuffer + cur2));
             if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)

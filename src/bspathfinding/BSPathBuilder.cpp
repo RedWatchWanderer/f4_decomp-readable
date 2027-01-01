@@ -251,7 +251,7 @@ struct BSPathBuilder
 {
     BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSmartPointer_BSPathingSolution* aspSolution);
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char StartLocation; // +0x8
     uint8_t pad9[0x2f];
     BSPathingRequest* spRequest_pPtr; // +0x38
     void* spSolution_pPtr; // +0x40
@@ -299,7 +299,7 @@ void* BSPathingLocation_ClearTriangleData(void*);
 BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSmartPointer_BSPathingSolution* aspSolution)
 {
     this->m0 = BSPathBuilder_vftable;
-    BSPathingLocation_ctor(&this->m8, aspRequest, aspSolution);
+    BSPathingLocation_ctor(&this->StartLocation, aspRequest, aspSolution);
     this->spRequest_pPtr = (BSPathingRequest*)aspRequest->pPtr;
     if (aspRequest->pPtr != 0)
     {
@@ -316,8 +316,8 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
     this->pScrapHeap = threadScrapHeap;
     BSPathingLocation_ClearTriangleData(&value6->m10);
     BSPathingLocation_ClearTriangleData(this->spRequest_pPtr->Goal_Location);
-    BSPathingLocation_operator_assign(&this->m8, &this->spRequest_pPtr->m10);
-    BSPathingLocation_ResolveNavMeshLocation(&this->m8);
+    BSPathingLocation_operator_assign(&this->StartLocation, &this->spRequest_pPtr->m10);
+    BSPathingLocation_ResolveNavMeshLocation(&this->StartLocation);
 }
 }   // namespace ns_BSPathBuilder_ctor
 
@@ -340,7 +340,7 @@ struct RefCounted2 {
 class BSPathingRequest;
 struct BSPathBuilder {
     void* vtable;
-    uint8_t unk08[0x30];
+    uint8_t StartLocation[0x30];
     BSPathingRequest* spRequest;
     BSPathingSolution* spSolution;
 };
@@ -361,7 +361,7 @@ extern "C" void BSPathBuilder_dtor(BSPathBuilder* self)
             delete reinterpret_cast< ::BSPathingRequest*>(rcx);
         }
     }
-    BSPathingLocation_dtor(&self->unk08);
+    BSPathingLocation_dtor(&self->StartLocation);
     self->vtable = &IPathBuilder_vftable;
 }
 }   // namespace ns_BSPathBuilder_dtor

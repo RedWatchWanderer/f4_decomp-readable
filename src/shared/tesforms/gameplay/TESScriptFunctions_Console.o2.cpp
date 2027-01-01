@@ -2926,7 +2926,7 @@ struct IVirtualMachine
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* unk198();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 struct Context
@@ -2975,7 +2975,7 @@ int PrintPapyrusObjectsOnAliasToConsole_operator_call(Context* context, BGSRefAl
     printHeader.arRefAlias = holder;
     printHeader.questFormID = &value;
 
-    IObjectHandlePolicy* result = inner->unk198();
+    IObjectHandlePolicy* result = inner->GetObjectHandlePolicy();
     NextResult* next = result->GetHandleForObject(0xa1, holder);
     PrintPapyrusValues_lambda_e4ea931f(next, &context->spVM, context->PapyrusVarAndScriptName, &printHeader);
 
@@ -4346,7 +4346,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 struct Cls {
     void* unk00;
-    uint8_t* unk08;
+    uint8_t* bheaderShown;
 };
 
 extern "C" void TESScriptFunctions_Console_lambda_bddc1f6b_operator_call(Cls* self, void* apCell, void* apFile)
@@ -4358,9 +4358,9 @@ extern "C" void TESScriptFunctions_Console_lambda_bddc1f6b_operator_call(Cls* se
     void* rsi = apFile;
     void* r = BSstristr_BGSModelMaterialSwap(rbx, self->unk00);
     if (r != nullptr) {
-        if (*self->unk08 == 0) {
+        if (*self->bheaderShown == 0) {
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "----EXTERIOR CELLS--------------------");
-            *self->unk08 = 1;
+            *self->bheaderShown = 1;
         }
         if (rsi != nullptr) {
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s CELL: %s'", rsi, rbx);
@@ -16495,11 +16495,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -16510,9 +16510,9 @@ void* BSTObjectArena_ctor_BSInputEnableManager(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -16763,7 +16763,7 @@ struct PropertyTypeInfo;
 struct PropertyTypeInfo
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sPropertyName; // +0x8
     uint8_t pad9[0x7];
     void* kType; // +0x10
     int ePermissions; // +0x18
@@ -16786,7 +16786,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 void* BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(PropertyTypeInfo* apArg1)
 {
     BSFixedString_ctor(apArg1);
-    BSFixedString_ctor(&apArg1->m8);
+    BSFixedString_ctor(&apArg1->sPropertyName);
     apArg1->kType = 0;
     (*(int*)&apArg1->kType) = 0;
     apArg1->ePermissions = 0;

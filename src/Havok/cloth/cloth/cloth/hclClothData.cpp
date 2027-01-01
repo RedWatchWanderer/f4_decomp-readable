@@ -84,8 +84,8 @@ struct hclClothData {
 struct Elem {
     uint8_t unk00[0x10];
     uint64_t unk10;
-    int unk18;
-    int unk1c;
+    int m_type;
+    int m_subType;
 };
 
 extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* meshName, int meshType, int meshSubType)
@@ -97,8 +97,8 @@ extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* 
             Elem* rdi = reinterpret_cast<Elem*>(self->m_bufferDefinitions_m_data[esi]);
             uint64_t rdxv = rdi->unk10 & 0xfffffffffffffffeULL;
             if (hkString_strCasecmp(meshName, rdxv) == 0 &&
-                rdi->unk18 == meshType &&
-                rdi->unk1c == meshSubType) {
+                rdi->m_type == meshType &&
+                rdi->m_subType == meshSubType) {
                 return ebx;
             }
             ++ebx;

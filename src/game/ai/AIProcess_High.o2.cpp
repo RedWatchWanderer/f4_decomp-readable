@@ -2899,18 +2899,18 @@ extern "C" void ClipGeneratorData_ForEachEvent_lambda_2b9d4475(void* self, void*
 extern "C" void BoundAnimationData_ForEachEvent_lambda_2b9d4475(void* self, void* out);
 
 struct AIProcess_High_lambda_a10c58fc_operator_call_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pClipData;
+    uint64_t pAnimData;
 };
 
 extern "C" int AIProcess_High_lambda_a10c58fc_operator_call(AIProcess_High_lambda_a10c58fc_operator_call_Struct* self, AIProcess_High_lambda_a10c58fc_operator_call_Struct* arData)
 {
-    uint64_t value = self->unk00;
-    void* p = reinterpret_cast<void*>(arData->unk00);
+    uint64_t value = self->pClipData;
+    void* p = reinterpret_cast<void*>(arData->pClipData);
     if (p != nullptr) {
         ClipGeneratorData_ForEachEvent_lambda_2b9d4475(p, &value);
     }
-    void* q = reinterpret_cast<void*>(arData->unk08);
+    void* q = reinterpret_cast<void*>(arData->pAnimData);
     if (q != nullptr) {
         BoundAnimationData_ForEachEvent_lambda_2b9d4475(q, &value);
     }

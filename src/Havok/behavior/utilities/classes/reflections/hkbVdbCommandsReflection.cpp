@@ -1459,7 +1459,7 @@ void hkStringPtr_dtor(void* entry);
 
 struct IdToNamePair {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_nodeName;
     uint64_t unk10;
 };
 
@@ -1468,7 +1468,7 @@ void hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair(IdToNamePair* t, int n)
     for (int index = n - 1; index >= 0; --index)
     {
         IdToNamePair* entry = &t[index];
-        hkStringPtr_dtor(&entry->unk08);
+        hkStringPtr_dtor(&entry->m_nodeName);
         hkStringPtr_dtor(entry);
     }
 }
@@ -2093,7 +2093,7 @@ struct hkbSetNodePropertyCommand
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
+    unsigned char m_nodeName; // +0x18
     uint8_t pad19[0x7];
     void* m_propertyName; // +0x20
 };
@@ -2104,7 +2104,7 @@ void hkStringPtr_dtor(void*);
 void* hkbSetNodePropertyCommand_dtor(hkbSetNodePropertyCommand* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_propertyName);
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->m_nodeName);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

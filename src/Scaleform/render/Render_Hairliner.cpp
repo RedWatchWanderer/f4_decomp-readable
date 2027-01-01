@@ -495,14 +495,14 @@ extern "C" void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(vo
 struct Hairliner {
     uint8_t unk00[0x48];
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t SrcVertices_Size;
     uint64_t unk58;
     void** unk60;
 };
 
 extern "C" void Scaleform_Render_Hairliner_AddVertex(Hairliner* self, float x, float y)
 {
-    uint64_t rdi = self->unk50 >> 4;
+    uint64_t rdi = self->SrcVertices_Size >> 4;
     Hairliner* rbx = reinterpret_cast<Hairliner*>(reinterpret_cast<uint8_t*>(self) + 0x48);
     float pair[2];
     pair[0] = x;

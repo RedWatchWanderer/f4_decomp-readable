@@ -4304,7 +4304,7 @@ extern "C" void CombatBehaviorCastImmediateSpell_Enter(void* self);
 
 struct CombatBehaviorTreeNodeObject1 {
     uint8_t unk00[0x28];
-    uint8_t unk28;
+    uint8_t Data1;
 };
 
 struct CombatBehaviorThread {
@@ -4323,7 +4323,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastImmediateS
     apThread->Stack_uiSize = ebx;
     uint8_t* rdx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + edx;
     if (rdx != nullptr) {
-        uint8_t al = self->unk28;
+        uint8_t al = self->Data1;
         *reinterpret_cast<uint32_t*>(rdx) = 0xff7fffff;
         *reinterpret_cast<uint32_t*>(rdx + 4) = 0xff7fffff;
         rdx[8] = al;

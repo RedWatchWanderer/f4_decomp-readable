@@ -273,14 +273,14 @@ struct BSStaticStringT_128_dtor_Target
     uint64_t unk_field_14;
     uint64_t unk_field_15;
     uint64_t unk_field_16;
-    uint64_t unk80;
+    uint64_t pRegisterInterface;
 };
 
 extern "C" void MovementHandlerAgentStandard_UnregisterWithController(BSStaticStringT_128_dtor_Target* self)
 {
-    if (self->unk80 != 0)
+    if (self->pRegisterInterface != 0)
     {
-        self->unk80 = 0;
+        self->pRegisterInterface = 0;
     }
 }
 

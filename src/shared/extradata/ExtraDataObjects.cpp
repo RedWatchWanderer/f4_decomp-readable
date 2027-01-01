@@ -12438,7 +12438,7 @@ struct ExtraGroupConstraint
     int hEntityB; // +0x1c
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
+    unsigned char AttachNodeNameB; // +0x28
     uint8_t pad29[0x7];
     float ConstraintOffsetA_x; // +0x30
     float ConstraintOffsetA_y; // +0x34
@@ -12467,7 +12467,7 @@ ExtraGroupConstraint::ExtraGroupConstraint()
     this->iConstraintType = 0;
     this->hEntityB = BSUntypedPointerHandle_21_5_hNull;
     BSFixedString_ctor(&this->m20);
-    BSFixedString_ctor(&this->m28);
+    BSFixedString_ctor(&this->AttachNodeNameB);
     this->ConstraintOffsetA_x = NiPoint3_ZERO;
     this->ConstraintOffsetA_y = NiPoint3_ZERO_y;
     this->ConstraintOffsetA_z = NiPoint3_ZERO_z;

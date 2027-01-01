@@ -3695,7 +3695,7 @@ struct PropertyGroupInfo {
     uint64_t sDocString;
     uint32_t uiUserFlags;
     uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t kPropertyNames;
     uint32_t unk24;
     uint32_t kPropertyNames_iAllocSize;
     uint32_t unk2c;
@@ -3709,7 +3709,7 @@ extern "C" PropertyGroupInfo* BSScript_PropertyGroupInfo_ctor(PropertyGroupInfo*
     BSFixedString_ctor_2(&self->sGroupName, asGroupName);
     BSFixedString_ctor_2(&self->sDocString, asDocString);
     self->uiUserFlags = auiUserFlags;
-    BSTArrayHeapAllocator_ctor(&self->unk20);
+    BSTArrayHeapAllocator_ctor(&self->kPropertyNames);
     BSTArrayBase_ctor(&self->unk30);
     return self;
 }

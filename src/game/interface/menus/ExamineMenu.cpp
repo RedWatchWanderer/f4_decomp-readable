@@ -13210,8 +13210,8 @@ struct TESForm {
 // The handler's owning object.  src: reasoned name
 struct Handler {
     unsigned char pad00[0x18];  // 0x00
-    void* field18;              // 0x18
-    uint32_t field20;           // 0x20
+    void* pObject;              // 0x18
+    uint32_t uiIndex;           // 0x20
 };
 
 extern "C" bool TESObjectMISC_GetDisplayIndex(void* object);
@@ -13221,9 +13221,9 @@ extern "C" void BSTArray_Add_BGSComponent(Handler* self, TESForm* event, bool re
 int ExamineMenu_ComponentBuilderFunctor_operator_call(Handler* self, TESForm* apForm)
 {
     if (apForm->cFormType == 8) {
-        BSTArray_Add_BGSComponent(self, apForm, TESObjectMISC_GetDisplayIndex(self->field18));
-        if (!self->field20)
-            self->field20 = 1;
+        BSTArray_Add_BGSComponent(self, apForm, TESObjectMISC_GetDisplayIndex(self->pObject));
+        if (!self->uiIndex)
+            self->uiIndex = 1;
     }
     return BSContainer::Continue;
 }
@@ -14179,7 +14179,7 @@ struct InputEvent
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QLTrigger_local_static_guard;
@@ -14200,10 +14200,10 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
             BSFixedString_ctor_char(&UserEvents_QLTrigger_LTriggerStr, "LTrigger");
             atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if (revent->m0 != UserEvents_QLTrigger_LTriggerStr)
+        if (revent->pData != UserEvents_QLTrigger_LTriggerStr)
         {
             BSFixedString* rTriggerString = UserEvents_QRTrigger();
-            if (revent->m0 != (void*)rTriggerString->pData)
+            if (revent->pData != (void*)rTriggerString->pData)
             {
                 return false;
             }

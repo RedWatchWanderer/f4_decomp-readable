@@ -690,7 +690,7 @@ struct TrespassPackage
 struct Object2
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
+    void* spExtraList; // +0x100
 };
 
 extern Object2* pPlayer;
@@ -703,7 +703,7 @@ void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
     apArg1->m0 = TrespassPackage_vftable;
     if (pPlayer != 0)
     {
-        ExtraDataList_ClearTrespassPackage(pPlayer->m100, apArg1);
+        ExtraDataList_ClearTrespassPackage(pPlayer->spExtraList, apArg1);
     }
     TESPackage_dtor(apArg1);
     if ((apArg2 & 1) != 0)

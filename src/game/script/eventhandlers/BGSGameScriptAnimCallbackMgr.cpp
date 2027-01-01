@@ -114,7 +114,7 @@ struct GlobalData
 {
 	uint8_t                         unk00;
 	uint8_t                         unk01[0xAF];
-	BSTSmartPointer<IVirtualMachine> unkB0;  // B0
+	BSTSmartPointer<IVirtualMachine> pImpl;  // B0
 };
 
 extern GlobalData* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -146,7 +146,7 @@ bool LatentAnimationCallback::GameScript_Internal_LatentAnimationCallback_Load(I
 	} else {
 		result = false;
 	}
-	pVM = BSTSingletonSDMBase_pinstanceS_GameVM->unkB0;
+	pVM = BSTSingletonSDMBase_pinstanceS_GameVM->pImpl;
 	return result;
 }
 }   // namespace ns_GameScript_Internal_LatentAnimationCallback_Load
@@ -6067,9 +6067,9 @@ struct CallbackList;
 struct CallbackList
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sEventName; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char kLatentCallbacks; // +0x10
     uint8_t pad11[0xf];
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
@@ -6086,10 +6086,10 @@ void* BSFixedString_dtor(void*);
 void* GameScript_Internal_CallbackList_scalar_deleting_dtor(CallbackList* apArg1, int apArg2)
 {
     BSTScatterTableBase_KillTable_AnimationEventCallback(&apArg1->m30, BSTScatterTableKernel_NoOpFunctor_AnimationEventCallback, 1);
-    BSTArray_Clear_LatentAnimationCallback(&apArg1->m10, 1);
+    BSTArray_Clear_LatentAnimationCallback(&apArg1->kLatentCallbacks, 1);
     BSTArrayBase_dtor(&apArg1->m20);
-    BSTArrayHeapAllocator_dtor(&apArg1->m10);
-    BSFixedString_dtor(&apArg1->m8);
+    BSTArrayHeapAllocator_dtor(&apArg1->kLatentCallbacks);
+    BSFixedString_dtor(&apArg1->sEventName);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);

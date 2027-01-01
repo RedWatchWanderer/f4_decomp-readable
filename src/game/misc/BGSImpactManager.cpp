@@ -892,7 +892,7 @@ struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pArmorAddon;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -954,14 +954,14 @@ struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk1F0;
     uint64_t unk1F8;
     uint64_t unk200;
-    uint64_t unk208;
+    uint64_t pFootstepSet;
 };
 
 extern "C" bool BGSImpactManager_lambda_63bfefe3_operator_call(void** self, void* param_rdx, BGSImpactManager_lambda_63bfefe3_operator_call_Struct* arBipedObj)
 {
-    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(arBipedObj->unk18);
+    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(arBipedObj->pArmorAddon);
     if (ptr != nullptr) {
-        BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->unk208);
+        BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->pFootstepSet);
         if (inner != nullptr) {
             void* arg = inner;
             AddUnique_BGSFootstepSet_BSScrapArrayAllocator(*self, &arg);

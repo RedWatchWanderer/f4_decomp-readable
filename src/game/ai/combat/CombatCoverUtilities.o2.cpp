@@ -2260,7 +2260,7 @@ struct ContainerStruct
 struct DataStruct
 {
     uint8_t unk00[0xdc];
-    uint8_t unkdc;
+    uint8_t ActorAttributes_ucTraversalFlags;
 };
 
 extern "C" uint8_t CombatCoverSearch_QTraversalFlags(ContainerStruct* self)
@@ -2270,7 +2270,7 @@ extern "C" uint8_t CombatCoverSearch_QTraversalFlags(ContainerStruct* self)
     if (data_ptr != nullptr)
     {
         DataStruct* data = (DataStruct*)data_ptr;
-        return data->unkdc;
+        return data->ActorAttributes_ucTraversalFlags;
     }
 
     return 1;

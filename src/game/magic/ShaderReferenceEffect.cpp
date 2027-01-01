@@ -86,19 +86,19 @@ struct ShaderReferenceEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    unsigned char m48; // +0x48
+    unsigned char Particles; // +0x48
     uint8_t pad49[0x1f];
-    unsigned char m68; // +0x68
+    unsigned char TextureRequestA; // +0x68
     uint8_t pad69[0xf];
     unsigned char m78; // +0x78
     uint8_t pad79[0x7];
-    unsigned char m80; // +0x80
+    unsigned char AddOnObjects; // +0x80
     uint8_t pad81[0x17];
-    unsigned char m98; // +0x98
+    unsigned char ModelHandlesA; // +0x98
     uint8_t pad99[0xf];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
-    unsigned char mb0; // +0xb0
+    unsigned char TargetArray; // +0xb0
     uint8_t padb1[0x1f];
     Object5* spTextureShaderTexture_m_pObject; // +0xd0
     Object4* spTextureBlockOutTexture_m_pObject; // +0xd8
@@ -183,15 +183,15 @@ void ShaderReferenceEffect_dtor(ShaderReferenceEffect* apThis)
             oldTextureShaderTexture->DeleteThis();
         }
     }
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->mb0);
-    BSTArray_Clear_NiNode(&apThis->m98, 1);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->TargetArray);
+    BSTArray_Clear_NiNode(&apThis->ModelHandlesA, 1);
     BSTArrayBase_dtor(&apThis->ma8);
-    BSTArrayHeapAllocator_dtor(&apThis->m98);
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->m80);
-    BSTArray_Clear_NiTexture(&apThis->m68, 1);
+    BSTArrayHeapAllocator_dtor(&apThis->ModelHandlesA);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->AddOnObjects);
+    BSTArray_Clear_NiTexture(&apThis->TextureRequestA, 1);
     BSTArrayBase_dtor(&apThis->m78);
-    BSTArrayHeapAllocator_dtor(&apThis->m68);
-    BSMagicShaderParticles_dtor(&apThis->m48);
+    BSTArrayHeapAllocator_dtor(&apThis->TextureRequestA);
+    BSMagicShaderParticles_dtor(&apThis->Particles);
     ReferenceEffect_dtor(apThis);
 }
 }   // namespace ns_ShaderReferenceEffect_dtor
@@ -468,7 +468,7 @@ struct ShaderReferenceEffect
     uint8_t pad8[0x30];
     int hTarget_iBits; // +0x38
     uint8_t pad3c[0xc];
-    unsigned char m48; // +0x48
+    unsigned char Particles; // +0x48
     uint8_t pad49[0xf];
     unsigned char Particles_bHasData; // +0x58
     uint8_t pad59[0x97];
@@ -481,7 +481,7 @@ struct ShaderReferenceEffect
 struct Object2
 {
     uint8_t pad0[0x10];
-    unsigned int m10; // +0x10
+    unsigned int iFormFlags; // +0x10
 };
 
 struct Object3
@@ -518,10 +518,10 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
             if (sptarget != 0)
             {
                 void* value8 = sptarget;
-                if (((uint8_t)(sptarget->m10 >> 11) & 1) == 0)
+                if (((uint8_t)(sptarget->iFormFlags >> 11) & 1) == 0)
                 {
                     void* value7 = sptarget;
-                    if (((uint8_t)(sptarget->m10 >> 5) & 1) == 0)
+                    if (((uint8_t)(sptarget->iFormFlags >> 5) & 1) == 0)
                     {
                         void* value4 = sptarget;
                         TESEffectShader_StopEffectShader(apThis->pEffectData, apThis->GetAttachRoot(), apThis->pEffectShaderData);
@@ -533,7 +533,7 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
             }
             if (apThis->Particles_bHasData != 0)
             {
-                BSMagicShaderParticles_Remove(&apThis->m48);
+                BSMagicShaderParticles_Remove(&apThis->Particles);
             }
             if (value9 != 0)
             {
@@ -1493,8 +1493,8 @@ extern "C" void ShaderReferenceEffect_RequestTexture(void* self, void* a, void* 
 class TESEffectShader;
 struct ShaderReferenceEffect {
     uint8_t unk00[0xd0];
-    uint8_t unk_d0[8];
-    uint8_t unk_d8[8];
+    uint8_t spTextureShaderTexture[8];
+    uint8_t spTextureBlockOutTexture[8];
     uint8_t unk_e0[0x10];
     TESEffectShader* pEffectData;
 };
@@ -1505,9 +1505,9 @@ extern "C" void ShaderReferenceEffect_RequestTextures(ShaderReferenceEffect* sel
     if ((*(reinterpret_cast<uint8_t*>(rdx) + 0xe8) & 1) != 0) {
         return;
     }
-    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->unk_d0, 1);
+    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->spTextureShaderTexture, 1);
     rdx = self->pEffectData;
-    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x108, self->unk_d8, 0);
+    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x108, self->spTextureBlockOutTexture, 0);
     rdx = self->pEffectData;
     ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x118, self->unk_e0, 1);
 }

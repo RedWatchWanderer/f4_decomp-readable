@@ -120,8 +120,8 @@ extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 struct QueuedPromoteReferencesTask {
     uint8_t unk00[0x40];
-    uint8_t unk40[0x18];
-    uint8_t unk58[0x18];
+    uint8_t RefDataArray[0x18];
+    uint8_t PromotedRefsArray[0x18];
     TESForm* pOwner;
 };
 
@@ -137,7 +137,7 @@ void QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* owner)
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 0;
     }
 
-    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->unk40, owner->pOwner, &owner->unk58);
+    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->RefDataArray, owner->pOwner, &owner->PromotedRefsArray);
 
     bool stillSet = BSResource_IEntryDB_QIsPrimaryLoadingThread();
     uint8_t current = BSResource_IEntryDB_bPrimaryLoadingThreadActive;

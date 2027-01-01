@@ -1044,14 +1044,14 @@ struct Type;
 struct Type
 {
 	char pad00[0x12c];
-	unsigned char u12c;
+	unsigned char bEnableFOVChange;
 };
 
 extern Type* BGSCameraShot_rContext;
 
 void BGSCameraShot_SetEnableFOVChange(bool abEnable)
 {
-	BGSCameraShot_rContext->u12c = (unsigned char)abEnable;
+	BGSCameraShot_rContext->bEnableFOVChange = (unsigned char)abEnable;
 }
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
 

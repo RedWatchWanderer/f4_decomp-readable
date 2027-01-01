@@ -979,7 +979,7 @@ struct TESObjectREFR {
     uint8_t unk00[0xb8];
     TESObjectCELL* pParentCell;
     uint8_t unk_c0[0x10];
-    uint8_t unk_d0;
+    uint8_t data_Location;
 };
 
 extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(Pathing* a, TESObjectREFR* pActor)
@@ -987,7 +987,7 @@ extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(Pathing* a, TESO
     void* rbx = pActor->pParentCell;
     if (rbx == nullptr) {
         void* world = TESObjectREFR_GetWorldSpace(pActor);
-        uint32_t v = TESWorldSpace_GetKeyForWorldCoord(&pActor->unk_d0);
+        uint32_t v = TESWorldSpace_GetKeyForWorldCoord(&pActor->data_Location);
         void* mgr = TES_GetNavMeshInfoMap(tes);
         NavMeshInfoMap_FindNavMeshInfoForCellKey(mgr, world, v);
         return;

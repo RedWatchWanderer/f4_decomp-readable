@@ -3166,7 +3166,7 @@ struct InputEvent
 struct Type
 {
 	char pad00[0x140];
-	unsigned char u140;
+	unsigned char byTextEntryCount;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -3174,7 +3174,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_ControlMap;
 unsigned char GFxConvertHandler_ShouldHandleEvent(void*, InputEvent* apEvent)
 {
 	unsigned int u102 = apEvent->eEventType;
-	if (u102 != 3 || BSTSingletonSDMBase_pinstanceS_ControlMap->u140 <= 0)
+	if (u102 != 3 || BSTSingletonSDMBase_pinstanceS_ControlMap->byTextEntryCount <= 0)
 	{
 	if (u102 & 0xfffffffb)
 	{
@@ -3381,7 +3381,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x1e0];
-    unsigned int m1e0; // +0x1e0
+    unsigned int uiMenuMode; // +0x1e0
 };
 
 struct InputEvent
@@ -3411,7 +3411,7 @@ void atexit_UserEvents_QQuicksave_QuicksaveStr();
 
 bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputEvent* apEvent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode <= 0)
     {
         if ((UserEvents_QQuicksave_local_static_guard & 1) == 0)
         {

@@ -3562,15 +3562,15 @@ uint32_t LongestDurationFunctor::operator()(const EffectItem* apItem)
 }   // namespace ns_LongestDurationFunctor_operator_call
 
 // @f4 0x14007a770  shared/magic/MagicItemFindFunctor.h:53
-struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t f10; };
+struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t uiIndexCount; };
 int MagicItemFindFunctor_operator_call(S* self)
 {
     bool (**vt)(S*) = (bool (**)(S*))*(void***)self;
     if (vt[2](self)) {
-        self->f8 = self->f10;
+        self->f8 = self->uiIndexCount;
         return false;
     }
-    ++self->f10;
+    ++self->uiIndexCount;
     return true;
 }
 

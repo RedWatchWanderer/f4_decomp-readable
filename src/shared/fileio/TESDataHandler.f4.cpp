@@ -85,11 +85,11 @@ struct TESDataHandler
     uint8_t pad9[0xf];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
+    unsigned char pPendingRegistersA; // +0x20
     uint8_t pad21[0xf];
     unsigned char m30; // +0x30
     uint8_t pad31[0x7];
-    unsigned char m38; // +0x38
+    unsigned char pPendingUnregistersA; // +0x38
     uint8_t pad39[0xf];
     unsigned char m48; // +0x48
     uint8_t pad49[0x7];
@@ -117,11 +117,11 @@ struct TESDataHandler
     TESFile* pActiveFile; // +0xfa8
     TESFile* listFiles_m_item; // +0xfb0
     void* listFiles_m_pkNext; // +0xfb8
-    unsigned char mfc0; // +0xfc0
+    unsigned char CompiledFileCollection; // +0xfc0
     uint8_t padfc1[0xf];
     unsigned char mfd0; // +0xfd0
     uint8_t padfd1[0x7];
-    unsigned char mfd8; // +0xfd8
+    unsigned char CompiledFileCollection_SmallFileA; // +0xfd8
     uint8_t padfd9[0xf];
     unsigned char mfe8; // +0xfe8
     uint8_t padfe9[0x7];
@@ -195,9 +195,9 @@ TESDataHandler::TESDataHandler()
     mLock;
     BSTArrayHeapAllocator_ctor(&this->m8);
     BSTArrayBase_ctor(&this->m18);
-    BSTArrayHeapAllocator_ctor(&this->m20);
+    BSTArrayHeapAllocator_ctor(&this->pPendingRegistersA);
     BSTArrayBase_ctor(&this->m30);
-    BSTArrayHeapAllocator_ctor(&this->m38);
+    BSTArrayHeapAllocator_ctor(&this->pPendingUnregistersA);
     BSTArrayBase_ctor(&this->m48);
     unsigned char* singletonPtr = &this->m58;
     (&this->cNotifying)[0] = 0;
@@ -225,9 +225,9 @@ TESDataHandler::TESDataHandler()
     this->listBadForms_m_pkTail = 0;
     this->listFiles_m_item = 0;
     this->listFiles_m_pkNext = 0;
-    BSTArrayHeapAllocator_ctor(&this->mfc0);
+    BSTArrayHeapAllocator_ctor(&this->CompiledFileCollection);
     BSTArrayBase_ctor(&this->mfd0);
-    BSTArrayHeapAllocator_ctor(&this->mfd8);
+    BSTArrayHeapAllocator_ctor(&this->CompiledFileCollection_SmallFileA);
     BSTArrayBase_ctor(&this->mfe8);
     BSTArrayHeapAllocator_ctor(&this->mff0);
     Object2* sub = (Object2*)&this->mff0;

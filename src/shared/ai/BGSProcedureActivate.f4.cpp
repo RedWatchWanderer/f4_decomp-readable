@@ -331,7 +331,7 @@ public:
     virtual void unk650();
     virtual void unk658();
     virtual void unk660();
-    virtual void unk668(TESObjectREFR* apFurniture, unsigned int auiMarker);
+    virtual void PutActorInChairBedQuick(TESObjectREFR* apFurniture, unsigned int auiMarker);
 
     bool SetPathfindingGoal(TESObjectREFR* apTarget, float afRadius, BSPathingAvoidNodeArray* apAvoid);
     void GetCurrentPathingRequest(BSTSmartPointer<BSPathingRequest>& arRequest);   // GetCurrentPathingSolution
@@ -501,7 +501,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                             if (ractor->GetProcessLevel() <= 1) {
                                 unsigned int iindex = sptarget->SetFirstFreeMarkerUsed(*ractor, true);
                                 if (iindex != 0xffffffff)
-                                    ractor->unk668(sptarget, iindex);
+                                    ractor->PutActorInChairBedQuick(sptarget, iindex);
                             } else if (!PowerArmor::QActorInPowerArmor(*ractor) && !sptarget->IsDisabled()) {
                                 BGSKeyword* pKeyword = PowerArmor_GetFurnitureKeyword();
                                 if ((sptarget)->HasKeyword(pKeyword, 0))

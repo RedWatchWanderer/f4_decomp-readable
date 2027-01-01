@@ -12804,7 +12804,7 @@ struct Cls {
 
 struct Extra {
     uint8_t unk00[0x100];
-    void* unk100;
+    void* spExtraList;
 };
 
 extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls* obj)
@@ -12815,7 +12815,7 @@ extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls
     if (ptr != nullptr) {
         if (*reinterpret_cast<void**>(obj) == Workshop_WorkshopItemKeyword_pForm) {
             Extra* extra = reinterpret_cast<Extra*>(ptr);
-            void* resolved = ExtraDataList_GetOwnerAsRef(extra->unk100);
+            void* resolved = ExtraDataList_GetOwnerAsRef(extra->spExtraList);
             if (self->arOwnerActor == resolved) {
                 void* r = reinterpret_cast<TESObjectREFR*>(ptr)->Get3D();
                 if (r != nullptr) {

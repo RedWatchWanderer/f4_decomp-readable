@@ -17,7 +17,7 @@ extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* oth
 struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
 {
     uint8_t unk00[0x60];
-    uint32_t unk60;
+    uint32_t m_afCompScalars_0;
     uint32_t unk64;
     uint32_t unk68;
     uint32_t unk6c;
@@ -28,7 +28,7 @@ struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
 extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTransformInterpolator_CopyMembers_Struct* self, NiBSplineCompTransformInterpolator_CopyMembers_Struct* pkDest)
 {
     NiBSplineTransformInterpolator_CopyMembers(self, pkDest);
-    pkDest->unk60 = self->unk60;
+    pkDest->m_afCompScalars_0 = self->m_afCompScalars_0;
     pkDest->unk64 = self->unk64;
     pkDest->unk68 = self->unk68;
     pkDest->unk6c = self->unk6c;

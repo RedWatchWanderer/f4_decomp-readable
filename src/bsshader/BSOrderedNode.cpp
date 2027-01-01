@@ -80,7 +80,7 @@ extern "C" void NiBound_SaveBinary(void* self, void* arg);
 
 struct Cls {
     uint8_t unk00[0x140];
-    uint8_t field140[0x10];
+    uint8_t StaticBound[0x10];
     uint8_t field150[0x250];
 };
 
@@ -92,7 +92,7 @@ struct Cls_arg {
 extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* kStream)
 {
     NiNode_SaveBinary(self, kStream);
-    NiBound_SaveBinary(self->field140, kStream);
+    NiBound_SaveBinary(self->StaticBound, kStream);
     void* obj = kStream->m_pkOstr;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint64_t(__fastcall* Fn)(void*, void*, uint32_t);

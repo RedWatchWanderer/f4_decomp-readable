@@ -932,7 +932,7 @@ struct hkReferencedObject
 struct hkbAttachmentInstance
 {
     uint64_t m_setup;
-    uint64_t unk08;
+    uint64_t m_targets;
     uint64_t unk10;
     uint64_t m_targets_m_attacherHandle_m_frame;
     uint64_t m_targets_m_attacherHandle_m_rigidBody;
@@ -968,7 +968,7 @@ void hkbAttachmentInstance_dtor(hkbAttachmentInstance* holder)
             object->deleteThisReferencedObject();
     }
 
-    void* target = &holder->unk08;
+    void* target = &holder->m_targets;
     holder->m_constraint = 0;
     hkbAttachmentTargets_dtor(target);
 }
@@ -1109,7 +1109,7 @@ struct hkMemoryAllocator;
 struct hkbAttachmentInstance
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char m_targets; // +0x8
     uint8_t pad9[0x67];
     hkReferencedObject* m_constraint; // +0x70
 };
@@ -1157,7 +1157,7 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
         HkRemoveReference(apArg1->m_constraint);
     }
     apArg1->m_constraint = 0;
-    hkbAttachmentTargets_dtor(&apArg1->m8);
+    hkbAttachmentTargets_dtor(&apArg1->m_targets);
     if ((apArg2 & 1) != 0)
     {
         Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);

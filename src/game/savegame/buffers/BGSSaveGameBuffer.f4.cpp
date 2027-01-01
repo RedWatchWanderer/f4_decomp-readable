@@ -18,7 +18,7 @@ struct SaveLoadState
     void* unk28;
     void* unk30;
     int unk38;
-    bool unk3C;
+    bool bSimulatedMode;
 };
 extern SaveLoadState* pSaveLoadManager;
 
@@ -78,7 +78,7 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
             iBufferSize = uiNewSize;
         }
 
-        if (!pSaveLoadManager->unk3C)
+        if (!pSaveLoadManager->bSimulatedMode)
         {
             Buffer.AllocateBuffer(iBufferSize);
             if (oldBuffer.pBuffer)

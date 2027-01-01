@@ -208,9 +208,9 @@ struct TESIdleForm
     uint8_t pad2e[0xa];
     TESIdleForm* pParentIdle; // +0x38
     TESIdleForm* pPrevIdle; // +0x40
-    unsigned char m48; // +0x48
+    unsigned char BehaviorGraphName; // +0x48
     uint8_t pad49[0x7];
-    unsigned char m50; // +0x50
+    unsigned char AnimEventName; // +0x50
     uint8_t pad51[0x7];
     void* AnimFileName; // +0x58
 };
@@ -233,7 +233,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
     apArg1->pParentIdle = 0;
     apArg1->pPrevIdle = 0;
     void* result = BSFixedString_ctor_char(&tmp, 0);
-    BSFixedString_operator_assign_2(&apArg1->m48, result);
+    BSFixedString_operator_assign_2(&apArg1->BehaviorGraphName, result);
     BSFixedString_dtor(&tmp);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -241,7 +241,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m50, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->AnimEventName, BSFixedString_QEmptyString_empty);
     BSFixedString_operator_assign_2(&apArg1->AnimFileName, BSFixedString_ctor_char(&tmp, 0));
     BSFixedString_dtor(&tmp);
 }

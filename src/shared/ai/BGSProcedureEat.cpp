@@ -287,10 +287,10 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
+    void* pTargetFoodObject;
+    uint32_t uiTargetFoodType;
+    uint8_t bAteRealFood;
+    uint8_t bCreateFakeFood;
 };
 
 struct Buf {
@@ -302,17 +302,17 @@ struct Buf {
 
 extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->unk08, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->pTargetFoodObject, 0);
 
     uint32_t edi = apSaveGameBuffer->iBufferPosition + 4;
-    uint32_t ebp = self->unk10;
+    uint32_t ebp = self->uiTargetFoodType;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = ebp;
     apSaveGameBuffer->iBufferPosition = edi;
 
-    uint8_t b1 = self->unk14;
+    uint8_t b1 = self->bAteRealFood;
     ++edi;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
@@ -320,7 +320,7 @@ extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuff
     apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b1;
     apSaveGameBuffer->iBufferPosition = edi;
 
-    uint8_t b2 = self->unk15;
+    uint8_t b2 = self->bCreateFakeFood;
     ++edi;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);

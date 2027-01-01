@@ -2460,7 +2460,7 @@ struct NiControllerSequence
 {
     void* m0;
     uint8_t pad8[0x8];
-    unsigned char m10;
+    unsigned char m_kName;
     uint8_t pad11[0x7];
     void* m18;
     void* m_pkInterpArray;
@@ -2484,7 +2484,7 @@ struct NiControllerSequence
     unsigned int m_fDestFrame;
     uint8_t pad7c[0x4];
     void* m_pkPartnerSequence;
-    unsigned char m88;
+    unsigned char m_kAccumRootName;
     uint8_t pad89[0x7];
     void* m_pkAccumRoot;
     void* m_spDeprecatedStringPalette;
@@ -2505,7 +2505,7 @@ void* NiControllerSequence_ctor(NiControllerSequence* apArg1)
 
     NiObject_ctor(apArg1);
     apArg1->m0 = &NiControllerSequence_vftable;
-    BSFixedString_ctor(&apArg1->m10);
+    BSFixedString_ctor(&apArg1->m_kName);
     apArg1->m_fSeqWeight = 0x3f800000;
     apArg1->m18 = (void*)zero;
     apArg1->m_pkInterpArray = (void*)zero;
@@ -2525,7 +2525,7 @@ void* NiControllerSequence_ctor(NiControllerSequence* apArg1)
     apArg1->m_fEndTime = 0xff7fffff;
     apArg1->m_fDestFrame = 0xff7fffff;
     apArg1->m_pkPartnerSequence = (void*)zero;
-    BSFixedString_ctor(&apArg1->m88);
+    BSFixedString_ctor(&apArg1->m_kAccumRootName);
     apArg1->m_pkAccumRoot = (void*)zero;
     (&apArg1->m_spDeprecatedStringPalette)[0] = (void*)zero;
     apArg1->ssCurAnimNIdx = -1;

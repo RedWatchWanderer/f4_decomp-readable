@@ -1507,7 +1507,7 @@ struct Object2;
 struct HUDComponentBase
 {
     uint8_t pad0[0xc8];
-    unsigned char mc8; // +0xc8
+    unsigned char ValidHUDModes; // +0xc8
 };
 
 struct Object2
@@ -1525,7 +1525,7 @@ void BSGFxShaderFXTarget_dtor(HUDComponentBase*);
 
 void HUDComponentBase_dtor(HUDComponentBase* apArg1)
 {
-    Object2* sub = (Object2*)&apArg1->mc8;
+    Object2* sub = (Object2*)&apArg1->ValidHUDModes;
     void* value7 = sub->m0;
     if (sub->m0 != 0)
     {

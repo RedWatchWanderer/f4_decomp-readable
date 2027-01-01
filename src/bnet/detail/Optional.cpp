@@ -638,11 +638,11 @@ unsigned int bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_HasData
 namespace ns_bnet_detail_Optional_unsigned_int64_HasData {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t m_hasData;
 };
 
 unsigned int bnet_detail_Optional_unsigned_int64_HasData(UnkObject* self) {
-    return self->unk08;
+    return self->m_hasData;
 }
 }   // namespace ns_bnet_detail_Optional_unsigned_int64_HasData
 
@@ -747,14 +747,14 @@ Optional* bnet_detail_Optional_unsigned_long_operator_assign(Optional* optional,
 namespace ns_bnet_detail_Optional_int_dtor {
 struct StandInStruct {
     uint8_t pad0[0x4];
-    uint8_t field4;
+    uint8_t m_hasData;
 };
 
 void bnet_detail_Optional_int_dtor(StandInStruct* obj)
 {
-    if (obj->field4 != 0)
+    if (obj->m_hasData != 0)
     {
-        obj->field4 = 0;
+        obj->m_hasData = 0;
     }
 }
 }   // namespace ns_bnet_detail_Optional_int_dtor

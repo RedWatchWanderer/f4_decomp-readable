@@ -206,9 +206,9 @@ struct hkxVertexAnimation
     uint8_t pad8[0x10];
     void* m18; // +0x18
     uint8_t pad20[0x8];
-    unsigned char m28; // +0x28
+    unsigned char m_vertData_m_data; // +0x28
     uint8_t pad29[0x67];
-    unsigned char m90; // +0x90
+    unsigned char m_vertData_m_desc; // +0x90
     uint8_t pad91[0xf];
     void* m_vertexIndexMap_m_data; // +0xa0
     int m_vertexIndexMap_m_size; // +0xa8
@@ -250,8 +250,8 @@ void* hkxVertexAnimation_dtor(hkxVertexAnimation* apArg1)
     }
     apArg1->m_vertexIndexMap_m_data = 0;
     apArg1->m_vertexIndexMap_m_capacityAndFlags = 0x80000000;
-    hkxVertexDescription_dtor(&apArg1->m90);
-    hkxVertexBuffer_VertexData_dtor(&apArg1->m28);
+    hkxVertexDescription_dtor(&apArg1->m_vertData_m_desc);
+    hkxVertexBuffer_VertexData_dtor(&apArg1->m_vertData_m_data);
     apArg1->m18 = hkBaseObject_vftable;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -266,7 +266,7 @@ struct hkxVertexBuffer
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_data; // +0x10
     uint8_t pad11[0x67];
     unsigned char m78; // +0x78
 };
@@ -278,7 +278,7 @@ void hkxVertexDescription_dtor(void*);
 void* hkxVertexBuffer_dtor(hkxVertexBuffer* apArg1)
 {
     hkxVertexDescription_dtor(&apArg1->m78);
-    hkxVertexBuffer_VertexData_dtor(&apArg1->m10);
+    hkxVertexBuffer_VertexData_dtor(&apArg1->m_data);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

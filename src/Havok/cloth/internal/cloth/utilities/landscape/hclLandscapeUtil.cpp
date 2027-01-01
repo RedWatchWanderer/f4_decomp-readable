@@ -679,7 +679,7 @@ namespace ns_collideParticlesAndTriangles {
 class hclCollisionTriangles {
 public:
     struct Triangle {
-        hkVector4f m_a, m_b, m_c;
+        hkVector4f m_a, m_vertices_1, m_c;
     };
 };
 
@@ -789,9 +789,9 @@ struct TriangleCache {
     __forceinline void update(const hclCollisionTriangles::Triangle &triangle, unsigned triangleIndex,
                   const hkSimdFloat32 &areaLimit, const hkSimdFloat32 &invAreaLimit) {
         if (lastTriangle != triangleIndex) {
-            ab.setSub(triangle.m_b, triangle.m_a);
+            ab.setSub(triangle.m_vertices_1, triangle.m_a);
             ac.setSub(triangle.m_c, triangle.m_a);
-            bc.setSub(triangle.m_c, triangle.m_b);
+            bc.setSub(triangle.m_c, triangle.m_vertices_1);
             normal.setCross(ab, bc);
             hkVector4f squared, inverse;
             hkVector4Util::dot3_4vs4(ab, ab, ac, ac, bc, bc, normal, normal, squared);
@@ -832,7 +832,7 @@ void collideParticlesAndTriangles(const hkVector4f *__restrict particlePositions
         const hkVector4f &position = particlePositions[particleIndex];
         hkVector4f fromA, fromB, projection, sides;
         fromA.setSub(position, triangle.m_a);
-        fromB.setSub(position, triangle.m_b);
+        fromB.setSub(position, triangle.m_vertices_1);
         hkVector4Util::dot3_4vs4(cache.ab, fromA, cache.ac, fromA, cache.bc, fromB, cache.normal, fromA, projection);
         hkVector4Util::dot3_3vs3(cache.sideAB, fromA, cache.sideAC, fromA, cache.sideBC, fromB, sides);
         sides.setXYZ_0(sides);
@@ -843,7 +843,7 @@ void collideParticlesAndTriangles(const hkVector4f *__restrict particlePositions
         hkVector4f onAB, onAC, onBC, onFace;
         onAB.setAddMul(triangle.m_a, cache.ab, clamped.getComponent<0>());
         onAC.setAddMul(triangle.m_a, cache.ac, clamped.getComponent<1>());
-        onBC.setAddMul(triangle.m_b, cache.bc, clamped.getComponent<2>());
+        onBC.setAddMul(triangle.m_vertices_1, cache.bc, clamped.getComponent<2>());
         onFace.setSubMul(position, cache.normal, clamped.getComponent<3>());
 
         hkVector4f dAB, dAC, dBC, dFace, distances;

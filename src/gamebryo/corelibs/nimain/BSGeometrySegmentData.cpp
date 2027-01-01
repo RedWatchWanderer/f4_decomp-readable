@@ -4457,12 +4457,12 @@ extern "C" void BSTScatterTableBase_dtor_uint_BSFixedString(void* self);
 
 struct BSGeometrySegmentSharedData {
     uint8_t unk00[8];
-    uint8_t unk08[0x10];
+    uint8_t SSFFileName[0x10];
     void* pSegmentStarts;
     void* pPerSegmentSharedData;
     uint8_t unk28[8];
     uint8_t unk30[0x28];
-    uint8_t unk58[0x10];
+    uint8_t SegmentsEnabledData_BaseBoneName[0x10];
 };
 
 extern "C" void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* self)
@@ -4473,9 +4473,9 @@ extern "C" void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* se
     void* p20 = self->pPerSegmentSharedData;
     MemoryManager::Instance().Deallocate(p20, false);
 
-    BSFixedString_dtor(&self->unk58);
+    BSFixedString_dtor(&self->SegmentsEnabledData_BaseBoneName);
     BSTScatterTableBase_dtor_uint_BSFixedString(&self->unk30);
-    BSFixedString_dtor(&self->unk08);
+    BSFixedString_dtor(&self->SSFFileName);
 }
 }   // namespace ns_BSGeometrySegmentSharedData_dtor
 

@@ -1058,7 +1058,7 @@ struct Object
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x27];
-    unsigned char m38; // +0x38
+    unsigned char m_liveInfoFromHandle; // +0x38
 };
 
 struct hkVariant
@@ -1074,7 +1074,7 @@ void* Copier_abortDeepCopy(Object* apArg1, hkVariant* apArg2)
 {
     hkSerializeMultiMap_clear_hkDataObject_Handle(&apArg1->m10, apArg2);
     apArg1->m8 = 0;
-    hkMapBase_clear_Copier(&apArg1->m38);
+    hkMapBase_clear_Copier(&apArg1->m_liveInfoFromHandle);
     apArg2->m_object = 0;
     apArg2->m_class = 0;
     return apArg2;

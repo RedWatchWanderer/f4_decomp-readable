@@ -250,9 +250,9 @@ struct hkgpMesh
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_vertices; // +0x10
     uint8_t pad11[0x17];
-    unsigned char m28; // +0x28
+    unsigned char m_triangles; // +0x28
     uint8_t pad29[0x1f];
     Object2* m_trianglesTree; // +0x48
     hkVector4f* m_randSamples_m_data; // +0x50
@@ -352,10 +352,10 @@ void* hkgpMesh_dtor(hkgpMesh* apArg1)
     apArg1->m_randSamples_m_data = 0;
     (&apArg1->m_randSamples_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hkgpAbstractMesh_vftable_hkgpMeshBase;
-    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase_Triangle_BaseVertex(&apArg1->m28);
-    hkGeometryProcessing_PoolAllocator_dtor_hkgpMeshBase_Triangle(&apArg1->m28);
-    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase(&apArg1->m10);
-    hkGeometryProcessing_PoolAllocator_dtor_hkgpMeshBase_Vertex(&apArg1->m10);
+    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase_Triangle_BaseVertex(&apArg1->m_triangles);
+    hkGeometryProcessing_PoolAllocator_dtor_hkgpMeshBase_Triangle(&apArg1->m_triangles);
+    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase(&apArg1->m_vertices);
+    hkGeometryProcessing_PoolAllocator_dtor_hkgpMeshBase_Vertex(&apArg1->m_vertices);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -370,9 +370,9 @@ struct hkMemoryAllocator;
 struct hkgpMesh
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_vertices; // +0x10
     uint8_t pad11[0x17];
-    unsigned char m28; // +0x28
+    unsigned char m_triangles; // +0x28
     uint8_t pad29[0x1f];
     Object2* m_trianglesTree; // +0x48
     uint8_t pad50[0x38];
@@ -406,8 +406,8 @@ void hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase(void*);
 void hkgpMesh_reset(hkgpMesh* apArg1)
 {
     hkgpMesh_invalidateConvexHull(apArg1);
-    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase(&apArg1->m10);
-    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase_Triangle_BaseVertex(&apArg1->m28);
+    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase(&apArg1->m_vertices);
+    hkgpAbstractMeshDefinitions_List_reset_hkgpMeshBase_Triangle_BaseVertex(&apArg1->m_triangles);
     Object2* value4 = apArg1->m_trianglesTree;
     int value5 = apArg1->m_trianglesTree->mc;
     apArg1->m_trianglesTree->m8 = 0;
@@ -15790,10 +15790,10 @@ Element16& Element16Array::hkArray_expandOne_hkcdTreeQueries_DynamicStoragePtr()
 namespace ns_hkArray_expandOne_hkgpTriangulatorBase {
 struct FieldEntry
 {
-    void* unk00;
-    uint64_t unk08;
+    void* m_vertices_0;
+    uint64_t m_vertices_1;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_data;
 };
 
 struct hkArray
@@ -15815,9 +15815,9 @@ FieldEntry* hkArray_expandOne_hkgpTriangulatorBase(hkArray* array)
     FieldEntry* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
-        entry->unk18 = 0;
-        entry->unk08 = 0;
-        entry->unk00 = 0;
+        entry->m_data = 0;
+        entry->m_vertices_1 = 0;
+        entry->m_vertices_0 = 0;
     }
 
     return array->m_data + array->m_size++;
@@ -16488,8 +16488,8 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-    Object4* m18; // +0x18
+    Object2* m_vertices_0; // +0x10
+    Object4* m_vertices_1; // +0x18
     Object3* m20; // +0x20
 };
 
@@ -16515,7 +16515,7 @@ void hkGeometryProcessing_computeMedian(void*, void*, void*, void*);
 
 void* hkgpMesh_getCentroid(void* apArg1, Object* triangle)
 {
-    hkGeometryProcessing_computeMedian(apArg1, &triangle->m10->m20, &triangle->m18->m20, &triangle->m20->m20);
+    hkGeometryProcessing_computeMedian(apArg1, &triangle->m_vertices_0->m20, &triangle->m_vertices_1->m20, &triangle->m20->m20);
     return apArg1;
 }
 }   // namespace ns_hkgpMesh_getCentroid
@@ -17052,9 +17052,9 @@ struct hkGeometryProcessing_HashTable_hkgpMesh_SingleEdge {
 };
 
 struct SingleEdge {
-    uint64_t m0;
-    uint64_t m8;
-    uint64_t m10;
+    uint64_t m_a;
+    uint64_t m_b;
+    uint64_t m_e_m_triangle;
     uint64_t m18;
     uint64_t m20;
 };
@@ -17074,17 +17074,17 @@ SingleEdge* hkGeometryProcessing_HashTable_insert_hkgpMesh(hkGeometryProcessing_
     }
     SingleEdge* newEntry = (SingleEdge*)((uint8_t*)bucket->data + (uint64_t)(int64_t)bucket->size * 40);
     if (newEntry != nullptr) {
-        newEntry->m0 = 0;
-        newEntry->m8 = 0;
-        newEntry->m10 = 0;
+        newEntry->m_a = 0;
+        newEntry->m_b = 0;
+        newEntry->m_e_m_triangle = 0;
         *(uint32_t*)((uint8_t*)newEntry + 0x18) = 0;
         *(uint32_t*)((uint8_t*)newEntry + 0x20) = 0;
     }
     SingleEdge* dst = (SingleEdge*)((uint8_t*)bucket->data + (uint64_t)(int64_t)bucket->size * 40);
     ++bucket->size;
-    dst->m0 = value->m0;
-    dst->m8 = value->m8;
-    dst->m10 = value->m10;
+    dst->m_a = value->m_a;
+    dst->m_b = value->m_b;
+    dst->m_e_m_triangle = value->m_e_m_triangle;
     dst->m18 = value->m18;
     dst->m20 = value->m20;
     return (SingleEdge*)((uint8_t*)bucket->data + (uint64_t)(int64_t)(bucket->size - 1) * 40);
@@ -17160,7 +17160,7 @@ struct hkGeometryProcessing_HashTable_hkgpMeshInternals_VertexPointer {
 };
 
 struct VertexPointer {
-    uint64_t unk00;
+    uint64_t m_vertex;
     uint64_t unk08;
 };
 
@@ -17185,7 +17185,7 @@ extern "C" VertexPointer* hkGeometryProcessing_HashTable_insert_hkgpMeshInternal
     VertexPointer* slot = reinterpret_cast<VertexPointer*>(
         reinterpret_cast<uint8_t*>(bucket->data) + static_cast<int64_t>(n) * 16);
     bucket->count = static_cast<uint32_t>(n + 1);
-    slot->unk00 = value->unk00;
+    slot->m_vertex = value->m_vertex;
     slot->unk08 = value->unk08;
     int32_t last = static_cast<int32_t>(bucket->count) - 1;
     return reinterpret_cast<VertexPointer*>(

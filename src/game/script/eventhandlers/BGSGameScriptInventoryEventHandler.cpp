@@ -3209,8 +3209,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 namespace ns_BSTScatterTableBase_KillTable_InventoryFilter {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -3231,9 +3231,9 @@ void BSTScatterTableBase_KillTable_InventoryFilter(BSTScatterTableBase* containe
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(pentry);
             }
             ++pentry;

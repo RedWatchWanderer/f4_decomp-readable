@@ -195,7 +195,7 @@ struct MenuItem {
     uint64_t ItemText;
     uint64_t ResponseText;
     uint64_t unSelectionResult;
-    uint8_t unk18[8];
+    uint8_t Conditions[8];
     uint16_t usID;
     uint8_t ucFlags;
 };
@@ -204,7 +204,7 @@ extern "C" MenuItem* BGSTerminal_MenuItem_ctor(MenuItem* self)
 {
     BGSLocalizedString_ctor(self);
     BGSLocalizedString_ctor(&self->ResponseText);
-    TESCondition_ctor(&self->unk18);
+    TESCondition_ctor(&self->Conditions);
     self->ucFlags = 4;
     self->usID = 0xFFFF;
     self->unSelectionResult = 0;

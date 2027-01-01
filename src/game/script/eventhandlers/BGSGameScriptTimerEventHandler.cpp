@@ -1348,7 +1348,7 @@ struct IVirtualMachine {
     virtual void unk1d0();
     virtual void unk1d8();
     virtual void unk1e0();
-    virtual void unk1e8(CachedErrorMessage* message, uint32_t code);
+    virtual void PostCachedErrorToLogger(CachedErrorMessage* message, uint32_t code);
 };
 
 struct GameScript_TimerEventHandler {
@@ -1416,7 +1416,7 @@ int32_t State::operator()(GameScript_TimerEventHandler_WaitingTimer* source, uin
                 message.vtbl = BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_vftable;
                 message.capture = &capture;
                 BSFixedString_ctor(reinterpret_cast<BSFixedString*>(message.textStorage));
-                stream->unk1e8(&message, success);
+                stream->PostCachedErrorToLogger(&message, success);
                 reinterpret_cast<BSFixedString*>(message.textStorage)->~BSFixedString();
                 BSScript_ICachedErrorMessage_dtor(&message);
 

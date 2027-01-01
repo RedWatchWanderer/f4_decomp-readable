@@ -1028,9 +1028,9 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x108];
-    unsigned __int64 m108; // +0x108
+    unsigned __int64 m_uFlags; // +0x108
     uint8_t pad110[0x8];
-    int m118; // +0x118
+    int fFadeAmount; // +0x118
 };
 
 struct RobotModMenu
@@ -1073,13 +1073,13 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
         if (result3 != 0)
         {
             Object3* result4 = value3->Get3D();
-            if (((uint8_t)(result4->m108 >> 37) & 1) != 0)
+            if (((uint8_t)(result4->m_uFlags >> 37) & 1) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
                 {
                     Object3* result6 = value3->Get3D();
-                    result6->m118 = 0x3f800000;
+                    result6->fFadeAmount = 0x3f800000;
                 }
             }
         }
@@ -5241,7 +5241,7 @@ extern "C" {
 
 struct BGSInventoryList {
     uint8_t pad58[0x58];
-    uint8_t field58;
+    uint8_t DataA;
     uint8_t pad78[0x1f];
     uint8_t field78;
 };
@@ -5263,7 +5263,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
     if (sub) {
         void* array = &sub->field78;
         BSReadWriteLock_LockForRead(array);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1b9e4786(&sub->field58, arFunctor);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1b9e4786(&sub->DataA, arFunctor);
         if (array) {
             BSReadWriteLock_UnlockRead(array);
         }

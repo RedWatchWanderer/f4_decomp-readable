@@ -9449,8 +9449,8 @@ struct Cls {
 
 struct Entry {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 struct RefCounted {
@@ -9462,10 +9462,10 @@ extern "C" void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(Cls* self,
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
-                aFunctor(pentry, &pentry->unk08);
-                void* ref = pentry->unk08;
-                pentry->unk10 = nullptr;
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                void* ref = pentry->Value;
+                pentry->pNext = nullptr;
                 if (ref != nullptr) {
                     if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
                         MemoryManager::Instance().Deallocate(ref, false);
@@ -9502,8 +9502,8 @@ struct Cls {
 
 struct Entry {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 struct RefCounted {
@@ -9515,10 +9515,10 @@ extern "C" void BSTScatterTableBase_KillTable_VolumeFadeDesc(Cls* self, void (*a
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
-                aFunctor(pentry, &pentry->unk08);
-                void* ref = pentry->unk08;
-                pentry->unk10 = nullptr;
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                void* ref = pentry->Value;
+                pentry->pNext = nullptr;
                 if (ref != nullptr) {
                     if (_InterlockedDecrement(&static_cast<RefCounted*>(ref)->refCount) == 0) {
                         MemoryManager::Instance().Deallocate(ref, false);

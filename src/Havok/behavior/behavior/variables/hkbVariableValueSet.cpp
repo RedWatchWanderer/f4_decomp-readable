@@ -28,7 +28,7 @@ struct hkbVariableValueSet
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 static inline void HkAddReference(void* p)
@@ -68,17 +68,17 @@ static inline void HkRemoveReference(void* p)
 void hkbVariableValueSet::setObject(int variableIndex, hkReferencedObject* obj)
 {
     Object2* sub = (Object2*)((uint8_t*)m_variantVariableValues_m_data + (__int64)((int*)m_wordVariableValues_m_data)[(__int64)variableIndex] * 8);
-    if ((void*)(m_variantVariableValues_m_data)[(__int64)((int*)m_wordVariableValues_m_data)[(__int64)variableIndex]] != obj && sub->m0 != obj)
+    if ((void*)(m_variantVariableValues_m_data)[(__int64)((int*)m_wordVariableValues_m_data)[(__int64)variableIndex]] != obj && sub->m_pntr != obj)
     {
         if (obj != 0)
         {
             HkAddReference(obj);
         }
-        if (sub->m0 != 0)
+        if (sub->m_pntr != 0)
         {
-            HkRemoveReference(sub->m0);
+            HkRemoveReference(sub->m_pntr);
         }
-        sub->m0 = obj;
+        sub->m_pntr = obj;
     }
 }
 }   // namespace ns_hkbVariableValueSet_setObject

@@ -778,7 +778,7 @@ struct Localm18
 
 struct Result0
 {
-	unsigned __int64 u0;
+	unsigned __int64 pObject;
 };
 
 class TBO_InstanceData
@@ -797,7 +797,7 @@ void Actor::SetCurrentWeaponEnchantment(unsigned __int64 apEnchantment)
 	if (pInventoryList)
 	{
 	Result0* currentWeapon = Actor_GetCurrentWeapon(this, &kLocalm18);
-	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(pInventoryList, currentWeapon->u0, apEnchantment);
+	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(pInventoryList, currentWeapon->pObject, apEnchantment);
 	TBO_InstanceData* v0 = kLocalm18.p8;
 	unsigned __int64 v2 = enchantObject;
 	if (v0)
@@ -3802,7 +3802,7 @@ extern "C" void Actor_DoSetSelectedSpell(void* self, int a, void* b);
 
 struct Actor {
     uint8_t unk00[0x3e8];
-    void* unk3e8[1];
+    void* pSelectedSpell_0[1];
 };
 
 extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* apSelectedSpell)
@@ -3816,7 +3816,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
     if (apSelectedSpell != nullptr) {
         obj = apSelectedSpell;
     } else {
-        obj = self->unk3e8[idx];
+        obj = self->pSelectedSpell_0[idx];
     }
     void* pequipType = BGSEquipType_GetFormAsEquipType(obj);
     if (pequipType != nullptr) {

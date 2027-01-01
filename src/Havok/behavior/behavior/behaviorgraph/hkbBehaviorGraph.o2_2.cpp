@@ -436,10 +436,10 @@ struct hkArray_hkbNodeInfo_ptr
 struct Object3
 {
     uint8_t pad0[0x8];
-    hkbGenerator* m8;
+    hkbGenerator* m_nodeClone;
     void* m10;
     uint8_t pad18[0x24];
-    int8_t m3c;
+    int8_t m_flags;
 };
 
 class hkbCharacter;
@@ -485,7 +485,7 @@ struct hkbGenerator
 struct Object6
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -519,9 +519,9 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
     for (int index = 0; index < count; ++index)
     {
         Object3* node = (Object3*)((void**)m_activeNodes->m_data)[index];
-        if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
+        if (((uint8_t)(((uint32_t)node->m_flags) >> 1) & 1) != 0)
         {
-            hkbGenerator* clone = node->m8;
+            hkbGenerator* clone = node->m_nodeClone;
             if (clone->isValid(context->m_character, &errorString) != 0)
             {
                 context->m_behavior = node->m10;
@@ -532,7 +532,7 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
                 if (clone->m_syncInfo == 0)
                 {
                     Object6* tls = (Object6*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    void* allocated = tls->m58->blockAlloc(0xa8);
+                    void* allocated = tls->m_heap->blockAlloc(0xa8);
                     void* syncInfo = allocated;
                     if (allocated != 0)
                     {

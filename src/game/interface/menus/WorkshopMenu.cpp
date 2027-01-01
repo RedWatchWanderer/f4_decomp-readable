@@ -280,8 +280,8 @@ struct WorkshopMenu {
     uint8_t unk000[0x48];
     void* CustomRendererName;          // 48 (the menu's own source)
     uint8_t unk050[0x128];
-    uint8_t unk178[0x18];  // 178
-    uint8_t unk190[0x18];  // 190
+    uint8_t IconBG_CachedColorFXInfosA[0x18];  // 178
+    uint8_t IconBG_CachedBackgroundFXInfosA[0x18];  // 190
     uint8_t IconBG_CachedQuadsLock[8];       // 1A8
 };
 
@@ -302,7 +302,7 @@ void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, con
         WorkshopEventTarget* prenderer = Interface3D_Renderer_GetByName(&strWorkshopMenu3D);
         if (prenderer) {
             WorkshopAutoLock locker(menu->IconBG_CachedQuadsLock);
-            Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(prenderer, menu->unk178, menu->unk190);
+            Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(prenderer, menu->IconBG_CachedColorFXInfosA, menu->IconBG_CachedBackgroundFXInfosA);
         }
     }
 }

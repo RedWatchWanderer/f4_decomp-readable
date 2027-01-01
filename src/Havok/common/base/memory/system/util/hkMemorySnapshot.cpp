@@ -182,7 +182,7 @@ struct State {
     uint32_t m_providers_m_size;
     uint32_t m_providers_m_capacityAndFlags;
     uint8_t unk28[0x14];
-    SubObject unk40;
+    SubObject m_callTree;
 };
 
 void hkMemorySnapshot_swap(State* dest, State* source)
@@ -206,8 +206,8 @@ void hkMemorySnapshot_swap(State* dest, State* source)
     dest->m_providers_m_size = saved20;
     dest->m_providers_m_capacityAndFlags = saved24;
 
-    SubObject* srcSub = &source->unk40;
-    SubObject* dstSub = &dest->unk40;
+    SubObject* srcSub = &source->m_callTree;
+    SubObject* dstSub = &dest->m_callTree;
     source->m_providers_m_data = 0;
     source->m_providers_m_size = 0;
     source->m_providers_m_capacityAndFlags = 0x80000000;

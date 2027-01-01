@@ -520,7 +520,7 @@ struct BSPlatform_BSAsyncRequest
     uint8_t pad31[0x7];
     int uNameCrc32;
     uint8_t pad3c[0x4];
-    unsigned char m40;
+    unsigned char callback;
 };
 
 struct std__Func_class
@@ -551,7 +551,7 @@ BSPlatform_BSAsyncRequest* BSPlatform_BSAsyncRequest_operator_assign(BSPlatform_
         BSFixedString_operator_assign_2(&apArg1->m30, &rhs->m30);
         apArg1->uNameCrc32 = rhs->uNameCrc32;
         std__Func_class* rhsCallback = (std__Func_class*)&rhs->m40;
-        std__Func_class* lhsCallback = (std__Func_class*)&apArg1->m40;
+        std__Func_class* lhsCallback = (std__Func_class*)&apArg1->callback;
         if (lhsCallback != rhsCallback)
         {
             if (lhsCallback->_Impl != 0)

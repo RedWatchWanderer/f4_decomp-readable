@@ -12319,8 +12319,8 @@ extern "C" void CombatBehaviorFaceAngle_ctor(void* ptr, float value, uint8_t fla
 
 struct CombatBehaviorTreeNodeObject2_CombatBehaviorFaceAngle_float_bool {
     uint8_t unk00[0x28];
-    float f28;
-    uint8_t unk2c;
+    float Data1;
+    uint8_t Data2;
 };
 
 struct CombatBehaviorThread {
@@ -12337,7 +12337,7 @@ extern "C" void CombatBehaviorTreeNodeObject2_CombatBehaviorFaceAngle_float_bool
     apThread->Stack_uiSize = newSize;
     uint8_t* ptr = static_cast<uint8_t*>(apThread->Stack_pBuffer) + oldSize;
     if (ptr != nullptr) {
-        CombatBehaviorFaceAngle_ctor(ptr, self->f28, self->unk2c);
+        CombatBehaviorFaceAngle_ctor(ptr, self->Data1, self->Data2);
     }
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_CombatBehaviorFaceAngle_float_bool_Enter

@@ -8338,8 +8338,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -8360,9 +8360,9 @@ void BSTScatterTableBase_dtor_BSTScrapHashMap_IFunction(BSTScatterTableBase* con
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_IFunction(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_IFunction(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -8454,8 +8454,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -8476,9 +8476,9 @@ void BSTScatterTableBase_dtor_TypeInfo(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_TypeInfo(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_TypeInfo(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -10754,8 +10754,8 @@ struct BSTScatterTableBase {
 
 struct Elem {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t Value;
+    void* pNext;
 };
 
 extern "C" uint32_t BSTScatterTableBase_ClearImpl_uchar(BSTScatterTableBase* self, uint8_t abFreeMemory)
@@ -10764,9 +10764,9 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_uchar(BSTScatterTableBase* sel
     uint32_t result = 0;
     if (elem != nullptr) {
         for (uint32_t n = self->uiSize; n-- != 0;) {
-            if (elem->unk10 != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(elem, &elem->unk08);
-                elem->unk10 = nullptr;
+            if (elem->pNext != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(elem, &elem->Value);
+                elem->pNext = nullptr;
                 BSFixedString_dtor(elem);
             }
             elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x18);

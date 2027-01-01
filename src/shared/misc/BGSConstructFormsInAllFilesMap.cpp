@@ -696,7 +696,7 @@ extern "C" void BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(void* self,
 
 struct BGSConstructedForms {
     uint8_t unk00[0x18];
-    uint8_t unk18[0x18];
+    uint8_t FormsArray_1[0x18];
     uint8_t unk30[0x8];
 };
 
@@ -711,7 +711,7 @@ extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, Const
     TESForm* inner = arFormData->pForm;
     uint8_t type = inner->cFormType;
     if (type == 0x3f || type == 0x4a) {
-        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk18, arFormData);
+        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->FormsArray_1, arFormData);
     } else {
         BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self, arFormData);
     }

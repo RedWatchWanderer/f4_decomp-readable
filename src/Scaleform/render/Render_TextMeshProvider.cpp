@@ -2198,9 +2198,9 @@ struct Arg2
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -2209,8 +2209,8 @@ void Scaleform_Render_TextMeshProvider_GetFillMatrix(void*, void*, Arg2* apArg2)
 	apArg2->u0 = 0x3f800000;
 	apArg2->u14 = 0x3f800000;
 	apArg2->u8 = 0;
-	apArg2->u10 = 0;
-	apArg2->u1c = 0;
+	apArg2->M_1_0 = 0;
+	apArg2->M_1_3 = 0;
 }
 
 // @f4 0x14246c550  Scaleform/render/Render_TextMeshProvider.cpp:283

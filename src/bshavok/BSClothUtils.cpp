@@ -1764,7 +1764,7 @@ public:
     NiProperty* property;           // +0x100
     void* m_uFlags;                   // +0x108
     uint64_t unk110[4];
-    void* unk130;                   // +0x130
+    void* spProperties_0;                   // +0x130
     BSShaderProperty* shader;       // +0x138
     uint64_t spSkinInstance;
     void* pRendererData;              // +0x148
@@ -1906,7 +1906,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
         if (own && own->owner != shape)
             ((void (*)(NiProperty*, BSGeometry*))VCall(own, 0x140))(own, shape);
         shape->m_uFlags = apTriShape->m_uFlags;
-        ((void (*)(BSGeometry*, void*))VCall(shape, 0x150))(shape, apTriShape->unk130);
+        ((void (*)(BSGeometry*, void*))VCall(shape, 0x150))(shape, apTriShape->spProperties_0);
         BSGeometry_AttachProperty_NiShadeProperty(shape, apTriShape->shader);
         shape->shader->SetFlag(1, false);
         shape->SetSegmentData(apTriShape->GetSegmentData());
@@ -2142,7 +2142,7 @@ struct Type2_0;
 struct hkaSkeleton
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 m_name;
 };
 
 struct Object
@@ -2161,8 +2161,8 @@ extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, s
 
 unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, hkaSkeleton* apSkeleton)
 {
-	unsigned __int64 v0 = apSkeleton->u10 & 0xfffffffffffffffe;
-	unsigned int u102 = hkStringPtr_getLength(&apSkeleton->u10);
+	unsigned __int64 v0 = apSkeleton->m_name & 0xfffffffffffffffe;
+	unsigned int u102 = hkStringPtr_getLength(&apSkeleton->m_name);
 	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->ptransformSetName, (const char*)v0, (int)(u102));
 	Type2_0* v2 = (Type2_0*)r1;
 	if (!r1)
@@ -3033,11 +3033,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3048,9 +3048,9 @@ void* BSTObjectArena_ctor_BSClothUtils(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3068,16 +3068,16 @@ struct BSTriShapeBuffer
 {
     void* __restrict m0;
     uint8_t pad8[0x8];
-    int8_t m10;
+    int8_t m_positions;
     uint8_t pad11[0x17];
     void* m_triangles_m_bufferStart;
     int m_triangles_m_numElements;
     uint8_t m_triangles_m_stride;
     unsigned char m_triangles_m_use16BitsIndices;
     bool pad36[0x2];
-    unsigned char m38;
+    unsigned char m_normals;
     uint8_t pad39[0x17];
-    unsigned char m50;
+    unsigned char m_tangents;
     uint8_t pad51[0x17];
     unsigned char m_biTangents[0x18];
     char pad69[0x90];
@@ -3134,7 +3134,7 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     (&apArg1->pBiNormalBuffer)[0] = (void*)mask;
     apArg1->pTangentBuffer = (void*)mask;
     sub->m0 = (void*)mask;
-    BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m10, ((ts->VertexCount)), sub);
+    BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m_positions, ((ts->VertexCount)), sub);
     Object4* ts2 = (&apArg1->spTriShape)[0];
     int32_t triangleCount = ts2->TriangleCount;
     apArg1->m_triangles_m_bufferStart = (void*)mask;
@@ -3144,7 +3144,7 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     mask = 0x200800000000000;
     if (arBufferDefinition->m_bufferLayout_m_elementsLayout_1_m_vectorConversion != 0xfa && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask) != 0)
     {
-        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m38, apArg1->spTriShape->VertexCount, &apArg1->pNormalBuffer);
+        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m_normals, apArg1->spTriShape->VertexCount, &apArg1->pNormalBuffer);
     }
     int64_t mask2 = 0x401000000000000;
     if ((&arBufferDefinition->m_bufferLayout_m_elementsLayout_3_m_vectorConversion)[0] != 0xfa && (mask2 & BSGeometry_GetVertexDesc((&apArg1->spTriShape)[0])) != 0)
@@ -3154,7 +3154,7 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* a
     }
     if (0xfa != arBufferDefinition->m_bufferLayout_m_elementsLayout_2_m_vectorConversion && (mask & BSGeometry_GetVertexDesc(apArg1->spTriShape)) != 0 && (BSGeometry_GetVertexDesc(apArg1->spTriShape) & mask2) != 0)
     {
-        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m50, (apArg1->spTriShape->VertexCount), &apArg1->pTangentBuffer);
+        BSClothUtils_BSTriShapeBuffer_setupTempBuffer(apArg1, &apArg1->m_tangents, (apArg1->spTriShape->VertexCount), &apArg1->pTangentBuffer);
     }
     BSClothUtils_BSTriShapeBuffer_fillInitialBuffers(apArg1);
     return apArg1;
@@ -3797,12 +3797,12 @@ struct NameRef
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
 };
 
 struct Matcher
 {
-    void* unk00;
+    void* ptransformSetSkel;
     char* text;
 };
 
@@ -3817,13 +3817,13 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_fbc51225_operator_call(Matcher
 {
     Matcher* self = *matcher;
     NameRef* name = *akKey;
-    char* text = (char*)(name->unk10 & 0xfffffffffffffffe);
-    int length = hkStringPtr_getLength(&name->unk10);
+    char* text = (char*)(name->m_name & 0xfffffffffffffffe);
+    int length = hkStringPtr_getLength(&name->m_name);
     if (strncmp(self->text, text, length) == 0)
     {
-        *(void**)self->unk00 = name;
+        *(void**)self->ptransformSetSkel = name;
     }
-    return *(void**)self->unk00 == 0;
+    return *(void**)self->ptransformSetSkel == 0;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_fbc51225_operator_call
 

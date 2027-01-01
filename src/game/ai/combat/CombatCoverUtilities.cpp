@@ -2139,11 +2139,11 @@ class CombatCoverSearchResult;
 class CombatPathingSearchArea;
 struct CombatCoverSearch {
     uint8_t unk00[0x10];
-    uint8_t unk10[0x120];
+    uint8_t SearchData[0x120];
     CombatCoverSearchResult* pCoverSearchResult;
     uint8_t unk138[8];
     CombatPathingSearchArea* spSearchArea;
-    uint8_t unk148[4];
+    uint8_t eResult[4];
     float CoverLocation_x;
     float CoverLocation_y;
     float CoverLocation_z;
@@ -2159,10 +2159,10 @@ struct BGSSaveGameBuffer {
 extern "C" void CombatCoverSearch_SaveGame(CombatCoverSearch* self, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatObject(self);
-    CombatCoverSearchData_SaveGame(&self->unk10, apSaveGameBuffer);
+    CombatCoverSearchData_SaveGame(&self->SearchData, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->pCoverSearchResult);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spSearchArea);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &self->unk148, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &self->eResult, 4, 4, 0);
 
     float f0 = self->CoverLocation_x;
     float f1 = self->CoverLocation_y;
@@ -2194,14 +2194,14 @@ class CombatPathingRequest;
 struct CombatCoverSearch
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char SearchData; // +0x10
     uint8_t pad11[0x11f];
     void* pCoverSearchResult; // +0x130
     CombatPathingRequest* pRequest; // +0x138
     CombatPathingSearchArea* spSearchArea; // +0x140
-    unsigned char m148; // +0x148
+    unsigned char eResult; // +0x148
     uint8_t pad149[0x3];
-    unsigned char m14c; // +0x14c
+    unsigned char CoverLocation; // +0x14c
     uint8_t pad14d[0xb];
     float CurrentLocation_x; // +0x158
     float CurrentLocation_y; // +0x15c
@@ -2236,7 +2236,7 @@ void* CombatObjectT_LoadGame_CombatObject(void*, void*);
 void CombatCoverSearch_LoadGame(CombatCoverSearch* apArg1, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(apArg1, apLoadGameBuffer);
-    CombatCoverSearchData_LoadGame(&apArg1->m10, apLoadGameBuffer);
+    CombatCoverSearchData_LoadGame(&apArg1->SearchData, apLoadGameBuffer);
     NiRefObject* combatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     apArg1->pCoverSearchResult = combatObject;
     NiRefObject* result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -2259,8 +2259,8 @@ void CombatCoverSearch_LoadGame(CombatCoverSearch* apArg1, BGSLoadGameBuffer* ap
             }
         }
     }
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->m148, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->m14c, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->eResult, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->CoverLocation, 4 + 8, 4);
     apArg1->CurrentLocation_x = NiPoint3_ZERO;
     apArg1->CurrentLocation_y = NiPoint3_ZERO_y;
     (&apArg1->CurrentLocation_z)[0] = NiPoint3_ZERO_z;
@@ -4700,7 +4700,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spDisableAimController;
 };
 
 
@@ -4709,7 +4709,7 @@ extern "C" void CombatEnterCoverPathController_SetDisableAimController(RefObject
     RefObject* self = rcx;
     RefObject* other = apDisableAimController;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spDisableAimController;
 
     if (current_ptr == other)
     {
@@ -4721,7 +4721,7 @@ extern "C" void CombatEnterCoverPathController_SetDisableAimController(RefObject
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spDisableAimController = other;
 
     if (current_ptr != nullptr)
     {
@@ -5203,7 +5203,7 @@ struct CombatCoverSearchDebugData
     CombatPathingSearchArea* spSearchArea; // +0x20
     void* ResultArray_pBuffer; // +0x28
     uint8_t pad30[0x10u];
-    unsigned char m40; // +0x40
+    unsigned char ThreatLocation; // +0x40
     uint8_t pad41[0xb];
     unsigned char ThreatAimLocation[0xc]; // +0x4c
 };
@@ -5330,7 +5330,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
             cur += 0x24;
         } while ((cur2) != 0);
     }
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->m40, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->ThreatLocation, 4 + 8, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, apArg1->ThreatAimLocation, 8 + 4, 4);
 }
 }   // namespace ns_CombatCoverSearchDebugData_LoadGame
@@ -18821,7 +18821,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x170];
-	unsigned __int64 u170;
+	unsigned __int64 GoalData_spCoverSearch;
 };
 
 void CombatPathingRequest_FinishedBuilding();
@@ -18830,7 +18830,7 @@ void CombatCoverSearch_FinishedPath(unsigned __int64);
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindCover(Object* apThis)
 {
 	CombatPathingRequest_FinishedBuilding();
-	CombatCoverSearch_FinishedPath(apThis->u170);
+	CombatCoverSearch_FinishedPath(apThis->GoalData_spCoverSearch);
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindCover
 

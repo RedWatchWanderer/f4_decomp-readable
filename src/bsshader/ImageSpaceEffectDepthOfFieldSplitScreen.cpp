@@ -32,7 +32,7 @@ struct ImageSpaceEffectDepthOfFieldSplitScreen
     void* mb0;
     void* pEffectOn_m_pBase;
     uint8_t padc0[0x8];
-    unsigned char mc8;
+    unsigned char MaskBuffer;
     uint8_t padc9[0xc7];
     unsigned char m190;
     uint8_t pad191[0x27];
@@ -170,7 +170,7 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(ImageSpaceEffectDepthOfFieldSp
         ImageSpaceTexture_dtor(cur);
         --cur2;
     } while ((cur2) >= 0);
-    ImageSpaceTexture_dtor(&apArg1->mc8);
+    ImageSpaceTexture_dtor(&apArg1->MaskBuffer);
     void* value13 = apArg1->pEffectOn_m_pBase;
     apArg1->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
     NiFree_NiMemoryDefines(value13);

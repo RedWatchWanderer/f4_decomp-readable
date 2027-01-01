@@ -112,7 +112,7 @@ class MapMarkerData;
 struct HUDNotificationEvent
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char MessageTitle;
     uint8_t pad9[0x7];
     Object5* pQuest;
     BGSQuestObjective* pObjective;
@@ -169,7 +169,7 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
 {
     BSStringT_char_1 tempTitleString;
     BSFixedString_ctor_2(apThis, arMessageType);
-    BSFixedStringCS_ctor(&apThis->m8);
+    BSFixedStringCS_ctor(&apThis->MessageTitle);
     int bSuppress = 0;
     apThis->pQuest = (Object5*)&arQuest;
     apThis->pObjective = 0;
@@ -189,7 +189,7 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     if ((char)bSuppress == 0)
     {
         BGSQuestInstanceText_ParseString(&tempTitleString, apThis->pQuest, apThis->pQuest->uiCurrentInstanceID);
-        BSFixedStringCS_operator_shl(&apThis->m8, (tempTitleString.pString != 0 ? (void*)(tempTitleString.pString) : (void*)("")));
+        BSFixedStringCS_operator_shl(&apThis->MessageTitle, (tempTitleString.pString != 0 ? (void*)(tempTitleString.pString) : (void*)("")));
     }
     Object4* pTemp = tempTitleString.pString;
     if (pTemp != 0)

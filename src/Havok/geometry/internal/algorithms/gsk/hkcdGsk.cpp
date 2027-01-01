@@ -68,7 +68,7 @@ struct RayCastOutput;
 struct RayCastOutput
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_fractionInOut; // +0x10
 };
 
 void hkcdGskBase_castRay_hkcdGsk_Vector4Shape(void*, void*, void*, RayCastOutput*);
@@ -78,7 +78,7 @@ void hkcdGsk_rayCast(void* verts, int numVerts, void* input, RayCastOutput* outp
     hkcdGsk_Vector4Shape shape;
     shape.m_vertices = verts;
     shape.m_numVertices = numVerts;
-    hkcdGskBase_castRay_hkcdGsk_Vector4Shape(&shape, input, &output->m10, output);
+    hkcdGskBase_castRay_hkcdGsk_Vector4Shape(&shape, input, &output->m_fractionInOut, output);
 }
 }   // namespace ns_hkcdGsk_rayCast_hkcdVertex
 

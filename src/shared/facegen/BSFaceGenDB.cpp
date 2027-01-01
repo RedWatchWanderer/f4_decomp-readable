@@ -3794,7 +3794,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3807,7 +3807,7 @@ void* BSTObjectArena_ctor_CoordData(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3825,7 +3825,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3838,7 +3838,7 @@ void* BSTObjectArena_ctor_TRI(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3894,8 +3894,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -3903,8 +3903,8 @@ void* BSResource_Entry_ctor_CoordData(void* apArg1, const BSResource::ID& arName
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -3917,8 +3917,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -3926,8 +3926,8 @@ void* BSResource_Entry_ctor_TRI(void* apArg1, const BSResource::ID& arNameID)
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -4675,7 +4675,7 @@ struct Cls {
     uint8_t f0d;
     uint8_t f0e;
     uint8_t unk0f;
-    uint8_t unk10[8];
+    uint8_t NameText[8];
 };
 
 extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_TRI_ArgsType(Cls* self, void* aNameText, Cls* arUserArgs)
@@ -4685,7 +4685,7 @@ extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_TRI_ArgsType(Cls
     self->f0c = arUserArgs->f0c;
     self->f0d = arUserArgs->f0d;
     self->f0e = arUserArgs->f0e;
-    BSFixedString_ctor_2(&self->unk10, aNameText);
+    BSFixedString_ctor_2(&self->NameText, aNameText);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_TRI_ArgsType
@@ -6179,7 +6179,7 @@ struct BSFaceGenDB_FG_CoordData
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char Name; // +0x8
     uint8_t pad9[0x7];
     unsigned char Data[0xb8]; // +0x10
 };
@@ -6206,13 +6206,13 @@ int BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(Object4* apArg1, v
         _InterlockedIncrement((long*)&arHandle->pEntry->Data->uiRefCount);
         value3 = (BSFaceGenDB_FG_CoordData*)value2;
     }
-    void* result = BSFixedString_QString(&value3->m8, apArg2, arHandle);
+    void* result = BSFixedString_QString(&value3->Name, apArg2, arHandle);
     BSsprintf_char_uint64(apArg1, 0x208, "\011%3u\011%s\015\012", value3->uiRefCount - 1, result);
     NiBinaryStream_PutS(apArg1->pStream, apArg1);
     if (_InterlockedDecrement((long*)&value3->uiRefCount) == 0)
     {
         FanFgFileDataS_dtor(value3->Data);
-        BSFixedString_dtor(&value3->m8);
+        BSFixedString_dtor(&value3->Name);
         MemoryManager::Instance().Deallocate(value3, false);
     }
     return BSContainer::Continue;

@@ -446,14 +446,14 @@ extern "C" void bnet_impl_JsonBuilder_ArrayEnd(Cls* self)
 struct TargetStruct
 {
     uint8_t unk00[0x18];
-    uint64_t unk18;
+    uint64_t m_json_m_length;
     uint8_t unk20[0x1038 - 0x20];
-    uint64_t unk1038;
+    uint64_t m_editionStack_m_size;
 };
 
 extern "C" bool bnet_impl_JsonBuilder_IsEmpty(TargetStruct* self)
 {
-    if (self->unk1038 != 0 || self->unk18 != 0)
+    if (self->m_editionStack_m_size != 0 || self->m_json_m_length != 0)
     {
         return false;
     }

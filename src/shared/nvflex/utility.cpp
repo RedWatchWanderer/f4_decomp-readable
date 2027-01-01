@@ -919,7 +919,7 @@ struct Element
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t Value;
     void* ptr10;
 };
 
@@ -945,7 +945,7 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
         {
             if (element->ptr10)
             {
-                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->unk0c);
+                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->Value);
                 element->ptr10 = nullptr;
             }
             element = reinterpret_cast<Element*>(reinterpret_cast<char*>(element) + 0x18);

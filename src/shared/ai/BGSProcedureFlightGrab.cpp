@@ -185,9 +185,9 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0xd0];
-    float md0; // +0xd0
-    float md4; // +0xd4
-    float md8; // +0xd8
+    float data_Location_x; // +0xd0
+    float data_Location_y; // +0xd4
+    float data_Location_z; // +0xd8
 };
 
 struct BGSProcessParams
@@ -244,9 +244,9 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
     {
         Actor* ractor = arContext->rParams->rProcessingActor;
         TESObjectREFR* value8 = (TESObjectREFR*)tmp;
-        elevatedPos.x = tmp->md0;
-        elevatedPos.y = tmp->md4;
-        elevatedPos.z = tmp->md8 + 1e+03f;
+        elevatedPos.x = tmp->data_Location_x;
+        elevatedPos.y = tmp->data_Location_y;
+        elevatedPos.z = tmp->data_Location_z + 1e+03f;
 
         TESObjectREFR_SetLocationOnReference(ractor, &elevatedPos);
         void* pintcell = value8->pParentCell;

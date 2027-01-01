@@ -10213,7 +10213,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    hkMemoryAllocator* unk58;
+    hkMemoryAllocator* m_heap;
 };
 
 void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -10221,7 +10221,7 @@ void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
     hknpDeactivatedIsland_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->blockFree(arg, 0x60);
+        tls->m_heap->blockFree(arg, 0x60);
     }
     return arg;
 }
@@ -10508,13 +10508,13 @@ struct Target
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10(Holder* holder, void* third, IndexSource* first, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth) = 0;
+    virtual void destructCollisionCache(Holder* holder, void* third, IndexSource* first, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth) = 0;
 };
 
 void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* third, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth)
 {
     Target* target = second->m_modifierManager->handlers[first->m_type];
-    target->unk10(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
+    target->destructCollisionCache(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
 }
 
 // @f4 0x14175a4b0  Havok/common/base/container/array/hkarray.h:351

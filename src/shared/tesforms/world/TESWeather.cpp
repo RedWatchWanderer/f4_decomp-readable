@@ -302,12 +302,12 @@ public:
     BSTArrayHeapAllocator allocator;                // 0xdd8
     BSTArrayBase arrayBase;                     // 0xde8
     char beforeFieldF78[0xf78 - 0xdec];             // 0xdec
-    char fieldF78[0x10];                            // 0xf78
+    char Aurora[0x10];                            // 0xf78
 };
 
 TESWeather::~TESWeather() {
     TESWeather_ClearData(this);
-    TESModel_dtor(&this->fieldF78);
+    TESModel_dtor(&this->Aurora);
 
     if (this->allocator.data != 0) {
         this->allocator.Deallocate();

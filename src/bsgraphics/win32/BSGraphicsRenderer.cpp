@@ -11253,14 +11253,14 @@ struct PixelShader {
     uint32_t uiID;
     uint32_t pad04;
     void* pShader;
-    uint64_t f10;
-    void* f18;
+    uint64_t ConstantBuffers_0_pBuffer;
+    void* ConstantBuffers_0_pData;
     uint64_t pad20;
-    uint64_t f28;
-    void* f30;
+    uint64_t ConstantBuffers_1_pBuffer;
+    void* ConstantBuffers_1_pData;
     uint64_t pad38;
-    uint64_t f40;
-    void* f48;
+    uint64_t ConstantBuffers_2_pBuffer;
+    void* ConstantBuffers_2_pData;
     uint64_t pad50;
     uint8_t f58[0x20];
 };
@@ -11300,22 +11300,22 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* apStream) {
             void* pbuffer = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uibcSize, 8);
             BSIOStreamTraits_Read(traits, pbuffer, uibcSize);
             if (constantBuffers[0]) {
-                pshader->f10 = constantBuffers[0];
+                pshader->ConstantBuffers_0_pBuffer = constantBuffers[0];
             } else {
-                pshader->f10 = 0;
-                pshader->f18 = PS_CB_SCRATCH;
+                pshader->ConstantBuffers_0_pBuffer = 0;
+                pshader->ConstantBuffers_0_pData = PS_CB_SCRATCH;
             }
             if (constantBuffers[1]) {
-                pshader->f28 = constantBuffers[1];
+                pshader->ConstantBuffers_1_pBuffer = constantBuffers[1];
             } else {
-                pshader->f28 = 0;
-                pshader->f30 = PS_CB_SCRATCH;
+                pshader->ConstantBuffers_1_pBuffer = 0;
+                pshader->ConstantBuffers_1_pData = PS_CB_SCRATCH;
             }
             if (constantBuffers[2]) {
-                pshader->f40 = constantBuffers[2];
+                pshader->ConstantBuffers_2_pBuffer = constantBuffers[2];
             } else {
-                pshader->f40 = 0;
-                pshader->f48 = PS_CB_SCRATCH;
+                pshader->ConstantBuffers_2_pBuffer = 0;
+                pshader->ConstantBuffers_2_pData = PS_CB_SCRATCH;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* pbuffer, uint32_t sz, void* linkage, void** out);
             ((CreateShaderFn)(BSGraphics_pDevice->vtbl[15]))(BSGraphics_pDevice, pbuffer, uibcSize, 0, &pshader->pShader);
@@ -16813,7 +16813,7 @@ struct RendererData
 struct RendererOwner
 {
     void* unk00;
-    void* unk08;
+    void* D3DResourceCreator;
 };
 
 extern __declspec(thread) RendererData* BSGraphics_pCurContext;
@@ -16858,7 +16858,7 @@ static inline void* GetDepthState(int32_t depth, int32_t stencil)
 void BSGraphics_SetDirtyStates(bool shadersOnly, bool abIsComputeShader)
 {
     RendererShadowState* __restrict pshadowState = GetState();
-    BSD3DResourceCreator_Flush(BSGraphics_pData->unk08, BSGraphics_pContext);
+    BSD3DResourceCreator_Flush(BSGraphics_pData->D3DResourceCreator, BSGraphics_pContext);
     if (pshadowState->uiDirty) {
         RendererShadowState* pLastDrawCallShadowState = GetShadow();
         bool bwasDirtyRenderTarget = (pshadowState->uiDirty & 1) != 0;

@@ -805,7 +805,7 @@ extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct LocalBSFixedString {
     void* data;
-    uint32_t unk08;
+    uint32_t uiDescriptorFormID;
 };
 
 
@@ -813,9 +813,9 @@ extern "C" LocalBSFixedString* BGSSoundTagSet_TagMapTESFileHelper_ctor_BSFixedSt
 {
     BSFixedString_ctor_2(self, asTag);
     if (apDescriptor != nullptr) {
-        self->unk08 = apDescriptor->iFormID;
+        self->uiDescriptorFormID = apDescriptor->iFormID;
     } else {
-        self->unk08 = 0;
+        self->uiDescriptorFormID = 0;
     }
     return self;
 }

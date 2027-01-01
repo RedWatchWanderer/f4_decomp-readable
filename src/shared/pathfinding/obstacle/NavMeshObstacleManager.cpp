@@ -204,7 +204,7 @@ struct NavMeshObstacleManager
     uint8_t pad58[0x8];
     int QueuedRefsToRemoveA_iSize; // +0x60
     uint8_t pad64[0x4];
-    unsigned char m68; // +0x68
+    unsigned char ObstaclesUpdateA; // +0x68
     uint8_t pad69[0x17];
     void* ObstaclesToAddToUpdateA_pBuffer; // +0x80
     uint8_t pad88[0x8];
@@ -214,7 +214,7 @@ struct NavMeshObstacleManager
     uint8_t pada0[0x8];
     int ObstaclesToRemoveFromUpdateA_iSize; // +0xa8
     uint8_t padac[0x4];
-    unsigned char mb0; // +0xb0
+    unsigned char ColObjToObstacleMap; // +0xb0
     uint8_t padb1[0x7];
     unsigned char mb8; // +0xb8
     uint8_t padb9[0x2f];
@@ -238,7 +238,7 @@ struct NavMeshObstacleManager
     uint8_t pad191[0x2f];
     unsigned char m1c0; // +0x1c0
     uint8_t pad1c1[0x27];
-    unsigned char m1e8; // +0x1e8
+    unsigned char ObstacleTaskletJobber; // +0x1e8
     uint8_t pad1e9[0x5f];
     unsigned char m248; // +0x248
     uint8_t pad249[0x27];
@@ -272,9 +272,9 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
 {
     int value = etMemContextS;
     etMemContextS = 0x4b;
-    BSContainer_ForEachKey(&this->mb0, NavMeshObstacleManager_RemoveColObjHelper);
+    BSContainer_ForEachKey(&this->ColObjToObstacleMap, NavMeshObstacleManager_RemoveColObjHelper);
     NavMeshObstacleManager_ClearAllObstacles(this);
-    BSTaskJobber_Shutdown(&this->m1e8);
+    BSTaskJobber_Shutdown(&this->ObstacleTaskletJobber);
     etMemContextS = value;
     if (this->ProcessedTasks_pBuffer != 0)
     {
@@ -291,7 +291,7 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
     BSTArrayBase_dtor(&this->BackgroundTasks_iSize);
     BSTArrayHeapAllocator_dtor(&this->BackgroundTasks_pBuffer);
     BSTScatterTableBase_dtor_ObstacleTaskData(&this->m248);
-    BSTaskJobber_dtor(&this->m1e8);
+    BSTaskJobber_dtor(&this->ObstacleTaskletJobber);
     BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(&this->m1c0);
     BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(&this->m190);
     if (this->QueuedRemovedDoorA_pBuffer != 0)
@@ -332,7 +332,7 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
     }
     BSTArrayBase_dtor(&this->ObstaclesToAddToUpdateA_iSize);
     BSTArrayHeapAllocator_dtor(&this->ObstaclesToAddToUpdateA_pBuffer);
-    BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&this->m68);
+    BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&this->ObstaclesUpdateA);
     if (this->QueuedRefsToRemoveA_pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(&this->QueuedRefsToRemoveA_pBuffer);

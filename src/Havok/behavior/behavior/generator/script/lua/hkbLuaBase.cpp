@@ -7328,7 +7328,7 @@ int hkbLuaBase_hkQsTransform_isApproximatelyEqual(void* self)
 namespace ns_hkbLuaBase_hkQsTransform_setZero {
 
 struct Transform {
-    __m128 unk00;
+    __m128 m_translation;
     __m128 m_rotation;
     __m128 m_scale;
 };
@@ -7341,7 +7341,7 @@ int hkbLuaBase_hkQsTransform_setZero(void* L)
     hkbLuaBase_checkNumArgs(L, 1, "hkQsTransform:setZero");
     Transform* transform = (Transform*)hkbLuaBase_hkQsTransform_check(L, 1);
     __m128 zero = _mm_setzero_ps();
-    transform->unk00 = zero;
+    transform->m_translation = zero;
     transform->m_rotation = zero;
     transform->m_scale = zero;
     return 0;

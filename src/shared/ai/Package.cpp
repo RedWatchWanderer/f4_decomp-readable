@@ -392,7 +392,7 @@ struct TESDataHandler
 struct LocalType
 {
 	char pad00[0x360];
-	unsigned int u360;
+	unsigned int iGlobalFlags;
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -414,7 +414,7 @@ void TESPackage_dtor(TESPackage* apThis)
 	if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
 	{
 	++apThis->uiRefCount;
-	if (((unsigned char)(pSaveLoadGame->u360 >> 1) & 1) || apThis->PackData_cPackType != PTYPE_GET_UP)
+	if (((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1) || apThis->PackData_cPackType != PTYPE_GET_UP)
 	{
 	ProcessLists_NullOutActorsPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis);
 	}

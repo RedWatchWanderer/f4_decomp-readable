@@ -1657,7 +1657,7 @@ struct State {
     float unk38;
     float unk3c;
     float unk40;
-    float unk44;
+    float fScale_1;
     uint32_t eType;
     float fDuration;
     float fStartTime;
@@ -1704,7 +1704,7 @@ void LocationRotationInterpolator_StartInterpolation(State* state,
     state->eType = aeEaseType;
     state->bFinished = false;
     state->fDuration = afDuration;
-    state->unk44 = afScaleEnd;
+    state->fScale_1 = afScaleEnd;
     state->fStartTime = (float)appTimer_uiLastTime;
 }
 

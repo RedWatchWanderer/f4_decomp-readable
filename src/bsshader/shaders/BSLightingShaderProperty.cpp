@@ -1507,7 +1507,7 @@ struct BSShaderMaterial {
 
 struct MainObject {
     uint8_t unk00[0x58];
-    BSShaderMaterial* unk58;
+    BSShaderMaterial* pMaterial;
     uint8_t unk60[0x10];
     NiColorA kProjectedUVParams;
     NiColorA kProjectedUVColor;
@@ -1563,7 +1563,7 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
     db.kProjectedUVColor_a = 0.0f;
 
     MainObject* self = (MainObject*)this;
-    BSShaderMaterial* vobj = self->unk58;
+    BSShaderMaterial* vobj = self->pMaterial;
     uint32_t CRC = vobj->ComputeCRC32(vobj->uiUniqueCode, false);
     NiColorA* source = self->pEmitColor;
 

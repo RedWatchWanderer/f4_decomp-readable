@@ -295,11 +295,11 @@ struct TESForm {
     char pad000[0x10];
     uint32_t iFormFlags;       // +0x10
     char pad014[0x134];
-    uint64_t field148;      // +0x148
+    uint64_t pTempRef;      // +0x148
     union {
         uint32_t id;            // +0x150
         BGSVoiceType* voiceType;
-    } field150;
+    } pVoiceType;
 
     TESFile* GetFile(int index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
@@ -315,14 +315,14 @@ void BGSTalkingActivator_InitItemImpl(TESForm* self)
 
     TESObjectACTI_InitActivatorData(self);
 
-    uint32_t itempint = self->field150.id;
-    self->field148 = 0;
+    uint32_t itempint = self->pVoiceType.id;
+    self->pTempRef = 0;
     if (itempint != 0) {
         TESFile* file = self->GetFile(-1);
         TESForm::AddCompileIndex(itempint, file);
 
         TESForm* form = (TESForm*)TESForm_GetFormByNumericID(itempint);
-        self->field150.voiceType = (BGSVoiceType*)RTDynamicCast(
+        self->pVoiceType.voiceType = (BGSVoiceType*)RTDynamicCast(
             form, 0, TESForm_RTTI_Type_Descriptor, BGSVoiceType_RTTI_Type_Descriptor, 0);
     }
 

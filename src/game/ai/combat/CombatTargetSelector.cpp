@@ -865,7 +865,7 @@ struct CombatTargetSelectorPreferred {
     uint32_t hTarget;       // 18 (a form ID)
     uint32_t ePriority;       // 1C
     uint8_t unk20[8];     // 20
-    uint8_t unk28[8];     // 28
+    uint8_t UpdateTimer[8];     // 28
     uint32_t hPreferredTarget;       // 30 (a form ID)
 };
 
@@ -881,7 +881,7 @@ void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selec
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hTarget);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &selector->ePriority, 4, 4);
     CombatFlagsT_int_LoadGame(selector->unk20, apLoadGameBuffer);
-    AITimer_LoadGame(selector->unk28, apLoadGameBuffer);
+    AITimer_LoadGame(selector->UpdateTimer, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hPreferredTarget);
 }
 }   // namespace ns_CombatTargetSelectorPreferred_LoadGame

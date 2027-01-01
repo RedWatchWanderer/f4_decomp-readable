@@ -512,7 +512,7 @@ struct WarpTarget {
 struct MovementPlannerAgentWarpView {
     uint8_t unk00[0x28];
     uint8_t unk28[0x30];    // 28 (a saved location)
-    uint8_t unk58[0x30];    // 58 (a saved location)
+    uint8_t WarpLocation[0x30];    // 58 (a saved location)
     float fWarpTimer;            // 88
     uint32_t unk8C;
     WarpTarget* pActor;     // 90
@@ -528,7 +528,7 @@ void BSPathingLocation_Write(void* location, BSPathingStreamWrite* stream);  // 
 void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, BSPathingStreamWrite* arStream)
 {
     BSPathingLocation_Write(agent->unk28, arStream);
-    BSPathingLocation_Write(agent->unk58, arStream);
+    BSPathingLocation_Write(agent->WarpLocation, arStream);
     arStream->WriteFloat(agent->fWarpTimer);
     arStream->DoWriteNumericID(agent->pActor ? agent->pActor->iFormID : 0);
     arStream->WriteUInt32(agent->eState);

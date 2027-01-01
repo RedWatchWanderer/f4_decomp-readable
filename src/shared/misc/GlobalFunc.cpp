@@ -1040,7 +1040,7 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
 struct GetLocationCell_Struct
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x05];
 };
 
@@ -1055,7 +1055,7 @@ extern "C" void* GetLocationCell(GetLocationCell_Struct* self)
         return nullptr;
     }
 
-    if (self->unk1a == 0x3f)
+    if (self->cFormType == 0x3f)
     {
         return self;
     }
@@ -1250,12 +1250,12 @@ struct Obj {
 
 struct Container {
     uint8_t unk00[0x138];
-    Obj* unk138;
+    Obj* spProperties_1;
 };
 
 extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Container* apGeometry)
 {
-    Obj* pshaderprop = apGeometry->unk138;
+    Obj* pshaderprop = apGeometry->spProperties_1;
     if (pshaderprop == nullptr) {
         return BSVisit::Continue;
     }

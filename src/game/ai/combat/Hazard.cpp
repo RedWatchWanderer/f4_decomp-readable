@@ -1422,7 +1422,7 @@ struct Hazard {
     uint32_t fMagnitude;             // 12C
     uint8_t unk130[8];
     NiPointer_NiLight spLight;     // 138 (a reference-counted pointer)
-    uint8_t unk140[8];           // 140
+    uint8_t hSound[8];           // 140
     uint32_t uiFlags;             // 148
 };
 
@@ -1443,7 +1443,7 @@ void Hazard_Revert(Hazard* hazard)
     hazard->fMagnitude = 0;
     hazard->uiFlags = 0;
     hazard->spLight = 0;
-    BSSoundHandle_Stop(hazard->unk140);
+    BSSoundHandle_Stop(hazard->hSound);
 }
 }   // namespace ns_Hazard_Revert
 
@@ -2019,7 +2019,7 @@ struct BGSSoundDescriptorForm {
 
 struct NiAVObject {
     uint8_t unk00[0xa0];
-    void* unkA0;
+    void* m_kWorld_m_Translate;
 };
 
 struct BGSHazard {
@@ -2058,7 +2058,7 @@ void Hazard::StartSounds()
 
     float fdistance;
     if (p3d) {
-        fdistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &p3d->unkA0);
+        fdistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &p3d->m_kWorld_m_Translate);
     } else {
         fdistance = 0.0f;
     }

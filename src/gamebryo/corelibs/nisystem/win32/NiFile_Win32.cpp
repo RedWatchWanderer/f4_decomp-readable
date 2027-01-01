@@ -23,7 +23,7 @@ struct NiFile {
     void* vtable;
     uint8_t unk08[0x28];
     void* m_pBuffer;
-    uint8_t unk38[0x14];
+    uint8_t m_kSystemFile[0x14];
     uint8_t m_bGood;
 };
 
@@ -34,7 +34,7 @@ extern "C" void NiFile_dtor(NiFile* self)
         NiFile_Flush(self);
     }
     NiFree_NiMemoryDefines(self->m_pBuffer);
-    BSSystemFile_dtor(&self->unk38);
+    BSSystemFile_dtor(&self->m_kSystemFile);
     NiBinaryStream_dtor(self);
 }
 }   // namespace ns_NiFile_dtor

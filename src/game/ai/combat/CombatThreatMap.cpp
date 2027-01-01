@@ -7354,11 +7354,11 @@ struct TargetObject {
     uint64_t unk_field_2;
     void* field_0x10;
     uint64_t unk_field_3;
-    void* field_0x20;
+    void* pTable;
 };
 
 extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
+    void* base_ptr = this_ptr->pTable;
 
     if (base_ptr != nullptr) {
         uint32_t index = this_ptr->field_0x04;
@@ -7385,11 +7385,11 @@ struct TargetObject {
     uint64_t unk_field_2;
     void* field_0x10;
     uint64_t unk_field_3;
-    void* field_0x20;
+    void* pTable;
 };
 
 extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap_2(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
+    void* base_ptr = this_ptr->pTable;
 
     if (base_ptr != nullptr) {
         uint32_t index = this_ptr->field_0x04;

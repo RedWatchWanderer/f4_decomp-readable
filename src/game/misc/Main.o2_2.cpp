@@ -708,7 +708,7 @@ extern "C" float BSFadeNode_fLODFadeOutActorMult;
 
 struct Cls {
     uint8_t unk00[0xb8];
-    void* unk_b8;
+    void* pParentCell;
 };
 
 struct Cls2 {
@@ -738,7 +738,7 @@ extern "C" void Main_OnIdle_ScaleLOD()
     void* g = pPlayer;
     if (g != nullptr) {
         Cls* obj = static_cast<Cls*>(g);
-        void* c = obj->unk_b8;
+        void* c = obj->pParentCell;
         if (c != nullptr) {
             Cls2* c2 = static_cast<Cls2*>(c);
             if ((c2->flags & 1) != 0) {
@@ -10184,9 +10184,9 @@ struct Data;
 struct Data
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char strEvent; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char strMsg; // +0x10
     uint8_t pad11[0x7];
     void* strContext; // +0x18
 };
@@ -10196,8 +10196,8 @@ void* BSFixedString_dtor(void*);
 void* HelpMessageManager_Data_scalar_deleting_dtor(Data* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->strContext);
-    BSFixedString_dtor(&apArg1->m10);
-    BSFixedString_dtor(&apArg1->m8);
+    BSFixedString_dtor(&apArg1->strMsg);
+    BSFixedString_dtor(&apArg1->strEvent);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);
@@ -10848,7 +10848,7 @@ struct SubtitleManager;
 struct SubtitleManager
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char SubtitlePriorityArray; // +0x8
     uint8_t pad9[0x1f];
     unsigned char SubtitleDisplayData[0x28]; // +0x28
 };
@@ -10860,7 +10860,7 @@ void* BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(void*, int);
 void* SubtitleManager_scalar_deleting_dtor(SubtitleManager* apArg1, int apArg2)
 {
     BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(apArg1->SubtitleDisplayData, apArg2);
-    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apArg1->SubtitlePriorityArray);
     BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
     if ((apArg2 & 1) != 0)
     {

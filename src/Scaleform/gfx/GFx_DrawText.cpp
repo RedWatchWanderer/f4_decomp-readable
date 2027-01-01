@@ -2577,7 +2577,7 @@ struct DrawTextManagerImpl
     uint32_t DefaultTextParams_FontStyle;
     uint32_t DefaultTextParams_FontSize;
     uint8_t unk4c[0x50 - 0x4c];
-    uint8_t unk50[0x58 - 0x50];
+    uint8_t DefaultTextParams_FontName[0x58 - 0x50];
     uint8_t DefaultTextParams_Underline;
     uint8_t DefaultTextParams_Multiline;
     uint8_t DefaultTextParams_WordWrap;
@@ -2600,7 +2600,7 @@ void DrawTextManager::SetDefaultTextParams(const TextParams* params)
     target->DefaultTextParams_VAlignment = params->VAlignment;
     target->DefaultTextParams_FontStyle = params->FontStyle;
     target->DefaultTextParams_FontSize = params->FontSize;
-    Scaleform_String_operator_assign_SF_String(target->unk50, &params->unk18);
+    Scaleform_String_operator_assign_SF_String(target->DefaultTextParams_FontName, &params->unk18);
     target->DefaultTextParams_Underline = params->Underline;
     target->DefaultTextParams_Multiline = params->Multiline;
     target->DefaultTextParams_WordWrap = params->WordWrap;

@@ -2072,7 +2072,7 @@ struct Motion {
     void* f48;
     void* f50;
     void* f58;
-    void* f60;
+    void* spWorldNP;
 };
 
 // bhkCharRigidBodyController, virtual slot 53. Vtable slots 0..65 are declared
@@ -2157,7 +2157,7 @@ void bhkCharRigidBodyController::GetPredictedPositionImpl(hkVector4f* arPos) {
         float scale = bhkWorld_fPhysicsUpdateRemainderS;
         GetBodyIdImpl(&state);
         Motion* motion = GetWorldImpl();
-        float* src = hknpWorld_getBodyLinearVelocity(motion->f60, state);
+        float* src = hknpWorld_getBodyLinearVelocity(motion->spWorldNP, state);
         arPos->v = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(scale), *(__m128*)src), arPos->v);
     }
 }
@@ -4048,7 +4048,7 @@ struct Object3;
 
 struct Object
 {
-    void* m0;
+    void* pBuffer;
     uint32_t iAllocSize;
     uint8_t padc[0x4];
     uint8_t m10;
@@ -4089,7 +4089,7 @@ uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* a
     if (iindex != 0xFFFFFFFF)
     {
         uint64_t offset = ((uint64_t)iindex + (uint64_t)iindex * 2) * 16;
-        void* dst = (uint8_t*)aValue->m0 + offset;
+        void* dst = (uint8_t*)aValue->pBuffer + offset;
         if (dst != 0)
         {
             Object3* sub = (Object3*)dst;

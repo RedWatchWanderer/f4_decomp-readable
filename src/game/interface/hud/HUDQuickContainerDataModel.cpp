@@ -3652,7 +3652,7 @@ struct Object
 
 struct Result1
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_pObject;
 };
 
 extern unsigned __int64 pPlayer;
@@ -3666,7 +3666,7 @@ unsigned char HUDQuickContainerDataModel_lambda_f3285d06_operator_call(Object* a
 	if (actorDoingPlayerCommand)
 	{
 	Result1* r1 = BSTCachedCalculation_lambda_511d3e05_operator_call(apThis->sppickRef);
-	unsigned char r2 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, r1->u0);
+	unsigned char r2 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, r1->m_pObject);
 	unsigned __int64 v0 = r2;
 	if (!(unsigned char)v0)
 	{
@@ -3850,7 +3850,7 @@ struct Object
 
 struct Result0
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_pObject;
 };
 
 struct Member8_Type2_8
@@ -3873,7 +3873,7 @@ unsigned char HUDQuickContainerDataModel_lambda_d6589927_operator_call(void*);
 unsigned char HUDQuickContainerDataModel_lambda_5a6b4f60_operator_call(Object* apThis)
 {
 	Result0* r0 = BSTCachedCalculation_lambda_511d3e05_operator_call(apThis->sppickRef);
-	unsigned char r1 = TESObjectREFR_IsActivationBlocked(r0->u0);
+	unsigned char r1 = TESObjectREFR_IsActivationBlocked(r0->m_pObject);
 	if (r1)
 	{
 	Type2_8* v0 = apThis->isPowerArmorWorkbench;
@@ -4425,9 +4425,9 @@ struct Object7
 struct Object8
 {
     uint8_t pad0[0xc0];
-    int mc0;
+    int ButtonsDataA_iSize;
     uint8_t padc4[0x1c];
-    unsigned char me0;
+    unsigned char ButtonsActive;
 };
 
 struct Object9
@@ -4498,7 +4498,7 @@ bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(Object* apArg1)
                     if (apArg1->multiActivateMenuActive->hasValue == 0)
                     {
                         Object7* value13 = apArg1->multiActivateMenuActive;
-                        apArg1->multiActivateMenuActive->AlignedBuffer = BSTSingletonSDMBase_pinstanceS_MultiActivateManager->me0;
+                        apArg1->multiActivateMenuActive->AlignedBuffer = BSTSingletonSDMBase_pinstanceS_MultiActivateManager->ButtonsActive;
                         value13->hasValue = 1;
                         value15 = value13;
                     }
@@ -4508,7 +4508,7 @@ bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(Object* apArg1)
                         if (apArg1->usePerkButton->hasValue == 0)
                         {
                             Object9* value16 = apArg1->usePerkButton;
-                            apArg1->usePerkButton->AlignedBuffer = (BSTSingletonSDMBase_pinstanceS_MultiActivateManager->mc0 == 2);
+                            apArg1->usePerkButton->AlignedBuffer = (BSTSingletonSDMBase_pinstanceS_MultiActivateManager->ButtonsDataA_iSize == 2);
                             value16->hasValue = 1;
                             value18 = value16;
                         }
@@ -12034,15 +12034,15 @@ extern "C" void* TESObjectREFR_GetLock(void* self);
 
 struct Cls {
     uint8_t unk00;
-    uint8_t unk01;
+    uint8_t hasValue;
     uint8_t unk02[6];
-    void* unk08;
+    void* Functor;
 };
 
 extern "C" Cls* BSTCachedCalculation_lambda_1881dc9e_operator_call(Cls* self)
 {
-    if (self->unk01 == 0) {
-        void* p = BSTCachedCalculation_lambda_170b21ea_operator_call(self->unk08);
+    if (self->hasValue == 0) {
+        void* p = BSTCachedCalculation_lambda_170b21ea_operator_call(self->Functor);
         void* rdi = *static_cast<void**>(p);
         void* rax = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(rdi);
         if (rax != nullptr) {
@@ -12058,8 +12058,8 @@ extern "C" Cls* BSTCachedCalculation_lambda_1881dc9e_operator_call(Cls* self)
             al = 0;
         }
         self->unk00 = al;
-        if (self->unk01 == 0) {
-            self->unk01 = 1;
+        if (self->hasValue == 0) {
+            self->hasValue = 1;
         }
     }
     return self;
@@ -12460,8 +12460,8 @@ struct Object5;
 
 struct Object
 {
-    Object3* m0;
-    unsigned char m8;
+    Object3* AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
     void* m10;
 };
@@ -12506,24 +12506,24 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
     NiRefObject* sub;
     long oldRefCount;
     Object5* sub2;
-    if (apArg1->m8 == 0)
+    if (apArg1->hasValue == 0)
     {
         value = apArg1->m10;
         tmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value, &tmp);
         result = nullptr;
-        if (apArg1->m8 != 0)
+        if (apArg1->hasValue != 0)
         {
-            if (apArg1->m0 != (void*)tmp)
+            if (apArg1->AlignedBuffer != (void*)tmp)
             {
-                value4 = apArg1->m0;
+                value4 = apArg1->AlignedBuffer;
                 if (tmp != 0)
                 {
-                    value3 = apArg1->m0;
+                    value3 = apArg1->AlignedBuffer;
                     _InterlockedIncrement((long*)&tmp->m28);
                     value4 = (Object3*)value3;
                 }
-                apArg1->m0 = (Object3*)tmp;
+                apArg1->AlignedBuffer = (Object3*)tmp;
                 if (value4 != 0)
                 {
                     sub = (NiRefObject*)&value4->m20;
@@ -12537,13 +12537,13 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
         }
         else
         {
-            apArg1->m0 = (Object3*)tmp;
+            apArg1->AlignedBuffer = (Object3*)tmp;
             if (tmp != 0)
             {
                 _InterlockedIncrement((long*)&tmp->m28);
             }
-            apArg1->m0 = (Object3*)tmp;
-            apArg1->m8 = 1;
+            apArg1->AlignedBuffer = (Object3*)tmp;
+            apArg1->hasValue = 1;
         }
         if (tmp != 0)
         {
@@ -12734,19 +12734,19 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 
 struct BSTCachedCalculation_lambda_5a817d1a_operator_call_Struct {
     uint8_t unk00;
-    uint8_t unk01;
+    uint8_t hasValue;
     uint32_t unk_field_1;
-    uint64_t unk08;
+    uint64_t Functor;
 };
 
 extern "C" BSTCachedCalculation_lambda_5a817d1a_operator_call_Struct* BSTCachedCalculation_lambda_5a817d1a_operator_call(BSTCachedCalculation_lambda_5a817d1a_operator_call_Struct* self)
 {
-    if (self->unk01 == 0) {
-        void* p = BSTCachedCalculation_lambda_511d3e05_operator_call(reinterpret_cast<void*>(self->unk08));
+    if (self->hasValue == 0) {
+        void* p = BSTCachedCalculation_lambda_511d3e05_operator_call(reinterpret_cast<void*>(self->Functor));
         void* r = TESObjectREFR_HasContainer(*reinterpret_cast<void**>(p));
         self->unk00 = (r != nullptr) ? 1 : 0;
-        if (self->unk01 == 0) {
-            self->unk01 = 1;
+        if (self->hasValue == 0) {
+            self->hasValue = 1;
         }
     }
     return self;
@@ -12796,18 +12796,18 @@ extern "C" uint8_t UIMessageQueue_HasMessage_BSTArray(void* self, void* ptr, uin
 
 struct Cls {
     uint8_t unk00;
-    uint8_t unk01;
+    uint8_t hasValue;
     uint8_t unk02[6];
-    void* unk08;
+    void* Functor;
 };
 
 extern "C" Cls* BSTCachedCalculation_lambda_741ff5bc_operator_call(Cls* self)
 {
-    if (self->unk01 == 0) {
-        void* p = static_cast<uint8_t*>(self->unk08) + 0x250;
+    if (self->hasValue == 0) {
+        void* p = static_cast<uint8_t*>(self->Functor) + 0x250;
         self->unk00 = UIMessageQueue_HasMessage_BSTArray(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, p, UIMT_SHOW);
-        if (self->unk01 == 0) {
-            self->unk01 = 1;
+        if (self->hasValue == 0) {
+            self->hasValue = 1;
         }
     }
     return self;
@@ -13059,22 +13059,22 @@ extern "C" uint8_t ExtraDataList_IsActivateParentOnly(void* self);
 struct BSTCachedCalculation_lambda_95a50307_operator_call_Struct
 {
     uint8_t unk00;
-    uint8_t unk01;
-    uint64_t unk08;
+    uint8_t hasValue;
+    uint64_t Functor;
 };
 
 extern "C" BSTCachedCalculation_lambda_95a50307_operator_call_Struct* BSTCachedCalculation_lambda_95a50307_operator_call(BSTCachedCalculation_lambda_95a50307_operator_call_Struct* self)
 {
-    if (self->unk01 == 0)
+    if (self->hasValue == 0)
     {
-        void* p = BSTCachedCalculation_lambda_511d3e05_operator_call(reinterpret_cast<void*>(self->unk08));
+        void* p = BSTCachedCalculation_lambda_511d3e05_operator_call(reinterpret_cast<void*>(self->Functor));
         void* q = *reinterpret_cast<void**>(p);
         void* r = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x100);
         uint8_t result = ExtraDataList_IsActivateParentOnly(r);
         self->unk00 = result;
-        if (self->unk01 == 0)
+        if (self->hasValue == 0)
         {
-            self->unk01 = 1;
+            self->hasValue = 1;
         }
     }
     return self;
@@ -13164,23 +13164,23 @@ extern "C" uint32_t HUDQuickContainerDataModel_lambda_4b60d288_operator_call(voi
 
 struct Cls {
     uint32_t unk00;
-    uint8_t unk04;
+    uint8_t hasValue;
     uint8_t unk05;
     uint16_t unk06;
-    void* unk08;
+    void* Functor;
 };
 
 extern "C" Cls* BSTCachedCalculation_lambda_a98a829f_operator_call(Cls* self)
 {
-    if (self->unk04 == 0) {
+    if (self->hasValue == 0) {
         uint32_t val;
-        HUDQuickContainerDataModel_lambda_4b60d288_operator_call(self->unk08, &val);
+        HUDQuickContainerDataModel_lambda_4b60d288_operator_call(self->Functor, &val);
         uint32_t v = val;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        bool flag = (self->unk04 == 0);
+        bool flag = (self->hasValue == 0);
         self->unk00 = v;
         if (flag) {
-            self->unk04 = 1;
+            self->hasValue = 1;
         }
     }
     return self;
@@ -14159,23 +14159,23 @@ extern "C" uint32_t HUDQuickContainerDataModel_lambda_9da4e5f4_operator_call(voi
 
 struct Cls {
     uint32_t unk00;
-    uint8_t unk04;
+    uint8_t hasValue;
     uint8_t unk05;
     uint16_t unk06;
-    void* unk08;
+    void* Functor;
 };
 
 extern "C" Cls* BSTCachedCalculation_lambda_fd9b4f0c_operator_call(Cls* self)
 {
-    if (self->unk04 == 0) {
+    if (self->hasValue == 0) {
         uint32_t val;
-        HUDQuickContainerDataModel_lambda_9da4e5f4_operator_call(self->unk08, &val);
+        HUDQuickContainerDataModel_lambda_9da4e5f4_operator_call(self->Functor, &val);
         uint32_t v = val;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        bool flag = (self->unk04 == 0);
+        bool flag = (self->hasValue == 0);
         self->unk00 = v;
         if (flag) {
-            self->unk04 = 1;
+            self->hasValue = 1;
         }
     }
     return self;

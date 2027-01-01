@@ -6999,7 +6999,7 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x8];
-    int m8;
+    int RefCount;
 };
 
 struct Object7
@@ -7039,7 +7039,7 @@ void Sprite::graphicsGet(Scaleform_GFx_AS3_SPtr* apArg2)
             Object6* result2 = pDispObj->GetDrawingContext();
             if (result2 != 0)
             {
-                ++result2->m8;
+                ++result2->RefCount;
             }
             if (value3->pDrawing != 0)
             {

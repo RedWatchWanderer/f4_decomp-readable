@@ -8309,18 +8309,18 @@ extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAcces
 struct Obj {
     uint8_t unk00[0x110];
     void* unk110;
-    void* unk118;
+    void* pLastBlock;
 };
 
 extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveStoreBlock(Obj* self, Obj* apBlock)
 {
     uint64_t local;
     BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(reinterpret_cast<uint8_t*>(self) + 0x110, apBlock, &local);
-    void* current = self->unk118;
+    void* current = self->pLastBlock;
     uint32_t currentVal = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(current) + 0x50);
     uint32_t otherVal = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apBlock) + 0x50);
     if (otherVal > currentVal) {
-        self->unk118 = apBlock;
+        self->pLastBlock = apBlock;
     }
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveStoreBlock

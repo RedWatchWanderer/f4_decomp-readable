@@ -251,14 +251,14 @@ extern "C" uint8_t BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
 
 struct BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct {
     uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+    uint32_t uiStackID;
+    uint8_t bResult;
 };
 
 extern "C" uint32_t BGSInventoryList_IsQuestObjectFunctor_operator_call(BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* self, BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* arItem)
 {
     if (*(uint64_t*)arItem == self->unk00) {
-        self->unk0c = BGSInventoryItem_IsQuestObject(arItem, self->unk08);
+        self->bResult = BGSInventoryItem_IsQuestObject(arItem, self->uiStackID);
         return BSContainer::Stop;
     }
     return BSContainer::Continue;

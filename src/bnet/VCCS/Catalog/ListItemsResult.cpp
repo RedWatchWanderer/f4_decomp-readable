@@ -62,36 +62,36 @@ struct Object2;
 
 struct Object
 {
-    void* m0;
-    void* m8;
+    void* m_itemArray_m_ptr;
+    void* m_itemArray_m_deleter;
     void* m10;
     void* m18;
 };
 
 struct Object2
 {
-    void* m0;
-    void* m8;
-    void* m10;
+    void* m_itemArray_m_ptr;
+    void* m_itemArray_m_deleter;
+    void* m_pageInfo_m_startRow;
     void* m18;
 };
 
 Object2* bnet_VCCS_Catalog_ListItemsResult_operator_assign(Object2* apArg1, Object* apArg2)
 {
-    void* value = apArg1->m8;
-    apArg1->m8 = apArg2->m8;
-    void* value2 = apArg2->m0;
-    apArg2->m8 = value;
-    void* value3 = apArg1->m0;
-    apArg1->m0 = value2;
-    void* value4 = apArg2->m8;
-    apArg2->m0 = value3;
+    void* value = apArg1->m_itemArray_m_deleter;
+    apArg1->m_itemArray_m_deleter = apArg2->m_itemArray_m_deleter;
+    void* value2 = apArg2->m_itemArray_m_ptr;
+    apArg2->m_itemArray_m_deleter = value;
+    void* value3 = apArg1->m_itemArray_m_ptr;
+    apArg1->m_itemArray_m_ptr = value2;
+    void* value4 = apArg2->m_itemArray_m_deleter;
+    apArg2->m_itemArray_m_ptr = value3;
     if (value4 != 0)
     {
         ((void (*)(void*, Object*, void*))value4)(value3, apArg2, value);
     }
-    (&apArg2->m0)[0] = 0;
-    apArg1->m10 = apArg2->m10;
+    (&apArg2->m_itemArray_m_ptr)[0] = 0;
+    apArg1->m_pageInfo_m_startRow = apArg2->m10;
     apArg1->m18 = apArg2->m18;
     return apArg1;
 }

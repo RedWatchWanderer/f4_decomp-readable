@@ -9664,7 +9664,7 @@ struct Object {
     float m00;
     float m01;
     float m02;
-    float m03;
+    float M_0_3;
     float m10;
     float m11;
     float m12;
@@ -9678,7 +9678,7 @@ struct Object {
 Object* Scaleform_Render_Matrix3x4_float_Translation(Object* matrix, float tX, float tY, float tZ)
 {
     memset(matrix, 0, 0x30);
-    matrix->m03 = tX;
+    matrix->M_0_3 = tX;
     matrix->m13 = tY;
     matrix->m23 = tZ;
     matrix->m00 = 1.0f;

@@ -554,7 +554,7 @@ struct NiRefObject
 struct Object2
 {
     uint8_t pad0[0x8];
-    NiRefObject* m8;
+    NiRefObject* Value;
     void* pNext;
 };
 
@@ -586,7 +586,7 @@ void BSTScatterTableBase_dtor_BSFaceGenModelMap(BSTScatterTableBase* apArg1)
                 if (pTable->pNext != zero)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFaceGenModelMap(pTable, (uint8_t*)pTable + 8);
-                    NiRefObject* value = pTable->m8;
+                    NiRefObject* value = pTable->Value;
                     pTable->pNext = zero;
                     if (value != nullptr)
                     {

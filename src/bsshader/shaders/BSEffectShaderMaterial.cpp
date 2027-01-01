@@ -135,13 +135,13 @@ struct BSEffectShaderMaterial
     Object6* spEnvMapMask; // +0x70
     Object5* spNormalMap; // +0x78
     uint8_t pad80[0x8];
-    unsigned char m88; // +0x88
+    unsigned char strTextureFilename; // +0x88
     uint8_t pad89[0x7];
-    unsigned char m90; // +0x90
+    unsigned char strGrayscaleTextureFilename; // +0x90
     uint8_t pad91[0x7];
-    unsigned char m98; // +0x98
+    unsigned char strEnvmapFilename; // +0x98
     uint8_t pad99[0x7];
-    unsigned char ma0; // +0xa0
+    unsigned char strEnvmapMaskFilename; // +0xa0
     uint8_t pada1[0x7];
     void* strNormalFilename; // +0xa8
 };
@@ -227,10 +227,10 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
         }
     }
     BSFixedString_dtor(&apArg1->strNormalFilename);
-    BSFixedString_dtor(&apArg1->ma0);
-    BSFixedString_dtor(&apArg1->m98);
-    BSFixedString_dtor(&apArg1->m90);
-    BSFixedString_dtor(&apArg1->m88);
+    BSFixedString_dtor(&apArg1->strEnvmapMaskFilename);
+    BSFixedString_dtor(&apArg1->strEnvmapFilename);
+    BSFixedString_dtor(&apArg1->strGrayscaleTextureFilename);
+    BSFixedString_dtor(&apArg1->strTextureFilename);
     if (apArg1->spNormalMap != 0)
     {
         Object5* oldNormalMap = apArg1->spNormalMap;
@@ -411,15 +411,15 @@ struct BSEffectShaderMaterial
     uint8_t pad58[0x28];
     float fSoftFalloffDepth;
     float fBaseColorScale;
-    unsigned char m88;
+    unsigned char strTextureFilename;
     uint8_t pad89[0x7];
-    unsigned char m90;
+    unsigned char strGrayscaleTextureFilename;
     uint8_t pad91[0x7];
-    unsigned char m98;
+    unsigned char strEnvmapFilename;
     uint8_t pad99[0x7];
-    unsigned char ma0;
+    unsigned char strEnvmapMaskFilename;
     uint8_t pada1[0x7];
-    unsigned char ma8;
+    unsigned char strNormalFilename;
     uint8_t pada9[0x7];
     float fEnvmapScale;
     unsigned char ucTextureClampMode;
@@ -455,15 +455,15 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
 {
     StackObj20 db;
     uint32_t CRC = BSShaderMaterial_ComputeCRC32(apArg1);
-    const char* text = BSFixedString_QString(&apArg1->m88);
+    const char* text = BSFixedString_QString(&apArg1->strTextureFilename);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
-    text = BSFixedString_QString(&apArg1->m90);
+    text = BSFixedString_QString(&apArg1->strGrayscaleTextureFilename);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
-    text = BSFixedString_QString(&apArg1->m98);
+    text = BSFixedString_QString(&apArg1->strEnvmapFilename);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
-    text = BSFixedString_QString(&apArg1->ma8);
+    text = BSFixedString_QString(&apArg1->strNormalFilename);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
-    text = BSFixedString_QString(&apArg1->ma0);
+    text = BSFixedString_QString(&apArg1->strEnvmapMaskFilename);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     uint8_t b4 = apArg1->ucTextureClampMode;
     float f3c = apArg1->kFalloffData_g;

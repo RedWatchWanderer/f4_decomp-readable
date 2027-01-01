@@ -1130,7 +1130,7 @@ extern "C" void* std_Func_impl_vftable_uchar;
 
 struct std_function {
     void* vtable;
-    uint64_t unk08;
+    uint64_t _Pobj_1;
     uint64_t unk10;
     void* _Impl;
 };
@@ -1145,7 +1145,7 @@ extern "C" std_function* std_function_operator_assign_uchar(std_function* self, 
         self->_Impl = nullptr;
     }
     self->vtable = &std_Func_impl_vftable_uchar;
-    self->unk08 = *reinterpret_cast<uint64_t*>(_Func);
+    self->_Pobj_1 = *reinterpret_cast<uint64_t*>(_Func);
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->_Impl = self;
     return self;

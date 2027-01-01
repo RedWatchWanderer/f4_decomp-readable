@@ -6226,7 +6226,7 @@ struct Cls_118 {
 
 struct Cls_58 {
     uint8_t unk00[0x58];
-    uint32_t field58;
+    uint32_t uiDirection;
 };
 
 extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyFlank* self)
@@ -6245,7 +6245,7 @@ extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyF
         Cls_58* r = static_cast<Cls_58*>(self->spSearchData);
         Cls_118* q = static_cast<Cls_118*>(vt->ptr118);
         uint32_t v = q->field48 & 0xF;
-        r->field58 = v;
+        r->uiDirection = v;
     }
     return eresult;
 }
@@ -9611,7 +9611,7 @@ struct CombatPathRequestGeneric
     uint64_t unk20;
     uint64_t unk28;
     void* GoalData_spSearchData;
-    void* unk38;
+    void* SearchData;
     uint64_t SearchData_pRequest;
     uint64_t unk48;
     void* SearchData_spSearchData;
@@ -9643,7 +9643,7 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyDistract(CombatPat
     }
 
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->GoalData_spSearchData);
-    CombatPathingSearchPolicyStandard_SaveGame(&object->unk38, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(&object->SearchData, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->SearchData_spTargetLocationSearch);
     return CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->SearchData_spSearchData);
 }

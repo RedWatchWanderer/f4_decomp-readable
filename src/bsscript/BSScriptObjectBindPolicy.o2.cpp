@@ -12518,7 +12518,7 @@ struct IVMObjectBindInterface;
 struct Object
 {
     IVMObjectBindInterface* m0; // +0x0
-    void* m8; // +0x8
+    void* kEmptyHandle; // +0x8
 };
 
 struct IVMObjectBindInterface
@@ -12535,7 +12535,7 @@ extern __declspec(thread) int etMemContextS;
 
 int BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call(Object* apArg1, void* akHandle)
 {
-    if (akHandle != apArg1->m8)
+    if (akHandle != apArg1->kEmptyHandle)
     {
         int value = etMemContextS;
         etMemContextS = 0x16;

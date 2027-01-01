@@ -1870,7 +1870,7 @@ extern "C" void BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(void* self, 
 
 struct FindFormIDFunctor_operator_call_BGSInventoryItem_Other {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 struct FindFormIDFunctor {
@@ -1882,7 +1882,7 @@ struct FindFormIDFunctor {
 extern "C" bool FindFormIDFunctor_operator_call_BGSInventoryItem(FindFormIDFunctor* self, FindFormIDFunctor_operator_call_BGSInventoryItem_Other** arItem)
 {
     FindFormIDFunctor_operator_call_BGSInventoryItem_Other* o = *arItem;
-    if (o->unk14 == self->uiSearchForID) {
+    if (o->iFormID == self->uiSearchForID) {
         self->bFound = 1;
     } else if (self->bSkipRefHandleCheck == 0) {
         BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(arItem, self);
@@ -2779,7 +2779,7 @@ BSContainer::ForEachResult RemoveOutfitItemsFunctor::operator()(BSTTuple<TESBoun
 // @f4 0x140428ae0  shared/tesforms/world/TESObjectREFR.cpp:16700
 namespace ns_RemoveOutfitItemsFunctor_operator_call_BGSInventoryItem {
 struct Entry {
-    uint64_t unk00;
+    uint64_t pObject;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -2792,7 +2792,7 @@ void BGSInventoryItem_ForEachExtraList_TESObjectREFR_HandleOutfitItemsFunctor(En
 
 int RemoveOutfitItemsFunctor_operator_call(Entry* entry, Entry* arItem)
 {
-    void* data = *reinterpret_cast<void**>(&arItem->unk00);
+    void* data = *reinterpret_cast<void**>(&arItem->pObject);
 
     entry->count = 0;
     entry->data = data;
@@ -6910,7 +6910,7 @@ namespace ns_GetBestLightFunctor_ItemQualifies {
 struct TargetStruct
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
 extern "C" bool GetBestLightFunctor_ItemQualifies(const GetBestLightFunctor* unused, layout::BGSObjectInstance* arObject)
@@ -6919,7 +6919,7 @@ extern "C" bool GetBestLightFunctor_ItemQualifies(const GetBestLightFunctor* unu
     if (target != nullptr)
     {
         TargetStruct* struct_ptr = (TargetStruct*)target;
-        if (struct_ptr->unk1a == 0x22)
+        if (struct_ptr->cFormType == 0x22)
         {
             return true;
         }

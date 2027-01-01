@@ -294,7 +294,7 @@ struct SharedObject_141c214a0
     virtual void DeleteThis();
     long refCount;
     uint32_t unk0c;
-    int32_t unk10;
+    int32_t m_uiNumKeys;
     uint32_t unk14;
     void* m_pkKeys;
     int32_t unk20;
@@ -371,7 +371,7 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
     SharedObject_141c214a0* valueObject = object->m_spPathData;
     if (valueObject != 0)
     {
-        unsigned int uiNumPathKeys = valueObject->unk10;
+        unsigned int uiNumPathKeys = valueObject->m_uiNumKeys;
         void* context = valueObject->m_pkKeys;
         if (uiNumPathKeys != 0)
         {

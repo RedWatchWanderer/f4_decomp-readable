@@ -451,14 +451,14 @@ struct BGSProcedurePlayIdleExecState
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t hActorRef;
     TESIdleForm* pCurrentIdle;
     uint32_t uiIdlesPlayed;
 };
 
 void BGSProcedurePlayIdleExecState_LoadGame(BGSProcedurePlayIdleExecState* data, Reader* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->unk10);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->hActorRef);
     data->pCurrentIdle = dynamic_cast<TESIdleForm*>(ReadForm(apLoadGameBuffer));
     return BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &data->uiIdlesPlayed);
 }

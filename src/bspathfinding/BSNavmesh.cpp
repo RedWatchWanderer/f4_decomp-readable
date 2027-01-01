@@ -112,7 +112,7 @@ struct BSNavmeshWaypoint {
     uint32_t Position_x;
     uint32_t Position_y;
     uint32_t Position_z;
-    uint32_t unk0c;
+    uint32_t usTriangleIndex;
     uint32_t uiFlags;
 };
 
@@ -133,7 +133,7 @@ extern "C" void BSNavmeshWaypoint_Read(BSNavmeshWaypoint* self, void* arStream)
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn30>(vtbl[6])(arStream, &self->unk0c);
+    reinterpret_cast<Fn30>(vtbl[6])(arStream, &self->usTriangleIndex);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn20>(vtbl[4])(arStream, &self->uiFlags);
 }
@@ -1587,8 +1587,8 @@ struct BSFastNavmeshEdgeHandle {
 // Target record whose first field is passed through as the address of the record itself.
 struct KeyedTarget {
     void* field00;
-    uint64_t field08;
-    uint64_t field10;
+    uint64_t usTriangle;
+    uint64_t iEdgeIndex;
 };
 
 int32_t BSNavmesh_GetMatchingEdge_ushort_int(void* data, uint16_t kind, uint32_t count, KeyedTarget* target, uint64_t* field08,
@@ -1597,8 +1597,8 @@ int32_t BSNavmesh_GetMatchingEdge_ushort_int(void* data, uint16_t kind, uint32_t
 // Forwards the source's data, kind and count to BSNavmesh_GetMatchingEdge_ushort_int together with the target and the addresses of its
 // two trailing fields. Returns the callee's result.
 int32_t BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& arThisEdge, KeyedTarget* arRetOtherEdge) {
-    int32_t result = BSNavmesh_GetMatchingEdge_ushort_int(arThisEdge.pNavMesh, arThisEdge.usTriangle, arThisEdge.iEdgeIndex, arRetOtherEdge, &arRetOtherEdge->field08,
-                                   &arRetOtherEdge->field10);
+    int32_t result = BSNavmesh_GetMatchingEdge_ushort_int(arThisEdge.pNavMesh, arThisEdge.usTriangle, arThisEdge.iEdgeIndex, arRetOtherEdge, &arRetOtherEdge->usTriangle,
+                                   &arRetOtherEdge->iEdgeIndex);
     return result;
 }
 }   // namespace ns_BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle

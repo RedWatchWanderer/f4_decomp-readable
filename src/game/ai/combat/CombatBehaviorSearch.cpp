@@ -674,7 +674,7 @@ class CombatPath;
 struct CombatBehaviorSearchInvestigateDoor {
     CombatPath* spPath;
     uint32_t hSearchDoor;
-    uint8_t unk0c[0x14];
+    uint8_t FadeTimer[0x14];
 };
 
 struct NiRefObject {
@@ -685,7 +685,7 @@ struct NiRefObject {
 extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearchInvestigateDoor* self, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spPath);
-    AITimer_SaveGame(&self->unk0c, apSaveGameBuffer);
+    AITimer_SaveGame(&self->FadeTimer, apSaveGameBuffer);
 
     uint32_t val = self->hSearchDoor;
     void* out = nullptr;
@@ -1886,12 +1886,12 @@ struct CombatPathingGoalPolicySearch {
     uint32_t hActor;
     uint8_t unk0c[4];
     void* spLOSGridMap;
-    uint8_t unk18[0x18];
+    uint8_t IgnoreLocationArray[0x18];
     float SearchLocation_x;
     float SearchLocation_y;
     float SearchLocation_z;
     uint8_t unk3c[0xc];
-    uint8_t unk48[1];
+    uint8_t spLOSMap[1];
 };
 
 struct RefCounted {
@@ -1915,11 +1915,11 @@ extern "C" void CombatPathingGoalPolicySearch_operator_assign(CombatPathingGoalP
             }
         }
     }
-    BSTArray_CopyTo_NiPoint3(&arPolicy->unk18[0], &self->unk18[0]);
+    BSTArray_CopyTo_NiPoint3(&arPolicy->IgnoreLocationArray[0], &self->IgnoreLocationArray[0]);
     self->SearchLocation_x = arPolicy->SearchLocation_x;
     self->SearchLocation_y = arPolicy->SearchLocation_y;
     self->SearchLocation_z = arPolicy->SearchLocation_z;
-    BSTSmartPointer_operator_assign_CombatBehaviorSearch(&self->unk48[0], &arPolicy->unk48[0]);
+    BSTSmartPointer_operator_assign_CombatBehaviorSearch(&self->spLOSMap[0], &arPolicy->spLOSMap[0]);
 }
 }   // namespace ns_CombatPathingGoalPolicySearch_operator_assign
 
@@ -10526,7 +10526,7 @@ struct CombatPathT
     int m128;
     unsigned char SearchData_bCanFloat;
     uint8_t pad12d[0x3];
-    float m130;
+    float Destination_Point_x;
     float Destination_Point_y;
     float Destination_Point_z;
     uint8_t pad13c[0x4];
@@ -10553,7 +10553,7 @@ void* CombatPathT::CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPa
     this->SearchData_pRequest = 0;
     this->SearchData_bCanFloat = 0;
     this->m128 = 0x10000;
-    (&this->m130)[0] = NiPoint3_ZERO;
+    (&this->Destination_Point_x)[0] = NiPoint3_ZERO;
     this->Destination_Point_y = NiPoint3_ZERO_y;
     this->Destination_Point_z = NiPoint3_ZERO_z;
     this->Destination_pSpace = 0;
@@ -15068,7 +15068,7 @@ struct CombatPathingGoalPolicySearchWander {
     float WanderLocation_y;
     float WanderLocation_z;
     uint8_t unk24[4];
-    uint8_t unk28[0x58];
+    uint8_t spLOSMap[0x58];
 };
 
 struct RefCounted {
@@ -15096,7 +15096,7 @@ extern "C" CombatPathingGoalPolicySearchWander* CombatPathingGoalPolicySearchWan
     self->WanderLocation_x = other->WanderLocation_x;
     self->WanderLocation_y = other->WanderLocation_y;
     self->WanderLocation_z = other->WanderLocation_z;
-    BSTSmartPointer_operator_assign_CombatBehaviorSearch(&self->unk28, &other->unk28);
+    BSTSmartPointer_operator_assign_CombatBehaviorSearch(&self->spLOSMap, &other->spLOSMap);
     return self;
 }
 }   // namespace ns_CombatPathingGoalPolicySearchWander_operator_assign

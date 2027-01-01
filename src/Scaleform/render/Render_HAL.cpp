@@ -5842,7 +5842,7 @@ namespace ns_Scaleform_Render_Matrix4x4_float_Scaling {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
 struct Cls {
-    float f00;
+    float M_0_0;
     uint8_t unk04[0x10];
     float f14;
     uint8_t unk18[0x10];
@@ -5854,7 +5854,7 @@ struct Cls {
 extern "C" Cls* Scaleform_Render_Matrix4x4_float_Scaling(Cls* self, float sX, float sY, float sZ)
 {
     memset_2(self, 0, 0x40);
-    self->f00 = sX;
+    self->M_0_0 = sX;
     self->f14 = sY;
     self->f28 = sZ;
     self->f3c = 1.0f;
@@ -6933,17 +6933,17 @@ void HAL::applyBlendMode(BlendMode mode, bool sourceAc, bool forceAc)
 struct Scaleform_Render_HAL_applyBlendModeEnable_Struct {
     void* vtable;
     uint8_t unk08[0x21E];
-    uint8_t unk226;
+    uint8_t QueueProcessor_PrepareItemBufferBytes_62;
 };
 
 extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_applyBlendModeEnable_Struct* self, uint8_t value)
 {
-    if (self->unk226 != value) {
+    if (self->QueueProcessor_PrepareItemBufferBytes_62 != value) {
         void** vtable = *reinterpret_cast<void***>(self);
         typedef void (*VFunc)(Scaleform_Render_HAL_applyBlendModeEnable_Struct*);
         VFunc func = reinterpret_cast<VFunc>(vtable[0x158 / 8]);
         func(self);
-        self->unk226 = value;
+        self->QueueProcessor_PrepareItemBufferBytes_62 = value;
     }
 }
 

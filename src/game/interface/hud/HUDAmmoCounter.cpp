@@ -5306,7 +5306,7 @@ struct HUDAmmoCounter
     uint8_t pad0[0xf8];
     unsigned char mf8;
     uint8_t padf9[0x4f];
-    unsigned char m148;
+    unsigned char ReserveCount_tf;
     uint8_t pad149[0x53];
     unsigned char CurrentClipCount_hasValue;
     uint8_t pad19d[0x7];
@@ -5316,19 +5316,19 @@ struct HUDAmmoCounter
     uint8_t pad1ad[0x7];
     unsigned char CurrentWeaponState_hasValue;
     uint8_t pad1b5[0x3];
-    void* m1b8;
+    void* NextAmmoCount;
     uint8_t pad1c0[0x8];
     unsigned char NextAmmoCount_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1c9[0xf];
-    void* m1d8;
+    void* PlayerReloadedEvent;
     uint8_t pad1e0[0x1];
     unsigned char PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1e2[0xe];
-    void* m1f0;
+    void* CrosshairModeEvent;
     uint8_t pad1f8[0x4];
     unsigned char CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1fd[0x13];
-    void* m210;
+    void* WeaponStateEvent;
     uint8_t pad218[0x4];
     unsigned char WeaponStateEvent_EventDataStruct_OptionalValue_hasValue;
 };
@@ -5378,51 +5378,51 @@ void* BSGFxDisplayObject_dtor(void*);
 
 void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
 {
-    apThis->m210 = BSTValueEventSink_PlayerSetWeaponStateEvent_vftable;
+    apThis->WeaponStateEvent = BSTValueEventSink_PlayerSetWeaponStateEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent != 0)
     {
-        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->m10, &apThis->m210);
+        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->m10, &apThis->WeaponStateEvent);
     }
     if (apThis->WeaponStateEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->WeaponStateEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m210 = BSTEventSink_PlayerSetWeaponStateEvent_vftable;
-    apThis->m1f0 = BSTValueEventSink_PlayerCrosshairModeEvent_vftable;
+    apThis->WeaponStateEvent = BSTEventSink_PlayerSetWeaponStateEvent_vftable;
+    apThis->CrosshairModeEvent = BSTValueEventSink_PlayerCrosshairModeEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent != 0)
     {
-        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->m10, &apThis->m1f0);
+        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->m10, &apThis->CrosshairModeEvent);
     }
     if (apThis->CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m1f0 = BSTEventSink_PlayerCrosshairModeEvent_vftable;
-    apThis->m1d8 = BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
+    apThis->CrosshairModeEvent = BSTEventSink_PlayerCrosshairModeEvent_vftable;
+    apThis->PlayerReloadedEvent = BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent != 0)
     {
-        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->m10, &apThis->m1d8);
+        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->m10, &apThis->PlayerReloadedEvent);
     }
     if (apThis->PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m1d8 = BSTEventSink_PlayerWeaponReloadEvent_vftable;
-    apThis->m1b8 = BSTValueEventSink_PlayerAmmoCountEvent_vftable;
+    apThis->PlayerReloadedEvent = BSTEventSink_PlayerWeaponReloadEvent_vftable;
+    apThis->NextAmmoCount = BSTValueEventSink_PlayerAmmoCountEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent != 0)
     {
-        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->m10, &apThis->m1b8);
+        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->m10, &apThis->NextAmmoCount);
     }
     if (apThis->NextAmmoCount_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->NextAmmoCount_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m1b8 = BSTEventSink_PlayerAmmoCountEvent_vftable;
+    apThis->NextAmmoCount = BSTEventSink_PlayerAmmoCountEvent_vftable;
     ClearOptional(&apThis->CurrentWeaponState_hasValue);
     ClearOptional(&apThis->CurrentCrosshairMode_hasValue);
     ClearOptional(&apThis->CurrentReserveCount_hasValue);
     ClearOptional(&apThis->CurrentClipCount_hasValue);
-    BSGFxDisplayObject_dtor(&apThis->m148);
+    BSGFxDisplayObject_dtor(&apThis->ReserveCount_tf);
     BSGFxDisplayObject_dtor(&apThis->mf8);
     HUDComponentBase_dtor(apThis);
 }
@@ -5500,7 +5500,7 @@ extern "C" void* BSTCachedCalculation_lambda_31be82fb_operator_call(void* self);
 
 struct BSTCachedCalculation_lambda_1450c01c_operator_call_Struct {
     void* unk00;
-    uint8_t unk08;
+    uint8_t hasValue;
     uint8_t unk09;
     uint8_t unk0a;
     uint8_t unk0b;
@@ -5508,17 +5508,17 @@ struct BSTCachedCalculation_lambda_1450c01c_operator_call_Struct {
     uint8_t unk0d;
     uint8_t unk0e;
     uint8_t unk0f;
-    void* unk10;
+    void* Functor;
 };
 
 extern "C" BSTCachedCalculation_lambda_1450c01c_operator_call_Struct* BSTCachedCalculation_lambda_1450c01c_operator_call(BSTCachedCalculation_lambda_1450c01c_operator_call_Struct* self)
 {
-    if (self->unk08 == 0) {
-        void* result = BSTCachedCalculation_lambda_31be82fb_operator_call(self->unk10);
+    if (self->hasValue == 0) {
+        void* result = BSTCachedCalculation_lambda_31be82fb_operator_call(self->Functor);
         std::atomic_signal_fence(std::memory_order_seq_cst);
         self->unk00 = *reinterpret_cast<void**>(result);
-        if (self->unk08 == 0) {
-            self->unk08 = 1;
+        if (self->hasValue == 0) {
+            self->hasValue = 1;
         }
     }
     return self;

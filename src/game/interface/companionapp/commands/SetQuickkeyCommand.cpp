@@ -234,11 +234,11 @@ struct SetQuickkeyCommand
     uint8_t pad0[0x8];
     int uiId; // +0x8
     uint8_t padc[0x1c];
-    unsigned char m28; // +0x28
+    unsigned char uiItemHandleId; // +0x28
     uint8_t pad29[0x7];
     int iQuickkeySlot; // +0x30
     uint8_t pad34[0x4];
-    unsigned char m38; // +0x38
+    unsigned char StackIds; // +0x38
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -251,8 +251,8 @@ void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
 {
     {
         __int64 tmp;
-        InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->m28);
-        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->m38, apArg1->iQuickkeySlot);
+        InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->uiItemHandleId);
+        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->StackIds, apArg1->iQuickkeySlot);
         InventoryInterface_Handle_dtor(&tmp);
     }
     void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);

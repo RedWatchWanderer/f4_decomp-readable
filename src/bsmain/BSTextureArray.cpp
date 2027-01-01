@@ -309,7 +309,7 @@ struct Texture
 {
     void* m0;
     uint8_t pad8[0x8];
-    unsigned char m10;
+    unsigned char m_kName;
     uint8_t pad11[0x7];
     int uiFlags;
     uint8_t pad1c[0x14];
@@ -349,7 +349,7 @@ Texture* BSTextureArray_Texture_ctor(Texture* apArg1, Info* arInfo)
     __int64 tmp2;
     NiObject_ctor(apArg1);
     apArg1->m0 = NiTexture_vftable;
-    BSFixedString_ctor(&apArg1->m10);
+    BSFixedString_ctor(&apArg1->m_kName);
     apArg1->uiFlags = 0x400;
     (&apArg1->spStream)[0] = 0;
     apArg1->m42 |= 3;
@@ -364,7 +364,7 @@ Texture* BSTextureArray_Texture_ctor(Texture* apArg1, Info* arInfo)
     void* structuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0 + 4, 0x200, 0, 0, apArg1->pfLODLevel, 0, 0);
     apArg1->pLODLevelsBuffer = structuredBuffer;
     BSsprintf_char_uint64((char *)(name), 0x104, "TextureArray: %u %u %u %u", arInfo->uiWidth, arInfo->uiHeight, arInfo->uiFormat, arInfo->uiUserKey);
-    BSFixedString_operator_assign(&apArg1->m10, BSFixedString_ctor_char(&tmp2, name));
+    BSFixedString_operator_assign(&apArg1->m_kName, BSFixedString_ctor_char(&tmp2, name));
     BSFixedString_dtor(&tmp2);
     return apArg1;
 }

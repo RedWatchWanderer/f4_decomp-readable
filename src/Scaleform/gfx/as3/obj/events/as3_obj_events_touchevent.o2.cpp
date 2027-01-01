@@ -2263,7 +2263,7 @@ struct TouchEvent
     double SizeX; // +0x80
     double SizeY; // +0x88
     uint8_t pad90[0x10];
-    unsigned char ma0; // +0xa0
+    unsigned char Pressure; // +0xa0
     uint8_t pada1[0x7];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x3];
@@ -2372,7 +2372,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent*
     }
     if (apArg2 >= 0xa)
     {
-        Scaleform_GFx_AS3_Value_Convert2Number(&argv->m120, &tmp, &apArg1->ma0);
+        Scaleform_GFx_AS3_Value_Convert2Number(&argv->m120, &tmp, &apArg1->Pressure);
     }
     if (apArg2 >= 0xb)
     {
@@ -12652,7 +12652,7 @@ struct AppLifecycleEvent
 
 struct Object3
 {
-    void* m0;
+    void* pObject;
 };
 
 struct Scaleform_GFx_AS3_RefCountBaseGC_328
@@ -12669,7 +12669,7 @@ Scaleform_GFx_AS3_SPtr* Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_
     Scaleform_GFx_AS3_RefCountBaseGC_328* tmp;
     apArg2->pObject = 0;
     Object3* result = apArg1->Clone(&tmp);
-    Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(apArg2, result->m0);
+    Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(apArg2, result->pObject);
     Scaleform_GFx_AS3_RefCountBaseGC_328* value = tmp;
     if (value != 0 && (((unsigned __int64)value) & 1) == 0 && (value->RefCount & 0x3fffff) != 0)
     {

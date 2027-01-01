@@ -402,7 +402,7 @@ struct IVirtualMachine
 struct Object4
 {
     uint8_t pad0[0x10];
-    int m10;
+    int iSize;
 };
 
 struct Object5
@@ -413,7 +413,7 @@ struct Object5
 
 struct Object6
 {
-    Object7* m0;
+    Object7* pPtr;
 };
 
 struct Object7
@@ -440,16 +440,16 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
         Object4* sub2 = (Object4*)&kScripts_pBuffer;
         Object6* value10 = (Object6*)kScripts_pBuffer;
         unsigned __int64 value11 = (unsigned __int64)this;
-        if (sub2->m10 != 0)
+        if (sub2->iSize != 0)
         {
             Object6* cur2 = (Object6*)&kScripts_pBuffer->pVM;
-            unsigned __int64 cur3 = (unsigned int)sub2->m10;
+            unsigned __int64 cur3 = (unsigned int)sub2->iSize;
             do
             {
-                if (cur2->m0 != 0)
+                if (cur2->pPtr != 0)
                 {
-                    Object7* value9 = cur2->m0;
-                    if (_InterlockedDecrement((long*)&cur2->m0->uiRefCount) == 0)
+                    Object7* value9 = cur2->pPtr;
+                    if (_InterlockedDecrement((long*)&cur2->pPtr->uiRefCount) == 0)
                     {
                         value9->unk0(1);
                     }
@@ -461,7 +461,7 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
             value11 = cur3;
         }
         BSTArrayHeapAllocator_Deallocate(sub2);
-        sub2->m10 = 0;
+        sub2->iSize = 0;
         value12 = value10;
         value13 = sub2;
         value14 = value11;
@@ -611,8 +611,8 @@ struct BSTScatterTableBase {
 
 struct Entry {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 struct Ref {
@@ -627,10 +627,10 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(BSTScatterTab
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             Entry* entry = reinterpret_cast<Entry*>(pentry);
-            if (entry->unk10 != nullptr) {
-                aFunctor(entry, &entry->unk08);
-                void* rbx = entry->unk08;
-                entry->unk10 = nullptr;
+            if (entry->pNext != nullptr) {
+                aFunctor(entry, &entry->Value);
+                void* rbx = entry->Value;
+                entry->pNext = nullptr;
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
                         BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);

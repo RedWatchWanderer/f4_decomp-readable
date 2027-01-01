@@ -31,7 +31,7 @@ struct hkbBehaviorReferenceGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_partitionInfo; // +0x50
     uint8_t pad51[0x27];
     void* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
@@ -48,7 +48,7 @@ void* hkbBehaviorReferenceGenerator_ctor(hkbBehaviorReferenceGenerator* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m0 = hkbBehaviorReferenceGenerator_vftable;
     apArg1->m_syncInfo = 0;
     hkStringPtr_ctor(&apArg1->m_behaviorName);
@@ -121,7 +121,7 @@ struct hkbBehaviorReferenceGenerator
     uint8_t pad8[0x28];
     void* m_userData; // +0x30
     uint8_t pad38[0x50];
-    unsigned char m88; // +0x88
+    unsigned char m_behaviorName; // +0x88
     uint8_t pad89[0x7];
     void* m_behavior; // +0x90
 };
@@ -156,7 +156,7 @@ void hkbBehaviorReferenceGenerator_dtor(hkbBehaviorReferenceGenerator* apArg1)
     {
         HkRemoveReference(apArg1->m_behavior);
     }
-    hkStringPtr_dtor(&apArg1->m88);
+    hkStringPtr_dtor(&apArg1->m_behaviorName);
     hkbGenerator_dtor(apArg1);
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_dtor

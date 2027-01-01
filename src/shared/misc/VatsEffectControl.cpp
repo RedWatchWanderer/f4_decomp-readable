@@ -5326,7 +5326,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -5356,10 +5356,10 @@ void atexit_VatsEffectControl_EffectOccluders()
             unsigned __int64 cur2 = (unsigned int)VatsEffectControl_EffectOccluders_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -5447,7 +5447,7 @@ struct Object2;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* pPtr; // +0x0
 };
 
 struct Object2
@@ -5477,11 +5477,11 @@ void atexit_VatsEffectControl_RenderedOcclusionTargets()
             void* value9;
             do
             {
-                value9 = cur->m0;
-                if (cur->m0 != 0)
+                value9 = cur->pPtr;
+                if (cur->pPtr != 0)
                 {
-                    void* value5 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
+                    void* value5 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->m0) == 0)
                     {
                         VatsEffectTarget_dtor(value5);
                         MemoryManager::Instance().Deallocate(value5, false);
@@ -5509,7 +5509,7 @@ struct Object2;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* pPtr; // +0x0
 };
 
 struct Object2
@@ -5539,11 +5539,11 @@ void atexit_VatsEffectControl_Targets()
             void* value9;
             do
             {
-                value9 = cur->m0;
-                if (cur->m0 != 0)
+                value9 = cur->pPtr;
+                if (cur->pPtr != 0)
                 {
-                    void* value5 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
+                    void* value5 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->m0) == 0)
                     {
                         VatsEffectTarget_dtor(value5);
                         MemoryManager::Instance().Deallocate(value5, false);

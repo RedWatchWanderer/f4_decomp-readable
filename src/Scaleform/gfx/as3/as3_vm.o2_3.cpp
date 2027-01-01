@@ -4205,7 +4205,7 @@ struct XMLProvider
     virtual void* vf7();
     virtual void* vf8();
     virtual void* vf9();
-    virtual void* vf10(uint32_t a, uint32_t b);
+    virtual void* Alloc(uint32_t a, uint32_t b);
 };
 
 struct XMLRefObject
@@ -4232,7 +4232,7 @@ void VM::EnableXMLSupport()
 {
     VM* vm = this;
     XMLProvider* provider = MHeap;
-    void* exported = provider->vf10(0x48, 0);
+    void* exported = provider->Alloc(0x48, 0);
 
     XMLRefObject* newSupport;
     if (exported != 0)
@@ -4672,14 +4672,14 @@ struct Object
 
 struct Object2
 {
-    char m0; // +0x0
+    char Result; // +0x0
 };
 
 
 Object2* Scaleform_GFx_AS3_XMLSupport_EqualsXML_AS3_All(void* apArg1, Object2* __restrict apArg2, Object* result)
 {
     result->m0 = 0;
-    apArg2->m0 = 0;
+    apArg2->Result = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsXML_AS3_All
@@ -14736,7 +14736,7 @@ struct Traits
 struct Object2
 {
     uint8_t pad0[0x30];
-    void* m30; // +0x30
+    void* AppDomain; // +0x30
 };
 
 struct Scaleform_GFx_AS3_VM
@@ -14751,7 +14751,7 @@ void* Scaleform_GFx_AS3_Traits_GetAppDomain(Traits* apArg1)
     Object2* result = apArg1->GetFilePtr();
     if (result != 0)
     {
-        return result->m30;
+        return result->AppDomain;
     }
     return apArg1->pVM->SystemDomain;
 }
@@ -17098,13 +17098,13 @@ struct Inner
     uint64_t unkB0;
     uint64_t unkB8;
     uint64_t unkC0;
-    Traits* unkC8;
+    Traits* ITraits;
 };
 
 void* VM::GetClassFunction()
 {
     Inner* inner = static_cast<Inner*>(TraitsFunction);
-    Traits* obj = inner->unkC8;
+    Traits* obj = inner->ITraits;
     if (obj->pConstructor == 0)
         obj->InitOnDemand();
     return obj->pConstructor;

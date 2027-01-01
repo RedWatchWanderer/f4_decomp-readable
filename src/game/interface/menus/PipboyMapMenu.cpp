@@ -1212,7 +1212,7 @@ struct Object4
     uint8_t pad0[0x88];
     unsigned char m88;
     uint8_t pad89[0x2f];
-    void* mb8;
+    void* pParentCell;
 };
 
 extern "C" {
@@ -1301,9 +1301,9 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     nsPipboy_LocalMap_GetLoadedAreaExtents_bool(&minExtent, &maxExtent, abIsCompanion);
     LocalMapCamera_SetExtents((uint8_t*)pmapRenderer + 0x1a0, &maxExtent, &minExtent);
     Object4* __restrict playerObj = (Object4*)pPlayer;
-    if (playerObj->mb8 != 0)
+    if (playerObj->pParentCell != 0)
     {
-        float rot = TESObjectCELL_GetNorthRotation(playerObj->mb8);
+        float rot = TESObjectCELL_GetNorthRotation(playerObj->pParentCell);
         LocalMapCamera_SetZRotation((uint8_t*)pmapRenderer + 0x1a0, -rot);
     }
     return pmapRenderer;

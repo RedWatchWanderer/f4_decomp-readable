@@ -973,7 +973,7 @@ struct Unknown_Global {
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
-    IVirtualMachine* unkB0;
+    IVirtualMachine* pImpl;
 };
 
 class Unknown_Arg;
@@ -1011,7 +1011,7 @@ bool RemoveItemFunctor::GameScript_RemoveItemFunctor_LoadImpl(BSStorage* aStorag
     uint8_t boolVal = 0;
     result = result && aStorage->ReadValue(&boolVal);
     bSilent = boolVal != 0;
-    pVM = BSTSingletonSDMBase_pinstanceS_GameVM->unkB0;
+    pVM = BSTSingletonSDMBase_pinstanceS_GameVM->pImpl;
     return result;
 }
 }   // namespace ns_GameScript_RemoveItemFunctor_LoadImpl
@@ -2706,12 +2706,12 @@ extern "C" GlobalState BSScript_Variable_QNoneValue_noneVar;
 struct TESObjectREFR {
     uint8_t pad[0xb8];
     void* pParentCell;
-    uint8_t fieldC0[16];
+    uint8_t data[16];
 };
 
 struct FunctorState {
     uint8_t pad[0x20];
-    uint8_t field20[16];
+    uint8_t NewPosition[16];
 };
 
 struct BSScript_Variable {
@@ -2723,7 +2723,7 @@ BSScript_Variable* GameScript_SetPositionFunctor_MoveObject(FunctorState* self, 
 {
     uint32_t v = BSUntypedPointerHandle_21_5_hNull;
     void* b8 = arObj->pParentCell;
-    GameScript_MoveObjectTo(arObj, &v, b8, TESObjectREFR_GetWorldSpace(arObj), &self->field20, &arObj->fieldC0);
+    GameScript_MoveObjectTo(arObj, &v, b8, TESObjectREFR_GetWorldSpace(arObj), &self->NewPosition, &arObj->data);
 
     uint32_t flags = BSScript_Variable_QNoneValue_noneVar.flags;
     if ((flags & 1) == 0) {
@@ -2869,7 +2869,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiRefCount;
 };
 
 struct IVirtualMachine
@@ -2912,7 +2912,7 @@ bool SetPositionFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
         {
             if (newRef != 0)
             {
-                _InterlockedIncrement((long*)&newRef->m8);
+                _InterlockedIncrement((long*)&newRef->uiRefCount);
             }
             spVM = (IVirtualMachine*)newRef;
             if (oldRef != 0)
@@ -3111,7 +3111,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiRefCount;
 };
 
 struct IVirtualMachine
@@ -3154,7 +3154,7 @@ bool SetAngleFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
         {
             if (newRef != 0)
             {
-                _InterlockedIncrement((long*)&newRef->m8);
+                _InterlockedIncrement((long*)&newRef->uiRefCount);
             }
             spVM = (IVirtualMachine*)newRef;
             if (oldRef != 0)
@@ -10282,7 +10282,7 @@ struct AutoWriteLock {
 
 struct ExtraDataList {
     uint8_t unk00[0x08];
-    uint8_t unk08[0x18];
+    uint8_t ExtraData[0x18];
     BSReadWriteLock ExtraRWLock;
 };
 
@@ -10308,7 +10308,7 @@ void LocalFn(void*, void*, GameScript_RefrOrInventoryObj* apSelf) {
         bool res;
         {
             AutoWriteLock guard(&s->ExtraRWLock);
-            res = BaseExtraList_RemoveExtra_uchar(s->unk08, EXTRA_OBJECTINSTANCE);
+            res = BaseExtraList_RemoveExtra_uchar(s->ExtraData, EXTRA_OBJECTINSTANCE);
         }
         if (res) {
             GameScript_A0x4e78afc4_Reload3DHelper(pselfRef);
@@ -10918,7 +10918,7 @@ struct BSStorage
 struct Object3
 {
     uint8_t pad0[0xb0];
-    Object4* mb0; // +0xb0
+    Object4* pImpl; // +0xb0
 };
 
 struct Object4
@@ -10965,15 +10965,15 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* aStorage, void* apArg3, void*
         L_49: ;
         value5 = 0;
     }
-    if ((void*)BSTSingletonSDMBase_pinstanceS_GameVM->mb0 != spVM)
+    if ((void*)BSTSingletonSDMBase_pinstanceS_GameVM->pImpl != spVM)
     {
-        value8 = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
+        value8 = BSTSingletonSDMBase_pinstanceS_GameVM->pImpl;
         value9 = spVM;
-        if (BSTSingletonSDMBase_pinstanceS_GameVM->mb0 != 0)
+        if (BSTSingletonSDMBase_pinstanceS_GameVM->pImpl != 0)
         {
             value6 = spVM;
-            value7 = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
-            _InterlockedIncrement((long*)&BSTSingletonSDMBase_pinstanceS_GameVM->mb0->m8);
+            value7 = BSTSingletonSDMBase_pinstanceS_GameVM->pImpl;
+            _InterlockedIncrement((long*)&BSTSingletonSDMBase_pinstanceS_GameVM->pImpl->m8);
             value8 = value7;
             value9 = (IVirtualMachine*)value6;
         }
@@ -11185,7 +11185,7 @@ public:
 struct GlobalData
 {
 	uint8_t                         unk00[0xB0];
-	BSTSmartPointer<IVirtualMachine> unkB0;  // B0
+	BSTSmartPointer<IVirtualMachine> pImpl;  // B0
 };
 
 extern GlobalData* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -11211,7 +11211,7 @@ bool SetMotionTypeFunctor::GameScript_SetMotionTypeFunctor_LoadImpl(BSStorage* a
 	eType = tempValue;
 	ok = ok && aStorage->ReadValue(tempValue);
 	bAllowActivate = tempValue != 0;
-	pVM = BSTSingletonSDMBase_pinstanceS_GameVM->unkB0;
+	pVM = BSTSingletonSDMBase_pinstanceS_GameVM->pImpl;
 	return ok;
 }
 }   // namespace ns_GameScript_SetMotionTypeFunctor_LoadImpl
@@ -13129,7 +13129,7 @@ struct BSScript_Variable {
 
 struct Info {
     uint8_t field_00[0x10];
-    uint8_t field_10[8];
+    uint8_t sName[8];
 };
 
 struct IObjectHandlePolicy {
@@ -13239,9 +13239,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSTESObjectREFRBindin
         Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         ObjectTypeInfo* pnewObj = 0;
         void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
-        void* key = BSFixedString_QString(&info->field_10);
+        void* key = BSFixedString_QString(&info->sName);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
-            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
+            if (arVM->CreateObject(&info->sName, &pnewObj)) {
                 if (pnewObj != 0)
                     BSScript_Internal_BindCObject_BGSLocation_BGSTESObjectREFRBindings(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }
@@ -19570,7 +19570,7 @@ struct Group78 {
 struct DataObject {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50;
-    Group58 unk58;
+    Group58 DataA;
     Group78 unk78;
 };
 
@@ -19625,7 +19625,7 @@ void GameScript_ReadExtraData_lambda_77ed0261(GameScript_RefrOrInventoryObj* sou
     if (data != 0) {
         Group78* lock = &data->unk78;
         BSReadWriteLock_LockForRead(lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(&data->unk58, &local);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(&data->DataA, &local);
         if (lock != 0)
             BSReadWriteLock_UnlockRead(lock);
     } else {

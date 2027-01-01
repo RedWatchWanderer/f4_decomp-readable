@@ -27,22 +27,22 @@ struct BGSSceneActionTimer_UpdateAction_Object
 {
     void* vtable;
     uint8_t unk08[0x20];
-    float unk28;
+    float fTimer;
     uint8_t unk2c[0x4];
-    float unk30;
+    float fCurrentSeconds;
 };
 
 typedef void (*VFn_98)(void* self);
 
 extern "C" void BGSSceneActionTimer_UpdateAction(BGSSceneActionTimer_UpdateAction_Object* self)
 {
-    float val = appTimer_fDelta + self->unk28;
-    if (val < self->unk30)
+    float val = appTimer_fDelta + self->fTimer;
+    if (val < self->fCurrentSeconds)
     {
-        self->unk28 = val;
+        self->fTimer = val;
         return;
     }
-    self->unk28 = val;
+    self->fTimer = val;
     VFn_98* vtable = *(VFn_98**)self;
     vtable[0x98 / 8](self);
 }

@@ -5606,7 +5606,7 @@ struct QueuedCellAttachManager;
 struct QueuedCellAttachManager
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char QueuedAttaches; // +0x8
     uint8_t pad9[0xf];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf];
@@ -5622,9 +5622,9 @@ void* BSTArrayHeapAllocator_dtor(void*);
 void* QueuedCellAttachManager_scalar_deleting_dtor(QueuedCellAttachManager* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(&apArg1->m28, apArg2);
-    BSTArray_Clear_QueuedNodeAttaches(&apArg1->m8, 1);
+    BSTArray_Clear_QueuedNodeAttaches(&apArg1->QueuedAttaches, 1);
     BSTArrayBase_dtor(&apArg1->m18);
-    BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArrayHeapAllocator_dtor(&apArg1->QueuedAttaches);
     BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = 0;
     if ((apArg2 & 1) != 0)
     {

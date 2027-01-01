@@ -177,9 +177,9 @@ class NiStream;
 // src: reasoned layout from this function: the interpolator's 0x80-byte blend items
 struct AccumArrayItem {
     uint8_t unk00[4];
-    uint8_t unk04[0x20];   // 04
+    uint8_t m_kLastValue[0x20];   // 04
     uint8_t unk24[0x2c];   // 24
-    uint8_t unk50[0x30];   // 50
+    uint8_t m_kRefFrame[0x30];   // 50
 };
 
 // src: RTTI (.?AVNiBlendAccumTransformInterpolator@@, an NiBlendInterpolator); the fields this function streams
@@ -187,7 +187,7 @@ struct NiBlendAccumTransformInterpolator {
     uint8_t unk00[0x19];
     uint8_t m_ucArraySize;          // 19
     uint8_t unk1A[0x2e];
-    uint8_t unk48[0x20];        // 48
+    uint8_t m_kAccumulatedTransformValue[0x20];        // 48
     AccumArrayItem* m_pkAccumArray;    // 68
 };
 
@@ -202,11 +202,11 @@ void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpola
     NiBlendInterpolator_SaveBinary(interpolator, kStream);
     for (uint8_t uc = 0; uc < interpolator->m_ucArraySize; ++uc) {
         AccumArrayItem* item = &interpolator->m_pkAccumArray[uc];
-        NiQuatTransform_SaveBinary(item->unk04, kStream);
+        NiQuatTransform_SaveBinary(item->m_kLastValue, kStream);
         NiQuatTransform_SaveBinary(item->unk24, kStream);
-        NiMatrix3_SaveBinary(item->unk50, kStream);
+        NiMatrix3_SaveBinary(item->m_kRefFrame, kStream);
     }
-    NiQuatTransform_SaveBinary(interpolator->unk48, kStream);
+    NiQuatTransform_SaveBinary(interpolator->m_kAccumulatedTransformValue, kStream);
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_SaveBinary
 

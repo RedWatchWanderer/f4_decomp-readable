@@ -326,9 +326,9 @@ struct MovementPostUpdateArbiter
     uint8_t pad54[0xc];
     int State_LastOutputData_fTimeDelta; // +0x60
     uint8_t pad64[0xc];
-    unsigned char m70; // +0x70
+    unsigned char State_LastLocation; // +0x70
     uint8_t pad71[0xb];
-    unsigned char m7c; // +0x7c
+    unsigned char State_LastOrientation; // +0x7c
     uint8_t pad7d[0xb];
     int State_fLastFrameDelta; // +0x88
     uint8_t pad8c[0x10];
@@ -361,8 +361,8 @@ void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg
     _mm_store_ps((float*)&apArg1->State_LastOutputData_RotationSpeed, _mm_load_ps((const float*)&arUpdateData.HandlerOutputData_RotationSpeed));
     apArg1->State_LastOutputData_fMovementSpeed = arUpdateData.HandlerOutputData_fMovementSpeed;
     apArg1->State_LastOutputData_fTimeDelta = arUpdateData.HandlerOutputData_fTimeDelta;
-    apArg1->pMovementState->DoGetLocation(&apArg1->m70);
-    apArg1->pMovementState->DoGetEulerAngles(&apArg1->m7c);
+    apArg1->pMovementState->DoGetLocation(&apArg1->State_LastLocation);
+    apArg1->pMovementState->DoGetEulerAngles(&apArg1->State_LastOrientation);
     apArg1->State_fLastFrameDelta = arUpdateData.HandlerOutputData_fTimeDelta;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta

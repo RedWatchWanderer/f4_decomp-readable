@@ -1188,7 +1188,7 @@ struct NiRefObject;
 struct Object
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a;
+    unsigned char cFormType;
     uint8_t pad1b[0x5];
     unsigned char m20;
 };
@@ -1211,7 +1211,7 @@ unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, v
     unsigned char result;
     if (spref != 0)
     {
-        if ((spref->m1a == 0x41 ? spref : 0) == 0)
+        if ((spref->cFormType == 0x41 ? spref : 0) == 0)
         {
             goto L_35;
         }
@@ -1824,7 +1824,7 @@ struct Item
     uint64_t unk18;
     uint32_t unk20;
     uint32_t unk24;
-    uint32_t unk28;
+    uint32_t uiFlags;
     uint32_t unk2c;
 };
 
@@ -1872,7 +1872,7 @@ uint32_t Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int(Object* ar
     {
         const Item* item = &arArray->pBuffer[index];
         if (item->unk24 == arValue->value &&
-            item->unk28 == arFunctor->uiflags->value &&
+            item->uiFlags == arFunctor->uiflags->value &&
             item->unk20 == arFunctor->pcurrentEvent->deep->value)
         {
             found = index;

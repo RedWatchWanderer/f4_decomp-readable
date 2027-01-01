@@ -2037,10 +2037,10 @@ struct CombatInventoryItemMagicT {
     uint8_t unk0c[4];
     uint8_t unk10[0x14];
     uint32_t Flags;
-    uint8_t unk28[8];
+    uint8_t Slot_pEquipSlot[8];
     uint32_t Slot_Slot;
     uint8_t unk34[0x18];
-    uint8_t unk4c[8];
+    uint8_t Range[8];
 };
 
 extern "C" CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(CombatInventoryItemMagicT* self)
@@ -2051,10 +2051,10 @@ extern "C" CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInven
     self->vtable = CombatInventoryItem_vftable;
     BGSObjectInstance_ctor_TESForm(&self->unk10, 0, 0);
     self->Flags = 0;
-    *reinterpret_cast<void**>(&self->unk28[0]) = nullptr;
+    *reinterpret_cast<void**>(&self->Slot_pEquipSlot[0]) = nullptr;
     self->Slot_Slot = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    *reinterpret_cast<void**>(&self->unk4c[0]) = nullptr;
+    *reinterpret_cast<void**>(&self->Range[0]) = nullptr;
     self->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
     return self;
 }

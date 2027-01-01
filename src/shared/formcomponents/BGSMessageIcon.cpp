@@ -16,16 +16,16 @@ extern "C" void TESIcon_ctor(void* self);
 
 struct BGSMessageIcon {
     void* vtable;
-    void* unk08;
+    void* Icon;
 };
 
 extern "C" BGSMessageIcon* BGSMessageIcon_ctor(BGSMessageIcon* self)
 {
     self->vtable = &BGSMessageIcon_vftable;
-    TESIcon_ctor(&self->unk08);
-    void** obj = static_cast<void**>(self->unk08);
+    TESIcon_ctor(&self->Icon);
+    void** obj = static_cast<void**>(self->Icon);
     void (*fn)(void*) = reinterpret_cast<void (*)(void*)>(obj[2]);
-    fn(&self->unk08);
+    fn(&self->Icon);
     return self;
 }
 }   // namespace ns_BGSMessageIcon_ctor

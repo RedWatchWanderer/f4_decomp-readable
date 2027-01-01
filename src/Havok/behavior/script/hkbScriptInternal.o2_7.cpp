@@ -1542,13 +1542,13 @@ struct CompilerLexer
 struct CompilerStateInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void signalError();
 };
 
 
 void CompilerLexer::signalError()
 {
-    m88->vf1();
+    m88->signalError();
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_signalError
 

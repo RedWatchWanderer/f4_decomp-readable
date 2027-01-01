@@ -290,7 +290,7 @@ struct ImageSpaceEffectGetHit
     uint8_t pad56[0x62];
     unsigned char mb8;
     uint8_t padb9[0x27];
-    unsigned char me0;
+    unsigned char pBufferA_1;
 };
 
 struct Object2
@@ -329,16 +329,16 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
         apArg1->pTextures_m_usESize += 0xffff;
     }
     (&apArg1->pTextures_m_pBase->m10)[0] = &apArg1->mb8;
-    ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
+    ImageSpaceTexture_SetTextureRenderTarget(&apArg1->pBufferA_1, 0x44);
     if (((unsigned short)(2 + 1)) >= apArg1->pTextures_m_usSize)
     {
         apArg1->pTextures_m_usSize = 4;
-        if (&apArg1->me0 != 0)
+        if (&apArg1->pBufferA_1 != 0)
         {
             ++apArg1->pTextures_m_usESize;
         }
     }
-    else if (&apArg1->me0 != 0)
+    else if (&apArg1->pBufferA_1 != 0)
     {
         if (apArg1->pTextures_m_pBase->m18 == 0)
         {
@@ -349,7 +349,7 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     {
         apArg1->pTextures_m_usESize += 0xffff;
     }
-    (&apArg1->pTextures_m_pBase->m18)[0] = &apArg1->me0;
+    (&apArg1->pTextures_m_pBase->m18)[0] = &apArg1->pBufferA_1;
 }
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures
 

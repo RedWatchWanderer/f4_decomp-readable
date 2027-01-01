@@ -145,7 +145,7 @@ void NiPSysEmitterCtlr_SaveBinary(void* a1, void* a2);
 struct TgtCtlrArg {
     char pad0[0x80];
     void* pMasterParticleSystem;
-    char field_88[8];
+    char usMaxFullEmitters[8];
 };
 
 struct EmitterNode {
@@ -180,7 +180,7 @@ void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* 
 {
     NiPSysEmitterCtlr_SaveBinary(self, kStream);
     EmitterNode* node = kStream->m_pkOstr;
-    __int64 r = node->DoWrite(&self->field_88, 2);
+    __int64 r = node->DoWrite(&self->usMaxFullEmitters, 2);
     node->m_uiAbsoluteCurrentPos += r;
     kStream->SaveLinkID(self->pMasterParticleSystem);
 }

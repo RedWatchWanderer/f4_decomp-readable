@@ -103,7 +103,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spCameraRoot;
 };
 
 
@@ -112,7 +112,7 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* apCameraRoot)
     RefObject* self = rcx;
     RefObject* other = apCameraRoot;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spCameraRoot;
 
     if (current_ptr == other)
     {
@@ -124,7 +124,7 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* apCameraRoot)
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spCameraRoot = other;
 
     if (current_ptr != nullptr)
     {

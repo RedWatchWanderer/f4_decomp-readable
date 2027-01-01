@@ -4807,7 +4807,7 @@ struct ObjectData
     uint8_t pad2c[0x4];
     int SecondaryObject_hRef; // +0x30
     uint8_t pad34[0x4];
-    unsigned char m38; // +0x38
+    unsigned char SecondaryObject_Object; // +0x38
     uint8_t pad39[0xf];
     float SecondaryObject_fRadius; // +0x48
     float SecondaryObject_Location_x; // +0x4c
@@ -4822,7 +4822,7 @@ struct Object3
 {
     int hRef; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char Object; // +0x8
     uint8_t pad9[0xf];
     float fRadius; // +0x18
     float Location_x; // +0x1c
@@ -4843,7 +4843,7 @@ void* CombatBehaviorFindObject_ObjectData_ctor(ObjectData* apArg1, CombatAcquire
     apArg1->Object_Location_z = arObject->Location_z;
     apArg1->Object_fAngle = arObject->fAngle;
     apArg1->SecondaryObject_hRef = arSecondaryObject->hRef;
-    BGSObjectInstance_ctor(&apArg1->m38, &arSecondaryObject->m8);
+    BGSObjectInstance_ctor(&apArg1->SecondaryObject_Object, &arSecondaryObject->Object);
     apArg1->SecondaryObject_fRadius = arSecondaryObject->fRadius;
     apArg1->SecondaryObject_Location_x = arSecondaryObject->Location_x;
     apArg1->SecondaryObject_Location_y = arSecondaryObject->Location_y;

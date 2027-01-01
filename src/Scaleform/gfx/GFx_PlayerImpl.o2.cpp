@@ -1782,7 +1782,7 @@ struct Scaleform_Render_ScreenToWorld_SetView_Src {
 
 struct Scaleform_Render_ScreenToWorld_SetView_Dst {
     uint8_t unk00[0x50];
-    uint32_t unk50;
+    uint32_t MatView_M_0_0;
     uint32_t unk54;
     uint32_t unk58;
     uint32_t unk5c;
@@ -1798,7 +1798,7 @@ struct Scaleform_Render_ScreenToWorld_SetView_Dst {
 
 extern "C" void Scaleform_Render_ScreenToWorld_SetView(Scaleform_Render_ScreenToWorld_SetView_Dst* self, Scaleform_Render_ScreenToWorld_SetView_Src* src)
 {
-    self->unk50 = src->unk00;
+    self->MatView_M_0_0 = src->unk00;
     self->unk54 = src->unk04;
     self->unk58 = src->unk08;
     self->unk5c = src->unk0c;

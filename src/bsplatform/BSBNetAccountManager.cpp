@@ -8657,14 +8657,14 @@ struct System {
     void* m_serverMessage_m_dynamicBuffer__Mylast;
     void* m_serverMessage_m_dynamicBuffer__Myend;
     uint8_t unk30[0x108];
-    void* unk138;
+    void* m_additionalInformation;
     void* m_additionalInformation_m_dynamicBuffer__Mylast;
     void* m_additionalInformation_m_dynamicBuffer__Myend;
 };
 
 extern "C" void bnet_AccountAuthenticationStatus_System_dtor(System* self)
 {
-    void* rbx = &self->unk138;
+    void* rbx = &self->m_additionalInformation;
     void* rdi = self;
     if (*reinterpret_cast<void**>(rbx) != nullptr) {
         reinterpret_cast<void(*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(rbx);

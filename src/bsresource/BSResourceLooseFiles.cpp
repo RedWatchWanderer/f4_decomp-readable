@@ -1647,7 +1647,7 @@ struct LooseFileStreamBase {
     uint64_t Prefix;
     uint64_t DirName;
     uint64_t FileName;
-    uint64_t unk18;
+    uint64_t File;
     uint64_t File_hFile;
     uint32_t PathID;
 };
@@ -1657,7 +1657,7 @@ extern "C" LooseFileStreamBase* BSResource_LooseFileStreamBase_ctor_BSFixedStrin
     BSFixedString_ctor_2(self, aPrefix);
     BSFixedString_ctor_2(&self->DirName, aDirName);
     BSFixedString_ctor_2(&self->FileName, aFileName);
-    BSSystemFile_ctor_BSSystemFile_Win32(&self->unk18);
+    BSSystemFile_ctor_BSSystemFile_Win32(&self->File);
     self->PathID = 0xFFFFFFFFU;
     return self;
 }

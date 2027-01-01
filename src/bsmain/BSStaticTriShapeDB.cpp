@@ -195,7 +195,7 @@ extern "C" void BSStaticTriShapeDB_DecRef(void* ptr);
 
 struct Cls {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pParent;
     uint8_t unk18[8];
     volatile long refCount;
 };
@@ -204,8 +204,8 @@ extern "C" void BSStaticTriShapeDB_DBTraits_Destroy(void** aStorage)
 {
     Cls* obj = static_cast<Cls*>(*aStorage);
     if (_InterlockedDecrement(&obj->refCount) == 0) {
-        if (obj->unk10 != nullptr) {
-            BSStaticTriShapeDB_DecRef(obj->unk10);
+        if (obj->pParent != nullptr) {
+            BSStaticTriShapeDB_DecRef(obj->pParent);
         }
         MemoryManager::Instance().Deallocate(obj, true);
         *aStorage = nullptr;
@@ -3808,7 +3808,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3821,7 +3821,7 @@ void* BSTObjectArena_ctor_BSStaticTriShapeDB(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3851,8 +3851,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -3860,8 +3860,8 @@ void* BSResource_Entry_ctor_BSStaticTriShapeDB(void* apArg1, const BSResource::I
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -10208,7 +10208,7 @@ struct Object {
     uint32_t hi;
     uint32_t NameID_uiDir;
     uint32_t BaseOffset;
-    uint64_t unk10;
+    uint64_t Stream;
     uint64_t unk18;
     uint32_t unk20;
     uint32_t unk24;
@@ -10230,7 +10230,7 @@ bool BSBTreeFile_PGFSEDL_TryReplaceAt_BSStaticTriShapeDB(Object* apNode, Object*
     uint64_t key = ((uint64_t)a->hi << 32) | a->lo;
     arPrevious->lo = (uint32_t)key;
     arPrevious->hi = (uint32_t)(key >> 32);
-    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&arPrevious->unk10, &a->unk10);
+    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&arPrevious->Stream, &a->Stream);
     arPrevious->BaseOffset = a->BaseOffset;
     arPrevious->unk18 = a->unk18;
     arPrevious->unk20 = a->unk20;
@@ -10240,7 +10240,7 @@ bool BSBTreeFile_PGFSEDL_TryReplaceAt_BSStaticTriShapeDB(Object* apNode, Object*
     uint64_t key2 = ((uint64_t)b->hi << 32) | b->lo;
     a->lo = (uint32_t)key2;
     a->hi = (uint32_t)(key2 >> 32);
-    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&a->unk10, &b->unk10);
+    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&a->Stream, &b->Stream);
     a->BaseOffset = b->BaseOffset;
     a->unk18 = b->unk18;
     a->unk20 = b->unk20;

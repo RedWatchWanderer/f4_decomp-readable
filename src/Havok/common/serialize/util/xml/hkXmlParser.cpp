@@ -784,7 +784,7 @@ struct StartElement
 {
     void* __restrict m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
+    unsigned char name; // +0x18
     uint8_t pad19[7];
     hkArray<Attribute, hkContainerHeapAllocator> attributes; // +0x20
 };
@@ -805,7 +805,7 @@ void hkStringPtr_dtor(void*);
 void* hkXmlParser_StartElement_dtor(StartElement* apArg1)
 {
     apArg1->attributes.clearAndDeallocate();
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

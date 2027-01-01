@@ -2851,7 +2851,7 @@ struct InnerItem;
 
 struct SystemIndexData {
     bhkPhysicsSystem* pOldSystem;
-    uint8_t unk08[0x20];
+    uint8_t BodyIdxA[0x20];
 };
 
 template <class T>
@@ -2967,7 +2967,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_67436ce3(BSScrapArray<SystemI
 {
     for (SystemIndexData& element : *apArray)
     {
-        CallbackResult* pFound = element.pOldSystem->GetResult(element.unk08);
+        CallbackResult* pFound = element.pOldSystem->GetResult(element.BodyIdxA);
         if (pFound)
         {
             *functor.bsuccess = 1;

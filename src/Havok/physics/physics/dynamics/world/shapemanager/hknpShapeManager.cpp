@@ -1535,7 +1535,7 @@ struct hknpShape
 struct Object3
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char m_shapeDestroyed; // +0x8
 };
 
 void hknpShapeManager_MutableShapeInfo_onShapeMutated();
@@ -1549,7 +1549,7 @@ void MutableShapeInfo::init(hknpShape* shape)
     m_mutations = 0;
     Object3* result = shape->getMutationSignals(shape);
     hkSignal1_subscribe_uchar(result, this, hknpShapeManager_MutableShapeInfo_onShapeMutated, "hknpShapeManager");
-    hkSignal0_subscribe(&result->m8, this, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
+    hkSignal0_subscribe(&result->m_shapeDestroyed, this, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_init
 

@@ -1110,7 +1110,7 @@ class TESRace;
 
 struct Actor_IsImmobile_Data {
     uint8_t unk00[0x1a0];
-    uint32_t unk1a0;
+    uint32_t Data_iFlags;
 };
 
 extern "C" uint32_t Actor_IsImmobile(const Actor* self)
@@ -1120,7 +1120,7 @@ extern "C" uint32_t Actor_IsImmobile(const Actor* self)
     if (prace != nullptr)
     {
         Actor_IsImmobile_Data* data = (Actor_IsImmobile_Data*)prace;
-        return (data->unk1a0 >> 9) & 1;
+        return (data->Data_iFlags >> 9) & 1;
     }
 
     return 0;
@@ -9842,7 +9842,7 @@ public:
 struct Type
 {
 	char pad00[0x360];
-	unsigned int u360;
+	unsigned int iGlobalFlags;
 };
 
 extern Type* pSaveLoadGame;
@@ -9855,7 +9855,7 @@ void Actor::NotifyActorLoaded(unsigned __int64 apActor)
 	unsigned __int64 r0 = V140();
 	if (r0)
 	{
-	if (!((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
 	{
 	AIProcess_UpdateDetection_AIProcess_High_2(pCurrentProcess, this, apActor);
 	}
@@ -10786,7 +10786,7 @@ struct SubObject_140db7530;
 struct ResultObject_140db7530
 {
     uint8_t unk00[0x70];
-    uint8_t unk70[8];
+    uint8_t m_kWorld[8];
 };
 
 struct Actor
@@ -10856,7 +10856,7 @@ float Actor::GetActualAimHeading()
         void* context = unk510();
         ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
         if (pweaponBone) {
-            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->unk70, &fresult, &fignore, &fignore);
+            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->m_kWorld, &fresult, &fignore, &fignore);
             return fresult;
         }
     }

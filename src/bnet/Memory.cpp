@@ -7811,8 +7811,8 @@ namespace ns_bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult_Struct {
-    void* unk00;
-    void (*unk08)(void*);
+    void* m_ugcContents_m_ptr;
+    void (*m_ugcContents_m_deleter)(void*);
 };
 
 extern "C" void bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult(bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult_Struct* self)
@@ -7820,11 +7820,11 @@ extern "C" void bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult(bnet_impl
     if (self == nullptr) {
         return;
     }
-    void (*callback)(void*) = self->unk08;
+    void (*callback)(void*) = self->m_ugcContents_m_deleter;
     if (callback != nullptr) {
-        callback(self->unk00);
+        callback(self->m_ugcContents_m_ptr);
     }
-    self->unk00 = nullptr;
+    self->m_ugcContents_m_ptr = nullptr;
     reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self);
 }
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult
@@ -7852,8 +7852,8 @@ namespace ns_bnet_impl_Memory_Deleter_bnet_UgcPagedContentListResult {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult_Struct {
-    void* unk00;
-    void (*unk08)(void*);
+    void* m_ugcContents_m_ptr;
+    void (*m_ugcContents_m_deleter)(void*);
 };
 
 extern "C" void bnet_impl_Memory_Deleter_bnet_UgcPagedContentListResult(bnet_impl_Memory_Delete_bnet_UgcPagedContentListResult_Struct* self)
@@ -7861,11 +7861,11 @@ extern "C" void bnet_impl_Memory_Deleter_bnet_UgcPagedContentListResult(bnet_imp
     if (self == nullptr) {
         return;
     }
-    void (*callback)(void*) = self->unk08;
+    void (*callback)(void*) = self->m_ugcContents_m_deleter;
     if (callback != nullptr) {
-        callback(self->unk00);
+        callback(self->m_ugcContents_m_ptr);
     }
-    self->unk00 = nullptr;
+    self->m_ugcContents_m_ptr = nullptr;
     reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self);
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_UgcPagedContentListResult
@@ -7956,8 +7956,8 @@ namespace ns_bnet_impl_Memory_PlacementDelete_bnet_MediaImageFile {
 struct OwnedBlock
 {
     void* data;
-    void* unk08;
-    void* unk10;
+    void* m_url_m_dynamicBuffer__Mylast;
+    void* m_url_m_dynamicBuffer__Myend;
 };
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -7970,8 +7970,8 @@ void bnet_impl_Memory_PlacementDelete_bnet_MediaImageFile(OwnedBlock* block)
         {
             bnet_impl_detail_ToValue_ctor_helper(block->data);
             block->data = nullptr;
-            block->unk08 = nullptr;
-            block->unk10 = nullptr;
+            block->m_url_m_dynamicBuffer__Mylast = nullptr;
+            block->m_url_m_dynamicBuffer__Myend = nullptr;
         }
     }
 }
@@ -9040,8 +9040,8 @@ namespace ns_bnet_impl_Memory_PlacementDelete_bnet_UgcAuthor {
 struct OwnedBlock
 {
     void* data;
-    void* unk08;
-    void* unk10;
+    void* m_id_m_dynamicBuffer__Mylast;
+    void* m_id_m_dynamicBuffer__Myend;
 };
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
@@ -9054,8 +9054,8 @@ void bnet_impl_Memory_PlacementDelete_bnet_UgcAuthor(OwnedBlock* block)
         {
             bnet_impl_detail_ToValue_ctor_helper_address(block->data);
             block->data = nullptr;
-            block->unk08 = nullptr;
-            block->unk10 = nullptr;
+            block->m_id_m_dynamicBuffer__Mylast = nullptr;
+            block->m_id_m_dynamicBuffer__Myend = nullptr;
         }
     }
 }

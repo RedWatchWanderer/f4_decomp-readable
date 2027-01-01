@@ -153,7 +153,7 @@ struct NiGeometry
 {
     Object6* m0; // +0x0
     uint8_t pad8[0x120];
-    NiRefObject* m128; // +0x128
+    NiRefObject* spProperties_1; // +0x128
     NiGeometryData* m_spModelData; // +0x130
     NiSkinInstance* m_spSkinInstance; // +0x138
 };
@@ -238,16 +238,16 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* kStream)
         }
     }
     NiObject* result6 = NiStream_GetObjectFromLinkID(kStream);
-    if (apArg1->m128 != (void*)result6)
+    if (apArg1->spProperties_1 != (void*)result6)
     {
-        NiRefObject* value12 = apArg1->m128;
+        NiRefObject* value12 = apArg1->spProperties_1;
         if (result6 != 0)
         {
-            void* value11 = apArg1->m128;
+            void* value11 = apArg1->spProperties_1;
             _InterlockedIncrement((long*)&result6->m_uiRefCount);
             value12 = (NiRefObject*)value11;
         }
-        apArg1->m128 = (NiRefObject*)result6;
+        apArg1->spProperties_1 = (NiRefObject*)result6;
         if (value12 != 0)
         {
             if (_InterlockedDecrement((long*)&value12->m_uiRefCount) == 0)
@@ -830,7 +830,7 @@ public:
 	virtual void Type();
 	virtual void Update(unsigned __int64);
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 m_spControllers;
 };
 
 void NiGeometry::UpdatePropertyControllers(unsigned __int64 UpdateData)
@@ -848,7 +848,7 @@ void NiGeometry::UpdatePropertyControllers(unsigned __int64 UpdateData)
 	Type2_120* p1202 = p120;
 	if (p1202)
 	{
-	if (p1202->u18)
+	if (p1202->m_spControllers)
 	{
 	p1202->Update(UpdateData);
 	}

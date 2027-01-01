@@ -2058,18 +2058,18 @@ void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
-    int32_t field3;
+    void* pNext;
+    void* Data;
+    int32_t UserFlags;
 };
 
 void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
     BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
-    obj->field3 = 0;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
+    obj->UserFlags = 0;
     return apArg1;
 }
 }   // namespace ns_BSResource_Entry_ctor_NiNode_BSModelDB_uint
@@ -3259,7 +3259,7 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_pObject; // +0x0
 };
 
 struct Object4
@@ -3284,15 +3284,15 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
 {
     Object2* pentry = BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1);
     BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apArg1, pentry);
-    if (pentry->Data != (void*)arResult->m0)
+    if (pentry->Data != (void*)arResult->m_pObject)
     {
-        void* value5 = arResult->m0;
+        void* value5 = arResult->m_pObject;
         Object5* value6 = pentry->Data;
-        if (arResult->m0 != 0)
+        if (arResult->m_pObject != 0)
         {
             void* value3 = pentry->Data;
-            void* value4 = arResult->m0;
-            _InterlockedIncrement((long*)&arResult->m0->m8);
+            void* value4 = arResult->m_pObject;
+            _InterlockedIncrement((long*)&arResult->m_pObject->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }

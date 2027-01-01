@@ -1457,8 +1457,8 @@ struct BSTScatterTableBase
 
 struct Object2
 {
-    void* m0;
-    void* m8;
+    void* Item;
+    void* pNext;
 };
 
 struct hkReferencedObject
@@ -1502,16 +1502,16 @@ void BSTScatterTableBase_KillTable_hkRefPtr(BSTScatterTableBase* apArg1, void* a
     {
         for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            if (pentry->m8 != zero)
+            if (pentry->pNext != zero)
             {
                 ((void (*)(void*, void*))aFunctor)(pentry, pentry);
-                (&pentry->m8)[0] = zero;
-                void* value = pentry->m0;
+                (&pentry->pNext)[0] = zero;
+                void* value = pentry->Item;
                 if (value != nullptr)
                 {
                     HkRemoveReference(value);
                 }
-                pentry->m0 = zero;
+                pentry->Item = zero;
             }
             pentry = (Object2*)((uint8_t*)pentry + 0x10);
         }
@@ -1796,7 +1796,7 @@ struct NamedVariant
 struct hkRootLevelContainer_NamedVariant
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char m_className; // +0x8
     uint8_t pad9[0x7];
     void* m_variant; // +0x10
 };
@@ -1821,7 +1821,7 @@ static inline void HkAddReference(void* p)
 void* hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData(hkRootLevelContainer_NamedVariant* apArg1, NamedVariant* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
+    hkStringPtr_ctor_2(&apArg1->m_className, &apArg2->m8);
     if (apArg2->m_variant_m_pntr != 0)
     {
         HkAddReference(apArg2->m_variant_m_pntr);
@@ -2169,16 +2169,16 @@ extern "C" {
 struct TargetObject {
     uint64_t field_00;
     uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
+    uint64_t SectionA_pBuffer;
+    uint32_t iSize;
 };
 
 void BSClothUtils_BSInstantiationUtil_Mesh_dtor(TargetObject* self) {
     TargetObject* sub_obj = reinterpret_cast<TargetObject*>(reinterpret_cast<uint8_t*>(self) + 8);
 
-    if (self->field_10 != 0) {
+    if (self->SectionA_pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
+        sub_obj->iSize = 0;
     }
 
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));

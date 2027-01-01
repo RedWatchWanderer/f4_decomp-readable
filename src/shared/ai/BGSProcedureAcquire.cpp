@@ -1051,7 +1051,7 @@ struct BGSProcedureAcquireExecState {
     uint32_t hAcquireRef;
     uint8_t unk10[0x10];
     BGSProcedureActivateExecState* pActivateExecState;
-    uint8_t unk28[0x18];
+    uint8_t TargetWrapper[0x18];
     PackageTarget* TargetWrapper_Pointer;
 };
 
@@ -1063,7 +1063,7 @@ extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExe
     PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, &value);
     void* p = self->pActivateExecState;
     if (p != nullptr) {
-        BGSProcedureActivateExecState_SetExternalTarget(p, &self->unk28);
+        BGSProcedureActivateExecState_SetExternalTarget(p, &self->TargetWrapper);
     }
 }
 }   // namespace ns_BGSProcedureAcquireExecState_InitLoadGame

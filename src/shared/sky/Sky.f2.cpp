@@ -2829,7 +2829,7 @@ class TESClimate
 {
 public:
     uint8_t unk00[0x84];  // 0x00
-    uint8_t unk84;        // 0x84
+    uint8_t ucData_4;        // 0x84
 };
 
 class TESWeather
@@ -2847,7 +2847,7 @@ float Sky::GetCurrentWeatherDuration() const
     float fduration = 0.1f;
     if (pCurrentClimate && pCurrentWeather)
     {
-        float fadjustedVolatility = (float)pCurrentClimate->unk84 * pCurrentWeather->fVolatilityMult;
+        float fadjustedVolatility = (float)pCurrentClimate->ucData_4 * pCurrentWeather->fVolatilityMult;
         if (fadjustedVolatility > 255.0f)
             fadjustedVolatility = 255.0f;
         else if (fadjustedVolatility < 0.0f)

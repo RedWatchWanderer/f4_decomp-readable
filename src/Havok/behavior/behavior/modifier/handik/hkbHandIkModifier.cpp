@@ -1182,7 +1182,7 @@ struct InternalHandData
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -1226,7 +1226,7 @@ InternalHandData* hkbHandIkModifier_InternalHandData_scalar_deleting_dtor(Intern
     if ((apArg2 & 1) != 0)
     {
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result->m58->blockFree(apArg1, 0x80);
+        result->m_heap->blockFree(apArg1, 0x80);
     }
     return apArg1;
 }

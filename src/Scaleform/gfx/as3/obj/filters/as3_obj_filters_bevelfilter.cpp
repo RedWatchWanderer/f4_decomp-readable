@@ -7913,7 +7913,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x20];
-    float m_f20;  // 0x20
+    float Params_BlurX;  // 0x20
 };
 
 // Stores the scaled value as a double.
@@ -7921,7 +7921,7 @@ struct Object
 void BevelFilter::blurXGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f20 * 0.05f);
+    *result = (double)(obj->Params_BlurX * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet
 
@@ -8177,7 +8177,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x24];
-    float m_f24;  // 0x24
+    float Params_BlurY;  // 0x24
 };
 
 // Stores the scaled value as a double.
@@ -8185,7 +8185,7 @@ struct Object
 void BevelFilter::blurYGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f24 * 0.05f);
+    *result = (double)(obj->Params_BlurY * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet
 
@@ -9686,7 +9686,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x3c];
-    float m_f3c;  // 0x3c
+    float Distance;  // 0x3c
 };
 
 // Stores the scaled value as a double.
@@ -9694,7 +9694,7 @@ struct Object
 void BevelFilter::distanceGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f3c * 0.05f);
+    *result = (double)(obj->Distance * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet
 

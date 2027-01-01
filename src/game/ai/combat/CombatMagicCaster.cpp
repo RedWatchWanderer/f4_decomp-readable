@@ -1569,8 +1569,8 @@ struct CombatMagicCaster
 
 struct Object2
 {
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
+    void* pObject; // +0x0
+    unsigned char hObject; // +0x8
 };
 
 struct BSPointerHandle_Actor
@@ -1607,7 +1607,7 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
     CombatHandlePtr_Actor sptarget;
     Object2* result = GetMagicTarget(tmp, apCombatController);
     sptarget.spObject = 0;
-    BSPointerHandle_Actor* sub = (BSPointerHandle_Actor*)&result->m8;
+    BSPointerHandle_Actor* sub = (BSPointerHandle_Actor*)&result->hObject;
     Object4* value5;
     void* value6;
     if (sub->iBits != 0)
@@ -1619,7 +1619,7 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
     else
     {
         value5 = 0;
-        value6 = result->m0;
+        value6 = result->pObject;
     }
     void* value7 = spMagicItem;
     sptarget.pObject = value6;
@@ -2974,7 +2974,7 @@ struct CombatMagicCasterRestore {
     uint8_t unk00[0x10];
     NiPointer_CombatInventoryItemMagic spMagicItem;   // 10
     void* pMagic;                  // 18
-    uint8_t unk20[4];             // 20
+    uint8_t fCastStartTimeStamp[4];             // 20
     uint32_t fTotalMagnitude;               // 24
     ActorValueInfo* pActorValue;        // 28
 };
@@ -2990,7 +2990,7 @@ void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, BGSLoa
     CombatObjectT_LoadGame_CombatFormObject(restore, apLoadGameBuffer);
     restore->spMagicItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
     restore->pMagic = restore->spMagicItem.m_pObject->GetMagic();
-    AITimeStamp_LoadGame(restore->unk20, apLoadGameBuffer);
+    AITimeStamp_LoadGame(restore->fCastStartTimeStamp, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &restore->fTotalMagnitude, 4, 4);
     uint32_t formID = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);

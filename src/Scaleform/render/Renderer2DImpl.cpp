@@ -326,7 +326,7 @@ struct StrokeGenerator
     void* Heap2_MaxPages; // +0x48
     unsigned char m50; // +0x50
     uint8_t pad51[0x57];
-    bool ma8; // +0xa8
+    bool mStrokeSorter; // +0xa8
     uint8_t pada9[0xcf];
     void* m178; // +0x178
     void* mPath_Vertices_pHeap; // +0x180
@@ -358,7 +358,7 @@ StrokeGenerator* Scaleform_Render_StrokeGenerator_ctor(StrokeGenerator* apArg1, 
     (&apArg1->Heap2_pLastPage)[0] = 0;
     (&apArg1->Heap2_MaxPages)[0] = 0;
     Scaleform_Render_Stroker_ctor(&apArg1->m50, apArg1);
-    Scaleform_Render_StrokeSorter_ctor(&apArg1->ma8, &apArg1->Heap2_pHeap);
+    Scaleform_Render_StrokeSorter_ctor(&apArg1->mStrokeSorter, &apArg1->Heap2_pHeap);
     (&apArg1->m178)[0] = Scaleform_Render_VertexPath_vftable;
     apArg1->mPath_Vertices_Size = 0;
     apArg1->mPath_Vertices_NumPages = 0;
@@ -2029,26 +2029,26 @@ struct Object;
 struct Scaleform_Render_Rect_int
 {
 	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
+	unsigned int y1;
+	unsigned int x2;
+	unsigned int y2;
 };
 
 struct Object
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int x1;
+	unsigned int y1;
 	unsigned int u8;
-	unsigned int uc;
+	unsigned int y2;
 };
 
 unsigned char Scaleform_Render_Rect_int_Intersects(Object* apThis, Scaleform_Render_Rect_int* r)
 {
-	if ((int)apThis->uc >= (int)r->u4)
+	if ((int)apThis->y2 >= (int)r->y1)
 	{
-	if ((int)r->uc >= (int)apThis->u4)
+	if ((int)r->y2 >= (int)apThis->y1)
 	{
-	if ((int)r->u8 >= (int)apThis->u0)
+	if ((int)r->x2 >= (int)apThis->x1)
 	{
 	if ((int)apThis->u8 >= (int)r->u0)
 	{
@@ -2192,9 +2192,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -2203,8 +2203,8 @@ Arg1* Scaleform_Render_VertexPath_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_VertexPath_StretchTo

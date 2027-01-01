@@ -705,7 +705,7 @@ struct BGSWaterCollisionManager {
 
 struct Entry {
     uint64_t unk00;
-    void* unk08;
+    void* pNext;
 };
 
 struct BGSWaterCollisionManager_BGSWaterUpdateI {
@@ -775,9 +775,9 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
     if (entries != 0) {
         uint32_t remaining = BGSWaterCollisionManager_FrameProcessedBodySet_uiSize;
         while (remaining--) {
-            if (entries->unk08 != 0) {
+            if (entries->pNext != 0) {
                 BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy(entries, entries);
-                entries->unk08 = 0;
+                entries->pNext = 0;
             }
             ++entries;
         }

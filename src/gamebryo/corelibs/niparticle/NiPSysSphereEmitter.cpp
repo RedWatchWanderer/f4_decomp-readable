@@ -13,7 +13,7 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x78];
-	unsigned int u78;
+	unsigned int m_fEmitterRadius;
 };
 
 struct Arg1
@@ -27,7 +27,7 @@ void NiPSysVolumeEmitter_CopyMembers();
 void NiPSysSphereEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	unsigned int u782 = apThis->u78;
+	unsigned int u782 = apThis->m_fEmitterRadius;
 	apArg1->m_fEmitterRadius = u782;
 }
 

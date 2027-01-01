@@ -545,10 +545,10 @@ class CombatProjectileAimController;
 struct CombatBehaviorContextGrenade {
     uint8_t unk00[8];
     CombatProjectileAimController* spAimController;
-    uint8_t unk10[0x10];
-    uint8_t unk20[4];
+    uint8_t Weapon[0x10];
+    uint8_t EquipIndex[4];
     float fExplosionRadius;
-    uint8_t unk28[8];
+    uint8_t fLastThrowTimeStamp[8];
 };
 
 struct BGSSaveFormBuffer {
@@ -562,8 +562,8 @@ extern "C" void CombatBehaviorContextGrenade_SaveGame(CombatBehaviorContextGrena
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextGrenade(self);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spAimController);
-    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&self->unk10, apSaveGameBuffer);
-    BGSEquipIndex_SaveGame(&self->unk20, apSaveGameBuffer);
+    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(&self->Weapon, apSaveGameBuffer);
+    BGSEquipIndex_SaveGame(&self->EquipIndex, apSaveGameBuffer);
 
     uint32_t idx = apSaveGameBuffer->iBufferPosition + 4;
     float f = self->fExplosionRadius;
@@ -573,7 +573,7 @@ extern "C" void CombatBehaviorContextGrenade_SaveGame(CombatBehaviorContextGrena
     *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
     apSaveGameBuffer->iBufferPosition = idx;
 
-    AITimeStamp_SaveGame(&self->unk28, apSaveGameBuffer);
+    AITimeStamp_SaveGame(&self->fLastThrowTimeStamp, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorContextGrenade_SaveGame
 

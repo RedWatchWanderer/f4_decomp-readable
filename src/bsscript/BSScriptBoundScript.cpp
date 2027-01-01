@@ -41,8 +41,8 @@ struct SimpleValue {
     uint16_t unk00;
     uint16_t unk02;
     uint32_t unk04;
-    void* unk08;
-    void* unk10;
+    void* data_0;
+    void* data_1;
 };
 
 extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleValue* self, uint32_t aeType)
@@ -50,14 +50,14 @@ extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleVal
     self->unk00 = static_cast<uint16_t>(aeType);
     self->unk02 = 1;
     if (aeType == 2) {
-        void** slot = &self->unk08;
+        void** slot = &self->data_0;
         if (slot != nullptr) {
             void* p = BSFixedString_QEmptyString();
             BSFixedString_ctor_2(slot, p);
         }
     } else {
-        self->unk10 = nullptr;
-        self->unk08 = nullptr;
+        self->data_1 = nullptr;
+        self->data_0 = nullptr;
     }
     return self;
 }
@@ -139,7 +139,7 @@ extern "C" {
 struct SimpleValue {
     uint16_t flags;
     uint8_t unk02[6];
-    void* volatile unk08;
+    void* volatile data_0;
     void FromObjectHandle(void* arg_rdx);
 };
 
@@ -150,7 +150,7 @@ void SimpleValue::FromObjectHandle(void* ahHandle) {
     BSScript_BoundScript_SimpleValue_DestructValue(rbx, rdi);
 
     rbx->flags = 1;
-    rbx->unk08 = rdi;
+    rbx->data_0 = rdi;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromObjectHandle
 

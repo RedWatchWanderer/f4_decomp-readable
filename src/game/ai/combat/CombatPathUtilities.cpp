@@ -2130,7 +2130,7 @@ extern "C" void PathingStreamSaveGame_dtor(void* self);
 
 struct VTable {
     void* unk00;
-    void (*unk08)(void* self, float value);
+    void (*DoWrite)(void* self, float value);
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2158,7 +2158,7 @@ extern "C" void CombatPathingSolution_SaveGame(Obj* self)
     VTable* vt = *reinterpret_cast<VTable**>(local);
     vt->DoWritePathingSolution(local, self);
     vt = *reinterpret_cast<VTable**>(local);
-    vt->unk08(local, self->unk08);
+    vt->DoWrite(local, self->unk08);
     PathingStreamSaveGame_dtor(local);
 }
 
@@ -2522,12 +2522,12 @@ struct CombatPathingGoalPolicyFollow
 {
     CombatNavmeshSearch* pSearch;
     uint8_t pad8[0x20];
-    unsigned char m28;
+    unsigned char hTarget;
     uint8_t pad29[0x3];
     int fTargetAimHeading;
     float fTargetRadius;
     float fDistance;
-    unsigned char m38;
+    unsigned char GoalLocationArray;
     uint8_t pad39[0xf];
     unsigned char m48;
     uint8_t pad49[0x7];
@@ -2544,12 +2544,12 @@ void BSTArrayHeapAllocator_ctor(void*);
 CombatPathingGoalPolicyFollow* CombatPathingGoalPolicyFollow_ctor_Actor(CombatPathingGoalPolicyFollow* apArg1, void* arTarget, float afDistance)
 {
     apArg1->pSearch = 0;
-    Actor_GetActorHandle(arTarget, &apArg1->m28);
+    Actor_GetActorHandle(arTarget, &apArg1->hTarget);
     apArg1->fTargetAimHeading = 0;
     float result2 = Actor_GetPathingRadius(arTarget);
     apArg1->fDistance = afDistance;
     apArg1->fTargetRadius = result2;
-    BSTArrayHeapAllocator_ctor(&apArg1->m38);
+    BSTArrayHeapAllocator_ctor(&apArg1->GoalLocationArray);
     BSTArrayBase_ctor(&apArg1->m48);
     (&apArg1->m50)[0] = -1;
     apArg1->TargetPath_spPath = 0;

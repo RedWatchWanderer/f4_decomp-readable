@@ -5390,12 +5390,12 @@ struct hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_
 {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_capacityAndFlags;
 };
 
 extern "C" hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve(hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* self, hkArrayBase_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_reserve_Struct* out, void* alloc, uint32_t n)
 {
-    int capacity = self->unk0c & 0x3fffffff;
+    int capacity = self->m_capacityAndFlags & 0x3fffffff;
     if (capacity < (int32_t)n)
     {
         int cap2 = capacity + capacity;

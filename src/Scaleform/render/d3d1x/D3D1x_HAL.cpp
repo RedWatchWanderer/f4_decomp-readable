@@ -920,7 +920,7 @@ struct RenderTargetEntry
     RenderTargetEntry(Object* __that);
     void* pRenderTarget; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char OldMatrixState; // +0x10
     uint8_t pad11[0x2bf];
     int OldViewRect_x1; // +0x2d0
     int OldViewRect_y1; // +0x2d4
@@ -949,7 +949,7 @@ RenderTargetEntry::RenderTargetEntry(Object* __that)
         __that->pRenderTarget->AddRef(__that);
     }
     this->pRenderTarget = __that->pRenderTarget;
-    Scaleform_Render_MatrixState_ctor_D3D1x_HAL(&this->m10, &__that->m10);
+    Scaleform_Render_MatrixState_ctor_D3D1x_HAL(&this->OldMatrixState, &__that->m10);
     int value = __that->OldViewRect_y2;
     int value2 = __that->OldViewRect_x2;
     int value3 = __that->OldViewRect_y1;
@@ -9277,8 +9277,8 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(void* self, void*
 
 struct BlendStackEntry {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pRenderTarget;
+    uint64_t pLayerAlpha;
     uint64_t unk18;
 };
 
@@ -9300,8 +9300,8 @@ void Scaleform_ArrayBase_PopBack_BlendStackEntry(Scaleform_ArrayBase* owner, uin
         for (; count != 0; --count) {
             if (element != 0) {
                 element->unk00 = 0;
-                element->unk08 = 0;
-                element->unk10 = 0;
+                element->pRenderTarget = 0;
+                element->pLayerAlpha = 0;
             }
             ++element;
         }

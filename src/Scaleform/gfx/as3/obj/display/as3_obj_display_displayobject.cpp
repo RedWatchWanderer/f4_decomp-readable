@@ -20470,8 +20470,8 @@ struct SimpleButton
     void* __restrict m0; // +0x0
     char pad8[0x68];
     void* pContextMenu; // +0x70
-    void* __restrict m78; // +0x78
-    void* __restrict m80; // +0x80
+    void* __restrict OverStateObject; // +0x78
+    void* __restrict UpStateObject; // +0x80
     void* DownStateObject; // +0x88
     void* HitTestStateObject; // +0x90
 };
@@ -20484,8 +20484,8 @@ void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_ctor(SimpleButton* apA
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->pContextMenu = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_vftable;
-    apArg1->m78 = 0;
-    (&apArg1->m80)[0] = 0;
+    apArg1->OverStateObject = 0;
+    (&apArg1->UpStateObject)[0] = 0;
     apArg1->DownStateObject = 0;
     (&apArg1->HitTestStateObject)[0] = 0;
     return apArg1;

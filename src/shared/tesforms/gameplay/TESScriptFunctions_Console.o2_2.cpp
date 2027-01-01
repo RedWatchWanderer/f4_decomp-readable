@@ -1139,7 +1139,7 @@ extern "C" void BSFixedString_dtor(void* self);
 
 struct PropertyTypeInfo {
     uint8_t unk00[8];
-    uint8_t unk08[0x18];
+    uint8_t sPropertyName[0x18];
     void* kGetFunction;
     void* kSetFunction;
     uint8_t unk30[8];
@@ -1165,7 +1165,7 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(PropertyTypeInfo* self)
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
         }
     }
-    BSFixedString_dtor(&self->unk08);
+    BSFixedString_dtor(&self->sPropertyName);
     BSFixedString_dtor(self);
 }
 }   // namespace ns_BSScript_PropertyTypeInfo_dtor

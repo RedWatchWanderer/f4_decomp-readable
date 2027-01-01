@@ -29,7 +29,7 @@ struct DebrisInstanceData
     void* m0; // +0x0
     int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_array; // +0x10
     uint8_t pad11[0x17];
     void* m_owner; // +0x28
 };
@@ -62,8 +62,8 @@ void* NVFlex_DebrisInstanceData_ctor(DebrisInstanceData* apArg1)
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = NVFlex_DebrisInstanceData_vftable;
-    BSTAlignedHeapArrayAllocatorBase_ctor(&apArg1->m10);
-    Object2* sub = (Object2*)&apArg1->m10;
+    BSTAlignedHeapArrayAllocatorBase_ctor(&apArg1->m_array);
+    Object2* sub = (Object2*)&apArg1->m_array;
     BSTArrayBase_ctor(&sub->m10);
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     tmp.m8 = sub;

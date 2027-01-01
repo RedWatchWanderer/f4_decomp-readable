@@ -1014,7 +1014,7 @@ struct HUDRadiationModel
 
 struct Object4
 {
-    float m0;
+    float AlignedBuffer;
     unsigned char m4;
     uint8_t pad5[0x3];
     void* m8;
@@ -1057,14 +1057,14 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         if (apArg1->instantDamageValue->m4 == 0)
         {
             Object4* value4 = apArg1->instantDamageValue;
-            value4->m0 = HUDRadiationModel_CalculateIngestionDamage(apArg1->instantDamageValue->m8, value3);
+            value4->AlignedBuffer = HUDRadiationModel_CalculateIngestionDamage(apArg1->instantDamageValue->m8, value3);
             if (value4->m4 == 0)
             {
                 value4->m4 = 1;
             }
             value5 = value4;
         }
-        value6 = value5->m0;
+        value6 = value5->AlignedBuffer;
     }
     Object5* value8 = apArg1->showEnvironmentalDamage;
     if (apArg1->showEnvironmentalDamage->hasValue == 0)

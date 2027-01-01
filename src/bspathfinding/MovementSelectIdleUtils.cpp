@@ -542,8 +542,8 @@ void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source*
 struct Cls {
     void* rState;
     void* rPathFollowing;
-    uint8_t unk10[0x10];
-    uint8_t unk20[0x10];
+    uint8_t Location[0x10];
+    uint8_t Orientation[0x10];
     float fTargetSpeed;
     float fDistanceToGoal;
 };
@@ -555,11 +555,11 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
     void** vt = *reinterpret_cast<void***>(arState);
     typedef void (*Fn18)(void*, void*);
     Fn18 fn18 = reinterpret_cast<Fn18>(vt[3]);
-    fn18(arState, &self->unk10);
+    fn18(arState, &self->Location);
     void** vt2 = *reinterpret_cast<void***>(self->rState);
     typedef void (*Fn20)(void*, void*);
     Fn20 fn20 = reinterpret_cast<Fn20>(vt2[4]);
-    fn20(self->rState, &self->unk20);
+    fn20(self->rState, &self->Orientation);
     self->fTargetSpeed = afTargetSpeed;
     self->fDistanceToGoal = afDistanceToGoal;
     return self;

@@ -328,7 +328,7 @@ struct BSSkyShaderProperty
 
 struct Object2
 {
-    NiRefObject* m0;
+    NiRefObject* m_pObject;
 };
 
 struct NiRefObject
@@ -365,10 +365,10 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
     uintptr_t count = (uintptr_t)zero + 3;
     do
     {
-        if (cur->m0 != 0)
+        if (cur->m_pObject != 0)
         {
-            NiRefObject* value = cur->m0;
-            cur->m0 = 0;
+            NiRefObject* value = cur->m_pObject;
+            cur->m_pObject = 0;
             long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
             if (refCount == 0)
             {

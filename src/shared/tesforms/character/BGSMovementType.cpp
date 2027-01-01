@@ -108,7 +108,7 @@ struct Object2
 struct BGSMovementType
 {
     uint8_t unk00[0x20];
-    void* unk20;
+    void* MovementTypeData;
     uint32_t MovementTypeData_DefaultData_Speeds_0_0;
     uint32_t MovementTypeData_DefaultData_Speeds_0_1;
     uint32_t MovementTypeData_DefaultData_Speeds_0_2;
@@ -141,7 +141,7 @@ void BGSMovementType_InitializeData(BGSMovementType* __restrict object)
 {
     Object2 temp;
     void* str = BSFixedString_ctor_char((AliasName*)&temp, 0);
-    BSFixedString_operator_assign_2(&object->unk20, str);
+    BSFixedString_operator_assign_2(&object->MovementTypeData, str);
     BSFixedString_dtor(&temp);
 
     object->MovementTypeData_DefaultData_Speeds_0_1 = 0x42c80000;

@@ -2466,7 +2466,7 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* pEquipSlot;
 };
 
 struct Object5
@@ -2503,7 +2503,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(BSTArray
         do
         {
             int value5;
-            if (functor->ballowEquip->m0 != 0 && (TESObjectREFR_CanUnequipObject(functor->apEquipper->m0, cur, cur->m10)) != 0)
+            if (functor->ballowEquip->m0 != 0 && (TESObjectREFR_CanUnequipObject(functor->apEquipper->m0, cur, cur->pEquipSlot)) != 0)
             {
                 value5 = 1;
             }

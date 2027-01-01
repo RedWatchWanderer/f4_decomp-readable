@@ -466,7 +466,7 @@ struct S
 {
     int field00;        // 0x00
     int field04;        // 0x04
-    float field08;      // 0x08
+    float kLocation_z;      // 0x08
     int uiPrimitiveCount;        // 0x0C
     unsigned char bValid;  // 0x10
 };
@@ -476,10 +476,10 @@ S* Workshop_IsLocationValidPrimitiveVisitor_ctor(S* self, S* arLocation)
     int* counter = &self->uiPrimitiveCount;
     self->field00 = arLocation->field00;
     self->field04 = arLocation->field04;
-    self->field08 = arLocation->field08;
+    self->kLocation_z = arLocation->kLocation_z;
     *counter = 0;
     self->bValid = 0;
-    self->field08 += 3.0f;
+    self->kLocation_z += 3.0f;
     return self;
 }
 }   // namespace ns_Workshop_IsLocationValidPrimitiveVisitor_ctor
@@ -5203,27 +5203,27 @@ struct hknpClosestConnectPointCollector
     ~hknpClosestConnectPointCollector();
     void* m0; // +0x0
     uint8_t pad8[0x418];
-    unsigned char m420; // +0x420
+    unsigned char CandidatesA; // +0x420
     uint8_t pad421[0x1f];
-    unsigned char m440; // +0x440
+    unsigned char ClosestConnectPoint; // +0x440
     uint8_t pad441[0x6f];
-    unsigned char m4b0; // +0x4b0
+    unsigned char SmallestZRotationConnectPoint; // +0x4b0
     uint8_t pad4b1[0xaf];
-    BSConnectPoint_Parent* m560; // +0x560
+    BSConnectPoint_Parent* spParentConnectPoint; // +0x560
 };
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct BSConnectPoint_Parent
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char ParentName; // +0x8
     uint8_t pad9[0x7];
     void* Name; // +0x10
 };
@@ -5241,32 +5241,32 @@ void hknpUniqueBodyIdHitCollector_dtor(hknpClosestConnectPointCollector*);
 hknpClosestConnectPointCollector::~hknpClosestConnectPointCollector()
 {
     this->m0 = Workshop_hknpClosestConnectPointCollector_vftable;
-    Object2* sub = (Object2*)&this->m420;
-    if (sub->m0 != 0)
+    Object2* sub = (Object2*)&this->CandidatesA;
+    if (sub->pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
     }
-    void* value8 = this->m560;
-    if (this->m560 != 0)
+    void* value8 = this->spParentConnectPoint;
+    if (this->spParentConnectPoint != 0)
     {
-        BSConnectPoint_Parent* value3 = this->m560;
-        if (_InterlockedDecrement((long*)&this->m560->uiRefCount) == 0)
+        BSConnectPoint_Parent* value3 = this->spParentConnectPoint;
+        if (_InterlockedDecrement((long*)&this->spParentConnectPoint->uiRefCount) == 0)
         {
             BSFixedString_dtor(&value3->Name);
-            BSFixedString_dtor(&value3->m8);
+            BSFixedString_dtor(&value3->ParentName);
             MemoryManager::Instance().Deallocate(value3, false);
         }
         value8 = value3;
     }
-    Workshop_MatchingConnectPoint_dtor(&this->m4b0);
-    Workshop_MatchingConnectPoint_dtor(&this->m440);
-    if (sub->m0 != 0)
+    Workshop_MatchingConnectPoint_dtor(&this->SmallestZRotationConnectPoint);
+    Workshop_MatchingConnectPoint_dtor(&this->ClosestConnectPoint);
+    if (sub->pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     hknpUniqueBodyIdHitCollector_dtor(this);
 }
@@ -7197,7 +7197,7 @@ struct Parent
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char ParentName; // +0x8
     uint8_t pad9[0x7];
     void* Name; // +0x10
 };
@@ -7214,7 +7214,7 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_scalar_deleting_dtor_BSCo
         if (_InterlockedDecrement((long*)&apArg1->pPtr->uiRefCount) == 0)
         {
             BSFixedString_dtor(&value->Name);
-            BSFixedString_dtor(&value->m8);
+            BSFixedString_dtor(&value->ParentName);
             MemoryManager::Instance().Deallocate(value, false);
         }
         value6 = value;

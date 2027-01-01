@@ -84,7 +84,7 @@ struct Object
 {
 	char pad00[0x18];
 	Member18_Object k18;
-	unsigned int u24;
+	unsigned int Radius;
 };
 
 void BSMultiBoundShape_CopyMembers();
@@ -93,7 +93,7 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSMultiBoundShape_CopyMembers();
 	apArg1->SetCenter(&apThis->k18);
-	unsigned int u242 = apThis->u24;
+	unsigned int u242 = apThis->Radius;
 	apArg1->Radius = u242;
 }
 

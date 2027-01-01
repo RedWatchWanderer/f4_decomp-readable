@@ -397,13 +397,13 @@ struct TESWaterForm
     void* m0; // +0x0
     uint8_t pad8[0x18];
     void* m20; // +0x20
-    unsigned char m28; // +0x28
+    unsigned char strFullName; // +0x28
     uint8_t pad29[0x3f];
-    unsigned char m68; // +0x68
+    unsigned char NoiseTexture0; // +0x68
     uint8_t pad69[0xf];
-    unsigned char m78; // +0x78
+    unsigned char NoiseTexture1; // +0x78
     uint8_t pad79[0xf];
-    unsigned char m88; // +0x88
+    unsigned char NoiseTexture2; // +0x88
     uint8_t pad89[0x147];
     NiTexture* spNoiseTexture0_m_pObject; // +0x1d0
     NiRefObject* spNoiseTexture1_m_pObject; // +0x1d8
@@ -518,10 +518,10 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
             oldNoiseTexture0->DeleteThis();
         }
     }
-    TESTexture_dtor(&apThis->m88);
-    TESTexture_dtor(&apThis->m78);
-    TESTexture_dtor(&apThis->m68);
-    BSFixedStringCS_dtor(&apThis->m28);
+    TESTexture_dtor(&apThis->NoiseTexture2);
+    TESTexture_dtor(&apThis->NoiseTexture1);
+    TESTexture_dtor(&apThis->NoiseTexture0);
+    BSFixedStringCS_dtor(&apThis->strFullName);
     apThis->m20 = BaseFormComponent_vftable;
     TESForm_dtor(apThis);
 }

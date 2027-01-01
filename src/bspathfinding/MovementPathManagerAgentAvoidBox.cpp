@@ -41,7 +41,7 @@ struct MovementPathManagerAgentAvoidBox
     uint8_t pad19[0xf];
     IMovementControllerRegisterInterface* pRegisterInterface; // +0x28
     uint8_t pad30[0x8];
-    unsigned char m38; // +0x38
+    unsigned char AvoidBoxQuery; // +0x38
     uint8_t pad39[0x47];
     Object6* AvoidBoxResult_Value_spDoor_pPtr; // +0x80
     uint8_t pad88[0x10];
@@ -132,7 +132,7 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
             value12->vf0(1);
         }
     }
-    BSPathingLocation_dtor(&this->m38);
+    BSPathingLocation_dtor(&this->AvoidBoxQuery);
     MovementPathManagerAgent_dtor(this);
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_dtor

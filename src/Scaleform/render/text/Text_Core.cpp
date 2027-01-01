@@ -972,7 +972,7 @@ struct TextFormat
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
+    unsigned char Url; // +0x20
     uint8_t pad21[0xf];
     void* pImageDesc; // +0x30
     void* pFontHandle; // +0x38
@@ -1016,7 +1016,7 @@ TextFormat* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(TextFormat
     apArg1->pAllocator = allocator;
     apArg1->RefCount = 1;
     Scaleform_StringDH_CopyConstructHelper(&apArg1->m10, &srcfmt->m10, srcfmt->FontList_pHeap);
-    Scaleform_StringDH_CopyConstructHelper(&apArg1->m20, &srcfmt->m20, srcfmt->FontList_pHeap);
+    Scaleform_StringDH_CopyConstructHelper(&apArg1->Url, &srcfmt->m20, srcfmt->FontList_pHeap);
     if (srcfmt->pImageDesc != 0)
     {
         ++srcfmt->pImageDesc->RefCount;
@@ -1125,7 +1125,7 @@ struct TextFormat
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
+    unsigned char Url; // +0x20
     uint8_t pad21[0xf];
     void* pImageDesc; // +0x30
     void* pFontHandle; // +0x38
@@ -1145,7 +1145,7 @@ TextFormat* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* apArg1,
     apArg1->RefCount = 1;
     apArg1->pAllocator = 0;
     Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->m10, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
-    Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->m20, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
+    Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->Url, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
     apArg1->pImageDesc = 0;
     apArg1->pFontHandle = 0;
     apArg1->m44 = 0;

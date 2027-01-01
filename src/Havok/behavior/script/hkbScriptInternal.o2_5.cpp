@@ -6180,13 +6180,13 @@ struct Parser
 struct CompilerStateInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void signalError();
 };
 
 
 void Parser::signalError()
 {
-    m10->vf1();
+    m10->signalError();
 }
 }   // namespace ns_hkbInternal_hks_Parser_signalError
 
@@ -6687,7 +6687,7 @@ struct CompilerParseAcceptor
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13(int);
+    virtual void onWhileStart(int);
     virtual void onWhileEnd();
     virtual void onWhileConditionStart();
     virtual void onWhileConditionEnd();
@@ -6703,7 +6703,7 @@ void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
 void Parser::parseWhile(unsigned int firstLine)
 {
-    m_acceptor->vf13(firstLine);
+    m_acceptor->onWhileStart(firstLine);
     hkbInternal_hks_CompilerLexer_readToken(m_lexer);
     m_acceptor->onWhileConditionStart();
     hkbInternal_hks_Parser_parseConditional(this);
@@ -7237,7 +7237,7 @@ struct CompilerParseAcceptor
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41(int);
+    virtual void onRepeatStart(int);
     virtual void onRepeatEnd();
     virtual void onRepeatBodyStart();
     virtual void onRepeatBodyEnd();
@@ -7252,7 +7252,7 @@ void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
 void Parser::parseRepeat(unsigned int lineNumber)
 {
-    m_acceptor->vf41(lineNumber);
+    m_acceptor->onRepeatStart(lineNumber);
     hkbInternal_hks_CompilerLexer_readToken(m_lexer);
     m_acceptor->onRepeatBodyStart();
     hkbInternal_hks_Parser_parseChunk(this);
@@ -10884,7 +10884,7 @@ struct CodeGenerator
     lua_State* m_state; // +0x10
     void* m_next; // +0x18
     uint8_t pad20[0x30];
-    unsigned char m50; // +0x50
+    unsigned char m_tableConstructors; // +0x50
     uint8_t pad51[0x487];
     hkbInternal_lua_State* m_functionNameStack_m_state; // +0x4d8
     uint8_t pad4e0[0x58];
@@ -10946,7 +10946,7 @@ void* hkbInternal_hks_CodeGenerator_dtor(CodeGenerator* apArg1)
             cur = (Object5*)value5;
         } while (cur != 0);
     }
-    hkbInternal_hks_HksDynamicDestructVector_dtor_ConstructorState(&apArg1->m50);
+    hkbInternal_hks_HksDynamicDestructVector_dtor_ConstructorState(&apArg1->m_tableConstructors);
     apArg1->m0 = hkbInternal_hks_CompilerParseAcceptor_vftable;
     return hkbInternal_hks_CompilerParseAcceptor_vftable;
 }
@@ -11034,7 +11034,7 @@ struct CodeGenerator
     uint8_t pad18[0x24];
     int m_settings__m_isHksGlobalMemoTestingMode; // +0x3c
     uint8_t pad40[0x520];
-    unsigned char m560; // +0x560
+    unsigned char m_fungenStack; // +0x560
 };
 
 struct lua_State
@@ -11065,7 +11065,7 @@ void* hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4(void*
 void hkbInternal_hks_CodeGenerator_onParseStart(CodeGenerator* apArg1)
 {
     void* result = hkbInternal_hks_StringTable_internPinned(apArg1->m_state->m_global->m_stringTable, apArg1->m_state, "(main chunk)", 0xc);
-    void* result2 = hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4(&apArg1->m560);
+    void* result2 = hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4(&apArg1->m_fungenStack);
     if (result2 != 0)
     {
         hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(result2, apArg1->m_state, apArg1, result);
@@ -11353,7 +11353,7 @@ struct Object2;
 struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
-    unsigned char m1708; // +0x1708
+    unsigned char m_loopStack; // +0x1708
     uint8_t pad1709[0x8f];
     Object2* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
@@ -11379,7 +11379,7 @@ void hkbInternal_hks_CodeGenerator_onIfEnd(void* apArg1)
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* topFun = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, topFun->m_loopStack_m_bufferCurrentPlace->m4);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result6 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_HksDynamicVector_decrement_LoopState(&result6->m1708);
+    hkbInternal_hks_HksDynamicVector_decrement_LoopState(&result6->m_loopStack);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfEnd
 
@@ -12238,7 +12238,7 @@ struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
     uint8_t pad0[0x1798];
     Object4* m_loopStack_m_bufferCurrentPlace; // +0x1798
     uint8_t pad17a0[0x20];
-    unsigned char m17c0; // +0x17c0
+    unsigned char m_expListStack; // +0x17c0
 };
 
 struct CompilerStateInterface
@@ -12268,7 +12268,7 @@ void hkbInternal_hks_CodeGenerator_onForListIterSourceStart(CodeGenerator* apArg
     bufferCurrentPlace->m4 = apArg1->m_stateInterface->getCurrentLine();
     hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(apArg1));
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    void* result6 = hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(&result5->m17c0);
+    void* result6 = hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(&result5->m_expListStack);
     if (result6 != 0)
     {
         hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_ctor(result6, apArg1->m_state);
@@ -12294,7 +12294,7 @@ struct World
     uint8_t unk0000[0x1798];
     uint16_t* unk1798;
     uint8_t unk17A0[0x17C0 - 0x17A0];
-    uint8_t unk17C0;
+    uint8_t m_expListStack;
     uint8_t unk17C1[0x1D50 - 0x17C1];
     void* m_expListStack_m_bufferCurrentPlace;
 };
@@ -12312,7 +12312,7 @@ void hkbInternal_hks_CodeGenerator_onForListIterSourceEnd(void* self, unsigned i
 
     World* world2 = (World*)hkbInternal_hks_CodeGenerator_getTopFun((Target*)self);
     void* target = world2->m_expListStack_m_bufferCurrentPlace;
-    hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&world2->unk17C0);
+    hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&world2->m_expListStack);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(target);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForListIterSourceEnd
@@ -12659,7 +12659,7 @@ struct CodeGenerator
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* m_name; // +0x0
     int m_type; // +0x8
 };
 
@@ -12672,7 +12672,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionFirstName(CodeGenerator* apArg1, vo
     Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(apArg1->m_functionNameStack, name);
     if (result != 0)
     {
-        result->m0 = name;
+        result->m_name = name;
         result->m_type = 0;
     }
     hkbInternal_hks_CodeGenerator_resolveVariable(apArg1, name, hkbInternal_hks_CodeGenerator_getTopExp(apArg1));
@@ -12718,7 +12718,7 @@ struct CodeGenerator
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* m_name; // +0x0
     int m_type; // +0x8
 };
 
@@ -12731,7 +12731,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(CodeGenerator* apArg1, vo
     Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(apArg1->m_functionNameStack, name);
     if (result != 0)
     {
-        result->m0 = name;
+        result->m_name = name;
         result->m_type = 2;
     }
     hkbInternal_hks_CodeGenerator_generateField(apArg1, name, hkbInternal_hks_CodeGenerator_getTopExp(apArg1));
@@ -12818,7 +12818,7 @@ struct Target;
 struct StateBlock
 {
     uint8_t unk00[0xf58];
-    uint8_t unkF58;
+    uint8_t m_flags;
     uint8_t unkF59[7];
     uint32_t unkF60;
 };
@@ -12839,7 +12839,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionParamVararg(CodeGenerator* owner)
     ++state->unkF60;
 
     state = reinterpret_cast<StateBlock*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(owner)));
-    state->unkF58 = 7;
+    state->m_flags = 7;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionParamVararg
 
@@ -13020,7 +13020,7 @@ struct CodeGenerator
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* m_name; // +0x0
     int m8; // +0x8
 };
 
@@ -13031,7 +13031,7 @@ struct hkbInternal_hks_CodeGenerator_ExpDescription
     int m8; // +0x8
     uint8_t padc[0x2c];
     __int64 m38; // +0x38
-    unsigned char m40; // +0x40
+    unsigned char m_structLookupChain; // +0x40
     uint8_t pad41[0x1f];
     int m_inferredType; // +0x60
     uint8_t pad64[0x4];
@@ -13065,7 +13065,7 @@ void CodeGenerator::onLocalFunctionName(void* name)
     Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(this->m_functionNameStack, name);
     if (result != 0)
     {
-        result->m0 = name;
+        result->m_name = name;
         result->m8 = 0;
     }
     hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(this, name, 0, hkbInternal::TIFUNCTION, 0);
@@ -13077,8 +13077,8 @@ void CodeGenerator::onLocalFunctionName(void* name)
         int firstFreeReg = topFun->m_firstFreeReg;
         result4->m_kind = 6;
         result4->m38 = -1;
-        Object5* sub = (Object5*)&result4->m40;
-        sub->m_data = &result4->m40;
+        Object5* sub = (Object5*)&result4->m_structLookupChain;
+        sub->m_data = &result4->m_structLookupChain;
         sub->m_currentPosition = ((uint8_t*)sub - 1);
         result4->m_inferredType = 9;
         result4->m_inferredProto = 0;
@@ -13237,7 +13237,7 @@ struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
     uint8_t pad0[0x17b0];
     int m_localsLHSCount; // +0x17b0
     uint8_t pad17b4[0xc];
-    unsigned char m17c0; // +0x17c0
+    unsigned char m_expListStack; // +0x17c0
     uint8_t pad17c1[0x58f];
     void* m_expListStack_m_bufferCurrentPlace; // +0x1d50
     uint8_t pad1d58[0x10];
@@ -13266,7 +13266,7 @@ void hkbInternal_hks_CodeGenerator_onLocalDefEnd(CodeGenerator* apArg1)
     {
         hkbInternal_hks_CodeGenerator_FunctionGenerationState* result9 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
         void* oldBufferCurrentPlace = result9->m_expListStack_m_bufferCurrentPlace;
-        hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&result9->m17c0);
+        hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&result9->m_expListStack);
         hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(oldBufferCurrentPlace);
         return;
     }

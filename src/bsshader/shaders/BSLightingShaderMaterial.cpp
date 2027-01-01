@@ -45,20 +45,20 @@ struct LightingMaterial
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint32_t unk38;
+    uint32_t kSpecularColor_r;
     uint32_t unk3c;
     uint32_t unk40;
     uint32_t unk44;
-    RefObject* unk48;
-    RefObject* unk50;
-    RefObject* unk58;
-    RefObject* unk60;
-    uint64_t unk68;
+    RefObject* spDiffuseTexture;
+    RefObject* spNormalTexture;
+    RefObject* spRimSoftLightingTexture;
+    RefObject* spSmoothnessSpecMaskTexture;
+    uint64_t spLookupTexture;
     uint32_t unk70;
     uint32_t unk74;
-    uint64_t unk78;
+    uint64_t spTextureSet;
     uint64_t unk80;
-    uint32_t unk88;
+    uint32_t fSmoothness;
     uint32_t unk8c;
     uint32_t unk90;
     uint32_t unk94;
@@ -69,7 +69,7 @@ struct LightingMaterial
     uint32_t unka8;
     uint32_t unkac;
     uint32_t unkb0;
-    uint32_t unkb4;
+    uint32_t fBackLightPower;
     uint64_t unkb8;
 };
 
@@ -97,50 +97,50 @@ BSLightingShaderMaterialBase::BSLightingShaderMaterialBase()
     LightingMaterial* material = (LightingMaterial*)this;
     BSShaderMaterial_ctor(material);
     material->vtable = &BSLightingShaderMaterialBase_vftable;
-    material->unk38 = NiColor_WHITE;
+    material->kSpecularColor_r = NiColor_WHITE;
     material->unk3c = NiColor_WHITE_g;
     material->unk40 = NiColor_WHITE_b;
 
     {
-        material->unk48 = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+        material->spDiffuseTexture = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
         RefObject* value = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
         if (value)
             _InterlockedIncrement(&value->refCount);
-        material->unk48 = value;
+        material->spDiffuseTexture = value;
     }
 
     {
-        material->unk50 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+        material->spNormalTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
         RefObject* value = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
         if (value)
             _InterlockedIncrement(&value->refCount);
-        material->unk50 = value;
+        material->spNormalTexture = value;
     }
 
     {
-        material->unk58 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+        material->spRimSoftLightingTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
         RefObject* value = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
         if (value)
             _InterlockedIncrement(&value->refCount);
-        material->unk58 = value;
+        material->spRimSoftLightingTexture = value;
     }
 
     {
-        material->unk60 = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
+        material->spSmoothnessSpecMaskTexture = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
         RefObject* value = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
         if (value)
             _InterlockedIncrement(&value->refCount);
-        material->unk60 = value;
+        material->spSmoothnessSpecMaskTexture = value;
     }
 
     uint32_t* clampMode = &material->unk70;
-    material->unk68 = 0;
+    material->spLookupTexture = 0;
     *clampMode = 3;
-    material->unk78 = 0;
-    material->unk88 = 0;
+    material->spTextureSet = 0;
+    material->fSmoothness = 0;
     material->unkac = 0;
     material->unkb0 = 0;
-    material->unkb4 = 0;
+    material->fBackLightPower = 0;
 
     LightingMaterial* result = material;
     material->unk80 = 0x3f800000;
@@ -7162,14 +7162,14 @@ struct BSTextureSet
 struct BSLightingShaderMaterialFace
 {
     uint8_t pad0[0x48];
-    unsigned char m48;
+    unsigned char spDiffuseTexture;
     uint8_t pad49[0x7];
-    unsigned char m50;
+    unsigned char spNormalTexture;
     uint8_t pad51[0x7];
-    unsigned char m58;
+    unsigned char spRimSoftLightingTexture;
     uint8_t pad59[0x7];
     NiTexture* spSmoothnessSpecMaskTexture;
-    unsigned char m68;
+    unsigned char spLookupTexture;
     uint8_t pad69[0x57];
     void* spWrinklesTexture;
 };
@@ -7198,11 +7198,11 @@ extern NiTexture* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
 void BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource(BSLightingShaderMaterialFace* apArg1, BSTextureSet* apTextureSet, Object5* apInHandles)
 {
-    apTextureSet->GetTexture(0, &apArg1->m48, 1);
-    apTextureSet->GetTexture(1, &apArg1->m50, 0);
-    apTextureSet->GetTexture(2, &apArg1->m58, 0);
+    apTextureSet->GetTexture(0, &apArg1->spDiffuseTexture, 1);
+    apTextureSet->GetTexture(1, &apArg1->spNormalTexture, 0);
+    apTextureSet->GetTexture(2, &apArg1->spRimSoftLightingTexture, 0);
     apTextureSet->GetTexture(7, &apArg1->spSmoothnessSpecMaskTexture, 0);
-    apTextureSet->GetTexture(3, &apArg1->m68, 1);
+    apTextureSet->GetTexture(3, &apArg1->spLookupTexture, 1);
 
     NiTexture* oldTexture = apArg1->spSmoothnessSpecMaskTexture;
     if (oldTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)

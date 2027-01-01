@@ -399,8 +399,8 @@ struct SortData {
     uint32_t SortDir_y;
     uint32_t SortDir_z;
     uint8_t unk0c[4];
-    uint8_t unk10[0x20];
-    uint8_t unk30[0x20];
+    uint8_t usRenderOrderA[0x20];
+    uint8_t fDepthA[0x20];
 };
 
 struct FunctorHolder {
@@ -414,7 +414,7 @@ extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t auiV
     self->SortDir_y = arDir[1];
     self->SortDir_z = arDir[2];
 
-    uint8_t* a = self->unk10;
+    uint8_t* a = self->usRenderOrderA;
     *reinterpret_cast<void**>(a) = nullptr;
     *reinterpret_cast<void**>(a + 8) = nullptr;
     *reinterpret_cast<uint32_t*>(a + 0x10) = 0;
@@ -426,7 +426,7 @@ extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t auiV
     f1.allocator = a;
     BSTArrayBase_InitialReserve(a + 0x18, &f1, auiVerts, 2);
 
-    uint8_t* b = self->unk30;
+    uint8_t* b = self->fDepthA;
     *reinterpret_cast<void**>(b) = nullptr;
     *reinterpret_cast<void**>(b + 8) = nullptr;
     *reinterpret_cast<uint32_t*>(b + 0x10) = 0;

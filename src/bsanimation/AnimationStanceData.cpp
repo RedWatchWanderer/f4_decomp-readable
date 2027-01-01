@@ -228,14 +228,14 @@ struct StackObj40
     float m0;
     float m4;
     float m8;
-    unsigned char mc;
+    unsigned char GridExtents_x;
     unsigned char md;
     uint8_t pade[0x2];
     float m10;
     float m14;
     float m18;
     float m1c;
-    void* m20;
+    void* pFireLocationGridArray;
 };
 
 struct StackObj30
@@ -263,13 +263,13 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* 
         (&tmp2.m0)[0] = aP1->FireLocation_x;
         float fireLocationZ = aP1->FireLocation_z;
         (&tmp2.m4)[0] = fireLocationY;
-        tmp2.mc = c;
+        tmp2.GridExtents_x = c;
         tmp2.md = d;
         (&tmp2.m8)[0] = fireLocationZ;
         (&tmp2.m14)[0] = aP1->GridStart_y;
         (&tmp2.m10)[0] = aP1->GridStart_x;
         void* p20 = aP1->pFireLocationGridArray;
-        tmp2.m20 = p20;
+        tmp2.pFireLocationGridArray = p20;
         float v1c = aP1->GridSize_y;
         void* arg = &tmp2;
         (&tmp2.m18)[0] = aP1->GridSize_x;

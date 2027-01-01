@@ -809,9 +809,9 @@ struct BSShaderTextureSet;
 struct BSShaderData
 {
     uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+    unsigned char rootMaterialPath; // +0x58
     uint8_t pad59[0x17];
-    unsigned char m70; // +0x70
+    unsigned char materialPath; // +0x70
     uint8_t pad71[0x57];
     void* pLightingFloatControllerA_pBuffer; // +0xc8
     uint8_t padd0[0x8];
@@ -895,8 +895,8 @@ void BSShaderData_dtor(BSShaderData* apThis)
     }
     BSTArrayBase_dtor(&apThis->pLightingFloatControllerA_iSize);
     BSTArrayHeapAllocator_dtor(&apThis->pLightingFloatControllerA_pBuffer);
-    BSFixedString_dtor(&apThis->m70);
-    BSFixedString_dtor(&apThis->m58);
+    BSFixedString_dtor(&apThis->materialPath);
+    BSFixedString_dtor(&apThis->rootMaterialPath);
 }
 }   // namespace ns_BSShaderData_dtor
 

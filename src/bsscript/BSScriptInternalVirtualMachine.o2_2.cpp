@@ -12400,7 +12400,7 @@ struct Entry {
     volatile long refCount;
     uint32_t unk04;
     void* ptr;
-    void* unk10;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
@@ -12408,10 +12408,10 @@ extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunc
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
+            if (pentry->pNext != nullptr) {
                 aFunctor(pentry, &pentry->ptr);
                 Entry* p = static_cast<Entry*>(pentry->ptr);
-                pentry->unk10 = nullptr;
+                pentry->pNext = nullptr;
                 if (p != nullptr) {
                     if (_InterlockedDecrement(&p->refCount) == 0) {
                         BSScript_Internal_ScriptNode_dtor(p);
@@ -19082,11 +19082,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -19097,9 +19097,9 @@ void* BSTObjectArena_ctor_FunctionMessage(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;

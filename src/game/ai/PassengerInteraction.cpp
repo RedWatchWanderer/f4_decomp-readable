@@ -1136,7 +1136,7 @@ struct BSTSmartPointer_RefrInteraction
 struct Object3
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
+    void* spExtraList; // +0x100
 };
 
 struct Object4
@@ -1183,14 +1183,14 @@ void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, BS
         if (arspInteraction->pPtr != 0)
         {
             void* value2 = sptarget;
-            ExtraDataList_AddInteraction(sptarget->m100, arspInteraction);
+            ExtraDataList_AddInteraction(sptarget->spExtraList, arspInteraction);
             value7 = (Object4*)value2;
         }
         else
         {
             tmp2 = apArg1->hActor;
             void* value4 = sptarget;
-            ExtraDataList_RemoveInteractionByRider(sptarget->m100, &tmp2);
+            ExtraDataList_RemoveInteractionByRider(sptarget->spExtraList, &tmp2);
             value7 = (Object4*)value4;
         }
         value7->AddChange(0x80000000);

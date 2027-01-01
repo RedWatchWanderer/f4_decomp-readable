@@ -813,8 +813,8 @@ struct MovementAgentPathFollowerFlight {
     uint8_t unk00[0x50];
     uint32_t State_ePathFollowerState;         // 50
     float State_fCurveDistanceTraveled;            // 54
-    uint8_t unk58[8];       // 58 (a handle)
-    uint8_t unk60[8];       // 60 (a handle)
+    uint8_t spRequest[8];       // 58 (a handle)
+    uint8_t spPath[8];       // 60 (a handle)
     float fApproximateSolutionDistance;            // 68
     float fSolutionDistanceTraveled;            // 6C
     uint32_t uiCurPathNodeIndex;         // 70
@@ -833,8 +833,8 @@ void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* a
     arStream->WriteUInt32(agent->State_ePathFollowerState);
     arStream->WriteFloat(agent->fApproximateSolutionDistance);
     arStream->WriteFloat(agent->fSolutionDistanceTraveled);
-    arStream->DoWritePathingRequest(agent->unk58);
-    arStream->DoWritePathingSolution(agent->unk60);
+    arStream->DoWritePathingRequest(agent->spRequest);
+    arStream->DoWritePathingSolution(agent->spPath);
     arStream->WriteFloat(agent->State_fCurveDistanceTraveled);
     arStream->WriteUInt32(agent->uiCurPathNodeIndex);
     arStream->WriteUInt32(agent->uiLastPathNodeIndex);

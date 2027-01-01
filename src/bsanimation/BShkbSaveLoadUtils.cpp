@@ -2153,8 +2153,8 @@ struct BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData {
     uint32_t Second_fRefPoseGain;
     uint8_t Second_bSnapToTarget;
     uint8_t unk_field_1[7];
-    uint8_t unk18[0x20];
-    uint8_t unk38[0x20];
+    uint8_t Second_bonesA[0x20];
+    uint8_t Second_eyeBonesA[0x20];
 };
 
 struct SavedLookAtModifierData {
@@ -2165,8 +2165,8 @@ struct SavedLookAtModifierData {
     uint32_t fRefPoseGain;
     uint8_t bSnapToTarget;
     uint8_t unk_field_2[7];
-    uint8_t unk10[0x20];
-    uint8_t unk30[0x20];
+    uint8_t bonesA[0x20];
+    uint8_t eyeBonesA[0x20];
 };
 
 extern "C" BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData* BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils_2(BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData* self, void* arFirst, SavedLookAtModifierData* arSecond)
@@ -2177,8 +2177,8 @@ extern "C" BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData* BSTTuple_B
     self->Second_bUseCustomRefPose = arSecond->bUseCustomRefPose;
     self->Second_fRefPoseGain = arSecond->fRefPoseGain;
     self->Second_bSnapToTarget = arSecond->bSnapToTarget;
-    BSTArray_ctor_BShkbAnimationGraph(self->unk18, arSecond->unk10);
-    BSTArray_ctor_BShkbAnimationGraph(self->unk38, arSecond->unk30);
+    BSTArray_ctor_BShkbAnimationGraph(self->Second_bonesA, arSecond->bonesA);
+    BSTArray_ctor_BShkbAnimationGraph(self->Second_eyeBonesA, arSecond->eyeBonesA);
     return self;
 }
 }   // namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils_2
@@ -3094,7 +3094,7 @@ struct Manager
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual QueryResult unk20(void* arg2, void* arg3);
+    virtual QueryResult CheckLoadingClipImpl(void* arg2, void* arg3);
 };
 
 extern Manager* IAnimationClipLoaderSingleton_pInstance;
@@ -3103,7 +3103,7 @@ QueryResult IAnimationClipLoaderSingleton_CheckLoadingClip(void* arContext, void
 {
     QueryResult result;
     Manager* manager = IAnimationClipLoaderSingleton_pInstance;
-    if (manager != 0 && manager->unk20(arContext, arClipGen).flag == 0)
+    if (manager != 0 && manager->CheckLoadingClipImpl(arContext, arClipGen).flag == 0)
         result.flag = 0;
     else
         result.flag = 1;

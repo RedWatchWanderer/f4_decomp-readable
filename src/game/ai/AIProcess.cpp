@@ -3820,7 +3820,7 @@ struct AIProcess
 struct Object2
 {
     uint8_t pad0[0x40];
-    void* m40;
+    void* pPackTarg;
 };
 
 struct BSPointerHandle_TESObjectREFR
@@ -3831,7 +3831,7 @@ struct BSPointerHandle_TESObjectREFR
 struct Object4
 {
     uint8_t pad0[0x10];
-    unsigned int m10;
+    unsigned int iFormFlags;
 };
 
 struct Object5
@@ -3869,20 +3869,20 @@ void AIProcess::ResetTarget(Actor* apActor)
         value2 = (Object2*)CurrentPackage_pPackage;
     }
     void* value16 = value2;
-    if (value2 != 0 && value2->m40 != 0)
+    if (value2 != 0 && value2->pPackTarg != 0)
     {
-        BSPointerHandle_TESObjectREFR* result2 = PackageTarget_GetTargReference(value2->m40, tmp);
+        BSPointerHandle_TESObjectREFR* result2 = PackageTarget_GetTargReference(value2->pPackTarg, tmp);
         void* value15 = value2;
         if (result2->iBits != 0)
         {
-            PackageTarget_GetTargReference(value2->m40, &hpref);
+            PackageTarget_GetTargReference(value2->pPackTarg, &hpref);
             spref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hpref, &spref);
             void* value14 = spref;
             if (spref != 0)
             {
                 Object5* value10 = (Object5*)spref;
-                if (((uint8_t)(spref->m10 >> 5) & 1) == 0 && hpref != hTarget)
+                if (((uint8_t)(spref->iFormFlags >> 5) & 1) == 0 && hpref != hTarget)
                 {
                     void* value9;
                     if (pMiddleHigh != 0)
@@ -4494,7 +4494,7 @@ struct AIProcess
 struct Object2
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
 };
 
 struct Object3
@@ -4561,7 +4561,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
     else
     {
         L_7d: ;
-        ptarg = (Object3*)(sptarget->m1a == 0x41 ? sptarget : 0);
+        ptarg = (Object3*)(sptarget->cFormType == 0x41 ? sptarget : 0);
         void* value21;
         if (ptarg->pCurrentProcess != 0 && ptarg->pCurrentProcess->bEndAlarmOnActor != 0)
         {

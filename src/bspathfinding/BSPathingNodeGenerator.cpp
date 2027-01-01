@@ -657,7 +657,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pBuffer;
     int m10;
     uint8_t pad14[0x4];
     unsigned char m18;
@@ -702,7 +702,7 @@ int BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(
         tmp3.y = value3;
         tmp3.z = value4;
         void* result2 = BSPathingLocation_ctor_2(tmp2, aP0);
-        void* entry = (uint8_t*)apArg1->m8 + (uint64_t)iindex * 72;
+        void* entry = (uint8_t*)apArg1->pBuffer + (uint64_t)iindex * 72;
         if (entry != 0)
         {
             BSPathingNode_ctor_BSPathingLocation_NiPoint3(entry, result2, &tmp3);

@@ -422,13 +422,13 @@ struct GlyphQueue
     uint8_t pad34[0x4];
     void* Slots_FirstEmptySlot;
     uint8_t pad40[0x8];
-    unsigned char m48;
+    unsigned char SlotQueue;
     uint8_t pad49[0xf];
     int SlotQueueSize;
     uint8_t pad5c[0x4];
     unsigned char m60;
     uint8_t pad61[0x67];
-    unsigned char mc8;
+    unsigned char Glyphs;
     uint8_t padc9[0x27];
     void* Bands_Data;
     void* Bands_Size;
@@ -436,7 +436,7 @@ struct GlyphQueue
     void* GlyphHTable;
     int NumUsedBands;
     uint8_t pad114[0x4];
-    unsigned char m118;
+    unsigned char Notifiers;
     uint8_t pad119[0x27];
     void* pEvictNotifier;
 };
@@ -452,12 +452,12 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x28];
-    void* m28;
-    void* m30;
+    void* Root_pPrevActive;
+    void* Root_pNextActive;
     uint8_t pad38[0x18];
-    unsigned char m50;
+    unsigned char Root_TextFields;
     uint8_t pad51[0xf];
-    void* m60;
+    void* Root_SlotFence;
 };
 
 struct Object5
@@ -498,18 +498,18 @@ GlyphQueue* Scaleform_Render_GlyphQueue_ctor(GlyphQueue* apArg1)
     apArg1->Slots_FirstEmptySlot = 0;
     Object3* sub = (Object3*)&apArg1->Slots_FirstPage;
     sub->m20 = sub;
-    Object3* sub2 = (Object3*)&apArg1->m48;
-    sub2->m0 = &apArg1->m48;
+    Object3* sub2 = (Object3*)&apArg1->SlotQueue;
+    sub2->m0 = &apArg1->SlotQueue;
     sub2->m8 = sub2;
     apArg1->SlotQueueSize = 0;
     Object4* sub3 = (Object4*)&apArg1->m60;
-    Object5* sub4 = (Object5*)&sub3->m50;
-    sub4->m0 = &sub3->m50;
+    Object5* sub4 = (Object5*)&sub3->Root_TextFields;
+    sub4->m0 = &sub3->Root_TextFields;
     sub4->m8 = sub4;
-    sub3->m60 = 0;
-    sub3->m28 = sub3;
-    sub3->m30 = sub3;
-    Object6* sub5 = (Object6*)&apArg1->mc8;
+    sub3->Root_SlotFence = 0;
+    sub3->Root_pPrevActive = sub3;
+    sub3->Root_pNextActive = sub3;
+    Object6* sub5 = (Object6*)&apArg1->Glyphs;
     sub5->m0 = 0;
     sub5->m8 = 0;
     sub5->m10 = 0x7f;
@@ -520,7 +520,7 @@ GlyphQueue* Scaleform_Render_GlyphQueue_ctor(GlyphQueue* apArg1)
     (&apArg1->Bands_Capacity)[0] = 0;
     (&apArg1->GlyphHTable)[0] = 0;
     apArg1->NumUsedBands = 0;
-    Object7* sub6 = (Object7*)&apArg1->m118;
+    Object7* sub6 = (Object7*)&apArg1->Notifiers;
     sub6->m0 = 0;
     sub6->m8 = 0;
     sub6->m10 = 0x7f;

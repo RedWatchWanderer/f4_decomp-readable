@@ -2831,9 +2831,9 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x38];
-    int m38;
+    int hRcvrRef;
     uint8_t pad3c[0x4];
-    void* m40;
+    void* pOutputModel;
 };
 
 struct Object2
@@ -2879,9 +2879,9 @@ void InitPipboyReceiver()
     TESObjectREFR_GetHandle(pPlayer, &hplayerRef);
     Object* receiver = pPipboyReceiver;
     int handleValue = hplayerRef;
-    receiver->m38 = handleValue;
+    receiver->hRcvrRef = handleValue;
     void* result = BGSAudio_QPipboyMusicOutputModel(handleValue);
-    pPipboyReceiver->m40 = result;
+    pPipboyReceiver->pOutputModel = result;
     BSCRC32_GenerateCRC_2(&tmp2, hplayerRef, 0);
     int value = tmp2;
     Object** receiverPtr = &pPipboyReceiver;

@@ -1304,7 +1304,7 @@ struct CombatPath
 struct Object2
 {
     uint8_t pad0[0x144];
-    uint32_t m144;
+    uint32_t Flags;
 };
 
 struct Object3
@@ -1327,7 +1327,7 @@ void CombatPath::Restart()
     uint32_t* flags = &Flags;
     *flags &= 0xfffffffe;
     Object2* value2 = ((Object2* (*)(CombatPath*))((void**)m0)[0x88 / 8])(this);
-    value2->m144 &= 0xfffffffe;
+    value2->Flags &= 0xfffffffe;
     int value3 = eState;
     if (((uint32_t)(value3 - 5) & 0xfffffffc) != 0 || value3 == 7)
     {
@@ -2321,13 +2321,13 @@ public:
 struct Result0
 {
 	char pad00[0x14c];
-	float f14c;
+	float fSearchRadius;
 };
 
 void CombatPath::SetSearchRadius(float afRadius)
 {
 	Result0* r0 = V17();
-	r0->f14c = afRadius;
+	r0->fSearchRadius = afRadius;
 }
 }   // namespace ns_CombatPath_SetSearchRadius
 
@@ -3425,13 +3425,13 @@ Pointer* CombatPathRequestOrbit_ctor(Pointer* ptr)
 extern "C" void* CombatPathRequestOrbit_ctor_float(void* dest, float val)
 {
     struct Target {
-        uint64_t unk00;
+        uint64_t spRequest;
         float val;
     };
 
     Target* target = reinterpret_cast<Target*>(dest);
     target->val = val;
-    target->unk00 = 0;
+    target->spRequest = 0;
 
     return dest;
 }

@@ -351,20 +351,20 @@ struct Precipitation
 struct Object3
 {
     uint8_t pad0[0x320];
-    Object5* m320;
+    Object5* spWetnessEnvMap;
 };
 
 struct Object4
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object5
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern Object3* BSShaderManager_St;
@@ -388,17 +388,17 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
         BSResource_RHandleType_operator_assign_TESDataHandler(&hWaterEnvMapTexture, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        if (value1->m320 != (void*)value2)
+        if (value1->spWetnessEnvMap != (void*)value2)
         {
-            Object5* value4 = value1->m320;
+            Object5* value4 = value1->spWetnessEnvMap;
             if (value2 != 0)
             {
-                _InterlockedIncrement((long*)&value2->m8);
+                _InterlockedIncrement((long*)&value2->m_uiRefCount);
             }
-            value1->m320 = (Object5*)value2;
+            value1->spWetnessEnvMap = (Object5*)value2;
             if (value4 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value4->m8);
+                long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
                 if (count0 == 0)
                 {
                     void* vtable = *(void**)value4;

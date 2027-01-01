@@ -107,18 +107,18 @@ struct LevelUpMenu
     void* m10;
     uint8_t pad18[0xc8];
     void* me0;
-    unsigned char me8;
+    unsigned char GridObj;
     uint8_t pade9[0x1f];
     Object5* pInfoCard_mc__Myptr;
     Object4* pSelectionRect_mc__Myptr;
     BSGFxShaderFXTarget* pXPMeter_mc__Myptr;
-    unsigned char m120;
+    unsigned char GridTopTexture;
     uint8_t pad121[0x17];
-    unsigned char m138;
+    unsigned char GridBottomTexture;
     uint8_t pad139[0x17];
-    unsigned char m150;
+    unsigned char OverlayTopTexture;
     uint8_t pad151[0x17];
-    unsigned char m168;
+    unsigned char OverlayBottomTexture;
     uint8_t pad169[0x20];
     unsigned char bFromPipboy;
     unsigned char bPerkAdded;
@@ -127,7 +127,7 @@ struct LevelUpMenu
 struct Object2
 {
     uint8_t pad0[0x1e1];
-    unsigned char m1e1;
+    unsigned char bAutoSaveOnClose;
 };
 
 struct BSGFxShaderFXTarget
@@ -180,7 +180,7 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
         {
             if (apThis->bFromPipboy != 0)
             {
-                BSTSingletonSDMBase_pinstanceS_PipboyManager->m1e1 = 1;
+                BSTSingletonSDMBase_pinstanceS_PipboyManager->bAutoSaveOnClose = 1;
             }
             else
             {
@@ -189,14 +189,14 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
         }
     }
     PerkAdded_UnregisterSink(&apThis->me0);
-    BSScaleformExternalTexture_ReleaseTexture(&apThis->m120);
-    BSScaleformExternalTexture_ReleaseTexture(&apThis->m138);
-    BSScaleformExternalTexture_ReleaseTexture(&apThis->m150);
-    BSScaleformExternalTexture_ReleaseTexture(&apThis->m168);
-    BSScaleformExternalTexture_dtor(&apThis->m168);
-    BSScaleformExternalTexture_dtor(&apThis->m150);
-    BSScaleformExternalTexture_dtor(&apThis->m138);
-    BSScaleformExternalTexture_dtor(&apThis->m120);
+    BSScaleformExternalTexture_ReleaseTexture(&apThis->GridTopTexture);
+    BSScaleformExternalTexture_ReleaseTexture(&apThis->GridBottomTexture);
+    BSScaleformExternalTexture_ReleaseTexture(&apThis->OverlayTopTexture);
+    BSScaleformExternalTexture_ReleaseTexture(&apThis->OverlayBottomTexture);
+    BSScaleformExternalTexture_dtor(&apThis->OverlayBottomTexture);
+    BSScaleformExternalTexture_dtor(&apThis->OverlayTopTexture);
+    BSScaleformExternalTexture_dtor(&apThis->GridBottomTexture);
+    BSScaleformExternalTexture_dtor(&apThis->GridTopTexture);
     if (apThis->pXPMeter_mc__Myptr != 0)
     {
         apThis->pXPMeter_mc__Myptr->vf0(1);
@@ -209,7 +209,7 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
     {
         apThis->pInfoCard_mc__Myptr->vf0(1);
     }
-    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->me8;
+    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->GridObj;
     uint8_t flags = (uint8_t)(sub->Type >> 6);
     if (flags & 1)
     {

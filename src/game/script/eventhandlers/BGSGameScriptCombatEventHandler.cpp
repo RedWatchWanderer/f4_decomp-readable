@@ -3585,19 +3585,19 @@ struct Object10
 struct Object11
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
 };
 
 struct Object12
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
 };
 
 struct Object13
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char Filters; // +0x8
 };
 
 struct StackObj20
@@ -3629,7 +3629,7 @@ void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg
     int value9;
     if (value8 != 0)
     {
-        value9 = value8->m14;
+        value9 = value8->iFormID;
     }
     else
     {
@@ -3639,7 +3639,7 @@ void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg
     int value10 = 0;
     if (value7 != 0)
     {
-        value10 = value7->m14;
+        value10 = value7->iFormID;
     }
     tmp.mc = value10;
     tmp.m10 = value6;
@@ -3648,7 +3648,7 @@ void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg
     tmp.m18 = value4;
     tmp.m1c = value3;
     tmp.m20 = value2;
-    BSTArray_ConditionalRemove_lambda_20562221(&value->m8, &tmp2, 1, value);
+    BSTArray_ConditionalRemove_lambda_20562221(&value->Filters, &tmp2, 1, value);
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call
 
@@ -4021,20 +4021,20 @@ extern "C" bool BSScript_IsTypeOrParentType(void* obj, uint64_t handle);
 extern "C" void GameScript_OutputEventRegistrationToLog(void* self, const char* name, void* r8, void* r9, uint64_t stackArg);
 
 struct BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call_Struct {
-    void* unk00;
-    void* unk08;
-    uint64_t unk10;
-    void* unk18;
-    uint64_t unk20;
+    void* apLinePrefix;
+    void* aEventTarget;
+    uint64_t aObjToFind;
+    void* aScriptName;
+    uint64_t aVM;
 };
 
 extern "C" int BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call(BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call_Struct* self, uint64_t* aspRegisteredObj)
 {
     uint64_t handle = *aspRegisteredObj;
     if (handle != 0) {
-        if (BSScript_Object_GetHandle(handle) == self->unk10) {
-            if (BSFixedString_QLength(self->unk18) == 0 || BSScript_IsTypeOrParentType(self->unk18, *aspRegisteredObj)) {
-                GameScript_OutputEventRegistrationToLog(self->unk00, "hit", self->unk08, aspRegisteredObj, self->unk20);
+        if (BSScript_Object_GetHandle(handle) == self->aObjToFind) {
+            if (BSFixedString_QLength(self->aScriptName) == 0 || BSScript_IsTypeOrParentType(self->aScriptName, *aspRegisteredObj)) {
+                GameScript_OutputEventRegistrationToLog(self->apLinePrefix, "hit", self->aEventTarget, aspRegisteredObj, self->aVM);
             }
         }
     }
@@ -4604,11 +4604,11 @@ extern "C" bool BSScript_IsTypeOrParentType(void* self, void* arg);
 extern "C" void GameScript_OutputEventRegistrationToLog(void* a, const char* name, void* c, void* d, void* e);
 
 struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* apLinePrefix;
+    void* aEventTarget;
+    void* aObjToFind;
+    void* aScriptName;
+    void* aVM;
 };
 
 extern "C" int BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call(Cls* self, void** aspRegisteredObj)
@@ -4616,9 +4616,9 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call(Cls
     void* p = *aspRegisteredObj;
     if (p != nullptr) {
         void* r = BSScript_Object_GetHandle(p);
-        if (r == self->unk10) {
-            if (!BSFixedString_QLength(self->unk18) || BSScript_IsTypeOrParentType(self->unk18, *aspRegisteredObj)) {
-                GameScript_OutputEventRegistrationToLog(self->unk00, "magic effect apply", self->unk08, aspRegisteredObj, self->unk20);
+        if (r == self->aObjToFind) {
+            if (!BSFixedString_QLength(self->aScriptName) || BSScript_IsTypeOrParentType(self->aScriptName, *aspRegisteredObj)) {
+                GameScript_OutputEventRegistrationToLog(self->apLinePrefix, "magic effect apply", self->aEventTarget, aspRegisteredObj, self->aVM);
             }
         }
     }
@@ -5746,7 +5746,7 @@ struct BSStaticStringT_64
 struct Object4
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char aScriptName; // +0x10
 };
 
 struct StackObj20
@@ -5775,7 +5775,7 @@ int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg
         tmp.m18 = apArg1->aScriptName;
         tmp.m20 = apArg1->aVM;
         tmp2 = &tmp;
-        BSTScatterTableBase_ForEachImpl_lambda_469a9070(&value->m10, &tmp2, value3, value);
+        BSTScatterTableBase_ForEachImpl_lambda_469a9070(&value->aScriptName, &tmp2, value3, value);
     }
     return BSContainer::Continue;
 }
@@ -9340,8 +9340,8 @@ namespace ns_Find_GameScript_MagicEffectApplyFilter_ArrayEqualFunctor {
 struct Entry
 {
     void* unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+    uint32_t uiEffectFormID;
+    uint8_t bMatchFilter;
 };
 
 struct List
@@ -9358,7 +9358,7 @@ uint32_t Find_GameScript_MagicEffectApplyFilter_ArrayEqualFunctor(List* arArray,
     for (uint32_t i = aiStartIndex; i < isize && found == ~0u; ++i)
     {
         const Entry& entry = arArray->pBuffer[i];
-        if (entry.unk00 == arValue->unk00 && entry.unk08 == arValue->unk08 && entry.unk0c == arValue->unk0c)
+        if (entry.unk00 == arValue->unk00 && entry.uiEffectFormID == arValue->uiEffectFormID && entry.bMatchFilter == arValue->bMatchFilter)
             found = i;
     }
     return found;

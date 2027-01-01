@@ -451,7 +451,7 @@ struct TESWaterDisplacement
 struct Object2
 {
     uint8_t pad0[0x88];
-    NiNode* m88; // +0x88
+    NiNode* spWaterRoot; // +0x88
 };
 
 struct NiNode
@@ -544,7 +544,7 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
     apArg1->m0 = TESWaterDisplacement_vftable;
     if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->m88->DetachChild(apArg1->spDisplacementGeometry);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->spWaterRoot->DetachChild(apArg1->spDisplacementGeometry);
     }
     if (apArg1->spDisplacementGeometry != 0)
     {

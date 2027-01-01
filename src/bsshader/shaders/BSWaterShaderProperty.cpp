@@ -109,7 +109,7 @@ struct BSWaterShaderProperty {
     uint8_t unk00[0x58];
     void* pMaterial;
     uint8_t unk60[0x10];
-    uint8_t unk70[0x10];
+    uint8_t uiWaterFlags[0x10];
 };
 
 
@@ -128,7 +128,7 @@ extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, Ni
     BSShaderProperty_LoadBinary_BSShaderMaterial(self, &kStream, pmat);
     void* rbx = kStream.m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(rbx);
-    uint64_t r = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->unk70, 4);
+    uint64_t r = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->uiWaterFlags, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += r;
 }
 }   // namespace ns_BSWaterShaderProperty_LoadBinary

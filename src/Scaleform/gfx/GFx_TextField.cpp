@@ -91,7 +91,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(void*, void*);
@@ -99,7 +99,7 @@ void Scaleform_Render_TreeText_NodeData_ctor_2(void*);
 
 void Context::CreateEntry()
 {
-    void* result = pHeap->vf10(0xb0, 0);
+    void* result = pHeap->Alloc(0xb0, 0);
     if (result != 0)
     {
         Scaleform_Render_TreeText_NodeData_ctor_2(result);
@@ -1893,7 +1893,7 @@ struct TextField
     ShadowParams* pShadow;
     void* pImageDescAssoc;
     uint8_t pad128[0x8];
-    unsigned char m130;
+    unsigned char TextDocListener;
 };
 
 struct MemoryHeap
@@ -1977,7 +1977,7 @@ void Scaleform_GFx_TextField_dtor(TextField* apArg1)
         Scaleform_Memory_pGlobalHeap->Free(value6);
         value12 = value6;
     }
-    Scaleform_RefCountNTSImplCore_dtor(&apArg1->m130);
+    Scaleform_RefCountNTSImplCore_dtor(&apArg1->TextDocListener);
     if (apArg1->pCSSData_pObject != 0)
     {
         if (apArg1->pCSSData_Owner != 0)
@@ -2017,7 +2017,7 @@ struct TranslateInfo;
 struct TranslateInfo
 {
     uint8_t pad0[0x840];
-    unsigned char m840; // +0x840
+    unsigned char ResultBuf; // +0x840
     uint8_t pad841[0x1f];
     unsigned char KeyBuf[0x20]; // +0x860
 };
@@ -2027,7 +2027,7 @@ void Scaleform_WStringBuffer_dtor(void*);
 void Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor(TranslateInfo* apArg1)
 {
     Scaleform_WStringBuffer_dtor(apArg1->KeyBuf);
-    Scaleform_WStringBuffer_dtor(&apArg1->m840);
+    Scaleform_WStringBuffer_dtor(&apArg1->ResultBuf);
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor
 
@@ -11521,12 +11521,12 @@ struct Object3
     int BlurY; // +0x14
     int BlurStrength; // +0x18
     unsigned int ShadowParams_Mode; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    float m30; // +0x30
-    int m34; // +0x34
+    int ShadowParams_Passes; // +0x20
+    int ShadowParams_BlurX; // +0x24
+    int ShadowParams_BlurY; // +0x28
+    int ShadowParams_Offset_x; // +0x2c
+    float ShadowParams_Offset_y; // +0x30
+    int ShadowParams_Strength; // +0x34
     int m38; // +0x38
     int m3c; // +0x3c
     unsigned int ShadowFlags; // +0x40
@@ -11548,13 +11548,13 @@ bool DocView::SetFilters(TextFilter* f)
     sub->BlurY = f->BlurY;
     sub->BlurStrength = f->BlurStrength;
     sub->ShadowParams_Mode = f->ShadowParams_Mode;
-    sub->m20 = f->ShadowParams_Passes;
-    sub->m24 = f->ShadowParams_BlurX;
-    sub->m28 = f->ShadowParams_BlurY;
+    sub->ShadowParams_Passes = f->ShadowParams_Passes;
+    sub->ShadowParams_BlurX = f->ShadowParams_BlurX;
+    sub->ShadowParams_BlurY = f->ShadowParams_BlurY;
     float value2 = f->ShadowParams_Offset_y;
-    sub->m2c = f->ShadowParams_Offset_x;
-    sub->m30 = value2;
-    sub->m34 = f->ShadowParams_Strength;
+    sub->ShadowParams_Offset_x = f->ShadowParams_Offset_x;
+    sub->ShadowParams_Offset_y = value2;
+    sub->ShadowParams_Strength = f->ShadowParams_Strength;
     sub->m38 = f->ShadowParams_Colors_0;
     sub->m3c = f->ShadowParams_Colors_1;
     sub->ShadowFlags = f->ShadowFlags;

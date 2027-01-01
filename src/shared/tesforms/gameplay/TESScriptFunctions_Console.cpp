@@ -3414,7 +3414,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
 };
 
 struct TESObjectREFR
@@ -3527,7 +3527,7 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
         Script_pScopeRef = spref;
         Object2* value5 = (Object2*)spref;
         Console_SetTargetREFR(TESObjectREFR_GetHandle(spref, tmp3));
-        tmp4 = value5->m14;
+        tmp4 = value5->iFormID;
         Script_PutNumericIDInFloat(&tmp4, afReturnValue);
         value9 = (TESObjectREFR*)value5;
     }

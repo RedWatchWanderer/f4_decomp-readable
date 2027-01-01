@@ -8937,7 +8937,7 @@ struct RefCounted
 struct Inner
 {
     uint8_t unk00[0x208];
-    RefCounted* unk208;
+    RefCounted* pStringManager;
 };
 
 struct Mid
@@ -8987,7 +8987,7 @@ URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object, 
     Outer* outer = base->pTraits;
     Mid* mid = outer->unk80;
     Inner* inner = mid->unk10;
-    RefCounted* ref = (RefCounted*)((uint8_t*)inner->unk208 + 0x40);
+    RefCounted* ref = (RefCounted*)((uint8_t*)inner->pStringManager + 0x40);
 
     object->dataFormat = ref;
     ++ref->unk18;
@@ -18966,7 +18966,7 @@ struct URLRequest
 struct Traits
 {
     uint8_t pad0[0x80];
-    VM* m80; // +0x80
+    VM* pVM; // +0x80
 };
 
 struct VM
@@ -18984,7 +18984,7 @@ struct FlashUI
 
 void URLRequest::followRedirectsGet()
 {
-    m28->m80->m20->Output(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
+    m28->pVM->m20->Output(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsGet
 
@@ -19005,7 +19005,7 @@ struct URLRequest
 struct Object2
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -19023,7 +19023,7 @@ struct FlashUI
 
 void URLRequest::followRedirectsSet()
 {
-    m28->m80->m20->Output(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
+    m28->pVM->m20->Output(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsSet
 
@@ -19044,7 +19044,7 @@ struct SharedObject
 struct Object2
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -19062,7 +19062,7 @@ struct FlashUI
 
 void SharedObject::fpsSet()
 {
-    m28->m80->m20->Output(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
+    m28->pVM->m20->Output(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_fpsSet
 

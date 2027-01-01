@@ -176,7 +176,7 @@ struct ActorMagicCaster
     void* CastingArtData_pHavokWorld; // +0x98
     int CastingArtData_uiCollisionGroup; // +0xa0
     uint8_t pada4[0x4];
-    unsigned char ma8; // +0xa8
+    unsigned char CastingArtData_TechniqueSuffix; // +0xa8
     uint8_t pada9[0x7];
     void* spCloneTask; // +0xb0
     void* pCasterActor; // +0xb8
@@ -214,7 +214,7 @@ void* ActorMagicCaster_ctor(ActorMagicCaster* apArg1, Actor* apCasterActor, int 
     apArg1->CastingArtData_pHavokWorld = 0;
     apArg1->CastingArtData_uiCollisionGroup = 0;
     apArg1->m68 = RefAttachTechniqueInput_vftable;
-    BSFixedString_ctor(&apArg1->ma8);
+    BSFixedString_ctor(&apArg1->CastingArtData_TechniqueSuffix);
     apArg1->spCloneTask = 0;
     apArg1->pCasterActor = apCasterActor;
     apArg1->pMagicNode = 0;

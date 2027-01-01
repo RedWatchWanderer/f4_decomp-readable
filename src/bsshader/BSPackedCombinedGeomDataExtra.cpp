@@ -666,7 +666,7 @@ struct Cls {
 };
 
 struct Entry {
-    void* unk00;
+    void* pBuffer;
     uint8_t unk08[8];
     uint32_t unk10;
 };
@@ -682,7 +682,7 @@ extern "C" int BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(Cls* 
     void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(vtbl2) + 0x78);
     Entry* entry = reinterpret_cast<Entry*>(table[idx]);
     if (entry != nullptr) {
-        if (entry->unk00 != nullptr) {
+        if (entry->pBuffer != nullptr) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(entry);
             entry->unk10 = 0;
         }

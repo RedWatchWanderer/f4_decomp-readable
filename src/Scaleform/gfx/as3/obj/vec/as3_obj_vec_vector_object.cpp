@@ -9372,7 +9372,7 @@ struct Scaleform_ArrayDH_Scaleform_Ptr_Scaleform_GFx_ASStringNode_2
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    Object3* pObject; // +0x0
 };
 
 struct Object3
@@ -9407,10 +9407,10 @@ void Scaleform_ArrayDH_dtor_ASStringNode(Scaleform_ArrayDH_Scaleform_Ptr_Scalefo
     Object2* cur = (Object2*)((uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8);
     for (unsigned __int64 cur2 = value; (cur2) != 0; --cur2)
     {
-        if (cur->m0 != 0)
+        if (cur->pObject != 0)
         {
-            void* value6 = cur->m0;
-            if (--cur->m0->m18 == 0)
+            void* value6 = cur->pObject;
+            if (--cur->pObject->m18 == 0)
             {
                 Scaleform_GFx_ASStringNode_ReleaseNode(value6);
             }
@@ -20796,7 +20796,7 @@ struct Vector_object;
 struct Vector_object
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char V; // +0x40
 };
 
 void Scaleform_GFx_AS3_Object_ForEachChild_GC(void*, void*, void*);
@@ -20805,7 +20805,7 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_ForEachChild_GC(void*,
 void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_ForEachChild_GC(Vector_object* apArg1, void* prcc, void* op)
 {
     Scaleform_GFx_AS3_Object_ForEachChild_GC(apArg1, prcc, op);
-    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_ForEachChild_GC(&apArg1->m40, prcc, op);
+    Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_ForEachChild_GC(&apArg1->V, prcc, op);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_ForEachChild_GC
 

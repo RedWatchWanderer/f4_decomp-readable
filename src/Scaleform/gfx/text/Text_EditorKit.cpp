@@ -210,7 +210,7 @@ struct MemoryHeap
 struct Object3
 {
     uint8_t pad0[0x8];
-    int m8;
+    int RefCount;
 };
 
 struct EditorKit
@@ -263,7 +263,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
             Object3* node = (Object3*)pEntry->m10;
             if (0 != node)
             {
-                if (--node->m8 == 0)
+                if (--node->RefCount == 0)
                 {
                     Scaleform_Render_Text_TextFormat_dtor(node);
                     Scaleform_Memory_pGlobalHeap->Free(node);
@@ -277,7 +277,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
     Object3* para = (Object3*)this->String_pFormat;
     if (para != 0)
     {
-        if (--para->m8 == 0)
+        if (--para->RefCount == 0)
         {
             Scaleform_Render_Text_ParagraphFormat_dtor(para);
             Scaleform_Memory_pGlobalHeap->Free(para);
@@ -292,7 +292,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
     Object3* fmt = (Object3*)this->pDefaultFormat;
     if (fmt != 0)
     {
-        if (--fmt->m8 == 0)
+        if (--fmt->RefCount == 0)
         {
             Scaleform_Render_Text_TextFormat_dtor(fmt);
             Scaleform_Memory_pGlobalHeap->Free(fmt);
@@ -4434,7 +4434,7 @@ void EditorKit::OnMouseMove(float x, float y)
 struct TargetStruct
 {
     uint8_t unk00[0xa0];
-    uint16_t field_a0;
+    uint16_t Flags;
 };
 
 extern "C" void Scaleform_GFx_Text_EditorKit_OnMouseUp(TargetStruct* self, void* x, void* y, uint8_t buttons)
@@ -4444,7 +4444,7 @@ extern "C" void Scaleform_GFx_Text_EditorKit_OnMouseUp(TargetStruct* self, void*
         return;
     }
 
-    self->field_a0 &= 0xffdf;
+    self->Flags &= 0xffdf;
 }
 
 // @f4 0x1423efdc0  Scaleform/gfx/text/Text_EditorKit.cpp:1142
@@ -5084,7 +5084,7 @@ struct EditorKit
     virtual void v1();
     virtual bool IsReadOnly();
     char pad[0x70 - 8];
-    int64_t field70;
+    int64_t CursorTimer;
     char pad2[0xa0 - 0x78];
     union { uint16_t flags; uint8_t flagBytes[2]; };
 };
@@ -5111,7 +5111,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(u
         t->flags |= 8;
     else
         t->flags &= 0xfff7;
-    t->field70 = 0;
+    t->CursorTimer = 0;
     uint8_t f = pEditorKit->flagBytes[1] & 1;
     Scaleform_GFx_Text_EditorKit_ScrollToPosition(pEditorKit, CursorPos + GetBase(), 0, f);
 }

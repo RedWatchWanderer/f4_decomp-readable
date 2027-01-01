@@ -3839,7 +3839,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1 {
     void* Vm;
     void* Result;
     void* r;
-    uint8_t unk18;
+    uint8_t a0;
 };
 
 extern "C" Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_DisplayObject(Scaleform_GFx_AS3_UnboxArgV1* self, void* vm, void* result, uint32_t argc, void* argv, Scaleform_GFx_AS3_DefArgs1_bool* da)
@@ -3847,9 +3847,9 @@ extern "C" Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_
     self->Vm = vm;
     self->Result = result;
     self->r = nullptr;
-    self->unk18 = static_cast<uint8_t>(da->_0);
+    self->a0 = static_cast<uint8_t>(da->_0);
     if (argc != 0) {
-        self->unk18 = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
+        self->a0 = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
     }
     return self;
 }

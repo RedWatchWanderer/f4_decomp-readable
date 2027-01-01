@@ -45,7 +45,7 @@ struct hkDataObject;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -84,7 +84,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkDataWorldNative_getContents(hkDataWorldNative* apArg1, hkDataObject* apArg2)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2);
-    Object3* result2 = result->m58->blockAlloc(0x30);
+    Object3* result2 = result->m_heap->blockAlloc(0x30);
     Object3* value5;
     if (result2 != 0)
     {
@@ -164,7 +164,7 @@ struct TlsBlock {
     void* unk40;
     void* unk48;
     void* unk50;
-    hkMemoryAllocator* unk58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkBuiltinTypeRegistry {
@@ -208,7 +208,7 @@ void hkDataWorldNative_newObject(hkDataWorldNative* context, hkDataClass* klass)
     hkClass* item = target->getClassByName(value);
     uint32_t key = hkClass_getObjectSize(item);
     TlsBlock* tls = static_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* result = tls->unk58->blockAlloc(key);
+    void* result = tls->m_heap->blockAlloc(key);
     hkVariant v;
     v.m_class = item;
     v.m_object = result;
@@ -1301,7 +1301,7 @@ struct Motion
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* m_builtInTypes_1;
 };
 
 struct hkClassNameRegistry
@@ -1390,7 +1390,7 @@ void hkDataClassNative_fillMemberInfo_hkDataClassImpl(void* clsIn, hkDataWorldNa
     void* result;
     if (((uint8_t)(mem->m_flags >> 10) & 1) != 0 && world->m_accessSerializeIgnored == 0)
     {
-        result = motion->unk20;
+        result = motion->m_builtInTypes_1;
     }
     else
     {

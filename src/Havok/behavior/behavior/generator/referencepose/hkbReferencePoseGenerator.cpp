@@ -51,7 +51,7 @@ struct hkbReferencePoseGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_partitionInfo; // +0x50
     uint8_t pad51[0x27];
     hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
@@ -67,7 +67,7 @@ void* hkbReferencePoseGenerator_ctor_hkaSkeleton(hkbReferencePoseGenerator* apAr
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m0 = hkbReferencePoseGenerator_vftable;
     apArg1->m_skeleton = skeleton;
     apArg1->m_syncInfo = 0;
@@ -85,7 +85,7 @@ struct hkbReferencePoseGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_partitionInfo; // +0x50
     uint8_t pad51[0x27];
     hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
@@ -102,7 +102,7 @@ void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, hkbRef
 {
     hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m0 = hkbReferencePoseGenerator_vftable;
     apArg1->m_syncInfo = 0;
     apArg1->m_skeleton = that->m_skeleton;

@@ -8349,8 +8349,8 @@ struct hknpBSMaterialEntry {
     void* vtable;
     uint32_t flags;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t m_uiFilterInfo;
+    uint32_t m_uiMaterialCRC;
     uint32_t unk18;
 };
 
@@ -8381,8 +8381,8 @@ void hkArrayBase_hknpBSMaterial_pushBack(hkArrayBase_hknpBSMaterial* table, void
     if (entry != 0) {
         entry->flags = 0xffff0001;
         entry->vtable = &hknpBSMaterial_vftable;
-        entry->unk10 = t->m_uiFilterInfo;
-        entry->unk14 = t->m_uiMaterialCRC;
+        entry->m_uiFilterInfo = t->m_uiFilterInfo;
+        entry->m_uiMaterialCRC = t->m_uiMaterialCRC;
     }
     table->m_size++;
 }
@@ -8432,8 +8432,8 @@ struct hknpBSMaterialEntry {
     void* vtable;
     uint32_t flags;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t m_uiFilterInfo;
+    uint32_t m_uiMaterialCRC;
     uint32_t unk18;
 };
 
@@ -8464,8 +8464,8 @@ void hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack(hkArray_hknpBSMate
     if (entry != 0) {
         entry->flags = 0xffff0001;
         entry->vtable = &hknpBSMaterial_vftable;
-        entry->unk10 = e->m_uiFilterInfo;
-        entry->unk14 = e->m_uiMaterialCRC;
+        entry->m_uiFilterInfo = e->m_uiFilterInfo;
+        entry->m_uiMaterialCRC = e->m_uiMaterialCRC;
     }
     table->m_size++;
 }

@@ -1224,8 +1224,8 @@ struct Scaleform_ArrayDataBase {
 };
 
 struct Elem {
-    void* unk00;
-    void* unk08;
+    void* M;
+    void* pMesh;
 };
 
 extern "C" void Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(Scaleform_ArrayDataBase* self)
@@ -1236,11 +1236,11 @@ extern "C" void Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(Scaleform_Ar
     if (n != 0) {
         void* sentinel = Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
         do {
-            void* p = cur->unk08;
+            void* p = cur->pMesh;
             if (p != nullptr) {
                 Scaleform_RefCountImpl_Release(p);
             }
-            void* q = cur->unk00;
+            void* q = cur->M;
             if (q != sentinel) {
                 Scaleform_Render_MatrixPoolImpl_DataHeader_Release(*reinterpret_cast<void**>(q));
             }
@@ -6203,12 +6203,12 @@ extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct BundleEntry {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* pBundle;
 };
 
 extern "C" bool Scaleform_Render_SKI_ComplexPrimitive_UpdateBundleEntry(void* a, void* b, BundleEntry* self, void* tr)
 {
-    if (self->unk28 == nullptr) {
+    if (self->pBundle == nullptr) {
         void* vtblOwner = Scaleform_Memory_pGlobalHeap;
         uint32_t local = 0x43;
         void** vtbl = *reinterpret_cast<void***>(vtblOwner);
@@ -6224,7 +6224,7 @@ extern "C" bool Scaleform_Render_SKI_ComplexPrimitive_UpdateBundleEntry(void* a,
             Scaleform_RefCountNTSImpl_Release(rbx);
         }
     }
-    return self->unk28 != nullptr;
+    return self->pBundle != nullptr;
 }
 }   // namespace ns_Scaleform_Render_SKI_ComplexPrimitive_UpdateBundleEntry
 

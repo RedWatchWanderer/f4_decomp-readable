@@ -52284,9 +52284,9 @@ struct GeometryProvider
 struct Object2
 {
     uint8_t pad0[0x20];
-    void* m20;
-    int m28;
-    int m2c;
+    void* m_vertices_m_data;
+    int m_vertices_m_size;
+    int m_vertices_m_capacityAndFlags;
 };
 
 struct hkMemoryAllocator
@@ -52330,14 +52330,14 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_dtor(GeometryProvider* ap
             value5 = (Object2*)(*(void**)((uint8_t*)obj->m_primitiveCaches_m_data + cur));
             if (value5 != 0)
             {
-                int value4 = value5->m2c;
-                (&value5->m28)[0] = value6;
+                int value4 = value5->m_vertices_m_capacityAndFlags;
+                (&value5->m_vertices_m_size)[0] = value6;
                 if (value4 >= 0)
                 {
-                    ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value5->m20, (value4 & 0x3fffffff) * 0x10);
+                    ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value5->m_vertices_m_data, (value4 & 0x3fffffff) * 0x10);
                 }
-                value5->m20 = 0;
-                (&value5->m2c)[0] = 0x80000000;
+                value5->m_vertices_m_data = 0;
+                (&value5->m_vertices_m_capacityAndFlags)[0] = 0x80000000;
                 TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value5, 0x30);
             }
             cur += 8;
@@ -52529,7 +52529,7 @@ struct hknpCompressedMeshShapeData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_meshTree; // +0x10
     uint8_t pad11[0x9f];
     void* mb0; // +0xb0
     void* m_simdTree_m_nodes_m_data; // +0xb8
@@ -52563,7 +52563,7 @@ void hknpCompressedMeshShapeData_dtor(hknpCompressedMeshShapeData* apArg1)
     apArg1->m_simdTree_m_nodes_m_data = 0;
     (&apArg1->m_simdTree_m_nodes_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->mb0 = hkBaseObject_vftable;
-    hkcdStaticMeshTree_dtor(&apArg1->m10);
+    hkcdStaticMeshTree_dtor(&apArg1->m_meshTree);
     apArg1->m0 = hkBaseObject_vftable;
 }
 }   // namespace ns_hknpCompressedMeshShapeData_dtor
@@ -54703,8 +54703,8 @@ struct Object2
 
 struct Object3
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_vertices_0; // +0x0
+    int m_vertices_1; // +0x4
     int m8; // +0x8
 };
 
@@ -54719,8 +54719,8 @@ void hkArrayBase_pushBack_BuildEdge(hkArrayBase* apArg1, void* alloc, Object2* t
     if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 12) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 12);
-        sub->m0 = t->m_vertices[0];
-        sub->m4 = t->m_vertices[1];
+        sub->m_vertices_0 = t->m_vertices[0];
+        sub->m_vertices_1 = t->m_vertices[1];
         sub->m8 = t->m8;
     }
     ++apArg1->m_size;

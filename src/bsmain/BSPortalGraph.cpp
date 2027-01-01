@@ -63,14 +63,14 @@ struct BSPortalGraphEntry
     uint8_t pad38[0x8];
     unsigned char m40;
     uint8_t pad41[0x27];
-    unsigned char m68;
+    unsigned char kCompoundFrustum;
     uint8_t pad69[0xd7];
     int uiWorldID;
 };
 
 struct Object2
 {
-    NiRefObject* m0;
+    NiRefObject* m_pObject;
 };
 
 struct NiRefObject
@@ -111,7 +111,7 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
             uint64_t count = (uint32_t)thisPtr->lMultiBoundRoomAccumList_iSize;
             do
             {
-                NiRefObject* ptr = value8->m0;
+                NiRefObject* ptr = value8->m_pObject;
                 if (ptr != 0)
                 {
                     long refCount = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
@@ -139,7 +139,7 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
     }
     thisPtr->pPortalGraph = 0;
     thisPtr->uiWorldID = 0;
-    BSCompoundFrustum_dtor(&thisPtr->m68);
+    BSCompoundFrustum_dtor(&thisPtr->kCompoundFrustum);
     BSTScatterTableBase_dtor_BSCompoundFrustum(&thisPtr->m40);
     BSMultiBoundRoom* root2 = thisPtr->spMultiBoundRoomRoot;
     if (root2 != 0)

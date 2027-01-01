@@ -10892,8 +10892,8 @@ struct CombatPathingRequest
 struct CombatPathRequestGeneric
 {
     CombatPathingRequest* spRequest;      // 0x00
-    char pad08[0x28];
-    char pad30[8];
+    char GoalData[0x28];
+    char SearchData[8];
 };
 
 CombatPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_3(void* memory, void* a, void* b) throw();
@@ -10901,7 +10901,7 @@ CombatPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMov
 CombatPathingRequest* CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyWithdraw(CombatPathRequestGeneric* self)
 {
     void* memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
-    CombatPathingRequest* created = memory ? CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_3(memory, &self->pad08, &self->pad30) : 0;
+    CombatPathingRequest* created = memory ? CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_3(memory, &self->GoalData, &self->SearchData) : 0;
     CombatPathingRequest* old = self->spRequest;
     if (created != old)
     {
