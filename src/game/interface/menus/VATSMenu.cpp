@@ -4065,7 +4065,7 @@ extern "C" void ActorSounds_StopAllLoopingFireSounds(void* p);
 // The handle-refcount base's v-table; slot 1 releases it.  src: reasoned name
 struct BaseVTable {
     void* m_pad000;
-    void (*m_pMethod1)(void* self);   // +0x08
+    void (*DeleteThis)(void* self);   // +0x08
 };
 
 // The intrusive handle-refcount base.  src: reasoned name
@@ -4093,7 +4093,7 @@ bool Lambda::operator()(const void* ahActor) const
 
         Base* b = (Base*)((char*)p + 0x20);
         if ((_InterlockedDecrement(&b->m_refCount) & 0x3ff) == 0)
-            b->m_pVTable->m_pMethod1(b);
+            b->m_pVTable->DeleteThis(b);
     }
 
     return true;
@@ -4111,7 +4111,7 @@ extern "C" void ActorSounds_StopAllLoopingFireSounds(void* p);
 // The refcounted base's virtual table; slot 1 releases it.  src: reasoned name
 struct BaseVTable {
     void* m_pad000;
-    void (*m_pMethod1)(void* self);   // +0x08
+    void (*DeleteThis)(void* self);   // +0x08
 };
 
 // The refcounted base.  src: reasoned name
@@ -4139,7 +4139,7 @@ bool VATSMenu_lambda_ad3e34fb_helper_func_cdecl(void* ahActor)
 
         BSHandleRefObject* b = &p->m_base;
         if ((_InterlockedDecrement(&b->m_uiRefCount) & 0x3ff) == 0)
-            b->m_pVTable->m_pMethod1(b);
+            b->m_pVTable->DeleteThis(b);
     }
 
     return true;
@@ -12623,7 +12623,7 @@ bool PartInfo::ProcessOcclusionQueries() const
 // @f4 0x140be7a70  shared/ai/ActorValue.h:278
 namespace ns_ActorValue_QAP_RATE_MULT {
 // ActorValue_QAP_RATE_MULT: the pointer at +0x2B0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

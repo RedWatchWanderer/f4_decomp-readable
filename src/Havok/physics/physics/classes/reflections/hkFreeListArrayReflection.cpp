@@ -28,7 +28,8 @@ void cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFr
 }
 
 // @f4 0x141994870  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:126
-void finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFree()
+// src: PDB 1.10.155 name finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations.
+void finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations()
 {
 }
 
@@ -62,7 +63,8 @@ void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesI
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre
 
 // @f4 0x1419948f0  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:180
-void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8()
+// src: PDB 1.10.155 name finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance.
+void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance()
 {
 }
 

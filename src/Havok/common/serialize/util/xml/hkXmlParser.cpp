@@ -987,7 +987,7 @@ void hkXmlParser_EndElement_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419459c0  Havok/common/base/container/tree/hktree.h:24
@@ -1019,7 +1019,7 @@ void hkXmlParser_Node_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141945a50  Havok/common/serialize/util/xml/hkXmlParser.h:70
@@ -1034,7 +1034,7 @@ void hkXmlParser_StartElement_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141945aa0  Havok/common/serialize/util/xml/hkXmlParser.h:27
@@ -1049,7 +1049,7 @@ void hkXmlParser_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141945b30

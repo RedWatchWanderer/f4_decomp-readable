@@ -175,7 +175,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
-// src: reasoned name (QKeepsRunning in virtual slot 6: an action that ends while it is false counts as complete)
+// src: PDB 1.10.155 (name) (QKeepsRunning in virtual slot 6: an action that ends while it is false counts as complete)
 class BGSSceneAction
 {
 public:

@@ -66,19 +66,6 @@ void BSPackedCombinedGeomDataExtra_RegisterStreamables(void)
 
 // @f4 0x1428430a0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1366
 namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary {
-// src: PC_PDB_2019 0x1428430a0
-class NiBinaryStream {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
-    virtual unsigned __int64 DoWrite(const void* p, unsigned __int64 n);
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 class NiStream {
 public:
     char pad[0x3a0];

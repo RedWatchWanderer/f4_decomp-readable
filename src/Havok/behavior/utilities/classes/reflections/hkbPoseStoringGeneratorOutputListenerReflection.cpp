@@ -14,7 +14,7 @@
 
 // @f4 0x141deeac0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:73
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbPoseStoringGeneratorOutputListener_StoredPose_vftable;
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(void* p)
 
 // @f4 0x141deeae0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct StoredPose;
 
@@ -255,7 +255,7 @@ void hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete(GameObject
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141deed90  Havok/behavior/behavior/generator/hkbGeneratorOutputListener.h:25
@@ -271,7 +271,7 @@ void hkbGeneratorOutputListener_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbGeneratorOutputListener_operator_delete
 
@@ -287,7 +287,7 @@ void hkbPoseStoringGeneratorOutputListener_operator_delete(GameObject* object, u
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141deeed0

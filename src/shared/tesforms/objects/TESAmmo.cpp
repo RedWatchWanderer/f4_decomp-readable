@@ -1978,9 +1978,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -2002,13 +2002,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = TESAmmo_lambda_2f1ad5b4_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -2029,9 +2029,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -2053,13 +2053,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = TESAmmo_lambda_ad6e5855_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -2631,11 +2631,12 @@ void BSTArray_DestructItems_bhkUtilFunctions(BSTArray_bhkUtilFunctions_SystemInd
 }   // namespace ns_BSTArray_DestructItems_bhkUtilFunctions
 
 // @f4 0x14030e7b0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESAmmo factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESAmmoFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESAmmo_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x2c);
 }

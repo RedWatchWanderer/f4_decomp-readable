@@ -1720,7 +1720,7 @@ struct KeywordEntry {
 // A heap-allocated array whose element count lives in its BSTArrayBase tail.
 struct KeywordArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-// The object the enumeration feeds.  src: reasoned name
+// The object the enumeration feeds.  src: PDB 1.10.155 (name)
 struct CookingMenu {
     char reserved[0x440];
     KeywordArray SlotObjects;
@@ -2390,8 +2390,8 @@ TESObjectREFR* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
 // @f4 0x140b14840  game/interface/menus/ExamineMenu.h:242
-// src: REASONED sets the field to the observed constant.
-void SetByteAt558To1(uint8_t* fields) {
+// src: PDB 1.10.155 name ExamineMenu::QueueItemHighlight; description (ours): sets the field to the observed constant.
+void ExamineMenu_QueueItemHighlight(uint8_t* fields) {
     fields[1368] = 0x1;
 }
 

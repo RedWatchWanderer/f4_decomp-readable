@@ -710,7 +710,7 @@ struct PathingStreamSaveGame  // src: PDB 1.10.155
     virtual void unknown3() = 0;
     virtual void unknown4() = 0;
     virtual void DoWrite_6(int value) = 0;
-    virtual void DoWrite_7(unsigned short value) = 0;
+    virtual void DoWrite(unsigned short value) = 0;
     virtual void unknown5() = 0;
     virtual void unknown6() = 0;
     virtual void unknown7() = 0;
@@ -730,7 +730,7 @@ void CombatCoverEdge_SaveGame(CombatCoverEdge* edge, BGSSaveGameBuffer* apSaveGa
     if (navMesh != nullptr)
         navMeshID = navMesh->NavMeshID;
     ((PathingStreamSaveGame*)stream)->DoWriteNumericID(navMeshID);
-    ((PathingStreamSaveGame*)stream)->DoWrite_7(edge->hEdge.usTriangle);
+    ((PathingStreamSaveGame*)stream)->DoWrite(edge->hEdge.usTriangle);
     ((PathingStreamSaveGame*)stream)->DoWrite_6(edge->hEdge.iEdgeIndex);
 
     {
@@ -2032,7 +2032,7 @@ struct CombatCoverSearch {
     void SetSearchArea(CombatPathingSearchArea* newPtr);
 };
 
-// CombatCoverSearch_SetSearchArea: replace the owner's referenced object, retaining the new one
+// CombatCoverSearch::SetSearchArea: replace the owner's referenced object, retaining the new one
 // and releasing the old one (disposing it through vtable slot 1 at zero refs).
 void CombatCoverSearch::SetSearchArea(CombatPathingSearchArea* apSearchArea)
 {
@@ -3082,7 +3082,7 @@ float CombatCoverUtilities::CalculateReservationWidth(float afActorWidth)
 
 // @f4 0x14100d770  game/ai/combat/CombatCoverUtilities.cpp:2410
 namespace ns_CombatCoverUtilities_GetCoverHeight_uchar {
-// CombatCoverUtilities_GetCoverHeight: 480 bytes.
+// CombatCoverUtilities::GetCoverHeight: 480 bytes.
 // Real name (PC_PDB_2019): CombatCoverUtilities::GetCoverHeight
 // Declaration: static void CombatCoverUtilities::GetCoverHeight(CombatCoverEdge const& arCoverEdge, float afStartOffset, float afEndOffset, unsigned char& arucMinHeight, unsigned char& arucMaxHeight)
 // Decorated: ?GetCoverHeight@CombatCoverUtilities@@SAXAEBVCombatCoverEdge@@MMAEAE1@Z
@@ -4745,7 +4745,7 @@ extern "C" void CombatEnterCoverPathController_SetDisableAimController(RefObject
 
 // @f4 0x141012a10  game/ai/combat/CombatCoverUtilities.cpp:3255
 namespace ns_CombatEnterCoverPathController_SaveGame {
-// The byte buffer the record is written into.  src: reasoned name
+// The byte buffer the record is written into.  src: PDB 1.10.155 (name)
 struct BGSSaveGameBuffer
 {
     char pad0[8];
@@ -5155,10 +5155,10 @@ public:
         {
         };
 
-        Segment VertexArray;           // 00 src: reasoned name
-        float fHeight;           // 18 src: reasoned name
-        uint32_t uiCoverType;       // 1c src: reasoned name
-        RESULT eResult;         // 20 src: reasoned name
+        Segment VertexArray;           // 00 src: PDB 1.10.155 (name)
+        float fHeight;           // 18 src: PDB 1.10.155 (name)
+        uint32_t uiCoverType;       // 1c src: PDB 1.10.155 (name)
+        RESULT eResult;         // 20 src: PDB 1.10.155 (name)
     };
 
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
@@ -13638,7 +13638,7 @@ OwnedRef** NiPointer_CombatCoverLocation_operator_assign_CombatCoverUtilities(Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -13651,7 +13651,7 @@ namespace ns_NiPointer_CombatPathingDebugData_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -13672,7 +13672,7 @@ NiPointer_CombatPathingDebugData* NiPointer_CombatPathingDebugData_operator_assi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -13688,7 +13688,7 @@ namespace ns_NiPointer_CombatPathingTweener_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -13709,7 +13709,7 @@ NiPointer_CombatPathingTweener* NiPointer_CombatPathingTweener_operator_assign(N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -19966,7 +19966,7 @@ namespace ns_CombatCoverEdge_GetHeading {
 // Applies the vector.  src: reasoned name
 extern "C" void NiPoint3_GetZAngleFromVector(void* aVec);
 
-// The vector.  src: reasoned name
+// The vector.  src: PDB 1.10.155 (name)
 struct NiPoint3
 {
     float x;   // 0x00
@@ -19985,7 +19985,7 @@ struct CombatCoverEdge
 };
 
 // Applies the negated position.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatCoverEdge::GetHeading()
 {
     NiPoint3 v;

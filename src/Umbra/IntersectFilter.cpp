@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 
 // @f4 0x142911b00
+// src: PDB 1.10.155 name Umbra::IntersectFilter::boundsCheck.
 // Umbra float vector and axis-aligned box.
 struct UmbraVec3
 {
@@ -53,8 +54,8 @@ static inline bool QuadInBox(const UmbraAABB& box, const UmbraVec3* points)
     return true;
 }
 
-// src: reasoned name (Umbra visibility library): is the shape entirely inside the box.
-unsigned char UmbraShapeInsideAABB(const UmbraShape* shape, const UmbraAABB* box)
+// description (ours): (Umbra visibility library): is the shape entirely inside the box.
+unsigned char Umbra_IntersectFilter_boundsCheck(const UmbraShape* shape, const UmbraAABB* box)
 {
     switch (shape->type)
     {

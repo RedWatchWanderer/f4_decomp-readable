@@ -900,11 +900,12 @@ void* ConcreteFormFactory_BGSAcousticSpace_19_GetFormName(ConcreteFormFactory_BG
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormName
 
 // @f4 0x14049f2b0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSAcousticSpace factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSAcousticSpaceFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSAcousticSpace_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }

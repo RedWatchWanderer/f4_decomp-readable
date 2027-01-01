@@ -1331,7 +1331,7 @@ namespace ns_NiPointer_NiLight_operator_assign_TESObjectREFR {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1352,7 +1352,7 @@ NiPointer_NiLight* NiPointer_NiLight_operator_assign_TESObjectREFR(NiPointer_NiL
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1822,7 +1822,7 @@ extern "C" void CompletelyRemoveWornFunctor_operator_call(CompletelyRemoveWornFu
 
 // @f4 0x140427fa0  shared/tesforms/world/TESObjectREFR.cpp:18364
 namespace ns_CopyToListFunctor_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void* self, uint32_t flags);
+extern "C" bool BGSInventoryItem_IsEquipped(void* self, uint32_t flags);
 extern "C" void BGSInventoryList_AddItem_BGSInventoryItem(void* self, void* ptr);
 
 struct CopyToListFunctor {
@@ -1834,7 +1834,7 @@ struct CopyToListFunctor {
 extern "C" uint32_t CopyToListFunctor_operator_call(CopyToListFunctor* self, void* arItem)
 {
     if (self->bWornItems == 0) {
-        if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        if (BGSInventoryItem_IsEquipped(arItem, 0)) {
             return BSContainer::Continue;
         }
     }
@@ -1916,9 +1916,9 @@ struct SceneDispatch
 {
     const void* destroy;
     const void* deleteThis;
-    const RuntimeType* (*getRuntimeType)(const SceneObject* object);
+    const RuntimeType* (*GetRTTI)(const SceneObject* object);
     const void* inheritedSlots[42];
-    void (*setFlag)(SceneObject* object, bool enabled);
+    void (*SetAppCulled)(SceneObject* object, bool enabled);
 };
 
 struct SceneObject
@@ -1939,14 +1939,14 @@ uint32_t CullAddonsFunctor::CullAddonsFunctor_operator_call(SceneObject* apNode)
 {
     if (apNode)
     {
-        const RuntimeType* type = apNode->dispatch->getRuntimeType(apNode);
+        const RuntimeType* type = apNode->dispatch->GetRTTI(apNode);
         if (type)
         {
             do
             {
                 if (type == &BSValueNode_ms_RTTI)
                 {
-                    apNode->dispatch->setFlag(apNode, bCull);
+                    apNode->dispatch->SetAppCulled(apNode, bCull);
                     return BSVisit::SkipChildren;
                 }
                 type = type->base;
@@ -2355,7 +2355,7 @@ uint32_t GetKeywordItemCountFunctor_operator_call_Stack(StackCounter* counter, c
 namespace ns_GetWornMaskVisitor_operator_call {
 struct GetWornMaskVisitor { unsigned int uiMask; };   // the members used here
 
-bool BGSInventoryItem_IsEquipped_uint(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 
 class TESForm
 {
@@ -2450,7 +2450,7 @@ uint32_t GetWornMaskVisitor_operator_call(GetWornMaskVisitor* flags, BGSInventor
 {
     if (arItem->pObject != NULL)
     {
-        if (BGSInventoryItem_IsEquipped_uint(arItem, 0))
+        if (BGSInventoryItem_IsEquipped(arItem, 0))
         {
             TESBoundObject* object = arItem->pObject;
             uint32_t kind = object->cFormType;
@@ -6754,7 +6754,7 @@ BGSSoundDescriptorForm* TESObjectACTI::GetLoopingSound() { return pSoundLoop; }
 
 // @f4 0x14042b360  gamebryo/corelibs/nimain/NiTimeController.inl:54
 namespace ns_NiTimeController_GetManagerControlledBit {
-// An object with packed flags at +0x10.  src: reasoned name
+// An object with packed flags at +0x10.  src: PDB 1.10.155 (name)
 struct NiTimeController {
     char unknown000[0x10];
     uint16_t m_uFlags;
@@ -7695,7 +7695,7 @@ struct BSAudioManager {
     uint32_t IsAudioRunningDisabled();
 };
 
-// Returns bit 5 of the flags word.  // src: reasoned name (flag test getter)
+// Returns bit 5 of the flags word.  // src: PDB 1.10.155 (name) (flag test getter)
 uint32_t BSAudioManager::IsAudioRunningDisabled() {
     return (uiStateFlags >> 5) & 1;
 }
@@ -8713,7 +8713,7 @@ void* InventoryScoringFunctor_QBestCandidate(void* param1, void* param2) {
 // @f4 0x14042ce20  shared/ai/ActorValue.h:207
 namespace ns_ActorValue_QCARRY_WEIGHT {
 // ActorValue_QCARRY_WEIGHT: the pointer at +0x80 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -8929,7 +8929,7 @@ bool BSTScatterTableBase_QContainsKeyImpl_RefrAudioUtils(HashTable* table, const
 // @f4 0x14042cff0  shared/ai/ActorValue.h:212
 namespace ns_ActorValue_QDAMAGE_RESISTANCE {
 // ActorValue_QDAMAGE_RESISTANCE: the pointer at +0xA8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -9129,7 +9129,7 @@ bool TESObjectREFR::QHasExtra(uint8_t aType) const
 // @f4 0x14042d480  shared/ai/ActorValue.h:234
 namespace ns_ActorValue_QMORALITY {
 // ActorValue_QMORALITY: the pointer at +0x158 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -9406,7 +9406,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
 bool BSTHashMapBase_Remove_RefrAudioUtils(UnkOwner* a_this, const uint32_t* aKey)
 {
@@ -9414,18 +9414,18 @@ bool BSTHashMapBase_Remove_RefrAudioUtils(UnkOwner* a_this, const uint32_t* aKey
     bool result;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils(map, map->entries, hash, aKey, &result);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(map, map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_RefrAudioUtils
 
 // @f4 0x14042de80  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_RefrAudioUtils {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_RefrAudioUtils(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_RefrAudioUtils
 
@@ -9595,7 +9595,7 @@ struct LockGuard {
     }
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct ExtraDataList {
     uint8_t m_pad000[8];
     uint8_t m_field8[0x18];
@@ -9603,7 +9603,7 @@ struct ExtraDataList {
     void RemoveAllDefault(bool abDelete);
 };
 
-// Updates the object under its write lock.  src: reasoned name
+// Updates the object under its write lock.  src: PDB 1.10.155 (name)
 void ExtraDataList::RemoveAllDefault(bool abDelete)
 {
     LockGuard guard(&ExtraRWLock);
@@ -9777,14 +9777,14 @@ struct BSTScatterTableBase
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void* BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
 void* BSTScatterTableBase_RemoveImpl_RefrAudioUtils(BSTScatterTableBase* map, const uint32_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_RefrAudioUtils(map, map->pTable, hash, aKey, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(map, map->pTable, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_RefrAudioUtils
 
@@ -10501,8 +10501,8 @@ void MenuTopicManager::SetDialogueMenuSlow(bool abflag) { bMenuSlow = abflag; }
 }   // namespace ns_MenuTopicManager_SetDialogueMenuSlow
 
 // @f4 0x14042edf0  game/ai/Actor.h:1864
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt440Mask400(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetDisableQueued; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetDisableQueued(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[272] |= 0x400;
     } else {

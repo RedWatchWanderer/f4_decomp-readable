@@ -947,7 +947,7 @@ Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextThrow
 
 // @f4 0x14089ad40  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorThrow {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -1314,7 +1314,7 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_ctor(VtableOb
 
 // @f4 0x14089b270  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextThrow {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -1411,7 +1411,7 @@ void CombatBehaviorContext_CombatBehaviorContextThrow_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -1432,7 +1432,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextThrow(void* object
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -1453,7 +1453,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextThrow(void* object) {
     if (children->base.size != 0) {
         for (uint32_t i = 0; i < children->base.size; ++i) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
-            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -1616,7 +1616,7 @@ void* CombatBehaviorContextThrow_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14089b7e0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextThrow_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -2522,7 +2522,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -2557,7 +2557,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow(Owner* owner, BG
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -2582,8 +2582,9 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Upda
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Update
 
 // @f4 0x14089c4c0  game/ai/combat/CombatBehaviorTreeNode.inl:271
+// src: PDB 1.10.155 name CombatBehaviorTreeCreateContextNode::UpdateContext.
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
-void CreateContextNode_Throw_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_UpdateContext() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 
 // @f4 0x14089c4f0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextThrow {
@@ -2602,7 +2603,7 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x14089c500  game/ai/combat/CombatBehaviorTreeNode.inl:319
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Validate {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
+// src: PDB 1.10.155 (name). A record whose 32-bit field at +0x20 holds its state.
 struct CombatBehaviorTreeNode {
     char unk00[0x20];
     uint32_t uiChildCount;  // 20

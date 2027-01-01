@@ -3231,7 +3231,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -3254,7 +3254,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFlee(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -3294,6 +3294,22 @@ struct CombatPathRequestGeneric {
     uint8_t unk_20[0x10];        // +0x20
 };
 
+struct PathingStreamSaveGame {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void DoWritePathingRequest(BSTSmartPointer_CombatPathingRequest*);
+};
+
 // Generic per-owner step: copies the held reference, calls the scope object's slot 12, then forwards.
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(CombatPathRequestGeneric* owner, void* apSaveGameBuffer)
 {
@@ -3307,7 +3323,7 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(CombatPathReq
             _InterlockedIncrement(&copy.pPtr->uiRefCount);
         }
 
-        reinterpret_cast<void (*)(ScopeObject*, BSTSmartPointer_CombatPathingRequest*)>(scope.vtable[12])(&scope, &copy);
+        reinterpret_cast<PathingStreamSaveGame*>(&scope)->DoWritePathingRequest(&copy);
 
         CombatPathingRequest* held = copy.pPtr;
         if (held != 0) {
@@ -3452,7 +3468,7 @@ struct PathingStream;
 struct PathingStreamDispatch
 {
     const void* writeMethods[13];
-    void (*writeReference)(PathingStream* stream, BSPathingSolution* const& reference);
+    void (*DoWritePathingSolution)(PathingStream* stream, BSPathingSolution* const& reference);
 };
 
 struct PathingStream
@@ -3512,7 +3528,7 @@ void CombatPathT::CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDes
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         BSPathingSolution* sppath = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
-        stream.dispatch->writeReference(&stream, sppath);
+        stream.dispatch->DoWritePathingSolution(&stream, sppath);
         ReleaseReference(sppath);
         PathingStreamSaveGame_dtor(&stream);
     }
@@ -3545,7 +3561,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -3580,7 +3596,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextFlee(Owner* owner, BGS
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }

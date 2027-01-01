@@ -198,7 +198,7 @@ public:
     virtual void unknown0a8();
     virtual void unknown0b0();
     virtual void unknown0b8();
-    virtual void unknown0c0(uint32_t context, uint32_t value, bool flag);
+    virtual void Advance(uint32_t context, uint32_t value, bool flag);
 };
 
 struct IMenu
@@ -213,7 +213,7 @@ struct IMenu
 void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 {
     _InterlockedIncrement((long*)&AdvanceWithoutRenderCount);
-    pUIMovie->unknown0c0(afTimeDelta, 2, true);
+    pUIMovie->Advance(afTimeDelta, 2, true);
 }
 }   // namespace ns_IMenu_DoAdvanceMovie
 
@@ -520,11 +520,45 @@ struct Handle {
     }
 };
 
+namespace Scaleform {
+namespace GFx {
+struct Movie {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual Handle* GetDisplayHandle();
+};
+}
+}
+
 extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
 {
     void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {
-        Handle* src = ((Handle*(*)(void*))(*(void***)obj)[26])(obj);
+        Handle* src = reinterpret_cast<Scaleform::GFx::Movie*>(obj)->GetDisplayHandle();
         Handle h(*src);
         BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x18), &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
         _InterlockedExchange((long*)((uint8_t*)self + 0x5c), 0);
@@ -615,7 +649,7 @@ bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete(
 
 // @f4 0x14210f530  bsmenu/IMenu.cpp:79
 namespace ns_IMenu_UpdateFlag {
-// An object with 32-bit flags at +0x58.  src: reasoned name
+// An object with 32-bit flags at +0x58.  src: PDB 1.10.155 (name)
 struct IMenu {
     char unknown000[0x58];
     uint32_t uiMenuFlags;

@@ -463,15 +463,16 @@ void Umbra_CameraTransform_set(void* storage, const float* matrix, const Vector3
 }   // namespace ns_Umbra_CameraTransform_set
 
 // @f4 0x1428b8200
-// Initialises the transform block from its own contents.  src: reasoned name
+// src: PDB 1.10.155 name Umbra::CameraTransform::setCameraToWorld.
+// Initialises the transform block from its own contents.
 extern "C" void Umbra_Matrix4x4_invert(void* block, void* source);
 
-// A 4x4 transform matrix.  src: reasoned name
+// A 4x4 transform matrix.
 struct Matrix {
     float m[16];
 };
 
-// The object built over an aligned memory block.  src: reasoned name
+// The object built over an aligned memory block.
 struct TransformObject {
     uint8_t pad000[0x154];
     Matrix matrix;        // 0x154
@@ -481,8 +482,7 @@ struct TransformObject {
 };
 
 // Builds the transform object over the memory block from the source matrix.
-// src: reasoned name
-void TransformObject_Init(void* memory, const Matrix* source)
+void Umbra_CameraTransform_setCameraToWorld(void* memory, const Matrix* source)
 {
     TransformObject* self;
     if (memory == NULL)

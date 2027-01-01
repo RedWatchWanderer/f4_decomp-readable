@@ -16,6 +16,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/BSReference.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfb6d0  bsmain/BSReference.cpp:66
 // The load stream (virtual 0x48 registers a loaded object).
@@ -253,21 +254,6 @@ void BSNodeReferences_RegisterStreamables(void)
 // @f4 0x141cfb9f0  bsmain/BSReference.cpp:220
 namespace ns_BSNodeReferences_SaveBinary {
 class NiObject;
-
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void V08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t DoWrite(const void* apBuffer, uint32_t auiBytes);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream {
 public:

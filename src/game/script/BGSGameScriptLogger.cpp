@@ -44,7 +44,7 @@ public:
 };
 }
 
-// Frees the log buffer and the name.  src: reasoned name
+// Frees the log buffer and the name.  src: PDB 1.10.155 (name)
 GameScript::Logger::~Logger() throw()
 {
     void* pBuffer = pLog;

@@ -138,8 +138,8 @@ public:
 
 struct OBJ_REFR
 {
-    NiPoint3A Angle;     // +00 name guessed
-    NiPoint3A Location;  // +10 name guessed
+    NiPoint3A Angle;     // +00 src: PDB 1.10.155 (name)
+    NiPoint3A Location;  // +10 src: PDB 1.10.155 (name)
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

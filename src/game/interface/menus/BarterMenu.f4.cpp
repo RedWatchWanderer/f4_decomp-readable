@@ -3597,7 +3597,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 // @f4 0x140b00f80  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_36ca881a {
 
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -3619,9 +3619,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_a97532ab(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_a97532ab(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -3642,7 +3642,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
@@ -3655,7 +3655,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 
 // @f4 0x140b01010  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6c362d60 {
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -3677,9 +3677,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_3f65c370(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_3f65c370(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -3700,7 +3700,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();

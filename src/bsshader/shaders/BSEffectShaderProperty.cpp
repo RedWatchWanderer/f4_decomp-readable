@@ -315,25 +315,6 @@ void BSEffectShaderProperty_RegisterStreamables(void)
 // @f4 0x1427ca810  bsshader/shaders/BSEffectShaderProperty.cpp:163
 namespace ns_BSEffectShaderProperty_SaveBinary {
 
-struct NiBinaryStream
-{
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual void DoRead() = 0;
-    virtual uint64_t DoWrite(const void* data, uint32_t size) = 0;
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     uint8_t unk00[0x3a0];
@@ -778,7 +759,7 @@ namespace ns_BSEffectShaderProperty_LoadTextures {
 struct Part;
 void BSEffectShaderMaterial_LoadTextures(Part* part);
 
-// An object with an optional part at +0x58.  src: reasoned name
+// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
 struct BSEffectShaderProperty {
     char unknown000[0x58];
     Part* pMaterial;
@@ -1145,26 +1126,6 @@ void NiStreamLoadBinary<NiColorA>(NiStream& kStream, NiColorA& value)
 
 // @f4 0x1427cbc60  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiColorA {
-// Binary output with a running byte position.
-struct NiBinaryStream
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // Stream that objects save themselves into.
 struct NiStream
 {
@@ -1736,8 +1697,8 @@ unsigned int BSParticleShaderEmitter::QType() {
 }
 
 // @f4 0x1427cc170  gamebryo/corelibs/nimain/NiStream.h:154
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt3D6By1(const NiStream* fields) {
+// src: PDB 1.10.155 name NiStream::ShouldLoadTextures; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t NiStream_ShouldLoadTextures(const NiStream* fields) {
     return static_cast<uint32_t>(fields->StreamFlags) & 0x1;
 }
 

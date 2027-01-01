@@ -786,7 +786,7 @@ int32_t CombatMagicCaster_lambda_2bae8ffb_operator_call(void** owner)
 }   // namespace ns_CombatMagicCaster_lambda_2bae8ffb_operator_call
 
 // @f4 0x141059d50  game/ai/combat/CombatMagicCaster.cpp:211
-// Same code as 0x1401d0fe0 (matched). Original name unknown.
+// Same code as 0x1401d0fe0 (matched).
 
 extern void EffectItem_GetMagnitude(void* value);
 

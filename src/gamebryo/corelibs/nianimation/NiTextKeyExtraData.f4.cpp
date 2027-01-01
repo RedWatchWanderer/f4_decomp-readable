@@ -235,7 +235,7 @@ public:
     uint64_t unk388;
     uint64_t unk390;
 
-    NiBinaryStream* m_pkIstr;  // src: reasoned name
+    NiBinaryStream* m_pkIstr;  // src: PDB 1.10.155 (name)
 };
 
 // One named time point of an animation.  src: PC_PDB_2019 (class name)
@@ -267,8 +267,8 @@ class NiTextKeyExtraData : public NiExtraData {
 public:
     virtual void LoadBinary(NiStream& stream);
 
-    uint32_t m_uiNumKeys;  // src: reasoned name
-    NiTextKey* m_pKeys;   // src: reasoned name
+    uint32_t m_uiNumKeys;  // src: PDB 1.10.155 (name)
+    NiTextKey* m_pKeys;   // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141c469d0

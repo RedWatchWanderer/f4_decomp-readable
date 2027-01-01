@@ -140,7 +140,7 @@ public:
 };
 
 // Initialises the horse camera state.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 HorseCameraState::HorseCameraState(TESCamera* arCamera, unsigned int auiID)
     : ThirdPersonState(arCamera, auiID)
 {
@@ -1300,7 +1300,7 @@ struct INISettingCollectionDispatch
 {
     void (*destroy)(INISettingCollection* collection);
     bool (*add)(INISettingCollection* collection, INISetting* setting);
-    bool (*remove)(INISettingCollection* collection, INISetting* setting);
+    bool (*Remove)(INISettingCollection* collection, INISetting* setting);
 };
 
 struct INISettingCollection
@@ -1320,7 +1320,7 @@ void atexit_fHorseMaxAngleBeforeTurn_G()
     fHorseMaxAngleBeforeTurn_G.dispatch = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
     INISettingCollection* collection = SettingT_INISettingCollection_pCollection;
-    collection->dispatch->remove(collection, &fHorseMaxAngleBeforeTurn_G);
+    collection->dispatch->Remove(collection, &fHorseMaxAngleBeforeTurn_G);
     return Setting_dtor(&fHorseMaxAngleBeforeTurn_G);
 }
 }   // namespace ns_atexit_fHorseMaxAngleBeforeTurn_G

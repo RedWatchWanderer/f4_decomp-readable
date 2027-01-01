@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df0ef0  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:74
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjecthkSkinnedRefMeshShape(void* apThis)
 
 // @f4 0x141df0f10  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:80
 namespace ns_cleanupLoadedObjecthkSkinnedRefMeshShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkSkinnedRefMeshShape;
 

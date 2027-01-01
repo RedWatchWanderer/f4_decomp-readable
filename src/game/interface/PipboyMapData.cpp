@@ -2114,7 +2114,7 @@ extern "C" void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3* c, NiPoint3
 extern "C" void PipboyMapData_UpdateMapExtents(PipboyMapData* self, void* target, NiPoint2* c, NiPoint2* b, NiPoint2* a);
 
 // Projects the three helper points to 2D and forwards them.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PipboyMapData::UpdateLocalMapExtents()
 {
     NiPoint3 bottomLeft, topRight, topLeft;
@@ -5706,7 +5706,7 @@ namespace ns_std_function_bool_cdecl_float_float_operator_assign_nullptr_t {
 struct HeldVtbl
 {
     char pad000[0x20];
-    void (*m_pfn20)(void* aSelf, bool aFlag);  // 0x20
+    void (*_Delete_this)(void* aSelf, bool aFlag);  // 0x20
 };
 
 // The held object.  src: reasoned name
@@ -5727,7 +5727,7 @@ struct Self : Held
 Self* std_function_bool_cdecl_float_float_operator_assign_nullptr_t(Self* self)
 {
     if (self->m_p18 != NULL)
-        self->m_p18->m_pVtbl->m_pfn20(self->m_p18, self->m_p18 != self);
+        self->m_p18->m_pVtbl->_Delete_this(self->m_p18, self->m_p18 != self);
     memset(&self->m_p18, 0, sizeof(self->m_p18));
     return self;
 }
@@ -5784,7 +5784,7 @@ namespace std
 struct CallableVtbl
 {
     char pad000[0x10];
-    void (*m_pfn10)(void* aSelf, float* a1, float* a2);  // 0x10
+    void (*_Do_call)(void* aSelf, float* a1, float* a2);  // 0x10
 };
 
 // The callable object.  src: reasoned name
@@ -5808,7 +5808,7 @@ void std_Func_class_operator_call_bool_float(std__Func_class* self, float _Vx0, 
     if (callable == NULL)
         std::_Xbad_function_call();
 
-    callable->m_pVtbl->m_pfn10(callable, &_Vx0, &_Vx1);
+    callable->m_pVtbl->_Do_call(callable, &_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_bool_float
 

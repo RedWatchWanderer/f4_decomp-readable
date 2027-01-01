@@ -6931,6 +6931,24 @@ struct Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat { ParagraphForma
 struct Manager { void** vtbl; };
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(ParagraphFormat*);
+};
+}
+
 void Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat_dtor(Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat* self)
 {
     ParagraphFormat* o = self->pObject;
@@ -6940,7 +6958,7 @@ void Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat_dtor(Scaleform_Con
         return;
     Scaleform_Render_Text_ParagraphFormat_dtor(o);
     Manager* m = Scaleform_Memory_pGlobalHeap;
-    ((void(*)(Manager*, ParagraphFormat*))m->vtbl[12])(m, o);
+    reinterpret_cast<Scaleform::MemoryHeap*>(m)->Free(o);
 }
 }   // namespace ns_Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat_dtor
 
@@ -9368,7 +9386,7 @@ extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // Allocator vtable: the release slot is at +0x60.  src: reasoned name
 struct ManagerVtbl {
     void* pad000[12];
-    void (*release)(void* self, void* obj);     // +0x60
+    void (*Free)(void* self, void* obj);     // +0x60
 };
 
 struct Manager {
@@ -9403,7 +9421,7 @@ void* Scaleform_GFx_AS3_AvmTextField_CSSHolder_scalar_deleting_dtor(CSSHolder* s
 
     if (flags & 1) {
         Manager* mgr = (Manager*)Scaleform_Memory_pGlobalHeap;
-        mgr->vtable->release(mgr, self);
+        mgr->vtable->Free(mgr, self);
     }
     return self;
 }
@@ -14552,7 +14570,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet(TargetObject
 
 // @f4 0x1423b37c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:184
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet {
-// Same code as 0x14165a310 (matched). Original name unknown.
+// Same code as 0x14165a310 (matched).
 
 struct TextFormat;
 
@@ -14648,7 +14666,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet(unsigned __in
 
 // @f4 0x1423b3830  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:267
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear {
-// Same code as 0x1417d9220 (matched). Original name unknown.
+// Same code as 0x1417d9220 (matched).
 
 struct StyleSheet;
 

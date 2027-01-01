@@ -2531,12 +2531,20 @@ int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getHeight(Index n
 // @f4 0x1415e60e0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl:66
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
+struct hknpCompressedMeshShapeCinfo {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void getIndices(uint64_t, uint64_t);
+};
+
 int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,int vi)
 {
   int64_t value1;
   int i [4];
 
-  ((Callback3V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(self + 8) + 0x20)))((uint64_t)((int64_t *)**(uint64_t **)(self + 8)), (uint64_t)(ti), (uint64_t)(i));
+  reinterpret_cast<hknpCompressedMeshShapeCinfo*>((int64_t *)**(uint64_t **)(self + 8))->getIndices((uint64_t)(ti), (uint64_t)(i));
   value1 = *(int64_t *)(self + 0x10);
   i[0] = *(int *)(value1 + (int64_t)i[0] * 4);
   i[1] = *(uint32_t *)(value1 + (int64_t)i[1] * 4);
@@ -3045,25 +3053,25 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t getIndices(uint64_t, uint64_t, uint64_t) = 0;
 };
 class DispatchInterface_56 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t getVertex(uint32_t, uint64_t, uint64_t) = 0;
 };
 class DispatchInterface_67 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
+    virtual uint64_t getVertex(uint32_t, uint64_t) = 0;
 };
 class DispatchInterface_78 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
+    virtual uint64_t getVertex(uint32_t, uint64_t) = 0;
 };
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_t ti, uint64_t verticesOut, uint64_t arg4)
@@ -3077,7 +3085,7 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-    reinterpret_cast<DispatchInterface_1f*>(value2)->Invoke(ti, reinterpret_cast<uintptr_t>(&localState1), arg4);
+    reinterpret_cast<DispatchInterface_1f*>(value2)->getIndices(ti, reinterpret_cast<uintptr_t>(&localState1), arg4);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint32_t value12 = localState1.value1;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value12))) * 4));
@@ -3088,11 +3096,11 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_
     localState1.value2 = value10;
     const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value32))) * 4));
     localState1.value3 = value13;
-    reinterpret_cast<DispatchInterface_56*>(self)->Invoke(value7, verticesOut, value5);
+    reinterpret_cast<DispatchInterface_56*>(self)->getVertex(value7, verticesOut, value5);
     const uint32_t value23 = localState1.value2;
-    reinterpret_cast<DispatchInterface_67*>(self)->Invoke(value23, verticesOut + 0x10);
+    reinterpret_cast<DispatchInterface_67*>(self)->getVertex(value23, verticesOut + 0x10);
     const uint32_t value33 = localState1.value3;
-    reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
+    reinterpret_cast<DispatchInterface_78*>(self)->getVertex(value33, verticesOut + 0x20);
 }
 
 // @f4 0x1415e7650  Havok/common/base/container/pointermap/hkMap.h:125

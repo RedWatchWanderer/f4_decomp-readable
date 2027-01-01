@@ -53,13 +53,13 @@ void TES_PurgeBufferedCells(TES* apThis)
 }   // namespace ns_TES_PurgeBufferedCells
 
 // @f4 0x1400f7180  shared/fileio/TES.cpp:3565
+// src: PDB 1.10.155 name TES::ClearCellsForWorld.
 extern "C" {
 extern uint32_t iExteriorBufferSize_uValue_str;
 void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
 }
 
-// src: reasoned name
-void RemoveEntriesMatchingSource(layout::TES* owner, const void* source)
+void TES_ClearCellsForWorld(layout::TES* owner, const void* source)
 {
     uint32_t count = iExteriorBufferSize_uValue_str;
     for (uint32_t i = 0; i < count; ++i) {
@@ -651,7 +651,7 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct ImageSpaceModifierInstance {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08
@@ -1285,7 +1285,7 @@ namespace ns_NiPointer_BSFadeNode_operator_assign_TES {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1306,7 +1306,7 @@ NiPointer_BSFadeNode* NiPointer_BSFadeNode_operator_assign_TES(NiPointer_BSFadeN
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1326,7 +1326,7 @@ OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1339,7 +1339,7 @@ namespace ns_NiPointer_LoadedAreaBound_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1360,7 +1360,7 @@ NiPointer_LoadedAreaBound* NiPointer_LoadedAreaBound_operator_assign(NiPointer_L
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1380,7 +1380,7 @@ OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, Owne
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1393,7 +1393,7 @@ namespace ns_NiPointer_NiTexture_operator_assign_TES {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1414,7 +1414,7 @@ NiPointer_NiTexture* NiPointer_NiTexture_operator_assign_TES(NiPointer_NiTexture
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -4,6 +4,7 @@
 #include <DirectXMath.h>
 #include <string.h>
 #include "NiObject.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x1428bcf10  bsshader/BSMeshLODTriShape.cpp:37
 namespace ns_BSMeshLODTriShape_CopyMembers {
@@ -30,22 +31,6 @@ void BSMeshLODTriShape::BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* pkDest)
 
 // @f4 0x1428bcf60  bsshader/BSMeshLODTriShape.cpp:51
 namespace ns_BSMeshLODTriShape_LoadBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t size);  // slot 5
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 struct NiStream {
     char pad00[0x398];
     NiBinaryStream* m_pkIstr;  // 398

@@ -1083,7 +1083,7 @@ AssignedOptional18* BSTOptional_HUDEnemyHealthDisplayData_operator_assign(Assign
 
 // @f4 0x140a2cc60
 namespace ns_HUDEnemyHealthDisplayData_operator_assign {
-// src: reasoned name. A string followed by plain fields.
+// src: PDB 1.10.155 (name). A string followed by plain fields.
 struct HUDEnemyHealthDisplayData {
     void* TargetName;      // 00  string
     float EnemyHealth;  // 08

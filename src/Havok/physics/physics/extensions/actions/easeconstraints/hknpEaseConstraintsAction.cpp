@@ -27,7 +27,7 @@ struct hknpEaseConstraintsAction {
 
 void* hknpEaseConstraintsAction_loosenConstraints_hkArray(void* source, void* data);
 
-// src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source. Name unknown.
+// src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source.
 void*hknpEaseConstraintsAction::loosenConstraints(void* world)
 {
     m_duration = -1.0f;
@@ -402,7 +402,7 @@ void hknpArrayAction_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141885030  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.h:40
@@ -417,7 +417,7 @@ void hknpEaseConstraintsAction_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141885120

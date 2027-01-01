@@ -521,8 +521,8 @@ void hkaSignedQuaternion_handleEndianSignedQuaternion48(Data* p) {
 }
 
 // @f4 0x141fbfe50  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1308
-// src: REASONED reverses the byte order of each selected 32-bit word in place.
-void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
+// src: PDB 1.10.155 name hkaSignedQuaternion::handleEndianSignedQuaternion128; description (ours): reverses the byte order of each selected 32-bit word in place.
+void hkaSignedQuaternion_handleEndianSignedQuaternion128(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
     std::swap(bytes[1], bytes[2]);
     std::swap(bytes[4], bytes[7]);

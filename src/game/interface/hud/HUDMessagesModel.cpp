@@ -230,7 +230,7 @@ public:
     uint16_t sMaxLen;
 };
 
-int FormatFixedString260(BSStaticStringT_260* apBuffer, const char* apFormat, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* apBuffer, const char* apFormat, ...);
 
 namespace SendHUDMessage
 {
@@ -279,11 +279,11 @@ BSEventNotifyControl HUDMessagesModel::ProcessEvent(
 
         if (arEvent.Count > 1)
         {
-            FormatFixedString260(&messageString, "%s (%u) %s", pName, arEvent.Count, pSuffix);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&messageString, "%s (%u) %s", pName, arEvent.Count, pSuffix);
         }
         else
         {
-            FormatFixedString260(&messageString, "%s %s", pName, pSuffix);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&messageString, "%s %s", pName, pSuffix);
         }
 
         const char* pText = messageString.pString ? messageString.pString : "";

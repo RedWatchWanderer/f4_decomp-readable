@@ -8579,7 +8579,7 @@ private:
     GFx::DisplayObjectBase* pDispObj;   // 0x60
 };
 
-// src: reasoned name, the setter of InteractiveObject.mouseEnabled
+// src: PDB 1.10.155 (name), the setter of InteractiveObject.mouseEnabled
 void InteractiveObject::mouseEnabledSet(const Value&, bool value)
 {
     pDispObj->CharToInteractiveObject()->SetMouseEnabled(value);
@@ -16110,7 +16110,7 @@ struct DisplayObjectBase
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual unsigned char vf59(void*);
+    virtual unsigned char GetVisible(void*);
 };
 
 struct Object3
@@ -16121,7 +16121,7 @@ struct Object3
 
 void DisplayObject::visibleGet(Object3* result)
 {
-    result->m0 = pDispObj->vf59(result);
+    result->m0 = pDispObj->GetVisible(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_visibleGet
 

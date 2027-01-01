@@ -479,7 +479,7 @@ public:
     virtual void SetSelectiveUpdateFlags(bool&, bool, bool&);
     virtual void SetAppCulled(bool);
     virtual NiAVObject* GetObjectByName(const BSFixedString&);
-    virtual void SetTreeRenderProperty(NiShadeProperty*);
+    virtual void AttachProperty(NiShadeProperty*);
     virtual void UpdateDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateRigidDownwardPass(NiUpdateData&, unsigned int);
@@ -718,7 +718,7 @@ void BGSDistantTreeBlock::Attach()
             if (shader)
                 shader->SetupGeometry(shape);
             shape->shaderProperty = shader;
-            group.spGeometry->SetTreeRenderProperty(BGSDistantTreeBlock_spSharedAlpha);
+            group.spGeometry->AttachProperty(BGSDistantTreeBlock_spSharedAlpha);
             BGSTerrainManager_spTreeNode->AttachChild(group.spGeometry, true);
 
             foobar.Reset();
@@ -1495,7 +1495,7 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(void* queue);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(void* queue);
 extern void BSResource_Streamer_ScheduleRequest_BGSDistantTreeBlock(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
@@ -1518,7 +1518,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
-    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {

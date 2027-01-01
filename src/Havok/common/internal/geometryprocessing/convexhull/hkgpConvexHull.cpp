@@ -3424,9 +3424,10 @@ hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& req
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkSphere
 
 // @f4 0x14181d260  Havok/common/base/algorithm/sort/hkSort.inl:155
+// src: PDB 1.10.155 name hkAlgorithm::_explicitStackQuickSort.
 // src: PC_PDB_2019 0x14181d260
 
-void __cdecl LocalF4(uint32_t* arr, int count) {
+void __cdecl hkAlgorithm_explicitStackQuickSort_unsigned_int_less_unsigned_int(uint32_t* arr, int count) {
     if (count <= 1) {
         return;
     }
@@ -7338,7 +7339,7 @@ void hkgpAbstractMesh_operator_delete_hkgpConvexHullImpl(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141824f20  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.h:154
@@ -7354,7 +7355,7 @@ void hkgpConvexHull_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpConvexHull_operator_delete
 

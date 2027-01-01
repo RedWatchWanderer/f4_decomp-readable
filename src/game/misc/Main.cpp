@@ -1760,7 +1760,7 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(un
 
 // @f4 0x140d4ce70  bsaudio/bsaudiodefines.h:46
 
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched).
 
 void BSAudioCallbacks::DoNothingPostProcessFunc()
 {

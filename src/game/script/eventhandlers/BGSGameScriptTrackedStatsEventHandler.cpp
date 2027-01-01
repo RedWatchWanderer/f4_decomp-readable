@@ -745,7 +745,7 @@ struct StatsEventList {
 
 void* BSTArray_ConditionalRemove_lambda_ef217828(void* list, void** item, bool flag);
 
-// src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8. Name unknown.
+// src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8.
 void StatsEventList::Unregister(void* aspObject)
 {
     void* local = aspObject;
@@ -771,7 +771,7 @@ struct StatsEventList {
     void DispatchEvents(void* first, int second, void* third);
 };
 
-// src: reasoned; adds an item built from the three values to the +8 list. Name unknown.
+// src: reasoned; adds an item built from the three values to the +8 list.
 void StatsEventList::DispatchEvents(void* aStat, int aValue, void* arVM)
 {
     BSTArray_ConditionalRemove_lambda_1c5c8b85(Objects_pBuffer, Item(aStat, aValue, arVM), true);
@@ -3887,8 +3887,8 @@ BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerInt
 }
 
 // @f4 0x1414795e0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_BSTTuple_BSTSmartPointer_Object_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 

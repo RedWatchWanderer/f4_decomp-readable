@@ -124,7 +124,7 @@ struct ActorMethods {
   void *attributes[6];
   float (*GetHeading)(Actor *);
   void *facing;
-  void (*DrawWeapon)(Actor *, bool);
+  void (*DrawWeaponMagicHands)(Actor *, bool);
 };
 // Movement calls use the state subobject after the reference and magic target.
 struct ActorComponents {
@@ -241,7 +241,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
       if (!inAttack && !bwithinWarnOnlyArea && !inImmediate) {
         ActorPackage *pactorPack = AIProcess_GetActorPackageThatIsRunning(process);
         if (!pactorPack || !TestFlag(pactorPack->iModifiedPackageFlag, 23))
-          Methods(apActor)->DrawWeapon(apActor, false);
+          Methods(apActor)->DrawWeaponMagicHands(apActor, false);
         AIProcess_ClearProcedureHeadTrackTarget(process, apActor, true);
         if (apData->bInterruptMode)
           Actor_EndInterruptPackage(apActor, false);
@@ -255,7 +255,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
           process->pHigh->alertTime = fAIIdleWaitTime.Float();
         process->pHigh->alerted = true;
         if (static_cast<int>(apActor->nWeaponState) < 3)
-          Methods(apActor)->DrawWeapon(apActor, true);
+          Methods(apActor)->DrawWeaponMagicHands(apActor, true);
         if ((!greeting && !waiting) || inImmediate) {
           TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(process);
           const GuardPackageData *pdata = ppack ? TESPackage_GetGuardPackageData(ppack) : 0;

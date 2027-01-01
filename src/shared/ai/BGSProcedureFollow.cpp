@@ -1371,8 +1371,8 @@ extern const char *BSFixedString_QString(const TypeName *);
 struct IAIWorldLocation {
   struct Methods {
     void (*baseMethods[23])();
-    const TypeName *(*type)(IAIWorldLocation *);
-    void (*save)(IAIWorldLocation *, BGSSaveFormBuffer *);
+    const TypeName *(*QType)(IAIWorldLocation *);
+    void (*SaveGame)(IAIWorldLocation *, BGSSaveFormBuffer *);
   } *methods;
 };
 struct ProcedureState {
@@ -1415,8 +1415,8 @@ struct PathingRequest {
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[12];
-    void (*writePath)(PathingStreamSaveGame *, PathingRequest **);
-    void (*writeLocation)(PathingStreamSaveGame *, const void *);
+    void (*DoWritePathingRequest)(PathingStreamSaveGame *, PathingRequest **);
+    void (*DoWritePathingSolution)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveFormBuffer *apSaveGameBuffer;
 };
@@ -1451,19 +1451,19 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenFollowerAtLocation, sizeof(bhasEndWhenFollowerAtLocation));
   if (bhasEndWhenFollowerAtLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenFollowerAtLocation->methods->type(pEndWhenFollowerAtLocation)), false);
-    pEndWhenFollowerAtLocation->methods->save(pEndWhenFollowerAtLocation, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenFollowerAtLocation->methods->QType(pEndWhenFollowerAtLocation)), false);
+    pEndWhenFollowerAtLocation->methods->SaveGame(pEndWhenFollowerAtLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenLeaderAtLocation, sizeof(bhasEndWhenLeaderAtLocation));
   if (bhasEndWhenLeaderAtLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderAtLocation->methods->type(pEndWhenLeaderAtLocation)), false);
-    pEndWhenLeaderAtLocation->methods->save(pEndWhenLeaderAtLocation, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderAtLocation->methods->QType(pEndWhenLeaderAtLocation)), false);
+    pEndWhenLeaderAtLocation->methods->SaveGame(pEndWhenLeaderAtLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenLeaderLeavesLocation, sizeof(bhasEndWhenLeaderLeavesLocation));
   if (bhasEndWhenLeaderLeavesLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderLeavesLocation->methods->type(pEndWhenLeaderLeavesLocation)),
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderLeavesLocation->methods->QType(pEndWhenLeaderLeavesLocation)),
                   false);
-    pEndWhenLeaderLeavesLocation->methods->save(pEndWhenLeaderLeavesLocation, apSaveGameBuffer);
+    pEndWhenLeaderLeavesLocation->methods->SaveGame(pEndWhenLeaderLeavesLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&fPursueTimer, sizeof(fPursueTimer));
   apSaveGameBuffer->SaveData(&fFollowRadiusMin, sizeof(fFollowRadiusMin));
@@ -1473,7 +1473,7 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   PathingRequest *sprequest = spRequest;
   if (sprequest)
     _InterlockedIncrement(&sprequest->uiRefCount);
-  stream.methods->writePath(&stream, &sprequest);
+  stream.methods->DoWritePathingRequest(&stream, &sprequest);
   apSaveGameBuffer->SaveData(&flags[0], sizeof(flags[0]));
   apSaveGameBuffer->SaveData(&flags[1], sizeof(flags[1]));
   apSaveGameBuffer->SaveData(&flags[2], sizeof(flags[2]));
@@ -1482,9 +1482,9 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   PathingRequest *previous = spTargetNotFollowingPathRequest;
   if (previous)
     _InterlockedIncrement(&previous->uiRefCount);
-  stream.methods->writePath(&stream, &previous);
+  stream.methods->DoWritePathingRequest(&stream, &previous);
   PathingRequest::release(previous);
-  stream.methods->writeLocation(&stream, &savedLocation);
+  stream.methods->DoWritePathingSolution(&stream, &savedLocation);
   apSaveGameBuffer->SaveData(&SpliceParameter, sizeof(SpliceParameter));
   apSaveGameBuffer->SaveData(&flags[5], sizeof(flags[5]));
   PathingRequest::release(sprequest);
@@ -2239,7 +2239,7 @@ __forceinline IProcedure* DF700Make(BSTFactoryManager* registry, const DF700Name
     return object;
 }
 
-// src: reasoned name (touches two registered types; the real name is not known yet).
+// src: PDB 1.10.155 (name) (touches two registered types).
 // Makes and at once deletes one object of each of the two registered types.
 void UnitTestBGSProcedureFollow()
 {
@@ -3393,8 +3393,8 @@ bool BGSProcedureFollow::GetAllowPreferredSpeed()
 }   // namespace ns_BGSProcedureFollow_GetAllowPreferredSpeed
 
 // @f4 0x1406e0870  bscore/BSTArray.inl:481
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAt0Stride18(const uint64_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry in the referenced array.
+const uint64_t* BSTArray_CombatMember_BSTArrayHeapAllocator_GetAt(const uint64_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 3;
 }
 
@@ -3849,14 +3849,14 @@ struct BSPathingStreamRead {
     virtual void s11();
     virtual void s12();
     virtual void s13();
-    virtual void s14();
+    virtual void DoReadPathingSolution();
 };
 
 
 void BSPathingStream_Trait_Read_BSPathingSolution(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s14();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingSolution();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingSolution
@@ -3897,14 +3897,14 @@ struct BSPathingStreamWrite {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13();
+    virtual void DoWritePathingSolution();
 };
 
 
 void BSPathingStream_Trait_Write_BSPathingSolution(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->s13();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWritePathingSolution();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingSolution

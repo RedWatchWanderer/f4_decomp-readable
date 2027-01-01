@@ -921,7 +921,7 @@ Placement CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContex
 
 // @f4 0x1411d8120  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUsePotion {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;

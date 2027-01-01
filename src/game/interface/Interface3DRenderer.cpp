@@ -505,7 +505,7 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 
 // @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiAVObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
@@ -913,7 +913,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenWidth;  // the value used when the selector is set
 extern uint32_t uPipboyTargetWidth_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetWidth() const
 {
     return omsize == 0 ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth;
@@ -932,7 +932,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenHeight;  // the value used when the selector is set
 extern uint32_t uPipboyTargetHeight_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetHeight() const
 {
     return omsize == 0 ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight;
@@ -953,7 +953,7 @@ struct Renderer {
 
 void BSFixedString_operator_shl(void* string, const void* text);  // assigns the string
 
-// src: reasoned name. Stores the id and assigns both strings.
+// src: PDB 1.10.155 (name). Stores the id and assigns both strings.
 void Renderer::Offscreen_SetDisplayMode(uint32_t aeMode, const void* apScreenGeomName, const void* apScreenMaterialName)
 {
     this->screenmode = aeMode;
@@ -1101,7 +1101,7 @@ struct NiRefObject
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -1137,7 +1137,7 @@ void Renderer::Offscreen_ClearLights()
                     Object5* value7 = cur->m0;
                     if (0 == _InterlockedDecrement((long*)&cur->m0->m8))
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
                 cur2 = cur2 - 1;
@@ -3610,7 +3610,7 @@ struct NiNode
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual Object2* vf6(NiNode*);
+    virtual Object2* IsFadeNode(NiNode*);
     uint8_t pad8[0x100];
     unsigned __int64 m_uFlags;
 };
@@ -3630,7 +3630,7 @@ int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, NiNode* apNo
     unsigned __int64 mask = apNode->m_uFlags >> 0xe;
     if (((uint8_t)mask & 1) != 0)
     {
-        Object2* result = apNode->vf6(apNode);
+        Object2* result = apNode->IsFadeNode(apNode);
         if (result != 0)
         {
             result->m1a0 = 0x3f800000;
@@ -5311,8 +5311,8 @@ void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, voi
 }
 
 // @f4 0x140aec560  gamebryo/corelibs/nimain/NiCamera.inl:90
-// src: REASONED copies the observed fields in order.
-void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* kPort) {
+// src: PDB 1.10.155 name NiCamera::SetViewPort; description (ours): copies the observed fields in order.
+void NiCamera_SetViewPort(uint32_t* dest, const uint32_t* kPort) {
     dest[97] = kPort[0];
     dest[98] = kPort[1];
     dest[99] = kPort[2];

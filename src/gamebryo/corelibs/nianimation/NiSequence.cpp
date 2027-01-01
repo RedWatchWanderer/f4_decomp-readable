@@ -14,30 +14,12 @@
 #include "types/NiTextKeyExtraData.h"
 #include "types/NiTransformController.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
 namespace ns_NiSequence_LoadBinary {
 // Layouts from the 1.10.155 PDB (src: PDB 1.10.155).
 struct NiStream;
-
-struct NiBinaryStream
-{
-    virtual ~NiBinaryStream();
-    virtual bool GetIsLittleEndian() const;
-    virtual void SetIsLittleEndian(bool bLittleEndian);
-    virtual void Seek(__int64 iOffset);
-    virtual __int64 GetPosition();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes);
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes);
-
-    unsigned __int64 m_uiAbsoluteCurrentPos; // 0x08
-    unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiTPrimitiveArrayCharPtr
 {
@@ -137,6 +119,11 @@ void NiObject_LinkObject();
 __int64 NiStream_GetObjectFromLinkID(__int64);
 __int64 NiTArray_SetSize_NiTransformController(__int64, int);
 void atexit_atonexit(__int64);
+
+struct NiObject {
+    virtual void Unk00();
+    virtual __int64 DeleteThis();
+};
 
 void NiSequence_LinkObject(__int64 self, __int64 kStream)
 {
@@ -268,7 +255,7 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
                 if (t43 == (int)0) {
                     v1122 = (__int64)(*(__int64*)((char*)(v1087)));
                     v1123 = (__int64)(v1087);
-                    v1060 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1122) + 8)))((__int64)(v1123));
+                    v1060 = (__int64)reinterpret_cast<NiObject*>(v1123)->DeleteThis();
                 }
             }
             ui = (unsigned int)(ui + (unsigned int)1);
@@ -743,7 +730,7 @@ OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

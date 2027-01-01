@@ -2961,7 +2961,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" uint8_t TaskQueueInterface_bActive;
 extern "C" uint32_t TaskQueueInterface_ThreadID;
 
-// The event dispatch lock.  src: reasoned name
+// The event dispatch lock.  src: PDB 1.10.155 (name)
 struct BSSpinLock
 {
     uint32_t OwningThread;   // 0x00
@@ -3002,7 +3002,7 @@ struct DispatchEvent
 struct DispatchVtbl
 {
     void* m_pSlot0;
-    bool (*m_pfnDispatch)(void* self, DispatchEvent* event);
+    bool (*Push)(void* self, DispatchEvent* event);
 };
 
 struct BSPackedTaskQueue
@@ -3017,7 +3017,7 @@ struct TaskQueueInterface
     void QueueUpdate3D(TESObjectREFR* object, uint32_t argument);
 };
 
-// src: reasoned name — raises the object's event, dispatching it under the lock.
+// src: PDB 1.10.155 (name) — raises the object's event, dispatching it under the lock.
 void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
 {
     if (!apRef)
@@ -3039,7 +3039,7 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
         {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
-            bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
+            bool handled = pActiveQueue->m_pVtable->Push(pActiveQueue, &task);
 
             uint32_t count = ActiveQueueLock.uiLockCount;
             uint32_t next = count - 1;
@@ -3268,7 +3268,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* arActor
 
 // @f4 0x140d5bd90  game/misc/TaskQueueInterface.cpp:1317
 namespace ns_TaskQueueInterface_QueueActorTriggerPain {
-// TaskQueueInterface_QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
+// TaskQueueInterface::QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
 // owning thread; otherwise take the global lock and let the sink decide whether
 // the slow path is still required.  // src: reasoned name
 
@@ -5530,7 +5530,7 @@ struct MessageTarget {
     void* receiver; // +0x10
 };
 
-// A reference-counted engine object carried by a message.  src: reasoned name
+// A reference-counted engine object carried by a message.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     uint8_t pad00[0x28];
     volatile long m_uiRefCount; // +0x28
@@ -5564,6 +5564,11 @@ extern "C" __declspec(dllimport) uint32_t GetCurrentThreadId();
 
 typedef bool (*ReceiveFn)(void* receiver, void* message);
 
+struct BSPackedTaskQueue {
+    virtual void Unk00();
+    virtual bool Push(void*);
+};
+
 // Hands a reference to the receiver on the owning thread, or processes it here
 // when the queue is off or the caller already is the owning thread.
 // src: reasoned name
@@ -5581,7 +5586,7 @@ void SendReference(void* holder, TESObjectREFR* arRef)
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
             void* receiver = ((MessageTarget*)holder)->receiver;
-            bool handled = ((ReceiveFn)(*(void***)receiver)[1])(receiver, &task);
+            bool handled = reinterpret_cast<BSPackedTaskQueue*>(receiver)->Push(&task);
 
             uint32_t count = ActiveQueueLock.lockCount;
             uint32_t remaining = count - 1;
@@ -5725,7 +5730,7 @@ struct TaskQueueInterface
     void QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* value, TESBoundObject* payload);
 };
 
-// src: reasoned name — posts the value and payload to the sink, or queues them.
+// src: PDB 1.10.155 (name) — posts the value and payload to the sink, or queues them.
 void TaskQueueInterface::QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* ahOwner, TESBoundObject* apObject)
 {
     if (!apObject)
@@ -6335,7 +6340,7 @@ struct ObjectVTable {
     void* pad000[0xa0 / 8];
     void* (*acquire)(NiAVObject*);          // +0xa0
     void* pad0a8[(0x168 - 0xa8) / 8];
-    void (*setActive)(NiAVObject*, bool);   // +0x168
+    void (*SetAppCulled)(NiAVObject*, bool);   // +0x168
 };
 
 struct NiAVObject {
@@ -6347,7 +6352,7 @@ struct NiAVObject {
 int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
 {
     if (apObj->vtable->acquire(apObj) != NULL)
-        apObj->vtable->setActive(apObj, true);
+        apObj->vtable->SetAppCulled(apObj, true);
 
     return BSVisit::Continue;
 }
@@ -7520,7 +7525,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetCollisionActive(bool active);  // 0x168
+    virtual void SetAppCulled(bool active);  // 0x168
 };
 
 // Array of child objects: data, capacity, count.
@@ -7585,7 +7590,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
     int result = 0;
     if (apAVObject) {
         if (apAVObject->GetCollisionObject())
-            apAVObject->SetCollisionActive(false);
+            apAVObject->SetAppCulled(false);
         NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->children.GetSize();
@@ -7851,7 +7856,7 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7872,7 +7877,7 @@ RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8278,7 +8283,7 @@ namespace ns_BSPackedTaskQueue_Process {
 // The object's virtual table; slot 4 is the buffer predicate.  src: reasoned name
 struct ObjectVTable {
     void* m_pad000[4];
-    bool (*m_pMethod4)(void* self, void* buf);   // +0x20
+    bool (*TryPop)(void* self, void* buf);   // +0x20
 };
 
 // The object.  src: reasoned name
@@ -8289,7 +8294,7 @@ struct BSPackedTaskQueue {
     bool Process();
 };
 
-// Drains the buffer until the predicate returns false.  src: reasoned name
+// Drains the buffer until the predicate returns false.  src: PDB 1.10.155 (name)
 bool BSPackedTaskQueue::Process()
 {
     uint8_t task[0x80];
@@ -8298,7 +8303,7 @@ bool BSPackedTaskQueue::Process()
     bool more = true;
     while (more)
     {
-        more = m_pVTable->m_pMethod4(this, task);
+        more = m_pVTable->TryPop(this, task);
         if (more)
             pUnpackFunc(task);
     }

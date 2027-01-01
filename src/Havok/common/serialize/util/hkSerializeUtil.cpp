@@ -44,7 +44,7 @@ struct LoadOptions {
     void* getClassNameRegistry() const;
 };
 
-// src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null. Name unknown.
+// src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null.
 void*LoadOptions::getClassNameRegistry() const
 {
     void* value = m_classNameReg;
@@ -78,7 +78,7 @@ struct LoadOptions {
     void* getTypeInfoRegistry() const;
 };
 
-// src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null. Name unknown.
+// src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null.
 void*LoadOptions::getTypeInfoRegistry() const
 {
     void* value = m_typeInfoReg;
@@ -1510,7 +1510,7 @@ struct AllocatorVtable {
     void* reserved1;
     void* reserved2;
     void* reserved3;
-    void (*Release)(void* allocator, void* block, uint32_t byteCount);
+    void (*bufFree)(void* allocator, void* block, uint32_t byteCount);
 };
 
 struct GlobalAllocator {
@@ -1539,7 +1539,7 @@ void hkBinaryTagfile_Header_dtor(Header* self)
     self->m_truePredicates_m_size = 0;
 
     if (static_cast<int32_t>(storedCapacity) >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->Release(&hkContainerHeapAllocator_s_alloc, self->m_truePredicates_m_data, (storedCapacity & 0x3fffffffu) * 2u);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, self->m_truePredicates_m_data, (storedCapacity & 0x3fffffffu) * 2u);
     }
 
     self->m_truePredicates_m_data = nullptr;
@@ -2392,7 +2392,7 @@ struct hkContentPredicate {
     void* applyPredicate(const Vector4* value) const;
 };
 
-// src: reasoned; calls the stored callback with a local copy of the value. Name unknown.
+// src: reasoned; calls the stored callback with a local copy of the value.
 void* hkContentPredicate::applyPredicate(const Vector4* value) const
 {
     __m128 copy = _mm_loadu_ps(&value->x);

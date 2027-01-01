@@ -59,7 +59,7 @@ template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140e8af70  bscore/bstarrayalg.h:315
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name IsInObjectArena; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -99,8 +99,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value,
+// description (ours): (true when an element equal to *value is in the array)
+bool IsInObjectArena_SubgraphIdentifier_ArrayEqualFunctor_SubgraphIdentifier(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<SubgraphIdentifier,SubgraphIdentifier>& arFunctor)
 {
     SegmentIterator it = array->Begin();
@@ -251,9 +251,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -275,13 +275,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* c
     int econtrol = 0;
     if (node) {
         Node* pcolObj = node->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = node->vtable->getOwner(node);
+            Node* pnode = node->vtable->IsNode(node);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1390,7 +1390,7 @@ namespace ns_NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1411,7 +1411,7 @@ NiPointer_BSCloneReserver* NiPointer_BSCloneReserver_operator_assign_AIProcess_M
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1427,7 +1427,7 @@ namespace ns_NiPointer_EquippedWeaponData_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1448,7 +1448,7 @@ NiPointer_EquippedWeaponData* NiPointer_EquippedWeaponData_operator_assign(NiPoi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1468,7 +1468,7 @@ OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1481,7 +1481,7 @@ namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHi
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1502,7 +1502,7 @@ NiPointer_bhkCharacterController* NiPointer_bhkCharacterController_operator_assi
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

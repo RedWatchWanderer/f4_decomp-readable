@@ -668,9 +668,9 @@ struct BSShaderAccumulator;
 
 struct PreviewDispatch {
     void (*otherMethods[40])();
-    void (*setObject)(BSShaderAccumulator*, PreviewObject*);
+    void (*StartAccumulating)(BSShaderAccumulator*, PreviewObject*);
     void (*windowMethods[5])();
-    void (*refresh)(BSShaderAccumulator*);
+    void (*FinishAccumulatingPreResolveDepth)(BSShaderAccumulator*);
 };
 
 struct BSShaderAccumulator {
@@ -689,8 +689,8 @@ void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* apCamera, BSShaderAc
         BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, abAddTemporalAAJitter, 0.0f, 1.0f);
         BSShaderManager_spCamera = apCamera;
         BSShaderManager_SetCurrentAccumulator(apAccumulator);
-        apAccumulator->dispatch->setObject(apAccumulator, apCamera);
-        apAccumulator->dispatch->refresh(apAccumulator);
+        apAccumulator->dispatch->StartAccumulating(apAccumulator, apCamera);
+        apAccumulator->dispatch->FinishAccumulatingPreResolveDepth(apAccumulator);
     }
 }
 }   // namespace ns_BSShaderUtil_RenderScenePreResolveDepth
@@ -1125,7 +1125,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
     void* destructor;
-    void (*deleteThis)(NiProperty*);
+    void (*DeleteThis)(NiProperty*);
     void* inherited[40];
     void (*attach)(NiProperty*, BSTriShape*);
 };
@@ -1157,7 +1157,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
 struct BSTriShapeMethods {
     void* inherited[42];
-    void (*attach)(BSTriShape*, NiProperty*);
+    void (*AttachProperty)(BSTriShape*, NiProperty*);
 };
 struct BSTriShape {
     const BSTriShapeMethods* methods;
@@ -1282,7 +1282,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     alpha->flags.flags |= 1;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, alpha);
+    ptrishape->methods->AttachProperty(ptrishape, alpha);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
@@ -1293,7 +1293,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
         ptrishape->spProperties[1] = property;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
+        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->DeleteThis(old);
     }
     return ptrishape;
 }
@@ -1318,7 +1318,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
     void* destructor;
-    void (*deleteThis)(NiProperty*);
+    void (*DeleteThis)(NiProperty*);
     void* inherited[40];
     void (*attach)(NiProperty*, BSTriShape*);
 };
@@ -1350,7 +1350,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
 struct BSTriShapeMethods {
     void* inherited[42];
-    void (*attach)(BSTriShape*, NiProperty*);
+    void (*AttachProperty)(BSTriShape*, NiProperty*);
 };
 struct BSTriShape {
     const BSTriShapeMethods* methods;
@@ -1397,7 +1397,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     palph->flags.flags |= 1;
     palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
     palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
-    ptrishape->methods->attach(ptrishape, palph);
+    ptrishape->methods->AttachProperty(ptrishape, palph);
     void* storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
@@ -1409,7 +1409,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
         ptrishape->spProperties[1] = property;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
+        if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->DeleteThis(old);
     }
     return ptrishape;
 }
@@ -1434,7 +1434,7 @@ struct BSTriShape;
 struct NiProperty;
 struct NiPropertyMethods {
   void *destructor;
-  void (*deleteThis)(NiProperty *);
+  void (*DeleteThis)(NiProperty *);
   void *inherited[40];
   void (*attach)(NiProperty *, BSTriShape *);
 };
@@ -1466,7 +1466,7 @@ extern void BSShaderProperty_SetFlag(BSEffectShaderProperty *, unsigned, bool);
 
 struct BSTriShapeMethods {
   void *inherited[42];
-  void (*attach)(BSTriShape *, NiProperty *);
+  void (*AttachProperty)(BSTriShape *, NiProperty *);
 };
 class BSGeometry {};
 struct BSTriShape : BSGeometry {
@@ -1509,7 +1509,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   palph->flags.flags |= 1;
   palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
   palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
-  ptrishape->methods->attach(ptrishape, palph);
+  ptrishape->methods->AttachProperty(ptrishape, palph);
   void *storage = MemoryManager_Allocate(meshHeap(), 0x88, 0, false);
   BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
   BSShaderProperty_SetFlag(property, 3, true);
@@ -1525,7 +1525,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
     if (old) {
       long remaining = _InterlockedDecrement(&old->refCount);
       if (!remaining)
-        old->methods->deleteThis(old);
+        old->methods->DeleteThis(old);
     }
   }
   return ptrishape;
@@ -4995,7 +4995,7 @@ struct NiAVObject;
 
 struct NiAVObjectVtbl {
     uint8_t pad00[0x40];
-    NiAVObject* (*GetParent)(NiAVObject* object);
+    NiAVObject* (*IsGeometry)(NiAVObject* object);
 };
 
 struct NiAVObject {
@@ -5017,7 +5017,7 @@ public:
 // src: PC_PDB_2019 0x142824490
 BSVisit::BSVisitControl DoSetAlphaTestRef::operator()(NiAVObject* apAVObject)
 {
-    NiAVObject* pgeom = apAVObject->vtable->GetParent(apAVObject);
+    NiAVObject* pgeom = apAVObject->vtable->IsGeometry(apAVObject);
     if (pgeom) {
         NiAVObject* pprop = *(NiAVObject**)((uint8_t*)pgeom + 0x130);
         if (pprop && fpGeometryTest(pgeom) && (!BlendedGeomOnly || (*(uint16_t*)((uint8_t*)pprop + 0x28) & 1))) {

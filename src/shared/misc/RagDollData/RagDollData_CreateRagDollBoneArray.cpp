@@ -26,7 +26,7 @@ inline void* operator new[](size_t size)
 struct NiNodeVTable
 {
     void* reserved[4];
-    NiNode* (*IsNode_2)(NiAVObject* object);
+    NiNode* (*IsNode)(NiAVObject* object);
 };
 
 struct NiAVObject
@@ -73,7 +73,7 @@ void RagDollData::CreateRagDollBoneArray(TESObjectREFR* apRef) // src: PC_PDB_20
     NiAVObject* pav = apRef->vtable->Get3D(apRef);
     NiNode* pnode;
     if (pav != nullptr)
-        pnode = pav->vtable->IsNode_2(pav);
+        pnode = pav->vtable->IsNode(pav);
     else
         pnode = nullptr;
 

@@ -428,7 +428,7 @@ public:
     virtual void unknown080();
     virtual void unknown088(int count, uint32_t* values);
     virtual void unknown090();
-    virtual void unknown098(void* source, uint32_t* values);
+    virtual void GetGraphVariableImpl(void* source, uint32_t* values);
 };
 
 struct Actor
@@ -439,7 +439,7 @@ struct Actor
 
 void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
-    arActorC->object.unknown098(FixedStrings_strDirection, target);
+    arActorC->object.GetGraphVariableImpl(FixedStrings_strDirection, target);
     arActorC->object.unknown088(2, target + 1);
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_Reset
@@ -590,7 +590,7 @@ public:
     virtual void unknown080();
     virtual void unknown088(int count, uint32_t* values);
     virtual void unknown090();
-    virtual void unknown098(void* source, uint32_t* values);
+    virtual void GetGraphVariableImpl(void* source, uint32_t* values);
 };
 
 struct Actor
@@ -601,7 +601,7 @@ struct Actor
 
 void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 {
-    arActorC->object.unknown098(FixedStrings_strDirection, target);
+    arActorC->object.GetGraphVariableImpl(FixedStrings_strDirection, target);
     arActorC->object.unknown088(2, target + 1);
 }
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_Reset

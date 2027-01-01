@@ -2444,7 +2444,7 @@ struct GlobalLocations
 };
 
 // Runs every handler in the list under the lock until one reports failure.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 int32_t GlobalLocations::Traverse(void* apPath)
 {
     Guard guard;
@@ -3805,7 +3805,7 @@ struct LocationVftable
 {
     void* entry0;
     void* entry1;
-    void (*entry10)(void);
+    void (*DoUnmount)(void);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3836,7 +3836,7 @@ namespace BSResource
 
             if (this->state != 0)
             {
-                this->vftable->entry10();
+                this->vftable->DoUnmount();
             }
 
             if ((flags & 1) != 0)
@@ -4212,7 +4212,7 @@ struct DevNull {
 
 void* BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* dst, const void* src);
 
-// Copies the selected stream pointer into the destination slot and reports the object.  src: reasoned name
+// Copies the selected stream pointer into the destination slot and reports the object.  src: PDB 1.10.155 (name)
 int DevNull::DoCreateStream(void* unused, SmartPtr* arpResult, DevNull** arpLocation, bool abWriteable)
 {
     SmartPtr* src = abWriteable ? &stream20 : &stream18;
@@ -4694,7 +4694,7 @@ public:
 };
 
 // Looks a key up under the table's lock and reports the stored value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool ExtensionToDB::GetDB(unsigned int auiExt, void** arpDB)
 {
     LockGuard guard(lock);

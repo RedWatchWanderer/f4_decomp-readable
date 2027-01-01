@@ -739,7 +739,7 @@ void PartOwnerF8::HUDFloatingQuestMarkers_dtor()
 // @f4 0x140a37e70
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_dtor {
 // HUDFloatingQuestMarkers_QuestMarker_dtor: runs BSFixedStringCS_dtor on its part at +0xE8, then BSGFxShaderFXTarget_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedStringCS {
     uint64_t pData;  // 00
 

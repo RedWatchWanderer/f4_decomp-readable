@@ -14,7 +14,7 @@ struct Holder {
 // Reports entry 52 as "Hazard".  src: STRING "Hazard"
 void GameScript_BindBGSHazardTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(52, "Hazard");
+    holder->pPtr->RegisterObjectType(52, "Hazard");
 }
 
 // @f4 0x142ad6b00  bsscript/bsscriptconstants.h:46

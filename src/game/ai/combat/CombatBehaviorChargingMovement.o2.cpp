@@ -3447,7 +3447,7 @@ OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChar
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3600,7 +3600,7 @@ OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(O
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3685,7 +3685,7 @@ OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorCh
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -10494,7 +10494,7 @@ struct CombatPathingRequest {
 
 bool CombatPathingSearchArea_CheckLocation_float(RangeChild* child, float value, float radius);  // the child's test
 
-// src: reasoned name (one instance of a template). The child's test with the owner's radius; true without a child.
+// src: PDB 1.10.155 (name) (one instance of a template). The child's test with the owner's radius; true without a child.
 bool CombatPathingRequest::CheckLocation(float arLocation)
 {
     if (spSearchArea && !CombatPathingSearchArea_CheckLocation_float(spSearchArea, arLocation, ActorAttributes_fRadius)) {
@@ -10612,7 +10612,7 @@ struct CombatPathingRequest {
 
 bool CombatPathingSearchArea_CheckPreferredLocation(RangeChild* child, float value, float radius);  // the child's test
 
-// src: reasoned name (one instance of a template). The child's test with the owner's radius; false without a child.
+// src: PDB 1.10.155 (name) (one instance of a template). The child's test with the owner's radius; false without a child.
 bool CombatPathingRequest::CheckLocationPreferred(float arLocation)
 {
     if (spSearchArea && CombatPathingSearchArea_CheckPreferredLocation(spSearchArea, arLocation, ActorAttributes_fRadius)) {
@@ -11820,10 +11820,11 @@ void BSTScatterTableKernel_ConstructEntry_CombatObjectBase(BSTScatterTableEntry*
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatObjectBase
 
 // @f4 0x14086cf50  bscore/BSTScatterTable.h:209
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConstructEntry.
 // name: placement copy
 
-// src: reasoned name (null-checked copy of a small value struct into a destination)
-void ConstructIdFlagsRecord(void* apEntry, void* apNext, const uint32_t* aKey, const uint8_t* aValue)
+// description (ours): (null-checked copy of a small value struct into a destination)
+void BSTScatterTableKernel_unsigned_int_BSTTuple_unsigned_char_ConstructEntry(void* apEntry, void* apNext, const uint32_t* aKey, const uint8_t* aValue)
 {
     if (apEntry) {
         *static_cast<uint32_t*>(apEntry) = *aKey;

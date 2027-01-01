@@ -459,10 +459,11 @@ void StimpakEffect_Finish_Object::StimpakEffect_Finish()
 }
 
 // @f4 0x140c84cd0  game/magic/StimpakEffect.cpp:48
+// src: PDB 1.10.155 name StimpakEffect::GetAdditionalActorValue.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlotD8() {
+uint64_t StimpakEffect_GetAdditionalActorValue() {
     return BSTSingletonImplicit_ActorValue_QInstance()[27];
 }
 

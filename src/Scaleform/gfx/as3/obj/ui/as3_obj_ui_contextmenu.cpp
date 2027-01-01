@@ -3452,7 +3452,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*otherOperations[12])();
-    void (*free)(ScaleformHeap* heap, void* storage);
+    void (*Free)(ScaleformHeap* heap, void* storage);
 };
 
 struct ScaleformHeap
@@ -3469,7 +3469,7 @@ ResourceNode* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_scalar_deleting_dtor(Re
     if (flags & 1)
     {
         ScaleformHeap* heap = Scaleform_Memory_pGlobalHeap;
-        heap->dispatch->free(heap, node);
+        heap->dispatch->Free(heap, node);
     }
     return node;
 }
@@ -4515,7 +4515,7 @@ extern "C" void Scaleform_RefCountImpl_Release(void* object);
 extern "C" void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning(void* object, const char* name);
 
 // Reports an unavailable watched object, or records the failure when no handler
-// is installed.  src: reasoned name
+// is installed.  src: PDB 1.10.155 (name)
 void Mouse::show()
 {
     OwnerC* c = (OwnerC*)((OwnerB*)((OwnerA*)pTraits)->ownerB)->ownerC;

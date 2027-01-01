@@ -135,7 +135,7 @@ struct Actor;
 
 struct RadiusOwnerObjectVtbl {
     void* earlierSlots[0x91];
-    ScaledRadiusSource* (*GetRadiusSource)(Actor* object);
+    ScaledRadiusSource* (*GetVisualsRace)(Actor* object);
 };
 
 struct Actor {
@@ -154,12 +154,12 @@ extern const float fDefaultAngleTolerance_uValue_str;
 void ActorMover_SetLookAtTarget_NiPoint3_2(ActorMover* query, void* target, float radius, float radiusCopy, float minValue, float maxValue);
 
 // Replaces the default radius with the owner's scaled one, then runs the query
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ActorMover::SetLookAtTarget(void* arPoint, float afTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
     if (afTolerance == 1.17549435e-38f) {
-        if (pActor->vtbl->GetRadiusSource(pActor)) {
-            afTolerance = DEG_TO_RAD_ActorMover * pActor->vtbl->GetRadiusSource(pActor)->baseRadius;
+        if (pActor->vtbl->GetVisualsRace(pActor)) {
+            afTolerance = DEG_TO_RAD_ActorMover * pActor->vtbl->GetVisualsRace(pActor)->baseRadius;
         } else {
             afTolerance = fDefaultAngleTolerance_uValue_str;
         }

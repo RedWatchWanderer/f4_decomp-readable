@@ -97,10 +97,11 @@ bool BGSCharacterTint_CheckTypes(unsigned int left, unsigned int right)
 }
 
 // @f4 0x1402a4590  shared/tesforms/character/BGSCharacterTint.cpp:62
+// src: PDB 1.10.155 name BGSCharacterTint::GetSlotName.
 extern const char* const BGSCharacterTint_ppSlotNamesA[26];
 
 // src: the tint category table includes Forehead mask, Lip color and Eyeliner.
-const char* GetFaceTintCategoryName(int aSlot)
+const char* BGSCharacterTint_GetSlotName(int aSlot)
 {
     return aSlot < 26 ? BGSCharacterTint_ppSlotNamesA[aSlot] : 0;
 }
@@ -1980,8 +1981,8 @@ namespace BSStreamer
 
         void* BufferA;
         void* unk08;
-        mutable const uint8_t* pLoc; // src: reasoned name
-        uint16_t usVersion;               // src: reasoned name
+        mutable const uint8_t* pLoc; // src: PDB 1.10.155 (name)
+        uint16_t usVersion;               // src: PDB 1.10.155 (name)
     };
 }
 
@@ -2000,10 +2001,10 @@ namespace BGSCharacterTint
                 // src: PC_PDB_2019 0x1402a62b0
                 void LoadFrom(const BSStreamer::ScrapStreamer& stream);
 
-                uint64_t pColor;      // src: reasoned name
-                float fValue;         // src: reasoned name
-                uint32_t eBlendOp;    // src: reasoned name
-                uint16_t usSwatchID;      // src: reasoned name
+                uint64_t pColor;      // src: PDB 1.10.155 (name)
+                float fValue;         // src: PDB 1.10.155 (name)
+                uint32_t eBlendOp;    // src: PDB 1.10.155 (name)
+                uint16_t usSwatchID;      // src: PDB 1.10.155 (name)
             };
         };
     }
@@ -3577,7 +3578,7 @@ struct ColorArray : BSTArrayHeapAllocator, BSTArrayBase
 
 struct FileHolder
 {
-    TESFile* file;
+    TESForm* form;
 };
 
 struct Palette
@@ -3602,7 +3603,7 @@ struct ResolveContext
     Palette* __this;
 };
 
-void* TESForm_GetFile(TESFile* file, int32_t index);
+void* TESForm_GetFile(TESForm* form, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formID, void* fileInfo);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -3617,11 +3618,11 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
         formID = entryID;
         if (entryID != 0)
         {
-            TESFile* file = aFunctor->apOwnerForm->file;
+            TESForm* form = aFunctor->apOwnerForm->form;
             formID = entryID;
-            if (!file)
+            if (!form)
                 goto next;
-            TESForm_AddCompileIndex(&formID, TESForm_GetFile(file, -1));
+            TESForm_AddCompileIndex(&formID, TESForm_GetFile(form, -1));
             it.entry->form = dynamic_cast<BGSColorForm*>(TESForm_GetFormByNumericID(formID));
             if (it.entry->form)
                 goto next;
@@ -6808,8 +6809,8 @@ Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 }   // namespace ns_BSTArray_RemoveAt_BGSCharacterTint
 
 // @f4 0x1402ab2b0  shared/tesforms/character/BGSCharacterTint.h:65
-// src: REASONED from the item movement and count update.
-void EraseArrayElements(uint8_t* fields, uint32_t first) {
+// src: PDB 1.10.155 name BGSCharacterTint::Entries::RemoveAt; description (ours): from the item movement and count update.
+void BGSCharacterTint_Entries_RemoveAt(uint8_t* fields, uint32_t first) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);

@@ -926,7 +926,7 @@ ScrapUInt32Array* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSProcedureP
 namespace ns_ActionOutput_ctor {
 extern "C" void BSFixedString_ctor(void *obj);
 
-// src: reasoned name - constructs the two leading sub-objects and zeroes the trailing count/pointer fields.
+// src: PDB 1.10.155 (name) - constructs the two leading sub-objects and zeroes the trailing count/pointer fields.
 struct ActionOutput
 {
     void *AnimEvent;

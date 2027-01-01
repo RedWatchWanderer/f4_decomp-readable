@@ -888,7 +888,7 @@ public:
     Stack* pStackData;      // 08
 };
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 
 class PipboyInventoryData
 {
@@ -1062,7 +1062,7 @@ struct CollectDamageInfo
     explicit CollectDamageInfo(BSScrapArray<BSTTuple<unsigned int, float> >& arInfo) : rInfo(arInfo) {}
     void operator()(const BGSInventoryItem& arItem) const
     {
-        if (HasIndexedStackActivity(&arItem, 0))
+        if (BGSInventoryItem_IsEquipped(&arItem, 0))
         {
             const BGSInventoryItem::Stack* pStack = arItem.GetStackAt(arItem.GetEquippedStackID());
             const PipboyInventoryData::ITEM_ICON_ID eIcon = PipboyInventoryData::GetItemIconID(arItem.pObject, pStack);
@@ -1406,7 +1406,7 @@ public:
 
 
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 
 class ActorValueInfo
 {
@@ -1462,7 +1462,7 @@ public:
         BSAutoReadLock kLock(const_cast<BSReadWriteLock*>(&kRWLock));
         for (BSTArray<BGSInventoryItem>::const_iterator it = Items.begin(), itEnd = Items.end(); it != itEnd; ++it)
         {
-            if (HasIndexedStackActivity(&*it, 0))
+            if (BGSInventoryItem_IsEquipped(&*it, 0))
             {
                 if (arFunctor(*it) != BSContainer::kContinue)
                     break;

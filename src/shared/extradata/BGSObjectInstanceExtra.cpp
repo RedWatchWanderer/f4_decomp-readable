@@ -1666,13 +1666,13 @@ uint32_t BGSObjectInstanceExtra_lambda_c05dacfe_operator_call(ItemCountVisitor* 
 
 // @f4 0x14003e040  shared/extradata/BGSObjectInstanceExtra.cpp:376
 namespace ns_BGSObjectInstanceExtra_lambda_b66542e9_operator_call {
-struct VT { char pad[0x38]; void* (*fn)(void*); };
+struct VT { char pad[0x38]; void* (*GetModel)(void*); };
 struct Obj { char pad[0x48]; VT* vt; };
 struct Self { int* counter; };
 
 int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, Obj* arMod)
 {
-    void* r = arMod->vt->fn(&arMod->vt);
+    void* r = arMod->vt->GetModel(&arMod->vt);
     if (r && *(char*)r)
         ++*self->counter;
     return 1;
@@ -1681,7 +1681,7 @@ int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, Obj* arMod)
 
 // @f4 0x14003e0a0  shared/extradata/BGSObjectInstanceExtra.cpp:400
 namespace ns_BGSObjectInstanceExtra_lambda_c56f24c2_operator_call {
-struct VT { char pad[0x38]; void* (*fn)(void*); };
+struct VT { char pad[0x38]; void* (*GetModel)(void*); };
 struct Obj { char pad[0x48]; VT* vt; };
 struct Self { uint8_t* a; uint8_t* b; uint8_t* c; };
 
@@ -1689,7 +1689,7 @@ extern "C" void BGSMod_Attachment_Mod_Demand3D(void* p, void* q, uint8_t x, uint
 
 int BGSObjectInstanceExtra_lambda_c56f24c2_operator_call(Self* self, Obj* arMod)
 {
-    void* r = arMod->vt->fn(&arMod->vt);
+    void* r = arMod->vt->GetModel(&arMod->vt);
     if (r && *(char*)r)
         BGSMod_Attachment_Mod_Demand3D(arMod, self->a, *self->b, *self->c);
     return 1;
@@ -7000,7 +7000,7 @@ struct BSTScatterTableScrapAllocator {
     BSTScatterTableScrapAllocator();
 };
 
-// src: reasoned name; initializes the memory manager and acquires its context.
+// src: PDB 1.10.155 (name); initializes the memory manager and acquires its context.
 BSTScatterTableScrapAllocator::BSTScatterTableScrapAllocator()
 {
     pThreadScrapHeap = ::MemoryManager::Instance().GetThreadScrapHeap();
@@ -7191,7 +7191,7 @@ struct INSTANCE_FILTER {
 };
 extern void BSTArrayBase_ctor(BSTArrayBase* elements);
 
-// src: reasoned name; initializes an empty tagged array and its scrap allocator.
+// src: PDB 1.10.155 (name); initializes an empty tagged array and its scrap allocator.
 INSTANCE_FILTER::INSTANCE_FILTER() : uiLevelOverride(0), tag(0), bEpic(0)
 {
     BSTArrayBase_ctor(&elements);
@@ -7199,13 +7199,14 @@ INSTANCE_FILTER::INSTANCE_FILTER() : uiLevelOverride(0), tag(0), bEpic(0)
 }   // namespace ns_INSTANCE_FILTER_ctor_BGSObjectInstanceExtra
 
 // @f4 0x140042530  shared/tesforms/objects/BGSMod_Object.h:200
+// src: PDB 1.10.155 name BGSMod::Attachment::LoadData::LoadData.
 struct ReferenceRegistry;
 struct RegistrySharedState;
 extern ReferenceRegistry* BGSMod_Attachment_LoadDataT_100_ctor(ReferenceRegistry* registry, void* source,
                                       RegistrySharedState* shared, void* context, void* storage);
 
-// src: reasoned name; initializes a registry and returns the supplied registry object.
-ReferenceRegistry* InitializeReferenceRegistry(ReferenceRegistry* registry, void* apOwner,
+// description (ours): initializes a registry and returns the supplied registry object.
+ReferenceRegistry* BGSMod_Attachment_LoadData_ctor(ReferenceRegistry* registry, void* apOwner,
                                                RegistrySharedState* apParent, void* arArgs, void* apHandleList)
 {
     BGSMod_Attachment_LoadDataT_100_ctor(registry, apOwner, apParent, arArgs, apHandleList);

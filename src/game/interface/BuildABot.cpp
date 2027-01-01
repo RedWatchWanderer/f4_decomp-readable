@@ -2710,7 +2710,7 @@ extern "C" uint8_t BuildABot_bEnabled;
 extern "C" uint8_t BuildABot_InitializedAnimation;
 
 // The intrusively reference-counted object handed back by the query.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class BSAnimationGraphManager {
 public:
     virtual void Delete(uint32_t uiFree);   // +0x00
@@ -12254,8 +12254,8 @@ Position BSTObjectArena::BSTObjectArena_End_BSConnectPoint() const
 }   // namespace ns_BSTObjectArena_End_BSConnectPoint
 
 // @f4 0x1409f4cf0  bscore/BSTObjectArena.h:535
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::End; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_BSTTuple_Mod_ptr_BSTObjectArenaScrapAlloc_End(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t pcurrPos = fields[5];
     if (chunk && pcurrPos >= chunk + 0x200) {

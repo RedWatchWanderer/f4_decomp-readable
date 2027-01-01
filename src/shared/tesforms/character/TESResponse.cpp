@@ -231,8 +231,8 @@ namespace BSStreamer
 
         void* BufferA;
         void* pVoiceSound;
-        mutable const uint8_t* pLoc; // src: reasoned name
-        uint16_t usVersion;               // src: reasoned name
+        mutable const uint8_t* pLoc; // src: PDB 1.10.155 (name)
+        uint16_t usVersion;               // src: PDB 1.10.155 (name)
     };
 }
 
@@ -243,7 +243,7 @@ public:
     // src: PC_PDB_2019 0x140611bc0
     void LoadFrom(const BSStreamer::ScrapStreamer& stream);
 
-    BGSKeyword* pAnimFaceArchType; // src: reasoned name
+    BGSKeyword* pAnimFaceArchType; // src: PDB 1.10.155 (name)
     uint64_t pVoiceSound;
     int32_t CameraTargetAliasID;
     int32_t CameraLocationAliasID;
@@ -866,7 +866,7 @@ bool TESFile_GetSmallFile(void* file);                                // whether
 void TESResponse_GetAudioQuestTopicCombined(R24F0Form* topic, char* buffer, uint32_t size);  // the topic's name
 void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);  // formats text
 
-// src: reasoned name (a response's file name; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a response's file name).
 // Builds the response's file name: "New Response" for response 0, else the info's editor id or its file-local id
 // (with the topic's name in front when asked) followed by the response number.
 void TESResponse::GetAudioFilename(char* apDest, R24F0Form* apOwnerTopic, R24F0Form* apOwnerInfo, bool abIncludeQuestAndTopic) const
@@ -3603,7 +3603,7 @@ struct BSTScatterTableKernel
     BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pTerminator;
 };
 
-extern BSTScatterTableEntry_TESResponse_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TESResponse_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_TESResponse_ptr_unsigned_int* entries);
+extern BSTScatterTableEntry_TESResponse_ptr_unsigned_int* BSTScatterTableKernel_TESResponse_ptr_unsigned_int_GetNewEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_TESResponse_ptr_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Construct(BSTScatterTableEntry_TESResponse_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_TESResponse_ptr_unsigned_int* next)
@@ -3641,7 +3641,7 @@ bool BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(BSTScatter
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TESResponse_uint(table, entries);
+                BSTScatterTableEntry_TESResponse_ptr_unsigned_int* pentry = BSTScatterTableKernel_TESResponse_ptr_unsigned_int_GetNewEntry(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
@@ -5185,11 +5185,12 @@ bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_TESResponse_bool(const u
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_bool
 
 // @f4 0x140616dc0  bscore/BSTScatterTable.h:236
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetNewEntry.
 struct SlotEntry { uint64_t Key; uint64_t unk08; void* pNext; };
 struct SlotPool { uint32_t unk00; uint32_t uiSize; uint32_t count; uint32_t uiLastFree; };
 // Walks the slot ring backwards from the cursor until an unowned entry is found.
-// src: reasoned name from the pool's cursor/count layout and the null-owner probe.
-SlotEntry* AcquireFreeSlot(SlotPool* pool, SlotEntry* apTable)
+// description (ours): from the pool's cursor/count layout and the null-owner probe.
+SlotEntry* BSTScatterTableKernel_TESResponse_ptr_unsigned_int_GetNewEntry(SlotPool* pool, SlotEntry* apTable)
 {
     SlotEntry* presult = nullptr;
     uint32_t count = pool->count;
@@ -6413,7 +6414,7 @@ public:
 
 extern "C" {
 // src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_TESResponse_uint(BSTScatterTable* table, BSTScatterTable::Entry* entries);
+BSTScatterTable::Entry* BSTScatterTableKernel_TESResponse_ptr_unsigned_int_GetNewEntry(BSTScatterTable* table, BSTScatterTable::Entry* entries);
 // src: reasoned
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -6427,7 +6428,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHea
             phead->pNext = sentinel;
             --freeCount;
         } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_TESResponse_uint(this, entries);
+            Entry* pentry = BSTScatterTableKernel_TESResponse_ptr_unsigned_int_GetNewEntry(this, entries);
             uint32_t existingHash;
             BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];

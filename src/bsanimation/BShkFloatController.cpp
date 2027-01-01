@@ -46,7 +46,7 @@ struct hkbGeneratorOutput {
     TrackHeader* accessTrackHeader(int i) const;
 };
 
-// src: reasoned; address of element i + 1 (the first element is a header). Name unknown.
+// src: reasoned; address of element i + 1 (the first element is a header).
 TrackHeader* hkbGeneratorOutput::accessTrackHeader(int trackId) const
 {
     return m_tracks + trackId + 1;

@@ -419,7 +419,7 @@ uint16_t Date_GetDaysInMonth(int aiMonth);
 bool TestHour(float afStartTime, int aiDuration, float afHour);
 
 // src: PC_PDB_2019 (ConditionCheckParams)
-// src: reasoned name (the members: the constructor takes the reference the conditions run on and the reference
+// src: PDB 1.10.155 (name) (the members: the constructor takes the reference the conditions run on and the reference
 // they are aimed at, and the function below stores the second one at 08; its stack frame keeps 0x70 bytes for
 // the object)
 struct ConditionCheckParams

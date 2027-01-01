@@ -89,7 +89,7 @@ class NiAVObject {
 public:
     struct Methods {
         void *inherited[4];
-        NiNode *(*AsNode)(NiAVObject *);
+        NiNode *(*IsNode)(NiAVObject *);
     } *methods;
     char objectState[0x28];
     NiMatrix3 m_kLocal_m_Rotate;
@@ -137,10 +137,10 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
     bool bsuccess = true;
     if (apRef && apRef->Get3D()) {
         NiAVObject *pav = apRef->Get3D();
-        NiNode *pnode = pav ? pav->methods->AsNode(pav) : 0;
+        NiNode *pnode = pav ? pav->methods->IsNode(pav) : 0;
         if (apRef->AsActor()) {
             NiAVObject *root = apRef->Get3D();
-            NiNode *actorNode = root ? root->methods->AsNode(root) : 0;
+            NiNode *actorNode = root ? root->methods->IsNode(root) : 0;
             NiAVObject *bone = actorNode ? actorNode->GetAt(0) : 0;
             if (bone) {
                 NiMatrix3_ToEulerAnglesXYZ(&bone->m_kLocal_m_Rotate, Bip01Rot.x, Bip01Rot.y, Bip01Rot.z);

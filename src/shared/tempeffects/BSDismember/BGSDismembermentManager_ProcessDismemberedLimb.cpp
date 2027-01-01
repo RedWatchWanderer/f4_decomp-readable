@@ -451,7 +451,7 @@ public:
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
     virtual void VFunc_161();
-    virtual BipedAnimData** VFunc_162();
+    virtual BipedAnimData** GetBiped();
 
     uint8_t pad_08[0x12];
     uint8_t formType;
@@ -707,7 +707,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
 
     if (aspLimb != 0) {
         NiAVObject* foundObj = BSUtilities::GetObjectByName(aspLimb, FixedStrings_strWeapon, true, true);
-        if (foundObj && foundObj != aspLimb && foundObj->m_pkParent && !(*actor->VFunc_162())->flag_e78) {
+        if (foundObj && foundObj != aspLimb && foundObj->m_pkParent && !(*actor->GetBiped())->flag_e78) {
             foundObj->m_pkParent->DetachChild(foundObj);
         }
 

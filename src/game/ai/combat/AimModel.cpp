@@ -307,7 +307,7 @@ enum GunState { Sighted = 6, FireSighted = 8 };
 struct Actor;
 struct AimFlagTable {
   void (*baseMethods[267])();
-  bool (*isSet)(Actor *, unsigned char);
+  bool (*HasPerkEntries)(Actor *, unsigned char);
 };
 struct Actor {
   AimFlagTable *methods;
@@ -409,7 +409,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
   }
   float fentryPointMult = 1.0f;
   void *process = rActor->pCurrentProcess;
-  if (process && rActor->methods->isSet(rActor, 0x86)) {
+  if (process && rActor->methods->HasPerkEntries(rActor, 0x86)) {
     ConeAdjustment args = {this, &fentryPointMult};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
   }
@@ -502,7 +502,7 @@ extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float afAngle1, floa
 
 // @f4 0x140843290  game/ai/combat/AimModel.cpp:335
 namespace ns_AimModel_lambda_28bbe9e8_operator_call {
-// src: reasoned name. The actor the event is about: what it is sent to at +0x88.
+// src: PDB 1.10.155 (name). The actor the event is about: what it is sent to at +0x88.
 struct AimModel {
     char unk00[0x88];
     void* rActor;  // 88
@@ -520,7 +520,7 @@ struct OwnedLink {
     AimModel* owner;  // 20
 };
 
-// src: reasoned name. The item visited: its link at +0x20.
+// src: PDB 1.10.155 (name). The item visited: its link at +0x20.
 struct EquippedWeapon {
     char unk00[0x20];
     OwnedLink* spData;  // 20
@@ -684,7 +684,7 @@ uint32_t AimModel_lambda_b6543f91_operator_call(VisitedItem* const* const& holde
 
 // @f4 0x1408435c0  game/ai/AIProcess.h:1453
 namespace ns_AimModel_lambda_2024637e_operator_call {
-// src: reasoned name. The target whose handler is at +0x88.
+// src: PDB 1.10.155 (name). The target whose handler is at +0x88.
 struct AimModel {
     char unk00[0x88];
     void* rActor;  // 88
@@ -696,7 +696,7 @@ struct OwnedRef {
     AimModel* owner;  // 20
 };
 
-// src: reasoned name. An event with its reference at +0x20.
+// src: PDB 1.10.155 (name). An event with its reference at +0x20.
 struct EquippedItem {
     char unk00[0x20];
     OwnedRef* spData;  // 20

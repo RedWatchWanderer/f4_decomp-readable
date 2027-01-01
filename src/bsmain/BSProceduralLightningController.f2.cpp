@@ -12,15 +12,15 @@ struct Child;
 struct Track;
 struct NiObjectNET;
 
-struct NodeVtable { void* base[58]; void (*Attach)(Node*,Child*,bool); };
+struct NodeVtable { void* base[58]; void (*AttachChild)(Node*,Child*,bool); };
 struct Node { NodeVtable* methods; };
-struct TargetVtable { void* base[4]; Node* (*GetNode)(NiObjectNET*); };
+struct TargetVtable { void* base[4]; Node* (*IsNode)(NiObjectNET*); };
 struct NiObjectNET { TargetVtable* methods; };
-struct ControllerVtable { void* base[46]; float (*ScaledTime)(BSProceduralLightningController*,float); };
-struct TrackVtable { void* base[45]; bool (*Sample)(Track*,float,void*,bool*); };
+struct ControllerVtable { void* base[46]; float (*ComputeScaledTime)(BSProceduralLightningController*,float); };
+struct TrackVtable { void* base[45]; bool (*Update)(Track*,float,void*,bool*); };
 struct Track { TrackVtable* methods; };
 struct ChildVtable {
-    void* base[42]; void (*SetProperty)(Child*,void*); void* update[2]; void (*SetHidden)(Child*,bool);
+    void* base[42]; void (*AttachProperty)(Child*,void*); void* update[2]; void (*SetAppCulled)(Child*,bool);
 };
 struct Appearance { Color m_kCenter; float alpha;
  void Assign(const Appearance& other) { float opacity=other.alpha; m_kCenter=other.m_kCenter; float* pAlpha=&alpha; *pAlpha=opacity; }
@@ -60,11 +60,11 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
     if(controller->flags.reset()) controller->time=NiInterpController_INVALID_TIME;
     NiObjectNET* target=controller->m_pkTarget;
     Node* ptargetNode=0;
-    if(target) ptargetNode=target->methods->GetNode(target);
+    if(target) ptargetNode=target->methods->IsNode(target);
     float time=clock->fTime;
     if(!controller->flags.active() || (time==controller->lastTime && !controller->flags.dirty())) goto done;
     if(controller->flags.scaled()) {
-        float scaled=controller->methods->ScaledTime(controller,time);
+        float scaled=controller->methods->ComputeScaledTime(controller,time);
         if(scaled==controller->time && !controller->flags.dirty()) goto done;
         controller->time=scaled;
     }
@@ -72,9 +72,9 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
     if(!ptargetNode) goto done;
     bool bgenerateVal=false,bmutateVal=false,binterpolatorBool=false;
     Track* track=controller->visibleTrack;
-    if(track && track->methods->Sample(track,controller->time,0,&binterpolatorBool)) bgenerateVal=binterpolatorBool;
+    if(track && track->methods->Update(track,controller->time,0,&binterpolatorBool)) bgenerateVal=binterpolatorBool;
     track=controller->alternateTrack;
-    if(track && track->methods->Sample(track,controller->time,0,&binterpolatorBool)) bmutateVal=binterpolatorBool;
+    if(track && track->methods->Update(track,controller->time,0,&binterpolatorBool)) bmutateVal=binterpolatorBool;
     Child*& child=controller->child;
     if(!child && !controller->pending) {
         BSProceduralLightningController_UpdateGenerationParams(controller,controller->time);
@@ -93,16 +93,16 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
             if(model) {
                 if(model->material) BSShaderProperty_ClearRenderPasses(model->material);
                 BSGeometry_AttachProperty_NiShadeProperty(child,model->material);
-                child->methods->SetProperty(child,model->property);
+                child->methods->AttachProperty(child,model->property);
             }
             if(QueueAddGeom) QueueAddGeom(child,ptargetNode);
-            else ptargetNode->methods->Attach(ptargetNode,child,true);
+            else ptargetNode->methods->AttachChild(ptargetNode,child,true);
             Child* current=child;
             BSTEventSource_BSProceduralGeomEvent_Notify(controller->children,&current);
         }
     }
     if(child) {
-        child->methods->SetHidden(child,!bgenerateVal);
+        child->methods->SetAppCulled(child,!bgenerateVal);
         if(bgenerateVal) {
             if(controller->visible!=bgenerateVal || controller->alternate!=bmutateVal) {
                 BSProceduralLightningController_UpdateProcessParams(controller,controller->time);

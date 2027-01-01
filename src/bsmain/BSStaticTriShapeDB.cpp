@@ -1483,7 +1483,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -1554,7 +1554,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_BSStaticTriShapeDB(this, arID, &BSResource_REntryCache_deadbeef_BSStaticTriShapeDB);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -4420,8 +4420,8 @@ Entry* InitializeFields0And8And10(Entry* fields) {
 }   // namespace ns_BSStaticTriShapeDB_Index_Entry_ctor_2
 
 // @f4 0x141c86f50  bscore/bstbtree.h:135
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28(uint8_t* fields) {
+// src: PDB 1.10.155 name BSTBTreePolicy::EntryAccum::EntryAccum; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* BSTBTreePolicy_Value_DataList_EntryAccum_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
@@ -6170,7 +6170,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -6196,7 +6196,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -8343,8 +8343,8 @@ int32_t BSStaticTriShapeDB_CsgStream_DoSeek(CsgStream* self, int64_t aOffset, in
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoSeek
 
 // @f4 0x141c8a7b0  bsmain/BSStaticTriShapeDB.cpp:654
-// src: REASONED clears the output field and returns the constant result.
-uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arWrite) {
+// src: PDB 1.10.155 name BSStaticTriShapeDB::CsgStream::DoWrite; description (ours): clears the output field and returns the constant result.
+uint32_t BSStaticTriShapeDB_CsgStream_DoWrite(const void*, const void*, const void*, uint64_t* arWrite) {
     arWrite[0] = 0;
     return BSResource::EC_UNSUPPORTED;
 }
@@ -9729,7 +9729,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BSStaticTriShapeDB(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BSStaticTriShapeDB(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -9817,7 +9817,7 @@ void BSResource_Streamer_Reschedule_BSStaticTriShapeDB(Streamer* queue, unsigned
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();

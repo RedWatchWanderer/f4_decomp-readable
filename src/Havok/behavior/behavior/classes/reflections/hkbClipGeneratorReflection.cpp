@@ -65,6 +65,7 @@ void finishLoadedObjecthkbClipTrigger(void* object)
 }
 
 // @f4 0x1418e1d00  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:319
+// src: PDB 1.10.155 name cleanupLoadedObjecthkbClipTrigger.
 // src: PC_PDB_2019 0x1418e1d00
 
 struct hkbClipTrigger {
@@ -72,7 +73,7 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void target(hkbClipTrigger* self) {
+void cleanupLoadedObjecthkbClipTrigger(hkbClipTrigger* self) {
     if (self->m_pntr) {
         self->m_pntr->removeReference();
     }
@@ -80,7 +81,7 @@ void target(hkbClipTrigger* self) {
 }
 
 // @f4 0x1418e1d70  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:366
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbClipTriggerArray_vftable;
 
@@ -94,7 +95,7 @@ void finishLoadedObjecthkbClipTriggerArray(void* p)
 
 // @f4 0x1418e1d90  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:372
 namespace ns_cleanupLoadedObjecthkbClipTriggerArray {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbClipTriggerArray;
 

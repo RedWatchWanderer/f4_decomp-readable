@@ -111,7 +111,7 @@ namespace ns_StaggerEffect_CheckTarget {
 struct Vtbl
 {
     uint8_t pad[0x600];
-    bool (__fastcall *fn)(void *self, int arg);
+    bool (__fastcall *IsDead)(void *self, int arg);
 };
 
 struct Inner
@@ -132,7 +132,7 @@ bool StaggerEffect_CheckTarget(CheckTargetArgs *arArgs)
 {
     Inner *a = arArgs->pTarget;
     Inner *pactor = a ? MagicTarget_GetTargetAsActor(a) : nullptr;
-    return pactor && !pactor->table->fn(pactor, 0) && (pactor->flags & 0x1e0000) != 0x20000;
+    return pactor && !pactor->table->IsDead(pactor, 0) && (pactor->flags & 0x1e0000) != 0x20000;
 }
 }   // namespace ns_StaggerEffect_CheckTarget
 

@@ -11,14 +11,14 @@ struct hkbAssetLoader {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void loadAsset();
 };
 
 
 void hkbAssetLoader_loadUniqueAsset(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((hkbAssetLoader*)((__int64)(self)))->s4();
+    ((hkbAssetLoader*)((__int64)(self)))->loadAsset();
     return;
 }
 }   // namespace ns_hkbAssetLoader_loadUniqueAsset
@@ -31,14 +31,14 @@ struct hkbAssetLoader {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void unloadAsset();
 };
 
 
 void hkbAssetLoader_unloadUniqueAsset(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((hkbAssetLoader*)((__int64)(self)))->s5();
+    ((hkbAssetLoader*)((__int64)(self)))->unloadAsset();
     return;
 }
 }   // namespace ns_hkbAssetLoader_unloadUniqueAsset

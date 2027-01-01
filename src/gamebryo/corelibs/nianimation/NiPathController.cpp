@@ -542,7 +542,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
 void NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
@@ -556,7 +556,7 @@ void NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
+    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathController_SaveBinary
 
@@ -1366,7 +1366,7 @@ namespace ns_NiPathController_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathController_GetTotalPathLength(void* aSelf);
 
-// The object.  src: reasoned name
+// The object.  src: PDB 1.10.155 (name)
 struct NiPathController
 {
     char pad000[0x48];
@@ -1377,7 +1377,7 @@ struct NiPathController
 };
 
 // Refreshes the value when the object is dirty.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiPathController::SetConstantVelocityData()
 {
     if (m_uFlags & 1)
@@ -1505,6 +1505,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathController>>(NiBinaryStream& os
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathController
 
 // @f4 0x141c42480  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -1512,8 +1513,8 @@ struct PositionTrackingStream {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_BankDir(PositionTrackingStream* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
@@ -1580,7 +1581,7 @@ struct NiStream
 void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController
@@ -1596,7 +1597,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPathController_BankDir(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPathController_BankDir
@@ -1650,7 +1651,7 @@ bool NiPathController_IsTransformController(const NiPathController*)
 // @f4 0x141c42690  gamebryo/corelibs/nianimation/NiPathController.inl:71
 namespace ns_NiPathController_SetAllowFlip {
 // NiPathController_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1679,7 +1680,7 @@ void NiPathController::NiPathController_SetAllowFlip(bool bAllowFlip)
 // @f4 0x141c426b0  gamebryo/corelibs/nianimation/NiPathController.inl:81
 namespace ns_NiPathController_SetBank {
 // NiPathController_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1741,7 +1742,7 @@ void NiPathController::NiPathController_SetBit(bool bVal, unsigned short uMask) 
 // @f4 0x141c42720  gamebryo/corelibs/nianimation/NiPathController.inl:173
 namespace ns_NiPathController_SetCVDataNeedsUpdate {
 // NiPathController_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

@@ -285,7 +285,7 @@ namespace ns_Scaleform_Render_D3D1x_IndexBuffer_dtor {
 struct Vtable {
     void* pad00;
     void* pad08;
-    void (*method)(void* self);
+    void (*Release)(void* self);
 };
 
 struct IndexBuffer {
@@ -300,7 +300,7 @@ void Scaleform_Render_D3D1x_IndexBuffer_dtor(IndexBuffer* self)
 {
     if (self->pBuffer != 0) {
         Vtable* vt = *(Vtable**)self->pBuffer;
-        vt->method(self->pBuffer);
+        vt->Release(self->pBuffer);
     }
 
     self->vtable = (const Vtable*)&Scaleform_Render_MeshBuffer_vftable;
@@ -449,7 +449,7 @@ namespace ns_Scaleform_Render_D3D1x_VertexBuffer_dtor {
 struct Vtable {
     void* pad00;
     void* pad08;
-    void (*method)(void* self);
+    void (*Release)(void* self);
 };
 
 struct VertexBuffer {
@@ -464,7 +464,7 @@ void Scaleform_Render_D3D1x_VertexBuffer_dtor(VertexBuffer* self)
 {
     if (self->pBuffer != 0) {
         Vtable* vt = *(Vtable**)self->pBuffer;
-        vt->method(self->pBuffer);
+        vt->Release(self->pBuffer);
     }
 
     self->vtable = (const Vtable*)&Scaleform_Render_MeshBuffer_vftable;
@@ -1303,8 +1303,8 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_AllocCacheItem
 
 // @f4 0x142337a30  Scaleform/render/d3d1x/D3D1x_MeshCache.h:462
-// src: REASONED reads an unsigned field at a fixed offset.
-uint8_t ReadByteAt1E0(const uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::D3D1x::MeshCache::AreBuffersLocked; description (ours): reads an unsigned field at a fixed offset.
+uint8_t Scaleform_Render_D3D1x_MeshCache_AreBuffersLocked(const uint8_t* fields) {
     return fields[480];
 }
 

@@ -203,7 +203,7 @@ struct MovementPlannerAgentDirectControl
     uint8_t* GetTargetDirection();
 };
 
-// Locks the object and returns the field at +0x40.  src: reasoned name
+// Locks the object and returns the field at +0x40.  src: PDB 1.10.155 (name)
 uint8_t* MovementPlannerAgentDirectControl::GetTargetDirection()
 {
     LockGuard guard(lock30);

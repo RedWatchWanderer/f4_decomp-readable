@@ -647,6 +647,7 @@ bool CombatCoverLocation::HasCoverStance() const
 }   // namespace ns_CombatCoverLocation_HasCoverStance
 
 // @f4 0x14101fae0  game/ai/combat/CombatCoverUtilities.h:682
+// src: PDB 1.10.155 name CombatEnterCoverPathController::HasEnteredCover.
 struct Record
 {
     unsigned __int64 field00, field08, spNextController, spCoverLocation, spDisableAimController, spTweener;
@@ -654,7 +655,7 @@ struct Record
 };
 
 // src: reasoned - checks whether the record's float value is negative.
-bool IsRecordValueNegative(const Record* record)
+bool CombatEnterCoverPathController_HasEnteredCover(const Record* record)
 {
     return 0.0f > record->fEnterCoverDistance;
 }
@@ -1213,7 +1214,7 @@ Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
 // @f4 0x1410206d0  game/ai/combat/CombatCoverUtilities.h:174
 
 
-// CombatCoverEdge_QCoverEdgeIndex: indexed word getter, table at 0x50.
+// CombatCoverEdge::QCoverEdgeIndex: indexed word getter, table at 0x50.
 // src: reasoned â€” unsigned index keeps zero-extend + scaled word load (L37).
 unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int auiDirection) const {
     return *(unsigned short*)((char*)this + 0x50 + (size_t)auiDirection * 2);
@@ -1836,8 +1837,8 @@ float CombatCoverEdgeSegment::QLOSOffset(unsigned int auiDirection) const
 
 
 // @f4 0x1410209e0  game/ai/combat/CombatCoverUtilities.h:113
-// src: REASONED tests whether the leading 32-bit value is one.
-bool IsLeadingValueOne(const CombatCoverData* value) {
+// src: PDB 1.10.155 name CombatCoverData::QLedgeCover; description (ours): tests whether the leading 32-bit value is one.
+bool CombatCoverData_QLedgeCover(const CombatCoverData* value) {
     return value->eCoverType == 1;
 }
 
@@ -2539,7 +2540,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class DispatchInterface_5b {
 public:
@@ -2548,7 +2549,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -2571,15 +2572,15 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
-        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
+        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
         const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
+        reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
         return 1;
     }
     *reinterpret_cast<uint64_t*>(arVal) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Read
@@ -2610,7 +2611,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -2633,12 +2634,12 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavme
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
-        reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
+        reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
         return 1;
     }
     arVal->pNavMeshInfo = nullptr;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(reinterpret_cast<uint64_t>(arVal) + 0x8);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Read
@@ -2654,7 +2655,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -2677,7 +2678,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)

@@ -8,7 +8,7 @@
 
 // @f4 0x141df8e50  Havok/cloth/cloth/classes/reflections/hclClothContainerReflection.cpp:72
 namespace ns_finishLoadedObjecthclClothContainer {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hclClothContainer_ctor(void* apThis);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthclClothContainer(void* p)
 
 // @f4 0x141df8e70  Havok/cloth/cloth/classes/reflections/hclClothContainerReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclClothContainer {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclClothContainer;
 

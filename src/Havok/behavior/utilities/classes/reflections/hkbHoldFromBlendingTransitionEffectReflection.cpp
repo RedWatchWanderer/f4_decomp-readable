@@ -25,7 +25,7 @@ void finishLoadedObjecthkbHoldFromBlendingTransitionEffect(uint64_t *p)
 
 // @f4 0x141dee630  Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection.cpp:98
 namespace ns_cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbHoldFromBlendingTransitionEffect;
 
@@ -106,7 +106,7 @@ void hkbHoldFromBlendingTransitionEffect_operator_delete(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141dee710

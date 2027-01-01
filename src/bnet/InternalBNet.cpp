@@ -496,8 +496,8 @@ Obj* bnet_InternalBNet_GetUserQueue(Obj* self) { return (Obj*)(self + 0x1a950); 
 }   // namespace ns_bnet_InternalBNet_GetUserQueue
 
 // @f4 0x14264bd40
-// src: REASONED compares the selected unsigned field with zero.
-bool IsQwordAt1B140Positive(const uint64_t* fields) {
+// src: PDB 1.10.155 name bnet::InternalBNet::HasDefaultLegalDocumentFormat; description (ours): compares the selected unsigned field with zero.
+bool bnet_InternalBNet_HasDefaultLegalDocumentFormat(const uint64_t* fields) {
     return fields[13864] > 0;
 }
 

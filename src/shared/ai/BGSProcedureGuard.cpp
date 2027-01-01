@@ -359,7 +359,7 @@ extern "C" void BGSProcedureGuard_ProcessHigh(void* self, void* arg);
 
 struct VTable {
     uint64_t unk_field_1[9];
-    void (*func48)(void*, void*);
+    void (*InitExecState)(void*, void*);
     uint64_t unk_field_2[9];
     bool (*func98)(void*);
 };
@@ -404,7 +404,7 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
     }
 
     if (!flag) {
-        self->vtable->func48(self, arContext);
+        self->vtable->InitExecState(self, arContext);
         obj = rexecState->obj10;
         if (obj == nullptr) {
             return;
@@ -783,7 +783,7 @@ extern "C" void BGSProcedureGuardArea_ProcessHigh(void* self, void* arg);
 
 struct VTable {
     uint64_t unk_field_1[9];
-    void (*func48)(void*, void*);
+    void (*InitExecState)(void*, void*);
     uint64_t unk_field_2[9];
     bool (*func98)(void*);
 };
@@ -828,7 +828,7 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
     }
 
     if (!flag) {
-        self->vtable->func48(self, arContext);
+        self->vtable->InitExecState(self, arContext);
         obj = rexecState->obj10;
         if (obj == nullptr) {
             return;
@@ -1718,7 +1718,7 @@ public:
     virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation();
     virtual void IsSpherical();
-    virtual ObjectRefHandle GetRefHandle() const;
+    virtual ObjectRefHandle GetAsRef() const;
 };
 
 inline LocalSmartPtr GetSmartPointer(const ObjectRefHandle& arHandle)
@@ -1756,7 +1756,7 @@ bool BGSProcedureGuardExecState::CheckGuardWarnTargets(BGSProcessContext& arCont
     const IAIWorldLocation* pguardedArea = pWarnAndAttackArea;
     if (pguardedArea)
     {
-        LocalSmartPtr spguardedRef = GetSmartPointer(pguardedArea->GetRefHandle());
+        LocalSmartPtr spguardedRef = GetSmartPointer(pguardedArea->GetAsRef());
         if (spguardedRef.pPtr)
         {
             bResult = arFormList.GetItemIndex((TESForm*)spguardedRef.pPtr) >= 0 || arFormList.GetItemIndex(spguardedRef.pPtr->pBaseForm) >= 0;

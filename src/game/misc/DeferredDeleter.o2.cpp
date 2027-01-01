@@ -1661,7 +1661,7 @@ struct AutoLock {
     ~AutoLock() { if (lock) UnlockSpin(lock); }
 };
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSCloneReserver {
     char unknown000[8];
     volatile long m_uiRefCount;
@@ -1793,7 +1793,7 @@ struct AutoLock {
     ~AutoLock() { if (lock) UnlockSpin(lock); }
 };
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSTempEffect {
     char unknown000[0x8];
     volatile long m_uiRefCount;
@@ -1859,7 +1859,7 @@ struct AutoLock {
     ~AutoLock() { if (lock) UnlockSpin(lock); }
 };
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x8];
     volatile long m_uiRefCount;
@@ -1925,7 +1925,7 @@ struct AutoLock {
     ~AutoLock() { if (lock) UnlockSpin(lock); }
 };
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct QueuedFile {
     char unknown000[0x30];
     volatile long iRefCount;

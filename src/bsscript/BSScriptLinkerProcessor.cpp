@@ -1077,7 +1077,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // src: string literals in the executable
 
 // The engine's interned string; its text assignment lives in the shared map.
-// src: reasoned name (shared symbol map)
+// src: PDB 1.10.155 (name) (shared symbol map)
 class BSFixedString {
 public:
     void* pData;  // +0x00
@@ -9798,7 +9798,7 @@ class CallableImpl {
 public:
     virtual void _Copy();
     virtual void _Move();
-    virtual CallResult DoCall();
+    virtual CallResult _Do_call();
 };
 
 // A std::function<CallResult()> layout stand-in: small-buffer space, then the callable.
@@ -9817,7 +9817,7 @@ CallResult std__Func_class::std_Func_class_operator_call_BSScriptLinkerProcessor
     if (!_Impl) {
         std::_Xbad_function_call();
     }
-    return _Impl->DoCall();
+    return _Impl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor
 
@@ -13728,7 +13728,7 @@ static inline BSTScatterTableEntry_BSFixedString_BSScript_PropertyTypeInfo* Allo
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;

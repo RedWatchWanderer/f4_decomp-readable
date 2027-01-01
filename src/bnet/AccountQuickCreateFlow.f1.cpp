@@ -471,7 +471,7 @@ extern bnet::StateJob bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult(Hand
 class AuthFlowState : public bnet::Sequence<bnet::ta::NonThreadSafe, bnet::ta::ErrorPropagation>,
                       public bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError> {
 public:
-  void StartAuthStep(void *, void *, unsigned long long);
+  void OnRequiredLegalDocumentsForUserListed(void *, void *, unsigned long long);
   char authState[0x38];
   unsigned context;
   float progress;
@@ -511,7 +511,7 @@ void bnet_AccountQuickCreateFlow_OnUserCreated(AccountQuickCreateFlow *self, voi
     self->bnet_detail_Composite_Push(bnet_TransportFactory_Create(
         bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(static_cast<const StringBuffer *>(self->stateBuffer.job)->Data(),
                                   self->context, self->flags, self->options, GetCurrentPlatform(),
-                                  LegalCallback(self, &AccountQuickCreateFlow::StartAuthStep))),
+                                  LegalCallback(self, &AccountQuickCreateFlow::OnRequiredLegalDocumentsForUserListed))),
         JobOptions()));
   } else {
     StringBuffer *buffer = new (bnet_impl_Memory_s_allocator(sizeof(StringBuffer))) StringBuffer;

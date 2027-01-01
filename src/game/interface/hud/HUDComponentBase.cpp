@@ -154,7 +154,7 @@ struct HUDComponentBase {
     void EnableWidgetDisplay();
 };
 
-// src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 1 and clears the one at +0xc0.
+// src: PDB 1.10.155 (name) (one instance of a template). Sets the flag at +0xf1 to 1 and clears the one at +0xc0.
 void HUDComponentBase::EnableWidgetDisplay()
 {
     bWidgetDisplayEnabled = true;
@@ -173,7 +173,7 @@ struct HUDComponentBase {
     void DisableWidgetDisplay();
 };
 
-// src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 0 and clears the one at +0xc0.
+// src: PDB 1.10.155 (name) (one instance of a template). Sets the flag at +0xf1 to 0 and clears the one at +0xc0.
 void HUDComponentBase::DisableWidgetDisplay()
 {
     bWidgetDisplayEnabled = false;
@@ -196,7 +196,7 @@ struct HUDComponentBase {
     void EnableWidgetDisplayMS(uint32_t duration);
 };
 
-// src: reasoned name. Starts the timer for the duration from now.
+// src: PDB 1.10.155 (name). Starts the timer for the duration from now.
 void HUDComponentBase::EnableWidgetDisplayMS(uint32_t arMilliSecondsToDelayUntilFadeOut)
 {
     bWidgetDisplayEnabled = false;

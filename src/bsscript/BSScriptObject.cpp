@@ -611,7 +611,7 @@ struct Object {
 };
 
 // BSScript_Object_TryLockForRunning: installs a value in an empty slot (taking a reference), or reports whether the slot already holds it
-// (plain or with the low tag bit).  src: reasoned name (placeholder kept)
+// (plain or with the low tag bit).  src: PDB 1.10.155 (name)
 bool Object::TryLockForRunning(Stack* apStack)
 {
     Stack* previous = (Stack*)_InterlockedCompareExchangePointer(&this->pLockStructure, apStack, 0);

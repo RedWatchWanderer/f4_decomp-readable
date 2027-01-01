@@ -82,7 +82,7 @@ extern "C" void BSMultiBoundShape_CopyMembers(void* self);
 
 struct VTable {
     uint64_t unk_field_1[48];
-    void (*func180)(void* self, void* arg);
+    void (*SetCenter)(void* self, void* arg);
 };
 
 struct BSMultiBoundAABB {
@@ -96,7 +96,7 @@ extern "C" void BSMultiBoundAABB_CopyMembers(BSMultiBoundAABB* self, void* pDest
 {
     BSMultiBoundShape_CopyMembers(self);
     VTable* vt = *reinterpret_cast<VTable**>(pDest);
-    vt->func180(pDest, reinterpret_cast<uint8_t*>(self) + 0x20);
+    vt->SetCenter(pDest, reinterpret_cast<uint8_t*>(self) + 0x20);
     BSMultiBoundAABB* o = reinterpret_cast<BSMultiBoundAABB*>(pDest);
     o->HalfExtents_x = self->HalfExtents_x;
     o->HalfExtents_y = self->HalfExtents_y;
@@ -263,8 +263,8 @@ unsigned int BSMultiBoundAABB_QType(const BSMultiBoundAABB*)
 }
 
 // @f4 0x141cabca0  bsmain/BSMultiBoundAABB.cpp:41
-// src: REASONED copies the observed fields in order.
-void CopyDword0To20And4To24And8To28(uint32_t* dest, const uint32_t* arCenter) {
+// src: PDB 1.10.155 name BSMultiBoundAABB::SetCenter; description (ours): copies the observed fields in order.
+void BSMultiBoundAABB_SetCenter(uint32_t* dest, const uint32_t* arCenter) {
     dest[8] = arCenter[0];
     dest[9] = arCenter[1];
     dest[10] = arCenter[2];

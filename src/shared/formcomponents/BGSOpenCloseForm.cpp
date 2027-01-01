@@ -1674,6 +1674,7 @@ uint32_t BSCRC32_CRC_TESObjectREFR_BSIntToType_BGSOpenCloseForm(Key** aData, int
 }   // namespace ns_BSCRC32_CRC_TESObjectREFR_BSIntToType_BGSOpenCloseForm
 
 // @f4 0x1401444d0  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1690,8 +1691,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESObjectREFR_ptr_bool_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -2065,7 +2066,7 @@ BSAutoCloseController::~BSAutoCloseController()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2086,7 +2087,7 @@ RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCoun
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2639,7 +2640,7 @@ void* FixedStrings_QOpenString()
 }   // namespace ns_FixedStrings_QOpenString
 
 // @f4 0x140145300  shared/tesforms/objects/TESObjectDOOR.h:108
-// An object with packed flags at +0x130.  src: reasoned name
+// An object with packed flags at +0x130.  src: PDB 1.10.155 (name)
 struct TESObjectDOOR {
     char unknown000[0x130];
     uint8_t cFlags;
@@ -2976,7 +2977,7 @@ struct EntryTable
     void* allocator;
     Entry* entries;
 
-    bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(Entry* storage, uint32_t hash, const void* const& key, bool* removed);
+    bool BSTScatterTableKernel_TESObjectREFR_ptr_bool_ConditionalRemoveAt_AlwaysMatchFunctor(Entry* storage, uint32_t hash, const void* const& key, bool* removed);
 };
 
 struct EntryCollection
@@ -2993,17 +2994,17 @@ bool EntryCollection::BSTHashMapBase_Remove_TESObjectREFR_bool(const void* const
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
     bool removed;
-    return entries.BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(entries.entries, hash, aKey, &removed);
+    return entries.BSTScatterTableKernel_TESObjectREFR_ptr_bool_ConditionalRemoveAt_AlwaysMatchFunctor(entries.entries, hash, aKey, &removed);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESObjectREFR_bool
 
 // @f4 0x1401455a0  bscore/BSTScatterTable.h:691
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESObjectREFR_ptr_bool_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESObjectREFR_bool(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESObjectREFR_ptr_bool_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x1401455c0  bscore/BSTScatterTable.h:1159
@@ -3015,7 +3016,7 @@ struct BSTScatterTableBase
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
+extern void BSTScatterTableKernel_TESObjectREFR_ptr_bool_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
@@ -3023,7 +3024,7 @@ void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(table, table->pTable, hash, aKey, &inserted);
+    BSTScatterTableKernel_TESObjectREFR_ptr_bool_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESObjectREFR_bool
 

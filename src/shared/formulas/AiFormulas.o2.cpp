@@ -1485,7 +1485,7 @@ void* ActorValue_QAGILITY(LookupSource* source)
 // @f4 0x14065ec00  shared/ai/ActorValue.h:215
 namespace ns_ActorValue_QENDURANCE {
 // ActorValue_QENDURANCE: the pointer at +0xC0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1525,7 +1525,7 @@ void* ActorValue_QENDURANCE()
 // @f4 0x14065ec20  shared/ai/ActorValue.h:251
 namespace ns_ActorValue_QFATIGUE {
 // ActorValue_QFATIGUE: the pointer at +0x1E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1601,7 +1601,7 @@ void* ActorValue_QFATIGUE()
 // @f4 0x14065ec40  shared/ai/ActorValue.h:249
 namespace ns_ActorValue_QRADS {
 // ActorValue_QRADS: the pointer at +0x1D0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1675,7 +1675,7 @@ void* ActorValue_QRADS()
 // @f4 0x14065ec60  shared/ai/ActorValue.h:265
 namespace ns_ActorValue_QSTRENGTH {
 // ActorValue_QSTRENGTH: the pointer at +0x248 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

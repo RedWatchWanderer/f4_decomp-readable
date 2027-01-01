@@ -45,7 +45,7 @@
 namespace ns_hkbStateMachine_collectBindables {
 
 struct VisitorVtable {
-    void (*accept)(void* self, void* arg);
+    void (*collectBindable)(void* self, void* arg);
 };
 
 struct hkbBindableCollector {
@@ -57,7 +57,7 @@ struct StateInfo {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void accept(hkbBindableCollector* visitor);
+    virtual void collectBindables(hkbBindableCollector* visitor);
 };
 
 struct hkbStateMachine {
@@ -68,12 +68,12 @@ struct hkbStateMachine {
 
 void hkbStateMachine_collectBindables(hkbStateMachine* container, hkbBindableCollector& collector)
 {
-    collector.vtable->accept(&collector, container);
+    collector.vtable->collectBindable(&collector, container);
 
     int count = container->m_states_m_size;
     for (int i = 0; i < count; ++i) {
         StateInfo* child = container->m_states_m_data[i];
-        child->accept(&collector);
+        child->collectBindables(&collector);
     }
 }
 }   // namespace ns_hkbStateMachine_collectBindables
@@ -3041,7 +3041,7 @@ public:
     void removeState(int stateId);
 };
 
-// src: reasoned name, hkbStateMachine state removal
+// src: PDB 1.10.155 (name), hkbStateMachine state removal
 void hkbStateMachine::removeState(int stateId)
 {
     const int stateIndex = getStateIndex(stateId);
@@ -5583,6 +5583,13 @@ public:
     static void constructWithCopy(T* t, int n, const T& tcopy, hkTrait::TraitBool<0>);
 };
 
+struct hkbEventPayload {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void deleteThisReferencedObject();
+};
+
 // src: PC_PDB_2019 0x1418a0d10
 template <>
 void hkArrayUtil::constructWithCopy<hkbEventProperty>(hkbEventProperty* t, int n, const hkbEventProperty& tcopy,
@@ -5613,8 +5620,7 @@ void hkArrayUtil::constructWithCopy<hkbEventProperty>(hkbEventProperty* t, int n
                 } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&previous->m_referenceCount), next, old) !=
                          old);
                 if ((next & 0xFFFF) == 0) {
-                    void** vtable = reinterpret_cast<void**>(previous->m_vtable);
-                    reinterpret_cast<void (*)(void*)>(vtable[3])(previous);
+                    reinterpret_cast<hkbEventPayload*>(previous)->deleteThisReferencedObject();
                 }
             }
             p->m_payload = incoming;
@@ -6504,7 +6510,7 @@ void hkbStateMachine_EventPropertyArray_operator_delete(GameObject* object, uint
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1dd0  Havok/behavior/behavior/statemachine/hkbStateMachine.h:491
@@ -6519,7 +6525,7 @@ void hkbStateMachine_StateInfo_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1e20  Havok/behavior/behavior/statemachine/hkbStateMachine.h:440
@@ -6534,7 +6540,7 @@ void hkbStateMachine_TransitionInfoArray_operator_delete(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1e70  Havok/behavior/behavior/node/hkbBindable.h:35
@@ -6601,7 +6607,7 @@ void hkbStateMachine_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1f50  Havok/common/base/container/array/hkarray.inl:583
@@ -7977,7 +7983,7 @@ struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_VTable {
     void* unk08;
     void* unk10;
     void* unk18;
-    uint32_t (*func20)(void* self, uint32_t value);
+    uint32_t (*getExternal)(void* self, uint32_t value);
 };
 
 struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj {
@@ -7993,7 +7999,7 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self,
     *reinterpret_cast<uint32_t*>(local + 0x00) = v0;
     *reinterpret_cast<uint64_t*>(local + 0x08) = v8;
     if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->func20(obj, v0);
+        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->getExternal(obj, v0);
     }
     hkQueue_hkbEvent_enqueue(self, local);
 }

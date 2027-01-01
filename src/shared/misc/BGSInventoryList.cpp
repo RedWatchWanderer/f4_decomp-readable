@@ -234,12 +234,12 @@ BGSInventoryList::BGSInventoryList(const TESContainer* apContainer, BSPointerHan
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual float Invoke() = 0;
+    virtual float CalcItemWeight() = 0;
 };
 
 uint32_t BGSInventoryList_InventoryWeightFunctor_operator_call(uint64_t arg1)
 {
-    const float callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const float callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->CalcItemWeight();
     const float value3 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (callResult1 + value3);
     return BSContainer::Continue;
@@ -1489,7 +1489,7 @@ struct BGSInventoryItem_CheckStackIDFunctor
 extern volatile int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char BGSInventoryItem_CheckStackIDFunctor_vftable[];
 extern unsigned char SetTimeLeftFunctor_vftable[];
-unsigned char BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, int);
+unsigned char BGSInventoryItem_IsEquipped(BGSInventoryItem*, int);
 void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem*, void*, void*, int, void*);
 
 int BGSInventoryList_lambda_338a4e1f_operator_call(Object3* apArg1, BGSInventoryItem* apArg2)
@@ -1500,7 +1500,7 @@ int BGSInventoryList_lambda_338a4e1f_operator_call(Object3* apArg1, BGSInventory
     if (apArg2->pObject && apArg2->pObject->cFormType == 0x22)
     {
         int tmp3;
-        if ((BGSInventoryItem_IsEquipped_uint(apArg2, 0)) != 0)
+        if ((BGSInventoryItem_IsEquipped(apArg2, 0)) != 0)
         {
             (&useTopStack.uiTargetIndex)[0] = 0;
             useTopStack.m0 = BGSInventoryItem_CheckStackIDFunctor_vftable;
@@ -1575,14 +1575,14 @@ struct ModTorchTimerClosure
     float* fnewTime;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem* apItem, bool abIgnoreEquipped);
+bool BGSInventoryItem_IsEquipped(BGSInventoryItem* apItem, bool abIgnoreEquipped);
 void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* apItem, InventoryFunctors::StackDataCompareFunctor* apComparitor,
                    InventoryFunctors::StackDataWriteFunctor* apWriteControl, bool abDefaultStack,
                    unsigned int* apHandleOut);
 
 __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aClosure, BGSInventoryItem* apItem)
 {
-    if (apItem->pObject == nullptr || apItem->pObject->cFormType != LIGH_ID || !BGSInventoryItem_IsEquipped_uint(apItem, false))
+    if (apItem->pObject == nullptr || apItem->pObject->cFormType != LIGH_ID || !BGSInventoryItem_IsEquipped(apItem, false))
         return BSContainer::Continue;
 
     InventoryFunctors::HasExtraDataFunctor comparitor;
@@ -4982,7 +4982,7 @@ namespace ns_SetItemOriginalReferenceFunctor_WriteDataImpl {
 struct Unused;
 struct Target;
 
-// A source with a 32-bit value at +0x10.  src: reasoned name
+// A source with a 32-bit value at +0x10.  src: PDB 1.10.155 (name)
 struct SetItemOriginalReferenceFunctor {
     char unknown000[0x10];
     uint32_t hRef;

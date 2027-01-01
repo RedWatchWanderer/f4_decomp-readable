@@ -790,7 +790,7 @@ namespace ns_FindOrCreateNodeByName {
 extern "C" void BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(void* aSelf, void** aContext);
 
 // Runs the operation with a context holding the self pointer.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void* FindOrCreateNodeByName(void* apModel, void* arName)
 {
     NiNode* preturnNode = NULL;
@@ -1235,7 +1235,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1256,7 +1256,7 @@ RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCoun
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2092,7 +2092,7 @@ void FlagHolder::NiTexture_SetFlag(uint32_t aiFlag, bool abValue)
 // @f4 0x140323480  gamebryo/corelibs/nimain/NiPointLight.inl:28
 namespace ns_NiPointLight_SetLinearAttenuation {
 // NiPointLight_SetLinearAttenuation: sets the float at +0x174.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPointLight {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

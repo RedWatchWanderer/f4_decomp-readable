@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x140ba1810  game/interface/menus/PlayBinkMenu.cpp:244
-// src: reasoned layout: the object at +0x18 of the UI singleton, its count at +0x30
+// src: PDB 1.10.155 name PlayBinkMenu::HandleEvent; description (ours): layout: the object at +0x18 of the UI singleton, its count at +0x30
 struct BinkMenuStack {
     uint8_t unk00[0x30];
     uint32_t ePlayingState;  // 30
@@ -110,7 +110,7 @@ struct PlayBinkMenuButtonView {
 // src: modding community (BSInputEventUser::OnButtonEvent, slot 8) and RTTI (PlayBinkMenu). On a released button:
 // the first time it allows the movie to confirm (allowConfirm = true) and remembers +0xD8 in +0xE0; after that it
 // closes the menu.
-void OnButtonEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* apEvent)
+void PlayBinkMenu_HandleEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* apEvent)
 {
     if (apEvent->fValue == 0.0f && !(0.0f > apEvent->fHeldDownSecs)) {
         if (menu->unkE0 == 0) {

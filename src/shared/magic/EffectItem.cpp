@@ -526,7 +526,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetMagnitude(float afMagnitude)
 {
     if (!pEffectSetting->HasNoMagnitude() && afMagnitude >= 0.0f) {
@@ -583,7 +583,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetArea(int32_t aiArea)
 {
     if (!pEffectSetting->HasNoArea() && aiArea >= 0) {
@@ -640,7 +640,7 @@ public:
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-// src: reasoned name; updates the effect parameter when the base effect permits it.
+// src: PDB 1.10.155 (name); updates the effect parameter when the base effect permits it.
 bool EffectItem::SetDuration(int32_t aiDuration)
 {
     if (!pEffectSetting->HasNoDuration() && aiDuration >= 0) {
@@ -714,10 +714,10 @@ const void* EffectItem::GetBaseEffectNameStorage() const
 }   // namespace ns_EffectItem_GetEffectName
 
 // @f4 0x14006d350  shared/magic/EffectItem.cpp:422
+// src: PDB 1.10.155 name EffectItem::GetScript.
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t type);
 
-// src: reasoned name
-void* GetLightBaseForm(const layout::EffectItem* reference)
+void* EffectItem_GetScript(const layout::EffectItem* reference)
 {
     layout::EffectSetting* psetting =
         reference->pEffectSetting;
@@ -736,13 +736,14 @@ void* GetLightBaseForm(const layout::EffectItem* reference)
 }
 
 // @f4 0x14006d3b0  shared/magic/EffectItem.cpp:193
+// src: PDB 1.10.155 name EffectItem::GetCost.
 extern "C" {
 float ActorValueOwner_GetClampedActorValue(void* values, void* source);
 float MagicFormulas_AdjustMagicSpellCost(void* values, float amount, int32_t index);
 }
 
-// src: reasoned name; adjusts the amount for a type-2 source and clamps it to zero.
-float GetAdjustedNonnegativeAmount(const layout::EffectItem* context, void* target)
+// description (ours): adjusts the amount for a type-2 source and clamps it to zero.
+float EffectItem_GetCost(const layout::EffectItem* context, void* target)
 {
     const layout::EffectItem* contextBytes = context;
     layout::EffectSetting* owner = contextBytes->pEffectSetting;
@@ -1456,7 +1457,7 @@ const ActorValueInfo* EffectSetting::QPrimaryAV()
 
 // @f4 0x14006e470  shared/magic/EffectItem.h:181
 namespace ns_EffectItem_QRawCost {
-// EffectItem_QRawCost: float getter at offset 0x18.
+// EffectItem::QRawCost: float getter at offset 0x18.
 // src: reasoned â€” movss getter shape.
 class EffectSetting;
 struct EffectItem {

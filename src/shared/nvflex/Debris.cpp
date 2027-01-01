@@ -1847,8 +1847,9 @@ template unsigned int BSTArray<BSTArray<NVFlex::DebrisTemplate*,BSTArrayHeapAllo
 template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140261a40  gamebryo/corelibs/nimain/BSGeometry.h:184
+// src: PDB 1.10.155 name BSGeometry::CalculateVertexAttributeStreamExt.
 // src: tests corresponding flags in two groups whose starting bits are 44 and 54.
-int ArePairedFlagsEqual(uint64_t auiVertexDesc, unsigned int aiAttrib)
+int BSGeometry_CalculateVertexAttributeStreamExt(uint64_t auiVertexDesc, unsigned int aiAttrib)
 {
     uint64_t mask = (uint64_t(1) << (44 + aiAttrib)) |
                     (uint64_t(1) << (54 + aiAttrib));

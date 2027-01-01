@@ -335,7 +335,7 @@ public:
   virtual void ReadFloat(float &) = 0;
   virtual void ReadDouble(double &) = 0;
   virtual void ReadInt(int &) = 0;
-  virtual void ReadUnsigned(unsigned &) = 0;
+  virtual void DoRead(unsigned &) = 0;
   virtual void ReadShort(short &) = 0;
   virtual void ReadUShort(unsigned short &) = 0;
   virtual void ReadChar(char &) = 0;
@@ -387,7 +387,7 @@ static inline const TESIdleForm *AsIdle(TESForm *apForm) {
 void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
   PathingRequestFly::Read(arStream);
   unsigned uivalue = 0;
-  arStream.ReadUnsigned(uivalue);
+  arStream.DoRead(uivalue);
   eActionType = static_cast<DEFAULT_OBJECT>(uivalue);
   bool bhasTarget = false;
   arStream.ReadBool(bhasTarget);
@@ -418,7 +418,7 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
     pFormActionFailed = AsIdle(TESForm::GetFormByNumericID(formID));
   }
   arStream.ReadBool(bDisableCollisionChecks);
-  arStream.ReadUnsigned(uiTargetCollisionGroup);
+  arStream.DoRead(uiTargetCollisionGroup);
 }
 }   // namespace ns_PathingRequestFlyAction_Read
 

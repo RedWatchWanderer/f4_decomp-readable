@@ -792,7 +792,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*allocationMethods[12])();
-    void (*free)(ScaleformHeap*, void*);
+    void (*Free)(ScaleformHeap*, void*);
 };
 
 struct ScaleformHeap
@@ -834,9 +834,9 @@ void Scaleform_Render_TextMeshProvider_dtor(TextMeshProvider* loader)
         Scaleform_Render_MatrixPoolImpl_DataHeader_Release(sharedData->pHeader);
 
     Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(loader->Layers_Data_Data, loader->Layers_Data_Size);
-    Scaleform_Memory_pGlobalHeap->dispatch->free(Scaleform_Memory_pGlobalHeap, loader->Layers_Data_Data);
+    Scaleform_Memory_pGlobalHeap->dispatch->Free(Scaleform_Memory_pGlobalHeap, loader->Layers_Data_Data);
     Scaleform_ArrayDataBase_dtor_TextMeshEntry(&loader->resources);
-    Scaleform_Memory_pGlobalHeap->dispatch->free(Scaleform_Memory_pGlobalHeap, loader->Notifiers_Data_Data);
+    Scaleform_Memory_pGlobalHeap->dispatch->Free(Scaleform_Memory_pGlobalHeap, loader->Notifiers_Data_Data);
     loader->dispatch = Scaleform_Render_MeshProvider_vftable;
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_dtor
@@ -1638,8 +1638,8 @@ namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshEntry_DestructArray
 
 // @f4 0x14246b720  Scaleform/render/Render_TextMeshProvider.cpp:64
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::Render::VectorGlyphShape::GetBounds; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_Render_VectorGlyphShape_GetBounds(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[20];
     dest[1] = src[21];
     dest[2] = src[22];

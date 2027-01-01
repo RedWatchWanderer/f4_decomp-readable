@@ -151,8 +151,9 @@ Result BSDFLightShaderSamplers_GetString(uint64_t auiIndex)
 }
 
 // @f4 0x1428dbc10  bsshader/shaders/BSDFLightShaderCommon.cpp:160
+// src: PDB 1.10.155 name BSDFLightShaderMacros::Get.
 // One keyword pair the light-keyword builder appends: a shader keyword and its
-// value (the value is empty for boolean flags).  src: reasoned name from the
+// value (the value is empty for boolean flags).  description (ours): from the
 // keyword strings the builder emits.
 struct LightKeyword {
     const char* Name;
@@ -161,7 +162,7 @@ struct LightKeyword {
 
 extern unsigned char BSShaderManager_St_bDeferredRGBSpec;  // rgb specular keyword enabled
 
-// Appends one keyword pair to the caller's list.  src: reasoned name.
+// Appends one keyword pair to the caller's list.  description (ours): .
 inline void AddKeyword(LightKeyword* out, unsigned int& count, const char* keyword, const char* value)
 {
     LightKeyword& slot = out[count++];
@@ -170,9 +171,9 @@ inline void AddKeyword(LightKeyword* out, unsigned int& count, const char* keywo
 }
 
 // Fills the caller's list with the shader keywords selected by a light's flag
-// word and returns it.  src: reasoned name from the keyword strings it writes
+// word and returns it.  description (ours): from the keyword strings it writes
 // and the caller-supplied list it returns.
-LightKeyword* BuildLightKeywordList(unsigned int auiTechniqueID, LightKeyword* apMacros)
+LightKeyword* BSDFLightShaderMacros_Get(unsigned int auiTechniqueID, LightKeyword* apMacros)
 {
     unsigned int uicurrentMacro = 0;
 
@@ -268,10 +269,11 @@ int BSDFLightShaderMacros_GetVertexShaderID(unsigned int auiID)
 }
 
 // @f4 0x1428dbfc0  bsshader/shaders/BSDFLightShaderCommon.cpp:298
+// src: PDB 1.10.155 name BSDFLightShaderMacros::GetPixelShaderID.
 // name: caller BSDFLightShader::SetupTechnique
 
-// src: reasoned name (clears the bits of a form's change flags that are not allowed to persist)
-uint32_t BSDFLightShader_SanitizeTechniqueFlags(uint32_t auiID)
+// description (ours): (clears the bits of a form's change flags that are not allowed to persist)
+uint32_t BSDFLightShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
     if (auiID & 0x140)
         auiID &= 0xf801257f;

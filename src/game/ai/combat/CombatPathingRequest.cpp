@@ -580,6 +580,7 @@ void* CombatPathingRequest::AddAvoidNode(void* arAvoidNode)
 }   // namespace ns_CombatPathingRequest_AddAvoidNode
 
 // @f4 0x1411edc50  game/ai/combat/CombatPathingRequest.cpp:174
+// src: PDB 1.10.155 name CombatPathingRequest::GetSpeed.
 class PathValueContext;
 
 class PathValueSource {
@@ -589,8 +590,8 @@ public:
 };
 
 
-// src: reasoned name from forwarding the value query or returning the default.
-float QueryPathValueOrDefault(const PathValueContext* context)
+// description (ours): from forwarding the value query or returning the default.
+float CombatPathingRequest_GetSpeed(const PathValueContext* context)
 {
     PathValueSource* source = *reinterpret_cast<PathValueSource* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x100);
@@ -1159,7 +1160,7 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[13];
-    void (*writePath)(PathingStreamSaveGame *, const void *);
+    void (*DoWritePathingSolution)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveGameBuffer *apSaveGameBuffer;
 };
@@ -1205,7 +1206,7 @@ void CombatPathingRequest::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
   apSaveGameBuffer->SaveData(&fSearchRadius, sizeof(fSearchRadius));
   apSaveGameBuffer->SaveData(&fSearchDistance, sizeof(fSearchDistance));
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, spSearchArea);
-  stream.methods->writePath(&stream, &spUpdatingPath);
+  stream.methods->DoWritePathingSolution(&stream, &spUpdatingPath);
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, 0);
   PathingStreamSaveGame_dtor(&stream);
 }
@@ -1402,7 +1403,7 @@ class BGSSaveGameBuffer;
 
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void V01();
     virtual void V02();
     virtual void V03();
@@ -4683,7 +4684,7 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1)
 
 // @f4 0x1411f27d0
 namespace ns_CombatPathingRequestAdapter_dtor {
-// An object holding a counted pointer at +0x168.  src: reasoned name
+// An object holding a counted pointer at +0x168.  src: PDB 1.10.155 (name)
 struct CombatPathingRequestAdapter {
     char unknown000[0x168];
     RefObject* spRequest;

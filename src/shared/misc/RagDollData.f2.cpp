@@ -262,7 +262,7 @@ typedef TESObjectREFR* (*TESObjectREFRVirtFunc)(TESObjectREFR*);
 
 struct TESObjectREFRVtbl {
     void* pad00[0x460 / 8];
-    TESObjectREFRVirtFunc GetContainer;
+    TESObjectREFRVirtFunc Get3D;
 };
 
 class TESObjectREFR {
@@ -290,7 +290,7 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* apRef)
     if (apRef) {
         TESObjectREFR* checked = *(uint8_t*)((uint8_t*)apRef + 0x1A) == 0x41 ? apRef : nullptr;
         if (checked) {
-            node = apRef->vtbl->GetContainer(apRef);
+            node = apRef->vtbl->Get3D(apRef);
         }
     }
 

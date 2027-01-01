@@ -31,7 +31,7 @@ void finishLoadedObjecthkpRotationalConstraintData(uint64_t *p)
 
 // @f4 0x141df31a0  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkpRotationalConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpRotationalConstraintData;
 
@@ -105,7 +105,7 @@ void hkpRotationalConstraintData_operator_delete(GameObject* object, uint64_t in
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141df32a0

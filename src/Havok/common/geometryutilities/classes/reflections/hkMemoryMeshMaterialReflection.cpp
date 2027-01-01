@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df0230  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:78
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjecthkMemoryMeshMaterial(void* apThis)
 
 // @f4 0x141df0250  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:84
 namespace ns_cleanupLoadedObjecthkMemoryMeshMaterial {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkMemoryMeshMaterial;
 

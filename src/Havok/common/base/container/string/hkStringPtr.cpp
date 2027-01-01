@@ -117,7 +117,7 @@ struct hkStringPtr {
     void* getLength() const;
 };
 
-// src: reasoned; hkString_strLen on the untagged pointer, or null. Name unknown.
+// src: reasoned; hkString_strLen on the untagged pointer, or null.
 void* hkStringPtr::getLength() const
 {
     void* p = (void*)(m_stringAndFlag & ~1ull);

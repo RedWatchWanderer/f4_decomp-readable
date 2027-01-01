@@ -208,10 +208,11 @@ uint32_t SitWaitMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_SitWaitMenu_ProcessMessage
 
 // @f4 0x1412b0080  game/interface/menus/SitWaitMenu.cpp:84
+// src: PDB 1.10.155 name SitWaitMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "StartWaiting" and 0.  src: STRING "StartWaiting"
-void CallStartWaiting(void* target)
+void SitWaitMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "StartWaiting", 0);
 }
@@ -349,7 +350,7 @@ void SitWaitMenu_UpdateSitWaitVisibility(void* obj);
 void ControlMap_SetInputContext(void* a, uint32_t b, uint8_t c);
 
 
-// SitWaitMenu_UpdateSitWaitVisibilityAndInputContext - src: reasoned name (flag-change state update at 0x61/0x68)
+// SitWaitMenu_UpdateSitWaitVisibilityAndInputContext - src: PDB 1.10.155 (name) (flag-change state update at 0x61/0x68)
 void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
     uint8_t oldFlag = bMenuCanBeVisible;
     SitWaitMenu_UpdateSitWaitVisibility(this);
@@ -651,7 +652,7 @@ struct ScaleformHeap;
 struct HeapDispatch
 {
     void (*otherOperations[10])();
-    void* (*allocate)(ScaleformHeap* heap, size_t bytes, uint32_t alignment);
+    void* (*Alloc)(ScaleformHeap* heap, size_t bytes, uint32_t alignment);
 };
 
 struct ScaleformHeap
@@ -686,7 +687,7 @@ SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuC
     scope.Enter(0x42);
 
     ScaleformHeap* heap = Scaleform_Memory_pGlobalHeap;
-    void* storage = heap->dispatch->allocate(heap, 0xf8, 0);
+    void* storage = heap->dispatch->Alloc(heap, 0xf8, 0);
     if (storage)
     {
         SitWaitMenu* menu = SitWaitMenu_ctor(storage, arMessage);

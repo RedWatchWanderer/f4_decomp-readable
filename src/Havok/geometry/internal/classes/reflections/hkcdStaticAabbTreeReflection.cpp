@@ -6,7 +6,7 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141dea140  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:68
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkcdStaticAabbTree_ctor(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkcdStaticAabbTree(void* apThis)
 
 // @f4 0x141dea160  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkcdStaticAabbTree {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkcdStaticAabbTree;
 

@@ -727,7 +727,7 @@ struct TESPackage
 };
 
 // Sets or clears the 0x800 flag when the object's id is in the reserved range.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESPackage::SetIsCreated(bool abVal)
 {
     if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
@@ -1139,6 +1139,7 @@ bool TESPackage::GetDialogueSpeakerWalkTalk()
 }   // namespace ns_TESPackage_GetDialogueSpeakerWalkTalk
 
 // @f4 0x1407180f0  shared/ai/Package.cpp:1339
+// src: PDB 1.10.155 name TESPackage::GetDialogueSpeakerDistanceTalk.
 // name: form types 0xf/0x1c
 
 struct TESFormRef {
@@ -1148,8 +1149,8 @@ struct TESFormRef {
     void* pPackData;
 };
 
-// src: reasoned name (returns the referenced form's value at +0x24, or 0 for other type codes)
-float GetReferencedFormFloat(TESFormRef* ref)
+// description (ours): (returns the referenced form's value at +0x24, or 0 for other type codes)
+float TESPackage_GetDialogueSpeakerDistanceTalk(TESFormRef* ref)
 {
     uint8_t typeCode = ref->PackData_cPackType;
     if (typeCode == 0xf || typeCode == 0x1c) {
@@ -1643,7 +1644,7 @@ struct TESPackage
 };
 
 // Assigns the value, defaulting it when absent.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESPackage::SetPackageSchedule(PackageSchedule* apPackSched)
 {
     if (apPackSched != NULL)
@@ -1686,7 +1687,7 @@ struct TESPackage
 };
 
 // Assigns the value, defaulting it when absent.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESPackage::SetPackageConditions(TESCondition* apPackCond)
 {
     if (apPackCond != NULL)
@@ -4493,7 +4494,7 @@ int Pkg::TESPackage_GetInitialTargetCount() {
 
 // @f4 0x14071c7d0  shared/ai/Package.cpp:7743
 namespace ns_TESPackage_IsInterruptPackage {
-// A package's data block.  src: reasoned name
+// A package's data block.  src: PDB 1.10.155 (name)
 struct PACKAGE_DATA {
     uint8_t m_pad000[4];
     int8_t cPackType;   // +0x04
@@ -7556,8 +7557,8 @@ int PackageSchedule::GetStartDayOfWeek() {
 }   // namespace ns_PackageSchedule_GetStartDayOfWeek
 
 // @f4 0x14071f580  shared/ai/PackageSchedule.h:106
-// src: reasoned name: reads a signed byte and widens it to int.
-int ReadSignedByte(const PackageSchedule* value) { return static_cast<signed char>(value->PSData.eMonth); }
+// src: PDB 1.10.155 name PackageSchedule::GetStartMonth; description (ours): reads a signed byte and widens it to int.
+int PackageSchedule_GetStartMonth(const PackageSchedule* value) { return static_cast<signed char>(value->PSData.eMonth); }
 
 // @f4 0x14071f590  shared/ai/Package.h:522
 namespace ns_TESPackage_GetUsePrefSpeed {
@@ -7642,7 +7643,7 @@ bool TESPackage_IsPackageOwner(const TESPackage*)
 // @f4 0x14071f5e0  shared/ai/PackageLocation.h:159
 namespace ns_PackageLocation_IsRadiusNonZero {
 // PackageLocation_IsRadiusNonZero: whether the 32-bit value at +0x0C is not zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct PackageLocation {
     uint64_t unk00;  // 00
     uint32_t unk08;  // 08

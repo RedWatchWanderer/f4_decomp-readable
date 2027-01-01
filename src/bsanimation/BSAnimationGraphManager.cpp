@@ -446,8 +446,8 @@ bool BSAnimationGraphManager::AddDependentManager(void* const* aspGraphManager, 
 }   // namespace ns_BSAnimationGraphManager_AddDependentManager_bool
 
 // @f4 0x141608c80  bsanimation/BSAnimationGraphManager.cpp:516
-// src: REASONED searches for the key after clearing the tag bit on each stored value.
-bool ContainsUntaggedKeyAt58(const uintptr_t* fields, const uintptr_t* key) {
+// src: PDB 1.10.155 name BSAnimationGraphManager::IsAlreadyDependentManager; description (ours): searches for the key after clearing the tag bit on each stored value.
+bool BSAnimationGraphManager_IsAlreadyDependentManager(const uintptr_t* fields, const uintptr_t* key) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < static_cast<uint32_t>(fields[13]) && result == UINT32_MAX; ++i) {
         const uintptr_t* data = reinterpret_cast<const uintptr_t*>(fields[11]);
@@ -833,7 +833,7 @@ struct BSAnimationGraphChannel
 };
 
 // Compares the held object's identity with the given value and drops the
-// temporary reference.  src: reasoned name
+// temporary reference.  src: PDB 1.10.155 (name)
 bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const BSFixedString* arChannelName)
 {
     BSAnimationGraphChannel* pObject = *aspAnimGraphChannel;
@@ -1622,17 +1622,18 @@ template unsigned int ReverseFind<ChannelPtr, ChannelPredicate, BSTArrayHeapAllo
 }   // namespace ns_ReverseFind
 
 // @f4 0x14160bbc0  bsanimation/bsanimationstream.h:69
+// src: PDB 1.10.155 name IAnimationStreamWrite::Write.
 // A script variable: the runtime value handle.  BSFixedString_QString returns the
-// payload pointer for one.  src: reasoned name (BSScript variable layout)
+// payload pointer for one.  description (ours): (BSScript variable layout)
 struct BSScriptVariable {
     void* pData;  // 0x00
 };
 
 // The first virtual function table slots of the reporting target.  The slot
-// used here is at +0x70.  src: reasoned name (call site)
+// used here is at +0x70.  description (ours): (call site)
 struct BSScriptReporterVtbl {
     uint8_t pad00[0x70];                                          // 0x00
-    void (__fastcall* reportValue)(void* self, void** value);      // 0x70
+    void (__fastcall* WriteImpl)(void* self, void** value);      // 0x70
 };
 
 // The object that receives the reported value; only its vtable pointer is used.
@@ -1644,11 +1645,11 @@ struct BSScriptReporter {
 extern "C" void* BSFixedString_QString(BSScriptVariable* variable);
 
 // Resolves a script variable and reports the resulting value through the
-// receiver's virtual at vtable+0x70.  src: reasoned name (call site)
-void BSScript_ReportVariableValue(BSScriptReporter* self, BSScriptVariable* arWriteMe)
+// receiver's virtual at vtable+0x70.  description (ours): (call site)
+void IAnimationStreamWrite_Write_BSFixedString(BSScriptReporter* self, BSScriptVariable* arWriteMe)
 {
     void* value = BSFixedString_QString(arWriteMe);
-    self->vtbl->reportValue(self, &value);
+    self->vtbl->WriteImpl(self, &value);
 }
 
 // @f4 0x14160bbf0  bscore/BSScrapArray.inl:35

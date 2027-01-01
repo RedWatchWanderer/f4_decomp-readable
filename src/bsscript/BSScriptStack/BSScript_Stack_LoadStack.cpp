@@ -125,21 +125,21 @@ public:
     virtual void unk08();
     virtual void unk09();
     virtual void unk10();
-    virtual bool GetObjectForSaveID(unsigned __int64 auiID, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& arObject);
+    virtual bool GetObjectBySaveHandle(unsigned __int64 auiID, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& arObject);
     virtual void unk12();
     virtual void unk13();
     virtual void unk14();
     virtual void unk15();
     virtual void unk16();
     virtual void unk17();
-    virtual bool GetStackForSaveID(unsigned int auiID, BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>& arStack);
+    virtual bool GetStackByID(unsigned int auiID, BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>& arStack);
     virtual void unk19();
     virtual void unk20();
     virtual void unk21();
     virtual void unk22();
     virtual void unk23();
     virtual void unk24();
-    virtual bool CreateTasklet(Stack* apStack, BSTSmartPointer<Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount>& arTasklet);
+    virtual bool CreateEmptyTasklet(Stack* apStack, BSTSmartPointer<Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount>& arTasklet);
 };
 
 // src: PC_PDB_2019 (class name)
@@ -225,7 +225,7 @@ bool Stack::LoadStack(const BSStorage& arkStorage, IVMSaveLoadInterface& akSaveL
     if (ucFlags & 1) {
         unsigned int uiNextStackID = 0;
         bretVal = bretVal && arkStorage.ReadData(uiNextStackID);
-        arbDataValid = akSaveLoadInterface.GetStackForSaveID(uiNextStackID, kNextStack) && arbDataValid;
+        arbDataValid = akSaveLoadInterface.GetStackByID(uiNextStackID, kNextStack) && arbDataValid;
     } else {
         kNextStack.Reset();
     }
@@ -233,7 +233,7 @@ bool Stack::LoadStack(const BSStorage& arkStorage, IVMSaveLoadInterface& akSaveL
     if (bretVal && akStackCallbackSaveInterface.LoadStackCallback(arkStorage, arbDataValid, kCallback) && arkStorage.Read(sizeof(uiObjectID), reinterpret_cast<char*>(&uiObjectID)) == BSStorageDefs::kSuccess) {
         bretVal = true;
         if (uiObjectID) {
-            arbDataValid = akSaveLoadInterface.GetObjectForSaveID(uiObjectID, kObjToUnbind) && arbDataValid;
+            arbDataValid = akSaveLoadInterface.GetObjectBySaveHandle(uiObjectID, kObjToUnbind) && arbDataValid;
         }
     } else {
         bretVal = false;
@@ -273,7 +273,7 @@ bool Stack::LoadStack(const BSStorage& arkStorage, IVMSaveLoadInterface& akSaveL
         }
     }
     if (bretVal && (ucFlags & 2)) {
-        if (akSaveLoadInterface.CreateTasklet(this, pOwningTasklet) && pOwningTasklet) {
+        if (akSaveLoadInterface.CreateEmptyTasklet(this, pOwningTasklet) && pOwningTasklet) {
             bretVal = pOwningTasklet->LoadTasklet(arkStorage, arkVM);
         } else {
             bretVal = false;

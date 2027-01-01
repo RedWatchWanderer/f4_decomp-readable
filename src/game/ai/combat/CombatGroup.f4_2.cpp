@@ -214,7 +214,7 @@ namespace BSRandom
 
 struct CombatMember
 {
-    BSPointerHandle<Actor> hActor;  // name guessed
+    BSPointerHandle<Actor> hActor;  // src: PDB 1.10.155 (name)
     float fWeightedDPS;           // meaning unknown
     uint64_t uiUnknown08;           // meaning unknown
     uint64_t spCluster;           // meaning unknown

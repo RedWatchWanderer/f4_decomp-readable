@@ -5794,6 +5794,7 @@ void hknpWorldEx_removeBodiesWhichLeftTheBroadPhase(hknpWorld* world, void*, con
 }   // namespace ns_hknpWorldEx_removeBodiesWhichLeftTheBroadPhase
 
 // @f4 0x1414c5340  Havok/physics/physics/dynamics/world/hknpWorld.cpp:2569
+// src: PDB 1.10.155 name hknpWorldEx::freezeBodiesWhichLeftTheBroadPhase.
 // Default transform vector shared by the engine's transform tables.
 extern const float g_vectorfConstants_2_m128_f32_0[4];
 
@@ -5809,8 +5810,8 @@ struct ElementHandle {
     int32_t index;
 };
 
-// src: reasoned name - applies the default transform to the indexed element, then tags it with state 3.
-void SetIndexedTransformAndState(void* owner, void* reserved, ElementHandle* handle)
+// description (ours): applies the default transform to the indexed element, then tags it with state 3.
+void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void* owner, void* reserved, ElementHandle* handle)
 {
     hknpWorld_setBodyVelocity(owner, handle->index, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
     hknpWorld_setBodyMotionProperties(owner, handle->index, 3);
@@ -8513,7 +8514,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;              // hkMemoryRouter::s
 struct AllocatorVtable
 {
     void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
+    void* (__fastcall* blockAlloc)(void* allocator, unsigned __int64 size);
 };
 
 struct Allocator
@@ -8539,7 +8540,7 @@ void* hkSignal1_subscribe_hknpMaterialId(hkSignal1_hknpMaterialId* signal, void*
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)router[11];
-    void* memory = allocator->vtable->allocate(allocator, 32);
+    void* memory = allocator->vtable->blockAlloc(allocator, 32);
     SignalSlot* slot = (SignalSlot*)memory;
     if (slot != nullptr)
     {
@@ -15534,7 +15535,7 @@ struct SharedObjectDispatch
     void (*destroy)(SharedObject*);
     void (*dispose)(SharedObject*);
     void (*retire)(SharedObject*);
-    void (*releaseLastReference)(SharedObject*);
+    void (*deleteThisReferencedObject)(SharedObject*);
 };
 
 union ReferenceState
@@ -15597,7 +15598,7 @@ void hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorld(hkRefPtr_hknpMateria
     SharedObject* previous = destination->m_pntr;
     if (previous && previous->references.counts.lifetimeTag && previous->DropReference())
     {
-        previous->dispatch->releaseLastReference(previous);
+        previous->dispatch->deleteThisReferencedObject(previous);
     }
     destination->m_pntr = rp.m_pntr;
 }
@@ -16238,7 +16239,7 @@ struct HandlerVtable
 {
     void* unk00;
     void* unk08;
-    void (*release)(Region* region, void* object, uint32_t size);
+    void (*blockFree)(Region* region, void* object, uint32_t size);
 };
 
 void* hknpCollisionQueryDispatcherBase_scalar_deleting_dtor(void* object, uint8_t shouldRelease)
@@ -16249,7 +16250,7 @@ void* hknpCollisionQueryDispatcherBase_scalar_deleting_dtor(void* object, uint8_
         void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         Region* region = (Region*)*(void**)((uint8_t*)tls + 0x58);
         HandlerVtable* vtable = (HandlerVtable*)region->vtable;
-        vtable->release(region, object, 0x7e0);
+        vtable->blockFree(region, object, 0x7e0);
     }
     return result;
 }
@@ -16675,7 +16676,7 @@ struct ManagerVtable
 {
     void* unk00;
     void* unk08;
-    void (*unk10)(void* object, void* arg, uint32_t size);
+    void (*blockFree)(void* object, void* arg, uint32_t size);
 };
 
 void* hknpDeactivationManager_scalar_deleting_dtor(void* object, int flags)
@@ -16687,7 +16688,7 @@ void* hknpDeactivationManager_scalar_deleting_dtor(void* object, int flags)
         ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* manager = data->manager;
         ManagerVtable* vtable = *(ManagerVtable**)manager;
-        vtable->unk10(manager, object, 0xc8);
+        vtable->blockFree(manager, object, 0xc8);
     }
 
     return object;
@@ -21394,7 +21395,7 @@ struct hknpSimulationContext {
     hknpSimulationThreadContext* getThreadContext(int i);
 };
 
-// src: reasoned; address of entry i. Name unknown.
+// src: reasoned; address of entry i.
 hknpSimulationThreadContext* hknpSimulationContext::getThreadContext(int i)
 {
     return &entries[i];
@@ -21413,8 +21414,8 @@ void hknpDeactivationManager_initDeactivationManager(hknpDeactivationManager* de
 }
 
 // @f4 0x1414d4410  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.h:124
-// src: REASONED sets the result to the largest signed 32-bit value.
-void SetSignedMaximum(int32_t* value) {
+// src: PDB 1.10.155 name hknpConstraintManager::ConstraintOps::invalidate; description (ours): sets the result to the largest signed 32-bit value.
+void hknpConstraintManager_ConstraintOps_invalidate(int32_t* value) {
     *value = 2147483647;
 }
 
@@ -21475,7 +21476,7 @@ struct hknpConstraint {
     bool isEnabled() const;
 };
 
-// src: reasoned; true when bit 2 of the +0x16 byte is clear. Name unknown.
+// src: reasoned; true when bit 2 of the +0x16 byte is clear.
 bool hknpConstraint::isEnabled() const
 {
     return !bit2;

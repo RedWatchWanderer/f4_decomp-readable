@@ -160,14 +160,14 @@ void HUDMeterBase::SetMeterPercent(float afPercent)
 namespace ns_HUDMeterBase_SetBackgroundPercent {
 void BSGFxObject_SetMemberFloat(void* target, const char* name, float value);  // sets a named number on the target
 
-// src: reasoned name. An object with an optional display holder at +0x308 (its target at +8).
+// src: PDB 1.10.155 (name). An object with an optional display holder at +0x308 (its target at +8).
 struct HUDMeterBase {
     char unk000[0x308];
     char* OptionalBarMC;  // 308
     void SetBackgroundPercent(float percent);
 };
 
-// src: reasoned name. Shows the percentage as a fraction on the display's "Percent" member, if there is a display.
+// src: PDB 1.10.155 (name). Shows the percentage as a fraction on the display's "Percent" member, if there is a display.
 void HUDMeterBase::SetBackgroundPercent(float afPercent)
 {
     char* display = OptionalBarMC;

@@ -141,7 +141,7 @@ struct NiBlendAccumTransformInterpolator
     void SetAccumulatedTransform(const NiQuatTransform& source);
 };
 
-// src: reasoned name — copies the set values, skipping the unset sentinel.
+// src: PDB 1.10.155 (name) — copies the set values, skipping the unset sentinel.
 void NiBlendAccumTransformInterpolator::SetAccumulatedTransform(const NiQuatTransform& kTransform)
 {
     float fField00 = kTransform.m_kTranslate_x;

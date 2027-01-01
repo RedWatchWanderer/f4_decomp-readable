@@ -2678,7 +2678,7 @@ struct BSStaticStringT_260
     {
     }
 
-    void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
+    void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(const char* format, ...) throw();
 
     const char* c_str() const
     {
@@ -2857,7 +2857,7 @@ void CreationClubPluginUtility_GetManifestFilepath(const Value* arModDataObj, BS
     {
         const char* prefix = sCreationsDownloadDirectory_uValue_str;
         const char* dataPath = BSGameDataSystemUtility_QInstance()->cModsStagingDirectory;
-        strmanifestFilename.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
+        strmanifestFilename.BSStringT_char_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
     arManifestFile.BSFixedString_operator_shl(strmanifestFilename.c_str());
 }
@@ -5485,7 +5485,7 @@ extern const char* sCreationsDownloadDirectory_uValue_str;
 extern unsigned char CreationClub_strCKMDownloadFolder[];
 
 extern BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance();
-extern void BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
+extern void BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
 extern bool BSSystemDir_MakeDir(const char* path);
 extern void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* dst, const char* fmt, ...);
 
@@ -5494,12 +5494,12 @@ void CreationClub_InitCreationStagingFolders(void* this_ptr) {
     const char* str = sCreationsDownloadDirectory_uValue_str;
     BSStaticStringT_260 strPath;
     BSGameDataSystemUtility* utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", utility->cModsStagingDirectory, str);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", utility->cModsStagingDirectory, str);
     const char* fallback = "";
     const char* pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     utility = BSGameDataSystemUtility_QInstance();
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", utility->cModsStagingDirectory);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", utility->cModsStagingDirectory);
     pString = strPath.pString != nullptr ? strPath.pString : fallback;
     BSSystemDir_MakeDir(pString);
     const char* downloadDir = sCreationsDownloadDirectory_uValue_str;
@@ -12640,7 +12640,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -12659,7 +12659,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_CreationClubMenu(std__
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->_Impl = NULL;
     }
 }
@@ -12706,7 +12706,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -12725,7 +12725,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_CreationClubMenu(std__Func
     OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->_Impl = NULL;
     }
 }

@@ -334,7 +334,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -460,7 +460,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -525,7 +525,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -3888,7 +3888,7 @@ extern "C" void hkStringPtr_dtor(void* element);
 struct AllocatorVtable
 {
     void* m_auSlots00[4];                                     // 0x00..0x1f
-    void (*m_vfunc20)(void* self, void* data, uint32_t bytes);  // 0x20
+    void (*bufFree)(void* self, void* data, uint32_t bytes);  // 0x20
 };
 
 // src: reasoned name
@@ -3897,7 +3897,7 @@ struct hkMemoryAllocator
     AllocatorVtable* m_pVtable;  // 0x00
 };
 
-// One 8-byte element.  src: reasoned name
+// One 8-byte element.  src: PDB 1.10.155 (name)
 struct hkStringPtr
 {
     uint64_t m_stringAndFlag;
@@ -3923,7 +3923,7 @@ void hkArrayBase_hkStringPtr_clearAndDeallocate(hkArrayBase_hkStringPtr* self, h
     if ((int32_t)capacity >= 0)
     {
         int numBytes = (capacity & 0x3fffffff) * 8;
-        alloc->m_pVtable->m_vfunc20(alloc, self->m_data, numBytes);
+        alloc->m_pVtable->bufFree(alloc, self->m_data, numBytes);
     }
 
     self->m_data = NULL;
@@ -5675,6 +5675,7 @@ void hkQueue_hkbEvent_setCapacity(hkQueue_hkbEvent* buffer, int n)
 }   // namespace ns_hkQueue_hkbEvent_setCapacity
 
 // @f4 0x14164aca0  Havok/behavior/behavior/character/hkbCharacter.inl:106
+// src: PDB 1.10.155 name hkbCharacter::setProjectData.
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -5693,14 +5694,14 @@ struct LocalHkRefPtr {
 
 // An object holding an hkRefPtr<T> at +0x88.  src: reasoned
 struct HavokReferenceOwner {
-    void SetReference(hkReferencedObject* projectData);
+    void setProjectData(hkReferencedObject* projectData);
 
     uint8_t unk000[0x88];
     LocalHkRefPtr m_projectData;
 };
 
-// src: reasoned name (replaces the held object)
-void HavokReferenceOwner::SetReference(hkReferencedObject* projectData)
+// description (ours): (replaces the held object)
+void HavokReferenceOwner::setProjectData(hkReferencedObject* projectData)
 {
     m_projectData = projectData;
 }

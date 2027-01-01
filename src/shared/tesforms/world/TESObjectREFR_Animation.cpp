@@ -320,7 +320,7 @@ struct SubObject;
 struct SubObjectVtable
 {
     void* m_pUnused[0x10 / 8];
-    void (*m_pRelease)(SubObject* aSelf);
+    void (*EventSuccessfullyProcessed)(SubObject* aSelf);
 };
 
 // The sub-object the call is made on.  src: reasoned name
@@ -339,7 +339,7 @@ struct SubHolder
 // Releases the sub-object.  src: reasoned name
 int TESObjectREFR_ProcessEvent_BSActiveGraphIfInactiveEvent(SubHolder* self)
 {
-    self->m_sub.m_pVtable->m_pRelease(&self->m_sub);
+    self->m_sub.m_pVtable->EventSuccessfullyProcessed(&self->m_sub);
     return Continue;
 }
 
@@ -1625,7 +1625,7 @@ extern "C" void BSFixedString_ctor(void* pString);
 // Initialises a smart pointer to null.  src: traced callee
 extern "C" void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* pPointer);
 
-// The object with two fixed strings, a pointer and a flag.  src: reasoned name
+// The object with two fixed strings, a pointer and a flag.  src: PDB 1.10.155 (name)
 struct BGSBehaviorRootData {
     uint8_t IdleManagerRootToUse[0x08];   // +0x00
     uint8_t BehaviorRootFilename[0x08];   // +0x08

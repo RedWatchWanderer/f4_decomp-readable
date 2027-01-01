@@ -1183,7 +1183,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
-    virtual void BlockFree(void* block, int32_t bytes);
+    virtual void blockFree(void* block, int32_t bytes);
 };
 
 struct StackAllocator
@@ -1213,7 +1213,7 @@ void hkError_operator_delete(AllocatedBlock* p, size_t nbytes)
     if (size != 0xffffu)
         nbytes = size;
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->heap->BlockFree(p, static_cast<int32_t>(nbytes));
+    return router->heap->blockFree(p, static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_hkError_operator_delete
 
@@ -1929,6 +1929,7 @@ void RagdollFurnitureModifierSingleton::KillSDM()
 }
 
 // @f4 0x1406352c0  Havok/common/base/container/array/hkarray.inl:169
+// src: PDB 1.10.155 name hkArrayBase::_clearAndDeallocate.
 struct SixteenByteElementBuffer
 {
     void* m_data;
@@ -1945,8 +1946,8 @@ struct BufferMemoryAllocator
     virtual void bufFree(void* data, unsigned int bytes);
 };
 
-// src: reasoned name; clears a buffer and frees owned storage containing sixteen-byte elements.
-void ClearAndFreeSixteenByteElementBuffer(
+// description (ours): clears a buffer and frees owned storage containing sixteen-byte elements.
+void hkArrayBase_hkFileLine_clearAndDeallocate(
     SixteenByteElementBuffer* buffer, BufferMemoryAllocator* alloc)
 {
     buffer->m_size = 0;

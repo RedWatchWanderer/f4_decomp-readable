@@ -424,7 +424,7 @@ namespace ns_BGSBodyPart_ClearData {
 struct SubVtbl
 {
     void* m_pad00[3];
-    void (*slot3)(void* self);   // +0x18
+    void (*ClearDataComponent)(void* self);   // +0x18
 };
 
 // The polymorphic sub-object at +0x50.  src: reasoned name
@@ -433,7 +433,7 @@ struct TESModel
     SubVtbl* m_pVtable;   // +0x00
 };
 
-// The object holding the sub-object and two pointers.  src: reasoned name
+// The object holding the sub-object and two pointers.  src: PDB 1.10.155 (name)
 struct BGSBodyPart
 {
     uint8_t pad000[0x50];
@@ -444,10 +444,10 @@ struct BGSBodyPart
     void ClearData();
 };
 
-// Calls the sub-object's slot and clears two pointers.  src: reasoned name
+// Calls the sub-object's slot and clears two pointers.  src: PDB 1.10.155 (name)
 void BGSBodyPart::ClearData()
 {
-    ExplosionSpecialDebris.m_pVtable->slot3(&ExplosionSpecialDebris);
+    ExplosionSpecialDebris.m_pVtable->ClearDataComponent(&ExplosionSpecialDebris);
     pMeatCapTextureSet = 0;
     pMeatCollarTextureSet = 0;
 }
@@ -578,7 +578,7 @@ struct ValueRef {
 // Runs the operation on the object with the value.  src: traced callee
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_85893f47(void* pObject, ValueRef* pRef);
 
-// Runs the operation when the object is present.  src: reasoned name
+// Runs the operation when the object is present.  src: PDB 1.10.155 (name)
 void BGSBodyPart::HideOnCrippleGeometry(uint32_t auIndex, NiAVObject* apObj)
 {
     if (apObj == NULL)

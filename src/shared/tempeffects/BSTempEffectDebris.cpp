@@ -384,7 +384,7 @@ extern ListNode*     BSTempEffectDebris_DebrisLimitList_m_pkHead;  // list head
 extern ListNode*     BSTempEffectDebris_DebrisLimitList_m_pkTail;  // list tail
 extern uint32_t      BSTempEffectDebris_DebrisLimitList_m_uiCount;  // element count
 
-// BSTempEffectDebris_AddtoDebrisCounter: insert value at the head of the global list.
+// BSTempEffectDebris::AddtoDebrisCounter: insert value at the head of the global list.
 // Name unknown; kept as the address placeholder (Q9).
 void BSTempEffectDebris::AddtoDebrisCounter(BSTempEffectDebris* abDebrisObject) {
     if (!abDebrisObject)

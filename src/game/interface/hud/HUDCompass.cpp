@@ -717,7 +717,7 @@ struct HUDDataModel {
 
 void BSTObjectArena_CopyTo_HUDMarkerData(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x140a1d620 on the part at +0x1340 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x140a1d620 on the part at +0x1340 with the argument while
 // holding the object's lock.
 void HUDDataModel::CopyOutHUDMarkerData(void* arOutContainer)
 {

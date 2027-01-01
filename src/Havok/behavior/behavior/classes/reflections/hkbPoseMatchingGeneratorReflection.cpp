@@ -31,7 +31,7 @@ void finishLoadedObjecthkbPoseMatchingGenerator(uint64_t *p)
 
 // @f4 0x1418d14e0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:293
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbPoseMatchingGenerator;
 
@@ -110,7 +110,7 @@ void hkbPoseMatchingGenerator_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d1610

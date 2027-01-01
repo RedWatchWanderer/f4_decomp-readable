@@ -364,7 +364,7 @@ void hknpEventMergeAndDispatcher_operator_delete(GameObject* object, uint64_t in
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141774d40  Havok/common/base/container/array/hkarray.inl:169

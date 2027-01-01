@@ -1035,7 +1035,7 @@ struct BSXAudio2DataSrc {
     bool IsLastStreamPacket(const StreamPacket* range) const;
 };
 
-// src: reasoned; true when the buffer has data and the range ends at or past the limit. Name unknown.
+// src: reasoned; true when the buffer has data and the range ends at or past the limit.
 bool BSXAudio2DataSrc::IsLastStreamPacket(const StreamPacket* arPacket) const
 {
     return spAsyncStream && arPacket->uiDataOffset + arPacket->uiPlaybackBufferUtilization >= RiffData_uiDataSize;
@@ -1407,7 +1407,7 @@ void BSTEventSource_BSXAudio2StreamEvent_Notify(BSSpinLock *, const BufferEvent 
 struct AsyncStream {
   struct Methods {
     void *base[11];
-    int (*poll)(AsyncStream *, unsigned *, bool);
+    int (*DoWait)(AsyncStream *, unsigned *, bool);
   } *methods;
 };
 struct BSXAudio2DataSrc {
@@ -1443,7 +1443,7 @@ void UpdateAudioStreamBuffers(BSXAudio2StreamState *pump) {
     unsigned saved = etMemContextS;
     etMemContextS = 0x30;
     unsigned read;
-    int status = stream->spAsyncStream->methods->poll(stream->spAsyncStream, &read, false);
+    int status = stream->spAsyncStream->methods->DoWait(stream->spAsyncStream, &read, false);
     etMemContextS = saved;
     if (status == 0) {
       StreamPacket *b = pump->pStreamPacketA[pump->cActivePacketIndex];
@@ -1522,7 +1522,7 @@ struct BSXAudio2StreamState {
     void ResetStream();
 };
 
-// src: reasoned; marks the voice pending with no index. Name unknown.
+// src: reasoned; marks the voice pending with no index.
 void BSXAudio2StreamState::ResetStream()
 {
     bResetQueued = true;

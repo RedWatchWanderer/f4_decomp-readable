@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141de6da0  Havok/behavior/behavior/classes/reflections/hkbScriptGeneratorReflection.cpp:155
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbScriptGenerator(void* apThis)
 
 // @f4 0x141de6dc0  Havok/behavior/behavior/classes/reflections/hkbScriptGeneratorReflection.cpp:161
 namespace ns_cleanupLoadedObjecthkbScriptGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbScriptGenerator;
 

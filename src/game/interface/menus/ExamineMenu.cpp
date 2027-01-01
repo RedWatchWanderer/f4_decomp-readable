@@ -318,7 +318,7 @@ struct LazyOwnerVtable {
     void* slot138;
     void* slot140;
     void* slot148;
-    void (*unk150)(LazyOwner* self);
+    void (*CreateModdedInventoryItem)(LazyOwner* self);
 };
 
 struct LazyOwner {
@@ -332,7 +332,7 @@ void* ExamineMenu_GetCurrentObj(LazyOwner* owner)
 {
     LazyOwner* self = owner;
     if (self->ModdedInventoryItem_pObject == 0) {
-        self->vtable->unk150(self);
+        self->vtable->CreateModdedInventoryItem(self);
     }
     void* value = self->ModdedInventoryItem_pObject;
     if (value == 0 || &self->ModdedInventoryItem_pObject == 0) {
@@ -581,7 +581,7 @@ struct Entry
 
 void* BGSInventoryInterface_RequestInventoryItem(void* owner, const Key* key) throw();
 void* BaseExtraList_GetExtraData(void* entries, uint8_t kind) throw();
-void* GetIndexedStackNodeValue(const void* stack, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* stack, unsigned int index);
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern Key InventoryUserUIInterface_INVALID_ENTRY;
@@ -613,7 +613,7 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
     void* owner = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
     if (owner)
     {
-        Node* node = (Node*)GetIndexedStackNodeValue(owner, *key->Name());
+        Node* node = (Node*)BGSInventoryItem_GetExtraDataAt(owner, *key->Name());
         if (node)
         {
             void* found;
@@ -1626,7 +1626,7 @@ struct Entry
 
 BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(void* owner, const Key* key) throw();
 void* ExtraDataList_GetInstanceData(void* node) throw();
-void* GetIndexedStackNodeValue(const void* stack, unsigned int index);
+void* BGSInventoryItem_GetExtraDataAt(const void* stack, unsigned int index);
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern Key InventoryUserUIInterface_INVALID_ENTRY;
@@ -1662,7 +1662,7 @@ void CookingMenu::ExamineMenu_SetDataForConditionCheck()
     void* first;
     if (owner)
     {
-        pextraList = GetIndexedStackNodeValue(owner, *key->Name());
+        pextraList = BGSInventoryItem_GetExtraDataAt(owner, *key->Name());
         first = owner->pObject;
     }
     else
@@ -13330,7 +13330,7 @@ void FUN_keep_TwoValueVisitor(TwoValueVisitor<int>* visitor) { visitor->TwoValue
 
 // @f4 0x140b2f890  game/interface/menus/ExamineMenu.h:142
 namespace ns_ExamineMenu_ComponentBuilderFunctor_operator_call {
-// The event the handler receives.  src: reasoned name
+// The event the handler receives.  src: PDB 1.10.155 (name)
 struct TESForm {
     unsigned char pad00[0x1a];  // 0x00
     uint8_t cFormType;               // 0x1a
@@ -14370,7 +14370,7 @@ struct ComponentBuilderFunctor
 };
 
 // Resets the array and stores the new value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ComponentBuilderFunctor::ResetItems(TESObjectMISC* apObject)
 {
     pObject = apObject;
@@ -14751,7 +14751,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value_Objec
 void Scaleform_GFx_Value_operator_assign(Value* dst,
                    const Value* src);
 
-// FindFormFunc_Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
+// FindFormFunc::Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
 void FindFormFunc::Visit(
                    uint32_t idx,
                    const Value* val)

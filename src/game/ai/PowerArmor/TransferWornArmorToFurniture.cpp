@@ -23,7 +23,7 @@ enum ForEachResult
 }
 
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiStackIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiStackIndex);
 
 // src: PC_PDB_2019 (BSScrapArray)
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
@@ -136,7 +136,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
             BSAutoReadLock kLock(&pList->RWLock);
             for (BGSInventoryItem& rItem : pList->data)
             {
-                if (HasIndexedStackActivity(&rItem, 0) && PowerArmor_lambda_24d552ec_operator_call(&kCollect, &rItem) != BSContainer::FER_CONTINUE)
+                if (BGSInventoryItem_IsEquipped(&rItem, 0) && PowerArmor_lambda_24d552ec_operator_call(&kCollect, &rItem) != BSContainer::FER_CONTINUE)
                     break;
             }
         }

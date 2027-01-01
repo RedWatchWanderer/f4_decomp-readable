@@ -10,21 +10,6 @@
 
 // @f4 0x141c1e530  gamebryo/corelibs/nianimation/NiColorData.cpp:108
 namespace ns_NiColorData_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -113,7 +98,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -387,7 +372,7 @@ OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRe
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

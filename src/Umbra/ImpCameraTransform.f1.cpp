@@ -58,7 +58,7 @@ void UmbraMatrix4x4Transpose(float (*matrix)[4]);
 Umbra::Matrix4x4 Umbra_operator_mul_Matrix4x4(const Umbra::Matrix4x4& view, const Umbra::Matrix4x4& projection);
 void Umbra_Matrix4x4_invert(Umbra::Matrix4x4* result, const Umbra::Matrix4x4* matrix);
 
-// src: reasoned name, rebuilds the combined camera projection and position.
+// src: PDB 1.10.155 (name), rebuilds the combined camera projection and position.
 void Umbra::ImpCameraTransform::update()
 {
     if (hasFrustum)

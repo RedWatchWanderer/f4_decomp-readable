@@ -2845,7 +2845,7 @@ namespace ns_BSFaceGenUtils_lambda_2cbd58e2_operator_call {
 // The demand lookup the lambda runs first.  src: traced callee
 extern "C" void BSFaceGenUtils_lambda_8fbaf7f8_operator_call(void* p);
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void v0();
@@ -3981,7 +3981,7 @@ struct FaceShader {
 struct FaceGeometry;
 struct GeometryMethods {
   void (*objectMethods[10])();
-  FaceGeometry *(*asTriShape)(FaceGeometry *);
+  FaceGeometry *(*IsTriShape)(FaceGeometry *);
 };
 struct AlphaProperty {
   char renderState[0x28];
@@ -4015,24 +4015,24 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
   AlphaProperty *palpha = apGeometry->alpha;
   if (!apFace && (pprop->flags & 2) > 0 && plitmat &&
       plitmat->Feature() == 4) {
-    apFace = apGeometry->methods->asTriShape(apGeometry);
+    apFace = apGeometry->methods->IsTriShape(apGeometry);
   } else if ((pprop->flags & 2) > 0 && plitmat && (pprop->flags & 16) > 0) {
     char name[260] = "\0";
     strcpy_s(name, sizeof(name), BSFixedString_QString(&apGeometry->name));
     char *pch;
     strtok_s(name, "_", &pch);
     if (!apHairline && !_strnicmp(pch, "Hairline", 8))
-      apHairline = apGeometry->methods->asTriShape(apGeometry);
+      apHairline = apGeometry->methods->IsTriShape(apGeometry);
     if (_strnicmp(BSFixedString_QString(&apGeometry->name), "beard", 5) &&
         _strnicmp(BSFixedString_QString(&apGeometry->name), "bigbeard", 8) &&
         (!apHair || (apHair->alpha && !(apHair->alpha->flags & 1) &&
                    (!palpha || !(palpha->flags & 1)))))
-      apHair = apGeometry->methods->asTriShape(apGeometry);
+      apHair = apGeometry->methods->IsTriShape(apGeometry);
   } else if (!palpha && plitmat && (pprop->flags & 1) > 0 &&
              (BSGeometry_GetVertexDesc(apGeometry) & 0x4010000000000000ULL) &&
              plitmat->Feature() != 4 &&
              BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), "eye")) {
-    apEyes = apGeometry->methods->asTriShape(apGeometry);
+    apEyes = apGeometry->methods->IsTriShape(apGeometry);
   }
   return 0;
 }
@@ -7681,7 +7681,7 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7702,7 +7702,7 @@ RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCel
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

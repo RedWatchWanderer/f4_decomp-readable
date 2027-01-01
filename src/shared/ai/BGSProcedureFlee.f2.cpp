@@ -325,7 +325,7 @@ extern void Pathing_FindPointOnNavMesh(void *, void *, void *, const NiPoint3 &,
 struct IAIWorldLocation {
   struct Methods {
     void *other[7];
-    const NiPoint3 &(*getPosition)(IAIWorldLocation *);
+    const NiPoint3 &(*GetLocationCoord)(IAIWorldLocation *);
   } *methods;
 };
 struct BGSProcedureFleeExecState {
@@ -383,7 +383,7 @@ NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePoin
       }
     }
   } else {
-    result = pLocation->methods->getPosition(pLocation);
+    result = pLocation->methods->GetLocationCoord(pLocation);
   }
   pFleePoint = result;
   return result;

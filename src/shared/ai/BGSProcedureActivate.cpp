@@ -777,6 +777,7 @@ extern "C" void BGSProcedureActivateExecState_SetPathRequest(uint8_t* self, RefC
 }
 
 // @f4 0x1406c4020  shared/ai/BGSProcedureActivate.cpp:1607
+// src: PDB 1.10.155 name BGSProcedureActivateExecState::GetPathingRequest.
 class CopiedReferencedObject {
 public:
   virtual ~CopiedReferencedObject();
@@ -784,7 +785,7 @@ public:
 };
 // src: reasoned — copies an intrusive reference, releasing the previous output
 // value.
-void CopyObjectReference(const void *owner, CopiedReferencedObject **output) {
+void BGSProcedureActivateExecState_GetPathingRequest(const void *owner, CopiedReferencedObject **output) {
   CopiedReferencedObject *value =
       *reinterpret_cast<CopiedReferencedObject *const *>(
           static_cast<const uint8_t *>(owner) + 0x48);
@@ -1309,7 +1310,7 @@ public:
 
         void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
 
-        // src: reasoned name (reads the completion info back)
+        // src: PDB 1.10.155 (name) (reads the completion info back)
         void LoadGame(BGSLoadGameBuffer* buffer)
         {
             buffer->LoadFormID(hActor);
@@ -1429,7 +1430,7 @@ struct IAIWorldLocation {
     virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
-// An object with an optional part at +0x40.  src: reasoned name
+// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
 struct BGSProcedureActivateExecState {
     char unknown000[0x40];
     IAIWorldLocation* pLocation;
@@ -1935,7 +1936,7 @@ struct BSPointerHandleSmartPointer {
 
 struct ActorVtable {
     unsigned char unk00[0x488];
-    TESRace* (*getRace)(Actor* self);
+    TESRace* (*GetVisualsRace)(Actor* self);
 };
 
 struct Actor {
@@ -2022,7 +2023,7 @@ bool NeedToExitPowerArmorToUseTarget(Actor* arActor, Handle* ahTarget)
             sptarget.m_pObject = (NiPointerHolder*)zero;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(*ahTarget, sptarget);
 
-            TESRace* actorRace = arActor->vtable->getRace(arActor);
+            TESRace* actorRace = arActor->vtable->GetVisualsRace(arActor);
             TESRace* powerRace = PowerArmor_GetPowerArmorRace();
             TESRace* palternateRace;
             if (actorRace == powerRace)

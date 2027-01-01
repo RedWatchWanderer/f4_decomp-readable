@@ -10010,7 +10010,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct RefCountedBlock
@@ -10032,7 +10032,7 @@ void Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject_operator_assign_Ptr(RefCo
 
         RefCountedBlock* previous = *target;
         if (previous != 0 && --previous->refCount == 0)
-            Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, previous);
+            Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, previous);
 
         *target = result;
     }
@@ -10040,7 +10040,7 @@ void Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject_operator_assign_Ptr(RefCo
     {
         RefCountedBlock* previous = *target;
         if (previous != 0 && --previous->refCount == 0)
-            Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, previous);
+            Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, previous);
 
         *target = 0;
     }
@@ -14450,7 +14450,7 @@ static inline void Release(Scaleform_GFx_ASStringNode* object)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
-// Points the destination at the first object of the owner's table.  src: reasoned name
+// Points the destination at the first object of the owner's table.  src: PDB 1.10.155 (name)
 void SystemEx::describeType(Scaleform_GFx_ASStringNode** result)
 {
     Scaleform_GFx_ASStringNode* temp;

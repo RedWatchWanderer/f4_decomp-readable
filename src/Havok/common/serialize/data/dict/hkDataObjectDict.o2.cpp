@@ -889,7 +889,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_intern(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::intern(void* result) const
 {
     hkDataWorldDict_ObjectTracker_intern(m_world->m_tracker, result);
@@ -1038,7 +1038,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_internClassNameHandle(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::internClassNameHandle(void* result) const
 {
     hkDataWorldDict_ObjectTracker_internClassNameHandle(m_world->m_tracker, result);
@@ -1864,7 +1864,7 @@ template void hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkPointer
 // @f4 0x1417d6000  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2362
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_StructArrayImplementation_removeMember {
-// StructArrayImplementation_removeMember: 156 bytes.
+// StructArrayImplementation::removeMember: 156 bytes.
 // Real name (PC_PDB_2019): StructArrayImplementation::removeMember
 // Declaration: void StructArrayImplementation::removeMember(`anonymous namespace'::InternedString s)
 // Original source file: Havok/Common/Serialize/Data/Dict/hkDataObjectDict.cpp
@@ -3715,13 +3715,13 @@ struct VariableIntArrayImplementation
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
-    virtual void vf32();
+    virtual void setAll();
 };
 
 
 void VariableIntArrayImplementation_setAll_uint(VariableIntArrayImplementation* apArg1)
 {
-    apArg1->vf32();
+    apArg1->setAll();
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint
 
@@ -3799,13 +3799,13 @@ struct VariableIntArrayImplementation
     virtual void vf27();
     virtual void vf28();
     virtual void vf29();
-    virtual void vf30();
+    virtual void setAll();
 };
 
 
 void VariableIntArrayImplementation_setAll_uint64(VariableIntArrayImplementation* apArg1)
 {
-    apArg1->vf30();
+    apArg1->setAll();
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint64
 
@@ -3984,7 +3984,7 @@ struct Vtable {
     void* unk78;
     void* unk80;
     void* unk88;
-    void (*unk90)(hkDataArrayImpl* self, uint32_t value, uint8_t code);
+    void (*setInt)(hkDataArrayImpl* self, uint32_t value, uint8_t code);
 };
 
 struct hkDataArrayImpl {
@@ -4012,7 +4012,7 @@ void ArrayOfTuplesImplementation_View_setAll_uchar(View* container, const unsign
     int64_t i = 0;
     while (i < n) {
         hkDataArrayImpl* vobj = container->m_owner->m_impl;
-        vobj->vtable->unk90(vobj, container->m_baseIndex + offset, v[i]);
+        vobj->vtable->setInt(vobj, container->m_baseIndex + offset, v[i]);
         ++i;
         ++offset;
     }
@@ -4097,7 +4097,7 @@ public:
 };
 
 // The implementation object behind a tuple view; its +0x18 member is the sink.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ArrayOfTuplesImplementation {
     uint8_t m_pad[0x18];
     hkDataArrayImpl* m_impl;  // +0x18
@@ -4814,7 +4814,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
+    virtual uint64_t setInt64(uint64_t, int64_t) = 0;
 };
 
 void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
@@ -4827,7 +4827,7 @@ void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<DispatchInterface_2a*>(self)->Invoke(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
+    reinterpret_cast<DispatchInterface_2a*>(self)->setInt64(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
 }
 

@@ -2135,7 +2135,7 @@ struct MemoryManagerVtbl
     void* unk48;
     void* unk50;
     void* unk58;
-    void (*unk60)(MemoryManager* self, void* block);
+    void (*Free)(MemoryManager* self, void* block);
 };
 
 struct DataDesc
@@ -2164,7 +2164,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl(Scaleform_HashsetCachedNo
 
     DataDesc* block = (DataDesc*)((uintptr_t)handle->Value_First & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->RefCount) == 0)
-        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
+        (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->Free((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
 
     handle->NextInChain = 0xfffffffffffffffe;
 }

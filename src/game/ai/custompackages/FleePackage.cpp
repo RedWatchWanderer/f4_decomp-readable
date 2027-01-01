@@ -430,7 +430,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0xf4.  src: reasoned name
+// An object holding a handle at +0xf4.  src: PDB 1.10.155 (name)
 struct FleePackage {
     char unknown000[0xf4];
     Handle hRefFleeTo;

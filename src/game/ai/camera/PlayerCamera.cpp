@@ -754,8 +754,8 @@ void PlayerCamera::PlayerCamera_Clear1stPersonCamera3D()
 }   // namespace ns_PlayerCamera_Clear1stPersonCamera3D
 
 // @f4 0x14124a320  game/ai/camera/PlayerCamera.cpp:2210
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAtE0Offset60(const float* const* pointers) {
+// src: PDB 1.10.155 name PlayerCamera::GetSittingRotation; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float PlayerCamera_GetSittingRotation(const float* const* pointers) {
     const float* pfst = pointers[28];
     if (pfst) {
         return pfst[24];
@@ -1246,14 +1246,14 @@ struct TESCameraState {
     uint32_t uiID;   // +0x20
 };
 
-// The object holding the node.  src: reasoned name
+// The object holding the node.  src: PDB 1.10.155 (name)
 struct PlayerCamera {
     uint8_t m_pad00[0x28];
     TESCameraState* spCurrentState;   // +0x28
     uint8_t QFreeRotationMode();
 };
 
-// Tells whether the node is usable.  src: reasoned name
+// Tells whether the node is usable.  src: PDB 1.10.155 (name)
 uint8_t PlayerCamera::QFreeRotationMode()
 {
     TESCameraState* pNode = spCurrentState;
@@ -2035,6 +2035,23 @@ void BSTArray_Add_PlayerCamera(char* sub, void* value);
 void BSTArray_Add_PlayerCamera_2(char* sub, void** link);
 void TESCamera_SetState(char* self, void* value);
 
+struct TESCameraState {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void GetTranslation(void**);
+};
+
 // Refreshes the object's cached item when its generation counter is current and it is not disabled.
 void PlayerCamera_StartVATSMode(char* self) {
     if (*reinterpret_cast<int32_t*>(self + 0x64) != hPlayer) {
@@ -2046,7 +2063,7 @@ void PlayerCamera_StartVATSMode(char* self) {
     void* owner = *reinterpret_cast<void**>(self + 0x28);
     void* currentCameraPos[2];
     typedef void (*ItemSlot)(void* self, void** out);
-    reinterpret_cast<ItemSlot>((*reinterpret_cast<void***>(owner))[13])(owner, currentCameraPos);
+    reinterpret_cast<TESCameraState*>(owner)->GetTranslation(currentCameraPos);
     void* current = *reinterpret_cast<void**>(self + 0x28);
     if (current != nullptr && current == *reinterpret_cast<void**>(self + 0x140)) {
         DialogueCameraState_SetCameraTranslation(*reinterpret_cast<void**>(self + 0x140), currentCameraPos);
@@ -2533,7 +2550,7 @@ struct TESCameraState;
 struct CameraSourceDispatch
 {
     void (*methods[12])();
-    void (*readRotation)(TESCameraState* source, Rotation* rotation);
+    void (*GetRotation)(TESCameraState* source, Rotation* rotation);
 };
 
 struct TESCameraState
@@ -2569,7 +2586,7 @@ void PlayerCamera::ToggleTrailerCameraMode()
     {
         Rotation currCameraRot;
         TESCameraState* source = this->spCurrentState;
-        source->dispatch->readRotation(source, &currCameraRot);
+        source->dispatch->GetRotation(source, &currCameraRot);
 
         Vector3 currCameraPos;
         PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
@@ -3371,17 +3388,18 @@ extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamer
 }   // namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList
 
 // @f4 0x14124c0d0  game/ai/camera/PlayerCamera.cpp:856
-// Forwards the call to the target object.  src: reasoned name
+// src: PDB 1.10.155 name PlayerCamera::PlayDialogueCameraEventCam.
+// Forwards the call to the target object.
 extern "C" void DialogueCameraState_PlayEventCamera(void* target, void* arg2, void* arg3, void* arg4);
 
-// An object that holds a forwarding target at 0x140.  src: reasoned name
+// An object that holds a forwarding target at 0x140.
 struct ForwardingHolder {
     char pad00[0x140];
     void* target;  // 0x140
 };
 
-// Forwards the three arguments to the holder's target when all of them are present.  src: reasoned name
-void ForwardToTarget(ForwardingHolder* self, void* apCamera, void* apLocationRef, void* apTargetRef)
+// Forwards the three arguments to the holder's target when all of them are present.
+void PlayerCamera_PlayDialogueCameraEventCam(ForwardingHolder* self, void* apCamera, void* apLocationRef, void* apTargetRef)
 {
     if (apLocationRef != NULL && apTargetRef != NULL && apCamera != NULL)
     {
@@ -4286,12 +4304,13 @@ void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 }   // namespace ns_PlayerCamera_ProcessWeaponDrawnChange
 
 // @f4 0x14124d550  game/ai/camera/PlayerCamera.cpp:2070
+// src: PDB 1.10.155 name PlayerCamera::SetCameraOverride.
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 extern void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(void* manager, unsigned char value);
 
-// src: reasoned name; notifies the manager before updating a changed byte property.
-void UpdateManagedByteProperty(layout::PlayerCamera* owner, unsigned char abEnable)
+// description (ours): notifies the manager before updating a changed byte property.
+void PlayerCamera_SetCameraOverride(layout::PlayerCamera* owner, unsigned char abEnable)
 {
     void* pstate = owner->CameraStatesA[0].pPtr;
     if (pstate) {
@@ -6174,8 +6193,8 @@ void BSTArray_DestructItems_TESCameraState(ElementArray* object, uint32_t aiStar
 }   // namespace ns_BSTArray_DestructItems_TESCameraState
 
 // @f4 0x14124ff70  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_BSTSmartPointer_TESCameraState_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x70)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);

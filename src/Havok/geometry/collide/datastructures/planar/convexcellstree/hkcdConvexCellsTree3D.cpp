@@ -376,8 +376,8 @@ public:
         uint32_t isLeaf() const { return m_flags & LEAF_FLAG; }  // src: reasoned name
         uint8_t getLabel() const { return uint8_t(m_flags >> SOLID_BIT); }  // src: reasoned name
 
-        uint32_t m_userData;  // src: reasoned name
-        uint32_t m_flags;   // src: reasoned name
+        uint32_t m_userData;  // src: PDB 1.10.155 (name)
+        uint32_t m_flags;   // src: PDB 1.10.155 (name)
     };
 
     // src: reasoned name
@@ -1178,7 +1178,7 @@ void hkcdConvexCellsTree3D_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141fdbac0

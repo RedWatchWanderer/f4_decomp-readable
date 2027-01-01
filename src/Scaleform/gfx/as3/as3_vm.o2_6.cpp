@@ -2876,7 +2876,7 @@ public:
 
 struct ReleaseVTable {
     void* slots[12];
-    void (*release)(void* obj, void* extra);
+    void (*Free)(void* obj, void* extra);
 };
 struct ReleaseHost { ReleaseVTable* vt; };
 extern ReleaseHost* Scaleform_Memory_pGlobalHeap;
@@ -2889,7 +2889,7 @@ void Value::Pick(Class* v)
         {
             Extra* e = Bonus;
             if (--e->refCount == 0)
-                Scaleform_Memory_pGlobalHeap->vt->release(Scaleform_Memory_pGlobalHeap, e);
+                Scaleform_Memory_pGlobalHeap->vt->Free(Scaleform_Memory_pGlobalHeap, e);
             Bonus = 0;
             value.pObject = 0;
             value.high = 0;
@@ -4467,13 +4467,13 @@ struct InteractiveObject
     virtual void vf93();
     virtual void vf94();
     virtual void vf95();
-    virtual void vf96();
+    virtual void OnKeyEvent();
 };
 
 
 void Scaleform_GFx_InteractiveObject_PropagateKeyEvent(InteractiveObject* apArg1)
 {
-    apArg1->vf96();
+    apArg1->OnKeyEvent();
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_PropagateKeyEvent
 
@@ -4555,13 +4555,13 @@ struct InteractiveObject
     virtual void vf69();
     virtual void vf70();
     virtual void vf71();
-    virtual void vf72();
+    virtual void OnEvent();
 };
 
 
 void Scaleform_GFx_InteractiveObject_PropagateMouseEvent(InteractiveObject* apArg1)
 {
-    apArg1->vf72();
+    apArg1->OnEvent();
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_PropagateMouseEvent
 
@@ -20846,7 +20846,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*, unsigned char);
+    virtual void Free(void*, unsigned char);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -20861,7 +20861,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_AS3_Abc_Reader_Reset(Scaleform_AutoPtr_Scal
             {
                 void* value = apArg1->pObject;
                 apArg1->Owner = 0;
-                Scaleform_Memory_pGlobalHeap->vf12(value, owner);
+                Scaleform_Memory_pGlobalHeap->Free(value, owner);
             }
         }
         apArg1->pObject = p;
@@ -22364,9 +22364,10 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_fl_external
 
 // @f4 0x1420cac10  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_Geolocation(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_Geolocation_ptr_AllocatorLH_Geolocation_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_Geolocation(self, heap, newSize);

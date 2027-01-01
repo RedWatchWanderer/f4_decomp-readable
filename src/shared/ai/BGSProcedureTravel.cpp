@@ -778,7 +778,7 @@ void BGSProcedureTravelExecState::ResetTravel()
 // The source object's vtable: slot 1 produces the value.  src: reasoned name
 struct SourceVtbl {
     void* m_pad00;
-    void* (*slot1)(void* self);   // +0x08
+    void* (*Clone)(void* self);   // +0x08
 };
 
 // The source object.  src: reasoned name
@@ -804,7 +804,7 @@ struct Self {
 // of a shared zero register.
 void BGSProcedureTravelExecState_Init(Self* self, SourceObject* apDestination)
 {
-    void* pResult = apDestination->m_pVTable->slot1(apDestination);
+    void* pResult = apDestination->m_pVTable->Clone(apDestination);
 
     self->pPackLocData = 0;
     self->m_uField20 = 1;
@@ -1402,7 +1402,7 @@ inline bool ProcessLevelFromPackage(const ActorPackage* package)
     return (package->iModifiedPackageFlag >> 13) & 1;
 }
 
-// src: reasoned name (a capturing visitor over actors; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a capturing visitor over actors).
 // Updates an actor's process level (the player excepted): from its distance against the fixed limit when the process
 // uses it, from the package when the package sets it, or from its distance against the given radius (and four times
 // that) otherwise.

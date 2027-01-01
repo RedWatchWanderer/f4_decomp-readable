@@ -470,7 +470,7 @@ public:
     VF1(2132) VF1(2133) VF1(2134) VF1(2135) VF1(2136) VF1(2137) VF1(2138) VF1(2139) VF1(2140) VF1(2141) VF1(2142) VF1(2143)
     VF1(2144) VF1(2145) VF1(2146) VF1(2147) VF1(2148) VF1(2149) VF1(2150) VF1(2151) VF1(2152) VF1(2153) VF1(2154) VF1(2155)
     VF1(2156) VF1(2157)
-    virtual void vf7c8();
+    virtual void InitiateGetUpPackage();
     char pad30[0x130 - 0x30];
     unsigned flags130;
     char pad134[0x300 - 0x134];
@@ -561,7 +561,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
         }
         if (!bAtDestination && (bNewPackage || (bPathComplete && !bPathFailed))) {
             if (pActor->IsInSittingSleepingState(false)) {
-                pActor->vf7c8();
+                pActor->InitiateGetUpPackage();
                 return;
             }
             if (!pActor->IsImmobile()) {
@@ -579,7 +579,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
         SmartPtr spcurrentFurniture(AIProcess_GetCurrentFurnitureHandle(process, &hFurn));
         if (!bAtDestination && !bPathFailed) {
             if (pActor->IsInSittingSleepingState(false)) {
-                pActor->vf7c8();
+                pActor->InitiateGetUpPackage();
                 return;
             }
             SmartPtr spdestRef(pDestination->GetAsRef().Raw());

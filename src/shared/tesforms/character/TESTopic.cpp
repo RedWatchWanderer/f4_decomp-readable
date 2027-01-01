@@ -1311,7 +1311,7 @@ struct TESTopic_ResetTopics_Sub {
     virtual void TESTopic_ResetTopics_vf38();
     virtual void TESTopic_ResetTopics_vf39();
     virtual void TESTopic_ResetTopics_vf40();
-    virtual void TESTopic_ResetTopics_vf41(uint32_t arg);
+    virtual void SetAltered(uint32_t arg);
 };
 
 struct TESTopic_ResetTopics_Obj {
@@ -1328,7 +1328,7 @@ extern "C" void TESTopic_ResetTopics(TESTopic_ResetTopics_Obj* self)
     self->m_uiPriorityAndJournalIndex &= 0xFF000000U;
     for (uint32_t i = 0; i < self->uiNumTopicInfos; ++i) {
         TESTopic_ResetTopics_Sub* item = self->pTopicInfosA[i];
-        item->TESTopic_ResetTopics_vf41(0);
+        item->SetAltered(0);
     }
 }
 
@@ -1504,7 +1504,7 @@ struct TESTopic {
 
 void TESTopic_Compact(TESTopic* owner, void* unk);   // prepares the list
 
-// src: reasoned name (inserts into the owner's list; the real name is not known yet).
+// src: PDB 1.10.155 (name) (inserts into the owner's list).
 // Inserts the item at the index (at most the end), moving the later items up; a full list is regrown to twice its
 // capacity (at least 2) first.
 void TESTopic::InsertTopicInfoAt(uint32_t auiIndex, TESTopicInfo* apInfo)
@@ -1626,7 +1626,7 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char*
 
 struct Vtbl {
     uint8_t unk00[0x1d0];
-    const char* (__fastcall* getName)(void* self);
+    const char* (__fastcall* GetFormEditorID)(void* self);
 };
 
 struct Obj {
@@ -1635,8 +1635,8 @@ struct Obj {
 
 extern "C" int QuickSortTopicCompare(Obj* apForm1, Obj* apForm2)
 {
-    const char* a = apForm2->vtable->getName(apForm2);
-    const char* b = apForm1->vtable->getName(apForm1);
+    const char* a = apForm2->vtable->GetFormEditorID(apForm2);
+    const char* b = apForm1->vtable->GetFormEditorID(apForm1);
     return _stricmp(b, a);
 }
 }   // namespace ns_QuickSortTopicCompare
@@ -1898,6 +1898,7 @@ uint32_t BSCRC32_CRC_TESTopic_BSIntToType(Key** aData, int aInitialValue, Contex
 }   // namespace ns_BSCRC32_CRC_TESTopic_BSIntToType
 
 // @f4 0x14061c950  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1914,8 +1915,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -3834,7 +3835,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_TESTopic_uint(UnkOwner* owner, uint64_t* aKey)
 {
@@ -3842,18 +3843,18 @@ void BSTHashMapBase_Remove_TESTopic_uint(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESTopic_uint
 
 // @f4 0x14061e900  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage
 
@@ -3965,14 +3966,14 @@ void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Node
 // @f4 0x14061eab0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_uint {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+bool BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_TESTopic_uint(HashMap* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
 	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor(a_map, a_map->entries, hash, aKey, &result);
+	return BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(a_map, a_map->entries, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_uint
 

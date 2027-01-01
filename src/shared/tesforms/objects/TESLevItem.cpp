@@ -244,10 +244,11 @@ const char* TESLevItem_GetOverrideName(const FullNameComponent* fullName)
 }   // namespace ns_TESLevItem_GetOverrideName
 
 // @f4 0x14031c8b0  shared/tesforms/objects/TESLevItem.cpp:123
+// src: PDB 1.10.155 name TESLevItem::GetCanContainFormsOfType.
 extern bool TESContainer_ContainerCanHoldType(uint32_t flags);
 // src: RTTI for TESLevItem, reasoned acceptance of common changes and the
 // item-specific flag.
-bool AcceptLeveledItemChange(void *item, uint32_t aucType) {
+bool TESLevItem_GetCanContainFormsOfType(void *item, uint32_t aucType) {
   (void)item;
   return TESContainer_ContainerCanHoldType(aucType) || aucType == CMPO_ID;
 }

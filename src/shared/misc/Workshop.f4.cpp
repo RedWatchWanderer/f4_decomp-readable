@@ -667,7 +667,7 @@ public:
     virtual void InitiateCannibalPackage();
     virtual void GetEyeHeading();
     virtual void GetEyeAngles();
-    virtual void QueryPosition(struct Workshop_ContextData& arQuery, NiPoint3* apAngle, void* apUnused);
+    virtual void GetEyeVector(struct Workshop_ContextData& arQuery, NiPoint3* apAngle, void* apUnused);
 
     void IncRefCount() { kHandleRef.IncRefCount(); }
     void DecRefCount() { kHandleRef.DecRefCount(); }
@@ -739,7 +739,7 @@ void Workshop::GetLoadedCounts(unsigned int& arDrawCount, unsigned int& arTriang
     context.fZAngle = pPlayer->data_Angle_z;
     context.pParentCell = pPlayer->pParentCell;
     context.pWorldSpace = pPlayer->GetWorldspace();
-    pPlayer->QueryPosition(context, &context.LookDir, nullptr);
+    pPlayer->GetEyeVector(context, &context.LookDir, nullptr);
     NiPointer<TESObjectREFR> spworkshop;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
     if (spworkshop) {
@@ -5600,8 +5600,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // The container that workshop items share.
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hSharedWorkshopContainer;
 
-// src: f4decomp_symbols.json (SetReferenceWantsDelete)
-void SetReferenceWantsDelete(TESObjectREFR* apRef, bool abWantsDelete);
+// src: f4decomp_symbols.json (TESObjectREFR_SetWantsDelete)
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* apRef, bool abWantsDelete);
 
 // Deletes objects when it is safe to.  src: f4decomp_symbols.json (DeferredDeleter::Add)
 namespace DeferredDeleter {
@@ -5619,7 +5619,7 @@ void Workshop::DestroySharedWorkshopContainer()
     NiPointer<TESObjectREFR> spcontainer;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hSharedWorkshopContainer, spcontainer);
     if (spcontainer) {
-        SetReferenceWantsDelete(spcontainer, true);
+        TESObjectREFR_SetWantsDelete(spcontainer, true);
         DeferredDeleter::Add(Workshop_hSharedWorkshopContainer);
     }
 }
@@ -8989,7 +8989,7 @@ class TESObjectREFR;
 struct RefVTable
 {
     char pad0000[0x460];
-    void* (*get3D)(const TESObjectREFR*);
+    void* (*Get3D)(const TESObjectREFR*);
 };
 
 class TESObjectREFR
@@ -9052,7 +9052,7 @@ void ForEachConnectPoint_lambda_e75324c6(const TESObjectREFR* apReference, const
     if (!apReference)
         return;
 
-    void* node = apReference->vtable->get3D(apReference);
+    void* node = apReference->vtable->Get3D(apReference);
     if (!node)
         return;
 

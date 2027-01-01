@@ -11,7 +11,7 @@
 
 // @f4 0x141e07ef0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:70
 namespace ns_finishLoadedObjecthknpVehicleDefaultAnalogDriverInput {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpVehicleDefaultAnalogDriverInput_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthknpVehicleDefaultAnalogDriverInput(void* p)
 
 // @f4 0x141e07f10  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpVehicleDefaultAnalogDriverInput;
 
@@ -260,7 +260,7 @@ void hknpVehicleDefaultAnalogDriverInput_operator_delete(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e08060  Havok/physics/physics/extensions/vehicle/driverinput/hknpVehicleDriverInput.h:80
@@ -276,7 +276,7 @@ void hknpVehicleDriverInput_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpVehicleDriverInput_operator_delete
 
@@ -292,7 +292,7 @@ void hknpVehicleDriverInputAnalogStatus_operator_delete(GameObject* object, uint
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e08100  Havok/physics/physics/extensions/vehicle/driverinput/hknpVehicleDriverInput.h:24
@@ -308,7 +308,7 @@ void hknpVehicleDriverInputStatus_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpVehicleDriverInputStatus_operator_delete
 

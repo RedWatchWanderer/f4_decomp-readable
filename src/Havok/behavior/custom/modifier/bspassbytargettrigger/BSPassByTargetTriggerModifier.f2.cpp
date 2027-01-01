@@ -33,7 +33,7 @@ class hkbNode;
 class hkbEventPayload : public hkReferencedObject {};
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 struct hkbEvent {
   int m_id;
@@ -109,7 +109,7 @@ void BSPassByTargetTriggerModifier::modify(const hkbContext &context, hkbGenerat
                 hkbEventQueue *queue = context.events();
                 hkbEvent event = {m_triggerEvent.m_id, m_triggerEvent.m_payload, this};
                 if (map)
-                    event.m_id = map->getExternalId(event.m_id);
+                    event.m_id = map->getExternal(event.m_id);
                 hkQueue_hkbEvent_enqueue(queue, event);
             }
             m_targetPassed = passed;

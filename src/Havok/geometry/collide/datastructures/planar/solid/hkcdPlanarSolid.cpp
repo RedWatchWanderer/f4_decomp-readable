@@ -1618,7 +1618,7 @@ void hkcdPlanarSolid_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f32620  Havok/common/base/types/hkrefptr.inl:109
@@ -2269,11 +2269,11 @@ namespace hkcdPlanarSolid
     struct ArrayIdDiscriminant;
     typedef hkHandle<hkUint32, 0xFFFFFFFF, ArrayIdDiscriminant> ArrayId;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     struct ArraySlot
     {
-        hkUint32 m_offset;  // src: reasoned name
-        int m_size;         // src: reasoned name
+        hkUint32 m_offset;  // src: PDB 1.10.155 (name)
+        int m_size;         // src: PDB 1.10.155 (name)
     };
 
     // src: RTTI (hkcdPlanarSolid::ArrayMgr)
@@ -2354,11 +2354,11 @@ namespace hkcdPlanarSolid
     struct ArrayIdDiscriminant;
     typedef hkHandle<hkUint32, 0xFFFFFFFF, ArrayIdDiscriminant> ArrayId;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     struct ArraySlot
     {
-        hkUint32 m_offset;  // src: reasoned name
-        int m_size;         // src: reasoned name
+        hkUint32 m_offset;  // src: PDB 1.10.155 (name)
+        int m_size;         // src: PDB 1.10.155 (name)
     };
 
     // src: RTTI (hkcdPlanarSolid::ArrayMgr)

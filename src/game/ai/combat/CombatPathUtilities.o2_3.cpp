@@ -4788,8 +4788,8 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFollow(
 }
 
 // @f4 0x1412217c0  bscore/BSTArray.inl:481
-// src: REASONED returns the address of the indexed entry using the observed byte stride.
-const uint8_t* GetArrayEntryAt0Stride38(const uint8_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry using the observed byte stride.
+const uint8_t* BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt(const uint8_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 0x38;
 }
 

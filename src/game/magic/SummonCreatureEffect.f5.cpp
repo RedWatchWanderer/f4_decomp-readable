@@ -124,7 +124,7 @@ public:
     virtual void UnknownVirtual37();
     virtual void UnknownVirtual38();
     virtual void UnknownVirtual39();
-    virtual void StartPlacement();   // src: reasoned (slot 58)
+    virtual void Init();   // src: reasoned (slot 58)
 
     unsigned char ucPlacementData[0xa0 - 0x10];   // 0x10
 };
@@ -242,7 +242,7 @@ void SummonCreatureEffect::Start()
             if (spSummonVisual)
             {
                 BSTSingletonSDMBase_pinstanceS_ProcessLists->AddTempEffect(spSummonVisual);
-                spSummonVisual->StartPlacement();
+                spSummonVisual->Init();
             }
         }
     }

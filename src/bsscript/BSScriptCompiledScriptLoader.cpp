@@ -313,7 +313,7 @@ void BSScriptCompiledScriptLoader_lambda_0ea3f818_operator_call(Reader* reader, 
 
 // @f4 0x142724780  bsscript/BSScriptCompiledScriptLoader.cpp:196
 namespace ns_BSScriptCompiledScriptLoader_lambda_8e0f4ac9_operator_call {
-// A one-pointer string value.  src: reasoned name
+// A one-pointer string value.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString& operator=(const char* text) throw();

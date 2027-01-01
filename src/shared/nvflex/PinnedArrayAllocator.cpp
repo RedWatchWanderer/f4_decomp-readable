@@ -22,7 +22,7 @@ struct PinnedArrayAllocator
 };
 
 // Allocates the element buffer and records its stride.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool PinnedArrayAllocator::Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize)
 {
     pBuffer = flexAlloc(auiMinNewSize * auiElemSize);

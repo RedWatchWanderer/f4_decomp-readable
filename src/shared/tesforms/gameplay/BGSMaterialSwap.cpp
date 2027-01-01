@@ -1431,7 +1431,7 @@ template BSTArray<char const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1402d7cc0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BGSMaterialSwap {
-// A one-pointer string value whose copy constructor is out of line.  src: reasoned name
+// A one-pointer string value whose copy constructor is out of line.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other) throw();
@@ -2095,11 +2095,12 @@ BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* BSTScatterTableKernel_
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap
 
 // @f4 0x1402d87e0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSMaterialSwap factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSMaterialSwapFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSMaterialSwap_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }

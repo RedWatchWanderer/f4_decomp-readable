@@ -339,7 +339,7 @@ void hkPlatformObjectWriter_Cache_operator_delete(GameObject* object, uint64_t i
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141935530  Havok/common/serialize/serialize/hkObjectWriter.h:18
@@ -354,7 +354,7 @@ void hkObjectWriter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141935580  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.h:40
@@ -369,7 +369,7 @@ void hkPlatformObjectWriter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419355d0

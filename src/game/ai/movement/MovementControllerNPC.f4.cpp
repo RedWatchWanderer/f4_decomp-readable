@@ -420,7 +420,7 @@ extern bool Actor_ShouldSaveAnimationData(const Actor *self);
 namespace BSPathingStream { template <class T> struct Trait; }
 class BSPathingStreamWrite {
 public:
-  virtual ~BSPathingStreamWrite();
+  virtual void Unk00();
   template <class T> bool Write(const T &arValue) { return BSPathingStream::Trait<T>::Write(*this, arValue); }
   virtual bool WriteFloat(float afValue);
   virtual void Reserved02();

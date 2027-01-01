@@ -927,7 +927,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CPRS = 0x53525043,   // the property sheet
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a container, or null.
 BaseFormComponent* GetComponentsCONT(TESForm* apForm, unsigned int auiType)
 {

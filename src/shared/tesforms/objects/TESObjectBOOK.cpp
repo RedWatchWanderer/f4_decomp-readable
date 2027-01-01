@@ -1605,7 +1605,7 @@ enum COMPONENT_ID
     COMPONENT_ID_FEIM = 0x4d494546   // the featured item message
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a book, or null.
 BaseFormComponent* GetComponentsBOOK(TESForm* apForm, unsigned int auiType)
 {
@@ -2694,9 +2694,9 @@ bool OLD_DATA_IsFlagSet(OLD_DATA* flags, uint32_t aeFlag)
 }   // namespace ns_OLD_DATA_IsFlagSet
 
 // @f4 0x1403381a0  shared/tesforms/objects/TESObjectBOOK.h:134
-// src: reasoned — recognizes the three even operation codes at the start of the
+// src: PDB 1.10.155 name OBJ_BOOK::IsTeachingFlag; description (ours): — recognizes the three even operation codes at the start of the
 // range.
-bool IsInitialEvenOperation(uint32_t aeFlag) {
+bool OBJ_BOOK_IsTeachingFlag(uint32_t aeFlag) {
   bool bisTeachingFlag = false;
   switch (aeFlag) {
   case OBJ_BOOK::BOOKFLAG_ADVANCES_ACTOR_VALUE:

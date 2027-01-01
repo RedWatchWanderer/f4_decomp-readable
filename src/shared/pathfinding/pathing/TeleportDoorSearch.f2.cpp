@@ -67,6 +67,7 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
 }
 
 // @f4 0x14077f100  bspathfinding/astarsearch.h:521
+// src: PDB 1.10.155 name AStarSearch::BuildPathStep.
 struct Node {
     float fCost;
     float fHeuristic;
@@ -108,14 +109,13 @@ struct SearchCtx {
     uint8_t pad120[0x18];
     SmallArray ConnectedNodes;
 
-    bool AdvanceSearch();
+    bool BuildPathStep();
 };
 
 extern "C" void AStarQueue_ParentSpaceNode_TeleportLink_AddNode(void* ctx, Node* n);
 
 // Advances one search step over neighbors and selects the next open node.
-// src: reasoned name
-bool SearchCtx::AdvanceSearch() {
+bool SearchCtx::BuildPathStep() {
     if (IsGoal(pLastSearchedNode)) {
         pBestNodeSoFar = pLastSearchedNode;
         pLastSearchedNode = 0;

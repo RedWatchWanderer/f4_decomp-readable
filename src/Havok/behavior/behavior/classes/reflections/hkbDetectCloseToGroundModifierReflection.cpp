@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141de19f0  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:178
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbDetectCloseToGroundModifier(void* apThis)
 
 // @f4 0x141de1a10  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:184
 namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDetectCloseToGroundModifier;
 

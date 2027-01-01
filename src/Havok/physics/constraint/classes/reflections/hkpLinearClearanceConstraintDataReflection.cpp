@@ -37,7 +37,7 @@ void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *p,uint32_t fin
 
 // @f4 0x141df24e0  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:168
 namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpLinearClearanceConstraintData;
 
@@ -90,7 +90,7 @@ void hkpLinearClearanceConstraintData_operator_delete(GameObject* object, uint64
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141df25e0

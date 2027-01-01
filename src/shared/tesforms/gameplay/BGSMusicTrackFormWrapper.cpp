@@ -1235,11 +1235,12 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_BSIMusicTrack
 
 // @f4 0x1404bb1a0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSMusicTrackFormWrapperFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSMusicTrackFormWrapper_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x78);
 }
@@ -1257,11 +1258,12 @@ void* ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName(ConcreteFormF
 }   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName
 
 // @f4 0x1404bb1c0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSMusicTrackFormWrapperFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1279,11 +1281,12 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper(ConcreteO
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bb1e0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSMusicTrackFormWrapperFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x4d);
 }

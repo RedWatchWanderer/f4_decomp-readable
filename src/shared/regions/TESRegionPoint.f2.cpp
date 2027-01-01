@@ -5,10 +5,10 @@
 #include "types/TESRegionPoint.h"
 
 // @f4 0x140296b30  shared/regions/TESRegionPoint.cpp:199
+// src: PDB 1.10.155 name TESRegionPoint::GetDistance.
 
 // Computes the Euclidean distance between two 2D points, or returns a default if the second point is null.
-// src: reasoned name
-float Distance2D(TESRegionPoint* p1, TESRegionPoint* apOther)
+float TESRegionPoint_GetDistance(TESRegionPoint* p1, TESRegionPoint* apOther)
 {
     if (apOther == 0)
     {

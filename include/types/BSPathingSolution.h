@@ -27,7 +27,7 @@ public:
     unsigned int GetVirtualNodeCount() const;
     const BSVirtualPathingNode *GetVirtualNode(unsigned int) const;
     BSVirtualPathingNode *GetVirtualNode(unsigned int);
-    const BSVirtualPathingNode *GetLastLoadedVirtualNode() const;
+    const BSVirtualPathingNode *GetFirstLoadedVirtualNode() const;
     unsigned int GetNodeCount() const;
     const BSPathingNode *GetNode(unsigned int) const;
     BSPathingNode *GetNode(unsigned int);

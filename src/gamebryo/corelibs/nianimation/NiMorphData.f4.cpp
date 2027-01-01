@@ -9,7 +9,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-// src: reasoned name, a binary input stream with a running byte position
+// src: PDB 1.10.155 (name), a binary input stream with a running byte position
 class NiBinaryStream
 {
 public:

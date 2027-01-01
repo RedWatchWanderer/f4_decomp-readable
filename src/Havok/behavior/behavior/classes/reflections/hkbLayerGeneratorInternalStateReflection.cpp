@@ -11,7 +11,7 @@
 
 // @f4 0x141de4e10  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbLayerGeneratorInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbLayerGeneratorInternalState_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbLayerGeneratorInternalState(void* p)
 
 // @f4 0x141de4e30  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbLayerGeneratorInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbLayerGeneratorInternalState;
 
@@ -143,7 +143,7 @@ void hkbLayerGeneratorInternalState_operator_delete(GameObject* object, uint64_t
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de5060  Havok/common/base/container/array/hkarray.inl:169

@@ -27,8 +27,9 @@ void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* obje
 }   // namespace ns_bhkQuadOrientationController_SetSizeImpl
 
 // @f4 0x141e168d0  bshavok/bhkQuadOrientationController.cpp:170
+// src: PDB 1.10.155 name bhkQuadOrientationController::UpdateSupportQueryLocationsImpl.
 
-// Four floats in one 16-byte record.  src: reasoned name
+// Four floats in one 16-byte record.
 struct Vec4 {
     float x;  // 0x00
     float y;  // 0x04
@@ -44,7 +45,7 @@ struct UpdateTarget {
     Vec4 SupportQueryPosA_BS[4];                // 0x50
 };
 
-// The object the transform is taken from.  src: reasoned name
+// The object the transform is taken from.
 struct GameObject {
     void** vtbl;                 // 0x000
     unsigned char unknown08[0x41c];
@@ -57,8 +58,8 @@ extern "C" void hkVector4f_setTransformedPos_hkTransformf(float* out, float* mat
 typedef void (*TransformFn)(GameObject*, Matrix*);
 
 // Transforms the four offset vectors by the object's current transform and shifts
-// their third component by the object's scale.  src: reasoned name
-void UpdateVectors(UpdateTarget* target, GameObject* obj)
+// their third component by the object's scale.
+void bhkQuadOrientationController_UpdateSupportQueryLocationsImpl(UpdateTarget* target, GameObject* obj)
 {
     if (!bhkCharacterController_GetShape(obj))
         return;

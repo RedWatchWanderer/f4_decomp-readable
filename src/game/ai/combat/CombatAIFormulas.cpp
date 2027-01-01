@@ -283,8 +283,9 @@ float CombatAIFormulas_Interpolate_3(float afValue, float afOutputRangeMin, floa
 }
 
 // @f4 0x14123bb50  game/ai/combat/CombatAIFormulas.cpp:185
-// Linear interpolation from start to end by t.  src: reasoned name
-float Lerp(float afValue, float afDesiredValue, float afPercent)
+// src: PDB 1.10.155 name CombatAIFormulas::Approach.
+// Linear interpolation from start to end by t.
+float CombatAIFormulas_Approach(float afValue, float afDesiredValue, float afPercent)
 {
     return (afDesiredValue - afValue) * afPercent + afValue;
 }

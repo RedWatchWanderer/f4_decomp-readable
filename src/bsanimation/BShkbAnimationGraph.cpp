@@ -2710,7 +2710,7 @@ struct BShkbAnimationGraph {
     bool GetRootTransformImpl(void* target) const;
 };
 
-// src: reasoned; HK2NINS_NiTransform on the target with the block data at its +0x14 offset; returns true. Name unknown.
+// src: reasoned; HK2NINS_NiTransform on the target with the block data at its +0x14 offset; returns true.
 bool BShkbAnimationGraph::GetRootTransformImpl(void* arTransf) const
 {
     Tracks* block = CharacterInstance_m_generatorOutput->m_tracks;
@@ -3827,7 +3827,7 @@ public:
     virtual void* WriteImpl(const Block* block);
 };
 
-// src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4. Name unknown.
+// src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4.
 void WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokVectorDataC)
 {
     Block tempVector;
@@ -3855,7 +3855,7 @@ public:
     virtual bool ReadImpl(Block* block);
 };
 
-// src: CRT import (memcpy_s); reads the value through vtable slot 5 into a local block and copies it out. Name unknown.
+// src: CRT import (memcpy_s); reads the value through vtable slot 5 into a local block and copies it out.
 void ReadSavedHavokVectorData(IAnimationStreamRead* arReadFrom, void* arSavedHavokVectorData)
 {
     Block tempVector;
@@ -3881,7 +3881,7 @@ public:
     virtual void* WriteImpl(const Block* block);
 };
 
-// src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3. Name unknown.
+// src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3.
 void WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQuaternionDataC)
 {
     Block tempQuaternion;
@@ -3908,7 +3908,7 @@ public:
     virtual bool ReadImpl(Block* block);
 };
 
-// src: CRT import (memcpy_s); reads the value through vtable slot 4 into a local block and copies it out. Name unknown.
+// src: CRT import (memcpy_s); reads the value through vtable slot 4 into a local block and copies it out.
 void ReadSavedHavokQuaternionData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQuaternionData)
 {
     Block tempQuaternion;
@@ -3933,7 +3933,7 @@ public:
     virtual void* WriteImpl(const Block* block);
 };
 
-// src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2. Name unknown.
+// src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2.
 void WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQsTransformDataC)
 {
     Block tempTransf;
@@ -3959,7 +3959,7 @@ public:
     virtual bool ReadImpl(Block* block);
 };
 
-// src: CRT import (memcpy_s); reads the value through vtable slot 3 into a local block and copies it out. Name unknown.
+// src: CRT import (memcpy_s); reads the value through vtable slot 3 into a local block and copies it out.
 void ReadSavedHavokQsTransformData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQsTransformData)
 {
     Block tempTransf;
@@ -4019,7 +4019,7 @@ struct IAnimationStreamWrite
     virtual void WriteInt32(int32_t value) = 0;                            // 0x08
     virtual void WriteMatrix3(const hkMatrix3& value) = 0;                 // 0x10
     virtual void WriteQuaternion(const hkQuaternion& value) = 0;           // 0x18
-    virtual void WriteVector4(const hkVector4& value) = 0;                 // 0x20
+    virtual void WriteImpl(const hkVector4& value) = 0;                 // 0x20
     virtual void WriteUnknown(const void* value) = 0;                      // 0x28
     virtual void WriteFloat(const float& value) = 0;                       // 0x30
 };
@@ -4032,7 +4032,7 @@ void WriteSavedLookAtModifierBoneData(IAnimationStreamWrite& arWriteTo, const Sa
         hkMatrix3 mat;
 
         memcpy_s(&vec, sizeof(vec), &arBoneDataC.CurrentFwdAxisLS, sizeof(vec));
-        arWriteTo.WriteVector4(vec);
+        arWriteTo.WriteImpl(vec);
 
         memcpy_s(&vec, sizeof(vec), &arBoneDataC.CurrentRotMS, sizeof(vec));
         arWriteTo.WriteQuaternion(vec);
@@ -4121,14 +4121,14 @@ void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *
 
 // @f4 0x141628540  bsanimation/BShkbAnimationGraph.cpp:1198
 namespace ns_AssignBoneWeights {
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct hkbGeneratorOutput
 {
     char* m_tracks;  // 0x00
 };
 
 // Fills the indexed 32-bit run with the value's bits.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void AssignBoneWeights(hkbGeneratorOutput* arOutput, float afWeight, int aiNumBones)
 {
     char* base = arOutput->m_tracks;
@@ -9953,9 +9953,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -9977,13 +9977,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             result = BShkbAnimationGraph_lambda_e1b71fb1_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && result != 1; ++i) {
@@ -13285,7 +13285,7 @@ struct BSTScatterTableDefaultKVStorage
 	uint64_t Value;          // 08
 };
 
-// src: reasoned name (constructor of the name/value pair)
+// src: PDB 1.10.155 (name) (constructor of the name/value pair)
 BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage(const char* aKey, const uint64_t& aValue)
 {
 	Key.BSFixedString_ctor_2(aKey);
@@ -14165,7 +14165,7 @@ struct BSTScatterTableScrapAllocator
 	void* pThreadScrapHeap;  // 00
 };
 
-// src: reasoned name (constructor storing the heap pointer)
+// src: PDB 1.10.155 (name) (constructor storing the heap pointer)
 BSTScatterTableScrapAllocator::BSTScatterTableScrapAllocator()
 {
 	pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
@@ -15274,7 +15274,7 @@ BShkbUtils::SavedActiveTransitionInfo::SavedActiveTransitionInfo()
 // @f4 0x141633ca0
 namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbAnimationGraph {
 // BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbAnimationGraph: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 
@@ -16656,7 +16656,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -16687,7 +16687,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -16742,7 +16742,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining BSFixedString items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -16817,7 +16817,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining BSFixedString items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->name.~BSFixedString();
@@ -16865,7 +16865,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -16920,7 +16920,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining BSFixedString items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -16996,7 +16996,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued string pair entries and frees all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -17069,7 +17069,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 160-byte items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -17142,7 +17142,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 112-byte items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -17219,7 +17219,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining dual-string items and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -17266,7 +17266,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -17385,7 +17385,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string pairs and releases all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -17458,7 +17458,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();

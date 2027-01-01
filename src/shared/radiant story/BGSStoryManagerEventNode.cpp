@@ -92,7 +92,7 @@ unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 aui
 
 // @f4 0x1407f1950  shared/radiant story/BGSStoryManagerEventNode.cpp:93
 namespace ns_BGSStoryManagerEventNode_InitItemImpl {
-void SetDwordBitAt10Mask8(uint32_t* object, bool value) throw();
+void TESForm_SetInitialized(uint32_t* object, bool value) throw();
 
 class BGSRegisteredStoryEvent;
 class BGSStoryManagerEventNode;
@@ -177,7 +177,7 @@ void BGSStoryManagerEventNode::InitItemImpl()
     {
         pEvent = 0;
     }
-    SetDwordBitAt10Mask8((uint32_t*)this, true);
+    TESForm_SetInitialized((uint32_t*)this, true);
 }
 }   // namespace ns_BGSStoryManagerEventNode_InitItemImpl
 

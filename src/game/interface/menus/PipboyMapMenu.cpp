@@ -413,7 +413,7 @@ struct Value
     void* mValue;          // 0x10
 };
 
-// The object being reset.  src: reasoned name
+// The object being reset.  src: PDB 1.10.155 (name)
 struct PipboyMapMenu
 {
     char pad000[0x30];
@@ -422,7 +422,7 @@ struct PipboyMapMenu
 };
 
 // Releases the sub-record's object and marks the sub-record ready.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PipboyMapMenu::ClearMapPageObj()
 {
     Value* sub = &MapPageObj;

@@ -52,9 +52,10 @@ uint32_t NiBezRotKey_RegisterLoader()
 }
 
 // @f4 0x141c4c6b0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:25
+// src: PDB 1.10.155 name NiBezRotKey::RegisterSupportedFunctions.
 void NiBezRotKey_Interpolate(); void NiBezRotKey_Equal(); void NiBezRotKey_FillDerivedVals(); void NiBezRotKey_Insert();
 extern void* NiAnimationKey_ms_interps[6][6]; extern void* NiAnimationKey_ms_curves[6][6]; extern void* NiAnimationKey_ms_equals[6][6]; extern void* NiAnimationKey_ms_interpd1s[6][6]; extern void* NiAnimationKey_ms_fillderived[6][6]; extern void* NiAnimationKey_ms_interpd2s[6][6]; extern void* NiAnimationKey_ms_inserts[6][6];
-void RegisterHandlerTable(int i, int j) { NiAnimationKey_ms_interps[i][j] = (void*)&NiBezRotKey_Interpolate; NiAnimationKey_ms_curves[i][j] = 0; NiAnimationKey_ms_equals[i][j] = (void*)&NiBezRotKey_Equal; NiAnimationKey_ms_interpd1s[i][j] = 0; NiAnimationKey_ms_fillderived[i][j] = (void*)&NiBezRotKey_FillDerivedVals; NiAnimationKey_ms_interpd2s[i][j] = 0; NiAnimationKey_ms_inserts[i][j] = (void*)&NiBezRotKey_Insert; }
+void NiBezRotKey_RegisterSupportedFunctions(int i, int j) { NiAnimationKey_ms_interps[i][j] = (void*)&NiBezRotKey_Interpolate; NiAnimationKey_ms_curves[i][j] = 0; NiAnimationKey_ms_equals[i][j] = (void*)&NiBezRotKey_Equal; NiAnimationKey_ms_interpd1s[i][j] = 0; NiAnimationKey_ms_fillderived[i][j] = (void*)&NiBezRotKey_FillDerivedVals; NiAnimationKey_ms_interpd2s[i][j] = 0; NiAnimationKey_ms_inserts[i][j] = (void*)&NiBezRotKey_Insert; }
 
 // @f4 0x141c4c840  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:170
 struct Entry36

@@ -76,7 +76,7 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m8; // +0x8
 };
 
@@ -150,7 +150,7 @@ void BSShaderManager::Free(bool apArg1)
             BSShaderManager_St_spClipVolumeGeom_m_pObject = 0;
             if (_InterlockedDecrement((long*)&value4->m8) == 0)
             {
-                value4->vf1();
+                value4->DeleteThis();
             }
         }
         BSShaderManager_spCamera = 0;
@@ -2315,7 +2315,7 @@ namespace ns_NiPointer_BSInstanceGroup_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2336,7 +2336,7 @@ NiPointer_BSInstanceGroup* NiPointer_BSInstanceGroup_operator_assign(NiPointer_B
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2352,7 +2352,7 @@ namespace ns_NiPointer_BSShader_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2373,7 +2373,7 @@ NiPointer_BSShader* NiPointer_BSShader_operator_assign(NiPointer_BSShader* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2643,7 +2643,7 @@ struct Arg
     Target* m_pTarget;           // 0x138
 };
 
-// The object that supplies the source triple.  src: reasoned name
+// The object that supplies the source triple.  src: PDB 1.10.155 (name)
 struct SetEmittanceFunctor
 {
     Triple* EmitColor;           // 0x00
@@ -3793,6 +3793,16 @@ namespace ns_atexit_BSShaderManager_St {
 extern "C" void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern "C" void* BSShaderManager_St_spPipboyFXTexture_m_pObject;
 
+struct BSGeometry {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
+struct NiTexture {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void atexit_BSShaderManager_St()
 {
     void* p = BSShaderManager_St_spClipVolumeGeom_m_pObject;
@@ -3800,7 +3810,7 @@ extern "C" void atexit_BSShaderManager_St()
         long* refcount = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(p) + 8);
         if (_InterlockedDecrement(refcount) == 0) {
             void** vtable = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(p);
+            reinterpret_cast<BSGeometry*>(p)->DeleteThis();
         }
     }
     void* q = BSShaderManager_St_spPipboyFXTexture_m_pObject;
@@ -3808,7 +3818,7 @@ extern "C" void atexit_BSShaderManager_St()
         long* refcount = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(q) + 8);
         if (_InterlockedDecrement(refcount) == 0) {
             void** vtable = *reinterpret_cast<void***>(q);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(q);
+            reinterpret_cast<NiTexture*>(q)->DeleteThis();
         }
     }
 }

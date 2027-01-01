@@ -4,7 +4,7 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141df1640  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:138
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjectBSInterpValueModifier(void* apThis)
 
 // @f4 0x141df1660  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:144
 namespace ns_cleanupLoadedObjectBSInterpValueModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSInterpValueModifier;
 

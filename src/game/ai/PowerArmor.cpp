@@ -271,7 +271,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the null reference handle
 
 class HandleSource;
 
-// src: reasoned name. An object whose handle source is at +0x100.
+// src: PDB 1.10.155 (name). An object whose handle source is at +0x100.
 struct Actor {
     char unk000[0x100];
     HandleSource* spExtraList;  // 100
@@ -1927,7 +1927,7 @@ bool CompareObjectFormTypes(const TESForm* apObj1, const TESForm* apObj2)
 
 // @f4 0x1409d04f0  game/ai/PowerArmor.cpp:165
 namespace ns_CompareObjects {
-// Same code as 0x14042f280 (matched). Original name unknown.
+// Same code as 0x14042f280 (matched).
 bool CompareObjects(const void* apObj1, const void* apObj2)
 {
     return apObj1 == apObj2;
@@ -3029,7 +3029,7 @@ struct QuickContainerOwner {
     void* arFurniture;  // +0x000
 };
 
-// The source the transfer copies from.  src: reasoned name
+// The source the transfer copies from.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;  // +0x00
 };
@@ -4248,7 +4248,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // the handler
 
 void TESDataHandler_ForEachFormOfType_lambda_0676c622(void* handler, uint32_t request, SubjectAnswerContext* context);  // runs the request
 
-// src: reasoned name. Runs request 0x8f for the subject and returns its answer (null when none).
+// src: PDB 1.10.155 (name). Runs request 0x8f for the subject and returns its answer (null when none).
 void* GetModConstructedByObject(void* subject)
 {
     void* answer = 0;
@@ -4824,7 +4824,7 @@ extern "C" void* GetModConstructedByObject(void* object);
 extern "C" void BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection(void* object, void* first, void* second, bool flag);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-// A visited object; the byte at +0x1a selects the handling path.  src: reasoned name
+// A visited object; the byte at +0x1a selects the handling path.  src: PDB 1.10.155 (name)
 struct TESBoundObject {
     char pad00[0x1a];
     uint8_t cFormType;  // +0x1a
@@ -4843,7 +4843,7 @@ struct TableOwner {
     SpinLock lock;      // +0x20
 };
 
-// The visitor's per-call data.  src: reasoned name
+// The visitor's per-call data.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     TESBoundObject* pObject;  // +0x00
     TableOwner* spStackData;      // +0x08
@@ -6282,10 +6282,10 @@ uint32_t PowerArmor_lambda_725ad6b9_operator_call(VisitedItem* const* const& hol
 
 // @f4 0x1409d64d0  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PowerArmor_lambda_41933b2e_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int PowerArmor_lambda_e1854635_operator_call(void*, void*);
 int PowerArmor_lambda_41933b2e_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return PowerArmor_lambda_e1854635_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -6294,10 +6294,10 @@ int PowerArmor_lambda_41933b2e_operator_call(void** self, void* arItem) {
 
 // @f4 0x1409d6530  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PowerArmor_lambda_cbfb5b95_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int PowerArmor_lambda_24d552ec_operator_call(void*, void*);
 int PowerArmor_lambda_cbfb5b95_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return PowerArmor_lambda_24d552ec_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -6369,7 +6369,7 @@ uint32_t SelectionVisitor::PowerArmor_lambda_4115239c_operator_call(const Contai
 namespace ns_PowerArmor_lambda_fdcdf72a_operator_call {
 struct BGSInventoryItem; // src: PDB 1.10.155
 
-signed char __fastcall BGSInventoryItem_IsEquipped_uint(BGSInventoryItem* item, __int64 a2); // BGSInventoryItem::IsEquipped // src: PDB 1.10.155
+signed char __fastcall BGSInventoryItem_IsEquipped(BGSInventoryItem* item, __int64 a2); // BGSInventoryItem::IsEquipped // src: PDB 1.10.155
 __int64 __fastcall PowerArmor_lambda_8a9b1853_operator_call(const BGSInventoryItem* obj, __int64 a2); // src: PDB 1.10.155
 
 struct BGSInventoryItem // src: PDB 1.10.155
@@ -6379,7 +6379,7 @@ struct BGSInventoryItem // src: PDB 1.10.155
 
 __int64 __fastcall PowerArmor_lambda_fdcdf72a_operator_call(const BGSInventoryItem* arItem, BGSInventoryItem* a2) // src: PDB 1.10.155
 {
-    if (BGSInventoryItem_IsEquipped_uint(a2, 0LL)) {
+    if (BGSInventoryItem_IsEquipped(a2, 0LL)) {
         return PowerArmor_lambda_8a9b1853_operator_call(arItem->pObject, (__int64)a2);
     }
     return 1LL;
@@ -6388,10 +6388,10 @@ __int64 __fastcall PowerArmor_lambda_fdcdf72a_operator_call(const BGSInventoryIt
 
 // @f4 0x1409d6890  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_PowerArmor_lambda_76959bb4_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int FindPowerArmorUnwearablesConditionFunctor_operator_call(void*, void*);
 int PowerArmor_lambda_76959bb4_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return FindPowerArmorUnwearablesConditionFunctor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -8463,11 +8463,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int PowerArmor_lambda_e1854635_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return PowerArmor_lambda_e1854635_operator_call(*context, element);
     }
     return 1;
@@ -8834,13 +8834,13 @@ struct BSTArray_BGSInventoryItem {
     uint32_t iSize;        // 10
 };
 
-bool BGSInventoryItem_IsEquipped_uint(HeapItem10* item, uint32_t unk);                // whether the item takes part
+bool BGSInventoryItem_IsEquipped(HeapItem10* item, uint32_t unk);                // whether the item takes part
 uint32_t FindPowerArmorUnwearablesConditionFunctor_operator_call(HeapItem10Visitor* visitor, HeapItem10* item);  // visits one item; 1 continues the walk
 
 // Visits the item when it takes part; an item that does not counts as 1.
 inline uint32_t VisitIfActive(HeapItem10Visitor** visitor, HeapItem10* item)
 {
-    if (BGSInventoryItem_IsEquipped_uint(item, 0)) {
+    if (BGSInventoryItem_IsEquipped(item, 0)) {
         return FindPowerArmorUnwearablesConditionFunctor_operator_call(*visitor, item);
     }
     return 1;
@@ -8927,13 +8927,13 @@ struct BSTArray_BGSInventoryItem {
     uint32_t iSize;        // 10
 };
 
-bool BGSInventoryItem_IsEquipped_uint(HeapItem10* item, uint32_t unk);                // whether the item takes part
+bool BGSInventoryItem_IsEquipped(HeapItem10* item, uint32_t unk);                // whether the item takes part
 uint32_t PowerArmor_lambda_24d552ec_operator_call(HeapItem10Visitor* visitor, HeapItem10* item);  // visits one item; 1 continues the walk
 
 // Visits the item when it takes part; an item that does not counts as 1.
 inline uint32_t VisitIfActive(HeapItem10Visitor** visitor, HeapItem10* item)
 {
-    if (BGSInventoryItem_IsEquipped_uint(item, 0)) {
+    if (BGSInventoryItem_IsEquipped(item, 0)) {
         return PowerArmor_lambda_24d552ec_operator_call(*visitor, item);
     }
     return 1;
@@ -9582,7 +9582,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a {
 struct Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a { void* pObject; void* spStackData; };
 
-bool BGSInventoryItem_IsEquipped_uint(Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a* item, void* arg);
+bool BGSInventoryItem_IsEquipped(Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a* item, void* arg);
 int PowerArmor_lambda_8a9b1853_operator_call(void* context, Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a* item);
 
 struct Visitor_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a
@@ -9591,7 +9591,7 @@ struct Visitor_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fd
 
     int operator()(Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a* item)
     {
-        if (BGSInventoryItem_IsEquipped_uint(item, 0))
+        if (BGSInventoryItem_IsEquipped(item, 0))
             return PowerArmor_lambda_8a9b1853_operator_call(context, item);
         return 1;
     }
@@ -11599,7 +11599,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t PowerArmor_lambda_24d552ec_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -11613,7 +11613,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (PowerArmor_lambda_24d552ec_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -11668,7 +11668,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t PowerArmor_lambda_8a9b1853_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -11682,7 +11682,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (PowerArmor_lambda_8a9b1853_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -11737,7 +11737,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t PowerArmor_lambda_e1854635_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -11751,7 +11751,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (PowerArmor_lambda_e1854635_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -11806,7 +11806,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t FindPowerArmorUnwearablesConditionFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -11820,7 +11820,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (FindPowerArmorUnwearablesConditionFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -14974,7 +14974,7 @@ uint32_t ProcessStateChangeEvent(void* sink, const MainStatus_StageEvent* akEven
 
 // @f4 0x1409dce40  shared/ai/ActorValue.h:241
 namespace ns_ActorValue_QPOWER_ARMOR_BATTERY {
-// src: reasoned name. The object whose pointer at +0x190 is returned.
+// src: PDB 1.10.155 (name). The object whose pointer at +0x190 is returned.
 struct ActorValue {
     char unk000[0x190];
     void* pPOWER_ARMOR_BATTERY;  // 190

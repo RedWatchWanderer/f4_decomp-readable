@@ -1060,7 +1060,7 @@ struct Second {
     char unknown000[1];
 };
 
-// An object with members at +0x20 and +0x130.  src: reasoned name
+// An object with members at +0x20 and +0x130.  src: PDB 1.10.155 (name)
 struct hclSkinningParameters {
     char unknown000[0x20];
     hclBuffer m_bufferIn;

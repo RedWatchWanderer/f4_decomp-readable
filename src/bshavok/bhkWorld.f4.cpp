@@ -869,7 +869,7 @@ public:
     uint64_t m_commandDispatcher;
     uint64_t m_traceDispatcher_m_pntr;
     uint64_t m_userData;
-    hkVector4f m_gravity;  // src: reasoned name
+    hkVector4f m_gravity;  // src: PDB 1.10.155 (name)
     uint64_t m_defaultModifierSet_m_pntr;
     uint64_t m_materialLibrary_m_pntr;
     uint64_t m_motionPropertiesLibrary_m_pntr;
@@ -896,7 +896,7 @@ public:
     uint64_t m_simulationContext;
     uint64_t m_actionManager;
     uint64_t unk688;
-    mutable hknpThreadSafetyCheck m_threadSafetyCheck;  // src: reasoned name
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -918,7 +918,7 @@ public:
     uint64_t unk6C0;
     uint64_t unk6C8;
     uint64_t m_userData;
-    BSReadWriteLock WorldLock;  // src: reasoned name
+    BSReadWriteLock WorldLock;  // src: PDB 1.10.155 (name)
 };
 
 // Set while the current thread must not take world marks.

@@ -14,6 +14,7 @@
 #include "types/NiParticleInfo.h"
 #include "types/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c65330  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:110
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
@@ -197,26 +198,6 @@ bool Slot29(NiPSysMeshUpdateModifier* modifier, void* kStream)
 
 // @f4 0x141c656b0  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:195
 namespace ns_NiPSysMeshUpdateModifier_SaveBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
@@ -229,7 +210,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     NiBinaryStream* input = stream.input;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -366,7 +347,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint64_t kCloning)
@@ -383,7 +364,7 @@ void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint6
             if (!(value381 == 0)) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
                 loopValue1 = value471;
-                const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->Invoke(kCloning);
+                const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->ProcessClone(kCloning);
                 loopValue1 = callResult531;
             }
             const uint16_t value591 = self->m_kMeshes.m_usSize;

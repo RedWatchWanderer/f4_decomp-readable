@@ -74,7 +74,7 @@ extern const float fCombatOptimalRangeTargetVisibilityMultMax_uValue_str;
 extern const unsigned int iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str;
 
 class Actor;
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 float CombatAIFormulas_CalcDefensiveMultOffset(Actor* apActor);
 
 class TESCombatStyle {
@@ -129,7 +129,7 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
         fCombatOptimalRangeMultMax_uValue_str);
     float ftargetVisibilityMult = 1.0f;
     if (apActor->pCombatController && apActor->GetCombatGroup()->ui30 >= iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str) {
-        ftargetVisibilityMult = MapRangeClamped(
+        ftargetVisibilityMult = CombatAIFormulas_Interpolate(
             apActor->pCombatController->pCombatState->fTargetVisibility,
             fCombatOptimalRangeTargetVisibilityThresholdMin_uValue_str,
             fCombatOptimalRangeTargetVisibilityThresholdMax_uValue_str,
@@ -182,7 +182,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatAvoidThreatChanceMin_uValue_str;
 extern float fCombatAvoidThreatChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x44 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x44 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatAvoidThreatChanceMin_uValue_str and fCombatAvoidThreatChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcAvoidThreatChance(Actor* object)
 {
@@ -198,7 +198,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatDodgeChanceMin_uValue_str;
 extern float fCombatDodgeChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x48 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x48 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatDodgeChanceMin_uValue_str and fCombatDodgeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcDodgeChance(Actor* object)
 {
@@ -214,7 +214,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatEvadeChanceMin_uValue_str;
 extern float fCombatEvadeChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x4C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x4C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatEvadeChanceMin_uValue_str and fCombatEvadeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcEvadeChance(Actor* object)
 {
@@ -224,7 +224,7 @@ float CombatAIFormulas::CalcEvadeChance(Actor* object)
 
 // @f4 0x14123f170  game/ai/combat/CombatAIFormulas_Misc.cpp:250
 namespace ns_CombatAIFormulas_CalcSearchStartWaitTime {
-float MapRangeClamped(float value, float inMin, float inMax, float outMin, float outMax);
+float CombatAIFormulas_Interpolate(float value, float inMin, float inMax, float outMin, float outMax);
 
 extern const float fCombatSearchStartWaitDistanceMin_uValue_str;
 extern const float fCombatSearchStartWaitDistanceMax_uValue_str;
@@ -242,7 +242,7 @@ struct Actor
 float Actor::CombatAIFormulas_CalcSearchStartWaitTime()
 {
     float fdistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(this);
-    return MapRangeClamped(fdistanceSquared, fCombatSearchStartWaitDistanceMin_uValue_str * fCombatSearchStartWaitDistanceMin_uValue_str, fCombatSearchStartWaitDistanceMax_uValue_str * fCombatSearchStartWaitDistanceMax_uValue_str, fCombatSearchStartWaitTimeMin_uValue_str, fCombatSearchStartWaitTimeMax_uValue_str);
+    return CombatAIFormulas_Interpolate(fdistanceSquared, fCombatSearchStartWaitDistanceMin_uValue_str * fCombatSearchStartWaitDistanceMin_uValue_str, fCombatSearchStartWaitDistanceMax_uValue_str * fCombatSearchStartWaitDistanceMax_uValue_str, fCombatSearchStartWaitTimeMin_uValue_str, fCombatSearchStartWaitTimeMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcSearchStartWaitTime
 

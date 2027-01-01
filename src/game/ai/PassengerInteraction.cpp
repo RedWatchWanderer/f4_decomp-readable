@@ -1456,7 +1456,7 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)
-// src: reasoned name (the members: the reference count, then the actor handle at 10 that this callback looks up)
+// src: PDB 1.10.155 (name) (the members: the reference count, then the actor handle at 10 that this callback looks up)
 class RefrInteraction
 {
 public:
@@ -2347,7 +2347,7 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)
-// src: reasoned name (the members: the reference count, then the actor handle at 10 that this callback looks up)
+// src: PDB 1.10.155 (name) (the members: the reference count, then the actor handle at 10 that this callback looks up)
 class RefrInteraction
 {
 public:

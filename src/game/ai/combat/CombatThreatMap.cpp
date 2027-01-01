@@ -822,7 +822,7 @@ struct PathingAgent;
 struct PathingSubjectDispatch
 {
     void (*otherMethods[182])();
-    PathingAgent* (*getAgent)(PathingSubject* subject);
+    PathingAgent* (*IsProjectile)(PathingSubject* subject);
 };
 
 struct PathingSubject
@@ -864,7 +864,7 @@ void CombatThreatProjectile::CombatThreatProjectile_Initialize(const CombatThrea
 {
     CombatThreat_Initialize(this, arThreatData);
     PathingSubject* subject = arThreatData.pThreat;
-    PathingAgent* pprojectile = subject->dispatch->getAgent(subject);
+    PathingAgent* pprojectile = subject->dispatch->IsProjectile(subject);
     hOwner = pprojectile->navigationId;
     if (pprojectile->dispatch->usesSpecialTraversal(pprojectile))
     {
@@ -7526,7 +7526,7 @@ void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, Co
 
 // @f4 0x1410ad340  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_CombatThreat {
-// An intrusively reference-counted object.  src: reasoned name
+// An intrusively reference-counted object.  src: PDB 1.10.155 (name)
 class CombatThreat
 {
 public:

@@ -173,7 +173,7 @@ char BeamProjectile::InitializeImpl()
 
 // @f4 0x140fa4f60  game/ai/combat/BeamProjectile.cpp:579
 namespace ns_BeamProjectile_Relaunch {
-// An object with a byte flag at +0x37e.  src: reasoned name
+// An object with a byte flag at +0x37e.  src: PDB 1.10.155 (name)
 struct BeamProjectile {
     char unknown000[0x37e];
     uint8_t bDealtDamage;
@@ -693,7 +693,7 @@ public:
 
 struct GetModelVTable {
     char pad[0x460];
-    NiAVObject* (*pfnGetModel)(BeamProjectile*);
+    NiAVObject* (*Get3D)(BeamProjectile*);
 };
 
 struct BSUtilities {
@@ -711,7 +711,7 @@ float BeamProjectile::FindBeamLength(NiAVObject* __formal)
             atexit_atonexit(atexit_BeamProjectile_FindBeamLength_stbeamEnd);
         }
         GetModelVTable* vt = *(GetModelVTable**)this;
-        NiAVObject* model = vt->pfnGetModel(this);
+        NiAVObject* model = vt->Get3D(this);
         NiAVObject* pbeamEnd = BSUtilities::GetObjectByName(model, stbeamEnd, true, true);
         if (pbeamEnd) {
             flength = *(float*)((uint8_t*)pbeamEnd + 0x64);
@@ -1622,7 +1622,7 @@ extern "C" void ScaleBeamUtil_UpdateBound(void* self, float value);
 
 struct Vtbl {
     uint8_t unk00[0x88];
-    void* (__fastcall* fn88)(void* self);
+    void* (__fastcall* IsParticlesGeom)(void* self);
 };
 
 struct Obj {
@@ -1631,7 +1631,7 @@ struct Obj {
 
 extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(UpdateGeometryBoundFunc* self, Obj* apGeometry)
 {
-    void* result = apGeometry->vtable->fn88(apGeometry);
+    void* result = apGeometry->vtable->IsParticlesGeom(apGeometry);
     if (result == nullptr) {
         ScaleBeamUtil_UpdateBound(apGeometry, self->fScale);
     }

@@ -3165,7 +3165,7 @@ void* CombatNavmeshSearchT::AddStartNode(const BSFastNavmeshTriLocation* arStart
 
 // @f4 0x1411aa680  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel {
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -3209,7 +3209,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->WanderLocation.y;
     float dx = x - this->WanderLocation.x;
@@ -3223,7 +3223,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x1411aa7d0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -3267,7 +3267,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->WanderLocation.y;
     float dx = x - this->WanderLocation.x;
@@ -6883,7 +6883,7 @@ VisitResult CombatPathingGoalPolicySearch_IsGoal(CombatPathingGoalPolicySearch *
 
 // @f4 0x1411b3ee0  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-// CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
+// CombatNavmeshSearchT::IsGoalNode: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
 // Real name (PC_PDB_2019): CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode
 // Declaration: virtual bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode(AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> const* apNode)
 // Decorated: ?IsGoalNode@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@@@@@MEAA_NPEBV?$AStarNode@VCombatNavmeshSearchNode@@UBSFastNavmeshEdgeHandle@@@@@Z

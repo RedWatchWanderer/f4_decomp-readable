@@ -26,25 +26,6 @@ public:
     uint8_t pad8[0x40];
 };
 
-class NiBinaryStream
-{
-public:
-    virtual void unk00();
-    virtual void unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStreamLocal
 {
     uint8_t pad0[0x398];
@@ -370,16 +351,16 @@ void BSLagBoneController_SetLinVelocity(void* self, float afVelocity)
 }
 
 // @f4 0x141cff540  bsmain/BSLagBoneController.h:61
-// src: REASONED copies the observed fields in order.
-void CopyDword0To58And4To5CAnd8To60(uint32_t* dest, const uint32_t* arPos) {
+// src: PDB 1.10.155 name BSLagBoneController::SetLocalPosition; description (ours): copies the observed fields in order.
+void BSLagBoneController_SetLocalPosition(uint32_t* dest, const uint32_t* arPos) {
     dest[22] = arPos[0];
     dest[23] = arPos[1];
     dest[24] = arPos[2];
 }
 
 // @f4 0x141cff560  bsmain/BSLagBoneController.h:62
-// src: REASONED copies the observed fields in order.
-void CopyDword0To48And4To4CAnd8To50AndCTo54(uint32_t* dest, const uint32_t* arRot) {
+// src: PDB 1.10.155 name BSLagBoneController::SetLocalRotation; description (ours): copies the observed fields in order.
+void BSLagBoneController_SetLocalRotation(uint32_t* dest, const uint32_t* arRot) {
     dest[18] = arRot[0];
     dest[19] = arRot[1];
     dest[20] = arRot[2];

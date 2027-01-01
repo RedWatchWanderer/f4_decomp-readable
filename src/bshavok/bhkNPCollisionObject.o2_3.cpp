@@ -22,8 +22,8 @@
 #include "enums/BSContainer.h"
 
 // @f4 0x141d810a0  bshavok/bhkNPCollisionObject.cpp:1173
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalQwordAt20Offset18(const uint64_t* const* fields) {
+// src: PDB 1.10.155 name bhkNPCollisionObject::HasInstance; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool bhkNPCollisionObject_HasInstance(const uint64_t* const* fields) {
     const uint64_t* values = fields[4];
     if (values && values[3]) {
         return true;
@@ -47,7 +47,7 @@ struct bhkNPCollisionObject
     bool GetAabb(void* argument);
 };
 
-// src: reasoned name — looks the value up and applies it.
+// src: PDB 1.10.155 (name) — looks the value up and applies it.
 bool bhkNPCollisionObject::GetAabb(void* arAabbOut)
 {
     if (bhkPhysicsSystem_getWorld(spSystem))
@@ -672,7 +672,7 @@ struct WorldLock
 class bhkPhysicsSystem { public: const hknpBSWorld* getWorld() const; };
 class bhkNPCollisionObject {
 public:
-    struct Methods { void* baseMethods[44]; void (*lockMotion)(bhkNPCollisionObject*); };
+    struct Methods { void* baseMethods[44]; void (*LockMotionImpl)(bhkNPCollisionObject*); };
     Methods* methods;
     char objectState[0x18];
     bhkPhysicsSystem* spSystem;
@@ -688,7 +688,7 @@ public:
 void bhkNPCollisionProxyObject::LockMotionImpl() {
     WorldLock lock;
     lock.Enter(spCollisionObject->world());
-    spCollisionObject->methods->lockMotion(spCollisionObject);
+    spCollisionObject->methods->LockMotionImpl(spCollisionObject);
     lock.Leave();
 }
 }   // namespace ns_bhkNPCollisionProxyObject_LockMotionImpl

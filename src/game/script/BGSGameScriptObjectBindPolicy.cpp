@@ -736,12 +736,12 @@ extern "C" void* TESForm_SetFormRetainsID(void* self, uint8_t flag);
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void* (__fastcall* func60)(void* self, uint32_t size, void* arg);
+    void* (__fastcall* GetObjectForHandle)(void* self, uint32_t size, void* arg);
 };
 
 struct VTable2 {
     uint64_t unk_field_2[51];
-    void* (__fastcall* func198)(void* self);
+    void* (__fastcall* GetObjectHandlePolicy)(void* self);
 };
 
 struct ObjectBindPolicy {
@@ -753,9 +753,9 @@ extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(ObjectBindPolicy* se
 {
     void* inner = self->pVM;
     VTable2* vt2 = *reinterpret_cast<VTable2**>(inner);
-    void* robjHandlePolicy = vt2->func198(inner);
+    void* robjHandlePolicy = vt2->GetObjectHandlePolicy(inner);
     VTable* vt = *reinterpret_cast<VTable**>(robjHandlePolicy);
-    void* prefr = vt->func60(robjHandlePolicy, 0x40, aCObjHandle);
+    void* prefr = vt->GetObjectForHandle(robjHandlePolicy, 0x40, aCObjHandle);
     if (prefr != nullptr) {
         return TESForm_SetFormRetainsID(prefr, 1);
     }
@@ -1074,7 +1074,7 @@ struct IVMObjectBindInterface;
 struct DispatcherOperations
 {
     void (*reserved[10])();
-    void (*dispatch)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
+    void (*InitObjectProperties)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
 };
 
 struct IVMObjectBindInterface
@@ -1111,7 +1111,7 @@ void ObjectBindPolicy::GameScript_ObjectBindPolicy_ResolveProperties_MergedBound
     uint32_t uinonConvertedProperties = 0;
 
     operations->prepare(this, auiCObjTarget, akBoundScript, abPostSaveConstOnly, &kproperties, &uinonConvertedProperties);
-    pBindInterface->operations->dispatch(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
+    pBindInterface->operations->InitObjectProperties(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
     BSTScatterTableBase_dtor_Variable(&kproperties.table);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript
@@ -8070,8 +8070,8 @@ int GameScript_ConvertPropertyFunctor_QNonConvertedProperties(const UnknownRecor
 }
 
 // @f4 0x141325c40  bsscript/BSScriptBoundScript.h:172
-// src: reasoned - returns a 32-byte record address after a 24-byte prefix.
-unsigned char* GetRecord32Address(unsigned char* base, unsigned int index)
+// src: PDB 1.10.155 name BSScript::BoundScript::QProperty; description (ours): returns a 32-byte record address after a 24-byte prefix.
+unsigned char* BSScript_BoundScript_QProperty(unsigned char* base, unsigned int index)
 {
     return base + (static_cast<unsigned __int64>(index) * 32 + 24);
 }

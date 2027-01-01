@@ -776,7 +776,7 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 // Tears down the search tunnel's own members.  src: reasoned name
 extern "C" void CombatNavmeshSearch_dtor(void* self);
 
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct CombatCoverSearch
 {
     virtual ~CombatCoverSearch();
@@ -1487,7 +1487,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct CombatCoverSearch
 {
     virtual ~CombatCoverSearch();
@@ -1878,7 +1878,7 @@ CombatSearchLockData* DeleteCombatSearchLockData(CombatSearchLockData* object,
 
 // @f4 0x1411a8690  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextSearch_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -2617,7 +2617,7 @@ struct CombatPathingRequest;
 struct RequestVtable {
     void (*destroy)(CombatPathingRequest* self, uint32_t flags);        // +0x00
     void* unknown08;                                                    // +0x08
-    void (*init)(CombatPathingRequest* self, CombatPathingRequest* other);  // +0x10
+    void (*CopyTo)(CombatPathingRequest* self, CombatPathingRequest* other);  // +0x10
 };
 
 struct CombatPathingRequest {
@@ -2679,7 +2679,7 @@ CombatPathingRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyInve
     }
 
     CombatPathingRequest* current = self->spRequest;
-    current->vtable->init(current, pnewRequest);
+    current->vtable->CopyTo(current, pnewRequest);
 
     current = self->spRequest;
     if (pnewRequest != current)
@@ -13303,7 +13303,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch(void* 
 
 // @f4 0x1411b5ec0  game/ai/combat/CombatBehaviorSearch.h:51
 namespace ns_CombatBehaviorContextSearch_QCurrentSearchPriority {
-// Same code as 0x142136180 (matched). Original name unknown.
+// Same code as 0x142136180 (matched).
 
 struct CombatBehaviorContextSearch
 {

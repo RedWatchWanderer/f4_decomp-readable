@@ -294,7 +294,7 @@ struct NiTexture {
     void* GetMemorySize() const;
 };
 
-// src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key. Name unknown.
+// src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key.
 void* NiTexture::GetMemorySize() const
 {
     void* key = pRendererTexture;
@@ -317,7 +317,7 @@ struct NiTexture {
     void* GetTotalSize() const;
 };
 
-// src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key. Name unknown.
+// src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key.
 void* NiTexture::GetTotalSize() const
 {
     void* key = pRendererTexture;
@@ -329,6 +329,7 @@ void* NiTexture::GetTotalSize() const
 }   // namespace ns_NiTexture_GetTotalSize
 
 // @f4 0x141ba5350  gamebryo/corelibs/nimain/NiTexture.cpp:202
+// src: PDB 1.10.155 name NiTexture::GetFormatString.
 struct Renderer {
     virtual void v00();
     virtual void v08();
@@ -374,7 +375,7 @@ extern "C" {
 }
 
 // src: PC_PDB_2019 0x141ba5350
-const char* LocalFn(const void* tex) {
+const char* NiTexture_GetFormatString(const void* tex) {
     unsigned int eformat = IRendererResourceManager_pInstance->GetTextureFormat(tex);
     unsigned int idx;
     switch (eformat) {

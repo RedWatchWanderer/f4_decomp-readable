@@ -71,13 +71,14 @@ void hkMultiThreadCheck::accessCheckWithParent(hkMultiThreadCheck const* parentL
 }
 
 // @f4 0x14175b030  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:258
+// src: PDB 1.10.155 name hkMultiThreadCheck::accessCheckWithParent.
 // src: PC_PDB_2019 0x14175b030
 class hkMtcTarget {
 public:
-    virtual void mtcVirtual();
+    virtual void accessCheckWithParent();
 };
 
-void hkMtcTarget::mtcVirtual() {}
+void hkMtcTarget::accessCheckWithParent() {}
 
 // @f4 0x14175b040  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:21
 namespace ns_hkMultiThreadCheck_staticInit {

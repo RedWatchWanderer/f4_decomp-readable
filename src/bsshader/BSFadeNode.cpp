@@ -116,7 +116,7 @@ void BSFadeNode_ClearGeomArray(void* node) throw();
 void BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_dtor(void* array) throw();
 
 // The 16-byte-aligned heap block of a BSTArray (Deallocate and destructor differ from the plain heap allocator).
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSTAlignedHeapArrayAllocatorBase {
     void* pBuffer;
     uint32_t iAllocSize;
@@ -563,7 +563,7 @@ public:
     virtual void vf03() = 0;
     virtual void vf04() = 0;
     virtual void vf05() = 0;
-    virtual BSFlagObject* getRelated() = 0;
+    virtual BSFlagObject* IsFadeNode() = 0;
 
     uint64_t unk08, m_kName, m_spControllers, pExtra, m_pkParent, unk30, unk38, unk40;
     uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
@@ -576,7 +576,7 @@ void BSFadeNode_AddMovingSoundCallback(BSFlagObject* apObj) {
     if (!apObj)
         return;
     if (((uint32_t)(apObj->m_uFlags >> 14) & 1) == 0) return;
-    BSFlagObject* pfadenode = apObj->getRelated();
+    BSFlagObject* pfadenode = apObj->IsFadeNode();
     if (pfadenode)
         pfadenode->m_uFlags |= (1ULL << 49);
 }
@@ -1292,7 +1292,7 @@ struct BSTArray_BSFadeNode_FlattenedGeometryData {
 struct DoBuildGeomArray;
 void DoBuildGeomArray_Recurse(DoBuildGeomArray* builder, Node* node, void* a);
 
-// Walks a node while it is marked busy, flagging the last entry when asked.  src: reasoned name
+// Walks a node while it is marked busy, flagging the last entry when asked.  src: PDB 1.10.155 (name)
 struct DoBuildGeomArray {
     Node* pTopFadeNode;
     BSTArray_BSFadeNode_FlattenedGeometryData* pGeomArray;

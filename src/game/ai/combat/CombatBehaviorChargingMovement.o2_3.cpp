@@ -287,7 +287,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -310,7 +310,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyCharge(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -331,7 +331,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -354,7 +354,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyWithdraw(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -1804,14 +1804,14 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void BSFixedString_operator_assign_2(BSFixedString* string, const BSFixedString* other);  // sets the string from another
 void BSFixedString_dtor(BSFixedString* string);                                  // BSFixedString's destructor
 
-// src: reasoned name. An object with a name at +8.
+// src: PDB 1.10.155 (name). An object with a name at +8.
 struct CombatBehaviorTreeNode {
     void* unk00;               // 00
     BSFixedString Name;   // 08
     void SetName(const char* text);
 };
 
-// src: reasoned name. Sets the name from text, through a temporary BSFixedString.
+// src: PDB 1.10.155 (name). Sets the name from text, through a temporary BSFixedString.
 void CombatBehaviorTreeNode::SetName(const char* apName)
 {
     BSFixedString temporary;

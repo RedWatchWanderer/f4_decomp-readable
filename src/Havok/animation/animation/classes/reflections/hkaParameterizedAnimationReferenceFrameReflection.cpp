@@ -36,7 +36,7 @@ void finishLoadedObjecthkaParameterizedAnimationReferenceFrame(Object* p)
 
 // @f4 0x141e13770  Havok/animation/animation/classes/reflections/hkaParameterizedAnimationReferenceFrameReflection.cpp:88
 namespace ns_cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaParameterizedAnimationReferenceFrame;
 
@@ -159,7 +159,7 @@ void hkaParameterizedAnimationReferenceFrame_operator_delete(GameObject* object,
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141e138e0

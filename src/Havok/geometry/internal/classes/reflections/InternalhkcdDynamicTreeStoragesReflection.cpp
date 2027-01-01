@@ -1409,7 +1409,7 @@ struct AllocatorVtable
 {
     void* reserved;
     void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
+    void (__fastcall* blockFree)(void* allocator, void* p, unsigned __int64 size);
 };
 struct Allocator
 {
@@ -1445,7 +1445,7 @@ DynamicStorage* hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor(DynamicStora
     {
         Allocator** router = (Allocator**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Allocator* allocator = router[11];
-        allocator->vtable->deallocate(allocator, self, 24);
+        allocator->vtable->blockFree(allocator, self, 24);
     }
     return self;
 }

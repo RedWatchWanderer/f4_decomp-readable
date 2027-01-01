@@ -2020,14 +2020,14 @@ struct Scaleform_Render_ArrayPaged
     VertexType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(Scaleform_Render_ArrayPaged* container, uint64_t index);
+void Scaleform_Render_ArrayPaged_VertexType_allocPage(Scaleform_Render_ArrayPaged* container, uint64_t index);
 
 void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType(Scaleform_Render_ArrayPaged* container, VertexType* val)
 {
     uint64_t index = container->Size >> 4;
     if (index >= container->NumPages)
     {
-        Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(container, index);
+        Scaleform_Render_ArrayPaged_VertexType_allocPage(container, index);
     }
     uint32_t slot = (uint32_t)container->Size & 0xf;
     VertexType* block = container->Pages[index];
@@ -2040,8 +2040,8 @@ void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType(Scaleform_Render_
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType
 
 // @f4 0x14238ab90  Scaleform/render/Render_StrokerAA.cpp:67
-// src: REASONED copies the observed fields in order.
-void CopyDword4To30AndCTo34(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name Scaleform::Render::StrokerAA::SetToleranceParam; description (ours): copies the observed fields in order.
+void Scaleform_Render_StrokerAA_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
     dest[12] = src[1];
     dest[13] = src[3];
 }
@@ -2344,7 +2344,7 @@ struct StrokerAA
 
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(Scaleform_Render_ArrayPaged* table, uint64_t index);
 
-// Appends one 12-byte record to the chunked store.  src: reasoned name
+// Appends one 12-byte record to the chunked store.  src: PDB 1.10.155 (name)
 void StrokerAA::addTriangle(uint32_t v1, uint32_t v2, uint32_t v3)
 {
     Scaleform_Render_ArrayPaged* table = &this->Triangles;
@@ -2457,10 +2457,11 @@ void InsertArenaPointerTableBlockOfSizeC0(Scaleform_Render_ArrayPaged* fields, s
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType
 
 // @f4 0x14238b160  Scaleform/render/render_containers.h:250
+// src: PDB 1.10.155 name Scaleform::Render::ArrayPaged::allocPage.
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
+void Scaleform_Render_ArrayPaged_VertexType_allocPage(uintptr_t* fields, size_t index) {
     if (index >= fields[3]) {
         if (fields[4]) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields[0]), 16 * fields[3]);
@@ -4259,14 +4260,14 @@ struct Scaleform_Render_ArrayPaged
     VertexType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_VertexType_allocPage(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
 
 VertexType* Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_VertexType(Scaleform_Render_ArrayPaged* object)
 {
     uint64_t blockIndex = object->Size >> 4;
     if (blockIndex >= object->NumPages)
     {
-        Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType(object, blockIndex);
+        Scaleform_Render_ArrayPaged_VertexType_allocPage(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->Size & 0xf;
     VertexType* block = object->Pages[blockIndex];

@@ -299,7 +299,7 @@ public:
 
 void SaveGameDataToFileFunction(BGSSaveLoadFile* apFile, void* apData, uint32_t auiSize);
 void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* apFile, uint32_t auiPosition);
-const char* GetBuildVersion();
+const char* BGSVersion_GetVersionNumber();
 void SaveGameStringToFile(BGSSaveLoadFile* apFile, const char* apString);
 void SaveGameWarning(const char* apFormat, ...);
 
@@ -407,7 +407,7 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
 
     uint8_t cminorVersion = pSaveLoadManager->GetMinorVersion();
     SaveGameDataToFileFunction(apFile, &cminorVersion, 1);
-    SaveGameStringToFile(apFile, GetBuildVersion());
+    SaveGameStringToFile(apFile, BGSVersion_GetVersionNumber());
     SavePluginList(apFile);
 
     uint32_t isaveGameFormInfoOffset = apFile->GetFilePosition();

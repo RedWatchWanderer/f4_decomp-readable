@@ -556,23 +556,6 @@ void Stream_141c3dd60::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtContro
 
 // @f4 0x141c3dd80  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -591,24 +574,6 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(voi
 
 // @f4 0x141c3ddb0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];
@@ -705,8 +670,8 @@ void NiLookAtController::SetAxis(unsigned short eAxis)
 }   // namespace ns_NiLookAtController_SetAxis
 
 // @f4 0x141c3def0  gamebryo/corelibs/nimain/niflags.h:43
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool abTF, uint16_t aMask) {
+// src: PDB 1.10.155 name NiTFlags::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiTFlags_unsigned_short_NiLookAtController_SetBit(uint16_t* fields, bool abTF, uint16_t aMask) {
     if (abTF) {
         fields[0] |= aMask;
     } else {
@@ -715,8 +680,8 @@ void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool abTF, uint16_t aMask) {
 }
 
 // @f4 0x141c3df10  gamebryo/corelibs/nianimation/NiLookAtController.h:40
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt48(uint16_t* fields, bool bVal, uint16_t uMask) {
+// src: PDB 1.10.155 name NiLookAtController::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiLookAtController_SetBit(uint16_t* fields, bool bVal, uint16_t uMask) {
     if (bVal) {
         fields[36] |= uMask;
     } else {
@@ -728,17 +693,17 @@ void UpdateWordBitsAt48(uint16_t* fields, bool bVal, uint16_t uMask) {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge_141c3df30
 {
 public:
-    void Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    void SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-void BitFieldMerge_141c3df30::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+void BitFieldMerge_141c3df30::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
 }

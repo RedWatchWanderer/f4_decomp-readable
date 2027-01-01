@@ -555,7 +555,7 @@ struct BGSSoundDescriptor {
     virtual bool DoGetIsLoop() = 0;  // vtable +0x48
 };
 
-// An object with an optional part at +0x28.  src: reasoned name
+// An object with an optional part at +0x28.  src: PDB 1.10.155 (name)
 struct BGSSoundDescriptorForm {
     char unknown000[0x28];
     BGSSoundDescriptor* pImpl;
@@ -945,7 +945,7 @@ ConcreteFormFactory<BGSSoundDescriptorForm, 132>::~ConcreteFormFactory()
 
 // @f4 0x1404bf4f0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call {
-// The object looked up from the id.  src: reasoned name
+// The object looked up from the id.  src: PDB 1.10.155 (name)
 struct TESForm {
     char pad00[0x1a];
     uint8_t cFormType;        // +0x1a
@@ -1442,11 +1442,12 @@ bool BSISoundDescriptor_GetMultiResolves(__int64 self)
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
 
 // @f4 0x1404bf9f0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSSoundDescriptorForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSSoundDescriptorFormFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSSoundDescriptorForm_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1516,14 +1517,14 @@ struct BGSSoundDescriptor {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual void s10();
+    virtual void DoHasChildForm();
 };
 
 
 void BGSSoundDescriptor_HasChildForm(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->s10();
+    ((BGSSoundDescriptor*)((__int64)(self)))->DoHasChildForm();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_HasChildForm

@@ -170,7 +170,7 @@ extern ActorHandle BSUntypedPointerHandle_21_5_hNull;
 extern float fCombatCoverFlankThreatenedBonus_uValue_str;
 extern float fCombatCoverFlankInvalidAttackFailedBonus_uValue_str;
 
-float Lerp(float a, float b, float t);
+float CombatAIFormulas_Approach(float a, float b, float t);
 float CombatAIFormulas_CalcCoverFlankChance(Actor* attacker);
 
 struct CombatController
@@ -278,11 +278,11 @@ float CombatBehaviorContextCover::CalcCoverFlankChance() const
         {
             if (bAttackLocationInvalid || ucAttackFromCoverFailedCount > 0)
             {
-                fchance = Lerp(fchance, 1.0f, fCombatCoverFlankInvalidAttackFailedBonus_uValue_str);
+                fchance = CombatAIFormulas_Approach(fchance, 1.0f, fCombatCoverFlankInvalidAttackFailedBonus_uValue_str);
             }
             else if (bAttackLocationThreatened)
             {
-                fchance = Lerp(fchance, 1.0f, fCombatCoverFlankThreatenedBonus_uValue_str);
+                fchance = CombatAIFormulas_Approach(fchance, 1.0f, fCombatCoverFlankThreatenedBonus_uValue_str);
             }
         }
     }

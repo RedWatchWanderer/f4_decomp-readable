@@ -16,7 +16,7 @@ struct Holder {
 // Reports entry 54 as "SoulGem".  src: STRING "SoulGem"
 void GameScript_BindTESSoulGemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(54, "SoulGem");
+    holder->pPtr->RegisterObjectType(54, "SoulGem");
 }
 
 // @f4 0x142adcea0  bsscript/bsscriptconstants.h:46

@@ -161,25 +161,6 @@ struct BSStreamHeader
     unsigned int uiVersion;      // +0x00
 };
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void v1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes);
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;   // +0x08
-    unsigned __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:
@@ -1136,7 +1117,7 @@ struct NiUpdateData {
 struct NiCollisionObject;
 struct CollisionOperations {
     void* inherited[41];
-    void (*updateWorldData)(NiCollisionObject*, NiUpdateData&);
+    void (*UpdateWorldData)(NiCollisionObject*, NiUpdateData&);
 };
 struct NiCollisionObject { CollisionOperations* operations; };
 struct NiAVObject {
@@ -1155,7 +1136,7 @@ struct NiAVObject {
 void NiAVObject::UpdateWorldData(NiUpdateData* apData) {
     if (apData && m_spCollisionObject) {
         if (!apData->skipsCollisionUpdate())
-            m_spCollisionObject->operations->updateWorldData(m_spCollisionObject, *apData);
+            m_spCollisionObject->operations->UpdateWorldData(m_spCollisionObject, *apData);
         return;
     }
     m_kPreviousWorld = m_kWorld;
@@ -2052,7 +2033,7 @@ int NiAVObject_GetWorldBoundChange(const void *object) {
 
 // @f4 0x141ba4ab0  gamebryo/corelibs/nimain/NiTimeController.inl:186
 namespace ns_NiTimeController_QMandatoryUpdate {
-// An object with packed flags at +0x10.  src: reasoned name
+// An object with packed flags at +0x10.  src: PDB 1.10.155 (name)
 struct NiTimeController {
     char unknown000[0x10];
     uint16_t m_uFlags;
@@ -2068,8 +2049,8 @@ uint32_t NiTimeController::NiTimeController_QMandatoryUpdate() const
 }   // namespace ns_NiTimeController_QMandatoryUpdate
 
 // @f4 0x141ba4ac0  gamebryo/corelibs/nimain/NiObject.h:108
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields12And14(NiUpdateData* fields) {
+// src: PDB 1.10.155 name NiUpdateData::Reset; description (ours): initializes the selected object fields to their observed default values.
+void NiUpdateData_Reset(NiUpdateData* fields) {
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(fields) + 18) = 0;
     fields->RenderObjects = 0;
 }

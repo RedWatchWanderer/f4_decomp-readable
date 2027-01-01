@@ -171,7 +171,7 @@ struct ActorMethods {
   void *beforeMoveDelta[173];
   void (*ApplyMovementDelta)(Actor *, float, const NiPoint3A &, const NiPoint3 &);
   void *beforeModifyDelta[293 - 174];
-  void (*ModifyMovementDelta)(Actor *, float, NiPoint3A &, NiPoint3 &);
+  void (*ModifyMovementData)(Actor *, float, NiPoint3A &, NiPoint3 &);
 };
 
 static inline bhkCharacterController *GetCharController(const Actor &actor) {
@@ -360,7 +360,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
         (GetGraphVariableImpl(0, bupdatedAnimationDriven) && bupdatedAnimationDriven) ||
         (GetGraphVariableImpl(7, bupdatedAnimationDriven) && bupdatedAnimationDriven) || GetGraphVariableBool(8))
       StoreMovementDeltaDerivedInfoOnProcess(*AsActor(), ftimeDelta, delta, niprotation);
-    Methods(*AsActor())->ModifyMovementDelta(AsActor(), ftimeDelta, delta, niprotation);
+    Methods(*AsActor())->ModifyMovementData(AsActor(), ftimeDelta, delta, niprotation);
     static_cast<NiPoint3 &>(delta) += moveData.TweenerData.Velocity * ftimeDelta;
     niprotation += moveData.TweenerData.RotationSpeed * ftimeDelta;
     if (_mm_cvtss_f32(SqrLengthV(delta)) < fSmallVectorSqrLengthS_Actor * BSTimer_fGlobalTimeMultiplier)

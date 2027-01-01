@@ -2152,7 +2152,7 @@ public:
     virtual void Write() const;
     virtual void Read();
     virtual void CopyTo() const;
-    virtual IPathFollowerAction* AsPathFollowerAction();
+    virtual IPathFollowerAction* GetPathFollowerActionInterface();
 
     long refCount;
 };
@@ -2266,7 +2266,7 @@ class MovementAgentPathFollowerStandard {
     bool bNextActionNormalized;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int nodeIndex)
 {
     const BSPathingSolution& path = *spPath.get();
@@ -2275,7 +2275,7 @@ void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerSt
     if (nodeIndex < path.nodes.size) {
         const BSPathingNode* pathNodes = static_cast<const BSPathingNode*>(path.nodes.data);
         if (pathNodes[nodeIndex].GetActionAtNode(spactionAtNode)) {
-            IPathFollowerAction* paction = spactionAtNode->AsPathFollowerAction();
+            IPathFollowerAction* paction = spactionAtNode->GetPathFollowerActionInterface();
             PathFollowerActionPrepareData data = { 0.0f };
             if (paction && paction->Prepare(arUpdateData, data)) {
                 const float speed = data.normalizedSpeed;

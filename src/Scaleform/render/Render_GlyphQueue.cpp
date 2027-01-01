@@ -3056,7 +3056,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object4* vf14(void*, int, void*);
+    virtual Object4* AllocAutoHeap(void*, int, void*);
 };
 
 struct Object4
@@ -3090,7 +3090,7 @@ void* Scaleform_ListAllocBase_allocate_GlyphSlot(Scaleform_ListAllocBase* apArg1
     }
     void* value4 = apArg1->pHeapOrPtr;
     tmp = 0x4b;
-    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->vf14(value4, 0x33a0, &tmp));
+    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp));
     result->m3398 = 0;
     if (apArg1->LastPage != 0)
     {

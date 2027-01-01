@@ -1976,7 +1976,7 @@ inline void BSTBTreePolicy_Node::putEntry(unsigned index, const BSTBTreePolicy_E
   new (Entries + index) SettingCollectionMap_Setting_Entry(p.Entry);
   pNodes[index + 1] = p.pNode;
 }
-extern void BSTBTreePolicy_ShiftRight_Setting(BSTBTreePolicy_Node *, unsigned, unsigned);
+extern void BSTBTreePolicy_BSFixedString_Setting_ptr_ShiftRight(BSTBTreePolicy_Node *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
 bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, BSTBTreePolicy_Node *apNode, unsigned &aruiHeightModified,
                    BSTBTreePolicy_EntryAccum &arAccum, const BSFixedString &arKey,
@@ -2017,7 +2017,7 @@ bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, BSTBTreePolicy_Nod
   }
   if (aruiHeightModified) {
     if (count < 4) {
-      BSTBTreePolicy_ShiftRight_Setting(apNode, last, count);
+      BSTBTreePolicy_BSFixedString_Setting_ptr_ShiftRight(apNode, last, count);
       apNode->putEntry(last, accum);
       apNode->uiUsedEntries = count + 1;
       aruiHeightModified = 0;

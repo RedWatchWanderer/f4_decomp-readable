@@ -1028,8 +1028,8 @@ int CombatSearchLocation::CalculatePriority(float afScore) const {
 
 
 // @f4 0x141024df0  game/ai/combat/CombatGroup.cpp:515
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8AndA(uint8_t* fields) {
+// src: PDB 1.10.155 name CombatSearchDoor::CombatSearchDoor; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* CombatSearchDoor_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint16_t*>(fields + 8) = 0;
     fields[10] = 0;
@@ -1099,6 +1099,11 @@ struct RefCounted {
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(__int64, __int64);
 __declspec(noalias) int CombatGroup_UpdateDetection(__int64, __int64, __int64, __int64);
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowledge)
 {
     struct Locals {
@@ -1147,7 +1152,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         if (ptr2 != 0) {
             RefCounted* ref2 = (RefCounted*)(ptr2 + 32);
             if ((_InterlockedDecrement(&ref2->refCount) & 0x3ff) == 0) {
-                ((void (*)(RefCounted*))ref2->vtable[1])(ref2);
+                reinterpret_cast<NiRefObject*>(ref2)->DeleteThis();
             }
             ptr = spmember.first;
         }
@@ -1155,7 +1160,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         if (ptr != 0) {
             RefCounted* ref = (RefCounted*)(ptr + 32);
             if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0) {
-                ((void (*)(RefCounted*))ref->vtable[1])(ref);
+                reinterpret_cast<NiRefObject*>(ref)->DeleteThis();
             }
         }
     }
@@ -1952,7 +1957,7 @@ bool CombatGroup::IsMember(ActorHandle ahActor) const
 // @f4 0x141026a00  game/ai/combat/CombatGroup.cpp:1146
 namespace ns_CombatGroup_FillMemberArray {
 // One 0x18-byte source entry; the value copied out sits at +0.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatMember {
     uint32_t hActor;      // +0x00
     uint8_t m_pad04[0x14];
@@ -2435,7 +2440,7 @@ bool CombatGroup::CombatGroup_GetTargetSuspected(Actor* apTarget)
 
 // @f4 0x1410284c0  game/ai/combat/CombatGroup.cpp:2088
 namespace ns_CombatGroup_GetTargetConfirmed {
-// The looked-up object; the tested bit is at +0xc.  src: reasoned name
+// The looked-up object; the tested bit is at +0xc.  src: PDB 1.10.155 (name)
 struct CombatTarget {
     char pad00[0x0c];   // +0x00
     uint32_t Flags;   // +0x0c
@@ -3486,7 +3491,7 @@ void CombatGroup::NotifyMemberKilled(Actor *apMember, Actor *apAttacker) {
 
 // @f4 0x141029c70  game/ai/combat/CombatGroup.cpp:2474
 namespace ns_CombatGroup_FindTargetNearLocation {
-// CombatGroup_FindTargetNearLocation: 278 bytes.
+// CombatGroup::FindTargetNearLocation: 278 bytes.
 // Real name (PC_PDB_2019): CombatGroup::FindTargetNearLocation
 // Declaration: Actor* CombatGroup::FindTargetNearLocation(BGSWorldLocation const& arWorldLoc, float afRadius, bool abDetectedOnly) const
 // Decorated: ?FindTargetNearLocation@CombatGroup@@QEBAPEAVActor@@AEBVBGSWorldLocation@@M_N@Z
@@ -4243,7 +4248,7 @@ struct QueryVTable {
     uint64_t unk5e8;
     uint64_t unk5f0;
     uint64_t unk5f8;
-    bool (*query)(void* self, int arg);
+    bool (*IsDead)(void* self, int arg);
 };
 
 union Flags {
@@ -4346,7 +4351,7 @@ bool CombatGroup_CheckTargetValid(void* self, Actor* apTarget)
     bool b11 = (flags >> 11) & (uint32_t)bresult;
     bool b5 = (flags >> 5) & (uint32_t)bresult;
     if (b11 || b5) return false;
-    if (apTarget->vtable->query(apTarget, 0)) return false;
+    if (apTarget->vtable->IsDead(apTarget, 0)) return false;
     if (!CombatGroup_IsTarget(self, apTarget)) bresult = false;
     return bresult;
 }
@@ -4900,7 +4905,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Handle* handle, Actor* target);
 
-// An object holding a handle at +0xbc.  src: reasoned name
+// An object holding a handle at +0xbc.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0xbc];
     Handle hSearchingMember;
@@ -5148,7 +5153,7 @@ void CombatGroup_FailedToInvestigateSearchDoor()
 namespace ns_CombatGroup_ReserveSearchDoor {
 class CombatGroup;
 class TESObjectREFR;
-// The object returned by the lookup.  src: reasoned name
+// The object returned by the lookup.  src: PDB 1.10.155 (name)
 struct CombatSearchDoor {
     char pad00[0x0a];
     uint8_t bReserved;   // +0x0a
@@ -5488,11 +5493,11 @@ public:
         apSaveGameBuffer->Write(bReserved);
     }
 
-    ObjectRefHandle hDoor;          // 00 src: reasoned name
-    ObjectRefHandle hLinkedDoor;    // 04 src: reasoned name
-    bool ucFailedAttempts;                 // 08 src: reasoned name
-    bool bInvestigated;           // 09 src: reasoned name
-    bool bReserved;                   // 0a src: reasoned name
+    ObjectRefHandle hDoor;          // 00 src: PDB 1.10.155 (name)
+    ObjectRefHandle hLinkedDoor;    // 04 src: PDB 1.10.155 (name)
+    bool ucFailedAttempts;                 // 08 src: PDB 1.10.155 (name)
+    bool bInvestigated;           // 09 src: PDB 1.10.155 (name)
+    bool bReserved;                   // 0a src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (BSPathingStreamWrite)
@@ -11422,7 +11427,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11449,7 +11454,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11731,7 +11736,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x10.  src: reasoned name
+// An object with a member at +0x10.  src: PDB 1.10.155 (name)
 struct CombatCluster {
     char unknown000[0x10];
     Member MemberArray;
@@ -12642,13 +12647,13 @@ class CombatBehaviorStack
 public:
     void CheckBuffer(uint32_t auiSize);
 
-    // Address of the value stored at auiOffset.  src: reasoned name
+    // Address of the value stored at auiOffset.  src: PDB 1.10.155 (name)
     void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
     // A value slot on a stack: the stack and the slot's offset.  src: reasoned name
     struct Handle
     {
         Handle(CombatBehaviorStack* apStack, uint32_t auiOffset) : pStack(apStack), uiOffset(auiOffset) {}
-        // Address of the slot (0 without a stack).  src: reasoned name
+        // Address of the slot (0 without a stack).  src: PDB 1.10.155 (name)
         void* GetData() const
         {
             void* pdata = 0;
@@ -15026,7 +15031,7 @@ OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destin
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -15039,7 +15044,7 @@ namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -15060,7 +15065,7 @@ NiPointer_CombatCluster* NiPointer_CombatCluster_operator_assign_CombatGroup_2(N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -15076,7 +15081,7 @@ namespace ns_NiPointer_CombatGroupDetectionListener_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -15097,7 +15102,7 @@ NiPointer_CombatGroupDetectionListener* NiPointer_CombatGroupDetectionListener_o
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -16599,10 +16604,11 @@ uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(CombatTargetArray* arra
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Add_CombatGroup
 
 // @f4 0x14103a5b0  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTarget(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSizeD0(uint8_t* fields, const void* value) {
+uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -16814,8 +16820,8 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPoint
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy
 
 // @f4 0x14103aa20  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary600(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSTTuple3_unsigned_int_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

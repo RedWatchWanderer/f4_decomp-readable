@@ -632,7 +632,7 @@ struct DialogueCameraState {
     void SetCameraRotation(float x, float y, float z);
 };
 
-// src: reasoned name. Stores the three floats at +0x1f4.
+// src: PDB 1.10.155 (name). Stores the three floats at +0x1f4.
 void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float afZRot)
 {
     CamRotation_x = afXRot;
@@ -701,7 +701,7 @@ void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTarge
 
 // @f4 0x14083b110  game/ai/camera/DialogueCameraState.cpp:1129
 namespace ns_DialogueCameraState_SetPlayOpening {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct DialogueCameraState {
     char unk0[0x219];
     bool bPlayOpening;  // 219
@@ -710,7 +710,7 @@ struct DialogueCameraState {
 
 extern bool bDialgoueCameraPlayShootCameras_uValue_str;  // whether the flag may change
 
-// src: reasoned name. Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
+// src: PDB 1.10.155 (name). Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
 void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
 {
     if (bDialgoueCameraPlayShootCameras_uValue_str) {
@@ -1232,7 +1232,7 @@ namespace ns_DialogueCameraState_SetCameraLocationAndTarget {
 class TESObjectREFR;
 struct ReferenceMethods {
   void *referenceMethods[139];
-  NiAVObject *(*get3D)(TESObjectREFR *, bool);
+  NiAVObject *(*Get3D)(TESObjectREFR *, bool);
 };
 class TESObjectREFR {
 public:
@@ -1269,7 +1269,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
     BGSCameraShot *apCamera, TESObjectREFR *apLocationRef,
     TESObjectREFR *apTargetRef) {
   NiAVObject *pprimary3d =
-      apLocationRef ? apLocationRef->methods->get3D(apLocationRef, false) : 0;
+      apLocationRef ? apLocationRef->methods->Get3D(apLocationRef, false) : 0;
   NiAVObject *pprimaryTorso = 0, *pprimaryHead = 0;
   if (pprimary3d && apLocationRef) {
     Actor *pprimaryActor = apLocationRef->asActor();
@@ -1279,7 +1279,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
     }
   }
   NiAVObject *ptarget3d =
-      apTargetRef ? apTargetRef->methods->get3D(apTargetRef, false) : 0;
+      apTargetRef ? apTargetRef->methods->Get3D(apTargetRef, false) : 0;
   NiAVObject *ptargetTorso = 0, *ptargetHead = 0;
   if (ptarget3d) {
     Actor *ptargetActor = apTargetRef ? apTargetRef->asActor() : 0;
@@ -1821,7 +1821,7 @@ struct DialogueCameraState {
 
 void BGSCameraShot_FreeCamera(ReleasedTarget* target);  // lets the target go
 
-// src: reasoned name. Lets the target go and clears it with its data; a full reset also clears the extra fields.
+// src: PDB 1.10.155 (name). Lets the target go and clears it with its data; a full reset also clears the extra fields.
 void DialogueCameraState::ClearCurrentCamera(bool abAlsoClearPath)
 {
     if (pCamera) {

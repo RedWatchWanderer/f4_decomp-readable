@@ -70,7 +70,7 @@ public:
 };
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 class hkbBehaviorGraph {
 public:
@@ -137,7 +137,7 @@ void hkbTimerModifier::update(const hkbContext &context, float timestep)
     hkbNode *sender = root->getNodeTemplate(this);
     hkbEvent event = {m_alarmEvent.m_id, m_alarmEvent.m_payload, sender};
     if (map)
-      event.m_id = map->getExternalId(m_alarmEvent.m_id);
+      event.m_id = map->getExternal(m_alarmEvent.m_id);
     hkQueue_hkbEvent_enqueue(queue, event);
   }
   m_secondsElapsed = newElapsed;
@@ -232,7 +232,7 @@ void hkbTimerModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef6340

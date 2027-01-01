@@ -214,7 +214,7 @@ class PathingRequestClosePoint_ValidateGoal_Check
 {
 public:
     virtual void Unk00();
-    virtual bool Passes(); // 0x08
+    virtual bool ValidateGoalCandidate(); // 0x08
 };
 
 // Reasoned: the check at 0x140 (true without one).
@@ -229,7 +229,7 @@ struct PathingRequestClosePoint_ValidateGoal_Owner
 bool PathingRequestClosePoint_ValidateGoal_Owner::PathingRequestClosePoint_ValidateGoal()
 {
     if (check)
-        return check->Passes();
+        return check->ValidateGoalCandidate();
     return true;
 }
 
@@ -361,7 +361,7 @@ class Arg1
 
 public:
 	virtual void V0();
-	virtual void V1(void*);
+	virtual void DoRead(void*);
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -444,8 +444,8 @@ void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
 	delete p1402;
 	}
 	}
-	apArg1->V1(&apThis->fMinDistance);
-	apArg1->V1(&apThis->fMaxDistance);
+	apArg1->DoRead(&apThis->fMinDistance);
+	apArg1->DoRead(&apThis->fMaxDistance);
 	apArg1->V10(&apThis->bPreferredTrisOnly);
 	apArg1->V10(&apThis->NonPreferredTrisOnly);
 	BSPathingLocation_Read(&apThis->MinDistLoc, apArg1);

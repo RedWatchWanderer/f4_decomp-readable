@@ -133,7 +133,7 @@ namespace ns_TESQuestTarget_Load {
 // The record reader the parser reads from.  src: reasoned name
 struct Reader;
 
-// The QSTA record payload the parser fills.  src: reasoned name
+// The QSTA record payload the parser fills.  src: PDB 1.10.155 (name)
 // (a four-byte id, a value and a flag)
 struct QUEST_TARGET_FILEDATA {
     uint32_t uiKeywordID;   // 0x00
@@ -142,7 +142,7 @@ struct QUEST_TARGET_FILEDATA {
     uint8_t pad009[3];    // 0x09
 };
 
-// The record the caller receives.  src: reasoned name (call site)
+// The record the caller receives.  src: PDB 1.10.155 (name) (call site)
 struct TESQuestTarget {
     uint8_t cFlags;          // 0x00
     uint8_t pad001[0x0f];  // 0x01
@@ -158,7 +158,7 @@ extern "C" unsigned int TESFile_GetTESChunk(Reader* reader);
 extern "C" void TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(Reader* reader, QUEST_TARGET_FILEDATA* parsed);
 
 // Parses a QSTA record into the caller's record structure.
-// src: reasoned name (QSTA record parser; 0x41545351 is "QSTA")
+// src: PDB 1.10.155 (name) (QSTA record parser; 0x41545351 is "QSTA")
 void TESQuestTarget::Load(Reader* apFile)
 {
     if (!apFile)
@@ -229,7 +229,7 @@ struct TESQuestTarget {
 };
 
 // Sets the object, through a temporary when no object is supplied.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESQuestTarget::SetConditions(TESCondition* apCond)
 {
     if (apCond)

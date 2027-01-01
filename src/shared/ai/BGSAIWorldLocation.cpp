@@ -1712,7 +1712,7 @@ struct Entry {
     void* ptr10;
 };
 
-extern "C" void BSTScatterTableKernel_NoOpFunctor_IAIWorldLocation(Entry* entry, uint64_t* out);
+extern "C" void BSTScatterTableKernel_BSFixedString_IBSTCreator_ptr_IAIWorldLocation_NoOpFunctor(Entry* entry, uint64_t* out);
 
 struct BSTScatterTableBase {
     uint32_t unk00;
@@ -1730,7 +1730,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_IAIWorldLocation() {
     if (cur != nullptr) {
         for (uint32_t n = uiSize; n-- != 0;) {
             if (cur->ptr10 != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_IAIWorldLocation(cur, &cur->unk08);
+                BSTScatterTableKernel_BSFixedString_IBSTCreator_ptr_IAIWorldLocation_NoOpFunctor(cur, &cur->unk08);
                 cur->ptr10 = nullptr;
                 cur->key.~BSFixedString();
             }
@@ -3371,7 +3371,7 @@ void BSNonReentrantSpinLock_Lock(BSSpinLock* lock)
 // @f4 0x140004d30  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueue {
     void* QueueA[32768];
     volatile long uiQueueStart;
@@ -3381,7 +3381,7 @@ struct RingQueue {
     volatile long uiQueueEnd;
 };
 
-void* RingQueuePop(RingQueue* q)
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(RingQueue* q)
 {
     unsigned int i = q->uiQueueStart;
     long tail = q->uiQueueEnd;
@@ -3412,6 +3412,7 @@ void* RingQueuePop(RingQueue* q)
 }
 
 // @f4 0x140004df0  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -3424,8 +3425,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;
@@ -3457,9 +3458,9 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
 }
 
 // @f4 0x140004eb0  bscore/BSTScatterTable.h:148
-// Empty function. // src: reasoned name
+// Empty function. // src: PDB 1.10.155 name BSTScatterTableKernel::NoOpFunctor.
 
-void __stdcall NoOp()
+void __stdcall BSTScatterTableKernel_BSFixedString_IBSTCreator_ptr_IAIWorldLocation_NoOpFunctor()
 {
 }
 
@@ -4908,7 +4909,7 @@ BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BSStaticTriS
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(void* streamer, BSResource::StreamRequest* req);
-BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(void* queue);
+BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(void* queue);
 void __fastcall BSResource_Streamer_TableInsert_BSStaticTriShapeDB(void* streamer, BSResource::StreamRequest* req);
 void __fastcall BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB(void* streamer, BSResource::StreamRequest*& deadHead);
 }
@@ -4950,7 +4951,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(this, pReq);
             }
         } else {
-            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSStaticTriShapeDB(kQueue)) {
+            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_32768_Next(kQueue)) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
@@ -5040,7 +5041,7 @@ BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BSAnimationD
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BSAnimationDBData(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_BSAnimationDBData(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ScheduleRequest_BSAnimationDBData(void* streamer, BSResource::StreamRequest* req);
-BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(void* queue);
+BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(void* queue);
 void __fastcall BSResource_Streamer_TableInsert_BSAnimationDBData(void* streamer, BSResource::StreamRequest* req);
 void __fastcall BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(void* streamer, BSResource::StreamRequest*& deadHead);
 }
@@ -5082,7 +5083,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 BSResource_Streamer_ScheduleRequest_BSAnimationDBData(this, pReq);
             }
         } else {
-            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(kQueue)) {
+            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(kQueue)) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
@@ -5105,6 +5106,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 }   // namespace ns_BSResource_Streamer_RescheduleEntry_BSAnimationDBData
 
 // @f4 0x140006c00  game/savegame/buffers/BGSSaveGameBuffer.h:82
+// src: PDB 1.10.155 name BGSSaveGameBuffer::SaveData.
 extern "C" {
 void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t capacity);
 void BGSSaveGameBuffer_SaveDataEndian(void* self, const uint8_t* source, uint32_t count,
@@ -5112,7 +5114,7 @@ void BGSSaveGameBuffer_SaveDataEndian(void* self, const uint8_t* source, uint32_
 }
 
 // src: Fallout 4 1.10.163 disassembly
-void AppendBytes(void* self, const uint8_t* apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveData(void* self, const uint8_t* apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg)
 {
     if (auiSize == 1) {
         uint8_t value = *apData;
@@ -5646,12 +5648,13 @@ void BSNonReentrantSpinLock_Unlock(int *pOwner)
 }
 
 // @f4 0x1400071b0  bsresource/bsresourcestreamer.h:352
+// src: PDB 1.10.155 name BSResource::Streamer::UnscheduleRequest.
 extern "C" {
 void* BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(void* object);
 void BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(void* object);
 }
 
-void BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB_remove(void* self, void* apReq) // src: Fallout 4 1.10.163
+void BSResource_Streamer_RHandleType_Entry_CpuBuffer_ptr_UnscheduleRequest(void* self, void* apReq) // src: Fallout 4 1.10.163
 {
     void*& current = *reinterpret_cast<void**>(
         static_cast<unsigned char*>(self) + 0x240490);

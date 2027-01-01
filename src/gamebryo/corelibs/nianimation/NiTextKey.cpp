@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "shared/Member8_Object.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c56aa0  gamebryo/corelibs/nianimation/NiTextKey.cpp:24
 namespace ns_NiTextKey_ctor_float {
@@ -111,25 +112,6 @@ NiTextKey* NiTextKey::Copy()
 namespace ns_NiTextKey_LoadBinary {
 class Object;
 
-class NiBinaryStream
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(Object* object, uint32_t count);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(Object* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:
@@ -164,25 +146,6 @@ struct NiTextKey
 {
     uint8_t unknown000[0x8];
     unsigned char m_kText[0x8];
-};
-
-struct NiBinaryStream
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(NiTextKey* result, int count);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(NiTextKey* apBuffer, int auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct NiStream

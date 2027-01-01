@@ -250,7 +250,7 @@ struct Stack
 };
 
 struct BGSInventoryItem;
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t auiStackIndex);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, uint32_t auiStackIndex);
 
 struct BGSInventoryItem
 {
@@ -259,7 +259,7 @@ struct BGSInventoryItem
 
     bool IsEquipped(uint32_t auiStackIndex = 0) const
     {
-        return BGSInventoryItem_IsEquipped_uint(this, auiStackIndex);
+        return BGSInventoryItem_IsEquipped(this, auiStackIndex);
     }
 
     template <class F>

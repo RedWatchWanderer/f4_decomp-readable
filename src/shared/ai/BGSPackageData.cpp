@@ -938,7 +938,7 @@ namespace ns_BGSPackageDataLocation_GetDescription {
 struct Part;
 void PackageLocation_GetDescription(Part* part);
 
-// An object with an optional part at +0x10.  src: reasoned name
+// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
 struct BGSPackageDataLocation {
     char unknown000[0x10];
     Part* NameAndFlags;
@@ -986,7 +986,7 @@ struct PackageLocation {
     virtual void* GetAsPackageLocation() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x18.  src: reasoned name
+// An object with an optional part at +0x18.  src: PDB 1.10.155 (name)
 struct BGSPackageDataLocation {
     char unknown000[0x18];
     PackageLocation* Pointer;
@@ -6387,6 +6387,7 @@ const BSFixedString& BGSPackageDataBasicTemplate<IAITarget, ReferenceHandle, kPa
 }   // namespace ns_BGSPackageDataBasicTemplate_QType_IAITarget
 
 // @f4 0x1406adfe0  shared/ai/BGSNamedPackageData.h:382
+// src: PDB 1.10.155 name BGSPackageDataBasicTemplate::QType.
 class BSFixedString;
 extern const BSFixedString kPackageDataIntTypeName;
 
@@ -6399,11 +6400,11 @@ class BGSPackageDataBasicTemplate;
 template <>
 class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault> {
 public:
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // src: RTTI identifies the package data specialization and its type-name string.
-const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>::GetTypeName() const
+const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>::QType() const
 {
     return kPackageDataIntTypeName;
 }

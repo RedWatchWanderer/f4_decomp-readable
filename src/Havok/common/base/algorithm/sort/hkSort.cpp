@@ -6,13 +6,14 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a7d920  Havok/common/base/algorithm/sort/hkSort.cpp:12
+// src: PDB 1.10.155 name hkAlgorithm::_sortList.
 // src: PC_PDB_2019 0x141a7d920
 
 struct ListNode {
     ListNode* next;
 };
 
-ListNode* target(ListNode* list) {
+ListNode* hkAlgorithm_sortList(ListNode* list) {
     if (!list) {
         return nullptr;
     }

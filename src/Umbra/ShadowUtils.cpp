@@ -206,6 +206,7 @@ void ExtractCameraFrustumPlanes(const FrustumMatrix &matrix, Plane *planes, bool
 }   // namespace ns_Umbra_ShadowUtils_getClipPlanes
 
 // @f4 0x142919450
+// src: PDB 1.10.155 name Umbra::ShadowUtils::getFrustumVertices.
 struct FrustumPoint {
     float x, y, z;
     FrustumPoint(const FrustumPoint &v) : x(v.x), y(v.y), z(v.z) {}
@@ -245,7 +246,7 @@ static void swapCorners(FrustumPoint &left, FrustumPoint &right) {
 }
 
 // src: reasoned from the intersections of the six frustum planes
-void ComputeFrustumCorners(FrustumPoint *corners, const FrustumPlane *planes) {
+void Umbra_ShadowUtils_getFrustumVertices(FrustumPoint *corners, const FrustumPlane *planes) {
     for (int corner = 0; corner < 8; ++corner) {
         const FrustumPlane a = planes[corner >> 2];
         const FrustumPlane b = planes[2 + ((corner >> 1) & 1)];

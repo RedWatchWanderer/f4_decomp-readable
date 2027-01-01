@@ -574,9 +574,10 @@ extern "C" void BGSLocAlias_UpdateFromExternalAlias(BGSLocAlias* self)
 }   // namespace ns_BGSLocAlias_UpdateFromExternalAlias
 
 // @f4 0x14056b090  shared/tesforms/character/BGSLocAlias.cpp:342
+// src: PDB 1.10.155 name BGSLocAlias::GetLinkedAlias.
 extern void *TESQuest_GetAlias_uint(void *owner, uint32_t identifier);
 // src: RTTI for BGSLocAlias, reasoned resolution through the alias owner.
-void *ResolveLocationAlias(void *alias) {
+void *BGSLocAlias_GetLinkedAlias(void *alias) {
   TESQuest *ptargetquest = ((BGSBaseAlias *)alias)->QExternalQuest();
   if (ptargetquest)
     return TESQuest_GetAlias_uint(ptargetquest,

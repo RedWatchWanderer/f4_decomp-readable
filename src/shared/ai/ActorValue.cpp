@@ -1812,11 +1812,12 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
 }
 
 // @f4 0x14069f790  shared/ai/ActorValue.cpp:387
+// src: PDB 1.10.155 name ActorValueInfo::GetDerivedActorValue.
 class CallbackQueryArgument;
 class CallbackQueryContext;
 
-// src: reasoned name from evaluating the optional callback and writing its float result.
-bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
+// description (ours): from evaluating the optional callback and writing its float result.
+bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
 {
     bool evaluated = false;
     *output = 0.0f;

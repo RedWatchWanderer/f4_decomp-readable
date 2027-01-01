@@ -417,7 +417,7 @@ struct TagScope {
 };
 
 // Erases the element at the given index, compacting the tail.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Manager::RemoveAtChecked(uint32_t auiIndex)
 {
     TagScope scope;
@@ -948,7 +948,7 @@ struct Hazard {
 
 struct VTable {
     char gap[0x140];
-    void (*Virtual)(void* self, bool arg);
+    void (*SetDelete)(void* self, bool arg);
 };
 
 // src: PC_PDB_2019 0x140fbb980
@@ -961,7 +961,7 @@ void Hazard::Update(float afDelta)
         if (IsFlag20())
             return;
         VTable* vt = *(VTable**)this;
-        vt->Virtual(this, true);
+        vt->SetDelete(this, true);
         return;
     }
 
@@ -1789,7 +1789,7 @@ struct Cls {
 
 struct Vtable {
     void* slot0;
-    void (*dtor)(void*);
+    void (*DeleteThis)(void*);
 };
 
 struct RefCounted {
@@ -1806,7 +1806,7 @@ extern "C" void Hazard_DetachLight(Cls* self)
         if (q != nullptr) {
             self->spLight = nullptr;
             if (_InterlockedDecrement(&q->refCount) == 0) {
-                q->vtable->dtor(q);
+                q->vtable->DeleteThis(q);
             }
         }
     }
@@ -2970,8 +2970,8 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item,
 }
 
 // @f4 0x140fbd220  bscore/bstarrayalg.h:310
-// src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
+// src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
+bool IsInArray_BSPointerHandle_Hazard_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {

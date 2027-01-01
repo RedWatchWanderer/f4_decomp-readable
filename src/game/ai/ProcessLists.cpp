@@ -827,7 +827,7 @@ struct ProcessLists {
 };
 
 // Removes the first occurrence of a value from one of the owner's indexed
-// arrays, under the global lock.  src: reasoned name
+// arrays, under the global lock.  src: PDB 1.10.155 (name)
 void ProcessLists::RemoveReference(const layout::BSPointerHandle_Actor* ahActor, int aWhichList)
 {
     BSSpinLock_Lock(&ProcessArraysLock, 0);
@@ -871,7 +871,7 @@ int32_t ProcessLists_ProcessEvent_Sink::ProcessLists_ProcessEvent(const int32_t*
 namespace ns_ProcessLists_QueueLowMovementMessage {
 class ProcessLists;
 extern "C" uint32_t* Actor_GetActorHandle(void* arg, uint32_t* out);
-extern "C" layout::BSPointerHandle_Actor* BSTLocklessQueue_PtrMultiProdCons_Next_Actor(void* queue);
+extern "C" layout::BSPointerHandle_Actor* BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_Actor_2048_Next(void* queue);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void* arg1, void* arg2);
 extern "C" void** Actor_QMovementControllerNPC(void* arg);
 extern "C" void MovementControllerNPC_ProcessMessages(void* arg);
@@ -885,7 +885,7 @@ extern "C" void ProcessLists_QueueLowMovementMessage(ProcessLists* self, void* a
     (void)self;
     uint32_t value;
     uint32_t* pValue = Actor_GetActorHandle(arActor, &value);
-    layout::BSPointerHandle_Actor* ptr = BSTLocklessQueue_PtrMultiProdCons_Next_Actor(&MovementMessageQueue_Free_QueueA_0);
+    layout::BSPointerHandle_Actor* ptr = BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_Actor_2048_Next(&MovementMessageQueue_Free_QueueA_0);
     if (ptr != nullptr) {
         ptr->iBits = *pValue;
         BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&MovementMessageQueue_Queued_QueueA_0, ptr);
@@ -1307,7 +1307,7 @@ struct ActorState {
 };
 
 struct Record;
-bool IsStateByteOne(const void* owner, const Record* record);
+bool ModelLoader_IsReferenceQueued(const void* owner, const Record* record);
 
 struct Actor {
     virtual void Unk_00();
@@ -1662,12 +1662,12 @@ void ProcessLists::ProcessLists_Update3DAfterResting() {
                 }
             } else if (ref->Get3D() && (!pparentCell || !TES_IsCellLoaded(tes, pparentCell, false))) {
                 ref->Set3D(nullptr, true);
-            } else if (!ref->Get3D() && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) && pparentCell &&
+            } else if (!ref->Get3D() && !ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) && pparentCell &&
                        TES_IsCellLoaded(tes, pparentCell, true) && TESObjectCELL_CheckRefWants3D(pparentCell, ref)) {
                 TESObjectCELL_AddReference_TESObjectCELL_Reference(pparentCell, ref, false);
                 Actor_InitializeChairBedQuickPosition(ref);
                 j = 0;
-            } else if (ref->Get3D() && TESObjectREFR_IsCellAttached(ref) && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) &&
+            } else if (ref->Get3D() && TESObjectREFR_IsCellAttached(ref) && !ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) &&
                        ref->pCurrentProcess && ref->component.DoGetSitSleepState() == 0) {
                 AIProcess_InitActorAnimPose(ref->pCurrentProcess, ref);
             }
@@ -4109,7 +4109,7 @@ struct PointerArray
 };
 
 // The owner of the pointer array and the spin lock that guards it.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists
 {
     char pad00[0x138];   // +0x000
@@ -4473,7 +4473,7 @@ struct EffectMethods {
   void (*destruct)(BSTempEffect *);
   void (*deleteThis)(BSTempEffect *);
   void (*objectMethods[40])();
-  void (*detach)(BSTempEffect *);
+  void (*Detach)(BSTempEffect *);
 };
 struct BSTempEffect {
   EffectMethods *methods;
@@ -4553,7 +4553,7 @@ void ProcessLists::DetachTempEffects(bool abImmediate) {
       BSTempEffect *effect = (*it).object;
       if (effect) {
         if (abImmediate)
-          effect->methods->detach(effect);
+          effect->methods->Detach(effect);
         else
           TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance, effect);
       }
@@ -4573,7 +4573,7 @@ void ProcessLists::DetachTempEffects(bool abImmediate) {
       BSTempEffect *effect = (*it).object;
       if (effect) {
         if (abImmediate)
-          effect->methods->detach(effect);
+          effect->methods->Detach(effect);
         else
           TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance, effect);
       }
@@ -7832,7 +7832,7 @@ struct Actor
     uint32_t uiFlags;
 };
 
-bool HasOptionalByteAt10Offset570(const uint8_t* const* bytes);
+bool AIProcess_GetGreetingFlag(const uint8_t* const* bytes);
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* source, Actor** out);
 bool Actor_GetCommandState(Actor* object);
 int Actor_RequestDetectionLevel(Actor* object, void* key, uint32_t index);
@@ -7848,7 +7848,7 @@ bool CheckCanComment(void* ahHandle)
     bool result;
     if (object && object->pCurrentProcess && !object->IsDead(0) && !object->IsInCombat() && !Actor_GetCommandState(object)
         && object->kind.DoGetSitSleepState() != 7 && Actor_RequestDetectionLevel(object, pPlayer, DETECTION_PRIORITY_NORMAL) > 0
-        && !(bool)((object->m_uFlags >> 26) & 1) && !object->IsTalking() && !HasOptionalByteAt10Offset570(object->pCurrentProcess)
+        && !(bool)((object->m_uFlags >> 26) & 1) && !object->IsTalking() && !AIProcess_GetGreetingFlag(object->pCurrentProcess)
         && !Actor_ShouldSkipFallOutBehavior(object, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) && (bool)((object->uiFlags >> 13) & 1))
         result = true;
     else
@@ -9978,7 +9978,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t pController;
-    uint32_t hTarget;  // src: reasoned name
+    uint32_t hTarget;  // src: PDB 1.10.155 (name)
 };
 
 
@@ -10539,7 +10539,7 @@ BSContainer::ForEachResult BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocat
 // @f4 0x140f167a0  game/ai/ProcessLists.h:504
 namespace ns_ProcessLists_ForEachGlobalEffect_lambda_3d53259c {
 // The guarded body of the owner, immediately before its spin lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists {
     unsigned char unknown000[0xf8];
     unsigned char GlobalTempEffectA[0x18];  // 0xf8
@@ -11101,7 +11101,8 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
 }   // namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_GetActorsbyPtrFunctor
 
 // @f4 0x140f17820  bscore/bstarrayalg.h:305
-// A flat table of pointers with its element count at +0x18.  src: reasoned name
+// src: PDB 1.10.155 name IsInArray.
+// A flat table of pointers with its element count at +0x18.
 struct PointerTable {
     uint8_t pad00[0x08];   // +0x00
     void** items;          // +0x08
@@ -11109,8 +11110,8 @@ struct PointerTable {
     uint32_t count;        // +0x18
 };
 
-// Reports whether the table holds an entry equal to *key.  src: reasoned name
-bool PointerTable_Contains(PointerTable* self, void** key)
+// Reports whether the table holds an entry equal to *key.
+bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_ArrayEqualFunctor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface(PointerTable* self, void** key)
 {
     uint32_t count = self->count;
     uint32_t index = 0xFFFFFFFF;
@@ -11122,6 +11123,7 @@ bool PointerTable_Contains(PointerTable* self, void** key)
 }
 
 // @f4 0x140f17880  bscore/bstarrayalg.h:310
+// src: PDB 1.10.155 name IsInArray.
 // Fixed-size pointer table with an inline element count.
 struct SearchTable {
     void* pScrapHeap;
@@ -11132,7 +11134,7 @@ struct SearchTable {
 };
 
 // Returns whether the table holds the given value.
-bool SearchTableContains(const SearchTable* table, const void* value)  // src: reasoned name
+bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_BSScrapArrayAllocator(const SearchTable* table, const void* value)  // src: PDB 1.10.155 name IsInArray
 {
     int found = -1;
     uint32_t i;
@@ -11175,9 +11177,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -11199,13 +11201,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_bd804c1c(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = ProcessLists_lambda_bd804c1c_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -12184,6 +12186,11 @@ void Actor_DeleteCurrentProcess(Topic*);
 void BSTArray_Actor_BSScrapArrayAllocator_Add_NiPointer_Actor(Context*, FoundRef*);
 }
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
 {
     int result = 1;
@@ -12242,7 +12249,7 @@ int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
             TopicRefCounted* ref = &found->ref;
             uint32_t previous = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1) - 1;
             if ((previous & 0x3ff) == 0)
-                ((void (*)(TopicRefCounted*))ref->vtable[1])(ref);
+                reinterpret_cast<NiRefObject*>(ref)->DeleteThis();
         }
     }
     return result;
@@ -12338,7 +12345,7 @@ extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct Vtbl {
     uint8_t unk00[0x150];
-    void* (__fastcall* fn150)(void* self);
+    void* (__fastcall* Detach)(void* self);
 };
 
 struct Obj {
@@ -12349,7 +12356,7 @@ extern "C" int DetachTempEffectFunctor_operator_call(DetachTempEffectFunctor* se
 {
     if (apEffect != nullptr) {
         if (self->bImmediate != 0) {
-            apEffect->vtable->fn150(apEffect);
+            apEffect->vtable->Detach(apEffect);
             return BSContainer::Continue;
         }
         TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance);
@@ -13413,12 +13420,12 @@ struct BSTLocklessQueue_ObjQueueBase
     MessageQueue Free;
 };
 
-Message* BSTLocklessQueue_PtrMultiProdCons_Next_Actor(MessageQueue* queue);
+Message* BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_Actor_2048_Next(MessageQueue* queue);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(MessageQueue* queue, Message* message);
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_Actor(BSTLocklessQueue_ObjQueueBase* dispatcher, const Message& apObj)
 {
-    Message* slot = BSTLocklessQueue_PtrMultiProdCons_Next_Actor(&dispatcher->Free);
+    Message* slot = BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_Actor_2048_Next(&dispatcher->Free);
     if (!slot)
         return false;
 
@@ -14072,6 +14079,7 @@ void BSTSmartPointerSyncQueueObjBSTSmartPointerIntrusiveRefCountArray::MoveItems
 }   // namespace ns_BSTArray_MoveItems_SyncQueueObj
 
 // @f4 0x140f1afa0  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -14084,8 +14092,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_Actor_2048_Next(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;

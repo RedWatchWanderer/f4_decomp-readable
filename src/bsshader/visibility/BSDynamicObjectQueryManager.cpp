@@ -2633,7 +2633,7 @@ struct JobData {
 
 extern "C" void BSDynamicObjectQueryManager_DeferredTasks_Kill(void* self);
 
-// Frees the owner's record arrays.  src: reasoned name
+// Frees the owner's record arrays.  src: PDB 1.10.155 (name)
 void JobData::Kill()
 {
     HeapArray* primary = &DynamicObjectA;

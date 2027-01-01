@@ -799,10 +799,10 @@ public:
     virtual void d136() {}
     virtual void d137() {}
     virtual void d138() {}
-    virtual void* Get458(bool flag);
+    virtual void* Get3D(bool flag);
     virtual NiNode* Get460();
     virtual bool Get468();
-    virtual bool Get470();
+    virtual bool Is3rdPersonVisible();
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
@@ -830,12 +830,12 @@ NiNode* ActorMagicCaster::GetMagicNode()
         return 0;
     bool bfirstPerson;
     if (pCasterActor == TESObjectREFR_pPlayerRefr)
-        bfirstPerson = !pCasterActor->Get470();
+        bfirstPerson = !pCasterActor->Is3rdPersonVisible();
     else
         bfirstPerson = false;
     const BSFixedString& name = GetMagicCastingNodeName(eCastingSource);
     bool create = true;
-    NiNode* found = BSUtilities_GetObjectByName(pCasterActor->Get458(bfirstPerson), name, create, create);
+    NiNode* found = BSUtilities_GetObjectByName(pCasterActor->Get3D(bfirstPerson), name, create, create);
     pMagicNode = found ? found->GetNode() : 0;
     return pMagicNode;
 }
@@ -2110,16 +2110,16 @@ void ActorMagicCaster::SetSkipCheckCast() {
 
 // @f4 0x140c54020  game/magic/ActorMagicCaster.cpp:1517
 // One row of the id table: a 16-byte record whose first word is the id.
-// src: reasoned name
+// src: PDB 1.10.155 name ActorMagicCaster::GetReleaseAction.
 struct IdTableEntry {
     int32_t id;        // +0x00
     char pad04[0x0c];
 };
 
-// A 16-byte-strided table of ids.  src: reasoned name
+// A 16-byte-strided table of ids.
 extern "C" IdTableEntry gSourceActionMap_0_eReleaseAction[];
 
-// The object holding the table index.  src: reasoned name
+// The object holding the table index.
 struct TableHolder {
     char pad000[0x0f4];
     int32_t eCastingSource;  // +0x0f4
@@ -2128,8 +2128,8 @@ struct TableHolder {
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void);
 
 // Resolves the holder's index through the id table, then returns the entry of
-// the object's array that the id selects.  src: reasoned name
-void* GetIndexedValue(TableHolder* self)
+// the object's array that the id selects.
+void* ActorMagicCaster_GetReleaseAction(TableHolder* self)
 {
     int32_t eaction = gSourceActionMap_0_eReleaseAction[self->eCastingSource].id;
 
@@ -3163,7 +3163,7 @@ NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
 
 // @f4 0x140c547c0  game/magic/ActorMagicCaster.cpp:1433
 namespace ns_ActorMagicCaster_PostChangeAnimationManager {
-// A reference-counted object: the deleting call is vtable slot 0, the count 0x08.  src: reasoned name
+// A reference-counted object: the deleting call is vtable slot 0, the count 0x08.  src: PDB 1.10.155 (name)
 class BSAnimationGraphManager
 {
 public:

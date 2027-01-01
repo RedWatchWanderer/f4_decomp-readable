@@ -137,7 +137,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t ClearItem() = 0;
 };
 
 void GridCellArray_Set_GridCell(layout::GridCellArray* self, uint64_t aiX, uint64_t aiY, GridCell* apGridCell)
@@ -152,7 +152,7 @@ void GridCellArray_Set_GridCell(layout::GridCellArray* self, uint64_t aiX, uint6
                 return;
             }
             const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-            reinterpret_cast<DispatchInterface1401d2d30_26*>(self)->Invoke();
+            reinterpret_cast<DispatchInterface1401d2d30_26*>(self)->ClearItem();
             return;
         }
         return;
@@ -169,7 +169,7 @@ struct Self
     virtual void V3();
     virtual void V4();
     virtual void V5();
-    virtual void V6();
+    virtual void ClearItem();
 
     uint8_t  m_auGap08[8];
     uint32_t iDimension;
@@ -188,7 +188,7 @@ void GridCellArray_Set_TESObjectCELL(Self* self, uint32_t aiX, uint32_t aiY, voi
     }
     else
     {
-        self->V6();
+        self->ClearItem();
     }
 }
 
@@ -558,7 +558,7 @@ namespace ns_GridCellArray_RunReferenceMovement {
 struct GridNode;
 
 // The square grid: the edge count at +0x10 and the row-major cell array at
-// +0x18.  src: reasoned name
+// +0x18.  src: PDB 1.10.155 (name)
 struct GridCellArray
 {
     char pad00[0x10];
@@ -580,7 +580,7 @@ struct GridCellArray
 // Applies the grid node to the argument.  src: reasoned name
 extern "C" void TESObjectCELL_RunReferenceMovement(GridNode* pNode, void* pArg);
 
-// Visits every populated cell of the square grid.  src: reasoned name
+// Visits every populated cell of the square grid.  src: PDB 1.10.155 (name)
 void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 {
     for (uint32_t x = 0; x < iDimension; ++x)

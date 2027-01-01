@@ -601,13 +601,13 @@ struct Visitor
     Closure* arFunctor;
 };
 
-struct Manager;
+struct TESContainer;
 
 extern TESObjectREFR* pPlayer;
 
-Manager* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
+TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
 void* BGSInventoryItem_GetScratchItem() throw();
-void TESContainer_ForEachContainerObject_lambda_b3c08ac7(Manager* manager, Visitor* visitor) throw();
+void TESContainer_ForEachContainerObject_lambda_b3c08ac7(TESContainer* manager, Visitor* visitor) throw();
 
 bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
 {
@@ -630,7 +630,7 @@ bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
     }
     else
     {
-        Manager* manager = TESObjectREFR_HasContainer(player);
+        TESContainer* manager = TESObjectREFR_HasContainer(player);
         if (manager)
         {
             Visitor visitor = { BGSInventoryItem_GetScratchItem(), &closure };
@@ -3246,7 +3246,7 @@ template void BSTArray<TESBoundObject const*, BSTArrayHeapAllocator>::Clear(bool
 
 // @f4 0x140b10560  game/interface/Inventory3DManager.h:154
 namespace ns_Inventory3DManager_ClearInterface3DRenderer {
-// The object whose field at +0xc0 is assigned.  src: reasoned name
+// The object whose field at +0xc0 is assigned.  src: PDB 1.10.155 (name)
 struct Inventory3DManager {
     char pad00[0xc0];
     void* str3DRendererName;   // +0xc0
@@ -3264,7 +3264,7 @@ void BSFixedString_ctor_char(void* string, const char* text);
 void atexit_atonexit(void* destructor);
 void BSFixedString_operator_assign(void* destination, void* source);
 
-// Assigns the shared static name to the owner's field.  src: reasoned name
+// Assigns the shared static name to the owner's field.  src: PDB 1.10.155 (name)
 void Inventory3DManager::ClearInterface3DRenderer()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {

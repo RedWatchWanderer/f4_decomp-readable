@@ -765,7 +765,7 @@ struct AllocatorVTable {
     void* reserved1;
     void* reserved2;
     void* reserved3;
-    void (*FreeBuffer)(void* allocator, void* buffer, uint32_t byteCount);
+    void (*bufFree)(void* allocator, void* buffer, uint32_t byteCount);
 };
 
 struct Allocator {
@@ -805,7 +805,7 @@ void releaseCachedArray(hkLocalArray_unsigned_int* self)
     uint32_t cap = self->m_capacityAndFlags;
     self->m_size = 0;
     if (static_cast<int32_t>(cap) >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->FreeBuffer(&hkContainerHeapAllocator_s_alloc, self->m_data, (cap & 0x3fffffffu) * 4u);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, self->m_data, (cap & 0x3fffffffu) * 4u);
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;

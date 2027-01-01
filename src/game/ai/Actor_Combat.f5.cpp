@@ -1316,7 +1316,7 @@ public:
     virtual void Unk458();
     virtual void Unk460();
     virtual void GetFullyLoaded3D();
-    virtual bool IsInThirdPersonView() const;
+    virtual bool Is3rdPersonVisible() const;
 };
 
 unsigned int GetStanceKey(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeModifier);
@@ -1379,7 +1379,7 @@ bool Actor::GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& 
                 NiPoint3 kLow = Lerp(kP00, kP10, fFracX);
                 NiPoint3 kHigh = Lerp(kP01, kP11, fFracX);
                 arFireLocationOffset = Lerp(kLow, kHigh, fFracY);
-            } else if (this == TESObjectREFR_pPlayerRefr && !pPlayer->IsInThirdPersonView()) {
+            } else if (this == TESObjectREFR_pPlayerRefr && !pPlayer->Is3rdPersonVisible()) {
                 float fHeight = GetStanceLocationHeight(ACTOR_STANCE_LOCATION_DEFAULT, GetFullStance());
                 arFireLocationOffset = NiPoint3(pData->FireLocation.x, pData->FireLocation.y, pData->FireLocation.z - fHeight);
                 ActorUtils::ApplyActorRotation(NiPoint3(arAimAngles.y, 0.0f, arAimAngles.x), arFireLocationOffset);

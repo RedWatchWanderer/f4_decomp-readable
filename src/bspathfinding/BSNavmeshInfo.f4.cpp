@@ -29,7 +29,7 @@ public:
   virtual void v7();
   virtual void v8();
   virtual void v9();
-  virtual void WriteBool(bool abValue);
+  virtual void DoWrite(bool abValue);
   virtual void DoWriteNumericID(uint32_t auiID);
 };
 
@@ -242,7 +242,7 @@ void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
   }
 
   bool bBounds = pBounds != 0;
-  arStream.WriteBool(bBounds);
+  arStream.DoWrite(bBounds);
   if (bBounds) {
     BSNavmeshBounds bounds;
     pBounds->ToBSNavmeshBounds(bounds);

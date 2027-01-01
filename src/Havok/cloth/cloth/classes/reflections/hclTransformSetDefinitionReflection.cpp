@@ -9,7 +9,7 @@
 #include "havok_base.h"
 
 // @f4 0x141e03b20  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:87
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthclTransformSetDefinition(uint64_t p)
 
 // @f4 0x141e03b50  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:93
 namespace ns_cleanupLoadedObjecthclTransformSetDefinition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclTransformSetDefinition;
 

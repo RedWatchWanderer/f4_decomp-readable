@@ -137,26 +137,6 @@ void NiFogProperty::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141bd1de0  gamebryo/corelibs/nimain/NiFogProperty.cpp:68
 namespace ns_NiFogProperty_LoadBinary {
-// A binary read stream: the virtual read() at vtable slot 5 copies size bytes into dst
-// and returns the number of bytes consumed, which is added to the stream position.
-class NiBinaryStream {
-public:
-    virtual uint64_t unused0() = 0;
-    virtual uint64_t unused1() = 0;
-    virtual uint64_t unused2() = 0;
-    virtual uint64_t unused3() = 0;
-    virtual uint64_t unused4() = 0;
-    virtual uint64_t DoRead(void* dst, uint32_t size) = 0;  // src: vtable slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // An object that owns the stream used while loading a fog property.
 struct NiStream {
     unsigned char inherited[0x398];
@@ -353,23 +333,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiFogProperty>>(NiBinaryStream& os, N
 
 // @f4 0x141bd2130  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -388,24 +351,6 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* va
 
 // @f4 0x141bd2160  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];
@@ -480,7 +425,7 @@ NiFogProperty::NiFogProperty() throw()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -501,7 +446,7 @@ RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, RefCounted
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -581,17 +526,17 @@ void Object::NiPointer_NiFogProperty_Release(NiFogProperty* apObject)
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    BitFieldMerge* SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
@@ -605,7 +550,7 @@ struct NiFogProperty {
     NiFogProperty* SetField(unsigned short value, unsigned short mask, unsigned char shift);
 };
 
-// src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object. Name unknown.
+// src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object.
 NiFogProperty* NiFogProperty::SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
     m_uFlags = (uVal << uPos) | (m_uFlags & ~uMask);
@@ -622,7 +567,7 @@ struct NiFogProperty {
     void SetFogFunction(unsigned short value);
 };
 
-// src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
+// src: reasoned; stores the two-bit value in bits 1-2 of the flags.
 void NiFogProperty::SetFogFunction(unsigned short eFunc)
 {
     m_uFlags &= 0xfff9;

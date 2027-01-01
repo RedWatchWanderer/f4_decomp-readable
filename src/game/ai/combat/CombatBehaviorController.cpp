@@ -982,7 +982,7 @@ extern "C" bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource
 // Grows the table.  src: traced callee
 extern "C" void BSTScatterTableBase_Rehash_CombatBehaviorResource(void* pMap);
 
-// The key/value entry the map stores.  src: reasoned name
+// The key/value entry the map stores.  src: PDB 1.10.155 (name)
 struct CombatBehaviorResource {
     uint8_t m_pad00[0x18];
     uint64_t ResourceID;   // +0x18
@@ -1002,7 +1002,7 @@ struct CombatBehaviorController {
 };
 
 // Registers the entry in the table, growing it until the insert succeeds.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatBehaviorController::AddResource(CombatBehaviorResource* apResource)
 {
     Map* pMap = (Map*)((char*)this + 8);
@@ -2207,6 +2207,7 @@ void BSTScatterTableBase_ForEachImpl_CombatBehaviorResource(BSTScatterTableBase*
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorResource
 
 // @f4 0x1410c1410  bscore/BSTScatterTable.h:342
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetAt.
 struct ScatterLookupEntry {
     uintptr_t Key;
     void* Value;
@@ -2221,8 +2222,8 @@ struct ScatterLookupTable {
     ScatterLookupEntry* pTerminator;
 };
 
-// src: reasoned name from the masked hash lookup and collision chain.
-bool FindScatterValue(const ScatterLookupTable* table, const ScatterLookupEntry* entries,
+// description (ours): from the masked hash lookup and collision chain.
+bool BSTScatterTableKernel_BSFixedString_CombatBehaviorResource_ptr_GetAt_CombatBehaviorResource_ptr(const ScatterLookupTable* table, const ScatterLookupEntry* entries,
                       uint32_t hash, const uintptr_t& key, void*& value)
 {
     const ScatterLookupEntry* match = nullptr;
@@ -3032,7 +3033,7 @@ void BSTScatterTableBase_dtor_CombatBehaviorResource(BSTScatterTableBase* table)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3053,7 +3054,7 @@ RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3926,7 +3927,7 @@ static inline BSTScatterTableEntry_unsigned_int_CombatBehaviorThread_ptr* AllocE
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;

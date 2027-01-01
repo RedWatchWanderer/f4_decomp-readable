@@ -11,13 +11,13 @@
 #include "enums/hclConstraintSetType.h"
 
 // @f4 0x141f91200  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:788
+// src: PDB 1.10.155 name hkMxVectorUtil::hkMxVectorfUtil_Implementation::transformPositionH.
 struct Mat4 {
     __m128 m_vec[4];
 };
 
 // Multiplies four 3D row vectors by an affine 3x4 transform matrix.
-// src: reasoned name
-void MulTransform(const Mat4* lhs, const Mat4* rhs, Mat4* out) {
+void hkMxVectorUtil_hkMxVectorfUtil_Implementation_transformPositionH(const Mat4* lhs, const Mat4* rhs, Mat4* out) {
     __m128 c0 = lhs->m_vec[0];
     __m128 c1 = lhs->m_vec[1];
     __m128 c2 = lhs->m_vec[2];

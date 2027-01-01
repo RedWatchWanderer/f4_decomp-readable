@@ -548,7 +548,7 @@ public:
     uint8_t m_pad08[8];
 };
 
-// The string class the result is assigned to.  src: reasoned name
+// The string class the result is assigned to.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString& operator=(const char* text);

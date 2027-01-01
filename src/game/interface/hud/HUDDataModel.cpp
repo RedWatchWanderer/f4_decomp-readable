@@ -341,7 +341,7 @@ struct GameUIModel {
 
 void BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(void* part);  // runs the step on the part
 
-// src: reasoned name. Runs the pending step once it is due and not blocked.
+// src: PDB 1.10.155 (name). Runs the pending step once it is due and not blocked.
 void GameUIModel::UpdateSaveLoadMessage()
 {
     if (SaveLoadMessageDisplayTimer_IsActive && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= SaveLoadMessageDisplayTimer_EndTime && !eSaveLoadMessageType_hasValue) {
@@ -2026,7 +2026,7 @@ struct PlayerCharacter {
 
 void BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x140a530c0 on the part at +0x7f8 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x140a530c0 on the part at +0x7f8 with the argument while
 // holding the object's lock.
 void PlayerCharacter::ForEachQuestTarget(void* arFunc)
 {
@@ -4329,7 +4329,7 @@ namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_ctor
 extern "C" void BSTArrayHeapAllocator_ctor(void* object);
 extern "C" void BSTArrayBase_ctor(void* object);
 
-// The object's first word: two separately written halves.  src: reasoned name
+// The object's first word: two separately written halves.  src: PDB 1.10.155 (name)
 struct BSSpinLock
 {
     volatile uint32_t OwningThread;   // 0x00

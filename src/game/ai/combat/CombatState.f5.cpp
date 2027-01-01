@@ -256,7 +256,7 @@ public:
     };
 };
 
-float MapRangeClamped(float afValue, float afMinIn, float afMaxIn, float afMinOut, float afMaxOut);
+float CombatAIFormulas_Interpolate(float afValue, float afMinIn, float afMaxIn, float afMinOut, float afMaxOut);
 
 
 template <int IndexBits, int AgeBits>
@@ -433,7 +433,7 @@ bool CombatState::CheckShouldHide() const
                     float fviewDelta = sptarget->CalculateViewDelta(spattacker->data.Location);
                     if (fviewDelta < DEG_45_CombatState)
                     {
-                        float fHideDist = MapRangeClamped(
+                        float fHideDist = CombatAIFormulas_Interpolate(
                             fviewDelta, 0.0f, DEG_45_CombatState, fCombatHideCheckViewConeDistanceMax.uValue.f, fCombatHideCheckViewConeDistanceMin.uValue.f);
                         if (CombatUtilities::CheckDistanceProxy(
                                 CombatUtilities::CalculateDistanceSquared(sptarget.get(), spattacker.get()),

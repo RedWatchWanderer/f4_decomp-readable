@@ -480,7 +480,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t SaveLinkID(uint64_t) = 0;
 };
 
 void NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
@@ -494,7 +494,7 @@ void NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
+    reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathInterpolator_SaveBinary
 
@@ -690,7 +690,7 @@ __int64 NiPathInterpolator_ctor(__int64 self, __int64 pkPathData, __int64 pkPctD
 namespace ns_NiPathInterpolator_dtor {
 // A reference-counted payload held by the intrusive pointers below.
 // The second virtual slot frees the object when the count drops to zero.
-// src: reasoned name (count at +0x08, release hook at vtable slot 1).
+// src: PDB 1.10.155 (name) (count at +0x08, release hook at vtable slot 1).
 struct NiRefObject {
     virtual void UnusedSlot() = 0;   // vtable slot 0
     virtual void DeleteThis() = 0;      // vtable slot 1
@@ -1370,7 +1370,7 @@ namespace ns_NiPathInterpolator_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* aSelf);
 
-// The object.  src: reasoned name
+// The object.  src: PDB 1.10.155 (name)
 struct NiPathInterpolator
 {
     char pad000[0x18];
@@ -1381,7 +1381,7 @@ struct NiPathInterpolator
 };
 
 // Refreshes the value when the object is dirty.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiPathInterpolator::SetConstantVelocityData()
 {
     if (m_uFlags & 1)
@@ -1587,6 +1587,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathInterpolator>>(NiBinaryStream& 
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathInterpolator
 
 // @f4 0x141c23560  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -1594,8 +1595,8 @@ struct PositionTrackingStream {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_BankDir(PositionTrackingStream* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
@@ -1694,7 +1695,7 @@ struct NiStream
 void NiStreamSaveBinary_short(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_short_NiPathInterpolator
@@ -1710,7 +1711,7 @@ struct NiStream
 void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator
@@ -1726,7 +1727,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPathInterpolator_BankDir(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPathInterpolator_BankDir
@@ -1764,7 +1765,7 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1785,7 +1786,7 @@ RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* s
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1934,7 +1935,7 @@ void NiPointer_NiPosData_Release(void*, RefCounted* apObject)
 // @f4 0x141c23ad0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:71
 namespace ns_NiPathInterpolator_SetAllowFlip {
 // NiPathInterpolator_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1957,7 +1958,7 @@ void NiPathInterpolator::NiPathInterpolator_SetAllowFlip(bool bAllowFlip)
 // @f4 0x141c23af0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:81
 namespace ns_NiPathInterpolator_SetBank {
 // NiPathInterpolator_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2023,7 +2024,7 @@ void NiPathInterpolator::SetBit(bool bVal, uint16_t uMask)
 // @f4 0x141c23b60  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:173
 namespace ns_NiPathInterpolator_SetCVDataNeedsUpdate {
 // NiPathInterpolator_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

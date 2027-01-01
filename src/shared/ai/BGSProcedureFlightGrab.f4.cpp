@@ -654,7 +654,7 @@ public:
     virtual void EndDialogue();
     virtual void SetUpTalkingActivatorActor();
     virtual void InitiateFlee();
-    virtual void StopFlying();
+    virtual void InitiateGetUpPackage();
     BSPointerHandle<TESObjectREFR> GetHandle();
     TESWorldSpace* GetWorldspace();
     TESObjectCELL* GetParentCell() const { return parentCell; }
@@ -805,7 +805,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
     } else {
         uint32_t flyState = ractor->GetFlyState();
         if (flyState == 0 || flyState == 5) {
-            ractor->StopFlying();
+            ractor->InitiateGetUpPackage();
         } else if (NeedsNewRequest(ractor, state)) {
             MemoryContextScope context(0x4a);
             BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();

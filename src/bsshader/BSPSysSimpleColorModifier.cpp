@@ -97,23 +97,6 @@ namespace ns_BSPSysSimpleColorModifier_LoadBinary {
 // BSPSysSimpleColorModifier::LoadBinary  // src: RTTI (owner class, virtual slot 27) and the NiObject stream layout
 // Reads six floats and three colours after the base modifier data.
 
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     char pad000[0x398];
@@ -765,14 +748,14 @@ struct Inner {
     char pad00[0x58];
     void* value;  // 58
 };
-struct Source {
+struct BSGeometry {
     char pad00[0x138];
     Inner* inner;  // 138
 };
 void BSShaderProperty_SetMaterial(Inner* inner, void* value, bool flag);
 
 // Runs BSShaderProperty_SetMaterial on the source's inner object (+0x138) when there is one; answers 0.
-uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, Source* apGeometry)
+uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, BSGeometry* apGeometry)
 {
     Inner* pprop = apGeometry->inner;
     if (pprop) {

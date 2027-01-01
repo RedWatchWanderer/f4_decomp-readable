@@ -562,6 +562,7 @@ bool BSCompoundFrustum::ProcessPlane(BSOcclusionPlane* apPlane){Frustum* pplanes
 }   // namespace ns_BSCompoundFrustum_ProcessPlane
 
 // @f4 0x141cf1150  bsmain/BSCompoundFrustum.cpp:851
+// src: PDB 1.10.155 name BSCompoundFrustum::ProcessMultiBound.
 // One node of the condition tree: a type and the next node for each outcome.
 struct TreeNode
 {
@@ -602,12 +603,12 @@ struct ConditionTree
 	int nodeCount;           // 0xc4
 	unsigned int iFirstOp;  // 0xc8
 
-	bool WalkToLeaf(TreeContext* context);
+	bool ProcessMultiBound(TreeContext* context);
 };
 
 // Walks the tree from its root until a leaf; true when it ends on a pass leaf (an empty tree passes).
-// src: reasoned name (walks typed test nodes down to a pass or fail leaf)
-bool ConditionTree::WalkToLeaf(TreeContext* context)
+// description (ours): (walks typed test nodes down to a pass or fail leaf)
+bool ConditionTree::ProcessMultiBound(TreeContext* context)
 {
 	if (nodeCount > 0)
 	{
@@ -1378,7 +1379,7 @@ struct BSCompoundFrustum {
 
 extern "C" void BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(BSCompoundFrustum_FunctionOp** dataSlot, uint32_t newCapacity);
 
-// Consumes a balanced type run from the front or pushes a new run start.  src: reasoned name
+// Consumes a balanced type run from the front or pushes a new run start.  src: PDB 1.10.155 (name)
 void BSCompoundFrustum::MakeIntoIntersection()
 {
     BSCompoundFrustum_FunctionOp* data = kFunctionOperators_pBuffer;
@@ -1945,6 +1946,7 @@ uint32_t BSOcclusionPlane_GetParentSide_Object::BSOcclusionPlane_GetParentSide()
 }
 
 // @f4 0x141cf32c0  bsmain/BSOcclusionPlane.h:134
+// src: PDB 1.10.155 name BSOcclusionPlane::QEdgeVisibleState.
 struct FlagsObject {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018;
     uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
@@ -1960,11 +1962,11 @@ struct FlagsObject {
     uint8_t f10a;
     uint8_t f10b;
 
-    int GetMask() const;
+    int QEdgeVisibleState() const;
 };
 
-// src: reasoned name - packs four zero-tests into a four-bit mask
-int FlagsObject::GetMask() const {
+// description (ours): packs four zero-tests into a four-bit mask
+int FlagsObject::QEdgeVisibleState() const {
     int mask = (f10b == 0);
     mask = (mask << 1) | (f10a == 0);
     mask = (mask << 1) | (f109 == 0);

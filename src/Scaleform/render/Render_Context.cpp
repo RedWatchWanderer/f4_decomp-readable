@@ -5892,7 +5892,7 @@ struct MemoryHeap
     virtual void unknown058();
     virtual void unknown060();
     virtual void unknown068();
-    virtual Page* unknown070(void* object, uint32_t size, uint32_t flags);
+    virtual Page* AllocAutoHeap(void* object, uint32_t size, uint32_t flags);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -5902,7 +5902,7 @@ void PagedItemBuffer::ensureCountAvailable(uint32_t count)
     Page* page = pLast;
     if (page == NULL)
     {
-        page = Scaleform_Memory_pGlobalHeap->unknown070(this, 0x400, 0);
+        page = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x400, 0);
         pPages = page;
         pLast = page;
     }
@@ -5911,7 +5911,7 @@ void PagedItemBuffer::ensureCountAvailable(uint32_t count)
         uint32_t needed = page->Count + count;
         if (needed <= 0x3f)
             return;
-        Page* memory = Scaleform_Memory_pGlobalHeap->unknown070(this, 0x400, 0);
+        Page* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x400, 0);
         pLast = memory;
         page->pNext = memory;
         page = pLast;

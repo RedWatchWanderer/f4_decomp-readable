@@ -169,6 +169,11 @@ struct PlayerCameraTransitionState {
     void* rCamera;
 };
 
+struct NiNode {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void PlayerCameraTransitionState_GetTranslation(const PlayerCameraTransitionState* self, NiPoint3& arTranslation)
 {
     void* spcameraRoot = nullptr;
@@ -187,8 +192,7 @@ extern "C" void PlayerCameraTransitionState_GetTranslation(const PlayerCameraTra
         RefCounted* r = reinterpret_cast<RefCounted*>(rc);
         long count40 = _InterlockedDecrement(&r->refCount);
         if (count40 == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+            reinterpret_cast<NiNode*>(rc)->DeleteThis();
         }
     }
 }

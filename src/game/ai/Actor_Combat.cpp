@@ -1167,13 +1167,13 @@ void Actor_IsInCombatWithGuard(char* self)
 
 // @f4 0x140dfe4a0  game/ai/Actor_Combat.cpp:3160
 namespace ns_Actor_GetCombatGroup {
-// The part's value at +0x40.  src: reasoned name
+// The part's value at +0x40.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     CombatGroup* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: reasoned name
+// An object with an optional part at +0x328.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -1197,7 +1197,7 @@ struct CombatController {
     void* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: reasoned name
+// An object with an optional part at +0x328.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -2015,7 +2015,7 @@ struct Actor {
 
 char* BSTSingletonImplicit_ActorValue_QInstance(Actor* self);
 
-// Actor_GetArmorRating: passes the pointer at +0xa8 of a looked-up object to the receiver.  src: reasoned name (placeholder kept)
+// Actor::GetArmorRating: passes the pointer at +0xa8 of a looked-up object to the receiver.  src: PDB 1.10.155 (name)
 float Actor::GetArmorRating()
 {
     char* source = BSTSingletonImplicit_ActorValue_QInstance(this);
@@ -2621,7 +2621,7 @@ bool Actor::GetAttackArray(InventoryFilter* arAttackAnimationArray)
 // @f4 0x140e004d0  game/ai/Actor_Combat.cpp:771
 namespace ns_Actor_HasBeenAttacked {
 // Actor_HasBeenAttacked: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -2739,7 +2739,7 @@ void Actor::Actor_HasBeenAttacked()
 // @f4 0x140e004f0  game/ai/Actor_Combat.cpp:779
 namespace ns_Actor_SetBeenAttacked {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2778,7 +2778,7 @@ void* AIProcess_GetLastHitData(Part* part)
 int AIProcess_GetLastHitData(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2896,7 +2896,7 @@ struct TBO_InstanceData
 struct WeaponData
 {
     virtual void vf0() throw();
-    virtual void vf1() throw();
+    virtual void DeleteThis() throw();
     long m_uiRefCount;
     uint8_t padc[0x2c];
     int attackState;
@@ -2950,7 +2950,7 @@ int Actor::GetAttackState(BGSEquipIndex aEquipIndex) const
         long n = _InterlockedDecrement(&w->m_uiRefCount);
         if (n == 0)
         {
-            w->vf1();
+            w->DeleteThis();
         }
     }
     TBO_InstanceData* inst = weapon.Item_spInstanceData;
@@ -4701,7 +4701,7 @@ uint8_t Actor_InKillMove(const Actor* object)
 namespace ns_Actor_StartDeferredKill {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4856,7 +4856,7 @@ namespace ns_Actor_IsDeferredKill {
 struct Part;
 bool AIProcess_IsDeferredKill(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -5201,7 +5201,7 @@ struct ActorStance
     uint8_t bMirrored;
 };
 
-float GetCombatResponseValue(ResponseTableHolder* table, const ActorStance* key);
+float AIProcess_GetStanceHeight(ResponseTableHolder* table, const ActorStance* key);
 
 struct Actor
 {
@@ -5219,7 +5219,7 @@ bool Actor::Actor_CanEnterCover()
         key.ucStance = 5;
         key.ucStanceModifier = 0;
         key.bMirrored = 0;
-        if (GetCombatResponseValue(pCurrentProcess, &key) > 0.0f)
+        if (AIProcess_GetStanceHeight(pCurrentProcess, &key) > 0.0f)
             return true;
     }
     return false;
@@ -6041,7 +6041,7 @@ void Actor_UpdateBleedout_Object::Actor_UpdateBleedout()
 
 // @f4 0x140e07860  game/ai/Actor_Combat.cpp:581
 namespace ns_Actor_HandleBleedoutHealthModification {
-float ReadOptionalFloatAt8Offset438(const float* const* apProcess);   // AIProcess::GetBleedoutMaxHealth (shared symbol name)
+float AIProcess_GetBleedoutMaxHealth(const float* const* apProcess);   // AIProcess::GetBleedoutMaxHealth (shared symbol name)
 class Actor {
 public:
     void SetEssentialDown(bool abDown);
@@ -6193,7 +6193,7 @@ void Actor::HandleBleedoutHealthModification(float afOriginalHealth, float afDel
     float fBleedoutMax = 0.0f;
     if (afDelta > 0.0f) {
         if (pCurrentProcess)
-            fBleedoutMax = ReadOptionalFloatAt8Offset438(reinterpret_cast<const float* const*>(pCurrentProcess));
+            fBleedoutMax = AIProcess_GetBleedoutMaxHealth(reinterpret_cast<const float* const*>(pCurrentProcess));
         if (afOriginalHealth + afDelta >= fBleedoutMax && !IsBleedoutBlocked())
             SetEssentialDown(false);
     }
@@ -6204,7 +6204,7 @@ void Actor::HandleBleedoutHealthModification(float afOriginalHealth, float afDel
 namespace ns_Actor_SetBleedoutRate {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6247,7 +6247,7 @@ float Actor::GetBleedoutRate()
 namespace ns_Actor_SetBleedoutMaxHealth {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6940,7 +6940,7 @@ void CombatSpellApplySuccessCallback(MagicItem& arSpell, TESObjectREFR* apTarget
 namespace ns_ReviveEssentialActor {
 struct Vtbl {
     uint8_t unk00[0x600];
-    bool (*fn600)(void*, int);
+    bool (*IsDead)(void*, int);
 };
 
 struct Obj {
@@ -6955,7 +6955,7 @@ extern "C" void ReviveEssentialActor(Obj* arActor)
     if (!Actor_GetEssential(arActor, true)) {
         return;
     }
-    if (arActor->vtable->fn600(arActor, 0)) {
+    if (arActor->vtable->IsDead(arActor, 0)) {
         return;
     }
     Actor_RestoreFullHealthAndConditions(arActor);
@@ -7413,12 +7413,12 @@ bool Actor_Combat_lambda_de5c96e4_operator_call(lambda_de5c96e4* self, layout::E
 namespace ns_Actor_Combat_lambda_e687dbce_operator_call {
 struct lambda_e687dbce { GetCurrentWeaponHealthPctFunctor* arFunctor; };   // the members used here
 
-uint64_t BGSInventoryItem_IsEquipped_uint(BGSInventoryItem*, uint32_t);
+uint64_t BGSInventoryItem_IsEquipped(BGSInventoryItem*, uint32_t);
 uint64_t BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(BGSInventoryItem*, GetCurrentWeaponHealthPctFunctor*);
 
 uint32_t Actor_Combat_lambda_e687dbce_operator_call(lambda_e687dbce* self, BGSInventoryItem* arItem)
 {
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         TESBoundObject* value2 = arItem->pObject;
         GetCurrentWeaponHealthPctFunctor* value3 = self->arFunctor;
@@ -8933,7 +8933,7 @@ struct GetCurrentWeaponHealthPctFunctor
     int eResult;
 };
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void* a, int b);
+extern "C" bool BGSInventoryItem_IsEquipped(void* a, int b);
 extern "C" void* BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(void* a, void* b);
 
 int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(BSTArray_BGSInventoryItem* apArg1, Object3* functor)
@@ -8952,7 +8952,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(BSTA
         do
         {
             int value9;
-            if (BGSInventoryItem_IsEquipped_uint(cur, 0))
+            if (BGSInventoryItem_IsEquipped(cur, 0))
             {
                 GetCurrentWeaponHealthPctFunctor* value8 = functor->arFunctor;
                 TESBoundObject* rax = cur->pObject;

@@ -454,8 +454,8 @@ extern float AITimer_fTimer;  // current AI time (guess)
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
@@ -803,8 +803,8 @@ extern float AITimer_fTimer;  // current AI time (guess)
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
@@ -1342,8 +1342,8 @@ public:
 
 struct OBJ_REFR
 {
-    NiPoint3A Angle;     // +00 name guessed
-    NiPoint3A Location;  // +10 name guessed
+    NiPoint3A Angle;     // +00 src: PDB 1.10.155 (name)
+    NiPoint3A Location;  // +10 src: PDB 1.10.155 (name)
 };
 
 class TESForm

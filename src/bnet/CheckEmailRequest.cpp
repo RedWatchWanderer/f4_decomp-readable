@@ -32,6 +32,7 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_CheckEmailRequest_dtor
 
 // @f4 0x14265e8b0
+// src: PDB 1.10.155 name bnet::CheckEmailRequest::ApplyResponse.
 struct HttpResp
 {
     int uiUnknown00; // meaning unknown
@@ -152,7 +153,7 @@ namespace bnet
     class CheckEmailRequest : public HttpRequest<ResendVerificationCallback>
     {
     public:
-        virtual CallbackOwner HandleResponse(HttpResp& response, void* pUnknown);
+        virtual CallbackOwner ApplyResponse(HttpResp& response, void* pUnknown);
     };
 }
 
@@ -168,7 +169,7 @@ void* bnet_HttpResponse_GetData(HttpResp* pResponse);
 int bnet_ElementNode_GetBool(void* pJson, const char* pKey, bool* pValue);
 
 // src: RTTI bnet::CheckEmailRequest, virtual slot 3 (method name inferred from the sibling request classes)
-bnet::CallbackOwner bnet::CheckEmailRequest::HandleResponse(HttpResp& response, void* pUnknown)
+bnet::CallbackOwner bnet::CheckEmailRequest::ApplyResponse(HttpResp& response, void* pUnknown)
 {
     reinterpret_cast<ReqHandler*>(this)->OnHttpError(&response);
     int httpStatus = response.httpStatus;

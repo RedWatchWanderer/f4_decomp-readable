@@ -273,7 +273,7 @@ public:
 };
 
 // Installs the derived vtable and releases the members in reverse order.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 {
     *(void**)this = SpeedSampledAnimationSpeedContour_vftable;

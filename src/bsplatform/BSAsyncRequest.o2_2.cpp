@@ -1644,13 +1644,13 @@ void* std_Ref_count_del_alloc_Get_deleter_ModuleDeleter(Object* object, const vo
 int std_Ref_count_base_Get_deleter() { return 0; }
 
 // @f4 0x1425f6460
-struct Record
+struct _Ref_count_base
 {
     int unk00;
     int unk04;
     int unk08;
 };
-int std_Ref_count_base_Get_uses(const Record* record)
+int std_Ref_count_base_Get_uses(const _Ref_count_base* record)
 {
     return record->unk08;
 }

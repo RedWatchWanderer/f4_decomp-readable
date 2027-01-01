@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df1a00  Havok/behavior/custom/classes/reflections/BSModifyOnceModifierReflection.cpp:111
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSModifyOnceModifier(void* apThis)
 
 // @f4 0x141df1a20  Havok/behavior/custom/classes/reflections/BSModifyOnceModifierReflection.cpp:117
 namespace ns_cleanupLoadedObjectBSModifyOnceModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSModifyOnceModifier;
 

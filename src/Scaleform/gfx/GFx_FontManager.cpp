@@ -947,7 +947,7 @@ struct Font;
 
 struct VTableObjVtbl {
     void* unk00;
-    const char* (*unk08)(Font* self);
+    const char* (*GetName)(Font* self);
 };
 
 struct Font {
@@ -997,7 +997,7 @@ uint64_t Scaleform_HashSetBase_findIndex_FontHandle(Scaleform_HashSetBase* table
     const char* text;
     if ((strObj->unk00 & 0x7fffffffffffffffULL) == 0) {
         Font* obj = node->pFont;
-        text = obj->vtbl->unk08(obj);
+        text = obj->vtbl->GetName(obj);
     } else {
         text = strObj->text;
     }

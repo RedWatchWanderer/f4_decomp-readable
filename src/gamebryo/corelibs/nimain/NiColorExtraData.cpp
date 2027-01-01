@@ -105,7 +105,7 @@ void Owner::NiColorExtraData_SaveBinary(Arg* kStream)
 
 // @f4 0x141bd1080  gamebryo/corelibs/nimain/NiColorExtraData.cpp:24
 namespace ns_NiColorExtraData_ctor_NiColorA {
-// A colour with four floating-point channels.  src: reasoned name
+// A colour with four floating-point channels.  src: PDB 1.10.155 (name)
 struct NiColorA {
     float r;    // 0x00
     float g;  // 0x04
@@ -199,8 +199,8 @@ NiColorExtraData::NiColorExtraData(NiColor kColor)
 }   // namespace ns_NiColorExtraData_ctor_NiColor
 
 // @f4 0x141bd1150  gamebryo/corelibs/nimain/NiColorExtraData.cpp:35
-// src: REASONED copies the observed fields in order.
-void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* kColorA) {
+// src: PDB 1.10.155 name NiColorExtraData::SetValue; description (ours): copies the observed fields in order.
+void NiColorExtraData_SetValue(uint32_t* dest, const uint32_t* kColorA) {
     dest[6] = kColorA[0];
     dest[7] = kColorA[1];
     dest[8] = kColorA[2];

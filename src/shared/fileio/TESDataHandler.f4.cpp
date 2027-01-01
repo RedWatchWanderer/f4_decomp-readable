@@ -936,7 +936,7 @@ struct FixedStringBuffer260
     unsigned int uiLength;
 };
 
-int FormatFixedString260(FixedStringBuffer260* apBuffer, const char* apFormat, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260* apBuffer, const char* apFormat, ...);
 
 TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
 
@@ -963,7 +963,7 @@ namespace
         GetExecutableDirectory(acPath, 260);
         NiPath::RemoveDotDots(acPath);
         FixedStringBuffer260 kFileName;
-        FormatFixedString260(&kFileName, "%sCOCInfo.dat", acPath);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&kFileName, "%sCOCInfo.dat", acPath);
         BSFile kFile(kFileName.pString ? kFileName.pString : "", NiFile::kRead, 0x2800, false);
         if (kFile.Open(false, false))
         {
@@ -1222,7 +1222,7 @@ public:
     const char* c_str() const { return pString ? pString : ""; }
 };
 
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 bool GetExecutableDirectory(char* out, size_t size);
 void NiPath_RemoveDotDots(char* path);
 
@@ -1316,7 +1316,7 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
         GetExecutableDirectory(PathA, sizeof(PathA));
         NiPath_RemoveDotDots(PathA);
         BSStaticStringT_260 datFile;
-        FormatFixedString260(&datFile, "%sCOCInfo.dat", PathA);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&datFile, "%sCOCInfo.dat", PathA);
         BSFile_TESDataHandler_RunCellEditorIDLookUp file(datFile.c_str(), 0, 0x2800, false);
         if (file.BSFile_Open(0, 0))
         {

@@ -611,7 +611,7 @@ namespace ns_NiPointer_NiAlphaProperty_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -632,7 +632,7 @@ NiPointer_NiAlphaProperty* NiPointer_NiAlphaProperty_operator_assign(NiPointer_N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -648,7 +648,7 @@ namespace ns_NiPointer_NiBillboardNode_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -669,7 +669,7 @@ NiPointer_NiBillboardNode* NiPointer_NiBillboardNode_operator_assign(NiPointer_N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -958,8 +958,8 @@ void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* apObject)
 }   // namespace ns_NiPointer_NiBillboardNode_Release
 
 // @f4 0x140648c10  gamebryo/corelibs/nimain/NiAVObject.inl:428
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetQwordBitAt108Mask20(uint64_t* fields, bool bDisplay) {
+// src: PDB 1.10.155 name NiAVObject::SetDisplayObject; description (ours): sets or clears one field bit according to the requested state.
+void NiAVObject_SetDisplayObject(uint64_t* fields, bool bDisplay) {
     if (bDisplay) {
         fields[33] |= 0x20;
     } else {
@@ -971,17 +971,17 @@ void SetQwordBitAt108Mask20(uint64_t* fields, bool bDisplay) {
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    BitFieldMerge* SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
@@ -1015,7 +1015,7 @@ void NiBillboardNode::SetMode(unsigned short eMode)
 
 // @f4 0x140648ca0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:103
 // NiAlphaProperty_SetNoSorter: sets or clears flag 0x2000 of the 16-bit flags at +0x28.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiAlphaProperty {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

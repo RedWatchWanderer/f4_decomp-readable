@@ -543,7 +543,7 @@ HeldObjectEntry* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(HeldObjectEnt
 
 // @f4 0x14083ef00  game/ai/camera/VATSCameraStates.cpp:280
 namespace ns_VATSCamera_LookAtCameraState_Data_dtor {
-// The handle-refcount base of a reference.  src: reasoned name
+// The handle-refcount base of a reference.  src: PDB 1.10.155 (name)
 class BSHandleRefObject {
 public:
     virtual void v0();
@@ -551,7 +551,7 @@ public:
     volatile long m_uiRefCount;     // +0x08
 };
 
-// A scene-graph object, released through its own refcount.  src: reasoned name
+// A scene-graph object, released through its own refcount.  src: PDB 1.10.155 (name)
 class NiAVObject {
 public:
     virtual void v0();

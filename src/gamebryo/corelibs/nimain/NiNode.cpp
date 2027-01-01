@@ -1170,7 +1170,8 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc& arOperation)
 }   // namespace ns_NiNode_PerformOp
 
 // @f4 0x141b990f0  gamebryo/corelibs/nimain/NiNode.cpp:818
-// One object searched by the fallback loop.  src: reasoned name
+// src: PDB 1.10.155 name NiNode::GetObjectByName.
+// One object searched by the fallback loop.
 class Searchable {
 public:
     virtual void Slot0();
@@ -1224,7 +1225,7 @@ public:
     uint8_t m_pad08[0x168];
 };
 
-// The owner of the searchable array.  src: reasoned name
+// The owner of the searchable array.
 struct SearchOwner {
     uint8_t m_pad000[0x128];
     Searchable** m_kChildren_m_pBase;  // +0x128
@@ -1232,12 +1233,11 @@ struct SearchOwner {
     uint16_t m_kChildren_m_usSize;     // +0x132
 };
 
-// Tries the primary lookup path.  src: reasoned name
+// Tries the primary lookup path.
 extern "C" void* NiAVObject_GetObjectByName(void* self, void* arg);
 
 // Returns the first lookup hit, or NULL when nothing matches.
-// src: reasoned name
-void* FindFirst(SearchOwner* self, void* arg)
+void* NiNode_GetObjectByName(SearchOwner* self, void* arg)
 {
     void* found = NiAVObject_GetObjectByName(self, arg);
     if (found != NULL)
@@ -1753,7 +1753,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
 // @f4 0x141b99660  gamebryo/corelibs/nimain/NiNode.cpp:654
 struct Vtbl {
     uint8_t unk00[0x198];
-    void (*func198)(void* self, void* arg);
+    void (*UpdateWorldBound)(void* self, void* arg);
 };
 
 struct Obj {
@@ -1764,17 +1764,17 @@ struct Obj {
 
 struct Vtbl2 {
     uint8_t unk00[0x210];
-    void (*func210)(void* self, void* arg);
+    void (*UpdateUpwardPass)(void* self, void* arg);
 };
 
 extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arg)
 {
     Vtbl* vt = self->vtable;
     void* pParent = self->m_pkParent;
-    vt->func198(self, arg);
+    vt->UpdateWorldBound(self, arg);
     if (pParent != nullptr) {
         Vtbl2* vt2 = *reinterpret_cast<Vtbl2**>(pParent);
-        vt2->func210(pParent, arg);
+        vt2->UpdateUpwardPass(pParent, arg);
     }
 }
 
@@ -2293,9 +2293,9 @@ struct SceneDispatch
 {
     void* destroy;
     void* release;
-    const SceneType* (*getType)(const SceneNode*);
+    const SceneType* (*GetRTTI)(const SceneNode*);
     void* castToObject;
-    const SceneNode* (*asNode)(const SceneNode*);
+    const SceneNode* (*IsNode)(const SceneNode*);
 };
 
 struct SceneNode
@@ -2314,11 +2314,11 @@ bool SceneNode::NiNode_SameTopology(const SceneNode* pkObj1) const
     if (this == pkObj1)
         return true;
 
-    const SceneType* otherType = pkObj1->dispatch->getType(pkObj1);
-    if (dispatch->getType(this) != otherType)
+    const SceneType* otherType = pkObj1->dispatch->GetRTTI(pkObj1);
+    if (dispatch->GetRTTI(this) != otherType)
         return false;
 
-    const SceneNode* pkNode0 = dispatch->asNode(this);
+    const SceneNode* pkNode0 = dispatch->IsNode(this);
     if (pkNode0)
     {
         const uint32_t uiCount0 = pkNode0->childCount;
@@ -2537,6 +2537,42 @@ struct NiNode
 void NiAVObject_ProcessClone(NiNode* parent, NiCloningProcess* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void ProcessClone(NiCloningProcess*);
+};
+
 void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
 {
     NiAVObject_ProcessClone(parent, kCloning);
@@ -2566,7 +2602,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
     {
         Child* pkChild = parent->m_kChildren_m_pBase[i];
         if (pkChild)
-            ((void (*)(Child*, NiCloningProcess*))(*(void***)pkChild)[0x100 / 8])(pkChild, kCloning);
+            reinterpret_cast<NiAVObject*>(pkChild)->ProcessClone(kCloning);
     }
 }
 }   // namespace ns_NiNode_ProcessClone
@@ -2892,7 +2928,7 @@ const void* BGSProcedureRangeExecState::NiNode_GetRTTI() const
 
 // @f4 0x141b9a210  gamebryo/corelibs/nimain/NiAVObject.inl:74
 namespace ns_NiAVObject_GetSelectiveUpdateTransformsOverride {
-// An object with packed flags at +0x108.  src: reasoned name
+// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;

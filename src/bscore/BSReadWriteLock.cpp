@@ -293,7 +293,7 @@ struct BSReadWriteLock {
     bool IsWritingThread() const;
 };
 
-// src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock. Name unknown.
+// src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock.
 bool BSReadWriteLock::IsWritingThread() const
 {
     return GetCurrentThreadId() == uiWriterThread;

@@ -339,7 +339,7 @@ struct InventoryUserUIInterfaceEntry {
     bool GetIsFavorite();
 };
 
-// Invokes the handler on the first word.  src: reasoned name
+// Invokes the handler on the first word.  src: PDB 1.10.155 (name)
 bool InventoryUserUIInterfaceEntry::GetIsFavorite()
 {
     bool result = false;
@@ -1005,7 +1005,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
 
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(void* part, bool flag);  // works on the part
 
-// src: reasoned name. Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
+// src: PDB 1.10.155 (name). Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
 void InventoryUserUIInterface::Reset()
 {
     hInventoryRef = BSUntypedPointerHandle_21_5_hNull;
@@ -2611,7 +2611,7 @@ uint32_t InventoryUserUIInterface_lambda_b2a4f8bf_operator_call(CallFunctorBE0* 
 namespace ns_InventoryUserUIInterface_lambda_e104b686_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -2688,7 +2688,7 @@ uint32_t NotInSetVisitor::InventoryUserUIInterface_lambda_1a0c8668_operator_call
 namespace ns_InventoryUserUIInterface_lambda_05892305_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -2856,7 +2856,7 @@ namespace ns_InventoryUserUIInterface_lambda_0c8daead_operator_call {
 class BSScrapArray;
 struct lambda_0c8daead { const TESBoundObject** apObject; BSScrapArray* aComparisonItems; };   // the members used here
 
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t, uint64_t, uint64_t);
+uint64_t BGSInventoryItem_IsEquipped(uint64_t, uint32_t, uint64_t, uint64_t);
 uint64_t BGSInventoryItem_GetEquippedStackID(BGSInventoryItem*);
 uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, BGSInventoryItem*, uint32_t);
 
@@ -2870,7 +2870,7 @@ uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(lambda_0c8daead*
     if (value5 != static_cast<uint8_t>(static_cast<uint32_t>(value4))) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(reinterpret_cast<uint64_t>(arItem), 0, value3, reinterpret_cast<uint64_t>(value2));
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped(reinterpret_cast<uint64_t>(arItem), 0, value3, reinterpret_cast<uint64_t>(value2));
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
@@ -3022,7 +3022,7 @@ namespace ns_InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl {
 struct VTable
 {
     char pad000[0x2b8];
-    void* (*m_pVf2b8)(void* aObj);   // 0x2b8
+    void* (*GetBaseInstanceData)(void* aObj);   // 0x2b8
 };
 
 // The object.  src: reasoned name
@@ -3038,7 +3038,7 @@ struct Stack
     void* spExtra;   // 0x18
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem
 {
     TESBoundObject* pObject;   // 0x00
@@ -3061,7 +3061,7 @@ float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(BGSInventoryIte
         if (apStack != NULL)
             r = ExtraDataList_GetInstanceData(apStack->spExtra);
         if (r == NULL)
-            r = p->m_pVtable->m_pVf2b8(p);
+            r = p->m_pVtable->GetBaseInstanceData(p);
 
         return CombatFormulas_GetWeaponDisplayRateOfFire(p, r);
     }
@@ -4672,7 +4672,7 @@ class BSScrapArray;
 struct lambda_0c8daead { const TESBoundObject** apObject; BSScrapArray* aComparisonItems; };   // the members used here
 struct lambda_5ea149dd { layout::BGSInventoryItem* ritem; const lambda_0c8daead* arFunctor; };   // the members used here
 
-uint64_t BGSInventoryItem_IsEquipped_uint(layout::BGSInventoryItem*, uint32_t);
+uint64_t BGSInventoryItem_IsEquipped(layout::BGSInventoryItem*, uint32_t);
 uint64_t BGSInventoryItem_GetEquippedStackID(layout::BGSInventoryItem*);
 uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, layout::BGSInventoryItem*, uint32_t);
 
@@ -4695,7 +4695,7 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd*
         const uint8_t value791 = *reinterpret_cast<const uint8_t*>(value761 + 0x1a);
         const uint8_t value831 = value731->cFormType;
         if (!(value831 != static_cast<uint8_t>(static_cast<uint32_t>(value791)))) {
-            const uint64_t callResult941 = BGSInventoryItem_IsEquipped_uint(value671, 0);
+            const uint64_t callResult941 = BGSInventoryItem_IsEquipped(value671, 0);
             if (!(static_cast<uint8_t>(callResult941) == 0)) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);
                 BSScrapArray* value1111 = value631->aComparisonItems;
@@ -4708,14 +4708,14 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd*
 }   // namespace ns_InventoryUserUIInterface_lambda_5ea149dd_operator_call
 
 // @f4 0x140af3b20  shared/tesforms/world/TESObjectREFR.h:1072
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void* self, int mode);
+extern "C" bool BGSInventoryItem_IsEquipped(void* self, int mode);
 extern "C" int BGSInventoryItem_GetEquippedStackID(void* self);
 extern "C" void* BGSInventoryItem_GetStackAt(void* self, int index);
 extern "C" void PipboyInventoryUtils_FillDamageTypeInfo(void* self, void* a, void* b);
 
 extern "C" int InventoryUserUIInterface_lambda_3e9f394c_operator_call(void* self, void* arg)
 {
-    if (BGSInventoryItem_IsEquipped_uint(arg, 0)) {
+    if (BGSInventoryItem_IsEquipped(arg, 0)) {
         void* p = *reinterpret_cast<void**>(arg);
         void** obj = *reinterpret_cast<void***>(self);
         if (*(reinterpret_cast<uint8_t*>(p) + 0x1a) == 0x2b) {
@@ -4730,10 +4730,10 @@ extern "C" int InventoryUserUIInterface_lambda_3e9f394c_operator_call(void* self
 
 // @f4 0x140af3b90  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_InventoryUserUIInterface_lambda_356d7052_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int InventoryUserUIInterface_lambda_18b00a79_operator_call(void*, void*);
 int InventoryUserUIInterface_lambda_356d7052_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return InventoryUserUIInterface_lambda_18b00a79_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -5077,13 +5077,13 @@ struct BSTArray_BGSInventoryItem {
     uint32_t iSize;        // 10
 };
 
-bool BGSInventoryItem_IsEquipped_uint(HeapItem10* item, uint32_t unk);                // whether the item takes part
+bool BGSInventoryItem_IsEquipped(HeapItem10* item, uint32_t unk);                // whether the item takes part
 uint32_t InventoryUserUIInterface_lambda_18b00a79_operator_call(HeapItem10Visitor* visitor, HeapItem10* item);  // visits one item; 1 continues the walk
 
 // Visits the item when it takes part; an item that does not counts as 1.
 inline uint32_t VisitIfActive(HeapItem10Visitor** visitor, HeapItem10* item)
 {
-    if (BGSInventoryItem_IsEquipped_uint(item, 0)) {
+    if (BGSInventoryItem_IsEquipped(item, 0)) {
         return InventoryUserUIInterface_lambda_18b00a79_operator_call(*visitor, item);
     }
     return 1;
@@ -5184,7 +5184,7 @@ int BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_396d5779(PtrArray* 
 
 // @f4 0x140af53e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c {
-bool HasIndexedStackActivity(const void* item, unsigned int index);
+bool BGSInventoryItem_IsEquipped(const void* item, unsigned int index);
 
 struct ElementPair
 {
@@ -5225,7 +5225,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(BSTA
     }
     for (ElementPair* pair = begin; pair != end; ++pair)
     {
-        if (HasIndexedStackActivity(pair, 0))
+        if (BGSInventoryItem_IsEquipped(pair, 0))
         {
             TESBoundObject* vtable = *(TESBoundObject**)pair;
             void* ctx = *functor;
@@ -5744,7 +5744,7 @@ struct Context
     }* arFunctor;                         // 0x08
 };
 
-bool HasIndexedStackActivity(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 int BGSInventoryItem_GetEquippedStackID(BGSInventoryItem* cursor);
 void BSTArray_Add_BGSInventoryItem_uint(Sink* sink, BGSInventoryItem* cursor, int value);
 
@@ -5771,7 +5771,7 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_5ea149dd(Context* a
             cursor->spStackData->uiCount = id < 1 ? 1 : id;
         Context::Ref* ref = arFunc->arFunctor;
         BGSInventoryItem* c = arFunc->ritem;
-        if (c->pObject->cFormType == (*ref->apObject)->cFormType && HasIndexedStackActivity(c, 0))
+        if (c->pObject->cFormType == (*ref->apObject)->cFormType && BGSInventoryItem_IsEquipped(c, 0))
             BSTArray_Add_BGSInventoryItem_uint(ref->aComparisonItems, c, BGSInventoryItem_GetEquippedStackID(c));
     }
     return BSContainer::Continue;
@@ -6217,7 +6217,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t InventoryUserUIInterface_lambda_18b00a79_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -6231,7 +6231,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (InventoryUserUIInterface_lambda_18b00a79_operator_call(arFunctor, it.p) != 1)
                 break;
         }

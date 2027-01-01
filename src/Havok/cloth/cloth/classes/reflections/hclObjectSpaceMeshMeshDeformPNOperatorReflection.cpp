@@ -49,7 +49,7 @@ void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator(void* p)
 
 // @f4 0x141dfcee0  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclObjectSpaceMeshMeshDeformPNOperator;
 
@@ -476,7 +476,7 @@ struct HavokAllocatorDispatch
 {
     void* (*allocateBlock)(HavokAllocator* allocator, int32_t size);
     void* (*allocateBuffer)(HavokAllocator* allocator, int32_t& size);
-    void (*freeBlock)(HavokAllocator* allocator, void* block, int32_t size);
+    void (*blockFree)(HavokAllocator* allocator, void* block, int32_t size);
 };
 
 struct HavokAllocator
@@ -515,7 +515,7 @@ hclObjectSpaceMeshMeshDeformOperator* hclObjectSpaceMeshMeshDeformOperator_scala
         }
         HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         HavokAllocator* allocator = router->heap;
-        allocator->dispatch->freeBlock(allocator, object, size);
+        allocator->dispatch->blockFree(allocator, object, size);
     }
     return object;
 }

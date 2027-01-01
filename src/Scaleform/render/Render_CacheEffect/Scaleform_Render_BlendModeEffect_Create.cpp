@@ -5,7 +5,7 @@
 // src: PC_PDB_2019 0x14244e0f0
 extern "C" void* memset(void* dst, int value, size_t count);
 
-bool IsInValueSet2_7_13_14(unsigned);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned);
 
 namespace Scaleform {
 typedef size_t              UPInt;
@@ -460,7 +460,7 @@ public:
     BlendMode GetBlendMode() const    { return (BlendMode)DataValue; }
     static bool IsTargetAllocationNeededForBlendMode(BlendMode mode)
     {
-        return IsInValueSet2_7_13_14(mode);
+        return Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode);
     }
 };
 }}

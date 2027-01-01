@@ -738,7 +738,7 @@ public:
     NiPoint3 movement;
 };
 
-// src: reasoned name (the shape table's load entry; counterpart of SaveShape<ShapeT>)
+// src: PDB 1.10.155 (name) (the shape table's load entry; counterpart of SaveShape<ShapeT>)
 // Reads everything behind the common header of the shape, in elements of four bytes.
 template <class ShapeT>
 void LoadShape(BGSLoadGameBuffer* apLoadGameBuffer, Shape& arShape)
@@ -782,7 +782,7 @@ public:
     NiPoint3 movement;
 };
 
-// src: reasoned name (the shape table's load entry; counterpart of SaveShape<ShapeT>)
+// src: PDB 1.10.155 (name) (the shape table's load entry; counterpart of SaveShape<ShapeT>)
 // Reads everything behind the common header of the shape, in elements of four bytes.
 template <class ShapeT>
 void LoadShape(BGSLoadGameBuffer* apLoadGameBuffer, Shape& arShape)

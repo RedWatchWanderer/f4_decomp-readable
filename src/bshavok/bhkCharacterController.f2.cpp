@@ -25,7 +25,7 @@ struct Obj
 struct Vtbl
 {
     void* m_unused[0x33];
-    void (*m_getBounds)(Obj* self, __m128* out, bool flag);
+    void (*GetPositionImpl)(Obj* self, __m128* out, bool flag);
 };
 
 extern "C" __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_bhkCharacterController[4];
@@ -37,7 +37,7 @@ float bhkCharacterController_GetFallDistance(Obj* self)
         return 0.0f;
 
     __m128 bounds;
-    self->m_vtbl->m_getBounds(self, &bounds, true);
+    self->m_vtbl->GetPositionImpl(self, &bounds, true);
 
     __m128 v = _mm_and_ps(_mm_load_ps(hkVector4fComparison_maskToComparison_16_bhkCharacterController), bounds);
     v = _mm_or_ps(_mm_shuffle_ps(v, v, _MM_SHUFFLE(1, 0, 3, 2)), v);
@@ -52,6 +52,7 @@ float bhkCharacterController_GetFallDistance(Obj* self)
 }
 
 // @f4 0x141d997a0  bshavok/bhkCharacterController.cpp:2433
+// src: PDB 1.10.155 name bhkCharacterController::UpdateLODDistance.
 // The world bounding sphere of a scene graph object.
 struct NiBound
 {
@@ -70,14 +71,14 @@ public:
 class BoundDistanceTracker
 {
 public:
-    void UpdateDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject);
+    void UpdateLODDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject);
 
     char m_pad[0x37c];
     float fLODDistance;  // +0x37c
 };
 
-// src: reasoned name. Stores how far the point lies outside the object's world bound (0 when inside).
-void BoundDistanceTracker::UpdateDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject)
+// description (ours): . Stores how far the point lies outside the object's world bound (0 when inside).
+void BoundDistanceTracker::UpdateLODDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject)
 {
     if (pobject)
     {

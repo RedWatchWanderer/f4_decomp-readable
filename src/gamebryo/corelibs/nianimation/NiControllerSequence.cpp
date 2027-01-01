@@ -2739,24 +2739,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-class NiBinaryStream {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     NiObject* ResolveLinkID();
@@ -2775,7 +2757,7 @@ struct InterpArrayItem {
     void LoadBinary(NiStream& kStream);
 };
 
-static inline void AssignPointer(NiObject*& slot, NiObject* next)
+static inline void NiMorphData_MorphTarget_ReplaceTargetVerts(NiObject*& slot, NiObject* next)
 {
     NiObject* previous = slot;
     if (previous != next) {
@@ -2790,8 +2772,8 @@ static inline void AssignPointer(NiObject*& slot, NiObject* next)
 // src: PC_PDB_2019 0x141c17540
 void InterpArrayItem::LoadBinary(NiStream& kStream)
 {
-    AssignPointer(m_spInterpolator, kStream.ResolveLinkID());
-    AssignPointer(m_spInterpCtlr, kStream.ResolveLinkID());
+    NiMorphData_MorphTarget_ReplaceTargetVerts(m_spInterpolator, kStream.ResolveLinkID());
+    NiMorphData_MorphTarget_ReplaceTargetVerts(m_spInterpCtlr, kStream.ResolveLinkID());
     NiBinaryStream* istr = kStream.m_pkIstr;
     istr->Read(&m_ucPriority, 1);
 }
@@ -2881,7 +2863,7 @@ struct NiControllerSequence {
     void AttachInterpolators(char flag);
 };
 
-// Stand-in for the object reached through Entry::field10; only slot 0x1e0 is known.
+// Stand-in for the object reached through InterpArrayItem::m_pkBlendInterp; only slot 0x1e0 is known.
 struct NiBlendInterpolator {
     virtual void vm00();
     virtual void vm01();
@@ -3308,6 +3290,7 @@ void NiBinaryStreamLoadEnum_NiTimeController_CycleType(NiBinaryStream* is, void*
 }   // namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType
 
 // @f4 0x141c18a10  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -3315,8 +3298,8 @@ struct PositionTrackingStream {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_CycleType(PositionTrackingStream* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
@@ -3349,13 +3332,13 @@ struct Virtual7
 	virtual void F3();
 	virtual void F4();
 	virtual void F5();
-	virtual __int64 F6(void* apArg, int aiSize);
+	virtual __int64 DoWrite(void* apArg, int aiSize);
 };
 
 void NiStreamSaveEnum_NiTimeController_CycleType(NiStream* apThis, void* value)
 {
 	Virtual7* pStream = reinterpret_cast<Virtual7*>(apThis->m_pkOstr);
-	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(value, 4);
+	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->DoWrite(value, 4);
 }
 
 // @f4 0x141c18bb0  gamebryo/corelibs/nimain/nitset.inl:230
@@ -3581,7 +3564,7 @@ OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3594,7 +3577,7 @@ namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3615,7 +3598,7 @@ NiPointer_BSAnimNote* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3631,7 +3614,7 @@ namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3652,7 +3635,7 @@ NiPointer_BSMultiTargetTreadTransfController* NiPointer_BSMultiTargetTreadTransf
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3672,7 +3655,7 @@ OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3685,7 +3668,7 @@ namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3706,7 +3689,7 @@ NiPointer_NiInterpController* NiPointer_NiInterpController_operator_assign_NiCon
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3754,7 +3737,7 @@ namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3775,7 +3758,7 @@ NiPointer_NiInterpolator* NiPointer_NiInterpolator_operator_assign(NiPointer_NiI
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3791,7 +3774,7 @@ namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3812,7 +3795,7 @@ NiPointer_NiMultiTargetTransformController* NiPointer_NiMultiTargetTransformCont
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3828,7 +3811,7 @@ namespace ns_NiPointer_NiStringPalette_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3849,7 +3832,7 @@ NiPointer_NiStringPalette* NiPointer_NiStringPalette_operator_assign(NiPointer_N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3903,7 +3886,7 @@ namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3924,7 +3907,7 @@ NiPointer_NiTextKeyExtraData* NiPointer_NiTextKeyExtraData_operator_assign_NiCon
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -51079,7 +51079,7 @@ struct MemoryManager;
 struct MemoryDispatch
 {
     void* unusedMethods[3];
-    void* (*allocateBuffer)(MemoryManager* manager, int32_t* size);
+    void* (*bufAlloc)(MemoryManager* manager, int32_t* size);
     void (*freeBuffer)(MemoryManager* manager, void* memory, int32_t size);
 };
 
@@ -51111,7 +51111,7 @@ hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_SAHTask* hkcdDynamicTree_
 
         int32_t bytes = source->m_nodes_m_size * int32_t(sizeof(void*));
         destination->m_nodes_m_data = static_cast<void**>(
-            hkContainerHeapAllocator_s_alloc.dispatch->allocateBuffer(&hkContainerHeapAllocator_s_alloc, &bytes));
+            hkContainerHeapAllocator_s_alloc.dispatch->bufAlloc(&hkContainerHeapAllocator_s_alloc, &bytes));
         destination->m_nodes_m_capacityAndFlags = bytes / int32_t(sizeof(void*));
     }
 
@@ -53967,13 +53967,13 @@ void hknpCompoundShapeInternals_AabbOverlaps::hknpCompoundShapeInternals_AabbOve
 
 // @f4 0x141573220  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:560
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hknpCollisionQueryCollector {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hknpCollisionQueryContext {
     char unknown000[0x8];
     hknpShapeTagCodec* m_shapeTagCodec;
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hknpShapeQueryInfo {
     char unknown000[0x28];
     hknpShapeKeyMask* m_shapeKeyMask;
@@ -56158,8 +56158,8 @@ void hkIntVector_setAnd(__m128i* result, const __m128i* a, const __m128i* b)
 }
 
 // @f4 0x141577b90  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:39
-// src: reasoned - assigns an indexed 64-bit slot after five leading slots.
-void SetIndexedSlot(unsigned __int64* values, int index, unsigned __int64 value)
+// src: PDB 1.10.155 name hkcdDynamicTree::CodecRaw::setChild; description (ours): assigns an indexed 64-bit slot after five leading slots.
+void hkcdDynamicTree_CodecRaw_unsigned_int64_setChild(unsigned __int64* values, int index, unsigned __int64 value)
 {
     values[static_cast<__int64>(index) + 5] = value;
 }

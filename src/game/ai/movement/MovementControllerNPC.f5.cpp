@@ -10,7 +10,7 @@ class IAnimationGraphManagerHolder {};
 class SpeedQuery;
 struct SpeedMethods {
   void *queryMethods[5];
-  float (*speed)(const SpeedQuery *);
+  float (*DoGetMovementSpeed)(const SpeedQuery *);
 };
 class SpeedQuery {
 public:
@@ -76,7 +76,7 @@ bool MovementControllerNPC::GetAdjustedSpeedForIdle(
     }
   }
   if (actor && shortestTime >= 0.0f) {
-    float speed = actor->speedQuery.methods->speed(&actor->speedQuery);
+    float speed = actor->speedQuery.methods->DoGetMovementSpeed(&actor->speedQuery);
     ActiveSyncInfo syncInfo;
     if (fabsf(afRequestedSpeedC - speed) < fMaxSpeedPercentageDifferenceToAttemptFootSyncS_uValue_str * afRequestedSpeedC &&
         AnimationSystemUtils_GetActiveSyncInfo(*(actor ? &actor->graph : 0), &syncInfo)) {

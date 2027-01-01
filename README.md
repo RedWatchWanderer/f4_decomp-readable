@@ -14,11 +14,12 @@ history under their own names.
 - Original names for many local variables and parameters.
 - Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)`, and original arrays in place of numbered members.
 - Named enumerators in place of bare numbers.
-- Virtual functions called by name, in place of calls through a table (reading and writing files is now `stream->Read(...)`),
+- Virtual functions called by name, in place of calls through a table or with only a number (reading and writing files is now `stream->Read(...)`),
   and about 15,000 declarations of virtual functions with their original names.
 - Simpler flow without `goto` in about 260 functions. In a blind comparison of 56 of them, the new version read better 53 times.
   Several hundred loops are now one plain `for` loop.
 - Original types for about 1,100 local variables.
+- Original names for about 1,270 more functions that had a made-up name, and about 3,000 comment lines that were out of date.
 - All original parameters for 2,430 more functions, with their original types, and the original result type for about 4,000 (most of them return nothing).
 - Shared classes: about 10,000 member functions of template classes (`BSTArray`, `hkArray`, `BSTEventSource`, the script thunks of Scaleform) now come from one
   definition each, and about 3,800 local copies of plain classes (`BSFixedString`, `NiPoint3`, `NiPointer`, `TESForm`, `Actor` and others) are gone. That is about

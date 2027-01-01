@@ -336,7 +336,7 @@ struct BSPathingGoal {
 struct CombatPathingRequest {
     struct Table {
         void *precedingMethods[12];
-        void (*FinishSearch)(CombatPathingRequest *, CombatNavmeshSearch *);
+        void (*FinishedSearch)(CombatPathingRequest *, CombatNavmeshSearch *);
     } *methods;
     unsigned uiRefCount;
     struct {
@@ -397,7 +397,7 @@ void CombatPathBuilderOpen::ConstructDetailedPath() {
         }
     }
     bool success = ConstructPath(spSearch);
-    spRequest->methods->FinishSearch(spRequest, spSearch);
+    spRequest->methods->FinishedSearch(spRequest, spSearch);
     if (spSearch) {
         CombatNavmeshSearch *search = spSearch;
         spSearch = 0;

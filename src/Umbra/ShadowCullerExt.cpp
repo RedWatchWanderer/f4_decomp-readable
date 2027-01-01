@@ -449,7 +449,7 @@ static_assert(sizeof(Transformer) == 0x590, "Transformer stride");
 // Each cascade reads the same two corner slots throughout the loop.
 extern bool Umbra_Transformer_frustumTestBounds(const Transformer *, const __m128 &, const __m128 &);
 // The optional test takes fresh copies of both vectors on each call.
-extern bool Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(const Transformer *, const ActivePlaneSet *, __m128, __m128);
+extern bool Umbra_Transformer_frustumTestBoundsFully(const Transformer *, const ActivePlaneSet *, __m128, __m128);
 
 struct ShadowMap {
     __m128 rows[4], columns[4], inverse[4];
@@ -549,7 +549,7 @@ bool ShadowCullerExt::isAABBActive(const Vector3 &mn, const Vector3 &mx, unsigne
             const Transformer &cascade = culler->cascades[i];
             if (Umbra_Transformer_frustumTestBounds(&cascade, lo, hi)) {
                 mask |= 1u << i;
-                if (stopWhenInside && Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(&cascade, 0, low.load(), high.load()))
+                if (stopWhenInside && Umbra_Transformer_frustumTestBoundsFully(&cascade, 0, low.load(), high.load()))
                     break;
             }
         } while (++i < culler->cascadeCount);

@@ -574,7 +574,7 @@ struct TESCustomPackageData
 };
 
 // Looks up and applies the value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESCustomPackageData::SetName(void* apPackData, void* acName)
 {
     unsigned char uid = BGSPackageDataList_GetUIDForData((char*)this + 8, apPackData, acName);
@@ -2135,7 +2135,7 @@ public:
     virtual void GetEscortTargets();
     virtual void CheckGuardWarnTargets();
     virtual void GetWarningToLeave();
-    virtual uint32_t GetTypeValue();  // 17
+    virtual uint32_t GetNumParamsExpected();  // 17
     virtual void QExpectedParamType();
     virtual void QExpectedParamName();
     virtual void GetParamRequired();
@@ -2268,7 +2268,7 @@ __forceinline F18E0Procedure* F18E0MakeProcedure(const F18E0Name& name)
     return procedure;
 }
 
-// src: reasoned name (sets up the flee procedure; the real name is not known yet).
+// src: PDB 1.10.155 (name) (sets up the flee procedure).
 // Makes a "Flee" package and the flee procedure, ties them together and maps the package's data entries 0, 3, 4, 5,
 // 8 and 10 to slots 0 to 5.
 void TESCustomPackageData::BuildFleeProcedureTree()
@@ -2282,7 +2282,7 @@ void TESCustomPackageData::BuildFleeProcedureTree()
     BGSProcedureTreeProcedure_SetProcedure(procedure, package);
     pProcedureTree = procedure;
     package->Initialize(true);
-    BGSProcedureBase_ParameterArray_PresizeAndNull(package->data, package->GetTypeValue());
+    BGSProcedureBase_ParameterArray_PresizeAndNull(package->data, package->GetNumParamsExpected());
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 0, 0);
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 3, 1);
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 4, 2);

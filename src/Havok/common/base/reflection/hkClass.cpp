@@ -149,7 +149,7 @@ struct hkClass {
     int getNumInterfaces() const;
 };
 
-// src: reasoned; sums the +0x14 counts of the node and every node after it. Name unknown.
+// src: reasoned; sums the +0x14 counts of the node and every node after it.
 int hkClass::getNumInterfaces() const
 {
     const hkClass* n = m_parent;
@@ -241,7 +241,7 @@ struct hkClass {
     int getNumEnums() const;
 };
 
-// src: reasoned; sums the +0x20 counts of the node and every node after it. Name unknown.
+// src: reasoned; sums the +0x20 counts of the node and every node after it.
 int hkClass::getNumEnums() const
 {
     const hkClass* n = m_parent;
@@ -265,7 +265,7 @@ struct hkClass {
     hkClassEnum* getDeclaredEnum(int i) const;
 };
 
-// src: reasoned; address of element i. Name unknown.
+// src: reasoned; address of element i.
 hkClassEnum*hkClass::getDeclaredEnum(int enumIndex) const
 {
     return &m_declaredEnums[enumIndex];
@@ -432,7 +432,7 @@ struct hkClass {
     int getNumMembers() const;
 };
 
-// src: reasoned; sums the +0x30 counts of the node and every node after it. Name unknown.
+// src: reasoned; sums the +0x30 counts of the node and every node after it.
 int hkClass::getNumMembers() const
 {
     const hkClass* n = m_parent;
@@ -463,7 +463,7 @@ struct hkClass {
     hkClassMember* getDeclaredMember(int i) const;
 };
 
-// src: reasoned; address of element i. Name unknown.
+// src: reasoned; address of element i.
 hkClassMember*hkClass::getDeclaredMember(int i) const
 {
     return &m_declaredMembers[i];
@@ -992,7 +992,7 @@ const void* hkCustomAttributes_getAttribute(Part*, const char*)
 int hkCustomAttributes_getAttribute(Part* part);
 #endif
 
-// An object with an optional part at +0x40.  src: reasoned name
+// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
 struct hkClass {
     char unknown000[0x40];
     Part* m_attributes;
@@ -1239,7 +1239,7 @@ struct hkTypedUnion {
     void setEnum(int value, void* extra);
 };
 
-// src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer. Name unknown.
+// src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer.
 void hkTypedUnion::setEnum(int val, void* eklass)
 {
     m_type = hkClassMember::TYPE_ENUM;
@@ -1261,7 +1261,7 @@ struct hkTypedUnion {
     void setObject(void* value, void* extra);
 };
 
-// src: reasoned; sets kind 0x14 with a pointer-sized value and the extra pointer. Name unknown.
+// src: reasoned; sets kind 0x14 with a pointer-sized value and the extra pointer.
 void hkTypedUnion::setObject(void* orig, void* klass)
 {
     m_type = hkClassMember::TYPE_POINTER;

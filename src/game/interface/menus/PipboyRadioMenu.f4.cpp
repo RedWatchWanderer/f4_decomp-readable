@@ -93,7 +93,7 @@ public:
     void UpdateData();
 };
 
-// src: reasoned name (the pure virtual slot 2 of PipboySubMenu that every page overrides to refill its data object)
+// src: PDB 1.10.155 (name) (the pure virtual slot 2 of PipboySubMenu that every page overrides to refill its data object)
 // Rebuilds the RadioList array of the page's data object from the known radio stations.
 void PipboyRadioMenu::UpdateData()
 {
@@ -211,7 +211,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* dat
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Scaleform_GFx_Value* val, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Scaleform_GFx_Value* val);
 ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, BSFixedString* name);
-uint32_t ReadValue28(const ObjectWithValue28* object);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* object);
 
 struct Scaleform_GFx_Value
 {
@@ -286,7 +286,7 @@ inline PrimitiveValue<T>* FindMember(PipboyObject* object, const BSFixedString& 
     return (PrimitiveValue<T>*)object->Find(name);
 }
 
-PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* object, BSFixedString* name);
+PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float(PipboyObject* object, BSFixedString* name);
 PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, BSFixedString* name);
 
 int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObject* arRadioStation)
@@ -296,7 +296,7 @@ int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObjec
         Scaleform_GFx_Value sfRadioStation;
         Scaleform_GFx_Movie_CreateObject(*ctx->pmovie, &sfRadioStation, 0, 0, 0);
         sfRadioStation.SetMember("text", stationName.c_str());
-        sfRadioStation.SetMember("frequency", (double)PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(arRadioStation, &PipboyRadioData_StationFrequencyKeySC)->value);
+        sfRadioStation.SetMember("frequency", (double)PipboyObject_GetPrimitiveMember_float(arRadioStation, &PipboyRadioData_StationFrequencyKeySC)->value);
         sfRadioStation.SetMember("active", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(arRadioStation, &PipboyRadioData_StationActiveKeySC)->value);
         sfRadioStation.SetMember("enabled", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(arRadioStation, &PipboyRadioData_StationInRangeKeySC)->value);
         ctx->radioEntryList->PushBack(sfRadioStation);
@@ -408,7 +408,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* dat
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Value* val);
 PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, FixedText* name);
-uint32_t ReadValue28(const PipboyArray* object);
+uint32_t PipboyArray_GetSize(const PipboyArray* object);
 
 struct Value
 {
@@ -491,7 +491,7 @@ struct PipboyRadioData
 
 void PipboyRadioData_ForEachRadioStation_lambda_4e03de11(PipboyRadioData* self, EntryContext* arFunc)
 {
-    for (uint32_t i = 0; i < ReadValue28(self->rRadioStations); ++i) {
+    for (uint32_t i = 0; i < PipboyArray_GetSize(self->rRadioStations); ++i) {
         PipboyObject* sub = self->rRadioStations->Elements_pBuffer[i];
         TextRef_BSFixedStringCS_ctor_3 text(FindMember<TextCopy_BSFixedStringCS_ctor_2>(sub, PipboyRadioData_StationNameKeySC)->GetValue());
         if (BSFixedStringCS_QLength(&text) != 0) {

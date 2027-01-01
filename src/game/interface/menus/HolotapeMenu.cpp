@@ -1595,7 +1595,7 @@ NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object
 // @f4 0x140b84280
 namespace ns_HolotapeSaveData_ctor_HolotapeMenu_2 {
 // HolotapeSaveData_ctor_HolotapeMenu_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 
@@ -2196,7 +2196,7 @@ struct Allocator;
 struct AllocatorDispatch
 {
     void (*otherOperations[10])();
-    Object* (*allocate)(Allocator* allocator, size_t bytes, uint32_t alignment);
+    Object* (*Alloc)(Allocator* allocator, size_t bytes, uint32_t alignment);
 };
 
 struct Allocator
@@ -2228,7 +2228,7 @@ Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(co
     scope.Enter(0x42);
 
     Allocator* allocator = Scaleform_Memory_pGlobalHeap;
-    Object* object = allocator->dispatch->allocate(allocator, 0x110, 0);
+    Object* object = allocator->dispatch->Alloc(allocator, 0x110, 0);
     if (object)
     {
         Object* initialized = PipboyHolotapeMenu_ctor(object, arMessage);

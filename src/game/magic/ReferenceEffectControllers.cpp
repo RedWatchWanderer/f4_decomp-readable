@@ -1051,7 +1051,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0x1c.  src: reasoned name
+// An object holding a handle at +0x1c.  src: PDB 1.10.155 (name)
 struct ActiveEffectReferenceEffectController {
     char unknown000[0x1c];
     Handle hTarget;

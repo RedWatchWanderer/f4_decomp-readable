@@ -1928,7 +1928,7 @@ namespace ns_BGSMod_Attachment_Mod_InitItemImpl {
 class TESFile;  // src: RTTI
 class TESObjectMISC;
 
-void SetDwordBitAt10Mask8(uint32_t* a_object, bool a_set);
+void TESForm_SetInitialized(uint32_t* a_object, bool a_set);
 
 class TESForm  // src: RTTI
 {
@@ -2024,7 +2024,7 @@ void BGSMod::Attachment::Mod::InitItemImpl()
 	}
 	if (HasNameFlag() && name.fullName.QLength())
 		name.GetFullName(0);
-	SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(this), true);
+	TESForm_SetInitialized(reinterpret_cast<uint32_t*>(this), true);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitItemImpl
 

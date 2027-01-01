@@ -269,10 +269,11 @@ void bnet_BNet_SetConfiguration_int64(void* param_rcx, void* param_rdx) {
 }
 
 // @f4 0x1425b0a60
+// src: PDB 1.10.155 name bnet::BNet::SetConfiguration.
 extern void *bnet_Configuration_GetInstance();
 extern void bnet_Configuration_SetVariable_bool(void *service, void *owner, uint8_t enabled);
 // src: reasoned forwarding of an owner and byte option through the active service.
-void ForwardOwnerOption(void *owner, uint8_t enabled) {
+void bnet_BNet_SetConfiguration(void *owner, uint8_t enabled) {
   bnet_Configuration_SetVariable_bool(bnet_Configuration_GetInstance(), owner, enabled);
 }
 

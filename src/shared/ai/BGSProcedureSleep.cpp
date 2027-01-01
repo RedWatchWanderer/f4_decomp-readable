@@ -1282,7 +1282,7 @@ namespace ns_BGSProcedureSitSleepExecState_RecycleChildren {
 struct BGSProcedureActivateExecState;
 struct KeyOwnerVtbl {
     char pad00[0x28];
-    void* (*getKey)(BGSProcedureActivateExecState* self);   // +0x28
+    void* (*QType)(BGSProcedureActivateExecState* self);   // +0x28
 };
 struct BGSProcedureActivateExecState {
     KeyOwnerVtbl* vtbl;   // +0x00
@@ -1292,13 +1292,13 @@ struct BGSProcedureActivateExecState {
 struct Entry;
 struct EntryVtbl {
     char pad00[0x10];
-    void (*finish)(Entry* self, BGSProcedureActivateExecState* owner);   // +0x10
+    void (*Destroy)(Entry* self, BGSProcedureActivateExecState* owner);   // +0x10
 };
 struct Entry {
     EntryVtbl* vtbl;   // +0x00
 };
 
-// The manager whose current object is being dropped.  src: reasoned name
+// The manager whose current object is being dropped.  src: PDB 1.10.155 (name)
 struct BGSProcedureSitSleepExecState {
     char     pad00[0x08];
     void*    pFurniture;    // +0x08
@@ -1319,10 +1319,10 @@ void BGSProcedureSitSleepExecState_RecycleChildren(BGSProcedureSitSleepExecState
     self->bSleep = 1;
 
     if (owner) {
-        void* key = owner->vtbl->getKey(owner);
+        void* key = owner->vtbl->QType(owner);
         Entry* entry = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key);
         if (entry)
-            entry->vtbl->finish(entry, owner);
+            entry->vtbl->Destroy(entry, owner);
     }
 
     self->pActivateExecState = NULL;
@@ -1873,7 +1873,7 @@ __forceinline IProcedure* D1050Make(BSTFactoryManager* registry, void* const& na
     return object;
 }
 
-// src: reasoned name (touches two registered types; the real name is not known yet).
+// src: PDB 1.10.155 (name) (touches two registered types).
 // Makes and at once deletes one object of each of the two registered types.
 void UnitTestBGSProcedureSitSleep()
 {

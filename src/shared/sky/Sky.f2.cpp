@@ -56,7 +56,7 @@ void BSSoundHandle_Play(SkySound* handle);                     // plays the soun
 float BSSoundHandle_GetVolume(SkySound* handle);                    // the sound's volume
 void BSSoundHandle_SetVolume(SkySound* handle, float volume);       // sets the sound's volume
 
-// src: reasoned name (plays a sound at a volume; the real name is not known yet).
+// src: PDB 1.10.155 (name) (plays a sound at a volume).
 // Unless sounds are muted or off: makes sure the handle's sound is started and playing, then sets its volume when it
 // differs by more than 0.01.
 void SkySound::Play(float afVol)
@@ -2243,8 +2243,8 @@ struct EffectMethods {
   void (*destroy)(ReferenceEffect *);
   void (*deleteThis)(ReferenceEffect *);
   void *entries[42];
-  ReferenceEffect *(*asModel)(ReferenceEffect *);
-  void (*setActive)(ReferenceEffect *, bool);
+  ReferenceEffect *(*Get3D)(ReferenceEffect *);
+  void (*SetAppCulled)(ReferenceEffect *, bool);
 };
 struct ReferenceEffect {
   EffectMethods *methods;
@@ -2357,16 +2357,16 @@ void Sky::UpdateEffects() {
     spLastReferenceEffect.clear();
   }
   if (spCurrentReferenceEffect.m_pObject) {
-    ReferenceEffect *model = spCurrentReferenceEffect.m_pObject->methods->asModel(
+    ReferenceEffect *model = spCurrentReferenceEffect.m_pObject->methods->Get3D(
         spCurrentReferenceEffect.m_pObject);
     if (model)
-      model->methods->setActive(model, !Sky_EffectsEnabled);
+      model->methods->SetAppCulled(model, !Sky_EffectsEnabled);
   }
   if (spLastReferenceEffect.m_pObject) {
     ReferenceEffect *model =
-        spLastReferenceEffect.m_pObject->methods->asModel(spLastReferenceEffect.m_pObject);
+        spLastReferenceEffect.m_pObject->methods->Get3D(spLastReferenceEffect.m_pObject);
     if (model)
-      model->methods->setActive(model, !Sky_EffectsEnabled);
+      model->methods->SetAppCulled(model, !Sky_EffectsEnabled);
   }
 }
 }   // namespace ns_Sky_UpdateEffects

@@ -225,7 +225,7 @@ struct CONDITION_ITEM_DATA
     BGSKeyword* GetLinkedKeyword();
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BGSKeyword* CONDITION_ITEM_DATA::GetLinkedKeyword()
 {
     BGSKeyword* pkey = NULL;
@@ -519,7 +519,7 @@ inline bool BF40Bit(uint32_t flags, int bit)
     return (flags >> bit) & 1;
 }
 
-// src: reasoned name (fixes up loaded data; the real name is not known yet).
+// src: PDB 1.10.155 (name) (fixes up loaded data).
 // After loading: fixes up the part at +0x18, turns the target id into a handle (invalid when it does not name a
 // reference), remaps the extra id for kind 4 and resolves the form id (kept only for type 0x0B forms).
 void TESConditionItem::InitItem(BF40Loader* apOwner)
@@ -808,7 +808,7 @@ struct TESConditionItem
 };
 
 // Sets or clears the third state bit and resets the two pointers.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESConditionItem::SetHasPackDataParams(bool abVal)
 {
     int flags = Data_iFlags;

@@ -9,7 +9,7 @@
 #include <stdint.h>
 
 // @f4 0x1419cbe60  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:252
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbNode(void* apThis)
 
 // @f4 0x1419cbe80  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:258
 namespace ns_cleanupLoadedObjecthkbNode {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbNode;
 

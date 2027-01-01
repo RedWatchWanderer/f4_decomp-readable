@@ -96,7 +96,7 @@ public:
 };
 struct ShapeSlots {
     void *baseMethods[6];
-    void (*GetAabb)(hknpShape *, const hkTransformf &, hkAabb &);
+    void (*calcAabb)(hknpShape *, const hkTransformf &, hkAabb &);
 };
 class hknpShape {
 public:
@@ -226,7 +226,7 @@ void Workshop::PlacementItemData::Set(TESObjectREFR &arPlacementItem) {
     for (hknpShape **it = First(DropProxyA), **end = Last(DropProxyA); it != end; ++it) {
         if (*it) {
             hkAabb shapeAabb;
-            (*it)->vtable->GetAabb(*it, g_vectorfConstants_29_m128_f32_0, shapeAabb);
+            (*it)->vtable->calcAabb(*it, g_vectorfConstants_29_m128_f32_0, shapeAabb);
             DropProxyExtents.includeAabb(shapeAabb);
         }
     }

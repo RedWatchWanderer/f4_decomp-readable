@@ -10,7 +10,7 @@
 
 // @f4 0x141ab9340  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:71
 namespace ns_finishLoadedObjecthkxAnimatedFloat {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxAnimatedFloat_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkxAnimatedFloat(void* p)
 
 // @f4 0x141ab9360  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxAnimatedFloat {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxAnimatedFloat;
 
@@ -131,7 +131,7 @@ void hkxAnimatedFloat_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkxAnimatedFloat_operator_delete
 

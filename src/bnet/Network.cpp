@@ -24,8 +24,8 @@
 #include <stdio.h>
 
 // @f4 0x1425b0330
-// src: REASONED writes the address of the selected field and returns the output pointer.
-const uint8_t** WriteFieldAddressAt3B0ToOutput0(const uint8_t* fields, const uint8_t** output) {
+// src: PDB 1.10.155 name bnet::Network::GetOnCompleteFonctor; description (ours): writes the address of the selected field and returns the output pointer.
+const uint8_t** bnet_Network_GetOnCompleteFonctor(const uint8_t* fields, const uint8_t** output) {
     output[0] = fields + 944;
     return output;
 }

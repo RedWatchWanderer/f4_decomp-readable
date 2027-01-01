@@ -130,6 +130,7 @@ void BGSAutoWater_dtor(BGSAutoWater* apArg1)
 }   // namespace ns_BGSAutoWater_dtor
 
 // @f4 0x1407d1400  shared/water/BGSAutoWater.cpp:418
+// src: PDB 1.10.155 name BGSAutoWater::CreateQuad.
 struct MeshPoint {
     float x, y, z;
     void set(float px, float py, float pz) {
@@ -164,7 +165,7 @@ struct MeshMemoryScope {
     void restore() const { etMemContextS = previous; }
 };
 // src: reasoned from the water mesh fallback in the caller
-WaterMesh *CreateWaterQuad(float width, float height, unsigned repeats, bool useNormals, bool useColors) {
+WaterMesh *BGSAutoWater_CreateQuad(float width, float height, unsigned repeats, bool useNormals, bool useColors) {
     MeshMemoryScope scope(0x22);
     MeshPoint positions[4];
     positions[0].set(width * 0.5f, height * 0.5f, 0);
@@ -610,7 +611,7 @@ extern float fInclusiveSpanC;  // the margin around a point
 
 void BoundBuilder_Coalesce(BoundBuilder* list, AreaRect** grown);  // merges the rectangles overlapping a grown one
 
-// src: reasoned name (adds a point to a set of areas; the real name is not known yet).
+// src: PDB 1.10.155 (name) (adds a point to a set of areas).
 // When a rectangle contains the point, grows it to keep the margin around the point and, if it grew and there are
 // others, merges the ones it now overlaps. Otherwise adds a new rectangle of the margin around the point.
 void BoundBuilder::AddPoint(const NiPoint3* arWaterPoint)

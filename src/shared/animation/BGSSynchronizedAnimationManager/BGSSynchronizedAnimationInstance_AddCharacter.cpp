@@ -395,7 +395,7 @@ public:
     virtual void Unk094();
     virtual void Unk095();
     virtual void Unk096();
-    virtual void GetBehaviorRoots(bool abFirstPerson, BSScrapArray<BehaviorRoot>& arRoots);  // slot 0x97
+    virtual void GetBehaviorRootData(bool abFirstPerson, BSScrapArray<BehaviorRoot>& arRoots);  // slot 0x97
 
     uint64_t uiUnk30, uiUnk38, uiUnk40, uiUnk48, uiUnk50, uiUnk58, uiUnk60, uiUnk68, uiUnk70, uiUnk78;
     uint64_t uiUnk80, uiUnk88, uiUnk90, uiUnk98, uiUnkA0, uiUnkA8, uiUnkB0, uiUnkB8, uiUnkC0, uiUnkC8;
@@ -543,8 +543,8 @@ bool BGSSynchronizedAnimationInstance::AddCharacter(ObjectRefHandle ahRefr, cons
             {
                 BSScrapArray<BehaviorRoot> behaviorRootA(5);
                 if (pActor == TESObjectREFR_pPlayerRefr)
-                    spcharRef->GetBehaviorRoots(true, behaviorRootA);
-                spcharRef->GetBehaviorRoots(false, behaviorRootA);
+                    spcharRef->GetBehaviorRootData(true, behaviorRootA);
+                spcharRef->GetBehaviorRootData(false, behaviorRootA);
 
                 BGSSynchronizedAnimationManager::SceneEventData sceneData;
                 BSTObjectArena<IdentifierAndScene, BSTObjectArenaScrapAlignAlloc<16>, 32> identifierAndSceneA;

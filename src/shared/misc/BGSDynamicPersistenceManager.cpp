@@ -2181,7 +2181,7 @@ template unsigned int BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Add(cons
 
 // @f4 0x14018e710  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_Add {
-// A reference-counted object; the count sits at +0x30.  src: reasoned name
+// A reference-counted object; the count sits at +0x30.  src: PDB 1.10.155 (name)
 struct QueuedPromoteReferencesTask
 {
     uintptr_t unknown0;

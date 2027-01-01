@@ -475,14 +475,14 @@ class ForwardTarget;
 
 void* CombatState_Disarmed(ForwardTarget* target);  // the forwarded call
 
-// src: reasoned name. An owner holding the target pointer at +0x48.
+// src: PDB 1.10.155 (name). An owner holding the target pointer at +0x48.
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
     void Disarmed();
 };
 
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
+// src: PDB 1.10.155 (name) (one instance of a forwarding template). Forwards to the held target.
 void CombatController::Disarmed()
 {
     CombatState_Disarmed(pCombatState);
@@ -840,14 +840,14 @@ class ForwardTarget;
 
 void* CombatState_DamagedByAttacker(ForwardTarget* target);  // the forwarded call
 
-// src: reasoned name. An owner holding the target pointer at +0x48.
+// src: PDB 1.10.155 (name). An owner holding the target pointer at +0x48.
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
     void DamagedByAttacker();
 };
 
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
+// src: PDB 1.10.155 (name) (one instance of a forwarding template). Forwards to the held target.
 void CombatController::DamagedByAttacker()
 {
     CombatState_DamagedByAttacker(pCombatState);
@@ -898,7 +898,7 @@ struct CombatInventory {
 struct ChildArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// src: reasoned name. An owner with a linked part at +0x48, a state block at +0x50 and children at +0x98.
+// src: PDB 1.10.155 (name). An owner with a linked part at +0x48, a state block at +0x50 and children at +0x98.
 class CombatController {
 public:
     void CombatController_UpdateAimLocation();  // finishes the refresh
@@ -1091,7 +1091,7 @@ namespace ns_CombatController_RemoveTarget {
 struct Part;
 void CombatGroup_RemoveTarget_Actor(Part* part);
 
-// An object with an optional part at +0x40.  src: reasoned name
+// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1112,7 +1112,7 @@ namespace ns_CombatController_IsActoraCombatTarget {
 struct Part;
 bool CombatGroup_IsTarget(Part* part);
 
-// An object with an optional part at +0x40.  src: reasoned name
+// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1367,14 +1367,14 @@ void CombatController::RemoveTargetSelector(void* apTargetSelector)
 
 // @f4 0x14089ea20  game/ai/combat/CombatController.cpp:903
 namespace ns_CombatController_SetDefaultTargetSelector {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct CombatTargetSelector {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x118.  src: reasoned name
+// An object holding a counted pointer at +0x118.  src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
     CombatTargetSelector* spDefaultTargetSelector;
@@ -1405,7 +1405,7 @@ static_assert(offsetof(CombatController, eDesiredStance) == 0x78, "unk78 offset"
 
 bool CombatController_UpdateStance(CombatController* obj);
 
-// CombatController_ChangeStance: store the value, then hand off to the update routine.
+// CombatController::ChangeStance: store the value, then hand off to the update routine.
 bool CombatController::ChangeStance(int value) {
     eDesiredStance = value;
     return CombatController_UpdateStance(this);
@@ -1573,7 +1573,7 @@ struct CombatController {
 void CombatBehaviorController_Abort(void* part);  // tears the part down
 void CombatController_UpdateStance(CombatController* record);  // the follow-up
 
-// src: reasoned name. Sets the flag at +0x18b, tears the object at +0x60 down and runs 0x14089ed70.
+// src: PDB 1.10.155 (name). Sets the flag at +0x18b, tears the object at +0x60 down and runs 0x14089ed70.
 void CombatController::PauseCombat()
 {
     bPaused = true;
@@ -1586,7 +1586,7 @@ void CombatController::PauseCombat()
 
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
-// src: reasoned name. Clears the flag at +0x18b, then runs 0x1408a2680.
+// src: PDB 1.10.155 (name). Clears the flag at +0x18b, then runs 0x1408a2680.
 void CombatController::UnPauseCombat()
 {
     bPaused = false;
@@ -1606,7 +1606,7 @@ struct CombatController {
 void CombatBehaviorController_Abort(void* part);  // tears the part down
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
-// src: reasoned name. Tears the object at +0x60 down, then runs 0x1408a2680.
+// src: PDB 1.10.155 (name). Tears the object at +0x60 down, then runs 0x1408a2680.
 void CombatController::ShutdownCombat()
 {
     CombatBehaviorController_Abort(pBehaviorController);
@@ -2240,7 +2240,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
 // @f4 0x1408a06c0  game/ai/combat/CombatController.cpp:1197
 namespace ns_CombatController_CheckAim_ActorStance_2 {
 // The optional object consulted first; its report method is vtable slot 6.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 class CombatAimController {
 public:
     virtual void Slot0();
@@ -2255,7 +2255,7 @@ public:
     uint32_t Flags;  // +0x34
 };
 
-// The owning request.  src: reasoned name
+// The owning request.  src: PDB 1.10.155 (name)
 struct CombatController {
     uint8_t m_pad00[0xb0];
     CombatAimController* pActiveAimController;  // +0xb0
@@ -2329,7 +2329,7 @@ struct CombatController {
     void RemoveViewController(CombatViewController* arg);
 };
 
-// Passes the argument by address and resets when it matches.  src: reasoned name
+// Passes the argument by address and resets when it matches.  src: PDB 1.10.155 (name)
 void CombatController::RemoveViewController(CombatViewController* apViewController)
 {
     void* saved = apViewController;
@@ -2705,7 +2705,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual bool Ask();  // 07 (reasoned name)
+    virtual bool CheckLocation();  // 07 (reasoned name)
 };
 
 // src: reasoned name. An object with an optional helper at +0xf8.
@@ -2718,7 +2718,7 @@ struct HelperAtf8_7 {
 bool CombatController_CheckMovement_NiPoint3(HelperAtf8_7* object)
 {
     AskedHelperSlot7* helper = object->helper;
-    if (helper && !helper->Ask()) {
+    if (helper && !helper->CheckLocation()) {
         return false;
     }
     return true;
@@ -2734,7 +2734,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual bool Ask();  // 06 (reasoned name)
+    virtual bool CheckLocation();  // 06 (reasoned name)
 };
 
 // src: reasoned name. An object with an optional helper at +0xf8.
@@ -2747,7 +2747,7 @@ struct HelperAtf8_6 {
 bool CombatController_CheckMovement_BGSWorldLocation(HelperAtf8_6* object)
 {
     AskedHelperSlot6* helper = object->helper;
-    if (helper && !helper->Ask()) {
+    if (helper && !helper->CheckLocation()) {
         return false;
     }
     return true;
@@ -3898,7 +3898,7 @@ public:
     virtual void v0a();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void Expire();
+    virtual void Update();
 
     uint8_t unk08[0x2c];
     uint32_t Flags;
@@ -3925,7 +3925,7 @@ void CombatController::CombatController_UpdateAimControllers() {
     for (uint32_t i = 0; i < AimControllerArray_iSize; ++i) {
         CombatAimController* effect = AimControllerArray_pBuffer[i];
         if (AITimer_fTimer - effect->UpdateTimer_fStartTime >= effect->UpdateTimer_fTargetTime && IsBitClear(effect->Flags, 1)) {
-            effect->Expire();
+            effect->Update();
         }
     }
     CombatController_UpdateAimLocation();
@@ -4422,7 +4422,7 @@ struct BSTArray_NiPointer_CombatArea {
     void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t removeCount);  // removes entries from the list
 };
 
-// src: reasoned name. An owner of the entry list with a current entry at +0xf8.
+// src: PDB 1.10.155 (name). An owner of the entry list with a current entry at +0xf8.
 class CombatController {
 public:
     void CombatController_UpdateActiveCombatArea();  // picks a new current entry
@@ -9277,7 +9277,7 @@ namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear {
 struct CombatArea
 {
     virtual void FirstVirtual() {}
-    virtual void ReleaseRef() {}
+    virtual void DeleteThis() {}
     long uiRefCount;
 };
 
@@ -9309,7 +9309,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear(BSTArray_NiPointe
                 {
                     long oldCount = _InterlockedDecrement(&pObject->uiRefCount);
                     if (oldCount == 0)
-                        pObject->ReleaseRef();
+                        pObject->DeleteThis();
                 }
                 ++pBuffer;
             } while (--i != 0);
@@ -9674,7 +9674,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatController_2(void*, void* apB
 
 // @f4 0x1408a8dc0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -9718,7 +9718,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems(BSTArray_
 
 // @f4 0x1408a8e10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_DestructItems {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -10101,7 +10101,7 @@ float TESRace_QAimAngleTolerance(const FieldHolder_f32_1c8* holder)
 
 // @f4 0x1408a9430  game/ai/combat/CombatAimController.h:83
 namespace ns_CombatAimController_QAimEnabled {
-// src: reasoned name. A request's flags word at +0x34.
+// src: PDB 1.10.155 (name). A request's flags word at +0x34.
 struct CombatAimController {
     char unk00[0x34];
     uint32_t Flags;  // 34
@@ -10126,7 +10126,7 @@ inline bool HasFailed(uint32_t flags)
     return (flags >> 4) & 1;
 }
 
-// src: reasoned name. Whether the request is started (bit 0) and neither finished (bit 1), paused (bit 14) nor
+// src: PDB 1.10.155 (name). Whether the request is started (bit 0) and neither finished (bit 1), paused (bit 14) nor
 // failed (bit 4).
 bool CombatAimController::QAimEnabled()
 {
@@ -10298,14 +10298,14 @@ uint32_t CombatViewController_QEnabled(const FlagsAt2c* object)
 
 // @f4 0x1408a9520  game/ai/AITimer.h:40
 namespace ns_AITimer_QEndTime {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct AITimer {
     float fStartTime;  // 0
     float fTargetTime;  // 4
     float QEndTime() const;
 };
 
-// src: reasoned name. Returns the sum of the two floats.
+// src: PDB 1.10.155 (name). Returns the sum of the two floats.
 float AITimer::QEndTime() const
 {
     return fTargetTime + fStartTime;

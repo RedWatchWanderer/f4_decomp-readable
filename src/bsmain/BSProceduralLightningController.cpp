@@ -969,7 +969,7 @@ struct vc1 {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual __int64 s4(__int64);
+    virtual __int64 IsNode(__int64);
 };
 struct vc2 {
     virtual void s0();
@@ -992,6 +992,11 @@ void NiTimeController_ProcessClone();
 
 struct Hold16 { __int64 p; __int64 q; };
 inline Hold16 hold16(__int64 p) { Hold16 r; r.p = p; r.q = 0; return r; }
+
+struct NiProperty {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
 
 void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arCloning)
 {
@@ -1072,7 +1077,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
                     v1066 = (__int64)(*(__int64*)((char*)(v1006) + 56));
                     if (v1066 != (__int64)0) {
                         (*(__int64*)((char*)(v1066)));
-                        v1072 = (__int64)((vc1*)(v1066))->s4((__int64)(v1054));
+                        v1072 = (__int64)((vc1*)(v1066))->IsNode((__int64)(v1054));
                         if (v1072 != (__int64)0 && (unsigned short)*(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
                             v1081 = (__int64)(*(__int64*)((char*)(v1072) + 296));
                             v1082 = (__int64)(*(__int64*)((char*)(v1081)));
@@ -1107,7 +1112,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
                                         if (t45 == (int)0) {
                                             v1113 = (__int64)(*(__int64*)((char*)(v1097)));
                                             v1114 = (__int64)(v1097);
-                                            ((void (*)(__int64))(*(__int64*)((char*)(v1113) + 8)))((__int64)(v1114));
+                                            reinterpret_cast<NiProperty*>(v1114)->DeleteThis();
                                         }
                                     }
                                 }
@@ -1842,7 +1847,7 @@ OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCont
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1855,7 +1860,7 @@ namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCo
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1876,7 +1881,7 @@ NiPointer_BSDynamicTriShape* NiPointer_BSDynamicTriShape_operator_assign_BSProce
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1896,7 +1901,7 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningContro
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -2051,7 +2056,7 @@ struct BSProceduralLightningTasklet {
     long IncRef();
 };
 
-// src: reasoned; atomically increments the +0xbc count and returns the new value. Name unknown.
+// src: reasoned; atomically increments the +0xbc count and returns the new value.
 long BSProceduralLightningTasklet::IncRef()
 {
     return _InterlockedIncrement(&uiRefCount);

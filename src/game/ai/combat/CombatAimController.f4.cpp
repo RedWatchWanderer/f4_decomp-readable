@@ -1646,7 +1646,7 @@ public:
   bool IsTargetObstructed() const throw();
   float GetTargetDistanceSquared() const throw();
 };
-float MapRangeClamped(float, float, float, float, float) throw();
+float CombatAIFormulas_Interpolate(float, float, float, float, float) throw();
 extern float fCombatAimProjectileLOSCheckTime_uValue_str, fCombatAimProjectileUpdateDistanceMin_uValue_str, fCombatAimProjectileUpdateDistanceMax_uValue_str, fCombatAimProjectileUpdateTimeMin_uValue_str,
     fCombatAimProjectileUpdateTimeMax_uValue_str, fCombatAimProjectileBlockedTime_uValue_str, DEG_360_CombatAimController;
 class CombatProjectileAimController : public CombatAimController {
@@ -1676,7 +1676,7 @@ void CombatProjectileAimController::Update() {
   }
   float fTime = 0.0f;
   if (!Flags.test(6))
-    fTime = MapRangeClamped(GetTargetDistanceSquared(),
+    fTime = CombatAIFormulas_Interpolate(GetTargetDistanceSquared(),
                           fCombatAimProjectileUpdateDistanceMin_uValue_str * fCombatAimProjectileUpdateDistanceMin_uValue_str,
                           fCombatAimProjectileUpdateDistanceMax_uValue_str * fCombatAimProjectileUpdateDistanceMax_uValue_str, fCombatAimProjectileUpdateTimeMin_uValue_str,
                           fCombatAimProjectileUpdateTimeMax_uValue_str);
@@ -1880,8 +1880,8 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 
 struct OBJ_REFR
 {
-    NiPoint3A Angle;     // +00 name guessed
-    NiPoint3A Location;  // +10 name guessed
+    NiPoint3A Angle;     // +00 src: PDB 1.10.155 (name)
+    NiPoint3A Location;  // +10 src: PDB 1.10.155 (name)
 };
 
 // Only the members this function needs; the other bases of TESObjectREFR are not used here.

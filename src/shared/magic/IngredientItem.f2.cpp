@@ -68,11 +68,12 @@ bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* arData) {
 }
 
 // @f4 0x140075c40  shared/magic/IngredientItem.cpp:393
+// src: PDB 1.10.155 name IngredientItem::GetSkillUseModifier.
 extern float IngredientItem_fSkillUseModifier;
 extern float fDefaultIngredientSkillUseModifier_uValue_str;
 
 // src: the fallback setting is named fDefaultIngredientSkillUseModifier.
-float GetIngredientSkillUseModifier()
+float IngredientItem_GetSkillUseModifier()
 {
     float modifier = IngredientItem_fSkillUseModifier;
     if (modifier == -1.0f)

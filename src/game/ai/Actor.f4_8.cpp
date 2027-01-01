@@ -91,7 +91,7 @@ public:
     void *preceding[3];
     MovementInterface *(*GetInterface)(MovementControllerNPC *, const void *);
     void *other[2];
-    void (*Clear)(MovementControllerNPC *);
+    void (*Init)(MovementControllerNPC *);
   } *methods;
 };
 class Actor : public TESObjectREFR {
@@ -189,7 +189,7 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
       pproc->CheckforNewPackage(this, true);
     }
     if (spMovementController)
-      spMovementController->methods->Clear(spMovementController);
+      spMovementController->methods->Init(spMovementController);
   }
   if (spMovementController) {
     MovementInterface *psetStaticAvoider = spMovementController->methods->GetInterface(

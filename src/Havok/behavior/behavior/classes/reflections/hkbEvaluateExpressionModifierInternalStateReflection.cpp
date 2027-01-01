@@ -11,7 +11,7 @@
 
 // @f4 0x141de2330  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbEvaluateExpressionModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbEvaluateExpressionModifierInternalState_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbEvaluateExpressionModifierInternalState(void* p)
 
 // @f4 0x141de2350  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbEvaluateExpressionModifierInternalState;
 
@@ -219,7 +219,7 @@ void hkbEvaluateExpressionModifierInternalState_operator_delete(GameObject* obje
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de2580  Havok/common/base/container/array/hkarray.inl:169

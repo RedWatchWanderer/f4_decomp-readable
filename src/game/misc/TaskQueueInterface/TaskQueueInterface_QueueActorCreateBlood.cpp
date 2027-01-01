@@ -55,14 +55,14 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& task);
-    void QueueHitData(TESObjectREFR* target, const HitData& hit);
+    void QueueActorCreateBlood(TESObjectREFR* target, const HitData& hit);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 };
 
-void TaskQueueInterface::QueueHitData(TESObjectREFR* apTarget, const HitData& arHitData) {
+void TaskQueueInterface::QueueActorCreateBlood(TESObjectREFR* apTarget, const HitData& arHitData) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 6;

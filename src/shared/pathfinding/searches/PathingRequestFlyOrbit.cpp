@@ -175,7 +175,7 @@ namespace ns_PathingRequestFlyOrbit_Write {
 // The stream a pathing request writes itself to.
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void WriteFloat(float value);
     virtual void WriteSlot2();
     virtual void WriteSlot3();

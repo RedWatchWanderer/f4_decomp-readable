@@ -145,7 +145,7 @@ void SpellsLearned_UnregisterSink(Object* apSink)
 
 // @f4 0x140e107e0  game/ai/Actor_Magic.cpp:2161
 namespace ns_Actor_SetRefraction {
-float ReadOptionalFloatAt8Offset44C(const float* const* ptr);
+float AIProcess_GetScriptRefractionPower(const float* const* ptr);
 
 void BSLightingShaderProperty_SetRefractionRecurse(void* target, uint8_t flag, float value, int zero);
 void ExtraDataList_SetRefractionPropertyExtra(void* target, uint8_t flag, float value);
@@ -303,7 +303,7 @@ void Actor_SetRefraction(Actor* self, bool abEnable, float afRefractionPower)
 {
     float fpower = afRefractionPower;
     if (abEnable && !(afRefractionPower > 0.0f) && self->pCurrentProcess != 0)
-        fpower = ReadOptionalFloatAt8Offset44C(self->pCurrentProcess);
+        fpower = AIProcess_GetScriptRefractionPower(self->pCurrentProcess);
 
     uint8_t useFlag = abEnable;
     if (abEnable && !(fpower > 0.0f))
@@ -653,7 +653,7 @@ struct Float118 {
 // The relevant part of the Actor vtable: the two slots reached by this function.
 struct ActorVTable {
     char unk00[0x458];
-    Float118* (*slot458)(void* self, bool which);
+    Float118* (*Get3D)(void* self, bool which);
     Float118* (*slot460)(void* self);
 };
 
@@ -676,10 +676,10 @@ void Actor_SetAlpha(Actor* self, float afNewAlpha) {
     AIProcess_SetMaxAlpha(self->pCurrentProcess, afNewAlpha);
 
     if (self == TESObjectREFR_pPlayerRefr) {
-        Float118* result = self->vtable->slot458(self, false);
+        Float118* result = self->vtable->Get3D(self, false);
         if (result)
             result->value = afNewAlpha;
-        result = self->vtable->slot458(self, true);
+        result = self->vtable->Get3D(self, true);
         if (result)
             result->value = afNewAlpha;
     } else {
@@ -738,7 +738,7 @@ extern "C" float Actor_GetAlphaMult(Actor* self)
 namespace ns_Actor_SetAlphaMult {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -1394,7 +1394,7 @@ namespace BSRandom {
 unsigned int UnsignedInt(unsigned int maximum);
 }
 
-float GetAdjustedNonnegativeAmount(const void* effect, void* target);
+float EffectItem_GetCost(const void* effect, void* target);
 
 template <class T>
 class BSTSingletonImplicit {
@@ -1494,7 +1494,7 @@ bool Actor::CheckAbsorb(Actor* apCaster, MagicItem*, const EffectItem* apEffectI
     const int chance = static_cast<int>(GetActorValue(absorbChance));
     if (idieRoll < chance) {
         const ActorValueInfo& actionPoints = *ActorValue::QInstance().actionPoints;
-        ModActorValue(kDamageModifier, actionPoints, GetAdjustedNonnegativeAmount(apEffectItem, 0));
+        ModActorValue(kDamageModifier, actionPoints, EffectItem_GetCost(apEffectItem, 0));
         if (Actor_GetProcessLevel(this) == kHighProcess && !(currentProcess->GetAbsorbTimer() > 0.0f)) {
             TESForm* pabsorbEffectForm = BGSDefaultObjectManager::QInstance().absorbArt;
             if (pabsorbEffectForm && pabsorbEffectForm->IsArtObject()) {
@@ -2711,7 +2711,7 @@ struct CastAliasSpellVisitor {
 
 struct InstanceDataVTable {
     char pad[0x38];
-    EnchantmentArray* (*getEnchantments)(void* self);
+    EnchantmentArray* (*GetEnchantmentArray)(void* self);
 };
 
 struct InstanceData {
@@ -2850,7 +2850,7 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
             InstanceData* pinstdata = ExtraDataList_GetInstanceData(this->spExtraList);
             if (pinstdata != nullptr)
             {
-                EnchantmentArray* enchantments = pinstdata->vftable->getEnchantments(pinstdata);
+                EnchantmentArray* enchantments = pinstdata->vftable->GetEnchantmentArray(pinstdata);
                 if (enchantments != nullptr)
                 {
                     TESBoundObject* psource = TESObjectREFR_GetOriginalObjectReference(this);
@@ -2897,7 +2897,7 @@ class TESActorBase;
 extern class TESActorBase *Actor_GetActorBase(Actor const *self);
 extern void MagicItem_Unload(MagicItem *self, bool);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
-extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const *self, unsigned int auiStackID);
+extern bool BGSInventoryItem_IsEquipped(BGSInventoryItem const *self, unsigned int auiStackID);
 extern class TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList const *self);
 extern class EnchantmentItem *ExtraDataList_GetEnchantment(ExtraDataList const *self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
@@ -3082,7 +3082,7 @@ void Actor::UnloadPermanentMagic() throw() {
   if (BGSInventoryList *inventory = pInventoryList) {
     BSReadLockGuard guard(inventory->RWLock);
     for (BGSInventoryItem &item : inventory->DataA) {
-      if (!BGSInventoryItem_IsEquipped_uint(&item, 0))
+      if (!BGSInventoryItem_IsEquipped(&item, 0))
         continue;
       const TBO_InstanceData *original = ExtraDataList_GetInstanceData(item.spStackData->GetExtraData());
       ExtraDataList *extra = item.spStackData->GetExtraData();
@@ -4008,7 +4008,7 @@ namespace ns_Actor_ReAddCasterLights {
 extern "C" void ActorMagicCaster_ReAddLight(void* item, void* argument);
 
 // The object keeps four notification slots starting at +0x3c8.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char pad0[0x3c8];
     void* pMagicCastersA[4];  // +0x3c8
@@ -4534,7 +4534,7 @@ namespace ns_Actor_GetWardState {
 struct Part;
 int AIProcess_GetWardState(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4555,7 +4555,7 @@ int Actor::Actor_GetWardState()
 namespace ns_Actor_SetWardState {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4689,7 +4689,7 @@ float Actor_GetMaxWardPower(SelectableObject* object) {
 namespace ns_Actor_SetMaxWardPower {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -5914,7 +5914,7 @@ namespace MagicUtilities {
                                                 MagicSystem::CastingSource aeSource) throw();
 }
 
-unsigned int GetConfiguredCategoryValue(unsigned int auiValue) throw();
+unsigned int TESSoulGem_GetSoulLevelValue(unsigned int auiValue) throw();
 
 class BGSObjectInstance {
 public:
@@ -5981,7 +5981,7 @@ void Actor::HandleKillBlowRecharge(Actor* apTarget, TESBoundObject* apItemUsed,
         SOUL_LEVEL soulLevel = MagicFormulas::GetActorSoulLevel(level, isNPC);
         typedef void (*ApplyFn)(void*, int, ActorValueInfo*, float);
         ((ApplyFn)vtbl[6])((char*)this + 0x58, 2, (ActorValueInfo*)resource,
-                           (float)GetConfiguredCategoryValue((unsigned int)soulLevel) * fsoulPct);
+                           (float)TESSoulGem_GetSoulLevelValue((unsigned int)soulLevel) * fsoulPct);
     }
 }
 }   // namespace ns_Actor_HandleKillBlowRecharge
@@ -6017,7 +6017,7 @@ struct Actor
     void UpdateCastPowers(float amount);
 };
 
-// src: reasoned name — advances the schedule times, dropping expired entries.
+// src: PDB 1.10.155 (name) — advances the schedule times, dropping expired entries.
 void Actor::UpdateCastPowers(float afElapsedTime)
 {
     ThreadFlagGuard guard;
@@ -6762,9 +6762,9 @@ extern "C" void MagicItem_Preload(void* self);
 
 struct VTable {
     uint64_t unk_field_1[105];
-    uint32_t (__fastcall* func348)(void* self);
+    uint32_t (__fastcall* GetCastingType)(void* self);
     uint64_t unk_field_2;
-    uint32_t (__fastcall* func358)(void* self);
+    uint32_t (__fastcall* GetDelivery)(void* self);
 };
 
 struct Object {
@@ -6774,8 +6774,8 @@ struct Object {
 extern "C" int32_t Actor_Magic_lambda_656e4340_operator_call(void* unused, Object* apEnch)
 {
     if (apEnch != nullptr) {
-        if (apEnch->vtable->func348(apEnch) == 0) {
-            if (apEnch->vtable->func358(apEnch) == 0) {
+        if (apEnch->vtable->GetCastingType(apEnch) == 0) {
+            if (apEnch->vtable->GetDelivery(apEnch) == 0) {
                 MagicItem_Preload(apEnch);
             }
         }
@@ -6816,9 +6816,9 @@ extern "C" void MagicItem_Unload(void* self, uint8_t flag);
 
 struct VTable {
     uint64_t unk_field_1[105];
-    int32_t (__fastcall* func348)(void* self);
+    int32_t (__fastcall* GetCastingType)(void* self);
     uint64_t unk_field_2;
-    int32_t (__fastcall* func358)(void* self);
+    int32_t (__fastcall* GetDelivery)(void* self);
 };
 
 struct Object {
@@ -6828,8 +6828,8 @@ struct Object {
 extern "C" int32_t Actor_Magic_lambda_d7f70a92_operator_call(void* self, Object* apEnch)
 {
     if (apEnch != nullptr) {
-        if (apEnch->vtable->func348(apEnch) == 0) {
-            if (apEnch->vtable->func358(apEnch) == 0) {
+        if (apEnch->vtable->GetCastingType(apEnch) == 0) {
+            if (apEnch->vtable->GetDelivery(apEnch) == 0) {
                 MagicItem_Unload(apEnch, 1);
             }
         }
@@ -7705,12 +7705,12 @@ int Actor_Magic_lambda_5c3dfe35_operator_call(void* apArg1)
 }   // namespace ns_Actor_Magic_lambda_5c3dfe35_operator_call
 
 // @f4 0x140e16e80  shared/tesforms/world/TESObjectREFR.h:1062
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
+uint64_t BGSInventoryItem_IsEquipped(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(uint64_t, uint64_t);
 
 uint32_t Actor_Magic_lambda_b12e2cbe_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
@@ -7809,10 +7809,10 @@ BSContainer::ForEachResult ContainerObjectLambda::Actor_Magic_lambda_8b17b3ff_op
 
 // @f4 0x140e16fe0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_Magic_lambda_a16fca6a_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int DispelWornItemEnchantsVisitor_operator_call(void*, void*);
 int Actor_Magic_lambda_a16fca6a_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return DispelWornItemEnchantsVisitor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -7849,12 +7849,12 @@ struct EnchantingVisitor {
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(TESEnchantableForm* form, ExtraDataList* extra,
                    TBO_InstanceData* instance, EnchantingVisitor* visitor);
 
-bool HasIndexedStackActivity(const void* object, unsigned int index);
+bool BGSInventoryItem_IsEquipped(const void* object, unsigned int index);
 
 struct OuterLambda;
 
 int Actor_Magic_lambda_29703125_operator_call(OuterLambda* self, BGSInventoryItem* arItem) {
-    if (HasIndexedStackActivity(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         TBO_InstanceData* instance = arItem->GetExtraData()->GetInstanceData();
         EnchantingVisitor visitor;
         TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(arItem->form, arItem->GetExtraData(), instance, &visitor);
@@ -7866,7 +7866,7 @@ int Actor_Magic_lambda_29703125_operator_call(OuterLambda* self, BGSInventoryIte
 // @f4 0x140e170a0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_Magic_lambda_434d2c2d_operator_call {
 // The ownership test.  src: traced callee
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void* obj, uint32_t idx);
+extern "C" bool BGSInventoryItem_IsEquipped(void* obj, uint32_t idx);
 
 // The bound-object getter.  src: traced callee
 extern "C" void* ExtraDataList_GetInstanceData(void* p);
@@ -7880,7 +7880,7 @@ struct BGSInventoryItem_Stack {
     void* spExtra;   // +0x18
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;    // +0x00
     BGSInventoryItem_Stack* spStackData;    // +0x08
@@ -7889,7 +7889,7 @@ struct BGSInventoryItem {
 // Applies the enchantment when the owner holds the object.  src: reasoned name
 int Actor_Magic_lambda_434d2c2d_operator_call(void* self, BGSInventoryItem* arItem)
 {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0))
+    if (BGSInventoryItem_IsEquipped(arItem, 0))
     {
         void* arg = arItem->spStackData->spExtra;
         void* r = ExtraDataList_GetInstanceData(arg);
@@ -9080,7 +9080,7 @@ struct PairArray
     uint32_t count;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(void* item, int arg);
+bool BGSInventoryItem_IsEquipped(void* item, int arg);
 void* ExtraDataList_GetInstanceData(void* target);
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(void* first, void* target, void* result, void* local);
 
@@ -9095,7 +9095,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(Pair
     }
     for (BGSInventoryItem* pair = begin; pair != end; ++pair)
     {
-        if (BGSInventoryItem_IsEquipped_uint(pair, 0))
+        if (BGSInventoryItem_IsEquipped(pair, 0))
         {
             BGSInventoryItem_Stack* pSecond = pair->spStackData;
             void* pTarget = pSecond->spExtra;
@@ -9213,7 +9213,7 @@ struct FindEquippedWeaponMagicItemFunctor
 
 struct BGSInventoryItem
 {
-    bool BGSInventoryItem_IsEquipped_uint(int32_t mode);
+    bool BGSInventoryItem_IsEquipped(int32_t mode);
     void BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(FindEquippedWeaponMagicItemFunctor* target);
 
     void*    pObject;   // 0x00
@@ -9233,7 +9233,7 @@ struct BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_V
 
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result operator()(BGSInventoryItem* entry) const
     {
-        if (entry->BGSInventoryItem_IsEquipped_uint(0))
+        if (entry->BGSInventoryItem_IsEquipped(0))
         {
             FindEquippedWeaponMagicItemFunctor* t = target;
             if (entry->pObject == t->Object_pObject)
@@ -9741,13 +9741,13 @@ public:
     BSTSmartPointer<Stack> spStackData;        // 08
 };
 
-bool HasIndexedStackActivity(const void* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const void* item, uint32_t stackIndex);
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(TESBoundObject* object, ExtraDataList* extra, TBO_InstanceData* instance, uint32_t* result);
 
 int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(BSTArray<BGSInventoryItem>& items)
 {
     for (BGSInventoryItem& item : items) {
-        if (HasIndexedStackActivity(&item, 0)) {
+        if (BGSInventoryItem_IsEquipped(&item, 0)) {
             TBO_InstanceData* instance = item.spStackData->extra->GetInstanceData();
             uint32_t result;
             TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(item.pObject, item.spStackData->extra.get(), instance, &result);
@@ -10020,7 +10020,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* a
 
 // @f4 0x140e180a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10055,7 +10055,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140e180e0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -11215,7 +11215,7 @@ namespace ns_FindEquippedExtraFunctor_ctor {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
 
-// The value passed by value.  src: reasoned name
+// The value passed by value.  src: PDB 1.10.155 (name)
 struct BGSInventoryEquipSlotIndex
 {
     int uiSlotIndex;
@@ -11550,7 +11550,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t, uint32_t, uint64_t, uint8_t) = 0;
+    virtual uint64_t CheckCast(uint64_t, uint32_t, uint32_t, uint64_t, uint8_t) = 0;
 };
 
 bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
@@ -11560,7 +11560,7 @@ bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apCaster);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(arg1 + 0x9);
         const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(apCaster)->Invoke(value291, static_cast<uint32_t>(value241), 0, value171, 0);
+        const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(apCaster)->CheckCast(value291, static_cast<uint32_t>(value241), 0, value171, 0);
         *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(callResult481);
     }
     const uint8_t value571 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
@@ -12873,8 +12873,8 @@ namespace SpellsLearned { struct Event; }
 template void BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e1a470  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_SpellItem_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);

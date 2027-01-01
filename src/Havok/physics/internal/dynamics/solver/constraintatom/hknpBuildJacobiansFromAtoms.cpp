@@ -159,7 +159,7 @@ __m128 __cdecl quadAtan2(const __m128& y, const __m128& x)
 }   // namespace ns_hkMath_quadAtan2_hknpBuildJacobiansFromAtoms
 
 // @f4 0x1419d7a30  Havok/physics/internal/dynamics/solver/constraintatom/hknpBuildJacobiansFromAtoms.cpp:37
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched).
 
 void hknpBeginConstraints()
 {

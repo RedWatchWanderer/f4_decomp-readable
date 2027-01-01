@@ -335,7 +335,7 @@ class BGSTextureSet : public TESForm
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
-void SetDwordBitAt10Mask8(uint32_t* object, bool value) throw();
+void TESForm_SetInitialized(uint32_t* object, bool value) throw();
 
 // src: RTTI (class name), virtual function slot 22
 class BGSBendableSpline : public TESForm
@@ -362,7 +362,7 @@ void BGSBendableSpline::InitItemImpl()
             textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(uitempint));
         }
     }
-    SetDwordBitAt10Mask8((uint32_t*)this, true);
+    TESForm_SetInitialized((uint32_t*)this, true);
 }
 }   // namespace ns_BGSBendableSpline_InitItemImpl
 

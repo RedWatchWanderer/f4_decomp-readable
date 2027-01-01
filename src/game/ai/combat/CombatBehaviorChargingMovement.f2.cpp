@@ -934,7 +934,7 @@ extern const float fCombatChargingGoalAngleFarMaxDistance_uValue_str;   // 1024:
 extern const float fCombatChargingGoalAngleFarMin_uValue_str;   // 10: the smallest angle
 extern const float fCombatChargingGoalAngleFarMax_uValue_str;   // 30: the largest angle
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 // src: PC_PDB_2019 (CombatChargingSearchData; the member names past the points are reasoned)
 class CombatChargingSearchData
@@ -968,7 +968,7 @@ void CombatChargingSearchData::Setup(const NiPoint3& arStartLocation, const NiPo
     if (fStartDistance > fRange + fCombatChargingNearDistance_uValue_str)
     {
         fChargeDistance = fChargeDistance < fStartDistance ? fChargeDistance : fStartDistance;
-        fGoalAngle = MapRangeClamped(fStartDistance, fCombatChargingGoalAngleFarMinDistance_uValue_str, fCombatChargingGoalAngleFarMaxDistance_uValue_str, fCombatChargingGoalAngleFarMin_uValue_str, fCombatChargingGoalAngleFarMax_uValue_str);
+        fGoalAngle = CombatAIFormulas_Interpolate(fStartDistance, fCombatChargingGoalAngleFarMinDistance_uValue_str, fCombatChargingGoalAngleFarMaxDistance_uValue_str, fCombatChargingGoalAngleFarMin_uValue_str, fCombatChargingGoalAngleFarMax_uValue_str);
     }
 }
 }   // namespace ns_CombatChargingSearchData_Setup

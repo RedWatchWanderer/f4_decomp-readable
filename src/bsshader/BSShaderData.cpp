@@ -349,9 +349,9 @@ struct NiTriShape;
 struct BSTriShape;
 struct ShapeDispatch {
   void (*baseMethods[10])();
-  BSTriShape *(*asTriShape)(void *);
+  BSTriShape *(*IsTriShape)(void *);
   void (*geometryMethods[5])();
-  NiTriShape *(*asNiTriShape)(void *);
+  NiTriShape *(*IsNiTriShape)(void *);
 };
 struct NiAVObject {
   ShapeDispatch *dispatch;
@@ -382,12 +382,12 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apSh
                    NiAVObject *apObject, bool abCheckVertexColors, bool abSwap) {
   bool bskinned = false;
   if (apObject) {
-    if (apObject->dispatch->asNiTriShape(apObject)) {
+    if (apObject->dispatch->IsNiTriShape(apObject)) {
       NiTriShape *geometry = static_cast<NiTriShape *>(apObject);
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
         options.bVertexColors = geometry->data->colors != 0;
-    } else if (apObject->dispatch->asTriShape(apObject)) {
+    } else if (apObject->dispatch->IsTriShape(apObject)) {
       BSTriShape *geometry = static_cast<BSTriShape *>(apObject);
       bskinned = geometry->skin != 0;
       if (abCheckVertexColors)
@@ -4858,7 +4858,7 @@ void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t aeClampMode) {
 // @f4 0x1427ca060  gamebryo/corelibs/nimain/NiAlphaProperty.inl:115
 namespace ns_NiAlphaProperty_SetEnableEditorAlphaRef {
 // NiAlphaProperty_SetEnableEditorAlphaRef: sets or clears flag 0x8000 of the 16-bit flags at +0x28.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiAlphaProperty {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

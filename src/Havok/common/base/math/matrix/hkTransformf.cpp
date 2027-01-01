@@ -184,11 +184,12 @@ void hkTransformf::get4x4ColumnMajor(double* d) const
 }   // namespace ns_hkTransformf_get4x4ColumnMajor_double
 
 // @f4 0x141507e80  Havok/common/base/math/matrix/hkTransformf.cpp:130
+// src: PDB 1.10.155 name hkTransformf::set4x4ColumnMajor.
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 
 // src: PC_PDB_2019 0x141507e80
-void setTransformFromDoubleColumns(hkTransformf* __restrict transform, const double* input)
+void hkTransformf_set4x4ColumnMajor(hkTransformf* __restrict transform, const double* input)
 {
     hkVector4f col0, col1, col2, col3;
     col0.load<4>(input + 0);

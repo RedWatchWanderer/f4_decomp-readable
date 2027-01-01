@@ -2249,7 +2249,7 @@ uint64_t ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor(uint64_t self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2270,7 +2270,7 @@ RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, Re
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2683,8 +2683,8 @@ void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* apOb
 }   // namespace ns_NiPointer_SummonPlacementEffect_Release
 
 // @f4 0x140c87d80  game/magic/SummonCreatureEffect.h:62
-// src: REASONED copies the observed fields in order.
-void CopyDword0To98And4To9CAnd8ToA0(uint32_t* dest, const uint32_t* arLocation) {
+// src: PDB 1.10.155 name SummonCreatureEffect::SetLocation; description (ours): copies the observed fields in order.
+void SummonCreatureEffect_SetLocation(uint32_t* dest, const uint32_t* arLocation) {
     dest[38] = arLocation[0];
     dest[39] = arLocation[1];
     dest[40] = arLocation[2];

@@ -46,6 +46,7 @@ bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 
 // @f4 0x140029fb0  shared/ai/BGSSceneFiller.cpp:48
+// src: PDB 1.10.155 name BGSSceneFillerData::LoadGame.
 struct ActorRecordFields {
     uint32_t actorHandle;
     float LastOnScreenTime;
@@ -57,7 +58,7 @@ void AITimeStamp_LoadGame(float* angle, void* reader);
 void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t elementSize);
 
 // src: REASONED reads an actor handle, an angle and a trailing byte.
-void ReadActorRecordFields(ActorRecordFields* record, void* apLoadGameBuffer) {
+void BGSSceneFillerData_LoadGame(ActorRecordFields* record, void* apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &record->actorHandle);
     AITimeStamp_LoadGame(&record->LastOnScreenTime, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->flags, 1, 1);
@@ -527,7 +528,8 @@ float AITimeStamp_ElapsedTime(Object* apThis)
 }
 
 // @f4 0x14002a8a0  bscore/BSTArray.inl:865
-int64_t FUN_0(const int64_t* first, const int64_t* last)
+// src: PDB 1.10.155 name BSTArray::GetIndex.
+int64_t BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_GetIndex(const int64_t* first, const int64_t* last)
 {
     return (*last - *first) / 12;
 }

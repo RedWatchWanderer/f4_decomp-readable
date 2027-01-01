@@ -8713,7 +8713,7 @@ struct PerspectiveProjection
 };
 
 // Reports the angle in degrees from the ratio.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 double PerspectiveProjection::CalculateFOV(float stageWidth)
 {
     return atan((double)stageWidth / (focalLength * 2.0)) * 114.59155902616465;
@@ -12599,7 +12599,7 @@ extern "C" void Scaleform_GFx_AS3_VM_ThrowError(void* owner, Scaleform_GFx_AS3_V
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* object);
 
 // Resolves the table's entry 1001, stores it and releases the temporary
-// reference.  src: reasoned name
+// reference.  src: PDB 1.10.155 (name)
 void Matrix3D::interpolate()
 {
     void* owner = pTraits->owner;
@@ -12772,7 +12772,7 @@ struct Point
 };
 
 // Reports the length of the two components.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Point::lengthGet(double* result)
 {
     *result = sqrt(x * x + y * y);

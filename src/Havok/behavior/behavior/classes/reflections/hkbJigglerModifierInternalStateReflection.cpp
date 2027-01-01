@@ -13,7 +13,7 @@
 
 // @f4 0x141de4a50  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:72
 namespace ns_finishLoadedObjecthkbJigglerModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbJigglerModifierInternalState_vftable;
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthkbJigglerModifierInternalState(void* p)
 
 // @f4 0x141de4a70  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkbJigglerModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbJigglerModifierInternalState;
 
@@ -134,7 +134,7 @@ void hkbJigglerModifierInternalState_operator_delete(GameObject* p, uint64_t nby
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbJigglerModifierInternalState_operator_delete
 

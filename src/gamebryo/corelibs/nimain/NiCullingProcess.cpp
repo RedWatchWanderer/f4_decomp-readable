@@ -342,8 +342,8 @@ void NiFrustumPlanes_DisablePlane(NiFrustumPlanes* this_, int ePlane)
 }
 
 // @f4 0x141bc4ed0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:98
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt60To3F(NiFrustumPlanes* fields) {
+// src: PDB 1.10.155 name NiFrustumPlanes::EnableAllPlanes; description (ours): sets the field to the observed constant.
+void NiFrustumPlanes_EnableAllPlanes(NiFrustumPlanes* fields) {
     fields->m_uiActivePlanes = 0x3f;
 }
 

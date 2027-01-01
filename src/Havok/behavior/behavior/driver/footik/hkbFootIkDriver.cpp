@@ -970,7 +970,7 @@ void hkbFootIkDriver_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141729890
@@ -1163,7 +1163,7 @@ struct hkbCharacter {
     unsigned int getCapabilities();
 };
 
-// src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy. Name unknown.
+// src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy.
 unsigned int hkbCharacter::getCapabilities()
 {
     unsigned int currentCapabilities = m_effectiveCapabilities;
@@ -1181,7 +1181,7 @@ struct hkbCharacter {
     bool isCapableOf(int mask);
 };
 
-// src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes. Name unknown.
+// src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes.
 bool hkbCharacter::isCapableOf(int mask)
 {
     unsigned int flags = m_effectiveCapabilities;

@@ -538,7 +538,7 @@ struct BSDynamicTriShape {
     void* LockDynamicDataForRead();
 };
 
-// Takes the object's lock and reads its value.  src: reasoned name
+// Takes the object's lock and reads its value.  src: PDB 1.10.155 (name)
 void* BSDynamicTriShape::LockDynamicDataForRead()
 {
     BSSpinLock_Lock(&DynamicDataAccessSpinLock_OwningThread, false);
@@ -844,7 +844,7 @@ void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, 
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -865,7 +865,7 @@ RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(Re
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

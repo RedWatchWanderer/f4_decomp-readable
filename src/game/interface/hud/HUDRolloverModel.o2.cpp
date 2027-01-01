@@ -312,7 +312,7 @@ Object* BSTCachedCalculation_lambda_98a736ae_operator_call(Object* apArg1)
 namespace ns_BSTCachedCalculation_lambda_9bcf67cd_operator_call {
 class LazySource;
 
-// src: reasoned name. The object found through the slot: its flags word at +0x10.
+// src: PDB 1.10.155 (name). The object found through the slot: its flags word at +0x10.
 struct TESObjectREFR {
     char unk00[0x10];
     uint32_t iFormFlags;  // 10
@@ -842,7 +842,7 @@ Object* BSTCachedCalculation_lambda_bcb0777f_operator_call(Object* apThis)
 namespace ns_BSTCachedCalculation_lambda_bcc29f0d_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0xc.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0xc.
 struct ViewCasterData {
     char unk00[0xc];
     uint32_t hDialoguePickRef;  // c
@@ -1161,7 +1161,7 @@ LazyTestOver_G* BSTCachedCalculation_lambda_ccbb3670_operator_call(LazyTestOver_
 namespace ns_BSTCachedCalculation_lambda_cd9435bf_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x0.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x0.
 struct ViewCasterData {
     uint32_t hActivatePickRef;  // 0
 };
@@ -2302,7 +2302,7 @@ CachedFlag* CachedFlag::BSTCachedCalculation_lambda_f2190dfd_operator_call() {
 namespace ns_BSTCachedCalculation_lambda_f242fd34_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x8.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x8.
 struct ViewCasterData {
     char unk00[0x8];
     uint32_t hTelekinesisPickRef;  // 8

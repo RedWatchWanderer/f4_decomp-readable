@@ -61,7 +61,7 @@ public:
   virtual ~DelayFunctor();
   virtual BSScript::Variable Run() = 0;
   virtual bool IsLatent() const = 0;
-  virtual bool ShouldReschedule() const = 0;
+  virtual bool WantsRequeue() const = 0;
   unsigned uiStackID;
 };
 } // namespace GameScript
@@ -125,7 +125,7 @@ void GameVM::DispatchFunctors(DelayQueue *&arkReadQueue,
         break;
       if (pdelayedFunction.ptr) {
         kretVal.Swap(pdelayedFunction.ptr->Run());
-        if (pdelayedFunction.ptr->ShouldReschedule()) {
+        if (pdelayedFunction.ptr->WantsRequeue()) {
           BSAutoLock<BSSpinLock> lock(arkLock);
           arkWriteQueue->TryPush(pdelayedFunction);
         } else if (pdelayedFunction.ptr->IsLatent()) {

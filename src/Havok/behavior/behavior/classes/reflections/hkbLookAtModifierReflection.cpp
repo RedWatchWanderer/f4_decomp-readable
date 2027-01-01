@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 // @f4 0x141de5150  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:343
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbLookAtModifier(void* apThis)
 
 // @f4 0x141de5170  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:349
 namespace ns_cleanupLoadedObjecthkbLookAtModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbLookAtModifier;
 

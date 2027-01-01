@@ -415,7 +415,7 @@ class BGSTextureSet : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSFootstepSet : public TESForm {};
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
-extern void SetDwordBitAt10Mask8(unsigned *, bool);
+extern void TESForm_SetInitialized(unsigned *, bool);
 
 struct BGSModelMaterialSwap {
   virtual void Destroy();
@@ -499,7 +499,7 @@ void TESObjectARMA::InitItemImpl() {
       pArtObject = dynamic_cast<BGSArtObject *>(TESForm_GetFormByNumericID(uiid));
     }
   }
-  SetDwordBitAt10Mask8(reinterpret_cast<unsigned *>(this), true);
+  TESForm_SetInitialized(reinterpret_cast<unsigned *>(this), true);
 }
 }   // namespace ns_TESObjectARMA_InitItemImpl
 
@@ -1093,7 +1093,7 @@ struct TESObjectARMA {
 // The follow-up call.  src: traced callee
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
-// Applies the element handler and then the follow-up.  src: reasoned name
+// Applies the element handler and then the follow-up.  src: PDB 1.10.155 (name)
 void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 {
     BGSModelMaterialSwap* pElement = &m_elements[aeSex];
@@ -1104,7 +1104,7 @@ void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 
 // @f4 0x14032f260  shared/tesforms/objects/TESObjectARMA.cpp:562
 namespace ns_TESObjectARMA_UpdateBipedFacebonesModel {
-// 260-character formatting buffer. FormatFixedString260 writes the formatted
+// 260-character formatting buffer. BSStringT_char_FixedLengthMemoryManagementPol_SPrintF writes the formatted
 // text into it and leaves the resulting character pointer in "text".
 class BSStaticStringT_260
 {
@@ -1136,7 +1136,7 @@ public:
     static void GetChargenModelName(char* buffer, unsigned int size, const char* model, bool unk);
 };
 
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 
 extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1197,7 +1197,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         BSStaticStringT_260 fullFaceBonesPath;
         if (faceBonesFile[0] == 0)
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
-        FormatFixedString260(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&fullFaceBonesPath, "Meshes\\%s", faceBonesFile);
         const char* pathText = fullFaceBonesPath.pString;
         if (pathText == 0) pathText = "";
         BSResource::IEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;

@@ -312,7 +312,7 @@ namespace BGSAIWorldLocationUtils
 
 
 // src: PC_PDB_2019 (BGSPackageDataRef, 0x20 bytes; its BGSPackageDataPointerTemplate base is folded in)
-// src: reasoned name (the members: the target the data points to is read at 18)
+// src: PDB 1.10.155 (name) (the members: the target the data points to is read at 18)
 class BGSPackageDataRef : public IAITarget
 {
 public:

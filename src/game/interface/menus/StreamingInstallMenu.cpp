@@ -520,10 +520,11 @@ void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float afTimeD
 }   // namespace ns_StreamingInstallMenu_AdvanceMovie
 
 // @f4 0x140bc5e90  game/interface/menus/StreamingInstallMenu.cpp:325
+// src: PDB 1.10.155 name StreamingInstallMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "RequestRefreshInstallProgress" and 0.  src: STRING "RequestRefreshInstallProgress"
-void CallRequestRefreshInstallProgress(void* target)
+void StreamingInstallMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "RequestRefreshInstallProgress", 0);
 }

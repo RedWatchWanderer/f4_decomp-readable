@@ -12,7 +12,7 @@
 
 // @f4 0x141de05d0  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:82
 namespace ns_finishLoadedObjecthkbBlendingTransitionEffectInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBlendingTransitionEffectInternalState_vftable;
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbBlendingTransitionEffectInternalState(void* p)
 
 // @f4 0x141de05f0  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:88
 namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffectInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBlendingTransitionEffectInternalState;
 
@@ -122,7 +122,7 @@ void hkbBlendingTransitionEffectInternalState_operator_delete(GameObject* object
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x142af9f70  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:72

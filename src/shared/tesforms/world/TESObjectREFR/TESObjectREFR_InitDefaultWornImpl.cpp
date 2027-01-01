@@ -223,7 +223,7 @@ namespace BSContainer
     };
 }
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiStackID);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiStackID);
 
 class BGSInventoryItem
 {
@@ -680,7 +680,7 @@ void TESObjectREFR::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
                         for (BSTArrayConstIterator<BGSInventoryItem> iter = pList->DataA.begin(), iterEnd = pList->DataA.end(); iter != iterEnd; ++iter)
                         {
                             const BGSInventoryItem& item = *iter;
-                            if (HasIndexedStackActivity(&item, 0) && item.pObject == pWeapon)
+                            if (BGSInventoryItem_IsEquipped(&item, 0) && item.pObject == pWeapon)
                             {
 for (const BGSInventoryItem::Stack* pStack = item.spStackData.pPtr; iEquipped == -1 && pStack; pStack = pStack->spNextStack.pPtr) {if (pStack->usFlags & BGSInventoryItem::Stack::INV_SLOT_MASK)
                                         iEquipped = iStack;

@@ -107,7 +107,7 @@ struct VTable {
     void* unk10;
     void* unk18;
     void* unk20;
-    uint64_t (*unk28)(void* self, void* out, uint32_t size);
+    uint64_t (*DoRead)(void* self, void* out, uint32_t size);
 };
 
 struct Obj {
@@ -125,7 +125,7 @@ extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, NiStream* arg)
     NiPoint3_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x18, arg);
     layout::NiBinaryStream* stream = reinterpret_cast<layout::NiBinaryStream*>(arg->m_pkIstr);
     VTable* vtbl = *reinterpret_cast<VTable**>(stream);
-    uint64_t written = vtbl->unk28(stream, reinterpret_cast<uint8_t*>(self) + 0x24, 4);
+    uint64_t written = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x24, 4);
     stream->m_uiAbsoluteCurrentPos += written;
 }
 

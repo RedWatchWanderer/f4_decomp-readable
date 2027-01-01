@@ -2453,8 +2453,8 @@ typedef void* (*bhkCharacterController_IsRBController_Method210)(bhkCharacterCon
 
 struct bhkCharacterController_IsRBController_VTable {
     uint8_t unk000[0x208];
-    bhkCharacterController_IsRBController_Method208 method208;
-    bhkCharacterController_IsRBController_Method210 method210;
+    bhkCharacterController_IsRBController_Method208 GetBodyIdImpl;
+    bhkCharacterController_IsRBController_Method210 GetBodyImpl;
 };
 
 struct bhkCharacterController {
@@ -2464,9 +2464,9 @@ struct bhkCharacterController {
 extern "C" bool bhkCharacterController_IsRBController(bhkCharacterController* self)
 {
     uint32_t value;
-    self->vtable->method208(self, &value);
+    self->vtable->GetBodyIdImpl(self, &value);
     if (value != 0x7FFFFFFF) {
-        void* result = self->vtable->method210(self);
+        void* result = self->vtable->GetBodyImpl(self);
         if (*(reinterpret_cast<uint8_t*>(result) + 0x72) == 0x10) {
             return true;
         }
@@ -2575,8 +2575,8 @@ void* bhkCharacterController::bhkCharacterController_GetBSReference(uint32_t aiK
 }   // namespace ns_bhkCharacterController_GetBSReference
 
 // @f4 0x141d99810  bshavok/bhkCharacterController.cpp:2453
-// src: REASONED sets the field to the observed constant.
-void SetDwordAt37CToBF800000(uint32_t* fields) {
+// src: PDB 1.10.155 name bhkCharacterController::DisableLODDistanceCheck; description (ours): sets the field to the observed constant.
+void bhkCharacterController_DisableLODDistanceCheck(uint32_t* fields) {
     fields[223] = 0xbf800000;
 }
 
@@ -2866,14 +2866,14 @@ extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* 
 
 // @f4 0x141d9a850  bshavok/bhkCharacterController.cpp:2459
 namespace ns_bhkCharacterController_SetSupportBody {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x390.  src: reasoned name
+// An object holding a counted pointer at +0x390.  src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x390];
     bhkNPCollisionObject* spSupportBody;
@@ -2909,14 +2909,14 @@ bhkNPCollisionObject* bhkCharacterController::GetSupportBody() { return spSuppor
 
 // @f4 0x141d9a8a0  bshavok/bhkCharacterController.cpp:2471
 namespace ns_bhkCharacterController_SetBumpedBody {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a0.  src: reasoned name
+// An object holding a counted pointer at +0x3a0.  src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a0];
     bhkNPCollisionObject* spBumpedBody;
@@ -2952,14 +2952,14 @@ bhkNPCollisionObject* bhkCharacterController::GetBumpedBody() { return spBumpedB
 
 // @f4 0x141d9a8f0  bshavok/bhkCharacterController.cpp:2483
 namespace ns_bhkCharacterController_SetBumpedCharacterController {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a8.  src: reasoned name
+// An object holding a counted pointer at +0x3a8.  src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a8];
     bhkNPCollisionObject* spBumpedCharCollisionObject;
@@ -5477,9 +5477,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -5501,13 +5501,13 @@ int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(Node* apA
     int result = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             result = FindCharacterWorldObjFunctor_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && result != 1; ++i) {
@@ -7539,7 +7539,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
 // A reference counted object whose DeleteThis is the second virtual.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Destroy(uint32_t flags);  // slot 0
     virtual void DeleteThis();                // slot 1
@@ -7547,7 +7547,7 @@ struct NiRefObject {
 };
 
 // The object being destroyed; its payload sits at +0x30.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct DamageImpactData {
     char pad0[0x30];
     NiRefObject* spColObj;  // +0x30

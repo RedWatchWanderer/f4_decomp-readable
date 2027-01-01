@@ -192,7 +192,7 @@ struct HUDRollover {
 void ButtonHintData_SetButtonVisible(void* part, bool shown);  // shows or hides a part
 void HUDComponentBase_DisableWidgetDisplay(HUDRollover* panel);      // finishes hiding the panel
 
-// src: reasoned name. Hides the panel's display (through a temporary view) and both parts, then finishes hiding it.
+// src: PDB 1.10.155 (name). Hides the panel's display (through a temporary view) and both parts, then finishes hiding it.
 void HUDRollover::HideRollover()
 {
     {
@@ -300,7 +300,7 @@ struct HUDRollover {
     void SetLegendaryIconVisible(bool visible);
 };
 
-// src: reasoned name (one instance of a template). Shows or hides the display member through a temporary view.
+// src: PDB 1.10.155 (name) (one instance of a template). Shows or hides the display member through a temporary view.
 void HUDRollover::SetLegendaryIconVisible(bool abVisible)
 {
     DisplayObjectView displayUpdater;
@@ -329,7 +329,7 @@ struct HUDRollover {
     void SetTaggedForSearchIconVisible(bool visible);
 };
 
-// src: reasoned name (one instance of a template). Shows or hides the display member through a temporary view.
+// src: PDB 1.10.155 (name) (one instance of a template). Shows or hides the display member through a temporary view.
 void HUDRollover::SetTaggedForSearchIconVisible(bool abVisible)
 {
     DisplayObjectView displayUpdater;
@@ -360,7 +360,7 @@ struct HUDRollover {
 
 void UIUtils_SetText(void* text, const void* source, void* extra, bool update);  // sets the text
 
-// src: reasoned name. Shows the panel's display and, while the view is held, sets its text from the source.
+// src: PDB 1.10.155 (name). Shows the panel's display and, while the view is held, sets its text from the source.
 void HUDRollover::ShowRolloverNoun(const void* apText)
 {
     DisplayObjectView displayUpdater;
@@ -390,7 +390,7 @@ struct HUDRollover {
     void HideRolloverNoun();
 };
 
-// src: reasoned name. Hides the display member through a temporary view.
+// src: PDB 1.10.155 (name). Hides the display member through a temporary view.
 void HUDRollover::HideRolloverNoun()
 {
     DisplayObjectView displayUpdater;
@@ -1700,7 +1700,7 @@ BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_
 namespace ns_ShowRolloverParameters_operator_assign {
 void BSFixedString_operator_assign(void* string, const void* other);  // the string's assignment
 
-// src: reasoned name. A record of three BSFixedStrings, five flag bytes and a word.
+// src: PDB 1.10.155 (name). A record of three BSFixedStrings, five flag bytes and a word.
 struct ShowRolloverParameters {
     void* RolloverNoun;     // 00 (a BSFixedString)
     void* ActivateButtonText;    // 08 (a BSFixedString)

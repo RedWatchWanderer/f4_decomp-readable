@@ -1638,7 +1638,7 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton
 class ISynchronizedAnimationSingleton;
 extern ISynchronizedAnimationSingleton* ISynchronizedAnimationSingleton_pInstance;        // a pointer cleared with it
 
-// src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
+// src: PDB 1.10.155 (name) (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
 void SynchronizedAnimationSingleton::KillSDM()
 {
@@ -2394,7 +2394,7 @@ struct StreamVTable
 {
     void (*reserved0)(void*);
     void (*reserved1)(void*);
-    void (*release)(void*);
+    void (*DoClose)(void*);
 };
 
 struct BSResource_Stream
@@ -2440,7 +2440,7 @@ int BGSSynchronizedAnimationManager_lambda_7be37b06_operator_call(Holder* holder
             oldFlags = syncData->uiFlags;
             newFlags = oldFlags & (long)0xfffffff1;
         } while (_InterlockedCompareExchange(&syncData->uiFlags, newFlags, oldFlags) != oldFlags);
-        syncData->vtable->release(syncData);
+        syncData->vtable->DoClose(syncData);
         BSResourceNiBinaryStream_dtor(&lframe);
     }
     return BSContainer::Continue;
@@ -5287,7 +5287,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages to the pool allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -7032,7 +7032,7 @@ struct BSTObjectArena {
 
 // Destructs every queued item, then unlinks every remaining page and, when
 // freePages is set, returns the whole free list to the pool.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory)
 {
     while (Size != 0) {
@@ -8850,7 +8850,7 @@ struct SyncAnimArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // Removes a run of elements beginning at the given index.  // src: PDB 1.10.155
-void BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance(void* self, uint32_t index, uint32_t count);
+void RemoveFast(void* self, uint32_t index, uint32_t count);
 
 // Remove the element at aWhere and return an iterator for the next element.  // src: PC_PDB_2019 0x14081afd0
 BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimationInstance_BSTArrayIterator(SyncAnimArray* arr,
@@ -8860,7 +8860,7 @@ BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimation
     SyncAnimationRef* items = (SyncAnimationRef*)arr->data;
     ArrayIndex index = ((__int64)aWhere.pCurrent - (__int64)items) >> 3;
 
-    BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance(arr, (uint32_t)index, 1);
+    RemoveFast(arr, (uint32_t)index, 1);
 
     if (arr->size == 0)
         result->pCurrent = nullptr;
@@ -8871,6 +8871,7 @@ BSTArrayIterator<SyncAnimationRef>* BSTArray_RemoveFast_BGSSynchronizedAnimation
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_BGSSynchronizedAnimationInstance_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
 // @f4 0x14081b040  bscore/BSTArray.inl:1146
+// src: PDB 1.10.155 name BSTArray::RemoveFast.
 struct Ref {
     void* vtbl;
     volatile long uiRefCount;
@@ -8896,11 +8897,10 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
 };
 
-void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {

@@ -1086,7 +1086,7 @@ struct TESFaction {
 
 extern "C" int32_t BGSListForm_GetItemIndex(BGSListForm* object);
 
-// Tells whether the owner's object accepts the current request.  src: reasoned name
+// Tells whether the owner's object accepts the current request.  src: PDB 1.10.155 (name)
 bool TESFaction::IsFactionInCrimeGroup()
 {
     BGSListForm* object = this->object;
@@ -1898,7 +1898,7 @@ __forceinline BSTScatterTableEntry_TESNPC_ptr_unsigned_int* A5EB0Find(BSTHashMap
     return found;
 }
 
-// src: reasoned name (changes a key's count; the real name is not known yet).
+// src: PDB 1.10.155 (name) (changes a key's count).
 // Makes the count map on first use, then sets the key's count to its current count plus the change (never below 0).
 void TESFaction::ModCrimeGoldValue(TESNPC* apNPC, int32_t aiValue)
 {
@@ -2588,6 +2588,7 @@ uint32_t BSCRC32_CRC_TESNPC_BSIntToType(uint64_t* aData, uint32_t aInitialValue,
 }   // namespace ns_BSCRC32_CRC_TESNPC_BSIntToType
 
 // @f4 0x1405a6910  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -2604,8 +2605,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESNPC_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -3078,7 +3079,7 @@ struct FormStates;
 struct FormDispatch
 {
     const void* inheritedSlots[13];
-    void (*markChanged)(TrackedForm* form, uint32_t changeFlags);
+    void (*AddChange)(TrackedForm* form, uint32_t changeFlags);
 };
 
 struct TrackedForm
@@ -3121,7 +3122,7 @@ uint32_t ReactionsFunctor_operator_call(const FormStateListener* listener, const
             if (eReact != 2 && eReact != 3)
             {
                 TESReactionForm_SetFightReaction(states, listener->rFaction, 3);
-                pnewFaction->dispatch->markChanged(pnewFaction, 4);
+                pnewFaction->dispatch->AddChange(pnewFaction, 4);
             }
         }
     }
@@ -4182,7 +4183,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_TESNPC_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_TESNPC_uint(UnkOwner* owner, uint64_t* aKey)
 {
@@ -4190,18 +4191,18 @@ void BSTHashMapBase_Remove_TESNPC_uint(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_TESNPC_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESNPC_uint
 
 // @f4 0x1405a7fb0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESNPC_BSTScatterTableDefaultKVStorage {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESNPC_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESNPC_BSTScatterTableDefaultKVStorage(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESNPC_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESNPC_BSTScatterTableDefaultKVStorage
 
@@ -4306,7 +4307,7 @@ namespace ns_BSTScatterTableBase_RemoveImpl_TESNPC_uint {
 void __cdecl BSCRC32_GenerateCRC_uint64(uint32_t* crcOut, uint64_t key, uint32_t init);
 
 // BSTScatterTableKernel<...>::ConditionalRemoveAt  // src: PDB 1.10.155
-bool __cdecl BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(void* table, void* pTable, uint32_t crc,
+bool __cdecl BSTScatterTableKernel_TESNPC_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(void* table, void* pTable, uint32_t crc,
                            const void* key, AlwaysMatchFunctor* functor);
 
 // BSTScatterTableBase template instantiation for TESNPC const*, unsigned int
@@ -4322,7 +4323,7 @@ bool BSTScatterTableBase_RemoveImpl_TESNPC_uint(BSTScatterTableBase* self, const
     uint32_t aiCRC;
     BSCRC32_GenerateCRC_uint64(&aiCRC, *(const uint64_t*)aKey, 0);
     AlwaysMatchFunctor functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_AlwaysMatchFunctor(self, self->pTable, aiCRC, aKey, &functor);
+    return BSTScatterTableKernel_TESNPC_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(self, self->pTable, aiCRC, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESNPC_uint
 

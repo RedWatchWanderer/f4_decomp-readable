@@ -699,7 +699,7 @@ public:
     virtual void VUnk240();
     virtual void VUnk241();
     virtual void VUnk242();
-    virtual void SetCombatMusicPlaying(bool abPlaying);
+    virtual void SetCombatGroup(bool abPlaying);
 };
 extern PlayerCharacter* pPlayer;   // PlayerCharacter::pinstanceS
 
@@ -740,7 +740,7 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
     CombatMusicUpdateTimer.Reset();
     uiCombatantCount = 0;
     uiNextGroupID = 1;
-    pPlayer->SetCombatMusicPlaying(false);
+    pPlayer->SetCombatGroup(false);
     for (uint32_t i = 0; i < CombatGroups.GetSize(); ++i) {
         CombatGroup* pgroup = CombatGroups.GetAt(i);
         if (pgroup)

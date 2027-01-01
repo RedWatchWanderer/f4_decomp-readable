@@ -53,7 +53,7 @@ extern "C" void finishLoadedObjecthkxMeshUserChannelInfo(void* p, int finishing)
 
 // @f4 0x141a68eb0  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxMeshUserChannelInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct UserChannelInfo;
 
@@ -95,7 +95,7 @@ void* getVtablehkxMeshUserChannelInfo()
 }   // namespace ns_getVtablehkxMeshUserChannelInfo
 
 // @f4 0x141a68f00  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:141
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkxMesh_ctor(void* apThis);
 
@@ -107,7 +107,7 @@ void finishLoadedObjecthkxMesh(void* apThis)
 
 // @f4 0x141a68f20  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkxMesh {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxMesh;
 
@@ -255,7 +255,7 @@ void hkxMesh_UserChannelInfo_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a69400  Havok/common/scenedata/attributes/hkxAttribute.h:21
@@ -319,7 +319,7 @@ void hkxAttributeHolder_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a694d0
